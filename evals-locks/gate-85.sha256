@@ -8,3 +8,9 @@
 2215e98d064f5f374651233f66f66abbb2adce463826652856ecbf8035992a66  tests/unit/gate-85-plate.test.js
 c7d83a0edda1329b127ab14f6f65f292a32cc44c54d4e0a275b8a6b9158038a1  tests/e2e/gate-85-states.e2e.mjs
 8510596661b0c99dedcea67a6d38bcc2d7ba08c32ebfee81186ba20533ceca31  tests/e2e/gate-85-out.e2e.mjs
+# relock-1 (test defect, after the first product change; see ~/LENSIQ-field/evals/gate-85/relock-1/NOTE.txt): F7a read the note after the exit had cleared the plate box; the same check now runs on the note of each typed plate right after typing (two notes instead of one). Nothing else changed. Run after the product change: gate-85-states 10/13 with the defect (only F7a x3 on this line), 13/13 fixed; gate-85-out 10/10.
+# locked 2026-11-23T23:33:00Z (tools/eval-guard.mjs lock, 2 files)
+9d55c7d1eb32512dd4c3973cb7beab192fef4530237d2030cdd46e58d1330dfd  relock-1/gate-85-states.e2e.mjs
+494938b83d1fd09abe1398aca8fabdb72abab3a28b4e7949f57261dec42f62d0  relock-1/NOTE.txt
+9d55c7d1eb32512dd4c3973cb7beab192fef4530237d2030cdd46e58d1330dfd  tests/e2e/gate-85-states.e2e.mjs  # repo file (same commit as lock 2026-11-23T23:33:00Z; field: ~/LENSIQ-field/evals/gate-85/relock-1/gate-85-states.e2e.mjs)
+# field only relock-1/NOTE.txt (lock 2026-11-23T23:33:00Z: no repo file uses it)

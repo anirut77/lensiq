@@ -74,6 +74,7 @@ export default async function ({ base, launch, check, fakeCams }) {
             assert(v.kind === "warn", `${typed}: a check-again note, got ${JSON.stringify(v)}`);
             assert(v.text && v.text !== ok.text, `${typed}: not the plain 'format ok' text`);
             if (l !== "th") assert(!THAI.test(v.text), `${typed} [${l}]: Thai in the note: ${v.text}`);
+            await plain(page, "#gkValid", l, typed + " note");
             seen.push(v.text);
             assert(await page.evaluate(() => !document.querySelector('[data-act="in"]').disabled), `${typed}: entry button enabled`);
             await act(page, "in");
@@ -88,7 +89,6 @@ export default async function ({ base, launch, check, fakeCams }) {
           await page.waitFor(`!document.querySelector("#pkPay").hidden`, 4000);
           const r = await page.evaluate(() => window.__LQ_PK.pay.result);
           assert(r && r.rule !== "lost", "numbers-only exit pairs with its entry " + JSON.stringify(r));
-          await plain(page, "#gkValid", l, "numbers-only note");
           assert(!exceptions(page).length, "exceptions: " + JSON.stringify(exceptions(page).slice(0, 2)));
         } finally { await page.close(); }
       });
