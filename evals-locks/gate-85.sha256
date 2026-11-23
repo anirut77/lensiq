@@ -1,0 +1,10 @@
+# evals-locks/gate-85.sha256 — committed copy of the locks of ~/LENSIQ-field/evals/gate-85/ (owner rule 2026-11-13, locked sets persist). Append-only.
+# Gate to 85 (owner inbox entry 17, sheet docs/acceptance/gate.md locked 2026-11-18): tests for F must-do 7 (numbers-only and legacy plates),
+# E (camera with no frames, crash guard on gate / parking / village), L3 (CSV headers and cells, printed receipt, shift report, read error in the
+# page language) and P4 (parking + village main flow at 360 / 430 px), locked BEFORE any product change of branch gate-85 (base origin/main 190f0e79).
+# Run on the unchanged product (190f0e79): unit 2/4 pass (fromOcr refusal + old rejections already hold); gate-85-states 0/13 (F7 x4, E2 x6, E3 x3:
+# gate.html only, parking and village already pass E3); gate-85-out 4/10 (L3 en parking + village and P4 360 + 430 pass; L3 th + zh fail on English CSV headers).
+# locked 2026-11-23T23:27:49Z (tools/eval-guard.mjs lock, 3 files)
+2215e98d064f5f374651233f66f66abbb2adce463826652856ecbf8035992a66  tests/unit/gate-85-plate.test.js
+c7d83a0edda1329b127ab14f6f65f292a32cc44c54d4e0a275b8a6b9158038a1  tests/e2e/gate-85-states.e2e.mjs
+8510596661b0c99dedcea67a6d38bcc2d7ba08c32ebfee81186ba20533ceca31  tests/e2e/gate-85-out.e2e.mjs
