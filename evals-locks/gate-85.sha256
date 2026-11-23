@@ -14,3 +14,6 @@ c7d83a0edda1329b127ab14f6f65f292a32cc44c54d4e0a275b8a6b9158038a1  tests/e2e/gate
 494938b83d1fd09abe1398aca8fabdb72abab3a28b4e7949f57261dec42f62d0  relock-1/NOTE.txt
 9d55c7d1eb32512dd4c3973cb7beab192fef4530237d2030cdd46e58d1330dfd  tests/e2e/gate-85-states.e2e.mjs  # repo file (same commit as lock 2026-11-23T23:33:00Z; field: ~/LENSIQ-field/evals/gate-85/relock-1/gate-85-states.e2e.mjs)
 # field only relock-1/NOTE.txt (lock 2026-11-23T23:33:00Z: no repo file uses it)
+# S2 harness tools/gate-s2.mjs (README S2 + the gate sheet's read <= 2 s), locked BEFORE it measured anything (no S2 run of gate pages exists; docs/SPEED.md lists gate, parking, village as 'not timed').
+# locked 2026-11-23T23:48:07Z (tools/eval-guard.mjs lock, 1 file)
+9fafe8442c082775b91d37a5d0091ef4136e9ed5db8a2d12c8d88a3a6144e859  tools/gate-s2.mjs
