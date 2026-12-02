@@ -17,3 +17,9 @@ c7d83a0edda1329b127ab14f6f65f292a32cc44c54d4e0a275b8a6b9158038a1  tests/e2e/gate
 # S2 harness tools/gate-s2.mjs (README S2 + the gate sheet's read <= 2 s), locked BEFORE it measured anything (no S2 run of gate pages exists; docs/SPEED.md lists gate, parking, village as 'not timed').
 # locked 2026-11-23T23:48:07Z (tools/eval-guard.mjs lock, 1 file)
 9fafe8442c082775b91d37a5d0091ef4136e9ed5db8a2d12c8d88a3a6144e859  tools/gate-s2.mjs
+# relock-2 (harness defect, owner inbox entry 30 item 1; see ~/LENSIQ-field/evals/gate-85/relock-2/NOTE.txt): tools/gate-s2.mjs never ticked the required consent boxes #gkAck1 / #gkAck2 before waiting for #gkAckBtn, so control stayed null on parking / village (run s2-2026-12-02T21-36-25-542Z). It now waits for and ticks them as a user would; ACK_CAM ticks only an unticked box; the self-check reads relock-2/gate-s2.mjs. Targets, measured points and thresholds unchanged (reviewer to confirm "not looser").
+# locked 2026-12-02T22:34:03Z (tools/eval-guard.mjs lock, 2 files)
+408f41adbabf50d90c0a5c449f0c72666347b27673ab95f97f91ac16b3d8b8a6  relock-2/gate-s2.mjs
+d970cd5c612955e44109338c21528d70b720cf472bbbc9673b534b8f8f133ec8  relock-2/NOTE.txt
+408f41adbabf50d90c0a5c449f0c72666347b27673ab95f97f91ac16b3d8b8a6  tools/gate-s2.mjs  # repo file (same commit as lock 2026-12-02T22:34:03Z; field: ~/LENSIQ-field/evals/gate-85/relock-2/gate-s2.mjs)
+# field only relock-2/NOTE.txt (lock 2026-12-02T22:34:03Z: no repo file uses it)

@@ -24,6 +24,11 @@
 // Runs: 3 per page (cold, own context), median of the counted runs; every run records the 1-minute load average before
 // and after; a run with a load average >= 20 is marked "busy machine" and does not count (docs/SPEED.md). Pass = the median
 // meets every target of that page and at least 3 runs counted.
+// relock-2 (2026-12-03, harness defect, see ~/LENSIQ-field/evals/gate-85/relock-2/NOTE.txt): #gkAckBtn stays disabled until
+//   the required consent boxes #gkAck1 and #gkAck2 are ticked, so the harness never saw it enabled (control null). On parking /
+//   village it now waits for those boxes (visible, enabled) and ticks each one that is not ticked, as a user would, before it
+//   waits for the first usable control; ACK_CAM ticks only a box still unticked (a second click would untick it). Targets,
+//   measured points, thresholds, runs and profile are unchanged.
 // Output: ~/LENSIQ-field/evals/gate-85/results/s2-<UTC>.json (and a line per page on stdout).
 //   node tools/gate-s2.mjs [--runs=3] [--cap=180]
 import { createHash } from "node:crypto";
@@ -53,8 +58,12 @@ const CONTROL = {
   "village.html": `(!!window.__LQ_VG && ${big("#gkAckBtn")})`
 };
 const NS = { "parking.html": "__LQ_PK", "village.html": "__LQ_VG" };
+const ACKS = JSON.stringify(["#gkAck1", "#gkAck2"]);
+const ACK_BOXES = `${ACKS}.every(s => { const b = document.querySelector(s); if (!b || b.disabled) return false;
+  const r = b.getBoundingClientRect(); return r.width > 0 && r.height > 0; })`;
+const TICK = `${ACKS}.forEach(s => { const b = document.querySelector(s); if (!b.checked) b.click(); });`;
 const ACK_CAM = `(() => { document.querySelector("#gkOp").value = "s2"; const g = document.querySelector("#gkGate"); if (g) g.value = "s2";
-  document.querySelector("#gkAck1").click(); document.querySelector("#gkAck2").click(); document.querySelector("#gkAckBtn").click();
+  ${TICK} document.querySelector("#gkAckBtn").click();
   const t = performance.now(); document.querySelector("#gkCamBtn").click(); return t; })()`;
 const CAM_READY = `(() => { const v = document.querySelector("#gkVideo"); return !!v && v.videoWidth > 0 && v.currentTime > 0; })()`;
 const SAMPLE = `(() => { document.querySelector("#gkDemoBtn").click(); return true; })()`;
@@ -87,6 +96,7 @@ async function once(browser, base, path, capSec, fakeCams) {
     await page.send("Emulation.setTouchEmulationEnabled", { enabled: true, maxTouchPoints: 5 });
     const cap = Date.now() + capSec * 1000;
     page.send("Page.navigate", { url: `${base}/${path}${cam ? "?cpu" : ""}` }).catch(() => {});
+    if (cam && (await poll(page, ACK_BOXES, cap)) != null) await page.evaluate(`(() => { ${TICK} return true; })()`);
     const control = await poll(page, CONTROL[path], cap);
     const fcp = await page.evaluate(`(performance.getEntriesByType("paint").find(e => e.name === "first-contentful-paint") || {}).startTime || null`).catch(() => null);
     const r = { path, fcp: fcp == null ? null : Math.round(fcp), control: control == null ? null : Math.round(control), camera: null, firstRead: null, reads: [], read: null };
@@ -120,7 +130,7 @@ async function once(browser, base, path, capSec, fakeCams) {
 async function main() {
   assertFreeSpace({ label: "tools/gate-s2.mjs" });
   const self = join(repo, "tools", "gate-s2.mjs");
-  const g = assertLocked(PHASE, [join(FIELD, "tools", "gate-s2.mjs")]);
+  const g = assertLocked(PHASE, [join(FIELD, "relock-2", "gate-s2.mjs")]);
   if (g.files[0].sha256 !== sha(self)) throw new Error("tools/gate-s2.mjs differs from its locked field copy; re-lock before measuring");
   const argv = process.argv.slice(2);
   const arg = (n, d) => { const a = argv.find(x => x.startsWith(`--${n}=`)); return a ? a.slice(n.length + 3) : d; };
