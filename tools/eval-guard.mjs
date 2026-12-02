@@ -22,7 +22,10 @@
 //                                                        line per field file whose repo copy is found (from its path or name, or given as
 //                                                        <file>=<repo path>; <file>=- records "# field only <file>"); refuses when the
 //                                                        repo copy differs; appends the same repo line to other lock files that still
-//                                                        hold an older hash for that path. Prints the git command to commit
+//                                                        hold an older hash for that path. Prints the git command to commit.
+//                                                        Refuses (writing nothing) a file whose path the phase already recorded
+//                                                        with a different latest hash (changed in place: use the next relockN/),
+//                                                        and any lock while a recorded field path of the phase is missing on disk
 // <phase> = the folder under ~/LENSIQ-field/evals, lowercase; nested folders as a__b (evals/nutrition/v5 -> nutrition__v5).
 // <files> = absolute, or relative to ~/LENSIQ-field/evals/<phase>/. Lock lines: only "^<sha256><space>..." lines count.
 // Docs: docs/EVAL-LOCKS.md.
@@ -468,6 +471,55 @@ export function assertLocked(phase, files, opts = {}) {
 }
 
 /**
+ * Field overwrite rule (inbox entry 31 item 2, after the 2026-11-23/24 in-place re-locks of faceread-90 and fortune-90):
+ *   N1 a file to lock whose path the phase already recorded (field lines of evals-locks/<phase>.sha256, i.e. lines not
+ *      marked "# repo file" and not repo paths, plus every line of the field locked.sha256) must equal the LATEST hash
+ *      recorded for that path in each record; otherwise it was changed in place and the re-lock belongs in a new relockN/;
+ *   N3 every field path recorded for the phase must still exist on disk ("# retired" does not excuse a field copy).
+ * Returns the problems; empty = allowed. Reads only.
+ * @param {string} phase @param {string} dirReal @param {{rel: string, sha256: string}[]} items @param {string} repoLock
+ * @param {Set<string>} dirs
+ */
+function fieldOverwriteProblems(phase, dirReal, items, repoLock, dirs) {
+  /** @type {Map<string, {hash: string, where: string}>[]} latest hash per field path, one map per record */ const records = [];
+  /** @type {Set<string>} */ const paths = new Set();
+  /** @param {string} file @param {string} name @param {boolean} fieldRecord */
+  const read = (file, name, fieldRecord) => {
+    if (!existsSync(file)) return;
+    /** @type {Map<string, {hash: string, where: string}>} */ const latest = new Map();
+    for (const e of lockEvents(readFileSync(file, "utf8"))) {
+      if (e.kind !== "hash" || isAbsolute(e.path) || e.path.startsWith("~") || e.path.split("/").includes("..")) continue;
+      if (!fieldRecord && (e.marked || isRepoPath(e, dirs))) continue;
+      latest.set(e.path, { hash: /** @type {string} */ (e.hash), where: `${name} line ${e.line}` });
+      paths.add(e.path);
+    }
+    records.push(latest);
+  };
+  read(repoLock, `evals-locks/${phase}.sha256`, false);
+  read(join(dirReal, "locked.sha256"), fieldRef(phase, "locked.sha256"), true);
+  /** @type {string[]} */ const problems = [];
+  let last = 0;
+  try {
+    for (const d of readdirSync(dirReal, { withFileTypes: true })) {
+      const m = d.isDirectory() && d.name.match(/^relock-?(\d+)$/);
+      if (m && Number(m[1]) < 100) last = Math.max(last, Number(m[1])); // relock-223 style names carry a decision number, not a count
+    }
+  } catch { /* the phase folder was checked by resolveFiles */ }
+  const nextDir = `relock${last + 1}/`;
+  for (const it of items) {
+    const rec = records.map(latest => latest.get(it.rel)).find(r => r && r.hash !== it.sha256);
+    if (rec) problems.push(`${it.rel}: changed in place: ${rec.where} recorded ${rec.hash}, the file on disk is ${it.sha256}. ` +
+      `Never modify a locked field copy; put the new version in a new folder (next free: ${fieldRef(phase, nextDir)}) and lock ` +
+      "that path. Restore the old bytes from git into restored-<commit>/ (docs/EVAL-LOCKS.md).");
+  }
+  for (const p of [...paths].sort()) {
+    if (!existsSync(join(dirReal, ...p.split("/")))) problems.push(`${p}: recorded for phase "${phase}" but missing from disk ` +
+      `(${fieldRef(phase, p)}). Field copies are never moved or deleted; restore it from git before locking anything in this phase.`);
+  }
+  return problems;
+}
+
+/**
  * Lock files of a phase: append a "# locked <UTC>" comment line and one "<sha256>  <relative-path>" line per file (no
  * trailing comment: readers take the rest of the line as the name) to evals-locks/<phase>.sha256 FIRST, then to
  * ~/LENSIQ-field/evals/<phase>/locked.sha256 (append-only). Fails loudly when either write fails. Prints the git command.
@@ -490,8 +542,11 @@ export function lock(phase, files, opts = {}) {
   if (problems.length) throw new Error(`eval-guard: refusing to lock phase "${phase}":\n  - ${problems.join("\n  - ")}`);
   const t = utcNow();
   const items = ok.map((f, i) => ({ path: f.path, map: args[i].map, rel: relative(dirReal, f.path).split(sep).join("/"), sha256: sha256(readFileSync(f.path)) }));
-  // ledger lines (decided before anything is written)
   const dirs = repoRootDirs(repo);
+  // field copies are never modified or removed (incidents 131, 153, 176, 208 and 2026-11-23/24): decided before anything is written
+  const overwrite = fieldOverwriteProblems(phase, dirReal, items, join(repo, "evals-locks", `${phase}.sha256`), dirs);
+  if (overwrite.length) throw new Error(`eval-guard: refusing to lock phase "${phase}" (field copies are never modified or removed):\n  - ${overwrite.join("\n  - ")}`);
+  // ledger lines (decided before anything is written)
   const lockDir = join(repo, "evals-locks");
   const lockNames = existsSync(lockDir) ? readdirSync(lockDir).filter(f => f.endsWith(".sha256")).sort() : [];
   /** @type {Map<string, ReturnType<typeof lockEvents>>} */ const lockEv = new Map();
