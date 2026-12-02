@@ -72,7 +72,7 @@
     const x = LP.luckyParts(L, Date.now(), st.goal), p = x.period, d = x.weekday, r = x.rec, lang = String(window.LQI18N && LQI18N.lang);
     LP.style(document);
     const calm = !!(window.LQFortuneCrisis && (window.LQFortuneCrisis.calmOn(document) || window.LQFortuneCrisis.active(document)));
-    host.innerHTML = LP.html({ id: "lcPeriod", period: p, lang: lang === "en" || lang === "zh" ? lang : "th", calm, noBody: true, constant: "constantNoBase", method: "methodLucky",
+    host.innerHTML = LP.html({ id: "lcPeriod", period: p, lang: lang === "en" || lang === "zh" ? lang : "th", calm, noBody: true, method: "methodLucky",
       facts: [T("lucky.recH", "สีเสริม{goal}ของ{day}", { goal: goalN(st.goal), day: dayN(d) })],
       advice: [famList(r.primary.families) + " · " + T("lucky.recMain", "สีหลัก"), famList(r.secondary.families) + " · " + T("lucky.recSecond", "สีเสริม")] });
   }
