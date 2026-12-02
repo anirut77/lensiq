@@ -1,4 +1,5 @@
-/* gate.css — LENSIQ Gate pages (gate.html, parking.html, village.html, gate-notice.html). Page-scoped under .gk-page;
+/* gate.css — LENSIQ Gate pages (parking.html, village.html, gate-notice.html; gate.html carries a verbatim inline copy of the
+   .gk-page / .gk-variants / .gk-steps / .gk-price / .gk-list rules: change both together). Page-scoped under .gk-page;
    shared tokens come from styles.css. Phone first: one column below 900 px, 44 px targets, no horizontal page scroll. */
 .gk-page{max-width:1180px;margin:auto;padding:28px 16px 48px;min-width:0}
 .gk-page [hidden]{display:none!important}
