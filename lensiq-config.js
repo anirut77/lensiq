@@ -25,6 +25,9 @@ window.LENSIQ_FORTUNE_CAUTIONS = window.LENSIQ_FORTUNE_CAUTIONS === true;
 window.LENSIQ_FORTUNE_CAUTIONS_CN_WEST = window.LENSIQ_FORTUNE_CAUTIONS_CN_WEST === true;
 window.LENSIQ_FORTUNE_CAUTIONS_DRAFTS = window.LENSIQ_FORTUNE_CAUTIONS_DRAFTS === true;
 
+// period layer "ดวงช่วงนี้" (owner inbox 2026-11-21 entries 19/21/26; fortune-period.js): OFF for customers until the owner turns it on
+window.LENSIQ_FORTUNE_PERIOD = window.LENSIQ_FORTUNE_PERIOD === true;
+
 window.LENSIQ_COMPAT_V2 = window.LENSIQ_COMPAT_V2 === true;
 
 window.LENSIQ_PET_ZODIAC = window.LENSIQ_PET_ZODIAC === true;
@@ -46,6 +49,11 @@ window.LENSIQ_PC_THAI_EQUIV = window.LENSIQ_PC_THAI_EQUIV === true;
 
 window.LENSIQ_PALM_V2 = window.LENSIQ_PALM_V2 === true;
 window.LENSIQ_PALM_LANDMARKS = window.LENSIQ_PALM_LANDMARKS !== false;
+// Face reading on the tier-1 face model (MediaPipe Face Landmarker, LICENSES/TIERS.md M2) instead of face-api.js (M16/M17, tier 2,
+// legal item L23). Off: faceread.html keeps face-api.js until the owner decides (outbox 2026-11-23, item 18). lensiq-face-mesh68.js.
+// On localhost a test or a measurement may pick the engine with ?frengine=mp|faceapi (never on the live site).
+window.LENSIQ_FACEREAD_TIER1 = typeof location !== "undefined" && /^(localhost|127\.0\.0\.1)$/.test(location.hostname) && /[?&]frengine=(mp|faceapi)\b/.test(location.search)
+  ? /[?&]frengine=mp\b/.test(location.search) : window.LENSIQ_FACEREAD_TIER1 === true;
 
 (function () {
   "use strict";
