@@ -158,6 +158,8 @@
   "fortune-top-compact.e2e.mjs": 457,
   "fortune-wheel-labels.e2e.mjs": 54,
   "fortune-zh.e2e.mjs": 45,
+  "gate-85-out.e2e.mjs": 43,
+  "gate-85-states.e2e.mjs": 92,
   "gate-detect.e2e.mjs": 26,
   "gate-guard.e2e.mjs": 20,
   "gate-parking.e2e.mjs": 24,
