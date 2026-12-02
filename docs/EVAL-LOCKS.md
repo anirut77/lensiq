@@ -199,6 +199,28 @@ Late entries 2026-11-18 (owner decision 110 ก; additions only, each checked ag
 `fortune-no-demo.sha256` held the older hashes of both files, so the new line there supersedes the older entries in
 `crisis-v3.sha256` and `crisis-rules-1323.sha256` too. After: `eval-guard repo` 0 mismatches.
 
+## `lock` never overwrites or loses a field copy (inbox entry 31 item 2, 2026-12-03)
+
+Why: on 2026-11-23/24 faceread-90 and fortune-90 field copies were re-locked in place (`cp tools/x.mjs <phase>/` then
+`lock`), and one locked copy was moved away, although the relockN/ rule (incident 153) already forbade it. `lock` hashed
+whatever was on disk, so nothing stopped it. Since branch `eval-guard-no-overwrite`, `lock` refuses, writing nothing:
+
+- **N1 changed in place**: a file whose path the phase already recorded (an unmarked line in `evals-locks/<phase>.sha256`
+  or in the field `locked.sha256`) with a different LATEST hash. The message names the next free folder in the style of
+  the latest one (`relock-3/` -> `relock-4/`, `relock2/` -> `relock3/`; `relock-223`-style decision folders are not
+  counted). Put the new version there and lock that path; restore lost bytes from git into `restored-<commit>/`.
+- **N3 missing**: any lock of a phase while one of its recorded field paths is missing on disk. `# retired` does not
+  excuse a field copy: field copies are never moved or deleted.
+- Not field copies (not looked for on disk): lines marked `# repo file`; an unmarked line whose path and hash the phase's
+  repo ledger marks `# repo file` (pending or retired repo files mirrored in an old field record); an unmarked
+  repo-looking line (first folder is a repo root folder) that is a file of the repo (legacy repo lines).
+- Same bytes at the same path, and new paths, lock as before. Nothing that was refused before is accepted now.
+
+Phases still refused by N3 on 2026-12-03 (read-only replay; restoring them is an owner decision): faceread-90
+(`tests/report-late.e2e.mjs`, moved 2026-11-23), attendance-face (4 model files under `models-dl/`), fortune-honest
+(3 legacy lines written with the phase name in the path), hall-detector (legacy glob line `images/*.jpg`), nutrition and
+nutrition__v2..v5 (legacy image lines, 141-349 each), palm__owner-photos (7 owner photos not on disk).
+
 ## Lock records reconciled 2026-11-18
 
 Merge of main 8a0f5c7d into eval-guard-repo (commit a7552075; conflicts in `fortune-honest.sha256` and `merit.sha256`
