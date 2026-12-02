@@ -205,15 +205,28 @@ Why: on 2026-11-23/24 faceread-90 and fortune-90 field copies were re-locked in 
 `lock`), and one locked copy was moved away, although the relockN/ rule (incident 153) already forbade it. `lock` hashed
 whatever was on disk, so nothing stopped it. Since branch `eval-guard-no-overwrite`, `lock` refuses, writing nothing:
 
-- **N1 changed in place**: a file whose path the phase already recorded (an unmarked line in `evals-locks/<phase>.sha256`
-  or in the field `locked.sha256`) with a different LATEST hash. The message names the next free folder in the style of
-  the latest one (`relock-3/` -> `relock-4/`, `relock2/` -> `relock3/`; `relock-223`-style decision folders are not
-  counted). Put the new version there and lock that path; restore lost bytes from git into `restored-<commit>/`.
-- **N3 missing**: any lock of a phase while one of its recorded field paths is missing on disk. `# retired` does not
-  excuse a field copy: field copies are never moved or deleted.
-- Not field copies (not looked for on disk): lines marked `# repo file`; an unmarked line whose path and hash the phase's
-  repo ledger marks `# repo file` (pending or retired repo files mirrored in an old field record); an unmarked
-  repo-looking line (first folder is a repo root folder) that is a file of the repo (legacy repo lines).
+- **N1 changed in place**: a file whose path the phase already recorded with a different LATEST hash: any unmarked line
+  of `evals-locks/<phase>.sha256` or of the field `locked.sha256`, and in the field `locked.sha256` also lines marked
+  `# repo file` (that record describes field files). The message names the next free folder in the style of the latest
+  one (`relock-3/` -> `relock-4/`, `relock2/` -> `relock3/`; `relock-223`-style decision folders are not counted). Put
+  the new version there and lock that path; restore lost bytes from git into `restored-<commit>/`.
+- **N3 missing**: any lock of a phase while a path on an unmarked line of either record is missing on disk. `# retired`
+  does not excuse a field copy: field copies are never moved or deleted. Lines marked `# repo file` name repo files and
+  are not looked for on disk.
+- **The only excuses for a missing path** (every unmarked line for that path must qualify, and its first folder must be
+  a folder at the repo root, e.g. `tests/`, `tools/`):
+  - (a) the repo file at that path exists now with exactly the recorded hash;
+  - (b) the same lock block of the same record has a twin: another unmarked, non-repo path with the same hash whose
+    file is on disk with that hash (the bytes are kept in the field under that name; eval-guard `locked.sha256` lines
+    7-8: `tests/unit/eval-guard.test.js` + `eval-guard.test.v2.js`);
+  - (c) legacy line (block stamped before `LEDGER_FROM` 2026-11-18T02:26:42Z, or unstamped) whose path and hash the
+    phase's repo ledger marks `# repo file` (old field records copied repo lines without the mark);
+  - (d) legacy line and the phase folder has no folder named like the path's first folder (old imported ledgers listed
+    repo files unmarked; no field copy ever sat under `<phase>/tests/`, e.g. tryon-mvp).
+  Since `LEDGER_FROM`, `lock` writes field lines only into the field record, so a newer unmarked line is a field copy;
+  (c) and (d) never apply to it. Repo bytes with a DIFFERENT hash never excuse anything. Known limit of (a): a deleted
+  field copy whose exact bytes are still the repo file is accepted (the bytes are not lost; restore them into the
+  field from the repo or git).
 - Same bytes at the same path, and new paths, lock as before. Nothing that was refused before is accepted now.
 
 Phases still refused by N3 on 2026-12-03 (read-only replay; restoring them is an owner decision): faceread-90
