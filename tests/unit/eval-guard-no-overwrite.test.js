@@ -26,7 +26,7 @@ const sha = b => createHash("sha256").update(b).digest("hex");
 const A = "export const rule = 1;\n", B = "export const rule = 2;\n", D = '{"n":1}\n';
 const STAMP = "# locked 2026-11-23T15:58:39Z (tools/eval-guard.mjs lock, 1 file)\n";
 
-/** repo/ (evals-locks/) and evals/ (field root) @param {{locks?: Record<string,string>, field?: Record<string,string>, dirs?: string[]}} o */
+/** repo/ (evals-locks/, repo files) and evals/ (field root) @param {{locks?: Record<string,string>, field?: Record<string,string>, dirs?: string[], repo?: Record<string,string>}} o */
 function sb(o = {}) {
   const base = realpathSync(mkdtempSync(join(tmpdir(), "lq-evalguard-noov-")));
   const repo = join(base, "repo"), root = join(base, "evals");
@@ -34,6 +34,7 @@ function sb(o = {}) {
   mkdirSync(root, { recursive: true });
   const put = (dir, files) => { for (const [p, c] of Object.entries(files || {})) { mkdirSync(join(dir, p, ".."), { recursive: true }); writeFileSync(join(dir, p), c); } };
   put(join(repo, "evals-locks"), o.locks);
+  put(repo, o.repo);
   put(root, o.field);
   for (const d of o.dirs || []) mkdirSync(join(root, d), { recursive: true });
   const read = p => (existsSync(p) ? readFileSync(p, "utf8") : null);
@@ -80,11 +81,11 @@ test("N1: the comparison is with the LATEST recorded hash (going back to older b
   } finally { s.done(); }
 });
 
-test("N1: the next relockN/ suggestion counts existing relock folders (relock1/, relock-3/ -> relock4/)", () => {
+test("N1: the next relockN/ suggestion counts existing relock folders and keeps the latest one's style (relock1/, relock-3/ -> relock-4/)", () => {
   const r = recorded("p1", "harness.mjs", A);
   const s = sb({ locks: r.locks, field: { ...r.fieldRec, "p1/harness.mjs": B }, dirs: ["p1/relock1", "p1/relock-3", "p1/relock-223"] });
   try {
-    assert.throws(() => G.lock("p1", ["harness.mjs=-"], s.opts), /relock4\//);
+    assert.throws(() => G.lock("p1", ["harness.mjs=-"], s.opts), /next free: ~\/LENSIQ-field\/evals\/p1\/relock-4\//);
   } finally { s.done(); }
 });
 
@@ -145,5 +146,40 @@ test("N4: the first lock of a new phase (no records yet) is unaffected", () => {
   try {
     G.lock("p9", ["set.json"], s.opts);
     assert.match(s.snap("p9")[0], new RegExp(`^${sha(D)} {2}set\\.json$`, "m"));
+  } finally { s.done(); }
+});
+
+test("N1: the hint keeps the unhyphenated style when the latest relock folder has no hyphen (relock-1/, relock2/ -> relock3/)", () => {
+  const r = recorded("p1", "harness.mjs", A);
+  const s = sb({ locks: r.locks, field: { ...r.fieldRec, "p1/harness.mjs": B }, dirs: ["p1/relock-1", "p1/relock2"] });
+  try {
+    assert.throws(() => G.lock("p1", ["harness.mjs=-"], s.opts), /next free: ~\/LENSIQ-field\/evals\/p1\/relock3\//);
+  } finally { s.done(); }
+});
+
+test("B1: repo-path lines in the FIELD locked.sha256 (marked '# repo file' or legacy unmarked) are not field copies: the phase still locks", () => {
+  // like ~/LENSIQ-field/evals/eval-guard/locked.sha256 lines 3, 7, 11 (tests/unit/eval-guard.test.js, not under the phase folder)
+  const fieldRec = `${STAMP}${sha(A)}  tests/unit/g.test.js  # repo file  # locked 2026-11-13T14:15:55Z\n${sha(A)}  g.test.js\n` +
+    `${STAMP}${sha(B)}  tests/unit/g.test.js\n${sha(B)}  g.test.v2.js\n`;
+  const s = sb({ repo: { "tests/unit/g.test.js": B }, field: { "p1/locked.sha256": fieldRec, "p1/g.test.js": A, "p1/g.test.v2.js": B, "p1/pin-4/g.test.js": D } });
+  try {
+    G.lock("p1", ["pin-4/g.test.js=-"], s.opts);
+    assert.match(s.snap("p1")[1], new RegExp(`^${sha(D)} {2}pin-4/g\\.test\\.js$`, "m"));
+  } finally { s.done(); }
+});
+
+test("B1: a genuine field path recorded in the FIELD locked.sha256 that is missing from disk still refuses (faceread-90 tests/report-late.e2e.mjs)", () => {
+  const fieldRec = `${STAMP}${sha(A)}  tests/report-late.e2e.mjs\n${STAMP}${sha(A)}  report-late.e2e.mjs\n`;
+  const s = sb({ repo: { "tests/e2e/report-late.e2e.mjs": A }, field: { "p1/locked.sha256": fieldRec, "p1/report-late.e2e.mjs": A, "p1/relock1/x.mjs": B } });
+  try {
+    assert.throws(() => G.lock("p1", ["relock1/x.mjs=-"], s.opts), /tests\/report-late\.e2e\.mjs[\s\S]*missing/i);
+  } finally { s.done(); }
+});
+
+test("B1: a field copy at a repo-looking path that EXISTS in the phase folder is still compared (changed in place refuses)", () => {
+  const fieldRec = `${STAMP}${sha(A)}  tools/s2.mjs\n`;
+  const s = sb({ repo: { "tools/s2.mjs": B }, field: { "p1/locked.sha256": fieldRec, "p1/tools/s2.mjs": B } });
+  try {
+    assert.throws(() => G.lock("p1", ["tools/s2.mjs"], s.opts), /tools\/s2\.mjs[\s\S]*in place/i);
   } finally { s.done(); }
 });
