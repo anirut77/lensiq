@@ -245,3 +245,28 @@ test("R2 lift: adding a repo file at the missing field path (faceread-90 tests/r
     assert.throws(() => G.lock("p1", ["relock1/x.mjs=-"], s.opts), /tests\/report-late\.e2e\.mjs[\s\S]*missing/i);
   } finally { s.done(); }
 });
+
+const LEGACY = "# locked 2026-11-14T00:00:00Z\n"; // before LEDGER_FROM
+test("R2 legacy: an old imported ledger line listing a repo file unmarked (no <phase>/tests/ folder ever) does not block the phase (tryon-mvp shape)", () => {
+  const rec = `${LEGACY}${sha(A)}  tests/e2e/t.e2e.mjs\n${sha(D)}  set/a.json\n`;
+  const s = sb({ repo: { "tests/e2e/t.e2e.mjs": B }, locks: { "p1.sha256": rec }, field: { "p1/locked.sha256": rec, "p1/set/a.json": D, "p1/relock1/y.json": B } });
+  try {
+    G.lock("p1", ["relock1/y.json=-"], s.opts);
+  } finally { s.done(); }
+});
+
+test("R2 legacy: the same line stamped after LEDGER_FROM is a field copy and refuses when missing", () => {
+  const rec = `${STAMP}${sha(A)}  tests/e2e/t.e2e.mjs\n`;
+  const s = sb({ repo: { "tests/e2e/t.e2e.mjs": B }, locks: { "p1.sha256": rec }, field: { "p1/locked.sha256": rec, "p1/relock1/y.json": B } });
+  try {
+    assert.throws(() => G.lock("p1", ["relock1/y.json=-"], s.opts), /tests\/e2e\/t\.e2e\.mjs[\s\S]*missing/i);
+  } finally { s.done(); }
+});
+
+test("R2 legacy: a legacy unmarked line whose first folder DOES exist under the phase (a real field sub-folder) still refuses when missing", () => {
+  const rec = `${LEGACY}${sha(A)}  tools/s2.mjs\n`;
+  const s = sb({ repo: { "tools/s2.mjs": B }, locks: { "p1.sha256": rec }, field: { "p1/locked.sha256": rec, "p1/tools/other.mjs": D, "p1/relock1/y.json": B } });
+  try {
+    assert.throws(() => G.lock("p1", ["relock1/y.json=-"], s.opts), /tools\/s2\.mjs[\s\S]*missing/i);
+  } finally { s.done(); }
+});
