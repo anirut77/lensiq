@@ -174,8 +174,10 @@
     const head = '<div class="lqp-head"><span class="lqp-mark">' + MARK + '<span class="lqp-mark-word">LENSIQ</span></span>' +
       '<span class="lqp-hd-title">' + esc(title) + (who ? ' <span class="lqp-hd-name">· ' + esc(who) + "</span>" : "") + "</span>" +
       '<span class="lqp-hd-date">' + esc(date) + "</span></div>";
+    // footer: the disclaimer line, then the brand and the date only. No web address on paper (entry 27 item 6: a print made on a
+    // test server showed "127.0.0.1"; the brand / domain is not decided), whatever model.link holds
     const foot = '<div class="lqp-foot"><p class="lqp-line">' + esc(S.line) + "</p>" +
-      (model.link ? '<p class="lqp-src">' + esc(w.made) + " LENSIQ · " + esc(model.link) + "</p>" : "") + "</div>";
+      '<p class="lqp-src">' + esc(w.made) + " LENSIQ · " + esc(date) + "</p></div>";
     let body = '<div class="lqp-titleblock"><h1 class="lqp-title">' + esc(title) + '</h1><p class="lqp-kind">' + esc(opts.paid ? w.paid : w.report) +
       (who ? " · " + esc(who) : "") + " · " + esc(date) + "</p></div>";
     let pending = []; // headings waiting for their first block (a heading never stands alone at the end of a page)
@@ -237,7 +239,169 @@
   const legendOf = (page, mode, lang) => { const set = LEGEND[page] ? LEGEND[page][mode] || LEGEND[page].default || LEGEND[page].zones || [] : [];
     return set.filter(k => LW[langOf(lang)][k]).map(k => ({ label: LW[langOf(lang)][k][0], cue: LW[langOf(lang)][k][1] })); };
 
-  const api = { W, PAGE_NO, SIZES, FONT, ICON_PATH, LEGEND, LW, legendOf, render, pageCSS, langOf, CSS_FILE: "fortune-print.css" };
+  /* ---------- birth date with "include" off (owner inbox 2026-11-21 entry 27 item 5) ----------
+     The share card's scrub takes out each birth value it knows (month name, year), so a long date lost its middle and printed
+     as "เกิดวันพุธที่ 15 พ.ศ.". A whole date phrase that holds a birth value is taken out first, as one piece: with birth data
+     off the paper shows no date at all; with it on the date stays whole (nothing is taken out). */
+  const TH_MONTHS = "มกราคม|กุมภาพันธ์|มีนาคม|เมษายน|พฤษภาคม|มิถุนายน|กรกฎาคม|สิงหาคม|กันยายน|ตุลาคม|พฤศจิกายน|ธันวาคม|" +
+    "ม\\.ค\\.|ก\\.พ\\.|มี\\.ค\\.|เม\\.ย\\.|พ\\.ค\\.|มิ\\.ย\\.|ก\\.ค\\.|ส\\.ค\\.|ก\\.ย\\.|ต\\.ค\\.|พ\\.ย\\.|ธ\\.ค\\.";
+  const EN_MONTHS = "January|February|March|April|May|June|July|August|September|October|November|December|" +
+    "Jan\\.?|Feb\\.?|Mar\\.?|Apr\\.?|Jun\\.?|Jul\\.?|Aug\\.?|Sept?\\.?|Oct\\.?|Nov\\.?|Dec\\.?";
+  const ERA = "(?:พ\\.\\s?ศ\\.|ค\\.\\s?ศ\\.|B\\.?E\\.?|C\\.?E\\.?|A\\.?D\\.?|公元|佛历)";
+  const DATE_PHRASES = [
+    // TH: "ที่ 15 สิงหาคม พ.ศ. 2533", "15 ส.ค. 2533", "เดือนสิงหาคม 2533", "สิงหาคม พ.ศ. 2533"
+    new RegExp("(?:ที่\\s*)?(?:\\d{1,2}\\s*)?(?:เดือน\\s*)?(?:" + TH_MONTHS + ")(?:\\s*(?:ปี\\s*)?(?:" + ERA + "\\s*)?\\d{4})?", "g"),
+    // EN: "15 August 1990", "August 15, 1990", "15th Aug 1990"
+    new RegExp("(?:\\b(?:the\\s+)?\\d{1,2}(?:st|nd|rd|th)?\\s+(?:of\\s+)?)?\\b(?:" + EN_MONTHS + ")(?:\\s+\\d{1,2}(?:st|nd|rd|th)?\\b)?(?:,?\\s*(?:" + ERA + "\\s*)?\\d{4}\\b)?", "gi"),
+    // ZH: "1990年8月15日", "8月15日", "公元1990年"
+    new RegExp("(?:" + ERA + "\\s*)?\\d{4}\\s*年(?:\\s*\\d{1,2}\\s*月)?(?:\\s*\\d{1,2}\\s*[日号])?|\\d{1,2}\\s*月\\s*\\d{1,2}\\s*[日号]", "g"),
+    // numeric: "15/8/2533", "1990-08-15", and an era with its year "พ.ศ. 2533"
+    /\d{1,2}\s*[/.-]\s*\d{1,2}\s*[/.-]\s*\d{2,4}|\b\d{4}-\d{2}-\d{2}\b/g,
+    new RegExp(ERA + "\\s*\\d{4}", "g"),
+  ];
+  /** every form a birth value can take in a date (a BE year also as CE and back) */
+  function birthForms(values) {
+    const out = new Set();
+    for (const v0 of values || []) {
+      const v = String(v0 || "").trim(); if (v.length < 2) continue;
+      out.add(v.toLowerCase());
+      if (/^\d{4}$/.test(v)) { const y = +v; for (const z of [y + 543, y - 543]) if (z > 1800 && z < 2800) out.add(String(z)); }
+    }
+    return [...out];
+  }
+  /**
+   * Text for paper with "include" off: every date phrase that holds a birth value is taken out whole, then the share card's
+   * scrub takes out the rest of what the person entered; a leftover era word or day number with no date is tidied away.
+   * include on: the text as it is (the full date). Pure; fromDom uses it for every printed text.
+   * @param {string} text @param {{birth?: string, names?: string[], ages?: string[], typed?: string[]}|null} personal
+   * @param {{include?: boolean, scrub?: Function}} [o]
+   */
+  function scrubText(text, personal, o) {
+    o = o || {};
+    let t = String(text || "");
+    if (o.include || !t) return t;
+    const per = personal || {};
+    const parts = String(per.birth || "").split(/\s+/).filter(Boolean);
+    const forms = birthForms(parts.filter(x => x.length >= 3 || /^\d{4}$/.test(x)));
+    let cut = false;
+    if (forms.length) {
+      for (const re of DATE_PHRASES) {
+        t = t.replace(re, m => (forms.some(f => m.toLowerCase().includes(f)) ? ((cut = true), " ") : m));
+      }
+    }
+    const values = [].concat(per.typed || [], per.names || [], per.ages || [], parts.filter(x => x.length >= 3));
+    const SP = share(), scrub = o.scrub || (SP && SP.scrub);
+    if (scrub) t = scrub(t, values, false);
+    if (cut || t !== String(text)) {
+      // a date shell left behind ("ที่ 15 พ.ศ.", "15 พ.ศ.", "年8月", "Born on Wednesday · 15"): never a broken date on paper
+      t = t.replace(new RegExp("(?:ที่\\s*)?(?:\\d{1,2}\\s*)?" + ERA + "(?!\\s*\\d)", "g"), " ")
+        .replace(/(?:^|(?<=[\s·(（]))(?:ที่\s*)?\d{1,2}(?=\s*(?:$|[·(（,，]|เวลา|\(ไม่))/g, " ")
+        .replace(/(?<!\d)年\s*\d{1,2}\s*月(?:\s*\d{1,2}\s*[日号])?|(?<!\d)月\s*\d{1,2}\s*[日号]/g, " ")
+        .replace(/\s*·\s*(?=$|[·(（])/g, " ").replace(/^\s*·\s*/, "")
+        .replace(/\(\s*\)|（\s*）/g, "").replace(/\s{2,}/g, " ").replace(/\s+([,，、.。:：)）])/g, "$1").trim();
+    }
+    return t;
+  }
+  /* ---------- the same heading twice (owner inbox 2026-11-21 entry 27 item 7) ----------
+     (1) A heading that repeats the heading just above it continues under that heading (its text is kept; only the repeated
+     heading line goes). (2) A tab's name becomes a part heading (horoscope: tab "ภาพรวม"), and the reading inside that tab
+     has its own group with the same title ("ภาพรวม" under "คำทำนายโดยละเอียด"): the paper showed "ภาพรวม" on page 1 and
+     again on page 2. A tab name (section marked tab: true) that a group inside the same part repeats is not printed; the
+     group's own heading stays, and the tab's text stays under the heading above it. Headings that are not tab names are
+     never dropped. Pure. */
+  const normH = s => String(s || "").replace(/\s+/g, " ").trim().toLowerCase();
+  function mergeHeads(sections) {
+    const list = (sections || []).map(s0 => Object.assign({}, s0, { blocks: (s0.blocks || []).slice() }));
+    for (let i = 0; i < list.length; i++) {
+      const s = list[i], h = normH(s.heading);
+      if (!s.tab || !h) continue;
+      for (let j = i + 1; j < list.length && !(list[j].level === 1 && list[j].tab); j++) {
+        if (normH(list[j].heading) === h) { s.heading = ""; break; }
+      }
+    }
+    const out = [];
+    let prev = null;
+    for (const s of list) {
+      const h = normH(s.heading);
+      if (!h && !s.blocks.length) continue;
+      if (h && prev && h === normH(prev.heading)) { prev.blocks = prev.blocks.concat(s.blocks); continue; }
+      if (!h && prev && s.tab) { prev.blocks = prev.blocks.concat(s.blocks); continue; }
+      out.push(s); prev = s;
+    }
+    return out;
+  }
+
+  /* ---------- the short receipt (80 mm; owner inbox 2026-11-21 entry 27, "80 mm palm") ----------
+     The full reading on an 80 mm roll was 1.7-3 m long. The receipt keeps: the figure (face / palm marks), a short summary,
+     three key lines (the first sentence of the next three groups), the plan (what to do) and the belief notice (the footer's
+     disclaimer line, plus one line saying the full report prints on A4). Nothing is written for it: every sentence is the
+     reading's own, cut at a sentence end. LQPrint.print({ size: "80mm", full: true }) still prints the whole reading. Pure. */
+  const RW = {
+    th: { summary: "สรุป", key: "จุดสำคัญ 3 ข้อ", plan: "แนวทาง", more: "ฉบับย่อ · ฉบับเต็มพิมพ์ได้บนกระดาษ A4" },
+    en: { summary: "Summary", key: "3 key points", plan: "What to do", more: "Short version · the full report prints on A4 paper" },
+    zh: { summary: "摘要", key: "三个要点", plan: "建议", more: "简版 · 完整报告可用 A4 纸打印" },
+  };
+  const PLAN_RE = /แผน|แนวทาง|ควรทำ|สิ่งที่ทำได้|คำแนะนำ|เสริมดวง|\bplan\b|what to do|advice|guidance|next step|建议|计划|行动|宜/i;
+  const CAUTION_RE = /ระวัง|mindful|careful|留意|注意/i;
+  const SUM_RE = /สรุป|summary|in short|摘要|总结|概要|简述/i;
+  const LIMIT = { th: { sum: 320, key: 130, plan: 150 }, en: { sum: 360, key: 150, plan: 170 }, zh: { sum: 120, key: 50, plan: 60 } };
+  /** the start of a text, cut at a sentence end (or a word end) at most n characters in */
+  function lead(s, n, lang) {
+    s = String(s || "").replace(/\s+/g, " ").trim();
+    if (s.length <= n) return s;
+    const head = s.slice(0, n);
+    const ends = lang === "zh" ? /[。！？；]/g : lang === "en" ? /[.!?;](?=\s)/g : /\s{1,}(?=\S)/g;
+    let at = -1, m; while ((m = ends.exec(head))) at = m.index + (lang === "th" ? 0 : 1);
+    if (at > n * 0.4) return head.slice(0, at).trim();
+    const sp = head.lastIndexOf(" ");
+    return (sp > n * 0.5 ? head.slice(0, sp) : head).replace(/[\s,，、:：;；]+$/, "") + "…";
+  }
+  const firstText = (blocks, kind) => {
+    for (const b of blocks || []) {
+      if (b.t === "p" && b.text && !(kind === "plain" && b.caution)) return b.text;
+      if (b.t === "list") { const it = (b.items || []).find(x => x && (x.text || x.label)); if (it) return [it.label, it.text].filter(Boolean).join(" "); }
+    }
+    return "";
+  };
+  /** @param {any} model @returns {any} the short receipt model (same shape; render() prints it) */
+  function receipt(model) {
+    model = model || {};
+    if (model.crisis) return { crisis: true };
+    const lang = langOf(model.lang), w = RW[lang], lim = LIMIT[lang];
+    const secs = (model.sections || []).filter(s => s && (s.blocks || []).length);
+    const out = [];
+    // the figure (face / palm marks), as on the full report
+    for (const s of secs) { const f = s.blocks.find(b => b.t === "photofig"); if (f) { out.push({ level: 2, heading: "", blocks: [f] }); break; } }
+    const plain = secs.filter(s => !CAUTION_RE.test(s.heading || "") && firstText(s.blocks, "plain"));
+    const planSec = secs.find(s => PLAN_RE.test(s.heading || "") && !CAUTION_RE.test(s.heading || ""));
+    let rest = plain.filter(s => s !== planSec);
+    // the reading's own short summary when it has one ("สรุปสั้น"); the key lines are the groups that follow it
+    const named = rest.findIndex(s => SUM_RE.test(s.heading || ""));
+    if (named > 0) rest = rest.slice(named);
+    const sum = rest[0];
+    if (sum) out.push({ level: 2, heading: sum.heading || w.summary, blocks: [{ t: "p", text: lead(firstText(sum.blocks, "plain"), lim.sum, lang) }] });
+    const seen = new Set([normH(sum && sum.heading)]);
+    const keys = [];
+    for (const s of rest.slice(1)) {
+      if (keys.length >= 3) break;
+      const h = normH(s.heading); if (!h || seen.has(h)) continue;
+      seen.add(h);
+      keys.push({ label: s.heading, text: lead(firstText(s.blocks, "plain"), lim.key, lang) });
+    }
+    if (keys.length) out.push({ level: 2, heading: w.key, blocks: [{ t: "list", items: keys }] });
+    if (planSec) {
+      const blocks = [];
+      const l = planSec.blocks.find(b => b.t === "list");
+      if (l) blocks.push({ t: "list", ordered: l.ordered, items: (l.items || []).slice(0, 3).map(it => Object.assign({}, it, { text: lead(it.text, lim.plan, lang) })) });
+      else { const t = firstText(planSec.blocks, "plain"); if (t) blocks.push({ t: "p", text: lead(t, lim.plan, lang) }); }
+      const adv = planSec.blocks.find(b => b.t === "advice"); if (adv) blocks.push(adv);
+      if (blocks.length) out.push({ level: 2, heading: planSec.heading || w.plan, blocks });
+    }
+    out.push({ level: 3, heading: "", blocks: [{ t: "p", text: w.more }] });
+    return Object.assign({}, model, { sections: out, short: true });
+  }
+
+  const api = { W, RW, PAGE_NO, SIZES, FONT, ICON_PATH, LEGEND, LW, legendOf, render, pageCSS, langOf, scrubText, mergeHeads, receipt, CSS_FILE: "fortune-print.css" };
 
   /* ================================ browser ================================ */
   if (typeof document === "undefined" || (NODE && !root.document)) {
@@ -327,8 +491,8 @@
     o = o || {};
     const SP = share(), lang = langOf(o.lang || String(doc.documentElement.lang || "th").slice(0, 2));
     const per = o.personal || { names: [], birth: "", ages: [], typed: [] };
-    const values = [].concat(per.typed || [], per.names || [], per.ages || [], String(per.birth || "").split(/\s+/).filter(x => x.length >= 3));
-    const clean = o.include || !SP || !SP.scrub ? (s => s) : (s => (s ? SP.scrub(s, values, false) : s));
+    // include off: whole date phrases holding birth data go first, then the share card's scrub (entry 27 item 5)
+    const clean = o.include || !SP || !SP.scrub ? (s => s) : (s => (s ? scrubText(s, per, { include: false, scrub: SP.scrub }) : s));
     const ctx = { lang, photo: o.photo || "", clean, figure: o.figure || null, figDone: false, capEl: null };
     const line = SP ? txt(SP.LINE[lang]) : "";
     const sections = [];
@@ -415,7 +579,7 @@
       if (/^H[1-6]$/.test(tag)) { const h = ctx.clean(txt(e.textContent)); if (h) start(+tag[1] <= 2 ? 1 : tag === "H3" ? 2 : 3, h); return; }
       if (e.getAttribute("role") === "tabpanel") {
         const lb = e.getAttribute("aria-labelledby"), t = lb ? doc.getElementById(lb) : null, h = t ? ctx.clean(txt(t.textContent)) : "";
-        if (h) start(1, h);
+        if (h) { start(1, h); cur.tab = true; }
       }
       if (e.classList.contains("lq-advice")) { advice(e); return; }
       if (e.classList.contains("lq-sw")) { add({ t: "p", text: "", sw: swOf({ querySelectorAll: () => [e] }) }); return; }
@@ -454,7 +618,7 @@
     };
     const roots = Array.isArray(rootEl) ? rootEl : [rootEl];
     for (const r of roots) if (r) for (const n of r.childNodes) walk(n);
-    const out = sections.filter(s => s.blocks.length || s.heading);
+    const out = mergeHeads(sections.filter(s => s.blocks.length || s.heading));
     return {
       page: o.page || (SP && SP.page) || "", lang,
       title: SP ? SP.pageName(o.page || SP.page, lang) : "LENSIQ",
@@ -553,7 +717,8 @@
     const photoOn = o.photo != null ? !!o.photo : SP.photoChecked ? SP.photoChecked(r) : false;
     const fig = typeof prov === "function" ? () => { try { return prov({ photo: photoOn, width: size === "80mm" ? 900 : 1800, size }); } catch (e) { return null; } } : null;
     const model = fromDom(src, { lang: SP.lang(), page: SP.page, photo: P.photo || "", include, personal: SP.personal ? SP.personal() : null, link: SP.link ? SP.link() : "", figure: fig });
-    return mount(model, { size, paid: false });
+    // 80 mm roll: the short receipt unless the whole reading is asked for ({ full: true })
+    return mount(size === "80mm" && !o.full ? receipt(model) : model, { size, paid: false });
   };
   api.print = function (o) {
     o = o || {};

@@ -391,6 +391,9 @@
       const v = e.tagName === "SELECT" ? (e.selectedOptions && e.selectedOptions[0] ? e.selectedOptions[0].textContent.trim() : "") : String(e.value || "").trim();
       const raw = String(e.value || "").trim();
       if (!v && !raw) continue;
+      // a select left on its empty first option ("เดือน", "วัน") holds nothing the person entered: its label is not personal
+      // data (it was taken out of every printed text, so "ดวงเดือนนี้" printed as "ดวง นี้")
+      if (e.tagName === "SELECT" && !raw) continue;
       const partner = /^(hsP|rpB)/.test(id);
       if (/(Name|Nick)$/i.test(id) && !/Lead/.test(id)) { (partner ? out.typed : out.names).push(raw); continue; }
       if (/Age$/i.test(id)) { out.ages.push(raw); continue; }
@@ -532,7 +535,7 @@
     }
     const pv = doc.createElement("div"); pv.id = "lqPrint"; pv.setAttribute("lang", lg === "zh" ? "zh-Hans" : lg);
     const head = `<div class="lq-pr-head"><span>LENSIQ · ${escH(pageName(page, lg))}</span><span>${escH(dateText(new Date(), lg))}</span></div><div class="lq-pr-line">${escH(LINE[lg])}</div>`;
-    pv.innerHTML = '<table class="lq-pr-t"><thead><tr><td>' + head + '</td></tr></thead><tfoot><tr><td><div class="lq-pr-foot">' + escH(L[lg].made) + " " + escH(linkOf()) +
+    pv.innerHTML = '<table class="lq-pr-t"><thead><tr><td>' + head + '</td></tr></thead><tfoot><tr><td><div class="lq-pr-foot">' + escH(L[lg].made) + " LENSIQ · " + escH(dateText(new Date(), lg)) + // brand and date, no web address (entry 27 item 6)
       '</div></td></tr></tfoot><tbody><tr><td class="lq-pr-body"></td></tr></tbody></table>';
     pv.querySelector(".lq-pr-body").appendChild(body);
     doc.body.appendChild(pv);
