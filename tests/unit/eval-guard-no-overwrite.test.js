@@ -203,3 +203,45 @@ test("B1: the same shape with a DIFFERENT hash (no marked twin) is a field copy 
     assert.throws(() => G.lock("p1", ["relock1/y.json=-"], s.opts), /tests\/e2e\/x\.e2e\.mjs[\s\S]*missing/i);
   } finally { s.done(); }
 });
+
+// Round 2 (Fable "stricter: no"): the B1 excuses must never let a deleted or changed field copy through.
+test("R2a: a field copy at a repo-looking path deleted from the field is refused even though the repo has a file there with OTHER bytes", () => {
+  const s = sb({ repo: { "tools/s2.mjs": B }, locks: { "p1.sha256": `${STAMP}${sha(A)}  tools/s2.mjs\n` },
+    field: { "p1/locked.sha256": `${STAMP}${sha(A)}  tools/s2.mjs\n`, "p1/relock1/y.json": D } });
+  try {
+    assert.throws(() => G.lock("p1", ["relock1/y.json=-"], s.opts), /tools\/s2\.mjs[\s\S]*missing/i);
+  } finally { s.done(); }
+});
+
+test("R2a: the same with the line only in the field record", () => {
+  const s = sb({ repo: { "tools/s2.mjs": B }, field: { "p1/locked.sha256": `${STAMP}${sha(A)}  tools/s2.mjs\n`, "p1/relock1/y.json": D } });
+  try {
+    assert.throws(() => G.lock("p1", ["relock1/y.json=-"], s.opts), /tools\/s2\.mjs[\s\S]*missing/i);
+  } finally { s.done(); }
+});
+
+test("R2b: an unmarked field line with a '# repo file' twin in the repo ledger, whose field copy is deleted and has no other copy, is refused", () => {
+  const s = sb({ repo: { "tests/e2e/other.mjs": D }, locks: { "p1.sha256": `${STAMP}${sha(A)}  tests/e2e/x.mjs  # repo file\n` },
+    field: { "p1/locked.sha256": `${STAMP}${sha(A)}  tests/e2e/x.mjs\n`, "p1/relock1/y.json": D } });
+  try {
+    assert.throws(() => G.lock("p1", ["relock1/y.json=-"], s.opts), /tests\/e2e\/x\.mjs[\s\S]*missing/i);
+  } finally { s.done(); }
+});
+
+test("R2c: a field-record line marked '# repo file' still pins its field copy: changed in place and re-locked is refused", () => {
+  const s = sb({ repo: { "tools/s2.mjs": B }, field: { "p1/locked.sha256": `${STAMP}${sha(A)}  tools/s2.mjs  # repo file\n`, "p1/tools/s2.mjs": B } });
+  try {
+    assert.throws(() => G.lock("p1", ["tools/s2.mjs"], s.opts), /tools\/s2\.mjs[\s\S]*in place/i);
+  } finally { s.done(); }
+});
+
+test("R2 lift: adding a repo file at the missing field path (faceread-90 tests/report-late.e2e.mjs shape) does not lift the refusal", () => {
+  const repoLock = `${STAMP}${sha(A)}  tests/report-late.e2e.mjs\n${sha(A)}  tests/e2e/report-late.e2e.mjs  # repo file (field: ~/LENSIQ-field/evals/p1/tests/report-late.e2e.mjs)\n` +
+    `${STAMP}${sha(A)}  report-late.e2e.mjs\n${sha(A)}  tests/e2e/report-late.e2e.mjs  # repo file\n`;
+  const fieldRec = `${STAMP}${sha(A)}  tests/report-late.e2e.mjs\n${STAMP}${sha(A)}  report-late.e2e.mjs\n`;
+  const s = sb({ repo: { "tests/e2e/report-late.e2e.mjs": A, "tests/report-late.e2e.mjs": B }, locks: { "p1.sha256": repoLock },
+    field: { "p1/locked.sha256": fieldRec, "p1/report-late.e2e.mjs": A, "p1/relock1/x.mjs": D } });
+  try {
+    assert.throws(() => G.lock("p1", ["relock1/x.mjs=-"], s.opts), /tests\/report-late\.e2e\.mjs[\s\S]*missing/i);
+  } finally { s.done(); }
+});
