@@ -134,3 +134,26 @@ Test: `tests/e2e/fortune-print-photo.e2e.mjs` (old locked bytes sha256 `07689f4d
 - Re-lock `fortune-print` relock1 (test faults after the merge, locked before the re-run; reviewer to confirm): R4 page-number
   filter only drops the page-number line (stricter; numbers ZH pairs like "24/42" were skipped); colour test tarot seed 12 -> 7
   (equal; the new wording gives no advice icon on seed 12). Notes: `~/LENSIQ-field/evals/fortune-print/relock1-NOTE.txt`.
+
+## 2026-12-03: owner inbox entry 27 items 5-7 (merged with main f83c41c7 first)
+
+Locked first: phase `fortune-print` relock2 (`~/LENSIQ-field/evals/fortune-print/relock2/`, NOTE.txt; new tests only, nothing
+replaced): `tests/unit/fortune-print-entry27.test.js` (E5-E7b) and `tests/e2e/fortune-print-entry27.e2e.mjs` (Q5-Q7b).
+
+- **Item 5, birth date.** With "ใส่ชื่อและข้อมูลที่กรอก" off, the share card's scrub took out the month name and the year one by
+  one, so the date printed broken ("เกิดวันพุธที่ 15 พ.ศ. (ไม่ระบุเวลา)"). `LQPrint.scrubText()` now takes out a whole date phrase
+  (TH / EN / ZH, numeric, era + year) when it holds a birth value, then runs the card's scrub, then tidies any leftover era word,
+  day number or 年 / 月 / 日 shell. Off: no part of the date ("เกิดวันพุธ (ไม่ระบุเวลา)"); on: the full date, unchanged. Dates
+  that are not birth data (planner ranges, today) stay.
+- **Item 6, footer.** No web address on paper (the sample showed `http://127.0.0.1:…`): the footer prints the disclaimer line and
+  "สร้างจาก LENSIQ · <date>" only, in the report and in the fallback print view. The share card keeps its link (not paper).
+- **Item 7, repeated heading.** A heading equal to the one right above it is printed once; a tab name (horoscope "ภาพรวม") that a
+  group inside the same tab repeats ("ภาพรวม" of the detailed reading) is not printed. Every heading the locked R2 check reads
+  from the screen is still on paper.
+- **80 mm receipt.** `LQPrint.print({ size: "80mm" })` now prints a short receipt (`LQPrint.receipt(model)`): the face / palm
+  figure (photo OFF by default, so the neutral drawing), the reading's own short summary ("สรุปสั้น"), three key lines (first
+  sentence of the next three groups), the plan ("แผนปรับดวง 3 ข้อ", at most three steps, its colour / icon advice), the line
+  "ฉบับย่อ · ฉบับเต็มพิมพ์ได้บนกระดาษ A4" and the disclaimer footer. `{ full: true }` prints the whole reading as before.
+- **A4 2-3 page default ("ฉบับย่อ"): not built in this round** (hours first, entry 27). It changes what the locked print checks
+  read by default (print-report R2 "every heading on paper", fortune-print-photo P1 "every visible text on paper", share-print S5),
+  so it needs a reviewed re-lock of three e2e kits plus their e2e runs; estimate in the round report.
