@@ -183,3 +183,23 @@ test("B1: a field copy at a repo-looking path that EXISTS in the phase folder is
     assert.throws(() => G.lock("p1", ["tools/s2.mjs"], s.opts), /tools\/s2\.mjs[\s\S]*in place/i);
   } finally { s.done(); }
 });
+
+test("B1: a field-record line whose path and hash the repo ledger marks '# repo file' (pending or retired repo file) is a repo line, not a field copy", () => {
+  // like beauty-look tests/e2e/style.e2e.mjs (pending) and fortune-honest tests/e2e/crisis-flow-lib.mjs (retired)
+  const repoLock = `${STAMP}${sha(A)}  x.e2e.v1.mjs\n${sha(A)}  tests/e2e/x.e2e.mjs  # repo file\n# pending tests/e2e/x.e2e.mjs branch: b1 reason: locked before code\n`;
+  const fieldRec = `${STAMP}${sha(A)}  x.e2e.v1.mjs\n${sha(A)}  tests/e2e/x.e2e.mjs\n`;
+  const s = sb({ repo: { "tests/e2e/other.mjs": D }, locks: { "p1.sha256": repoLock }, field: { "p1/locked.sha256": fieldRec, "p1/x.e2e.v1.mjs": A, "p1/relock1/y.json": D } });
+  try {
+    G.lock("p1", ["relock1/y.json=-"], s.opts);
+    assert.match(s.snap("p1")[1], new RegExp(`^${sha(D)} {2}relock1/y\\.json$`, "m"));
+  } finally { s.done(); }
+});
+
+test("B1: the same shape with a DIFFERENT hash (no marked twin) is a field copy and still refuses when missing", () => {
+  const repoLock = `${STAMP}${sha(B)}  tests/e2e/x.e2e.mjs  # repo file\n`;
+  const fieldRec = `${STAMP}${sha(A)}  tests/e2e/x.e2e.mjs\n`;
+  const s = sb({ repo: { "tests/e2e/other.mjs": D }, locks: { "p1.sha256": repoLock }, field: { "p1/locked.sha256": fieldRec, "p1/relock1/y.json": D } });
+  try {
+    assert.throws(() => G.lock("p1", ["relock1/y.json=-"], s.opts), /tests\/e2e\/x\.e2e\.mjs[\s\S]*missing/i);
+  } finally { s.done(); }
+});
