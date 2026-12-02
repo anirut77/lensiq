@@ -99,6 +99,11 @@
       zh: "本时段月支：{br} · 对照你的生肖：{rel}" },
     factSunSign: { status: "draft", th: "ดวงอาทิตย์จรอยู่ราศี{sign} · เรือนที่ {house} นับจากราศีอาทิตย์ของคุณ", en: "The Sun is in {sign} this period · house {house} from your Sun sign",
       zh: "本时段太阳在{sign} · 从你的太阳星座起算第{house}宫" },
+    secOverview: { status: "draft", th: "ภาพรวมช่วงนี้", en: "This period at a glance", zh: "本时段概况" },
+    closing: { status: "draft", th: "ทั้งหมดนี้เป็นแนวโน้มตามความเชื่อ ใช้เป็นข้อคิดประกอบ ส่วนสิ่งที่คุณเลือกทำเองสำคัญกว่าเสมอ",
+      en: "These are tendencies in traditional belief, offered as food for thought; what you choose to do matters more.",
+      zh: "这些只是传统说法里的倾向，可以作为参考；真正重要的，始终是你自己选择怎么做、怎么坚持。" },
+    secAdvice: { status: "draft", th: "สิ่งที่ทำได้", en: "What you can do", zh: "可以做的事" },
     factStars: { status: "draft", th: "ดาวประจำปี {y} · ดาวประจำเดือน {m}", en: "Year star {y} · month star {m}", zh: "年飞星{y} · 月飞星{m}" },
   };
   var EL = { wood: { th: "ไม้", en: "wood", zh: "木" }, fire: { th: "ไฟ", en: "fire", zh: "火" }, earth: { th: "ดิน", en: "earth", zh: "土" },
@@ -168,18 +173,66 @@
     return out && ok(out) ? out : "";
   }
 
+  /* period phrase tables (all DRAFT; docs/fortune/PERIOD-RULES-EXPERT.md) live with their page engines to keep this frame
+     light on every fortune page (speed budget): zodiac.js ZD.PERIOD_KB, astro.js AS.PERIOD_KB. The period facts carry their entry
+     (facts.periodKB = { table, key, entry }). */
+
   var S0 = function (FA, t) { return FA.safety.sentences(String(t || "")); };
   /** compose the period reading on the device. factsFn(rng) gives the period facts; opts: { lang, topic, domain, press } */
+  /* period guards (Fable review 2026-11-24): a month / sign / day block holds no day wording, no quarter and (except feng shui,
+     whose annual flying star is the method) no year doctrine; such sentences are left out of the borrowed composer text */
+  var G_DAY = /วันนี้|พรุ่งนี้|เมื่อวาน|วันที่\s*\d|วันดี|วันที่ดี|เป็นวัน|\btoday\b|\btomorrow\b|\btonight\b|good day|a day (?:to|for)|今天|今日|明天|明日|当天|好日子|这一天/i;
+  var G_QUARTER = /ไตรมาส|\bquarter(?:ly|s)?\b|季度/i;
+  var G_YEAR = { th: /ปีปกติ|ทั้งปี|ตลอดปี|ปีนี้|กลางปี|ปีชง|ปีที่|ปีเป็น|ปีแห่ง/,
+    en: /\b(?:this|the|whole|ordinary|harm|clash|every|a|an|each|good|hard) year\b|\byear's\b|\byearly\b|\bannual\b|Tai Sui/i,
+    zh: /这一年|今年|全年|一年|本年|年中|年份|太岁|平常年|害年|冲年/ };
+  var reEsc = function (x) { return x.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"); };
+  /** the base reading's opener at the start of a Thai paragraph (fortune-ai.js OPENERS_BY_DOMAIN / OPENERS; {N} = the name) */
+  function stripThOpener(FA, dom, t) {
+    var B = FA._internal && FA._internal.banks; if (!B) return t;
+    var list = (B.OPENERS_BY_DOMAIN && B.OPENERS_BY_DOMAIN[dom] || []).concat(B.OPENERS || []);
+    for (var i = 0; i < list.length; i++) {
+      var re = new RegExp("^\\s*" + list[i].split(/\{[ND]\}/).map(reEsc).join(".{0,30}?") + "\\s*");
+      if (re.test(t)) return t.replace(re, "");
+    }
+    return t;
+  }
+  function guard(FA, t, lang, dom) {
+    var zh = lang === "zh", keep = S0(FA, t).filter(function (x) {
+      return !G_DAY.test(x) && !G_QUARTER.test(x) && (dom === "fengshui" || !G_YEAR[lang].test(x));
+    });
+    return keep.join(zh ? "" : " ").trim();
+  }
+  /** compose the period reading on the device. factsFn(rng) gives the period facts; opts: { lang, topic, domain, press }.
+   *  facts.periodKB = { table, key }: the block is written from the period phrase tables (PERIOD_KB) instead of the composer */
   function read(FA, factsFn, p, opts) {
     opts = opts || {};
     var lang = langOf(opts.lang), topic = opts.topic || "overall", dom = opts.domain || "fortune";
     var f0 = factsFn(FA.rng(0)), seed = periodSeed(FA, [dom, "period", topic, f0], p);
     if (opts.press) seed = FA.seedFor([seed, opts.press], "m", BASE_EPOCH);
     var facts = Object.assign({}, factsFn(FA.rng(seed)), { topic: topic }), yw = !!facts.periodYearWords, sm = !!facts.periodSunForMoon;
+    // the computed facts of the period, stated first (facts.periodLead: [{ key: PHRASES key, vars }]; vars.el = an element)
+    var lead = (facts.periodLead || []).map(function (x) {
+      var v = Object.assign({}, x.vars), L2 = langOf(lang); if (v.el) v.el = elName(v.el, lang);
+      if (v.br != null) v.br = BR[L2][v.br]; if (v.sign != null) v.sign = SIGN[L2][v.sign]; if (v.rel) v.rel = (REL[v.rel] || REL.neutral)[L2];
+      return clean(FA, phrase(x.key, lang, v));
+    }).filter(Boolean);
+    var K = facts.periodKB, E = K && K.entry;
+    if (E) {
+      var secs0 = [{ id: "overview", title: phrase("secOverview", lang), paragraphs: [clean(FA, E[lang].o)].filter(Boolean) },
+        { id: "advice", title: phrase("secAdvice", lang), paragraphs: [clean(FA, E[lang].a), clean(FA, phrase("closing",
+          lang))].filter(Boolean) }].filter(function (s) { return s.paragraphs.length; });
+      if (lead.length) secs0.unshift({ id: "period", title: "", paragraphs: lead });
+      return Promise.resolve({ source: "local", mode: "gentle", lang: lang, sections: secs0, plan: null, period: p.id, seed: seed });
+    }
     return Promise.resolve(FA.interpret(facts, { useAI: false, seed: seed, lang: lang, straight: false })).then(function (res) {
       res = res || {};
-      var secs = (res.sections || []).map(function (s) {
-        var paras = (s.paragraphs || []).map(function (x) { return clean(FA, localize(x, lang, yw, sm)); }).filter(function (x) { return x && x.length > 1; });
+      var secs = (res.sections || []).map(function (s, si) {
+        var paras = (s.paragraphs || []).map(function (x, pi) {
+          var t = localize(x, lang, yw, sm);
+          if (lang === "th" && si === 0 && pi === 0) t = stripThOpener(FA, dom, t);
+          return clean(FA, guard(FA, t, lang, dom));
+        }).filter(function (x) { return x && x.length > 1; });
         return Object.assign({}, s, { title: clean(FA, localize(s.title, lang, yw, sm)) || s.title, paragraphs: paras });
       }).filter(function (s) { return s.paragraphs.length; });
       // coordinator note 3: in EN / ZH the composer opens with the base reading's chart introduction ("Your birth date sets out a
@@ -188,15 +241,9 @@
         var first = S0(FA, secs[0].paragraphs[0]);
         if (first.length > 1) secs[0] = Object.assign({}, secs[0], { paragraphs: [first.slice(1).join(lang === "zh" ? "" : " ")].concat(secs[0].paragraphs.slice(1)) });
       }
-      // the computed facts of the period, stated first (facts.periodLead: [{ key: PHRASES key, vars }]; vars.el = an element)
-      var lead = (facts.periodLead || []).map(function (x) {
-        var v = Object.assign({}, x.vars), L2 = langOf(lang); if (v.el) v.el = elName(v.el, lang);
-        if (v.br != null) v.br = BR[L2][v.br]; if (v.sign != null) v.sign = SIGN[L2][v.sign]; if (v.rel) v.rel = (REL[v.rel] || REL.neutral)[L2];
-        return clean(FA, phrase(x.key, lang, v));
-      }).filter(Boolean);
       if (lead.length) secs.unshift({ id: "period", title: "", paragraphs: lead });
-      return Object.assign({}, res, { sections: secs, plan: null, reminder: res.reminder ? clean(FA, localize(res.reminder, lang, yw, sm)) : res.reminder,
-        summary: res.summary ? JSON.parse(localize(JSON.stringify(res.summary), lang, yw, sm)) : res.summary, period: p.id, seed: seed });
+      var rem = res.reminder ? clean(FA, guard(FA, localize(res.reminder, lang, yw, sm), lang, dom)) : res.reminder;
+      return Object.assign({}, res, { sections: secs, plan: null, reminder: rem, summary: null, period: p.id, seed: seed });
     });
   }
 
@@ -212,7 +259,8 @@
       ((opts.facts || []).length ? '<ul class="lq-period-facts">' + opts.facts.map(function (f) { return "<li>" + esc(f) + "</li>"; }).join("") + "</ul>" : "") +
       (!opts.calm && (opts.advice || []).length ? '<ul class="lq-period-advice" data-lq-remedy>' + opts.advice.map(function (f) { return "<li>" + esc(f) + "</li>"; }).join("") + "</ul>" : "") +
       (opts.noBody ? "" : '<div class="lq-period-body" id="' + id + '-body" aria-live="polite"></div>') +
-      '<p class="lq-period-method">' + esc((opts.method ? phrase(opts.method, L) + " " : "") + phrase("solarMonth", L) + " · " + phrase("belief", L)) + "</p></section>";
+      '<p class="lq-period-method">' + esc((opts.method ? phrase(opts.method, L) + " " : "") + (opts.period && opts.period.kind === "solar-month" ? phrase("solarMonth",
+        L) + " · " : "") + phrase("belief", L)) + "</p></section>";
   }
   var CSS = ".lq-period{margin:18px 0 8px;padding:14px 14px 10px;border:1px solid #c9c2f5;border-left:5px solid #674ff2;border-radius:12px;background:#f7f5ff}" +
     ".lq-period h3{margin:0 0 6px;font-size:1.05em}.lq-period-pill{display:inline-block;padding:2px 10px;border-radius:999px;background:#674ff2;color:#fff;font-size:.9em}" +
@@ -261,9 +309,17 @@
     }
   } catch (e) { /* no DOM */ }
 
-  var api = { enabled: enabled, sunLon: sunLon, termMs: termMs, solarMonth: solarMonth, signPeriod: signPeriod, dayPeriod: dayPeriod, noMethodLines: noMethodLines,
+  /** luckycolor: the Thai day (UTC+7), its weekday and the day's colours for a goal, all from the same day (L = LQLucky) */
+  function luckyParts(L, ms, goal) { var p = dayPeriod(ms); return { period: p, weekday: p.weekday, rec: L.recommend(p.weekday, goal) }; }
+
+  var api = { enabled: enabled, sunLon: sunLon, termMs: termMs, solarMonth: solarMonth, signPeriod: signPeriod, dayPeriod: dayPeriod, luckyParts: luckyParts,
+    noMethodLines: noMethodLines,
     ictDate: ictDate, PHRASES: PHRASES, phrase: phrase, elName: elName,
     label: label, range: range, noMethod: noMethod, BASE_EPOCH: BASE_EPOCH, baseSeed: baseSeed, periodSeed: periodSeed, localize: localize, clean: clean,
     read: read, html: html, mount: mount, style: style };
+  // the phrase tables, for tests and the expert-pack export (Node only; pages read facts.periodKB.entry)
+  Object.defineProperty(api, "PERIOD_KB", { enumerable: true, get: function () {
+    try { return typeof require === "function" ? { zodiac: require("./zodiac.js").PERIOD_KB, astro: require("./astro.js").PERIOD_KB } : null; } catch (e) { return null; }
+  } });
   if (typeof module !== "undefined" && module.exports) module.exports = api; else root.LQPeriod = api;
 })(typeof window !== "undefined" ? window : globalThis);
