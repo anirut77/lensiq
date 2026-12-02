@@ -11,3 +11,12 @@ b770e0f6b64d6f0f03e3a4e517b92bae6c6b5661c4a4d6a60c793bdc88817435  tests/e2e/fort
 # locked 2026-11-24T07:15:17Z (tools/eval-guard.mjs lock, 1 file)
 5e7d43bd82c83215077d8d4359ddb9755a376133340c674b023706d584e9898c  p3/fortune-period-3.test.js
 5e7d43bd82c83215077d8d4359ddb9755a376133340c674b023706d584e9898c  tests/unit/fortune-period-3.test.js  # repo file (same commit as lock 2026-11-24T07:15:17Z; field: ~/LENSIQ-field/evals/fortune-period/p3/fortune-period-3.test.js)
+# locked 2026-12-02T23:01:37Z (tools/eval-guard.mjs lock, 4 files)
+17cd7d2da3502b90e3d8529888c5a528fa6ebdc1e0d91068fa38e82808075b0f  relock1/fortune-period.test.js
+61e2e50ccc8a8e74e4fee27af8e819d12b1603798cf78902d0a62a50a9b6f963  relock1/fortune-period-2.test.js
+e350b388a53d251d1bd3d6b169ee47807543bb052fd5ac22acfeaf3dde9ccb3c  relock1/fortune-period-4.test.js
+a78720a09c9668198f168720acad8df33b263f54832d91116113fee7e279bb48  relock1/fortune-period.e2e.mjs
+17cd7d2da3502b90e3d8529888c5a528fa6ebdc1e0d91068fa38e82808075b0f  tests/unit/fortune-period.test.js  # repo file (same commit as lock 2026-12-02T23:01:37Z; field: ~/LENSIQ-field/evals/fortune-period/relock1/fortune-period.test.js)
+61e2e50ccc8a8e74e4fee27af8e819d12b1603798cf78902d0a62a50a9b6f963  tests/unit/fortune-period-2.test.js  # repo file (same commit as lock 2026-12-02T23:01:37Z; field: ~/LENSIQ-field/evals/fortune-period/relock1/fortune-period-2.test.js)
+e350b388a53d251d1bd3d6b169ee47807543bb052fd5ac22acfeaf3dde9ccb3c  tests/unit/fortune-period-4.test.js  # repo file (same commit as lock 2026-12-02T23:01:37Z; field: ~/LENSIQ-field/evals/fortune-period/relock1/fortune-period-4.test.js)
+a78720a09c9668198f168720acad8df33b263f54832d91116113fee7e279bb48  tests/e2e/fortune-period.e2e.mjs  # repo file (same commit as lock 2026-12-02T23:01:37Z; field: ~/LENSIQ-field/evals/fortune-period/relock1/fortune-period.e2e.mjs)

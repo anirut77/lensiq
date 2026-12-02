@@ -370,3 +370,11 @@ late entry 2026-11-21 (owner): walk-fix-2 re-locks of 2026-11-16T00:17Z-2026-11-
 late entry 2026-11-21 (owner): crisis-net-hotfix-review field copies of review-harness.mjs locked 2026-11-16T10:20:55Z-15:45:09Z (fa38ada9, 9d66db4e, 36c45906, dd31b325, 5bfed428) were overwritten in place by later re-locks before the relockN/ rule; never committed to git, no source found; lost for good (decision 211 ก)
 late entry 2026-11-21 (owner): faceread-ios field copies locked 2026-11-15T02:44:23Z (tests/e2e/faceread-webkit.e2e.mjs 6de2af49, tests/e2e/synth-face-cam.js 18bb3865) were overwritten in place 32 s later for line wrapping only, before any commit; no source found; lost for good (decision 211 ก)
 late entry 2026-11-21 (owner): gist-fix field copy of tests/unit/fortune-gist.test.js locked 2026-11-17T05:40:08Z (f658c5e3) was overwritten in place 44 s later for line wrapping only, before any commit; no source found; lost for good (decision 211 ก)
+
+fortune-period relock1 (2026-12-03, branch fortune-period-fix, OWNER-INBOX-2026-11-21 entry 27 items 1-3 / entry 28, under the
+owner's entries 20 and 22 item 4; locked before the product commit): INVERSION of the "base reading stays the same" machinery line
+(tests/unit/fortune-period.test.js (iv), tests/unit/fortune-period-2.test.js (iv), tests/e2e/fortune-period.e2e.mjs check 2: the
+line must now be absent) plus STRICTER checks (no Chinese characters in the Thai body, facts in the method line, horoscope titled
+as the Chinese-element view) and the new tests/unit/fortune-period-4.test.js (reader's voice, school honesty, shorter method line,
+draft phrase tables). No threshold, hard-limit, crisis or determinism assertion relaxed. Field:
+~/LENSIQ-field/evals/fortune-period/relock1/ (NOTE.txt); earlier copies untouched.
