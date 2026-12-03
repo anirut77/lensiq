@@ -199,6 +199,41 @@ Late entries 2026-11-18 (owner decision 110 ก; additions only, each checked ag
 `fortune-no-demo.sha256` held the older hashes of both files, so the new line there supersedes the older entries in
 `crisis-v3.sha256` and `crisis-rules-1323.sha256` too. After: `eval-guard repo` 0 mismatches.
 
+## `lock` never overwrites or loses a field copy (inbox entry 31 item 2, 2026-12-03)
+
+Why: on 2026-11-23/24 faceread-90 and fortune-90 field copies were re-locked in place (`cp tools/x.mjs <phase>/` then
+`lock`), and one locked copy was moved away, although the relockN/ rule (incident 153) already forbade it. `lock` hashed
+whatever was on disk, so nothing stopped it. Since branch `eval-guard-no-overwrite`, `lock` refuses, writing nothing:
+
+- **N1 changed in place**: a file whose path the phase already recorded with a different LATEST hash: any unmarked line
+  of `evals-locks/<phase>.sha256` or of the field `locked.sha256`, and in the field `locked.sha256` also lines marked
+  `# repo file` (that record describes field files). The message names the next free folder in the style of the latest
+  one (`relock-3/` -> `relock-4/`, `relock2/` -> `relock3/`; `relock-223`-style decision folders are not counted). Put
+  the new version there and lock that path; restore lost bytes from git into `restored-<commit>/`.
+- **N3 missing**: any lock of a phase while a path on an unmarked line of either record is missing on disk. `# retired`
+  does not excuse a field copy: field copies are never moved or deleted. Lines marked `# repo file` name repo files and
+  are not looked for on disk.
+- **The only excuses for a missing path** (every unmarked line for that path must qualify, and its first folder must be
+  a folder at the repo root, e.g. `tests/`, `tools/`):
+  - (a) the repo file at that path exists now with exactly the recorded hash;
+  - (b) the same lock block of the same record has a twin: another unmarked, non-repo path with the same hash whose
+    file is on disk with that hash (the bytes are kept in the field under that name; eval-guard `locked.sha256` lines
+    7-8: `tests/unit/eval-guard.test.js` + `eval-guard.test.v2.js`);
+  - (c) legacy line (block stamped before `LEDGER_FROM` 2026-11-18T02:26:42Z, or unstamped) whose path and hash the
+    phase's repo ledger marks `# repo file` (old field records copied repo lines without the mark);
+  - (d) legacy line and the phase folder has no folder named like the path's first folder (old imported ledgers listed
+    repo files unmarked; no field copy ever sat under `<phase>/tests/`, e.g. tryon-mvp).
+  Since `LEDGER_FROM`, `lock` writes field lines only into the field record, so a newer unmarked line is a field copy;
+  (c) and (d) never apply to it. Repo bytes with a DIFFERENT hash never excuse anything. Known limit of (a): a deleted
+  field copy whose exact bytes are still the repo file is accepted (the bytes are not lost; restore them into the
+  field from the repo or git).
+- Same bytes at the same path, and new paths, lock as before. Nothing that was refused before is accepted now.
+
+Phases still refused by N3 on 2026-12-03 (read-only replay; restoring them is an owner decision): faceread-90
+(`tests/report-late.e2e.mjs`, moved 2026-11-23), attendance-face (4 model files under `models-dl/`), fortune-honest
+(3 legacy lines written with the phase name in the path), hall-detector (legacy glob line `images/*.jpg`), nutrition and
+nutrition__v2..v5 (legacy image lines, 141-349 each), palm__owner-photos (7 owner photos not on disk).
+
 ## Lock records reconciled 2026-11-18
 
 Merge of main 8a0f5c7d into eval-guard-repo (commit a7552075; conflicts in `fortune-honest.sha256` and `merit.sha256`
@@ -348,6 +383,19 @@ decision. Relock 9 accepts "no section" only on a page with no overall rule (ast
 everywhere else. The same relock makes the live-pack draft check use synthetic register copies (never vacuous) and adds: a rule with no text
 never ranks as live. Relock 10 locks the register with the reviewer's 11 wording fixes (REGISTER-REVIEW-1.md); every entry stays draft.
 
+`faceread-90` relock3 (2026-12-03, branch `rr-diagnose`, base main f83c41c7), test defect, product unchanged:
+`tests/e2e/report-refresh.e2e.mjs` (field: ~/LENSIQ-field/evals/faceread-90/relock3/, NOTE.txt). relock2 detected the "tell it
+another way" re-render, and "the earlier reading is gone", by the first 50 chars of the first paragraph, and after the nickname change
+required "Nok" in the TH reading. Both depend on the month-keyed wording seed (faceread.js:1206, fortune-ai.js:1295 periodKey "m"): the
+face opener has 2 options, so in 2026-12 TH / EN press 0 and 1 open alike (CI red on every branch from 2026-12-01), and the TH name is
+drawn per slot with p 0.55, so in 9 of the months 2027-01..10 TH never says "Nok". relock3: re-render = mutation + not busy + full
+paragraph list changed; every paragraph of the earlier reading that is no longer on screen (at least one) must be gone from the dialog
+(superset of relock2's check), also after the nickname change (added); the dialog holds "Nok" exactly when the screen does. The must-fix
+check (dialog holds the reading on screen, one button, source "local") is unchanged. Evidence: passes TH / EN / ZH today and with the
+browser date forced to the 15th of each month 2026-11..2027-10 (36 / 36); on the pre-fix product (de13c27f, parent of the fix ff176a9a)
+it fails TH / EN / ZH today and in every one of those months (39 / 39 fail; in 4 EN months the new "earlier reading gone" check is the
+one that catches it).
+
 ### Incident 2026-11-14 to 2026-11-18: 80 field copies overwritten in place across 17 phases (recorded 2026-11-21, owner decision 208 ก; entered by the owner's assistant on the owner's instruction, per Entry 2 of OWNER-INBOX-2026-11-21)
 
 late entry 2026-11-21 (owner): examlab-90 re-locks of 2026-11-18T16:31-16:33Z overwrote 5 field copies in place, before the relockN/ rule (7cb2630b, e6c08d8b, 2e5dcbf7, d533420c, b7de7edd); original bytes restored from git 4aac0db4, 117af2ac, c23b5c29; field: ~/LENSIQ-field/evals/examlab-90/restored-4aac0db4/exam-states.e2e.mjs, ~/LENSIQ-field/evals/examlab-90/restored-4aac0db4/exam-pages-webkit.e2e.mjs, ~/LENSIQ-field/evals/examlab-90/restored-4aac0db4/exam-widths.e2e.mjs, ~/LENSIQ-field/evals/examlab-90/restored-117af2ac/exam-states.e2e.mjs, ~/LENSIQ-field/evals/examlab-90/restored-c23b5c29/exam-pages-webkit.e2e.mjs
@@ -370,3 +418,8 @@ late entry 2026-11-21 (owner): walk-fix-2 re-locks of 2026-11-16T00:17Z-2026-11-
 late entry 2026-11-21 (owner): crisis-net-hotfix-review field copies of review-harness.mjs locked 2026-11-16T10:20:55Z-15:45:09Z (fa38ada9, 9d66db4e, 36c45906, dd31b325, 5bfed428) were overwritten in place by later re-locks before the relockN/ rule; never committed to git, no source found; lost for good (decision 211 ก)
 late entry 2026-11-21 (owner): faceread-ios field copies locked 2026-11-15T02:44:23Z (tests/e2e/faceread-webkit.e2e.mjs 6de2af49, tests/e2e/synth-face-cam.js 18bb3865) were overwritten in place 32 s later for line wrapping only, before any commit; no source found; lost for good (decision 211 ก)
 late entry 2026-11-21 (owner): gist-fix field copy of tests/unit/fortune-gist.test.js locked 2026-11-17T05:40:08Z (f658c5e3) was overwritten in place 44 s later for line wrapping only, before any commit; no source found; lost for good (decision 211 ก)
+
+### Incident 2026-11-23 to 2026-11-24: faceread-90 (7 paths) and fortune-90 v2 (1 path) overwritten in place after the relockN/ rule (recorded 2026-12-03; restores run by the owner's assistant under entry 37 after sha256 checks; see OWNER-INBOX-2026-11-21 entries 30-31, 36)
+
+late entry 2026-12-03 (owner): faceread-90 re-locks of 2026-11-23T15:59Z-2026-11-23T21:38Z overwrote 6 field copies in place and moved 1, after the relockN/ rule (ee1d8642, da6c6051, 0a38a627, 63c32dea, 0b09d666, 4269d9ca; tests/report-late.e2e.mjs f84be473 moved to the phase root); original bytes restored from git d4797ecc, d7f0066e, b73d624a, 60f6d641, e86f7865, 7e240818, f667c880; field: ~/LENSIQ-field/evals/faceread-90/restored-d4797ecc/faceread-consistency-eval.mjs, ~/LENSIQ-field/evals/faceread-90/restored-d7f0066e/faceread-consistency-eval.mjs, ~/LENSIQ-field/evals/faceread-90/restored-b73d624a/faceread-consistency-eval.mjs, ~/LENSIQ-field/evals/faceread-90/restored-60f6d641/faceread-calibrate-mp.mjs, ~/LENSIQ-field/evals/faceread-90/restored-e86f7865/faceread-calibrate-mp.mjs, ~/LENSIQ-field/evals/faceread-90/restored-7e240818/report-refresh.e2e.mjs, ~/LENSIQ-field/evals/faceread-90/restored-f667c880/report-late.e2e.mjs
+late entry 2026-12-03 (owner): fortune-90 v2 field copy v2/fortune-cut-check.mjs locked 2026-11-23T02:01:41Z (2cb6f1ae) was overwritten in place 11 s later, after the relockN/ rule, before any commit; no git blob; original bytes rebuilt from git faca24d9 by reversing the one logged sed (sha256 checked equal); field: ~/LENSIQ-field/evals/fortune-90/restored-faca24d9/fortune-cut-check.mjs

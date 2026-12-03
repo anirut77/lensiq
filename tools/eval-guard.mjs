@@ -22,7 +22,10 @@
 //                                                        line per field file whose repo copy is found (from its path or name, or given as
 //                                                        <file>=<repo path>; <file>=- records "# field only <file>"); refuses when the
 //                                                        repo copy differs; appends the same repo line to other lock files that still
-//                                                        hold an older hash for that path. Prints the git command to commit
+//                                                        hold an older hash for that path. Prints the git command to commit.
+//                                                        Refuses (writing nothing) a file whose path the phase already recorded
+//                                                        with a different latest hash (changed in place: use the next relockN/),
+//                                                        and any lock while a recorded field path of the phase is missing on disk
 // <phase> = the folder under ~/LENSIQ-field/evals, lowercase; nested folders as a__b (evals/nutrition/v5 -> nutrition__v5).
 // <files> = absolute, or relative to ~/LENSIQ-field/evals/<phase>/. Lock lines: only "^<sha256><space>..." lines count.
 // Docs: docs/EVAL-LOCKS.md.
@@ -468,6 +471,106 @@ export function assertLocked(phase, files, opts = {}) {
 }
 
 /**
+ * Field overwrite rule (inbox entry 31 item 2, after the 2026-11-23/24 in-place re-locks of faceread-90 and fortune-90).
+ * Records: evals-locks/<phase>.sha256 and the field locked.sha256.
+ *   N1 a file to lock must equal the LATEST hash recorded for its path in each record: unmarked lines of both records and,
+ *      in the field record, lines marked "# repo file" too (the field record describes field files). Otherwise it was
+ *      changed in place and the re-lock belongs in a new relockN/.
+ *   N3 every path on an unmarked line of either record must exist on disk ("# retired" does not excuse a field copy).
+ *      A missing path is excused only when EVERY unmarked line for it is a repo line: its path looks like a repo path
+ *      (first folder is a repo root folder) and
+ *      (a) the repo file at that path exists now with exactly that hash, or
+ *      (b) the same lock block of the same record has a twin: another unmarked, non-repo path with the same hash whose
+ *          file is on disk with that hash (the bytes are kept in the field under that name; eval-guard locked.sha256
+ *          lines 7-8: tests/unit/eval-guard.test.js + eval-guard.test.v2.js), or
+ *      (c) the line is legacy (its block is stamped before LEDGER_FROM, or not stamped) and the phase's repo ledger has a
+ *          "# repo file" line with the same path and hash (old field records copied repo lines without the mark).
+ *      (d) the line is legacy and the phase folder has no folder named like the path's first folder at all (old
+ *          imported ledgers listed repo files unmarked, e.g. tryon-mvp tests/e2e/tryon.e2e.mjs; no field copy ever sat
+ *          under <phase>/tests/).
+ *      Since LEDGER_FROM, lock writes field lines only into the field record, so a newer unmarked line is a field copy and
+ *      (c) / (d) never apply to it.
+ * Returns the problems; empty = allowed. Reads only.
+ * @param {string} phase @param {string} dirReal @param {{rel: string, sha256: string}[]} items @param {string} repoLock
+ * @param {Set<string>} dirs @param {string} repo
+ */
+export function fieldOverwriteProblems(phase, dirReal, items, repoLock, dirs, repo) {
+  /** @typedef {{path: string, hash: string, marked: boolean, block: number, legacy: boolean, where: string}} Line */
+  /** @type {{name: string, field: boolean, lines: Line[]}[]} */ const records = [];
+  /** @param {string} file @param {string} name @param {boolean} field */
+  const read = (file, name, field) => {
+    if (!existsSync(file)) return;
+    const text = readFileSync(file, "utf8");
+    /** @type {number[]} */ const block = [];
+    /** @type {string[]} */ const stamp = [];
+    let n = 0, cur = "";
+    text.split(/\r?\n/).forEach((l, i) => { const m = l.match(LOCKED_RE); if (m) { n++; cur = m[1]; } block[i + 1] = n; stamp[i + 1] = cur; });
+    /** @type {Line[]} */ const lines = [];
+    for (const e of lockEvents(text)) {
+      if (e.kind !== "hash" || isAbsolute(e.path) || e.path.startsWith("~") || e.path.split("/").includes("..")) continue;
+      lines.push({ path: e.path, hash: /** @type {string} */ (e.hash), marked: e.marked, block: block[e.line], legacy: stamp[e.line] < LEDGER_FROM,
+        where: `${name} line ${e.line}` });
+    }
+    records.push({ name, field, lines });
+  };
+  read(repoLock, `evals-locks/${phase}.sha256`, false);
+  read(join(dirReal, "locked.sha256"), fieldRef(phase, "locked.sha256"), true);
+  /** @type {Map<string, string>} */ const diskHash = new Map();
+  /** @param {string} p */
+  const onDisk = p => {
+    if (!diskHash.has(p)) {
+      const abs = join(dirReal, ...p.split("/"));
+      diskHash.set(p, existsSync(abs) && statSync(abs).isFile() ? sha256(readFileSync(abs)) : existsSync(abs) ? "dir" : "");
+    }
+    return /** @type {string} */ (diskHash.get(p));
+  };
+  // "<hash>\0<path>" of the "# repo file" lines of the phase's repo ledger
+  const repoMarked = new Set((records.find(r => !r.field)?.lines || []).filter(l => l.marked).map(l => `${l.hash}\0${l.path}`));
+  /** @param {string} p */
+  const repoFileHash = p => {
+    const abs = join(repo, ...p.split("/"));
+    return existsSync(abs) && statSync(abs).isFile() ? sha256(readFileSync(abs)) : "";
+  };
+  /** an unmarked repo-looking line that is a repo line, not a field copy (see N3 above) @param {{lines: Line[]}} r @param {Line} l */
+  const repoLine = (r, l) => isRepoPath({ path: l.path, marked: false }, dirs) && (
+    repoFileHash(l.path) === l.hash ||
+    r.lines.some(x => x !== l && x.block === l.block && x.hash === l.hash && x.path !== l.path && !x.marked &&
+      !isRepoPath({ path: x.path, marked: false }, dirs) && onDisk(x.path) === l.hash) ||
+    (l.legacy && repoMarked.has(`${l.hash}\0${l.path}`)) ||
+    (l.legacy && !existsSync(join(dirReal, l.path.split("/")[0]))));
+  /** @type {string[]} */ const problems = [];
+  let last = 0, hyphen = false;
+  try {
+    for (const d of readdirSync(dirReal, { withFileTypes: true })) {
+      const m = d.isDirectory() && d.name.match(/^relock(-?)(\d+)$/);
+      // relock-223 style names carry a decision number, not a count
+      if (m && Number(m[2]) < 100 && Number(m[2]) >= last) { last = Number(m[2]); hyphen = m[1] === "-"; }
+    }
+  } catch { /* the phase folder was checked by resolveFiles */ }
+  const nextDir = `relock${hyphen ? "-" : ""}${last + 1}/`;
+  for (const it of items) {
+    for (const r of records) {
+      const mine = r.lines.filter(l => l.path === it.rel && (r.field || !l.marked));
+      const latest = mine[mine.length - 1];
+      if (!latest || latest.hash === it.sha256) continue;
+      problems.push(`${it.rel}: changed in place: ${latest.where} recorded ${latest.hash}, the file on disk is ${it.sha256}. ` +
+        `Never modify a locked field copy; put the new version in a new folder (next free: ${fieldRef(phase, nextDir)}) and lock ` +
+        "that path. Restore the old bytes from git into restored-<commit>/ (docs/EVAL-LOCKS.md).");
+      break;
+    }
+  }
+  /** @type {Map<string, {r: {lines: Line[]}, l: Line}[]>} */ const unmarked = new Map();
+  for (const r of records) for (const l of r.lines) if (!l.marked) unmarked.set(l.path, [...(unmarked.get(l.path) || []), { r, l }]);
+  for (const [p, refs] of [...unmarked].sort((x, y) => (x[0] < y[0] ? -1 : 1))) {
+    if (onDisk(p)) continue;
+    if (refs.every(({ r, l }) => repoLine(r, l))) continue;
+    problems.push(`${p}: recorded for phase "${phase}" but missing from disk (${fieldRef(phase, p)}). Field copies are never ` +
+      "moved or deleted; restore it from git before locking anything in this phase.");
+  }
+  return problems;
+}
+
+/**
  * Lock files of a phase: append a "# locked <UTC>" comment line and one "<sha256>  <relative-path>" line per file (no
  * trailing comment: readers take the rest of the line as the name) to evals-locks/<phase>.sha256 FIRST, then to
  * ~/LENSIQ-field/evals/<phase>/locked.sha256 (append-only). Fails loudly when either write fails. Prints the git command.
@@ -490,8 +593,11 @@ export function lock(phase, files, opts = {}) {
   if (problems.length) throw new Error(`eval-guard: refusing to lock phase "${phase}":\n  - ${problems.join("\n  - ")}`);
   const t = utcNow();
   const items = ok.map((f, i) => ({ path: f.path, map: args[i].map, rel: relative(dirReal, f.path).split(sep).join("/"), sha256: sha256(readFileSync(f.path)) }));
-  // ledger lines (decided before anything is written)
   const dirs = repoRootDirs(repo);
+  // field copies are never modified or removed (incidents 131, 153, 176, 208 and 2026-11-23/24): decided before anything is written
+  const overwrite = fieldOverwriteProblems(phase, dirReal, items, join(repo, "evals-locks", `${phase}.sha256`), dirs, repo);
+  if (overwrite.length) throw new Error(`eval-guard: refusing to lock phase "${phase}" (field copies are never modified or removed):\n  - ${overwrite.join("\n  - ")}`);
+  // ledger lines (decided before anything is written)
   const lockDir = join(repo, "evals-locks");
   const lockNames = existsSync(lockDir) ? readdirSync(lockDir).filter(f => f.endsWith(".sha256")).sort() : [];
   /** @type {Map<string, ReturnType<typeof lockEvents>>} */ const lockEv = new Map();
