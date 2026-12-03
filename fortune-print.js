@@ -331,14 +331,35 @@
     // what the person typed and their names go first, whole, even when they hold a range ("\u0E1C\u0E21\u0E40\u0E01\u0E34\u0E14 15 \u0E2A.\u0E04. - 20 \u0E2A.\u0E04. \u0E08\u0E30\u0E14\u0E35\u0E44\u0E2B\u0E21");
     // a bare number ("15", "8") or a value that is only a piece of a range in the text is a date piece and waits for the date and
     // range rules below (taken first it would leave "8月 日")
-    // Only own values that themselves hold a date range go first (reviewer re-review N1): a value that is a piece of the birth
-    // date ("สิงหาคม", "August", a name "April" / "สิงหา") taken first broke the date phrase and left its day ("คุณเกิด 15 2533")
+    // An own value waits only when it is a PIECE of a date in the text (re-review N1 / Fable F1): some occurrence of it is equal
+    // to, inside, or partly overlapped by a birth-date phrase or a range ("สิงหาคม" in "คุณเกิด 15 สิงหาคม 2533", a name "April" /
+    // "สิงหา", a typed "15 ส.ค." inside "15 ส.ค. – 20 ส.ค."). Taken first it broke the date and left its day. Every other own value
+    // goes first, whole, also when a birth-date word sits inside it ("is August good for my secret surgery?", "… may fire me",
+    // name "August Smith"): the date rules are case-insensitive and would cut the word and leave the rest of the typed text.
     const own = [].concat(per.typed || [], per.names || [], per.ages || []).map(v => String(v || "").trim()).filter(v => v && !/^\d+$/.test(v));
     if (scrub && own.length) {
-      const first = own.filter(v => { RANGE.lastIndex = 0; return RANGE.test(v); });
-      RANGE.lastIndex = 0;
+      /** @type {number[][]} */ const spans = [];
+      for (const re of DATE_PHRASES.concat([RANGE])) {
+        re.lastIndex = 0; let x;
+        while ((x = re.exec(t))) {
+          if (!x[0]) { re.lastIndex++; continue; }
+          if (re === RANGE || forms.some(f => x[0].toLowerCase().includes(f))) spans.push([x.index, x.index + x[0].length]);
+        }
+        re.lastIndex = 0;
+      }
+      const low = t.toLowerCase();
+      const piece = v => { // an occurrence of v that a date span equals, contains or partly overlaps
+        const w = v.toLowerCase();
+        for (let i = low.indexOf(w); i >= 0; i = low.indexOf(w, i + 1)) {
+          const a = i, b = i + w.length;
+          if (spans.some(([c, d]) => c < b && d > a && !(c >= a && d <= b && d - c < b - a))) return true;
+        }
+        return false;
+      };
+      const first = own.filter(v => { RANGE.lastIndex = 0; const r = RANGE.test(v); RANGE.lastIndex = 0; return r || !piece(v); });
       if (first.length) t = scrub(t, first, false);
     }
+    const ownLow = own.map(v => v.toLowerCase()), typedYears = (per.typed || []).map(v => String(v || "").trim()).filter(v => /^\d{4}$/.test(v));
     const bd = dayMonth(per.birth);
     const isBirth = e => { const x = dayMonth(e); return !!(bd && x && x.d === bd.d && x.m === bd.m); };
     let cut = false;
@@ -354,17 +375,25 @@
       const ends = m.split(/\s*(?:[\u2013\u2014~\uFF5E-]|\u81F3|\u5230)\s*/).filter(Boolean);
       // a range with a year: the person's own date only when it holds the birth year, BE or CE (N2: the period label
       // "ช่วงนี้: 7 พ.ย. – 7 ธ.ค. 2569" is today's period and stays whole, even when an end is the birth day-month)
+      // a range that holds something the person typed (a partner's date "20 September 1992 – 25 September 1992", a typed
+      // "15 ส.ค.") is theirs and goes whole (F2 / F3)
+      const ml = m.toLowerCase();
+      if (ownLow.some(v => ml.includes(v)) || typedYears.some(y => new RegExp("(?<!\\d)" + y + "(?!\\d)").test(m))) { cut = true; return " "; }
+      const birthEnd = ends.some(isBirth);
+      const before0 = all.slice(Math.max(0, at - 40), at);
+      // a birth word in the range's own clause ("Born 15 August – 3 December 2026"); a sign label holding the word is not one
+      const bornHere = BIRTH_WORD.test(before0.replace(BIRTH_SIGN, " ").split(/[·•()（）。，,;；|\n]/).pop());
       if (/\d{4}/.test(m)) {
         if (years.some(y => new RegExp("(?<!\\d)" + y + "(?!\\d)").test(m))) { cut = true; return " "; }
+        // F2: with the birth day-month at an end and a birth word in its clause it is the person's own date, whatever the year
+        if (birthEnd && bornHere) { cut = true; return " "; }
         return keep(m);
       }
-      const birthEnd = ends.some(isBirth);
       // a birth word right before the range, in its clause ("เกิดช่วง", "born in the period", "出生日期") cancels the label keep (N4); a sign label
       // that holds the word ("ราศีเกิด", "Birth sign", "出生星座") is not a birth word
-      const before = all.slice(Math.max(0, at - 40), at), after = all.slice(at + m.length, at + m.length + 40);
+      const after = all.slice(at + m.length, at + m.length + 40);
       // (only in the same clause: "周三出生 (…) 水象 · 大约日期 7月15日 – 8月15日" keeps its sign range, G1)
-      const born = BIRTH_WORD.test(before.replace(BIRTH_SIGN, " ").split(/[·•()（）。，,;；|\n]/).pop());
-      const labelled = !born && (LABEL_BEFORE.test(before) || LABEL_AFTER.test(after));
+      const labelled = !bornHere && (LABEL_BEFORE.test(before0) || LABEL_AFTER.test(after));
       if (labelled || !birthEnd) return keep(m);
       cut = true; return " ";
     });
