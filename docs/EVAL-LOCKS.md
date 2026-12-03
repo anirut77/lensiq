@@ -234,6 +234,31 @@ Phases still refused by N3 on 2026-12-03 (read-only replay; restoring them is an
 (3 legacy lines written with the phase name in the path), hall-detector (legacy glob line `images/*.jpg`), nutrition and
 nutrition__v2..v5 (legacy image lines, 141-349 each), palm__owner-photos (7 owner photos not on disk).
 
+## `repo --field` accepts a restored copy with the exact hash (owner-channel entry 42, pin-5, 2026-12-03)
+
+Why: field copies overwritten in place keep their ledger lines (append-only), and their original bytes were restored from
+git into `restored-<commit>/` folders, so `repo --field` reported "differs on disk" for them for good. Since pin-5, a
+ledger line whose field path DIFFERS on disk is satisfied by `<phase folder>/restored-<x>/<same file name>` whose sha256
+EQUALS the ledger hash, and only then:
+
+- the copy is a regular file (not a symlink) directly inside a real folder named `restored-*` that sits directly in the
+  SAME phase folder, with exactly the same file name (case included) as the ledger path's last part;
+- still reported: no restored copy, a different hash, a same-hash copy anywhere else (`relockN/`, `relock-N/`, other
+  folders, deeper folders, another phase), a copy under another file name;
+- not excused: a field path MISSING on disk, and the `locked.sha256` listing of the ledger hash;
+- `lock` is unchanged (it still refuses a file changed in place, restored copy or not).
+
+Test locked first: `tests/unit/eval-guard-restored.test.js` (17 tests; 12 pass / 5 fail on the pin-4 guard, 17 / 17
+after). Locked 2026-12-03T03:57:24Z as `~/LENSIQ-field/evals/eval-guard/pin-5/` (`eval-guard.mjs` 551fae2c,
+`eval-guard-restored.test.js` d3a89277); pin-4 files untouched.
+
+Real field (`node tools/eval-guard.mjs repo --field`): before 15 "differs on disk" lines, after 0. Cleared: faceread-90
+lines 3, 8, 15, 19, 25, 35 and fortune-90 line 11 (restored 2026-12-03, entry 36), and also the 8 older lines examlab-90
+6, 7, 8, 12, 16, pii-guard 2, seller-settings 3, 4. Those 8 were expected to stay reported on the belief that they had no
+restored copy; that was wrong: restored copies with the exact recorded hash already existed (restored 2026-11-19/21,
+recorded as field lines in their lock files: examlab-90 lines 26-30, pii-guard line 15, seller-settings lines 99-100), so
+the rule clears them.
+
 ## Lock records reconciled 2026-11-18
 
 Merge of main 8a0f5c7d into eval-guard-repo (commit a7552075; conflicts in `fortune-honest.sha256` and `merit.sha256`

@@ -50,3 +50,12 @@ b1fb4933c0c4d20ade7022a11e3b3c5b21cf291879d8a92465ac346e8ba1aef7  pin-4/eval-gua
 cdac3309b453306508ba70d9c3a304ac9f9192371dfa82bea221e934cdc6f65d  pin-4/eval-guard-no-overwrite.test.js
 b1fb4933c0c4d20ade7022a11e3b3c5b21cf291879d8a92465ac346e8ba1aef7  tools/eval-guard.mjs  # repo file (same commit as lock 2026-12-03T00:09:29Z; field: ~/LENSIQ-field/evals/eval-guard/pin-4/eval-guard.mjs)
 cdac3309b453306508ba70d9c3a304ac9f9192371dfa82bea221e934cdc6f65d  tests/unit/eval-guard-no-overwrite.test.js  # repo file (same commit as lock 2026-12-03T00:09:29Z; field: ~/LENSIQ-field/evals/eval-guard/pin-4/eval-guard-no-overwrite.test.js)
+# RE-LOCK 2026-12-03 (coordinator, owner-channel entry 42, pin-5; decision (A)): `tools/eval-guard.mjs repo --field` accepts, for a field path whose bytes DIFFER on disk, a regular file
+# <phase folder>/restored-<x>/<same file name> whose sha256 equals the ledger hash, and only then (no symlink, same phase, exact name; a missing path and the locked.sha256 listing are not
+# excused). `lock` unchanged. Test locked first: eval-guard-restored.test.js (17 tests; 12 pass / 5 fail on the old guard, 17 / 17 after). Real field: 15 "differs on disk" lines cleared, 0 remain
+# (faceread-90 3,8,15,19,25,35; fortune-90 11; and examlab-90 6,7,8,12,16, pii-guard 2, seller-settings 3,4, whose restored copies with the exact hash already existed since 2026-11-19/21).
+# locked 2026-12-03T03:57:24Z (tools/eval-guard.mjs lock, 2 files)
+551fae2c6a04a2372af6a8d02ca30b8217282b766a1e4dc3e722b7596c319d96  pin-5/eval-guard.mjs
+d3a8927784cdc056671bd3c5b2df7793fa17fc3da704b2e84d304e5706b41ebd  pin-5/eval-guard-restored.test.js
+551fae2c6a04a2372af6a8d02ca30b8217282b766a1e4dc3e722b7596c319d96  tools/eval-guard.mjs  # repo file (same commit as lock 2026-12-03T03:57:24Z; field: ~/LENSIQ-field/evals/eval-guard/pin-5/eval-guard.mjs)
+d3a8927784cdc056671bd3c5b2df7793fa17fc3da704b2e84d304e5706b41ebd  tests/unit/eval-guard-restored.test.js  # repo file (same commit as lock 2026-12-03T03:57:24Z; field: ~/LENSIQ-field/evals/eval-guard/pin-5/eval-guard-restored.test.js)
