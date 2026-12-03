@@ -46,6 +46,17 @@ const LINE = {
   en: "Based on astrological principles, which are a matter of personal belief. Please use your own judgement.",
   zh: "基于命理学原则，属个人信仰，请自行判断。",
 };
+// RE-LOCK (owner inbox entry 54, item 3 of entry 47): the palm and face-reading pages name their own school instead of astrology.
+// On those two pages only this exact line counts, and the astrology line must not be shown there; every other page is unchanged.
+const SCHOOL = {
+  palm: { th: "เป็นหลักตำราลายมือ ซึ่งเป็นความเชื่อส่วนบุคคล โปรดใช้วิจารณญาณ",
+    en: "Based on palm-reading principles, which are a matter of personal belief. Please use your own judgement.",
+    zh: "基于手相学原则，属个人信仰，请自行判断。" },
+  faceread: { th: "เป็นหลักตำราโหงวเฮ้ง ซึ่งเป็นความเชื่อส่วนบุคคล โปรดใช้วิจารณญาณ",
+    en: "Based on face-reading principles, which are a matter of personal belief. Please use your own judgement.",
+    zh: "基于面相学原则，属个人信仰，请自行判断。" },
+};
+const lineOf = (p, lang) => (SCHOOL[p] || LINE)[lang];
 const BUSINESS = /บูธ|อีเวนต์|แคมเปญ|\bbooths?\b|\bevents?\b|\bcampaigns?\b|展位|活动|营销/i;
 // Main action per page: every selector's first visible match must be fully in the first screen. Camera pages: start camera +
 // upload. Form pages: the first input of the main form (birth date, dream text, the first choice of the first step). Hub and
@@ -223,10 +234,10 @@ export default async function ({ base, launch, check }) {
     });
 
     await check("C3: the disclaimer is one small line under the title with the exact wording, ≤ 2 lines at 360 px, read more as a text link", async () => {
-      report(each((f, tag, { lang, w }, bad) => {
+      report(each((f, tag, { p, lang, w }, bad) => {
         const d = f.disc;
         if (!d) { bad.push(`${tag}: no visible disclaimer line after the h1`); return; }
-        if (d.text !== LINE[lang]) bad.push(`${tag}: disclaimer wording ${S(d.text)}`);
+        if (d.text !== lineOf(p, lang)) bad.push(`${tag}: disclaimer wording ${S(d.text)}`);
         if (f.h1 && d.top < f.h1.bottom - 1) bad.push(`${tag}: disclaimer is above the title`);
         const firstMain = f.main.filter(m => !m.missing).map(m => m.top);
         if (firstMain.length && d.bottom > Math.min(...firstMain) + 1) bad.push(`${tag}: disclaimer is below the main action`);

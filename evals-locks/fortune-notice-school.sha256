@@ -1,0 +1,5 @@
+# locked 2026-12-03T22:42:38Z (tools/eval-guard.mjs lock, 2 files)
+cc66faee6a0407379ce85300efbc25e84f9db165e822c1cbc7a91c49bc4c0f39  fortune-notice-school.test.js
+16d0e6150c0970e984a468e0514ca739f46275def1ce27591bfe633eee168650  NOTE.txt
+cc66faee6a0407379ce85300efbc25e84f9db165e822c1cbc7a91c49bc4c0f39  tests/unit/fortune-notice-school.test.js  # repo file (same commit as lock 2026-12-03T22:42:38Z; field: ~/LENSIQ-field/evals/fortune-notice-school/fortune-notice-school.test.js)
+# field only NOTE.txt (lock 2026-12-03T22:42:38Z: no repo file uses it)

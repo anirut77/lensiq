@@ -29,6 +29,17 @@ const NEW = {
   en: "Based on astrological principles, which are a matter of personal belief. Please use your own judgement.",
   zh: "基于命理学原则，属个人信仰，请自行判断。",
 };
+// re-lock (owner inbox entry 54, item 3 of entry 47): the palm and face-reading pages name their own school instead of astrology;
+// on those two pages (and their EN / ZH page dictionaries) only this exact line counts, and the astrology line must be gone
+const SCHOOL = {
+  palm: { th: "เป็นหลักตำราลายมือ ซึ่งเป็นความเชื่อส่วนบุคคล โปรดใช้วิจารณญาณ",
+    en: "Based on palm-reading principles, which are a matter of personal belief. Please use your own judgement.",
+    zh: "基于手相学原则，属个人信仰，请自行判断。" },
+  faceread: { th: "เป็นหลักตำราโหงวเฮ้ง ซึ่งเป็นความเชื่อส่วนบุคคล โปรดใช้วิจารณญาณ",
+    en: "Based on face-reading principles, which are a matter of personal belief. Please use your own judgement.",
+    zh: "基于面相学原则，属个人信仰，请自行判断。" },
+};
+const lineOf = p => SCHOOL[p] || NEW;
 // the earlier drafts (owner order 2026-11-14 A1 and the card / share short form)
 const DRAFTS = [
   "เนื้อหานี้พัฒนาขึ้นจากองค์ความรู้ด้านโหราศาสตร์",
@@ -85,7 +96,8 @@ test("item 2: every fortune.disc.line entry in the EN / ZH dictionaries is the f
     const l = f.slice(0, 2);
     if (l !== "en" && l !== "zh") continue;
     if (!read("i18n/" + f).includes('"fortune.disc.line"')) continue;
-    assert.equal(entry("i18n/" + f, "fortune.disc.line"), NEW[l], f);
+    const own = (f.match(/^(?:en|zh)-fortune-(palm|faceread)\.js$/) || [])[1];
+    assert.equal(entry("i18n/" + f, "fortune.disc.line"), lineOf(own)[l], f);
     n++;
   }
   assert.ok(n >= 8, "found the fortune.disc.line entries: " + n);
@@ -94,7 +106,7 @@ test("item 2: every fortune.disc.line entry in the EN / ZH dictionaries is the f
 test("item 2: every fortune page and cat-fortune.html shows the final Thai line, and none has an earlier draft or 'for entertainment' (TH / EN / ZH)", () => {
   for (const p of ALL) {
     const h = stripComments(read(p + ".html"));
-    if (p !== "report") assert.ok(h.includes(NEW.th), p + ".html shows the final line");
+    if (p !== "report") assert.ok(h.includes(lineOf(p).th) && (!SCHOOL[p] || !h.includes(NEW.th)), p + ".html shows the final line");
     for (const d of DRAFTS) assert.ok(!h.includes(d), `${p}.html still has an earlier draft: ${d}`);
     for (const l of LANGS) assert.doesNotMatch(h, OLD[l], `${p}.html has old ${l} wording: ${(h.match(OLD[l]) || [])[0]}`);
   }

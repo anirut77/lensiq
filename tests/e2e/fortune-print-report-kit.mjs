@@ -27,6 +27,17 @@ const LINE = {
   en: "Based on astrological principles, which are a matter of personal belief. Please use your own judgement.",
   zh: "基于命理学原则，属个人信仰，请自行判断。",
 };
+// RE-LOCK (owner inbox entry 54, item 3 of entry 47): the palm and face-reading pages name their own school instead of astrology.
+// On those two pages only this exact line counts, and the astrology line must not be shown there; every other page is unchanged.
+const SCHOOL = {
+  palm: { th: "เป็นหลักตำราลายมือ ซึ่งเป็นความเชื่อส่วนบุคคล โปรดใช้วิจารณญาณ",
+    en: "Based on palm-reading principles, which are a matter of personal belief. Please use your own judgement.",
+    zh: "基于手相学原则，属个人信仰，请自行判断。" },
+  faceread: { th: "เป็นหลักตำราโหงวเฮ้ง ซึ่งเป็นความเชื่อส่วนบุคคล โปรดใช้วิจารณญาณ",
+    en: "Based on face-reading principles, which are a matter of personal belief. Please use your own judgement.",
+    zh: "基于面相学原则，属个人信仰，请自行判断。" },
+};
+const lineOf = (p, lang) => (SCHOOL[p] || LINE)[lang];
 const PAGE_NO = { th: (i, n) => `หน้า ${i} / ${n}`, en: (i, n) => `Page ${i} / ${n}`, zh: (i, n) => `第 ${i} / ${n} 页` };
 const NAME = "สมใจทดสอบ";
 const FACE = { x: 0.35, y: 0.2, w: 0.3, h: 0.45, score: 0.95 };
@@ -214,15 +225,16 @@ export async function run({ base, launch, check, fakeCams }, lang) {
             assert(n >= 1, "no PDF pages");
             const ft = pages.map(x => fold(x.text));
             pages.forEach((x, i) => {
-              for (const [k, s] of [["LENSIQ", "LENSIQ"], ["title", words.title], ["date", words.date], ["disclaimer", LINE[lang]], ["page number", PAGE_NO[lang](i + 1, n)]]) {
+              for (const [k, s] of [["LENSIQ", "LENSIQ"], ["title", words.title], ["date", words.date], ["disclaimer", lineOf(p, lang)], ["page number", PAGE_NO[lang](i + 1, n)]]) {
                 if (!ft[i].includes(fold(s))) bad.push(`page ${i + 1}/${n}: no ${k} (${s})`);
               }
+              if (SCHOOL[p] && ft[i].includes(fold(LINE[lang]))) bad.push(`page ${i + 1}/${n}: astrology line on the ${p} report`);
             });
             const all = ft.join("");
             for (const h of screen.heads) if (!all.includes(fold(h))) bad.push("heading missing: " + h);
             // RE-LOCK 2026-11-17 (coordinator decision 1): R3 contradicted R1 (the nav lists "LENSIQ" and the page names, which R1
             // requires in the header): EXACTLY the R1 header strings are left out of R3, nothing else; no minimum length
-            const r1 = new Set(["LENSIQ", words.title, words.date, LINE[lang]].map(norm));
+            const r1 = new Set(["LENSIQ", words.title, words.date, lineOf(p, lang)].map(norm));
             const pageText = pages.map(x => norm(x.lines.map(l => l.text).join(" ")));
             for (const s of screen.bad) {
               if (r1.has(norm(s))) continue;
@@ -234,9 +246,9 @@ export async function run({ base, launch, check, fakeCams }, lang) {
             // left out as the page-number line, so body lines such as the numbers page's "24/42、36/63" pairs were skipped and
             // a heading above them looked like the page's last line (numbers ZH A4, false fail). NOW only the page-number line
             // itself ("หน้า X / Y", "Page X / Y", "第 X / Y 页", folded) is left out; every other line is checked.
-            const chrome = fold(["LENSIQ", words.title, words.date, LINE[lang]].join("")), fh = paperDom.heads.map(fold).filter(Boolean);
+            const chrome = fold(["LENSIQ", words.title, words.date, lineOf(p, lang)].join("")), fh = paperDom.heads.map(fold).filter(Boolean);
             pages.forEach((x, i) => {
-              const body = x.lines.filter(l => { const f = fold(l.text); return f && !chrome.includes(f) && !/^(?:LENSIQ|.*(?:หนา|page|第)\d+\/\d+页?)$/i.test(f) && !f.includes(fold(LINE[lang]).slice(0, 12)) && !/lensiq|anirut77/i.test(f); });
+              const body = x.lines.filter(l => { const f = fold(l.text); return f && !chrome.includes(f) && !/^(?:LENSIQ|.*(?:หนา|page|第)\d+\/\d+页?)$/i.test(f) && !f.includes(fold(lineOf(p, lang)).slice(0, 12)) && !/lensiq|anirut77/i.test(f); });
               const last = body.length ? fold(body[body.length - 1].text) : "";
               // RE-LOCK 2026-11-17 (coordinator decision 4): the last line IS a heading line (the heading, or the final segment of a
               // wrapped heading); a body line that merely ends with a heading's words (faceread ZH "…有助财运" / heading 财运, an <ol>
@@ -294,7 +306,7 @@ export async function run({ base, launch, check, fakeCams }, lang) {
           const pdf = await page.send("Page.printToPDF", { printBackground: true, preferCSSPageSize: true, paperWidth: 3.15, paperHeight: 11.69 });
           const pages = await pdfRead(reader, pdf.data);
           if (!pages.length || Math.abs(pages[0].w - 226.77) > 2) r.bad.push("PDF page width " + (pages[0] && pages[0].w) + " pt, expected 80 mm (226.8 pt)");
-          if (pages.length && !fold(pages.map(x => x.text).join("")).includes(fold(LINE[lang]))) r.bad.push("disclaimer missing on the receipt");
+          if (pages.length && !fold(pages.map(x => x.text).join("")).includes(fold(lineOf(p, lang)))) r.bad.push("disclaimer missing on the receipt");
           await page.send("Emulation.setEmulatedMedia", { media: "" });
           await page.send("Emulation.setDeviceMetricsOverride", { width: 375, height: 800, deviceScaleFactor: 2, mobile: true });
           await page.evaluate(() => window.dispatchEvent(new Event("afterprint")));

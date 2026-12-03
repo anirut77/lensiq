@@ -28,6 +28,13 @@ const LINE = {
   en: "Based on astrological principles, which are a matter of personal belief. Please use your own judgement.",
   zh: "基于命理学原则，属个人信仰，请自行判断。",
 };
+// re-lock (owner inbox entry 54, item 3 of entry 47): the palm page names its own school instead of astrology; the E7b receipt
+// is a palm model, so its footer must carry exactly this line and not the astrology line
+const PALM_LINE = {
+  th: "เป็นหลักตำราลายมือ ซึ่งเป็นความเชื่อส่วนบุคคล โปรดใช้วิจารณญาณ",
+  en: "Based on palm-reading principles, which are a matter of personal belief. Please use your own judgement.",
+  zh: "基于手相学原则，属个人信仰，请自行判断。",
+};
 
 /* ---------------- E5 ---------------- */
 // what fortune-share.js personal() reads from the horoscope form (day, month option text, year) and the result's own lines
@@ -192,7 +199,8 @@ for (const lang of LANGS) {
     // rendered on 80 mm: receipt style, disclaimer footer, no address
     const html = LP.render(r, { size: "80mm" });
     assert.ok(/class="lqp lqp--r80/.test(html), "80 mm style");
-    assert.ok(((/<tfoot>([\s\S]*?)<\/tfoot>/.exec(html) || [])[1] || "").includes(LINE[lang]), "belief notice (disclaimer) on the receipt");
+    const rfoot = (/<tfoot>([\s\S]*?)<\/tfoot>/.exec(html) || [])[1] || "";
+    assert.ok(rfoot.includes(PALM_LINE[lang]) && !rfoot.includes(LINE[lang]), "belief notice (disclaimer) on the receipt");
     assert.ok(!URLISH.test(textOf(html)), "no address on the receipt");
     for (const s of ["RW"]) for (const k of ["summary", "key", "plan", "more"]) assert.ok(String(LP[s][lang][k] || "").trim(), `${s}.${k} in ${lang}`);
   });

@@ -37,3 +37,10 @@ f1778d97671d53def92cf094bbba7171e7bd5c94517f40ac02568909956f76f9  tests/unit/for
 c309c7afe761122707ee7ae504df390f153c2c9b20acccb64d3d7dc05acbfc19  relock-226/NOTE.txt
 73921b2a3c4cb7c649b57928d17a3e4bd3046925e4de7c3dbb87cc6a9af9773b  tests/unit/fortune-live-2.test.js  # repo file (same commit as lock 2026-11-22T00:32:49Z; field: ~/LENSIQ-field/evals/fortune-live/relock-226/fortune-live-2.test.js)
 # field only relock-226/NOTE.txt (lock 2026-11-22T00:32:49Z: no repo file uses it)
+# locked 2026-12-03T22:42:16Z (tools/eval-guard.mjs lock, 3 files)
+775a51bd53d20355c85b9b221da1c7af135bd256537149ddce6b95b96a6bdb9f  relock3/fortune-live.test.js
+f46a87dc2ca915e390a1ecc77edb96d56156d9ae6ea28f36cddf316cd1e9dad2  relock3/fortune-live.e2e.mjs
+c0d88d60d2da678a4c21ae6c5aa1d9c62494642b1795dbe7735e9a71fffe309e  relock3/NOTE.txt
+775a51bd53d20355c85b9b221da1c7af135bd256537149ddce6b95b96a6bdb9f  tests/unit/fortune-live.test.js  # repo file (same commit as lock 2026-12-03T22:42:16Z; field: ~/LENSIQ-field/evals/fortune-live/relock3/fortune-live.test.js)
+f46a87dc2ca915e390a1ecc77edb96d56156d9ae6ea28f36cddf316cd1e9dad2  tests/e2e/fortune-live.e2e.mjs  # repo file (same commit as lock 2026-12-03T22:42:16Z; field: ~/LENSIQ-field/evals/fortune-live/relock3/fortune-live.e2e.mjs)
+# field only relock3/NOTE.txt (lock 2026-12-03T22:42:16Z: no repo file uses it)

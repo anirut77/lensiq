@@ -42,6 +42,10 @@ const OLD = {
 const LINE_TH = "เป็นหลักโหราศาสตร์ ซึ่งเป็นความเชื่อส่วนบุคคล โปรดใช้วิจารณญาณ";
 const LINE_EN = "Based on astrological principles, which are a matter of personal belief. Please use your own judgement.";
 const LINE_ZH = "基于命理学原则，属个人信仰，请自行判断。";
+// RE-LOCK (owner inbox entry 54, item 3 of entry 47): the palm and face-reading pages name their own school instead of astrology;
+// on those two pages only this exact Thai line counts, and the astrology line must be gone from them
+const SCHOOL_TH = { palm: "เป็นหลักตำราลายมือ ซึ่งเป็นความเชื่อส่วนบุคคล โปรดใช้วิจารณญาณ",
+  faceread: "เป็นหลักตำราโหงวเฮ้ง ซึ่งเป็นความเชื่อส่วนบุคคล โปรดใช้วิจารณญาณ" };
 const stripHtmlComments = s => s.replace(/<!--[\s\S]*?-->/g, "");
 const LANGS = ["th", "en", "zh"];
 
@@ -61,7 +65,7 @@ test("A1: every fortune page's HTML has no old wording (TH / EN / ZH, meta and a
     for (const l of LANGS) assert.doesNotMatch(h, OLD[l], `${p}.html still has old ${l} wording: ${(h.match(OLD[l]) || [])[0]}`);
     // report.html builds its notice in report.js; every other page has the line in its static markup
     if (p !== "report") {
-      assert.ok(h.includes(LINE_TH), p + ".html shows the new line");
+      assert.ok(SCHOOL_TH[p] ? h.includes(SCHOOL_TH[p]) && !h.includes(LINE_TH) : h.includes(LINE_TH), p + ".html shows the new line");
       assert.match(h, /data-i18n="fortune\.disc\.line"/, p + ".html line is translatable (fortune.disc.line)");
     }
   }
