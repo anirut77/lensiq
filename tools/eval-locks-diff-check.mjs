@@ -12,10 +12,11 @@
 //       lock file is deleted: lock files are append-only;
 //   (2) an added unmarked hash line names a path whose previous latest unmarked hash in that lock file differs (base lines
 //       and earlier added lines count, whatever their stamp): the field copy was changed in place (N1 of `lock`, enforced
-//       here for tools that never ran it); the new version belongs in a new relockN/ path. History is not re-judged: an
-//       added line whose block header "# locked <UTC>" is itself added and stamped before RELOCK_RULE_FROM (the relockN/
-//       rule, incident 153 / decision 153 ก, 2026-11-19) is accepted (re-applied branches carry old blocks, e.g.
-//       fortune-print's print-report.sha256 of 2026-11-16/17); a line added under a header already in the base is judged;
+//       here for tools that never ran it); the new version belongs in a new relockN/ path. History is not re-judged, but
+//       only in a lock file ABSENT from the base (pin-9): there, a line whose block header "# locked <UTC>" is stamped
+//       before RELOCK_RULE_FROM (the relockN/ rule, decision 153 ก, 2026-11-19) is accepted (re-applied branches carry old
+//       blocks, e.g. fortune-print's print-report.sha256 of 2026-11-16/17). In a lock file of the base every added line is
+//       judged, whatever its header says. A "# repo file" line never changes the latest unmarked hash of a path;
 //   (3) an added hash line carries "field:" without the exact "# repo file" marker (a variant would count as a field line);
 //   (4) an added "# repo file" line whose "field:" names its own path in this lock file's phase with a hash that is not the
 //       latest unmarked hash of that path (a repo line cannot be its own, different, field copy).
@@ -66,7 +67,8 @@ export function diffProblems(base, head) {
           out.push(`${where(e.line)}: ${path}: a "# repo file" line names its own path as field copy with ${hash}, ` +
             `which is not the latest unmarked hash of that path (${latest.get(path) || "none"}).`);
         }
-        const hd = header[e.line], history = hd.line > b.length && hd.stamp < RELOCK_RULE_FROM;
+        const hd = header[e.line]; // pin-9: history only in a lock file absent from the base, under a real "# locked" header
+        const history = !base.has(name) && hd.line > 0 && hd.stamp < RELOCK_RULE_FROM;
         if (!e.marked && !history && latest.has(path) && latest.get(path) !== hash) {
           out.push(`${where(e.line)}: ${path} changed in place: the previous latest unmarked line has ${latest.get(path)}, this one ${hash}. ` +
             "Never re-lock a field path with other bytes; lock the new version under a new relockN/ path.");
@@ -84,7 +86,7 @@ const git = (repo, args) => execFileSync("git", args, { cwd: repo, stdio: ["igno
 /** lock files at a commit @param {string} repo @param {string} commit */
 function filesAt(repo, commit) {
   /** @type {Map<string, string>} */ const out = new Map();
-  for (const p of git(repo, ["ls-tree", "--name-only", commit, "--", "evals-locks/"]).split("\n").filter(Boolean)) {
+  for (const p of git(repo, ["ls-tree", "-z", "--name-only", commit, "--", "evals-locks/"]).split("\0").filter(Boolean)) { // -z: names unquoted
     const name = p.slice("evals-locks/".length);
     if (name.endsWith(".sha256") && !name.includes("/")) out.set(name, git(repo, ["show", `${commit}:${p}`]));
   }
