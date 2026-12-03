@@ -694,6 +694,7 @@
   function setKiosk(on) {
     if (F && F.clearSharedTick) F.clearSharedTick(); // one tick = one reading: an unused tick does not carry over (entry 54)
     document.body.classList.toggle("nm-kiosk", on);
+    if (F && F.clearSharedTick) F.clearSharedTick(); // box shows the consent that applies in the new mode
     $("#nmKiosk").setAttribute("aria-pressed", on ? "true" : "false");
     $("#nmKioskExit").hidden = !on;
     if (on) {

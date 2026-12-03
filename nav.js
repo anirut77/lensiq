@@ -821,7 +821,7 @@
     }
     afterParse(function () {
       if (W.LQMerit || document.querySelector('script[src^="lensiq-merit.js"]')) return;
-      ["lensiq-merit-core.js?v=4", "lensiq-merit-lint.js?v=2", "lensiq-merit.js?v=4"].forEach(function (src) {
+      ["lensiq-merit-core.js?v=4", "lensiq-merit-lint.js?v=3", "lensiq-merit.js?v=4"].forEach(function (src) {
         var sc = document.createElement("script");
         sc.src = src; sc.async = false;
         (document.head || document.documentElement).appendChild(sc);

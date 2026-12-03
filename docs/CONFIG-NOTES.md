@@ -186,3 +186,18 @@ comment stood in lensiq-config.js (v29, origin/main 502ec313) before the move.
 [line 176] /* LENSIQ_HELP_TOP_STICKY (75 ก): 1323 icon in the sticky bar; false = in the page */
 [line 179] /* LENSIQ_FORTUNE_THEME (decision 92): "a" = fortune theme; "classic" = previous look (docs/FORTUNE-THEME.md "Switch back") */
 ```
+
+## Shared device / fortune booth and the AI consent tick (entry 54, 2026-12-04)
+
+`window.LENSIQ_SHARED_DEVICE` is not set in `lensiq-config.js` (booth.html and photobooth.html do not load `fortune-ai.js`, and
+it must never be true site-wide: personal devices keep the per-device consent). `FortuneAI.sharedDevice()` (fortune-ai.js) is true when any of
+these holds: the page's kiosk button is on (body class `<xx>-kiosk`), `?kiosk` or `?booth` is in the address, or a deployment sets
+`window.LENSIQ_SHARED_DEVICE = true` before fortune-ai.js loads. That is how the fortune booth is switched on.
+
+On a shared device one consent tick covers one reading. `FortuneAI.clearSharedTick()` drops an unused tick and makes every consent box show
+the consent that applies in the mode it is entering. It runs on `reset()` (also the idle timeout) and on entering and leaving kiosk mode in palm,
+faceread, numbers and fengshui (fengshui also unticks its own `#fsConsent`). Test: tests/unit/booth-readiness-1204.test.js.
+
+Open point (owner decision, not changed): palm, faceread and numbers have an idle reset to the start page only under the `<xx>-kiosk` body
+class, not under `?kiosk` / `?booth` alone. With `?booth` alone the tick is still single-use (used up by the next reading), but an unused tick is
+cleared only by the next reset or kiosk toggle, not by an idle timeout.

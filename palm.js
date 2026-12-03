@@ -2008,6 +2008,7 @@ if (typeof window !== "undefined" && typeof document !== "undefined" && document
   function setKiosk(on) {
     if (FA && FA.clearSharedTick) FA.clearSharedTick(); // one tick = one reading: an unused tick does not carry over (entry 54)
     document.body.classList.toggle("pl-kiosk", on);
+    if (FA && FA.clearSharedTick) FA.clearSharedTick(); // box shows the consent that applies in the new mode
     $("#plKiosk").setAttribute("aria-pressed", on ? "true" : "false");
     $("#plKioskExit").hidden = !on;
     if (on) {

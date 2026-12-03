@@ -956,6 +956,7 @@ if (typeof window !== "undefined" && typeof document !== "undefined" && document
   }
   ["pointerdown", "keydown", "touchstart"].forEach(function (ev) { document.addEventListener(ev, function () { if (isKiosk()) touch(); }, { passive: true }); });
   function setKiosk(on) {
+    $("#fsConsent").checked = false; if (AI && AI.clearSharedTick) AI.clearSharedTick(); // one tick = one reading (entry 54)
     document.body.classList.toggle("fs-kiosk", on);
     $("#fsKiosk").setAttribute("aria-pressed", on ? "true" : "false");
     $("#fsKioskExit").hidden = !on;
@@ -967,6 +968,7 @@ if (typeof window !== "undefined" && typeof document !== "undefined" && document
   $("#fsKioskExit").addEventListener("click", function () { setKiosk(false); });
   document.addEventListener("fullscreenchange", function () { if (!document.fullscreenElement && wasFs) { wasFs = false; setKiosk(false); } });
   function resetAll() {
+    $("#fsConsent").checked = false; if (AI && AI.clearSharedTick) AI.clearSharedTick(); // next person: no tick carried over, also on the idle timeout (entry 54)
     state.kuaSet = null; state.recorded = {}; state.recordedDeg = {}; state.facing = ""; state.cells = [[], [], [], [], [], [], [], [], []]; state.photos = []; state.counted = false;
     $("#fsKuaForm").reset(); $("#fsKuaOut").hidden = true; $("#fsFacing").value = ""; $("#fsReading").hidden = true;
     if ($("#fsPeriod")) $("#fsPeriod").hidden = true; $("#fsShareRow").hidden = true; $("#fsAgain").hidden = true;

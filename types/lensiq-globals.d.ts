@@ -39,8 +39,6 @@ interface Window {
   LQModels?: LQModelsApi;
   LENSIQ_BRAND?: { name: string; accent: string; full: string; tagline: string };
   LENSIQ_API_BASE?: string;
-  /** booth pages = shared devices: the AI consent tick covers one reading (lensiq-config.js, fortune-ai.js) */
-  LENSIQ_SHARED_DEVICE?: boolean;
   /** lensiq-config.js: opt-in to the non-commercial BiSeNet face parser */
   LENSIQ_FACEPARSE?: boolean;
   /** lensiq-config.js: false = hide the signage age/gender option and never load ageGenderNet (research-licence model) */

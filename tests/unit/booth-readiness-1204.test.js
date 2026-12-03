@@ -3,7 +3,10 @@
 // the AI switch (customer AI stays OFF; no LENSIQ_API_BASE = no consent box, nothing sent). No network, no real AI call.
 //   A  one tick = one reading in kiosk / booth: a tick given but not used (the customer walks away, idle reset, kiosk exit)
 //      is gone when the page resets for the next person (palm, faceread, numbers); a personal device is untouched
-//   B  LENSIQ_SHARED_DEVICE is true on the booth pages in lensiq-config.js (a deployment can still pre-set it)
+//   B  LENSIQ_SHARED_DEVICE is NOT forced by lensiq-config.js (booth.html / photobooth.html do not load fortune-ai.js, the fortune booth is the
+//      kiosk button / ?kiosk / ?booth); the flag and the switches are documented in docs/CONFIG-NOTES.md
+//   A4 fengshui has its own #fsConsent: resetAll() (also the idle timeout) and setKiosk() untick it and drop the shared tick
+//   A5 leaving kiosk on a device with stored consent: the box shows the stored consent again (box and consent agree)
 //   C  lensiq-report.js: a reading read back from the page on a shared device is labelled "unknown", never "local"
 //      (the tick was used up, so hasConsent() is false although the writing assistant may have written the reading)
 //   D  one ?v= per script across every html page, preload tag and script loader, and a script loaded by a loader is never
@@ -108,24 +111,49 @@ for (const [file, fn, cls] of [["palm.js", "reset", "pl-kiosk"], ["faceread.js",
     const sk = src.slice(k, src.indexOf("\n  }", k));
     const clr = sk.indexOf("clearSharedTick"), tog = sk.indexOf("classList.toggle(\"" + cls + "\"");
     assert.ok(clr > -1 && tog > -1 && clr < tog, file + " setKiosk clears the tick before the class changes (the shared-device test reads that class)");
+    assert.ok(sk.indexOf("clearSharedTick", tog) > tog, file + " setKiosk syncs the box again after the class changed (box and consent agree)");
   });
 }
 
-test("B LENSIQ_SHARED_DEVICE is true on the booth pages; other pages keep the default (false unless a deployment sets it)", () => {
-  const cfg = read("lensiq-config.js");
-  const run = (pathname, pre) => {
-    const document = { documentElement: { lang: "th" }, addEventListener() {}, readyState: "complete", body: null, querySelector() { return null; }, getElementById() { return null; } };
-    const win = { location: { pathname, search: "", hostname: "example.test" }, document, addEventListener() {}, localStorage: memStore(), console };
-    if (pre !== undefined) win.LENSIQ_SHARED_DEVICE = pre;
-    win.window = win;
-    try { vm.runInContext(cfg, vm.createContext(win)); } catch (e) { /* only the assignment matters */ }
-    return win.LENSIQ_SHARED_DEVICE;
-  };
-  assert.equal(run("/booth.html"), true);
-  assert.equal(run("/photobooth.html"), true);
-  assert.equal(run("/index.html"), false, "a personal-device page: default false");
-  assert.equal(run("/index.html", true), true, "a deployment can pre-set it true");
-  assert.doesNotMatch(cfg, /LENSIQ_SHARED_DEVICE\s*=\s*false\s*;/, "never forced off");
+test("B lensiq-config.js does not force LENSIQ_SHARED_DEVICE; CONFIG-NOTES documents the flag and how the fortune booth is switched on", () => {
+  assert.doesNotMatch(read("lensiq-config.js"), /LENSIQ_SHARED_DEVICE/, "no no-op pathname line, never true site-wide, never false");
+  const doc = read("docs/CONFIG-NOTES.md");
+  for (const w of ["LENSIQ_SHARED_DEVICE", "?kiosk", "?booth", "clearSharedTick", "idle"]) assert.ok(doc.includes(w), "CONFIG-NOTES mentions " + w);
+});
+
+test("A5 stored consent on a device: leaving kiosk shows the stored consent again; entering kiosk shows nothing ticked", async () => {
+  const storage = memStore({ "fa-consent": "1" });
+  const t = load({ storage });
+  const cb = await t.box();
+  assert.equal(cb.checked, true, "personal device: remembered tick shown");
+  t.doc.body.className = "pl-kiosk"; t.FA.clearSharedTick();
+  assert.equal(cb.checked, false, "entered kiosk: unticked, and consent is false (box and consent agree)");
+  assert.equal(t.FA.hasConsent(), false);
+  t.doc.body.className = ""; t.FA.clearSharedTick();
+  assert.equal(t.FA.hasConsent(), true, "left kiosk: the stored consent applies again");
+  assert.equal(cb.checked, true, "...and the box shows it");
+});
+
+test("A4 fengshui: resetAll() and setKiosk() untick #fsConsent and drop the shared tick; the idle timeout runs resetAll()", () => {
+  const src = read("fengshui.js");
+  const cut = (head) => { const i = src.indexOf(head); assert.ok(i > 0, head); return src.slice(i, src.indexOf("\n  }", i) + 4); };
+  assert.match(src, /idleT = setTimeout\(function \(\) \{[^}]*resetAll\(\)/, "the idle timeout calls resetAll()");
+  const els = {}, calls = [];
+  const $ = (sel) => (els[sel] = els[sel] || { checked: true, hidden: false, value: "x", innerHTML: "x", reset() {}, setAttribute() {}, style: {} });
+  const AI = { clearSharedTick() { calls.push("clear"); } };
+  const body = { classList: { toggle() { calls.push("toggle"); } } };
+  const mk = new Function("$", "AI", "state", "document", "window", "URL", "refreshAll", "touch", "isKiosk", "cardUrl", "wasFs",
+    cut("function resetAll()") + "\n" + cut("function setKiosk(on)") + "\nreturn { resetAll: resetAll, setKiosk: setKiosk };");
+  const api = mk($, AI, {}, { body, documentElement: {}, fullscreenElement: null }, { scrollTo() {} }, { revokeObjectURL() {} }, () => {}, () => {}, () => false, null, false);
+  api.resetAll();
+  assert.equal($("#fsConsent").checked, false, "resetAll unticks #fsConsent");
+  assert.ok(calls.includes("clear"), "resetAll drops the shared tick");
+  for (const on of [true, false]) {
+    $("#fsConsent").checked = true; calls.length = 0;
+    api.setKiosk(on);
+    assert.equal($("#fsConsent").checked, false, "setKiosk(" + on + ") unticks #fsConsent");
+    assert.ok(calls.indexOf("clear") > -1 && calls.indexOf("clear") < calls.indexOf("toggle"), "tick dropped before the class changes");
+  }
 });
 
 test("C lensiq-report.js: a reading read back from the page on a shared device is 'unknown', not 'local'", () => {
@@ -137,15 +165,18 @@ test("C lensiq-report.js: a reading read back from the page on a shared device i
   assert.ok(stmt.indexOf('"ai"') < stmt.indexOf("sharedDevice"), "an AI badge on the page still wins");
 });
 
-test("D one ?v= per script across html tags, preloads and script loaders; a loader never loads an older file than the page tag", () => {
+test("D one ?v= per script across html tags, preloads and loaders, for every script touched; > both old versions where they differed", () => {
   const seen = {};
   const add = (file, v, where) => ((seen[file] = seen[file] || {})[v] = (seen[file][v] || []).concat(where));
-  for (const f of readdirSync(ROOT).filter(x => x.endsWith(".html"))) {
-    const html = read(f);
-    for (const m of html.matchAll(/(?:<script\b[^>]*\ssrc|<link\b[^>]*\shref)="(lensiq-plate\.js)\?v=(\d+)"/g)) add(m[1], m[2], f);
+  const TOUCHED = ["lensiq-plate.js", "lensiq-merit-lint.js", "lensiq-config.js", "nav.js", "lensiq-report.js", "fortune-ai.js", "fengshui.js",
+    "palm.js", "numbers.js", "faceread.js", "lensiq-i18n.js", "i18n/zh-common.js"];
+  const re = new RegExp("[\"'/ ](" + TOUCHED.map(x => x.replace(/[./]/g, "\\$&")).join("|") + ")\\?v=(\\d+)", "g");
+  const files = readdirSync(ROOT).filter(x => x.endsWith(".html") || x.endsWith(".js"));
+  for (const f of files) for (const m of read(f).matchAll(re)) add(m[1], m[2], f);
+  for (const [name, vs] of Object.entries(seen)) {
+    if (name === "palm.js" || name === "numbers.js" || name === "faceread.js") continue; // page scripts: pages carry other files of the same name (lensiq-palm.js ...), checked by walkfix-cp
+    assert.equal(Object.keys(vs).length, 1, name + " versions in use: " + JSON.stringify(Object.fromEntries(Object.entries(vs).map(([v, w]) => [v, w.slice(0, 3)]))));
   }
-  for (const f of readdirSync(ROOT).filter(x => x.endsWith(".js"))) for (const m of read(f).matchAll(/["'](lensiq-plate\.js)\?v=(\d+)["']/g)) add(m[1], m[2], f);
-  const v = Object.keys(seen["lensiq-plate.js"]);
-  assert.equal(v.length, 1, "lensiq-plate.js versions in use: " + JSON.stringify(seen["lensiq-plate.js"]));
-  assert.ok(Number(v[0]) > 5, "the one version exceeds both old ones (html 5, medicine.js 3): v" + v[0]);
+  assert.ok(Number(Object.keys(seen["lensiq-plate.js"])[0]) > 5, "lensiq-plate.js exceeds both old ones (html 5, medicine.js 3)");
+  assert.ok(Number(Object.keys(seen["lensiq-merit-lint.js"])[0]) > 2, "lensiq-merit-lint.js exceeds both old ones (faceread.html 1, nav.js 2)");
 });

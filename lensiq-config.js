@@ -1,7 +1,5 @@
 /* lensiq-config.js — LENSIQ site settings (change here, not in page code). Notes per setting and the comments that stood here: docs/CONFIG-NOTES.md. */
 window.LENSIQ_API_BASE = window.LENSIQ_API_BASE || "";
-// entry 54 (2026-12-04): the booth pages are shared devices: the AI consent tick covers one reading only (fortune-ai.js sharedDevice). A deployment can pre-set it true.
-window.LENSIQ_SHARED_DEVICE = window.LENSIQ_SHARED_DEVICE === true || /(?:^|\/)(?:booth|photobooth)\.html$/.test((window.location && window.location.pathname) || "");
 
 window.LENSIQ_TURNSTILE_SITEKEY = window.LENSIQ_TURNSTILE_SITEKEY || "";
 
