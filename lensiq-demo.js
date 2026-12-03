@@ -1,7 +1,8 @@
 /* lensiq-demo.js — LENSIQ sales demo mode (`?demo=1`): a 10-minute demo with built-in sample data, no camera, no real
  * person and no customer data. Without ?demo=1 this file only sets window.LQDemo = {on: false} and changes nothing.
  * Load it in <head> before every other script (it must run before page code touches storage), then lensiq-demo-data.js
- * (the per-page sample data) and i18n/zh-demo.js (English: i18n/en-demo.js, loaded on demand).
+ * (the per-page sample data) and i18n/zh-demo.js (English: i18n/en-demo.js, loaded on demand), anywhere before the page
+ * scripts (parking.html / village.html run them first after </main>, for the first paint).
  *
  * In demo mode (memory only, nothing of the demo reaches the device's real records):
  *   localStorage / sessionStorage   replaced by in-memory stores that start EMPTY (real data is never read or shown) and

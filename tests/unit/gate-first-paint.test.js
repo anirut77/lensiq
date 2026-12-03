@@ -6,8 +6,10 @@
 //   1. gate.css is inline and verbatim (no render-blocking stylesheet request besides styles.css);
 //   2. every script the parser runs before <main> is preloaded once in <head>, before the first script tag;
 //   3. every script after </main> is preloaded once, after </main> and before the first of them (after the first paint);
-//   4. the script tags themselves are unchanged in order and kind: plain parser-run tags, lensiq-demo.js first in <head>,
-//      nav.js and the dictionaries before <main>, the page script last; no preload names a model; no preload without its script.
+//   4. plain parser-run script tags only; lensiq-demo.js first in <head> (it replaces storage before anything runs), nav.js and
+//      the dictionaries before <main>; the demo sample data (lensiq-demo-data.js, i18n/zh-demo.js; ?demo=1 only) moved from
+//      <head> to the first scripts after </main>, still before every page script; the other scripts keep their order; the page
+//      script last; no preload names a model; no preload without its script.
 const test = require("node:test");
 const assert = require("node:assert/strict");
 const fs = require("node:fs");
@@ -22,7 +24,7 @@ for (const [page, dict, main] of [["parking.html", "i18n/zh-gate-parking.js", "p
     const html = read(page);
     assert.ok(!/<link rel="stylesheet" href="gate\.css/.test(html), "no gate.css request");
     assert.ok(html.includes("<style>\n" + read("gate.css") + "</style>"), "gate.css inline, byte for byte");
-    const headEnd = html.indexOf("</head>"), mainAt = html.indexOf("<main class="), mainEnd = html.indexOf("</main>");
+    const headEnd = html.indexOf("</head>"), mainAt = html.indexOf("<main class="), mainEnd = html.lastIndexOf("</main>");
     const tags = [...html.matchAll(/<script\b([^>]*)><\/script>/g)].map(m => ({ at: m.index, attrs: m[1], src: (/\ssrc="([^"]+)"/.exec(m[1]) || [])[1] }));
     for (const t of tags) assert.equal(t.attrs.trim(), `src="${t.src}"`, "plain parser-run tag: " + t.attrs);
     const pre = [...html.matchAll(/<link rel="preload" as="script" href="([^"]+)">/g)].map(m => ({ href: m[1], at: m.index }));
@@ -31,6 +33,8 @@ for (const [page, dict, main] of [["parking.html", "i18n/zh-gate-parking.js", "p
     assert.ok(early[0].startsWith("lensiq-demo.js"), "lensiq-demo.js runs first");
     assert.ok(early.some(s => s.startsWith("nav.js")) && early.some(s => s.startsWith(dict)), "nav.js and the page dictionary before <main>");
     assert.ok(late[late.length - 1].startsWith(main), "page script last");
+    assert.ok(late[0].startsWith("lensiq-demo-data.js") && late[1].startsWith("i18n/zh-demo.js"), "demo sample data first after </main>");
+    assert.ok(!early.some(s => /demo-data|zh-demo/.test(s)), "demo sample data not before the first paint");
     const firstScript = tags[0].at, firstLate = tags.find(t => t.at > mainEnd).at;
     for (const s of early) {
       const p = pre.filter(x => x.href === s);

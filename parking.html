@@ -147,18 +147,15 @@
 @media (max-width:640px){.gk-tabs{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}.gk-tabs>.tab{flex:0 0 auto;white-space:nowrap;max-width:none}}
 </style>
 <!-- first paint (gate S2, emulated mid-range phone profile): the page CSP <meta> turns off Chrome's preload scanner, so the seven scripts the
-     parser runs before <main> were fetched one round trip after another. They are fetched together here; their order and
-     place are unchanged (lensiq-demo.js still runs first, nav.js and the dictionaries still before <main>). -->
+     parser runs before <main> were fetched one round trip after another. They are fetched together here. lensiq-demo.js still
+     runs first; the demo sample data (lensiq-demo-data.js, i18n/zh-demo.js, used only with ?demo=1) runs after </main>,
+     still before every page script that reads storage. -->
 <link rel="preload" as="script" href="lensiq-demo.js?v=1">
-<link rel="preload" as="script" href="lensiq-demo-data.js?v=4">
-<link rel="preload" as="script" href="i18n/zh-demo.js?v=4">
 <link rel="preload" as="script" href="lensiq-busy.js?v=3">
 <link rel="preload" as="script" href="nav.js?v=41">
 <link rel="preload" as="script" href="i18n/zh-gate.js?v=8">
 <link rel="preload" as="script" href="i18n/zh-gate-parking.js?v=3">
 <script src="lensiq-demo.js?v=1"></script>
-<script src="lensiq-demo-data.js?v=4"></script>
-<script src="i18n/zh-demo.js?v=4"></script>
 <script src="lensiq-busy.js?v=3"></script>
 </head>
 <body>
@@ -331,6 +328,8 @@
 </main>
 
 <!-- the page scripts, fetched together after the first paint (same reason); they still run in this order -->
+<link rel="preload" as="script" href="lensiq-demo-data.js?v=4">
+<link rel="preload" as="script" href="i18n/zh-demo.js?v=4">
 <link rel="preload" as="script" href="lensiq-config.js?v=31">
 <link rel="preload" as="script" href="vendor/ort/ort.wasm.min.js">
 <link rel="preload" as="script" href="vendor/qrcode-generator/qrcode.js">
@@ -344,6 +343,8 @@
 <link rel="preload" as="script" href="gate-kit.js?v=6">
 <link rel="preload" as="script" href="lensiq-freetier.js?v=1">
 <link rel="preload" as="script" href="parking.js?v=2">
+<script src="lensiq-demo-data.js?v=4"></script>
+<script src="i18n/zh-demo.js?v=4"></script>
 <script src="lensiq-config.js?v=31"></script>
 <script src="vendor/ort/ort.wasm.min.js"></script>
 <script src="vendor/qrcode-generator/qrcode.js"></script>
