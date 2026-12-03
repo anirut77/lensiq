@@ -41,3 +41,12 @@ bf5732b126eb70766c8402cd464cf6daa90e8e11efb4325dd0d9ca6030dc85f1  tests/unit/eva
 # locked 2026-11-18T07:16:08Z (tools/eval-guard.mjs lock, 1 file)
 da28268aaf89e3c39bf82e6c4b95b06d947c50583b06f581a52786c7b3eff6f1  pin-3/eval-guard.mjs
 da28268aaf89e3c39bf82e6c4b95b06d947c50583b06f581a52786c7b3eff6f1  tools/eval-guard.mjs  # repo file (same commit as lock 2026-11-18T07:16:08Z; field: ~/LENSIQ-field/evals/eval-guard/pin-3/eval-guard.mjs)
+# RE-LOCK 2026-12-03 (coordinator, owner entry 31 item 2; Fable review rounds 1-3 on head b871cb4a): tools/eval-guard.mjs `lock` now only adds refusals: it refuses to write over a recorded
+# field file whose bytes differ (names the next free relockN/ folder) and refuses when a recorded field path is missing from disk. Cause: 6 in-place overwrites of faceread-90 on 2026-11-23
+# and 1 of fortune-90 (cp + lock). Test locked first: eval-guard-no-overwrite.test.js (24 pass; 6 of 10 failed on the old guard). Known limits recorded in docs/EVAL-LOCKS.md; Fable round 3 also names
+# folder removal via the legacy excuse, case-only rename and file-replaced-by-directory as gaps no wider than before; narrowing them needs pin-5.
+# locked 2026-12-03T00:09:29Z (tools/eval-guard.mjs lock, 2 files)
+b1fb4933c0c4d20ade7022a11e3b3c5b21cf291879d8a92465ac346e8ba1aef7  pin-4/eval-guard.mjs
+cdac3309b453306508ba70d9c3a304ac9f9192371dfa82bea221e934cdc6f65d  pin-4/eval-guard-no-overwrite.test.js
+b1fb4933c0c4d20ade7022a11e3b3c5b21cf291879d8a92465ac346e8ba1aef7  tools/eval-guard.mjs  # repo file (same commit as lock 2026-12-03T00:09:29Z; field: ~/LENSIQ-field/evals/eval-guard/pin-4/eval-guard.mjs)
+cdac3309b453306508ba70d9c3a304ac9f9192371dfa82bea221e934cdc6f65d  tests/unit/eval-guard-no-overwrite.test.js  # repo file (same commit as lock 2026-12-03T00:09:29Z; field: ~/LENSIQ-field/evals/eval-guard/pin-4/eval-guard-no-overwrite.test.js)
