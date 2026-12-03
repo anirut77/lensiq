@@ -17,7 +17,8 @@
 //   node tools/eval-guard.mjs repo --field               also checks on disk (local only) that each such field copy exists with
 //                                                        that hash and is listed in its phase's locked.sha256; a field path whose
 //                                                        bytes differ is satisfied only by <phase>/restored-<x>/<same name> with
-//                                                        that hash (pin-5, owner-channel entry 42)
+//                                                        that hash, and only when the bytes now at the field path were locked for
+//                                                        that path on a LATER line of the same lock file (pin-5 / pin-6, entry 42)
 //   node tools/eval-guard.mjs lock  <phase> <files...>   append "# locked <UTC>" + "<sha256>  <path>" lines to
 //                                                        evals-locks/<phase>.sha256, then ~/LENSIQ-field/evals/<phase>/locked.sha256;
 //                                                        in the repo copy also one "<sha256>  <repo path>  # repo file (...; field: ...)"
@@ -295,6 +296,15 @@ function checkLedger(repo, lockFiles, dirs, opts) {
   const index = repoNameIndex(repo);
   const root = opts.root || EVALS_ROOT;
   /** @type {Set<string>} */ const diskDone = new Set();
+  /**
+   * pin-6: the bytes now at <rel> (hash `now`) were locked AFTER the line with `hash`: evals-locks/<phase>.sha256 has a line
+   * for <rel> with `hash` and a later line for <rel> with `now`.
+   * @param {string} phase @param {string} rel @param {string} hash @param {string} now
+   */
+  const relockedLater = (phase, rel, hash, now) => {
+    const evs = (files.get(`${phase}.sha256`)?.events || []).filter(e => e.path === rel);
+    return evs.some(a => a.hash === hash && evs.some(b => b.line > a.line && b.hash === now));
+  };
   /** on-disk field copy check @param {string} phase @param {string} rel @param {string} hash @param {string} where */
   const disk = (phase, rel, hash, where) => {
     const key = `${phase}\0${rel}\0${hash}`;
@@ -304,7 +314,10 @@ function checkLedger(repo, lockFiles, dirs, opts) {
     const abs = join(dir, ...rel.split("/")), rec = join(dir, "locked.sha256");
     /** @type {string[]} */ const why = [];
     if (!existsSync(abs) || !statSync(abs).isFile()) why.push("missing on disk");
-    else if (sha256(readFileSync(abs)) !== hash && !restoredCopy(dir, rel, hash)) why.push(`differs on disk (sha256 ${sha256(readFileSync(abs))}, ledger ${hash})`);
+    else {
+      const now = sha256(readFileSync(abs));
+      if (now !== hash && !(relockedLater(phase, rel, hash, now) && restoredCopy(dir, rel, hash))) why.push(`differs on disk (sha256 ${now}, ledger ${hash})`);
+    }
     if (!existsSync(rec) || !(parseLock(readFileSync(rec, "utf8")).get(hash) || []).includes(rel)) why.push(`not listed with ${hash} in ${fieldRef(phase, "locked.sha256")}`);
     if (why.length) problems.push(`${where}: field copy ${fieldRef(phase, rel)} ${why.join("; ")}.`);
   };
