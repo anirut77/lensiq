@@ -326,7 +326,11 @@
     if (o.include || !t) return t;
     const per = personal || {};
     const parts = String(per.birth || "").split(/\s+/).filter(Boolean);
-    const forms = birthForms(parts.filter(x => x.length >= 3 || /^\d{4}$/.test(x)));
+    // the partner's date as a pair ("20 กันยายน 2535", fortune-share.js personalOf; Fable G1): its words and year are dates like the
+    // birth date's, and a range with the partner's day-month at an end, or the partner's year, goes whole (privacy wins)
+    const partners = [].concat(per.partner || []).map(v => String(v || "").trim()).filter(Boolean);
+    const pParts = [].concat(...partners.map(v => v.split(/\s+/))).filter(x => x.length >= 3 || /^\d{4}$/.test(x));
+    const forms = birthForms(parts.filter(x => x.length >= 3 || /^\d{4}$/.test(x)).concat(pParts));
     const SP = share(), scrub = o.scrub || (SP && SP.scrub);
     // what the person typed and their names go first, whole, even when they hold a range ("\u0E1C\u0E21\u0E40\u0E01\u0E34\u0E14 15 \u0E2A.\u0E04. - 20 \u0E2A.\u0E04. \u0E08\u0E30\u0E14\u0E35\u0E44\u0E2B\u0E21");
     // a bare number ("15", "8") or a value that is only a piece of a range in the text is a date piece and waits for the date and
@@ -369,6 +373,8 @@
     const typedYears = (per.typed || []).map(v => String(v || "").trim()).filter(v => /^\d{4}$/.test(v) && !nearYear(v));
     const bd = dayMonth(per.birth);
     const isBirth = e => { const x = dayMonth(e); return !!(bd && x && x.d === bd.d && x.m === bd.m); };
+    const pdm = partners.map(dayMonth).filter(Boolean);
+    const isPartner = e => { const x = dayMonth(e); return !!(x && pdm.some(q => q.d === x.d && q.m === x.m)); };
     let cut = false;
     // fixed ranges are set aside under a mark with no digit or letter in it (nothing below can match it), and put back at the end;
     // a range with a year, or one that starts or ends on the birth day-month with no sign / period label beside it, holds the
@@ -385,6 +391,7 @@
       // a range that holds something the person typed (a partner's date "20 September 1992 – 25 September 1992", a typed
       // "15 ส.ค.") is theirs and goes whole (F2 / F3)
       const ml = m.toLowerCase();
+      if (ends.some(isPartner)) { cut = true; return " "; }
       if (ownLow.some(v => ml.includes(v)) || typedYears.some(y => new RegExp("(?<!\\d)" + y + "(?!\\d)").test(m))) { cut = true; return " "; }
       const birthEnd = ends.some(isBirth);
       const before0 = all.slice(Math.max(0, at - 40), at);
@@ -538,13 +545,24 @@
      own cut, locked). No unit fits: the group is left out. */
   const LIMIT_A4 = { th: { sum: 600, main: 380, plan: 220 }, en: { sum: 700, main: 440, plan: 260 }, zh: { sum: 220, main: 140, plan: 90 } };
   const LEADIN_A4 = {
-    th: { end: [/(?:ดังนี้|ต่อไปนี้|[:：])$/, /(?:^|\s)(?:สำหรับ|เกี่ยวกับ|ในเรื่อง)\S*$/, /(?:และ|แต่|หรือ|กับ|ว่า|คือ|โดย|เพราะ|ซึ่ง)$/],
+    th: { end: [/(?:ดังนี้|ต่อไปนี้|ได้แก่|เช่น|[:：])$/, /(?:^|\s)(?:สำหรับ|เกี่ยวกับ|ในเรื่อง)\S*$/, /(?:และ|แต่|หรือ|กับ|ว่า|คือ|โดย|เพราะ|ซึ่ง)$/],
       front: /^.{0,80}?(?:ดังนี้|ต่อไปนี้)[:：]?\s+(?=\S)/ },
-    en: { end: [/(?:as follows|the following|below)[.:]?$/i, /[:：]$/, /\b(?:and|but|with|or)[.,]?$/i],
+    en: { end: [/(?:as follows|the following|below|including|includes?|such as|for example)[.:,]?$/i, /[:：]$/, /\b(?:and|but|with|or)[.,]?$/i],
       front: /^.{0,120}?(?:as follows|the following)[:.]?\s+(?=\S)/i },
-    zh: { end: [/(?:如下|以下)[。：:，,]?$/, /[：:]$/, /(?:和|但|与|而|对于|关于)[。，,]?$/], front: /^.{0,60}?(?:如下|以下)[：:，,]\s*(?=\S)/ },
+    zh: { end: [/(?:如下|以下|包括|例如|比如)[。：:，,]?$/, /[：:]$/, /(?:和|但|与|而|对于|关于)[。，,]?$/], front: /^.{0,60}?(?:如下|以下)[：:，,]\s*(?=\S)/ },
   };
+  // a sentence mark followed by a space. A dot is not one after an abbreviation or in a number (Fable G2): Thai uses the dot for
+  // abbreviations ("พ.ศ.", "ก.ค.", "10.30 น."), so in Thai text a dot ends a sentence only after a Latin word (an English sentence
+  // quoted in Thai text); in English a dot after a short abbreviation ("No.", "Dr.", "vs.", "a.m.", "Sep."), a single letter,
+  // or before a small letter or a digit is not a sentence end
   const SENT_END = { th: /[.!?](?=\s)/g, en: /[.!?](?=\s)/g, zh: /[。！？]/g };
+  const EN_ABBR = /(?:^|[\s(])(?:[A-Za-z]|no|nos|dr|mr|mrs|ms|st|vs|etc|approx|jr|sr|prof|fig|figs|vol|ca|cf|incl|dept|est|jan|feb|mar|apr|jun|jul|aug|sep|sept|oct|nov|dec|mon|tue|tues|wed|thu|thur|thurs|fri|sat|sun|[a-z]+\.[a-z]+)$/i;
+  const realEnd = (s, i, lang) => {
+    if (s[i] !== ".") return true;
+    if (lang === "th" && !/[A-Za-z]$/.test(s.slice(0, i))) return false;
+    if (EN_ABBR.test(s.slice(Math.max(0, i - 12), i))) return false;
+    return !/^\s+[a-z0-9]/.test(s.slice(i + 1, i + 4));
+  };
   /** one whole printable text from a unit, or "" (see above) */
   function fitA4(s, n, lang) {
     const L = LEADIN_A4[lang];
@@ -553,9 +571,15 @@
     if (!s || L.end.some(r => r.test(s))) return "";
     if (s.length <= n) return s;
     const head = s.slice(0, n + 1), re = new RegExp(SENT_END[lang].source, "g");
-    let at = -1, m; while ((m = re.exec(head))) if (m.index + 1 <= n) at = m.index + 1;
+    let at = -1, m; while ((m = re.exec(head))) if (m.index + 1 <= n && realEnd(s, m.index, lang)) at = m.index + 1;
     const cut = at > 0 ? head.slice(0, at).trim() : "";
     return cut && !L.end.some(r => r.test(cut)) ? cut : "";
+  }
+  /** a folded screen paragraph's parts joined (as fortune-read.js SEP: no space in Chinese), then cleaned once: a date cut across
+   *  two parts is still found (Fable G7) */
+  function partsWhole(texts, lang, clean) {
+    const j = (texts || []).map(x => String(x || "").replace(/\s+/g, " ").trim()).filter(Boolean).join(lang === "zh" ? "" : " ");
+    return String((clean || (x => x))(j) || "").replace(/\s+/g, " ").trim();
   }
   /** consecutive parts of one screen paragraph (fromDom's non-enumerable "part" mark) joined back into the paragraph */
   function joinParts(blocks, lang) {
@@ -565,8 +589,9 @@
     for (const b of blocks || []) {
       const last = at >= 0 ? out[at] : null;
       if (b && b.t === "p" && b.part != null && last && last.part === b.part && !last.caution && !b.caution) {
-        const j = Object.assign({}, last, { text: String(last.text || "").replace(/\s+$/, "") + (lang === "zh" ? "" : " ") + String(b.text || "").trim() });
+        const j = Object.assign({}, last, { text: last.whole != null ? last.whole : String(last.text || "").replace(/\s+$/, "") + (lang === "zh" ? "" : " ") + String(b.text || "").trim() });
         Object.defineProperty(j, "part", { value: b.part, enumerable: false });
+        if (last.whole != null) Object.defineProperty(j, "whole", { value: last.whole, enumerable: false });
         out[at] = j;
         continue;
       }
@@ -576,10 +601,27 @@
     return out;
   }
   /** the first unit of a group that prints whole (paragraphs and list items in order; cautions left out) */
-  function unitA4(blocks, n, lang) {
+  /** a unit without a sentence already printed (the summary), only where that sentence starts and ends on the unit's sentence
+   *  boundaries: at the unit's start or end, or between sentence marks (EN / ZH). Thai has no marks: only at the start or the
+   *  end. Inside a sentence ("前者显示，<summary>。"): "" (the unit is skipped) */
+  function dropSentence(u, d, lang) {
+    const i = u.indexOf(d), before = u.slice(0, i).trim(), after = u.slice(i + d.length).trim();
+    const mark = /[。！？.!?]$/, lead = /^[。！？.!?]/;
+    if (lang === "th" ? before && after : !((!before || mark.test(before)) && (!after || lead.test(after)))) return "";
+    return (before + (lang === "zh" ? "" : " ") + after.replace(lead, "").trim()).replace(/\s+/g, " ").trim();
+  }
+  // o.marked (the page's reading paragraphs carry the fold's "part" mark, Fable G3): only those paragraphs are the reading; an
+  // unmarked paragraph (a disclaimer, a pointer to a control, a page note) or a list (a table) is not taken. o.drop: a sentence
+  // already printed (the summary) is taken out of a unit first; it starts and ends on the reading's sentence boundaries
+  function unitA4(blocks, n, lang, o) {
+    o = o || {};
     for (const b of joinParts(blocks, lang)) {
+      if (o.marked && !(b.t === "p" && b.part != null)) continue;
       const us = b.t === "p" && b.text && !b.caution ? [b.text] : b.t === "list" ? (b.items || []).filter(x => x && x.text).map(x => x.text) : [];
-      for (const u of us) { const t = fitA4(u, n, lang); if (t) return t; }
+      for (let u of us) {
+        if (o.drop && o.drop.length >= 8 && u.includes(o.drop)) { u = dropSentence(u, o.drop, lang); if (!u) continue; }
+        const t = fitA4(u, n, lang); if (t) return t;
+      }
     }
     return "";
   }
@@ -596,6 +638,7 @@
     let rest = plain.filter(s => s !== planSec);
     const named = rest.findIndex(s => SUM_RE.test(s.heading || ""));
     if (named > 0) rest = rest.slice(named);
+    const marked = secs.some(x => x.blocks.some(b => b && b.part != null));
     const sum = rest[0], sumText = sum ? unitA4(sum.blocks, lim.sum, lang) : "";
     if (sumText) out.push({ level: 2, heading: sum.heading || w.summary, blocks: [{ t: "p", text: sumText }] });
     const seen = new Set([normH(sum && sum.heading)]);
@@ -604,7 +647,7 @@
       if (main.length >= 5) break;
       const h = normH(s.heading); if (!h || seen.has(h)) continue;
       seen.add(h);
-      const t = unitA4(s.blocks, lim.main, lang);
+      const t = unitA4(s.blocks, lim.main, lang, { marked, drop: sumText });
       if (t) main.push({ level: 3, heading: s.heading, blocks: [{ t: "p", text: t }] });
     }
     if (main.length) out.push({ level: 2, heading: w.main, blocks: [] }, ...main);
@@ -621,7 +664,7 @@
     return Object.assign({}, model, { sections: out, short: true });
   }
 
-  const api = { W, RW, PAGE_NO, SIZES, FONT, ICON_PATH, LEGEND, LW, legendOf, render, pageCSS, langOf, scrubText, mergeHeads, receipt, shortA4, CSS_FILE: "fortune-print.css" };
+  const api = { W, RW, PAGE_NO, SIZES, FONT, ICON_PATH, LEGEND, LW, legendOf, render, pageCSS, langOf, scrubText, mergeHeads, receipt, shortA4, partsWhole, CSS_FILE: "fortune-print.css" };
 
   /* ================================ browser ================================ */
   if (typeof document === "undefined" || (NODE && !root.document)) {
@@ -732,7 +775,19 @@
     // non-enumerable mark: the model's own fields (and every check that compares them) stay as they were
     const para = (e, extra) => {
       const r = inlineOf(e, ctx), b = Object.assign({ t: "p", text: r.text, sw: r.sw }, extra || {}), k = e.getAttribute && e.getAttribute("data-lq-para");
-      if (k != null && k !== "") Object.defineProperty(b, "part", { value: k, enumerable: false });
+      if (k != null && k !== "") {
+        Object.defineProperty(b, "part", { value: k, enumerable: false });
+        // the first part carries the whole paragraph, joined from the raw parts and then cleaned once (Fable G7)
+        const prevPart = x => { for (let q = x.previousElementSibling; q; q = q.previousElementSibling) { if (q.getAttribute("data-lq-para") != null) return q; if (!q.matches(".lq-advice")) return null; } return null; };
+        const pv = prevPart(e);
+        if (!pv || pv.getAttribute("data-lq-para") !== k) {
+          const raw = [e.textContent];
+          for (let q = e.nextElementSibling; q; q = q.nextElementSibling) {
+            if (q.getAttribute("data-lq-para") === k) raw.push(q.textContent); else if (!q.matches(".lq-advice")) break;
+          }
+          if (raw.length > 1) Object.defineProperty(b, "whole", { value: partsWhole(raw, lang, ctx.clean), enumerable: false });
+        }
+      }
       add(b);
     };
     const listOf = e => {

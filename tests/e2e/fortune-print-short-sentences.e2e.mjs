@@ -10,6 +10,9 @@
 //   S2  no printed paragraph ends in a lead-in: TH "ดังนี้" / "ต่อไปนี้" / ":" / a last phrase "สำหรับ…" / a bare connective; EN "as
 //       follows" / "the following" / ":" / "and" / "but" / "with"; ZH "如下" / "以下" / "：" (horoscope "ความรัก: … มีจุดที่ควรรู้ดังนี้")
 //   S3  the belief notice is in the report once (the footer), not again as a paragraph
+//   S4  (Fable G3) no paragraph of the result that is not the reading's own (a disclaimer, the pointer to the beliefs picker "เลือก
+//       ความเชื่อของคุณ…", a page note) fills a slot of the short paper
+//   S5  (Fable G3) the summary's sentence is not printed again under "ภาพรวม"
 import { assert } from "./cdp.mjs";
 
 const S = JSON.stringify;
@@ -64,7 +67,11 @@ const SCREEN_PARAS = `(() => { const sep = (document.documentElement.lang || "th
   }
   // the summary's key points are whole elements of their own (a clause of the reading, quoted): not parts of a paragraph
   const keys = [...document.querySelectorAll(".fa-summary li")].map(li => { const c = li.cloneNode(true); c.querySelectorAll("b").forEach(b => b.remove()); return c.textContent.trim(); });
-  return { paras: out.map(x => x.t.replace(/\\s+/g, " ")), keys }; })()`;
+  // S4: paragraphs of the result that are not the reading's own (a disclaimer, a pointer to a control, a page note)
+  const r = window.LQShare.resultFor(null), root = r && document.querySelector(r.printRoot || r.root);
+  const other = root ? [...root.querySelectorAll("p")].filter(p => !p.hasAttribute("data-lq-para") && !p.closest(".fa-summary, .fa-plan, .lq-advice, figure, figcaption"))
+    .map(p => p.textContent.replace(/\\s+/g, " ").trim()).filter(t => t.length >= 20) : [];
+  return { paras: out.map(x => x.t.replace(/\\s+/g, " ")), keys, other }; })()`;
 const LEADIN = {
   th: [/(?:ดังนี้|ต่อไปนี้|[:：])$/, /(?:^|\s)(?:สำหรับ|เกี่ยวกับ|ในเรื่อง)\S*$/, /(?:และ|แต่|หรือ|กับ|ว่า|คือ|โดย|เพราะ|ซึ่ง)$/],
   en: [/(?:as follows|the following|below)[.:]?$/i, /[:：]$/, /\b(?:and|but|with|or)[.,]?$/i],
@@ -108,14 +115,22 @@ export default async function ({ base, launch, check, fakeCams }) {
           const fu0 = full.units.map(fold), fu = fu0.slice(), bad = bad0;
           for (let i = 0; i < fu0.length; i++) for (let j = i + 1; j < Math.min(fu0.length, i + 8); j++) fu.push(fu0.slice(i, j + 1).join(""));
           const units = short.units.filter(u => u !== more), kinds = short.kinds.filter((k, i) => short.units[i] !== more);
+          // a main unit printed without the summary's sentence (G3): whole when it stands right before or after that sentence
+          const sumF = units.length ? fold(units[0]) : "\u0000";
+          const besideSum = f => f !== sumF && paras.concat(fu).some(x => x.includes(f + sumF) || x.includes(sumF + f) || x.includes(sumF + "。" + f) || x.includes(sumF + "." + f));
           for (const [ui, u] of units.entries()) {
             const f = fold(u);
+            if (besideSum(f)) { if (LEADIN[lang].some(r => r.test(u))) bad.push("S2 lead-in: " + u.slice(-50)); continue; }
             if (/…$/.test(u)) bad.push("S1 cut with …: " + u.slice(-50));
             else if (!(fu.includes(f) || fu.some(x => x.endsWith(f)) || (MARK.test(u) && fu.some(x => x.startsWith(f))))) bad.push("S1 cut mid-sentence: " + u.slice(-50));
             // a part of a screen paragraph (the fold's cut, e.g. "… มือธาตุน้ำตีความได้ว่าในทีม") is not a sentence end
             if (kinds[ui] === "P" && !MARK.test(u) && !keys.includes(f) && paras.some(x => x !== f && x.includes(f) && !x.endsWith(f))) bad.push("S1 a part of a screen paragraph: " + u.slice(-50));
             if (LEADIN[lang].some(r => r.test(u))) bad.push("S2 lead-in: " + u.slice(-50));
           }
+          // S4 the main reading is the reading's own paragraphs only; S5 the summary's sentence is printed once
+          const others = scr.other.map(fold).filter(x => x.length >= 12);
+          for (const u of units) { const f = fold(u); const o = others.find(x => f.includes(x) || x.includes(f)); if (o) bad.push("S4 not the reading's own: " + u.slice(0, 50)); }
+          if (units.length) { const sum = fold(units[0]), all = units.map(fold).join("|"); if (sum.length >= 12 && all.split(sum).length - 1 > 1) bad.push("S5 the summary is printed again: " + units[0].slice(0, 40)); }
           if (units.length < 4) bad.push("only " + units.length + " paragraphs: " + S(units.map(u => u.slice(0, 30))));
           if (short.lines !== 1) bad.push("S3 footer lines " + short.lines);
           const line = await page.evaluate(() => (document.querySelector(".lq-disc-line, [data-i18n='fortune.disc.line']") || {}).textContent || "");

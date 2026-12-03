@@ -263,3 +263,28 @@ R2 / P1 / S5 / entry27 checks read. Design A avoids that:
   code; 9 / 9 after). The summary's key points (`.fa-summary li`) are whole elements of their own and are accepted as they are.
   fortune-print-short H7 now reads each option label whole (a Thai label is wrapped word by word in spans; the single word
   "ข้อมูล" in a reading was taken for the label).
+
+## 2026-12-03: Fable review of 83beb7c9 (G1-G7), test first
+
+All new tests failed on 83beb7c9 first (unit: signrange6 P1, P2, P5, P6; short-sentences B6, B7; short-groups S4, S5; browser:
+fortune-print-short-sentences S4 / S5).
+- G1 (privacy): fortune-share.js personalOf also returns `partner`: the partner's date as one pair ("20 กันยายน 2535", per form
+  prefix hsP / rpB). scrubText treats its words and year like the birth date's, and a range with the partner's day-month at an end
+  goes whole, labelled or not; the partner's year cuts a range also when it is this year or next (CE / BE): privacy wins over
+  keeping a range. K1-K4 hold (P4). `tests/unit/fortune-print-signrange6.test.js` P1-P6.
+- G2: a dot after an abbreviation or in a number is not a sentence end: in Thai text a dot ends a sentence only after a Latin word
+  ("พ.ศ.", "ก.ค.", "10.30 น." never); in English not after a short abbreviation (No., Dr., vs., a.m., month / day names), a single
+  letter, or before a small letter / digit. With no real end in the limit the unit is skipped (B6).
+- G3: the main reading is taken only from the reading's own paragraphs when the page marks them (the fold's `data-lq-para`): no
+  disclaimer, pointer to the beliefs picker or page note fills a slot; caution parts are skipped; a group with nothing left is
+  left out. The summary's sentence is taken out of a main unit only where it stands on the unit's sentence boundaries (at its
+  start or end; in EN / ZH also between sentence marks); a unit holding it inside a sentence ("前者显示，<summary>。") is skipped. Why the face sample showed it: that reading has no work / money groups, and its "สิ่งที่ควรทำ" group is caution parts
+  plus a separate disclaimer paragraph, so the disclaimer and the next (non-reading) groups filled the slots (S4-S6).
+- G4: lead-in endings also "ได้แก่", "เช่น", "including", "include(s)", "such as", "for example", "包括", "例如", "比如" (B7).
+- G6: "Sep" / "September" are one month for the partner pair; a name "April Smith" goes while "Aries (Mar 21 – Apr 19)" stays (P5).
+- G7: the parts of a folded paragraph are joined from the raw screen text and then cleaned once (`LQPrint.partsWhole`, used by
+  fromDom for the first part; a date cut across two parts is found; P6).
+- G5 (one-character names): not changed, reported. The share card's scrub (fortune-share.js patternsOf) skips values under two
+  characters, so a one-character name ("明", "A") is not taken out of the text, on the card or on paper; K3 only stopped it from
+  marking a range. Taking out one character everywhere would cut ordinary words ("明白"); a whole-word rule for such names needs a
+  decision (the same scrub serves the share card).

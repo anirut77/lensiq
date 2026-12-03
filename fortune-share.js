@@ -391,7 +391,7 @@
     return txt(el).slice(0, 400);
   }
   function personalOf() {
-    const out = { birth: "", names: [], ages: [], typed: [] }, parts = [];
+    const out = { birth: "", names: [], ages: [], typed: [], partner: [] }, parts = [], pdate = {};
     for (const e of /** @type {any[]} */ ([...doc.querySelectorAll("input, textarea, select")])) {
       if (e.closest("#lqShareDlg")) continue;
       const id = e.id || "", type = (e.type || "").toLowerCase();
@@ -406,7 +406,12 @@
       if (/(Name|Nick)$/i.test(id) && !/Lead/.test(id)) { (partner ? out.typed : out.names).push(raw); continue; }
       if (/Age$/i.test(id)) { out.ages.push(raw); continue; }
       if (/(Day|Month|Year|BirthYear|Time)$/.test(id) && !/^(plTime|zdYear|zdChongYear|rpYear)$/.test(id)) {
-        if (partner) { out.typed.push(raw); if (v !== raw) out.typed.push(v); continue; }
+        if (partner) {
+          out.typed.push(raw); if (v !== raw) out.typed.push(v);
+          // the partner's date also as one pair (day month year), so print can tell it from a range of anyone (Fable G1)
+          if (!/Time$/.test(id)) (pdate[id.slice(0, 3)] = pdate[id.slice(0, 3)] || []).push(v || raw);
+          continue;
+        }
         if (e.disabled) continue;
         parts.push(v); if (raw && raw !== v) out.typed.push(raw);
         continue;
@@ -415,6 +420,7 @@
       if (raw.length >= 2) out.typed.push(raw);
     }
     out.birth = parts.join(" ").trim();
+    out.partner = Object.values(pdate).map(a => a.join(" ").trim()).filter(Boolean);
     return out;
   }
   function linkOf() {

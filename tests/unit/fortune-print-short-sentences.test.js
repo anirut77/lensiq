@@ -20,9 +20,9 @@ const LP = require("../../fortune-print.js");
 require("../../fortune-share.js"); // render() takes the footer line from it
 
 const LEADIN = {
-  th: [/(?:ดังนี้|ต่อไปนี้|[:：])$/, /(?:^|\s)(?:สำหรับ|เกี่ยวกับ|ในเรื่อง)\S*$/, /(?:และ|แต่|หรือ|กับ|ว่า|คือ|โดย|เพราะ|ซึ่ง)$/],
-  en: [/(?:as follows|the following|below)[.:]?$/i, /[:：]$/, /\b(?:and|but|with|or)[.,]?$/i],
-  zh: [/(?:如下|以下)[。：:，,]?$/, /[：:]$/],
+  th: [/(?:ดังนี้|ต่อไปนี้|ได้แก่|เช่น|[:：])$/, /(?:^|\s)(?:สำหรับ|เกี่ยวกับ|ในเรื่อง)\S*$/, /(?:และ|แต่|หรือ|กับ|ว่า|คือ|โดย|เพราะ|ซึ่ง)$/],
+  en: [/(?:as follows|the following|below|including|includes?|such as|for example)[.:,]?$/i, /[:：]$/, /\b(?:and|but|with|or)[.,]?$/i],
+  zh: [/(?:如下|以下|包括|例如|比如)[。：:，,]?$/, /[：:]$/],
 };
 const leadIn = (t, lang) => LEADIN[lang].some(r => r.test(String(t).trim()));
 const ENDS = { th: /[.!?]$/, en: /[.!?]$/, zh: /[。！？]$/ };
@@ -146,5 +146,40 @@ test("B5 the parts of one screen paragraph (the read-more fold, data-lq-para) ar
     const m3 = model(lang);
     m3.sections.splice(2, 0, { level: 2, heading: h, blocks: [part(parts[0], "0"), { t: "advice", sw: [{ hex: "#1e40af", name: "blue" }] }, part(parts[1], "0")] });
     assert.deepEqual(printed(LP.shortA4(m3), lang).filter(x => x[0] === h).map(x => x[1]), [whole], lang + " parts joined across an advice box");
+  }
+});
+
+// Fable review of 83beb7c9, G2 (blocking): a dot that ends an abbreviation or a number is not a sentence end. A unit that has
+// no real sentence end within the limit is skipped, never cut at such a dot.
+test("B6 no cut at an abbreviation or number dot (พ.ศ. / 10.30 น. / ก.ค. / No. / Dr. / vs.)", () => {
+  const long = (lang, head) => head + " " + Array.from({ length: 30 }, () => lang === "en" ? "and the reading goes on about the way you work" : "และคำอ่านยังต่อไปเรื่องวิธีทำงานของคุณ").join(" ");
+  const cases = {
+    th: ["คุณเริ่มงานนี้ตั้งแต่ปี พ.ศ. 2500 แล้ว", "นัดสำคัญเวลา 10.30 น. ของทุกวัน", "ช่วง 15 ก.ค. ถึง 15 ส.ค. เป็นช่วงดี"],
+    en: ["Look at palace No. 5 on the chart", "Dr. Smith vs. Jones is a match of minds", "Around 10.30 a.m. your energy is high"],
+  };
+  for (const lang of ["th", "en"]) for (const head of cases[lang]) {
+    const m = { lang, title: "t", sections: [
+      { level: 2, heading: lang === "th" ? "สรุปสั้น" : "Summary", blocks: [{ t: "p", text: lang === "th" ? "คุณช่างคิด" : "You think fast." }] },
+      { level: 2, heading: "X", blocks: [{ t: "p", text: long(lang, head) }] },
+      { level: 2, heading: "Y", blocks: [{ t: "p", text: lang === "th" ? "คุณทำงานเป็นทีมได้ดี" : "You work well in a team." }] },
+    ] };
+    const got = printed(LP.shortA4(m), lang);
+    for (const [h, t] of got) assert.ok(!/(?:พ\.ศ|น|ก\.ค|ส\.ค|No|Dr|vs|a\.m|\d)\.$/.test(t), `${lang} ${h}: cut at an abbreviation dot: "${t.slice(-40)}"`);
+    assert.ok(!got.some(x => x[0] === "X"), `${lang}: the unit with no real sentence end is skipped: ${JSON.stringify(got.filter(x => x[0] === "X"))}`);
+  }
+});
+
+// Fable G4: more lead-in words ("ได้แก่", "เช่น", "including", "包括") end a unit that only points at what follows
+test("B7 lead-in words ได้แก่ / เช่น / including / 包括 at the end skip the unit", () => {
+  const LEAD = { th: ["จุดเด่นของคุณ ได้แก่", "สิ่งที่ควรทำ เช่น"], en: ["Your strengths include, including"], zh: ["你的优点包括"] };
+  const NEXT = { th: "คุณทำงานเป็นทีมได้ดี", en: "You work well in a team.", zh: "你善于团队合作。" };
+  const SUMS = { th: "คุณช่างคิดและพูดเก่ง", en: "You think fast.", zh: "你思维敏捷。" };
+  for (const lang of ["th", "en", "zh"]) for (const l of LEAD[lang]) {
+    const m = { lang, title: "t", sections: [
+      { level: 2, heading: lang === "th" ? "สรุปสั้น" : lang === "zh" ? "简要总结" : "Summary", blocks: [{ t: "p", text: SUMS[lang] }] },
+      { level: 2, heading: "X", blocks: [{ t: "p", text: l }, { t: "p", text: NEXT[lang] + (lang === "zh" ? "这一点" : " x") }] },
+    ] };
+    const got = printed(LP.shortA4(m), lang).filter(x => x[0] === "X").map(x => x[1]);
+    assert.deepEqual(got, [NEXT[lang] + (lang === "zh" ? "这一点" : " x")], `${lang}: "${l}" skipped`);
   }
 });

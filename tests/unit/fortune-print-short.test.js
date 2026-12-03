@@ -26,9 +26,10 @@ const LINE = {
   en: "Based on astrological principles, which are a matter of personal belief. Please use your own judgement.",
   zh: "基于命理学原则，属个人信仰，请自行判断。",
 };
-const para = (n, lang) => Array.from({ length: n }, (_, i) => lang === "zh" ? `这是第${i + 1}句很长的解读内容，说明性格和方向。` : `Sentence ${i + 1} of a long reading about character and direction.`).join(" ");
+// each group its own words (the short version leaves out a sentence already printed in the summary, Fable G3)
+const para = (n, lang, h) => Array.from({ length: n }, (_, i) => lang === "zh" ? `这是${h || ""}第${i + 1}句很长的解读内容，说明性格和方向。` : `Sentence ${i + 1} of a long reading about ${h || "character"} and direction.`).join(" ");
 function model(lang) {
-  const g = (h, extra) => Object.assign({ level: 2, heading: h, blocks: [{ t: "p", text: para(12, lang) }, { t: "p", text: para(8, lang) }] }, extra || {});
+  const g = (h, extra) => Object.assign({ level: 2, heading: h, blocks: [{ t: "p", text: para(12, lang, h) }, { t: "p", text: para(8, lang, h) }] }, extra || {});
   return {
     lang, title: "LENSIQ test", sections: [
       { level: 2, heading: "", blocks: [{ t: "photofig", src: "data:image/png;base64,AAAA", w: 88, alt: "figure", legend: [] }] },
