@@ -668,8 +668,9 @@
   /** เลือกมือหลักจาก hands = [{box:{x,y,w,h} (px)}]: มือเดิม (IoU ≥ 0.3 กับ prevBox 0..1) ไม่เช่นนั้นมือที่ใกล้กลางกรอบนำทาง → {index, n, boxN} */
   function pickHand(hands, prevBox, W, H) {
     hands = hands || [];
-    var boxes = hands.map(function (h) { return LQT.toNorm(h.box, W, H); });
-    var r = LQT.pickPrimary(boxes, prevBox || null, { minIou: 0.3, prefer: /** @type {any} */ (GUIDE_C) });
+    var T = root.LQTrack || LQT; // palm.html fetches lensiq-track.js after the page is usable (S2, fortune-s2-speed): read it at call time
+    var boxes = hands.map(function (h) { return T.toNorm(h.box, W, H); });
+    var r = T.pickPrimary(boxes, prevBox || null, { minIou: 0.3, prefer: /** @type {any} */ (GUIDE_C) });
     return { index: r.index, n: r.n, continuity: r.continuity, boxN: r.index >= 0 ? boxes[r.index] : null };
   }
   /** มือแบสมมติ 21 จุดในกรอบ box (px) — ใช้กับตัวตรวจจับจำลองในการทดสอบเท่านั้น
@@ -878,11 +879,26 @@ if (typeof window !== "undefined" && typeof document !== "undefined" && document
     });
     return lazyP[src];
   }
+  /* lensiq-track.js (hand box tracker, about 30 KB) is used only once a hand is looked for, so palm.html has no tag for it (S2,
+     fortune-s2-speed): deps() and loadModels() fetch it, detectHands() waits for it. Same URL as on every other page. */
+  var trackP = null;
+  function trackDep() {
+    if (window.LQTrack) return Promise.resolve();
+    if (!trackP) trackP = new Promise(function (res, rej) {
+      var sc = document.createElement("script"); sc.src = "lensiq-track.js?v=3"; sc.async = true;
+      var fail = function () { trackP = null; sc.remove(); rej(new Error("load")); };
+      sc.onload = function () { if (window.LQTrack) res(); else fail(); };
+      sc.onerror = fail;
+      document.body.appendChild(sc);
+    });
+    return trackP;
+  }
   var depsP = null, domReady = new Promise(function (r) { if (document.readyState !== "loading") r(); else document.addEventListener("DOMContentLoaded", function () { r(); }, { once: true }); });
   function deps() { // the lazy tags come after this file in palm.html: wait until the parser has reached them
     if (!depsP) depsP = domReady.then(function () { return Promise.all([
       lazyLoad(/(^|\/)palm-kb\.js(\?|$)/, function () { return !!window.PALM_KB; }),
-      lazyLoad(/(^|\/)fortune-ai\.js(\?|$)/, function () { return !!window.FortuneAI; })
+      lazyLoad(/(^|\/)fortune-ai\.js(\?|$)/, function () { return !!window.FortuneAI; }),
+      trackDep()
     ]); }).then(function () { onDeps(); }, function (e) { depsP = null; throw e; });
     return depsP;
   }
@@ -1072,6 +1088,7 @@ if (typeof window !== "undefined" && typeof document !== "undefined" && document
   var FAKE = !!(window.LQDetect && LQDetect.isTest()); // ?fakedet บน localhost: ตัวตรวจจับจำลองสำหรับทดสอบ ไม่โหลดโมเดล
   var modelsP = null;
   function loadModels() {
+    trackDep().catch(function () { /* detectHands() waits for it and reports */ });
     if (FAKE) return deps().then(function () { ready = true; models = models || { fake: true }; engine(function () { return T("palm.eng.readyFake", "พร้อมใช้งาน (ตัวตรวจจับจำลองสำหรับทดสอบ)"); }, "ok"); return models; }, function (e) { loadErr(); throw e; });
     if (!modelsP) modelsP = lazyLoad(/(^|\/)vendor\/face-api\.js(\?|$)/, function () { return !!(window.faceapi && window.faceapi.tf); }).then(function () { return LQDetect.tfBackend(); }).then(function (b) {
       var tf = faceapi.tf;
@@ -1102,6 +1119,7 @@ if (typeof window !== "undefined" && typeof document !== "undefined" && document
   /** หามือในภาพ (สูงสุด 2 มือ): ตรวจฝ่ามือ → จุด 21 จุด → กรอบใหม่จากจุด → จุดรอบสอง (แม่นขึ้น)
       คืน [{pts, score, det, handedness, box:{x,y,w,h} px}] — handedness ดิบจากโมเดล (ภาพไม่กลับด้าน ใช้ PC.guessSide ตัดสินข้างมือ) */
   async function detectHands(src, quick) {
+    await trackDep();
     var W = src.width || src.videoWidth, H = src.height || src.videoHeight;
     if (FAKE) {
       var fk = LQDetect.fake(camera.deviceId || "c1", performance.now()) || [];
