@@ -101,3 +101,11 @@ ba5967be2624e506a61e9958fa33b5eda10572d2e67e7462f1b6070c77d4fc9f  pin-9/eval-loc
 3245426f4f43d078a270c5824e3b88e219c61d9ccbf5d07fb5af323aaf0c8aa6  pin-9/eval-locks-diff-check-history.test.js
 ba5967be2624e506a61e9958fa33b5eda10572d2e67e7462f1b6070c77d4fc9f  tools/eval-locks-diff-check.mjs  # repo file (same commit as lock 2026-12-03T09:12:50Z; field: ~/LENSIQ-field/evals/eval-guard/pin-9/eval-locks-diff-check.mjs)
 3245426f4f43d078a270c5824e3b88e219c61d9ccbf5d07fb5af323aaf0c8aa6  tests/unit/eval-locks-diff-check-history.test.js  # repo file (same commit as lock 2026-12-03T09:12:50Z; field: ~/LENSIQ-field/evals/eval-guard/pin-9/eval-locks-diff-check-history.test.js)
+# RE-LOCK 2026-12-03 (coordinator, pin-10 after the Fable verdict on d9adad29, one blocker): tools/eval-locks-diff-check.mjs parses lock lines as the guard does (a final added line ending CR LF
+# was never judged) and reports any added line holding CR, tab, another control character, DEL, a BOM or U+0085 / U+2028 / U+2029. tools/eval-guard.mjs unchanged (pin-8). Test locked first:
+# eval-locks-diff-check-chars.test.js (6 tests; 2 pass / 4 fail on d9adad29, 6 / 6 after); the pin-8 and pin-9 tests still pass. pin-4..9 field files untouched.
+# locked 2026-12-03T10:03:56Z (tools/eval-guard.mjs lock, 2 files)
+aa08e21d49aaf2e70fbcde731e8d1cd4274a1ca057364ab94089f76821f806d0  pin-10/eval-locks-diff-check.mjs
+66b5932779643fb0073428dfb0f04ab16ba365c5af8053f4973ff83c04bf2563  pin-10/eval-locks-diff-check-chars.test.js
+aa08e21d49aaf2e70fbcde731e8d1cd4274a1ca057364ab94089f76821f806d0  tools/eval-locks-diff-check.mjs  # repo file (same commit as lock 2026-12-03T10:03:56Z; field: ~/LENSIQ-field/evals/eval-guard/pin-10/eval-locks-diff-check.mjs)
+66b5932779643fb0073428dfb0f04ab16ba365c5af8053f4973ff83c04bf2563  tests/unit/eval-locks-diff-check-chars.test.js  # repo file (same commit as lock 2026-12-03T10:03:56Z; field: ~/LENSIQ-field/evals/eval-guard/pin-10/eval-locks-diff-check-chars.test.js)

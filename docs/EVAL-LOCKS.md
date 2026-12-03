@@ -366,10 +366,14 @@ or of the pushed range with HEAD, and fails when
    branches carry old blocks (fortune-print's `print-report.sha256` and `fortune-share-print.sha256` are new on that
    branch and hold the in-place re-locks of 2026-11-16/17). In a lock file of the base every added line is judged,
    whatever its header says (pin-8 also accepted a back-dated header appended to an existing file: Fable blocker on
-   eef69aed);
+   eef69aed), and since pin-10 it is parsed as the guard parses it (at d9adad29 a final added line ending CR LF was
+   not read as a hash line, so checks 2-4 skipped it: Fable blocker on d9adad29);
 3. an added hash line carries `field:` without the exact `# repo file` marker;
 4. an added `# repo file` line whose `field:` names its own path (same phase) with a hash that is not that path's
-   latest unmarked hash.
+   latest unmarked hash;
+5. (pin-10) an added line holds CR, a tab, another control character (NUL, VT, FF, ESC, ...), DEL, a byte-order mark or
+   a Unicode line separator (U+0085, U+2028, U+2029): lock files are plain LF text, and the check fails closed wherever
+   the guard could read a line differently. No lock file on main or on `origin/fortune-print` holds one.
 
 Checked clean on 2026-12-03: main (parent commit), main since 21c6bb0a and since the pin-4 lock (the pin-4..7 chain),
 and `origin/fortune-print` against its merge base (its relock4 lines included). Test locked first:
@@ -385,16 +389,28 @@ eef69aed; the marked-line case catches a tool that lets `# repo file` lines rese
 `eval-locks-diff-check-history.test.js` 3245426f); `tools/eval-guard.mjs` is unchanged since pin-8; pin-4..8 files
 untouched. Still clean: `origin/fortune-print` against 21c6bb0a, 21c6bb0a..eef69aed, de1d0298..eef69aed.
 
+pin-10 (2026-12-03, Fable verdict on d9adad29): lock lines are parsed as the guard parses them and check 5 was added.
+Test locked first: `tests/unit/eval-locks-diff-check-chars.test.js` (6 tests; 2 pass / 4 fail on d9adad29: CR LF in the
+rule 2, 3 and 4 forms, CR-only, tab, NUL, VT, FF, DEL, BOM, NEL, LS, PS, ESC). Locked 2026-12-03T10:03:56Z as
+`~/LENSIQ-field/evals/eval-guard/pin-10/` (`eval-locks-diff-check.mjs` aa08e21d, `eval-locks-diff-check-chars.test.js`
+66b59327); `tools/eval-guard.mjs` unchanged since pin-8; pin-4..9 files untouched. Still clean: `origin/fortune-print`
+against 21c6bb0a, origin/main~1..origin/main, origin/main..d9adad29, 21c6bb0a..d9adad29. Probed and parsed alike by the
+guard and the check (no fail-closed needed): trailing spaces, non-breaking spaces as separators, non-ASCII text.
+
 Remaining residuals of the CI check, stated plainly:
 
-- A block with a back-dated `# locked` header (before 2026-11-20) in a lock file that is NEW in the change is taken as
-  history by check 2. It is visible in `git diff` and review.
+- A block with a back-dated `# locked` header (before 2026-11-20) in a lock file that is NEW in the checked range is
+  taken as history by check 2, including a file added benignly in one commit and given a back-dated block in a later
+  commit of the same range (the range diff sees one new file). It is visible in `git diff` and review.
 - A force-push to main whose old tip is gone leaves no usable "before": the step then checks only HEAD~1..HEAD.
 - Up to eef69aed, lock file names with non-ASCII characters were skipped in `--head` mode (git quotes them); since
   pin-9 they are read NUL-separated. All 154 current names are ASCII.
-- The field-side residual of pin-7 (a later line added to BOTH records plus the old bytes in `restored-*/`) fails CI
-  check 2 only when that line re-locks the same path with other bytes in an existing lock file; the guard itself
-  (`repo --field`) does not see who wrote the line.
+- The guard alone (`repo --field`) still accepts an in-place line written to BOTH records with the old bytes in
+  `restored-*/`; only CI check 2 stops it (in an existing lock file), which is why the check must parse lock files
+  exactly as the guard does (pin-10).
+- Path spelling variants (e.g. `./x.mjs`, `x.mjs ` with a trailing space) are normalised alike by both; other spellings
+  of the same file (case, `a//x.mjs`) are a new path to CI check 2 and pass it; per the Fable review the guard catches
+  them (the old path's line still differs on disk). Not separately probed in pin-10.
 
 ## Lock records reconciled 2026-11-18
 
