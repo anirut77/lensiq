@@ -164,7 +164,7 @@
     const birthLine = birthOn && per.birth ? L[lang].born + " " + String(per.birth).trim() : null;
     const m = { page: o.page, lang, title: pageName(o.page, lang), lines, birth: birthOn, photo: photoOn, art: artOn, birthLine,
       names: birthOn ? [].concat(per.names || []).filter(Boolean) : [],
-      help: HELP[lang], disclaimer: LINE[lang], link: String(o.link || ""), dateText: dateText(o.date, lang) };
+      help: HELP[lang], disclaimer: lineOf(o.page, lang), link: String(o.link || ""), dateText: dateText(o.date, lang) };
     m.text = [m.title, m.dateText].concat(m.names, lines, birthLine ? [birthLine] : [], [m.help, m.disclaimer, m.link]).filter(Boolean).join("\n");
     return m;
   }
@@ -240,7 +240,13 @@
     "@page{margin:14mm 12mm}" +
     "}";
 
-  const api = { PAGES, L, LINE, HELP, pageName, artLabel, cardModel, scrub, lineUrl, fbUrl, allowed, dateText, PRINT_CSS, last: null };
+  // the palm and face-reading pages name their own school (owner inbox entries 47 item 3 / 54); every other page keeps LINE
+  const SCHOOL_LINE = {
+    palm: { th: "เป็นหลักตำราลายมือ ซึ่งเป็นความเชื่อส่วนบุคคล โปรดใช้วิจารณญาณ", en: "Based on palm-reading principles, which are a matter of personal belief. Please use your own judgement.", zh: "基于手相学原则，属个人信仰，请自行判断。" },
+    faceread: { th: "เป็นหลักตำราโหงวเฮ้ง ซึ่งเป็นความเชื่อส่วนบุคคล โปรดใช้วิจารณญาณ", en: "Based on face-reading principles, which are a matter of personal belief. Please use your own judgement.", zh: "基于面相学原则，属个人信仰，请自行判断。" },
+  };
+  const lineOf = (p, lang) => (SCHOOL_LINE[p] || LINE)[langOf(lang)];
+  const api = { PAGES, L, LINE, SCHOOL_LINE, lineOf, HELP, pageName, artLabel, cardModel, scrub, lineUrl, fbUrl, allowed, dateText, PRINT_CSS, last: null };
 
   /* ================================ browser ================================ */
   if (typeof document === "undefined" || NODE && !root.document) {
@@ -552,7 +558,7 @@
       const w = doc.createElement("div"); w.className = a.className || ""; w.appendChild(body); body = w;
     }
     const pv = doc.createElement("div"); pv.id = "lqPrint"; pv.setAttribute("lang", lg === "zh" ? "zh-Hans" : lg);
-    const head = `<div class="lq-pr-head"><span>LENSIQ · ${escH(pageName(page, lg))}</span><span>${escH(dateText(new Date(), lg))}</span></div><div class="lq-pr-line">${escH(LINE[lg])}</div>`;
+    const head = `<div class="lq-pr-head"><span>LENSIQ · ${escH(pageName(page, lg))}</span><span>${escH(dateText(new Date(), lg))}</span></div><div class="lq-pr-line">${escH(lineOf(page, lg))}</div>`;
     pv.innerHTML = '<table class="lq-pr-t"><thead><tr><td>' + head + '</td></tr></thead><tfoot><tr><td><div class="lq-pr-foot">' + escH(L[lg].made) + " LENSIQ · " + escH(dateText(new Date(), lg)) + // brand and date, no web address (entry 27 item 6)
       '</div></td></tr></tfoot><tbody><tr><td class="lq-pr-body"></td></tr></tbody></table>';
     pv.querySelector(".lq-pr-body").appendChild(body);
