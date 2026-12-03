@@ -3,7 +3,7 @@
 //      tests/e2e/exam-widths.e2e.mjs -> relock-223/) counted as a later lock of the field path: overwrite the field copy with
 //      the repo bytes, put the old bytes in restored-*/ -> pin-6 clean, pin-4 reports.
 //   H2 a rollback hidden by a recurring hash: OLD, NEW, OLD, NEW; disk OLD; NEW restored -> pin-6 excused line 4 (a later OLD
-//      line exists), pin-4 reports it.
+//      line exists), pin-4 reports it (once per path and hash, at line 4).
 // pin-7 rule (tools/eval-guard.mjs, checkLedger disk check): the restored copy excuses a differing line only when the bytes on
 // disk equal the hash of the LATEST UNMARKED (not "# repo file") line for that path in the same lock file, and that line is
 // later than the line being excused. pin-5 / pin-6 tests keep passing. Fixtures: a throw-away repo + evals root per test.
@@ -40,10 +40,14 @@ const problems = s => G.checkRepoLocks({ repo: s.repo, root: s.root, field: true
 const differing = s => problems(s).filter(p => /differs on disk/.test(p)).map(p => Number(p.match(/line (\d+):/)[1]));
 const blocks = list => list.map(([p, b], i) => stamp(i) + `${sha(b)}  ${p}\n`).join("");
 
-test("H2: OLD, NEW, OLD, NEW; disk OLD; NEW (and OLD) restored -> lines 4 and 8 reported (rollback is not hidden by a recurring hash)", () => {
+test("H2: OLD, NEW, OLD, NEW; disk OLD; NEW (and OLD) restored -> NEW reported at line 4 (rollback is not hidden by a recurring hash)", () => {
+  // the disk check runs once per (phase, path, hash), as in pin-4: NEW (lines 4 and 8) is reported once, at its first line
   const t = blocks([["x.mjs", OLD], ["x.mjs", NEW], ["x.mjs", OLD], ["x.mjs", NEW]]);
   const s = sb(t, t, { "p1/x.mjs": OLD, "p1/restored-1/x.mjs": NEW, "p1/restored-2/x.mjs": OLD });
-  try { assert.deepEqual(differing(s), [4, 8], problems(s).join("\n")); } finally { s.done(); }
+  try {
+    assert.deepEqual(differing(s), [4], problems(s).join("\n"));
+    assert.match(problems(s)[0], new RegExp(`differs on disk \\(sha256 ${sha(OLD)}, ledger ${sha(NEW)}\\)`));
+  } finally { s.done(); }
 });
 
 test("control: OLD, NEW, OLD, NEW; disk NEW; OLD restored -> clean", () => {
