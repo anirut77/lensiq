@@ -525,11 +525,46 @@
   }
 
   /* ---------- the A4 short version ("ฉบับย่อ", owner channel entry 39 item 3; Design A) ----------
-     1-2 A4 pages: the figure (face / palm marks, photo OFF by default as everywhere), the summary, the main reading (the first
-     paragraph of up to five groups, cut at a sentence end), the 3-step plan with its colour / icon advice, the belief notice (the
-     disclaimer line, also in every page footer) and a line saying the full version has every section. Every sentence is the
-     reading's own. Printed by the new control [data-lq-sp="print-short"]; the print button keeps printing the full report. Pure. */
+     1-2 A4 pages: the figure (face / palm marks, photo OFF by default as everywhere), the summary, the main reading (one whole
+     paragraph of up to five groups), the 3-step plan with its colour / icon advice, and a line saying the full version has every
+     section; the belief notice (the disclaimer line) is the footer of every page, not printed again (inbox entry 47 item 4). Every
+     sentence is the reading's own. Printed by the new control [data-lq-sp="print-short"]; the print button keeps printing the full
+     report. Pure.
+     Entry 47 items 1-2 (tests/unit/fortune-print-short-sentences.test.js): a paragraph is never cut mid-sentence and never ends in
+     a lead-in. unitA4() takes a group's units (paragraphs, list items) in order: a lead-in clause in front ("… ดังนี้ ", "… as
+     follows: ", "…如下：") is left out; a unit that is only a lead-in ("… ดังนี้", "…:", "… สำหรับวันเกิดพุธ", "… and") is skipped; a unit
+     that fits is taken whole, or may stop at a sentence mark (. ! ? 。！？) within the limit; Thai text has no sentence mark between
+     its sentences (a space also parts phrases), so a Thai unit over the limit without one is skipped (the 80 mm receipt keeps its
+     own cut, locked). No unit fits: the group is left out. */
   const LIMIT_A4 = { th: { sum: 600, main: 380, plan: 220 }, en: { sum: 700, main: 440, plan: 260 }, zh: { sum: 220, main: 140, plan: 90 } };
+  const LEADIN_A4 = {
+    th: { end: [/(?:ดังนี้|ต่อไปนี้|[:：])$/, /(?:^|\s)(?:สำหรับ|เกี่ยวกับ|ในเรื่อง)\S*$/, /(?:และ|แต่|หรือ|กับ|ว่า|คือ|โดย|เพราะ|ซึ่ง)$/],
+      front: /^.{0,80}?(?:ดังนี้|ต่อไปนี้)[:：]?\s+(?=\S)/ },
+    en: { end: [/(?:as follows|the following|below)[.:]?$/i, /[:：]$/, /\b(?:and|but|with|or)[.,]?$/i],
+      front: /^.{0,120}?(?:as follows|the following)[:.]?\s+(?=\S)/i },
+    zh: { end: [/(?:如下|以下)[。：:，,]?$/, /[：:]$/, /(?:和|但|与|而|对于|关于)[。，,]?$/], front: /^.{0,60}?(?:如下|以下)[：:，,]\s*(?=\S)/ },
+  };
+  const SENT_END = { th: /[.!?](?=\s)/g, en: /[.!?](?=\s)/g, zh: /[。！？]/g };
+  /** one whole printable text from a unit, or "" (see above) */
+  function fitA4(s, n, lang) {
+    const L = LEADIN_A4[lang];
+    s = String(s || "").replace(/\s+/g, " ").trim();
+    const f = L.front.exec(s); if (f && s.length - f[0].length >= 8) s = s.slice(f[0].length).trim();
+    if (!s || L.end.some(r => r.test(s))) return "";
+    if (s.length <= n) return s;
+    const head = s.slice(0, n + 1), re = new RegExp(SENT_END[lang].source, "g");
+    let at = -1, m; while ((m = re.exec(head))) if (m.index + 1 <= n) at = m.index + 1;
+    const cut = at > 0 ? head.slice(0, at).trim() : "";
+    return cut && !L.end.some(r => r.test(cut)) ? cut : "";
+  }
+  /** the first unit of a group that prints whole (paragraphs and list items in order; cautions left out) */
+  function unitA4(blocks, n, lang) {
+    for (const b of blocks || []) {
+      const us = b.t === "p" && b.text && !b.caution ? [b.text] : b.t === "list" ? (b.items || []).filter(x => x && x.text).map(x => x.text) : [];
+      for (const u of us) { const t = fitA4(u, n, lang); if (t) return t; }
+    }
+    return "";
+  }
   /** @param {any} model @returns {any} the short A4 model (same shape; render() prints it) */
   function shortA4(model) {
     model = model || {};
@@ -543,27 +578,28 @@
     let rest = plain.filter(s => s !== planSec);
     const named = rest.findIndex(s => SUM_RE.test(s.heading || ""));
     if (named > 0) rest = rest.slice(named);
-    const sum = rest[0];
-    if (sum) out.push({ level: 2, heading: sum.heading || w.summary, blocks: [{ t: "p", text: lead(firstText(sum.blocks, "plain"), lim.sum, lang) }] });
+    const sum = rest[0], sumText = sum ? unitA4(sum.blocks, lim.sum, lang) : "";
+    if (sumText) out.push({ level: 2, heading: sum.heading || w.summary, blocks: [{ t: "p", text: sumText }] });
     const seen = new Set([normH(sum && sum.heading)]);
     const main = [];
     for (const s of rest.slice(1)) {
       if (main.length >= 5) break;
       const h = normH(s.heading); if (!h || seen.has(h)) continue;
       seen.add(h);
-      main.push({ level: 3, heading: s.heading, blocks: [{ t: "p", text: lead(firstText(s.blocks, "plain"), lim.main, lang) }] });
+      const t = unitA4(s.blocks, lim.main, lang);
+      if (t) main.push({ level: 3, heading: s.heading, blocks: [{ t: "p", text: t }] });
     }
     if (main.length) out.push({ level: 2, heading: w.main, blocks: [] }, ...main);
     if (planSec) {
       const blocks = [];
       const l = planSec.blocks.find(b => b.t === "list");
-      if (l) blocks.push({ t: "list", ordered: l.ordered, items: (l.items || []).slice(0, 3).map(it => Object.assign({}, it, { text: lead(it.text, lim.plan, lang) })) });
-      else { const t = firstText(planSec.blocks, "plain"); if (t) blocks.push({ t: "p", text: lead(t, lim.plan, lang) }); }
+      // a step is a whole unit: kept whole (never cut), or up to a sentence mark within the limit
+      if (l) blocks.push({ t: "list", ordered: l.ordered, items: (l.items || []).slice(0, 3).map(it => Object.assign({}, it, { text: fitA4(it.text, lim.plan, lang) || String(it.text || "") })) });
+      else { const t = unitA4(planSec.blocks, lim.plan, lang); if (t) blocks.push({ t: "p", text: t }); }
       const adv = planSec.blocks.find(b => b.t === "advice"); if (adv) blocks.push(adv);
       if (blocks.length) out.push({ level: 2, heading: planSec.heading || w.plan, blocks });
     }
-    const line = SHARE_WORDS(lang).line;
-    out.push({ level: 2, heading: w.note, blocks: (line ? [{ t: "p", text: line }] : []).concat([{ t: "p", text: w.moreA4 }]) });
+    out.push({ level: 2, heading: w.note, blocks: [{ t: "p", text: w.moreA4 }] }); // the belief notice: the footer of every page
     return Object.assign({}, model, { sections: out, short: true });
   }
 

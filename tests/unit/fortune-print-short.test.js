@@ -4,8 +4,8 @@
 // a NEW control [data-lq-sp="print-short"] on horoscope / palm / faceread prints 1-2 A4 pages (relabelled from "2-3" after the samples). Written before the build.
 // Browser half: tests/e2e/fortune-print-short.e2e.mjs. Pure checks:
 //   A1  LQPrint.shortA4(model): figure (when the reading has one), summary, main reading (at most 5 groups, each its own first
-//       paragraph cut at a sentence end), the 3-step plan (at most 3 items), the belief notice (the disclaimer line) and the
-//       "full version" line; every sentence is the reading's own; far shorter than the full reading; a crisis model gives nothing
+//       paragraph cut at a sentence end), the 3-step plan (at most 3 items), the belief notice (the disclaimer line, once: the
+//       footer; entry 47 item 4) and the "full version" line; every sentence is the reading's own; far shorter than the full reading; a crisis model gives nothing
 //   A2  fortune-share.js: the page map marks short print on horoscope, palm and faceread only; labels "print-short" and
 //       "printFull" exist in TH / EN / ZH (Thai script in TH; EN plain ASCII starting with a letter; ZH Han), the same rule the
 //       locked S1 check applies to the print button; a click on [data-lq-sp="print-short"] prints with { short: true }
@@ -58,13 +58,16 @@ test("A1 shortA4: summary, main reading, 3-step plan, belief notice, full-versio
     assert.ok(list && list.items.length === 3, lang + " 3 plan steps");
     assert.ok(plan.blocks.some(b => b.t === "advice"), lang + " plan advice (colour) kept");
     const t = textOf(s);
-    assert.ok(t.includes(LINE[lang]) || secs.some(x => x.blocks.some(b => b.t === "p" && b.text === LP.W[lang].belief)), lang + " belief notice");
+    // the belief notice: the footer of every page, once (inbox entry 47 item 4; it was also a closing paragraph)
+    const html = LP.render(s, { size: "A4" });
+    assert.equal(html.split(LINE[lang]).length - 1, 1, lang + " belief notice once, in the footer");
+    assert.ok(/<p class="lqp-line">/.test(html), lang + " footer line");
     assert.ok(secs.some(x => x.blocks.some(b => b.t === "p" && b.text === LP.RW[lang].moreA4)), lang + " full-version line");
     assert.ok(t.length < textOf(full).length * 0.6, lang + " not shorter: " + t.length + " vs " + textOf(full).length);
     // every paragraph is the start of the reading's own text
     for (const x of secs) for (const b of x.blocks) if (b.t === "p" && x.heading && main.concat(["Summary", "简要总结"]).includes(x.heading)) {
       const src = full.sections.find(y => y.heading === x.heading).blocks[0].text;
-      assert.ok(src.startsWith(b.text.replace(/…$/, "")), lang + " own words: " + b.text.slice(0, 40));
+      assert.ok(!/…$/.test(b.text) && src.startsWith(b.text) && /[.!?。！？]$/.test(b.text), lang + " own words, to a sentence end: " + b.text.slice(-40));
     }
   }
   assert.deepEqual(LP.shortA4({ crisis: true, sections: [] }), { crisis: true });

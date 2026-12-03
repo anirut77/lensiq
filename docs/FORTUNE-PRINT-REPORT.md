@@ -225,3 +225,32 @@ R2 / P1 / S5 / entry27 checks read. Design A avoids that:
 - Locked sets untouched (R2, P1, S5, entry27 relock4 bytes unchanged). The layout / compact-bar e2e sets were run before and after.
 - `tests/e2e/shard-weights.json`: fortune-print-short 74 s, LOCAL measurement (refresh from CI).
 - Samples: `node tools/print-samples.mjs <dir> --fortune` now also writes 7-9 `*-A4-short-TH.pdf`.
+
+## 2026-12-03: signrange5 (Fable K1-K4), honest label, owner inbox entry 47 (short A4 samples)
+
+- scrubText over-cut (include off), test first in `tests/unit/fortune-print-signrange5.test.js`: a bare date piece ("7日", "8月",
+  "May") or a one-character name no longer marks a kept sign range / period label as typed; a typed year within one of this year
+  (CE / BE) no longer drops the period label. F1-F3 hold (K5). Left on the safe side: "คนเกิดวันศุกร์ ช่วงนี้: 7 พ.ย. – 7 ธ.ค. 2569" is cut.
+- The short control says "1-2 หน้า" / "1-2 pages" / "1-2 页" (what the samples print).
+- Entry 47 items 1, 2, 4, test first in `tests/unit/fortune-print-short-sentences.test.js` (B1-B4) and
+  `tests/e2e/fortune-print-short-sentences.e2e.mjs` (S1-S3; horoscope / palm / face reading × TH / EN / ZH; a new file, the locked
+  probes untouched):
+  - a printed paragraph is a whole paragraph / list item of the reading, that unit without its lead-in clause ("… ดังนี้ ", "… as
+    follows: ", "…如下："), or its start up to a sentence mark (. ! ? 。！？); never "…". Thai has no mark between sentences (a space
+    also parts phrases), so a Thai unit over the limit is skipped for the next unit, and a group with none fitting is left out. The
+    80 mm receipt keeps its own cut (locked entry27 E7b / Q7b).
+  - a unit that is only a lead-in (ends in ดังนี้ / ต่อไปนี้ / ":" / a last phrase "สำหรับ…" / a bare connective; EN "as follows", ":",
+    "and / but / with / or"; ZH "如下", "以下", "：") is skipped.
+  - the belief notice prints once per page (the footer); the closing "หมายเหตุ" section keeps only the full-version line. The full
+    report was checked: its notice is only the footer (once per page).
+- Entry 47 item 3 (palm / face notice "เป็นหลักตำราลายมือ" / "เป็นหลักตำราโหงวเฮ้ง"): NOT done, stopped. Locked tests pin the exact
+  astrology notice on the palm and face reading pages: `tests/unit/fortune-live.test.js` item 2 ("the disclaimer on every fortune
+  page is exactly …", PAGES includes faceread and palm; locks fortune-live / fortune-cards / crisis-v3 / crisis-rules-1323),
+  `tests/unit/fortune-layout.test.js` and `tests/e2e/fortune-layout.e2e.mjs` (fortune-layout), `tests/e2e/fortune-print-entry27.e2e.mjs`
+  Q7b (palm / face 80 mm: "disclaimer missing" unless LINE.th; fortune-print relock4), and the print / share kits
+  (print-report, fortune-share-print). Changing the text needs an owner-approved relock of those sets.
+- Entry 47 item 5 ("ธาตุน้ำ · 69%" in words): NOT done. It is not a one-file change: the figure headline comes from palm.js
+  (`head: ["plElName", "plElPct", "plElShape"]`), and words like "ธาตุน้ำเด่น เสริมด้วยไฟ" need new EN / ZH strings in the palm i18n
+  files; the screen also shows the percentages (element bars, second element). No locked test was found pinning "69%" itself.
+- Entry 47 item 6: `tools/print-samples.mjs --fortune` sets the four palm lines to the page's own line templates, slightly bent
+  (synthetic test lines; synthetic camera, no photo, no person) for the palm samples only; their file names end in "-sample-lines".

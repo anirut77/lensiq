@@ -37,6 +37,14 @@ const READ = {
     await sleep(600);
     await p.evaluate(() => document.getElementById("plSnap").click());
     await p.waitFor(`!document.getElementById("plEdit").hidden && !!window.__palm.S.lines && !window.__palm.S.busy`, 20000);
+    // --fortune (owner inbox entry 47 item 6): the synthetic camera shows no palm, so no line is traced and the figure printed
+    // without lines. For the SAMPLE only: the four main lines are set to the page's own line templates, slightly bent (synthetic
+    // test lines, no photo, no person), so the owner can judge how lines print. The file names say "sample-lines".
+    if (FORTUNE) await p.evaluate(() => {
+      const PC = window.PalmCore, S = window.__palm.S, bend = { life: [0.02, 0.01], head: [0, 0.02], heart: [0, -0.015], fate: [0.015, 0] };
+      for (const id of PC.LINE_IDS) S.lines[id] = { cp: PC.TEMPLATES[id].pts.map((q, i, a) => [q[0] + bend[id][0] * Math.sin(Math.PI * i / (a.length - 1)), q[1] + bend[id][1] * Math.sin(Math.PI * i / (a.length - 1))]),
+        present: true, unclear: false, traced: true, sample: true };
+    });
     await p.evaluate(() => document.getElementById("plRead").click());
     await p.waitFor(`!document.getElementById("plResult").hidden && document.querySelectorAll("#plNarr .fa-section").length >= 3`, 20000);
   },
@@ -64,9 +72,9 @@ const PAPER = { A4: { paperWidth: 8.27, paperHeight: 11.69 }, A4short: { paperWi
 const PHOTO_JOBS = [["faceread", "A4", "6-faceread-A4-TH-photo-on.pdf", true], ["faceread", "A4", "7-faceread-A4-TH-photo-off.pdf", false],
   ["palm", "A4", "8-palm-A4-TH-photo-on.pdf", true], ["palm", "A4", "9-palm-A4-TH-photo-off.pdf", false], ["faceread", "80mm", "10-faceread-80mm-receipt-TH.pdf", true]];
 const FORTUNE_JOBS = [["horoscope", "A4", "1-horoscope-A4-TH.pdf"], ["horoscope", "80mm", "2-horoscope-80mm-TH.pdf"],
-  ["palm", "A4", "3-palm-A4-TH.pdf"], ["palm", "80mm", "4-palm-80mm-TH.pdf"], ["faceread", "A4", "5-faceread-A4-TH.pdf"], ["faceread", "80mm", "6-faceread-80mm-TH.pdf"],
+  ["palm", "A4", "3-palm-A4-TH-sample-lines.pdf"], ["palm", "80mm", "4-palm-80mm-TH-sample-lines.pdf"], ["faceread", "A4", "5-faceread-A4-TH.pdf"], ["faceread", "80mm", "6-faceread-80mm-TH.pdf"],
   // A4 short version ("ฉบับย่อ", entry 39 item 3): the new control [data-lq-sp="print-short"]; the files above are the full report
-  ["horoscope", "A4short", "7-horoscope-A4-short-TH.pdf"], ["palm", "A4short", "8-palm-A4-short-TH.pdf"], ["faceread", "A4short", "9-faceread-A4-short-TH.pdf"]];
+  ["horoscope", "A4short", "7-horoscope-A4-short-TH.pdf"], ["palm", "A4short", "8-palm-A4-short-TH-sample-lines.pdf"], ["faceread", "A4short", "9-faceread-A4-short-TH.pdf"]];
 const JOBS = FORTUNE ? FORTUNE_JOBS : PHOTO ? PHOTO_JOBS : COLOUR ? [["horoscope", "A4", "1-horoscope-A4-TH-colour.pdf"], ["tarot", "A4", "2-tarot-A4-TH-colour.pdf"]] : [
   ["horoscope", "A4", "1-horoscope-A4-TH.pdf"], ["tarot", "A4", "2-tarot-A4-TH.pdf"], ["faceread", "A4", "3-faceread-A4-TH.pdf"],
   ["horoscope", "A5", "4-horoscope-A5-TH.pdf"], ["tarot", "80mm", "5-tarot-80mm-receipt-TH.pdf"],

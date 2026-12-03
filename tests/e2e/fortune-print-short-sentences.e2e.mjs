@@ -1,0 +1,107 @@
+// tests/e2e/fortune-print-short-sentences.e2e.mjs — A4 short print, owner inbox entry 47 items 1, 2 and 4, Chrome. Written before
+// the fix (the pure half: tests/unit/fortune-print-short-sentences.test.js). A new no-truncation check for the short paper; the locked
+// probes are not touched. For TH / EN / ZH on every page that prints the short paper (the page map's shortPrint: horoscope, palm,
+// face reading), with the synthetic inputs of fortune-print-short.e2e.mjs:
+//   S1  every printed paragraph and list item of the short report (summary, main reading, plan) ends at a sentence end: it is a
+//       whole paragraph / item of the full report, that unit without its lead-in clause, or its start up to a sentence mark
+//       (. ! ? 。！？); nothing ends in "…" (the palm defect: "การงาน: … มือธาตุน้ำตีความได้ว่าในทีม", the owner's Q2)
+//   S2  no printed paragraph ends in a lead-in: TH "ดังนี้" / "ต่อไปนี้" / ":" / a last phrase "สำหรับ…" / a bare connective; EN "as
+//       follows" / "the following" / ":" / "and" / "but" / "with"; ZH "如下" / "以下" / "：" (horoscope "ความรัก: … มีจุดที่ควรรู้ดังนี้")
+//   S3  the belief notice is in the report once (the footer), not again as a paragraph
+import { assert } from "./cdp.mjs";
+
+const S = JSON.stringify;
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+const HTML_LANG = { th: "th", en: "en", zh: "zh-Hans" };
+const STUBS = `(() => { window.__sp = { printed: 0 }; window.print = () => { window.__sp.printed++; }; })()`;
+const detScript = `(() => { window.__LQ_FAKE_CAMS = { n: 1, mode: "ok" }; window.__dets = []; window.__LQ_FAKE_DET = () => window.__dets.map(d => Object.assign({}, d)); })();`;
+const sections = n => `document.querySelectorAll(".fa-section").length >= ${n} && !document.querySelector(".fa-loading, [aria-busy=true] .fa-section")`;
+const setSel = (id, v) => `(() => { const e = document.getElementById(${S(id)}); e.value = ${S(v)};
+  e.dispatchEvent(new Event("input", { bubbles: true })); e.dispatchEvent(new Event("change", { bubbles: true })); })()`;
+const fold = s => String(s).normalize("NFKC").replace(/[\sัิ-ฺ็-๎]+/g, "");
+const READ = {
+  horoscope: async p => {
+    await p.evaluate(setSel("hsDay", "15")); await p.evaluate(setSel("hsMonth", "8")); await p.evaluate(setSel("hsYear", "2533"));
+    await p.evaluate(() => document.getElementById("hsGo").click()); await p.waitFor(sections(3), 20000);
+  },
+  palm: async p => {
+    await p.waitFor(`!!(window.__palm && document.getElementById("plEngine").classList.contains("ok"))`, 10000);
+    await p.evaluate(() => document.getElementById("plStartCam").click());
+    await p.waitFor(`document.querySelector("#plCam.live") && !document.getElementById("plSnap").hidden`, 10000);
+    await p.evaluate(d => { window.__dets = d; }, [{ x: 0.35, y: 0.18, w: 0.3, h: 0.6, score: 0.95, side: "right" }]);
+    await sleep(600);
+    await p.evaluate(() => document.getElementById("plSnap").click());
+    await p.waitFor(`!document.getElementById("plEdit").hidden && !!window.__palm.S.lines && !window.__palm.S.busy`, 20000);
+    await p.evaluate(() => document.getElementById("plRead").click());
+    await p.waitFor(`!document.getElementById("plResult").hidden && document.querySelectorAll("#plNarr .fa-section").length >= 3`, 20000);
+  },
+  faceread: async p => {
+    await p.evaluate(() => document.getElementById("frStartCam").click());
+    await p.waitFor(`!document.getElementById("frRead").hidden && document.querySelector("#frCam.live")`, 10000);
+    await p.evaluate(d => { window.__dets = d; }, [{ x: 0.35, y: 0.2, w: 0.3, h: 0.45, score: 0.95 }]);
+    await p.waitFor(`!document.getElementById("frRead").disabled`, 8000);
+    await p.evaluate(() => document.getElementById("frRead").click());
+    await p.waitFor(`!document.getElementById("frResult").hidden && ` + sections(3), 20000);
+  },
+};
+// the report's units: paragraphs and list items of the body (figure, footer and the closing "full version" line left out)
+const UNITS = `(() => { const pv = document.getElementById("lqPrint"); if (!pv) return null;
+  const t = e => { const c = e.cloneNode(true); c.querySelectorAll(".lqp-belief-i, .lqp-sw, .lqp-sws, [class*=lqp-sw]").forEach(x => x.remove());
+    return c.textContent.replace(/\\s+/g, " ").trim(); };
+  const body = pv.querySelector(".lqp-body");
+  return { units: [...body.querySelectorAll("section p.lqp-p, section li")].filter(e => !e.closest(".lqp-photofig")).map(t).filter(Boolean),
+    lines: [...pv.querySelectorAll("p.lqp-line")].length, all: pv.textContent.replace(/\\s+/g, " ") }; })()`;
+const LEADIN = {
+  th: [/(?:ดังนี้|ต่อไปนี้|[:：])$/, /(?:^|\s)(?:สำหรับ|เกี่ยวกับ|ในเรื่อง)\S*$/, /(?:และ|แต่|หรือ|กับ|ว่า|คือ|โดย|เพราะ|ซึ่ง)$/],
+  en: [/(?:as follows|the following|below)[.:]?$/i, /[:：]$/, /\b(?:and|but|with|or)[.,]?$/i],
+  zh: [/(?:如下|以下)[。：:，,]?$/, /[：:]$/],
+};
+const MARK = /[.!?。！？]$/;
+
+export default async function ({ base, launch, check, fakeCams }) {
+  const browser = await launch();
+  const open = async (p, lang) => {
+    const cam = p !== "horoscope";
+    const page = await browser.newPage(null, { initScripts: [`try { localStorage.setItem("lq-lang", ${S(lang)}); } catch (e) {}`, STUBS].concat(cam ? [fakeCams, detScript] : []) });
+    await page.send("Emulation.setDeviceMetricsOverride", { width: 375, height: 800, deviceScaleFactor: 2, mobile: true });
+    await page.goto(`${base}/${p}.html${cam ? "?cpu&fakedet&nosw" : "?nosw"}`);
+    await page.waitFor(`document.readyState === "complete" && document.documentElement.lang === ${S(HTML_LANG[lang])}`, 10000);
+    await sleep(500);
+    await READ[p](page);
+    await page.waitFor(`!!window.LQShare && [...document.querySelectorAll('[data-lq-sp="print-short"]')].some(b => b.offsetParent)`, 5000);
+    await page.evaluate(() => window.LQShare.printReady());
+    await page.waitFor(`!!window.LQPrint`, 8000);
+    await sleep(200);
+    return page;
+  };
+  try {
+    for (const p of ["horoscope", "palm", "faceread"]) for (const lang of ["th", "en", "zh"]) {
+      const tag = `[${p}/${lang}]`;
+      await check(`S1-S3 ${tag} short A4: every paragraph whole or to a sentence end, no lead-in ending, the belief notice once`, async () => {
+        const page = await open(p, lang);
+        try {
+          const more = await page.evaluate(() => window.LQPrint.RW[(document.documentElement.lang || "th").slice(0, 2)].moreA4);
+          assert(await page.evaluate(() => !!window.LQPrint.build({ short: true })), "no short report");
+          const short = await page.evaluate(UNITS);
+          await page.evaluate(() => window.LQPrint.unmount());
+          assert(await page.evaluate(() => !!window.LQPrint.build({})), "no full report");
+          const full = await page.evaluate(UNITS);
+          await page.evaluate(() => window.LQPrint.unmount());
+          const fu = full.units.map(fold), bad = [];
+          const units = short.units.filter(u => u !== more);
+          for (const u of units) {
+            const f = fold(u);
+            if (/…$/.test(u)) bad.push("S1 cut with …: " + u.slice(-50));
+            else if (!(fu.includes(f) || fu.some(x => x.endsWith(f)) || (MARK.test(u) && fu.some(x => x.startsWith(f))))) bad.push("S1 cut mid-sentence: " + u.slice(-50));
+            if (LEADIN[lang].some(r => r.test(u))) bad.push("S2 lead-in: " + u.slice(-50));
+          }
+          if (units.length < 4) bad.push("only " + units.length + " paragraphs: " + S(units.map(u => u.slice(0, 30))));
+          if (short.lines !== 1) bad.push("S3 footer lines " + short.lines);
+          const line = await page.evaluate(() => (document.querySelector(".lq-disc-line, [data-i18n='fortune.disc.line']") || {}).textContent || "");
+          if (line.trim() && short.units.some(u => fold(u) === fold(line))) bad.push("S3 the belief notice is also a paragraph");
+          assert(!bad.length, bad.join(" | "));
+        } finally { await page.close(); }
+      });
+    }
+  } finally { await browser.close(); }
+}
