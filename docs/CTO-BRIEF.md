@@ -12,7 +12,7 @@ Sources: the repo, `ACCURACY.md`, `LICENSES/THIRD_PARTY.md`, `docs/*.md` and the
 ## Palm to 90 (owner inbox entry 18, 2026-11-23, branch `palm-90`, not merged)
 
 - Palm is scored on `docs/acceptance/fortune-pages.md` (row palm), not on line-finding accuracy, so the 30-person pilot photos
-  add no points there. Code alone reaches about 87 (S2); the rest needs the practitioner review (Q3 5), the owner's phone run
+  add no points there. Code alone reaches 84.5 (S2); the rest needs the practitioner review (Q3 5), the owner's phone run
   (P5 2) and the owner's approval of the print / share samples (X 6, built on branches `print-report` / `fortune-share-print`).
 - S2 (first usable control <= 8 s on the docs/SPEED.md profile): the CSP <meta> turns off Chrome's preload scanner, so palm's
   scripts came one by one, and the parser also waited for face-api.js (1.3 MB), fortune-ai.js (0.58 MB) and palm-kb.js
