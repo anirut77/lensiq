@@ -8,6 +8,7 @@
  * Placeholders: {n} = the pet's name (or "your cat" / "น้องแมว" / "你的猫咪"). */
 (function (root) {
   "use strict";
+  const R251 = "[C]-grade source only (docs/PET-READING-RESEARCH.md §2.2); hidden by owner answer 251 ข until a clear source exists";
   const KB = {
     species: { cat: { th: "แมว", en: "cat", zh: "猫咪" }, dog: { th: "หมา", en: "dog", zh: "狗狗" } },
     defName: { cat: { th: "น้องแมว", en: "your cat", zh: "你的猫咪" }, dog: { th: "น้องหมา", en: "your dog", zh: "你的狗狗" } },
@@ -287,13 +288,6 @@
       { sp: "cat", coat: "white", th: "ตามความเชื่อไทย แมวขาวปลอดคล้าย \"ขาวมณี\" ถือเป็นแมวมงคล ว่ากันว่าเสริมโชคและทรัพย์",
         en: "In Thai belief, a pure white cat resembles \"Khao Manee\", an auspicious kind said to bring luck and wealth.",
           zh: "按泰国的说法，纯白的猫像\"考玛尼\"（Khao Manee），据说能带来好运与财富。" },
-      { sp: "cat", mark: "spots", th: "ตามความเชื่อในตำราแมวไทย ตัวมีแต้มจุดคล้าย \"เก้าแต้ม\" ถือเป็นแมวมงคล ว่ากันว่าเสริมการค้าขาย",
-        en: "In the Thai cat treatise, a spotted coat resembles \"Kao Taem\", an auspicious kind said to favour trade.",
-          zh: "按泰国猫经的说法，带斑点的毛像吉祥猫\"九点\"（Kao Taem），据说有利生意。" },
-      { sp: "cat", coat: "bicolour", th: "ตามความเชื่อในตำราแมวไทย ขนดำแซมขาวคล้าย \"แซมเศวต\" ถือเป็นแมวมงคล ว่ากันว่าซื่อสัตย์และรู้คุณ",
-        en:
-          "In the Thai cat treatise, a dark coat mixed with white resembles \"Saem Sawet\", an auspicious kind said to be loyal and grateful.",
-        zh: "按泰国猫经的说法，黑白相间像吉祥猫\"三萨维\"（Saem Sawet），据说忠诚又懂得感恩。" },
       { sp: "dog", coat: "white", mark: "spots", th: "ตามความเชื่อในตำราพรหมชาติ หมาตัวขาว เท้าทั้งสี่ด่างดำ ว่ากันว่าเลี้ยงแล้วมีเงินทองมาก",
         en: "In the Thai Phrommachat almanac, a white dog with black-spotted feet is said to bring plenty of money to the home.",
           zh: "按泰国《梵天历书》的说法，白身、四只脚带黑斑的狗，据说养了家里财源充足。" },
@@ -310,6 +304,20 @@
       { sp: "cat", th: "ตามความเชื่อไทย แมวที่เข้ามาอยู่ในบ้านถือเป็นเพื่อนนำโชค ตำราแมวไทยยกย่องแมวหลายลักษณะว่าเป็นมงคล",
         en: "In Thai belief a cat who comes to live with you is a lucky companion; the Thai cat treatise praises many kinds of cats as auspicious.",
           zh: "按泰国的说法，来到家里的猫是带来好运的伙伴，泰国猫经把许多种猫都视为吉祥。" },
+    ],
+
+    /* hidden, awaiting source (owner inbox 37, answer 251 ข, 2026-12-03): these two look-alikes rest only on [C]-grade sources
+       (docs/PET-READING-RESEARCH.md §2.2 rows 4 and 6). Kept here, never shown: the renderer (lensiq-pet.js folkLine) reads only
+       KB.folk and skips any entry marked inactive. Record for the expert pack: docs/fortune/PET-HIDDEN-AWAITING-SOURCE.md.
+       To bring one back once a clear source exists: move it into folk above and delete inactive / reason. */
+    folkHidden: [
+      { sp: "cat", mark: "spots", inactive: true, reason: R251, th: "ตามความเชื่อในตำราแมวไทย ตัวมีแต้มจุดคล้าย \"เก้าแต้ม\" ถือเป็นแมวมงคล ว่ากันว่าเสริมการค้าขาย",
+        en: "In the Thai cat treatise, a spotted coat resembles \"Kao Taem\", an auspicious kind said to favour trade.",
+          zh: "按泰国猫经的说法，带斑点的毛像吉祥猫\"九点\"（Kao Taem），据说有利生意。" },
+      { sp: "cat", coat: "bicolour", inactive: true, reason: R251, th: "ตามความเชื่อในตำราแมวไทย ขนดำแซมขาวคล้าย \"แซมเศวต\" ถือเป็นแมวมงคล ว่ากันว่าซื่อสัตย์และรู้คุณ",
+        en:
+          "In the Thai cat treatise, a dark coat mixed with white resembles \"Saem Sawet\", an auspicious kind said to be loyal and grateful.",
+        zh: "按泰国猫经的说法，黑白相间像吉祥猫\"三萨维\"（Saem Sawet），据说忠诚又懂得感恩。" },
     ],
 
     overview: {
