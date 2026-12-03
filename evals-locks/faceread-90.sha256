@@ -43,3 +43,6 @@ ea1268b5cd805db94a4bd806b16d5e88ff6bc45b93722c823f7e35a4f0f2d679  tools/faceread
 # locked 2026-11-23T21:40:49Z (tools/eval-guard.mjs lock, 1 file)
 f9fa08dbe2439b59dbfd43db6bfac96e23d804e1a576c94773db915219e78c9c  calibration-mp-v2.json
 # field only calibration-mp-v2.json (lock 2026-11-23T21:40:49Z: no repo file uses it)
+# locked 2026-12-03T01:14:03Z (tools/eval-guard.mjs lock, 1 file)
+14ca615cef8c2bbace7926e925d047d617c63bedae456ff8f1b7378de78ff7b3  relock3/report-refresh.e2e.mjs
+14ca615cef8c2bbace7926e925d047d617c63bedae456ff8f1b7378de78ff7b3  tests/e2e/report-refresh.e2e.mjs  # repo file (same commit as lock 2026-12-03T01:14:03Z; field: ~/LENSIQ-field/evals/faceread-90/relock3/report-refresh.e2e.mjs)
