@@ -268,9 +268,11 @@ excused only when BOTH hold:
 
 - `<phase folder>/restored-*/<same file name>` holds the line's hash (pin-5 conditions unchanged), and
 - the bytes now at the field path are recorded for that SAME path on a LATER line of the SAME lock file
-  (`evals-locks/<phase>.sha256`): the path was re-locked after the line, and the line's own bytes are kept restored.
+  (`evals-locks/<phase>.sha256`). (Corrected by pin-7 below: "a later line" was any later line, a `# repo file` line
+  included, and an older hash that recurs later hid a rollback, so "the path was re-locked after the line" did not hold
+  in every case pin-6 excused.)
 
-pin-6 excuses a subset of what pin-5 excused. Test locked first: `tests/unit/eval-guard-restored-current.test.js`
+pin-6 excuses a subset of what pin-5 excused, but not a subset of what pin-4 reported (see pin-7). Test locked first: `tests/unit/eval-guard-restored-current.test.js`
 (10 tests; 4 pass / 6 fail on pin-5, 10 / 10 after; the 17 pin-5 tests still pass). Locked 2026-12-03T04:23:30Z as
 `~/LENSIQ-field/evals/eval-guard/pin-6/` (`eval-guard.mjs` 5433a758, `eval-guard-restored-current.test.js` c2e2307c);
 pin-4 and pin-5 files untouched. Real field: still 15 cleared, 0 remain (every one of the 15 lines has a later line for
@@ -289,6 +291,34 @@ Omissions and limits, stated plainly:
   `locked.sha256`, unlike the older 8 (recorded 2026-11-21 as field lines plus `# field only`). A read-only replay of
   `lock`'s no-overwrite check on 2026-12-03 finds no N1/N3 refusal for them, so they can be locked through the guard
   (`<file>=-`, field only) as a separate owner decision; pin-6 does not depend on it.
+
+### pin-7: the current bytes must be the LATEST unmarked lock of the path (Fable re-review of pin-6, 2026-12-03)
+
+pin-6 still excused two cases pin-4 reports: (H1) a later `# repo file` line whose repo path equals the field path
+(examlab-90 line 39 `tests/e2e/exam-widths.e2e.mjs # repo file (... field: .../relock-223/...)`, also line 44) counted
+as a re-lock of the field copy, so overwriting the field copy with the repo bytes and putting the old bytes in
+`restored-*/` was clean; (H2) OLD, NEW, OLD, NEW with OLD on disk and NEW restored was clean because a later OLD line
+existed. Since pin-7 a line whose field path differs on disk is excused only when ALL hold:
+
+- `<phase folder>/restored-*/<same file name>` holds the line's hash (pin-5 conditions unchanged);
+- the bytes on disk equal the hash of the LATEST UNMARKED line (not `# repo file`) for that path in the same lock file
+  (`evals-locks/<phase>.sha256`), i.e. the current field lock of the path; and
+- that latest line comes after a line for the path with the hash being excused.
+
+pin-7 excuses a subset of what pin-6 excused. Every case it excuses is a field path whose current bytes are its latest
+field lock, re-locked after the excused line, with the excused bytes kept in `restored-*/`; pin-4 reported these only
+because the overwritten older line never goes away (append-only). Test locked first:
+`tests/unit/eval-guard-restored-latest.test.js` (6 tests: H1, H2, the examlab-90 shape and controls; 4 pass / 2 fail on
+pin-6, 6 / 6 after; the 17 pin-5 and 10 pin-6 tests still pass). Locked 2026-12-03T04:41:53Z as
+`~/LENSIQ-field/evals/eval-guard/pin-7/` (`eval-guard.mjs` 12062904, `eval-guard-restored-latest.test.js` 4c2021d0);
+pin-4, pin-5 and pin-6 files untouched. Real field: still 15 cleared, 0 remain; the excusing line of each is the last
+unmarked line for its path (examlab-90 lines 20, 21, 17; faceread-90 lines 18, 41, 38; fortune-90 line 17; pii-guard
+line 5; seller-settings lines 21, 15).
+
+Residual by design: someone who hand-appends a later line for the path with the overwritten bytes to BOTH
+`evals-locks/<phase>.sha256` and the field `locked.sha256`, and puts the old bytes in `restored-*/`, is excused. That
+needs a visible hand edit of a committed lock file (it shows in `git diff` and review); `lock` itself refuses to write
+that line (N1 changed in place).
 
 ## Lock records reconciled 2026-11-18
 
