@@ -1,7 +1,7 @@
 "use strict";
 // tests/unit/fortune-print-short.test.js — A4 short print ("ฉบับย่อ", owner channel entry 39 item 3), Design A (Fable review of
 // 5a4d3e44): the existing print control [data-lq-sp="print"] keeps printing the FULL report (relabelled as the full version);
-// a NEW control [data-lq-sp="print-short"] on horoscope / palm / faceread prints 2-3 A4 pages. Written before the build.
+// a NEW control [data-lq-sp="print-short"] on horoscope / palm / faceread prints 1-2 A4 pages (relabelled from "2-3" after the samples). Written before the build.
 // Browser half: tests/e2e/fortune-print-short.e2e.mjs. Pure checks:
 //   A1  LQPrint.shortA4(model): figure (when the reading has one), summary, main reading (at most 5 groups, each its own first
 //       paragraph cut at a sentence end), the 3-step plan (at most 3 items), the belief notice (the disclaimer line) and the

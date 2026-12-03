@@ -359,7 +359,14 @@
       const first = own.filter(v => { RANGE.lastIndex = 0; const r = RANGE.test(v); RANGE.lastIndex = 0; return r || !piece(v); });
       if (first.length) t = scrub(t, first, false);
     }
-    const ownLow = own.map(v => v.toLowerCase()), typedYears = (per.typed || []).map(v => String(v || "").trim()).filter(v => /^\d{4}$/.test(v));
+    // own values that mark a range as the person's (F2 / F3), without over-cutting (Fable K1-K4): a value shorter than 2
+    // characters, or a bare date piece (a month word / abbreviation, "7日" / "8月") is found inside ranges of anyone ("1月" in
+    // "11月", a partner born in "May" in "Apr 20 – May 20"), and a typed year within one of this year (CE or BE) is the
+    // period label's own year; neither marks a range as typed. Multi-token values ("15 ส.ค.") and other years still do.
+    const DATE_PIECE = new RegExp("^(?:\\d{1,2}\\s*[日号月]|(?:" + TH_MONTHS + "|" + EN_MONTHS + "|May))$", "i");
+    const yNow = new Date().getFullYear(), nearYear = y => [yNow - 1, yNow, yNow + 1, yNow + 542, yNow + 543, yNow + 544].includes(+y);
+    const ownLow = own.filter(v => v.length >= 2 && !DATE_PIECE.test(v)).map(v => v.toLowerCase());
+    const typedYears = (per.typed || []).map(v => String(v || "").trim()).filter(v => /^\d{4}$/.test(v) && !nearYear(v));
     const bd = dayMonth(per.birth);
     const isBirth = e => { const x = dayMonth(e); return !!(bd && x && x.d === bd.d && x.m === bd.m); };
     let cut = false;
@@ -518,7 +525,7 @@
   }
 
   /* ---------- the A4 short version ("ฉบับย่อ", owner channel entry 39 item 3; Design A) ----------
-     2-3 A4 pages: the figure (face / palm marks, photo OFF by default as everywhere), the summary, the main reading (the first
+     1-2 A4 pages: the figure (face / palm marks, photo OFF by default as everywhere), the summary, the main reading (the first
      paragraph of up to five groups, cut at a sentence end), the 3-step plan with its colour / icon advice, the belief notice (the
      disclaimer line, also in every page footer) and a line saying the full version has every section. Every sentence is the
      reading's own. Printed by the new control [data-lq-sp="print-short"]; the print button keeps printing the full report. Pure. */

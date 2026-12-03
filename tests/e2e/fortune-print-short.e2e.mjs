@@ -12,8 +12,10 @@
 //   H6  no http / https / ws request from the tap to the end of the PDF
 //   H7  clean print view: no control text (share / print / short / include labels) and no site menu on paper; every colour
 //       swatch and icon in the report has a text label
-//   H8  crisis state: the short control is not visible, a click on it prints nothing, LQShare.print({ short: true }) and
-//       LQPrint.print({ short: true }) refuse, no report in the page
+//   H3b with a name, a typed text (name-number field) and a partner (name, 20 Sep 2535) entered, "include" OFF: none of them on
+//       the short paper (no partner year BE / CE, no partner day-month)
+//   H8  crisis state: the short control was visible before and is not after, a click on it prints nothing, LQShare.print({ short:
+//       true }) and LQPrint.print({ short: true }) refuse, no report in the page; a beforeprint (Ctrl+P) puts no report in the page
 // Synthetic inputs only (birth 15 Aug 2533; the face / palm pages read the synthetic test camera, no person).
 import { assert } from "./cdp.mjs";
 
@@ -26,6 +28,7 @@ const LINE = {
   en: "Based on astrological principles, which are a matter of personal belief. Please use your own judgement.",
   zh: "基于命理学原则，属个人信仰，请自行判断。",
 };
+const NAME3 = "Somjaiqx", TYPED3 = "Manaqxtest", PNAME3 = "Tonkhaoqx";
 const URLISH = /https?:|:\/\/|localhost|127\.0\.0\.1|github\.io|\.html\b|www\./i;
 const NETWORK = /^(?:https?|wss?):/i;
 const STUBS = `(() => { window.__sp = { printed: 0 }; window.print = () => { window.__sp.printed++; }; })()`;
@@ -185,6 +188,8 @@ export default async function ({ base, launch, check, fakeCams }) {
         });
         await check(`H8 ${tag} crisis: the short control is hidden, prints nothing and refuses`, async () => {
           need();
+          const before = await page.evaluate(`(() => { ${VIS} const b = document.querySelector('[data-lq-sp="print-short"]'); return !!b && vis(b); })()`);
+          assert(before, "the short control was not visible before the crisis state, so hiding it proves nothing");
           await page.evaluate(() => window.LQFortuneCrisis.setActive(document));
           await sleep(300);
           const c = await page.evaluate(`(() => { ${VIS}
@@ -196,8 +201,46 @@ export default async function ({ base, launch, check, fakeCams }) {
             return { shown, a, p, printed: window.__sp.printed, pv: !!document.querySelector("#lqPrint.lqp") };
           })()`);
           assert(!c.shown && c.a === false && c.p === false && c.printed === 0 && !c.pv, "crisis: " + S(c));
+          // the browser's own print (Ctrl+P / menu) fires beforeprint: in crisis no report is put in the page for it
+          await page.evaluate(() => { window.__sp.printed = 0; window.dispatchEvent(new Event("beforeprint")); });
+          await sleep(300);
+          const k = await page.evaluate(() => ({ printed: window.__sp.printed, pv: !!document.querySelector("#lqPrint.lqp"),
+            txt: (document.getElementById("lqPrint") || { textContent: "" }).textContent.trim().length }));
+          await page.evaluate(() => window.dispatchEvent(new Event("afterprint")));
+          assert(k.printed === 0 && !k.pv && k.txt === 0, "crisis beforeprint: " + S(k));
         });
       } finally { if (page) await page.close(); }
+    }
+    // H3b: a name, a typed text and a partner (name + birth date) on the horoscope page; "include" stays OFF (its default)
+    for (const lang of ["th", "en", "zh"]) {
+      const tag = `[horoscope/${lang}]`;
+      await check(`H3b ${tag} short A4, include OFF: no name, no typed text, no partner name / year / birth date`, async () => {
+        const page = await browser.newPage(null, { initScripts: [`try { localStorage.setItem("lq-lang", ${S(lang)}); } catch (e) {}`, STUBS] });
+        try {
+          await page.send("Emulation.setDeviceMetricsOverride", { width: 375, height: 800, deviceScaleFactor: 2, mobile: true });
+          await page.goto(`${base}/horoscope.html?nosw`);
+          await page.waitFor(`document.readyState === "complete" && document.documentElement.lang === ${S(HTML_LANG[lang])}`, 10000);
+          await sleep(500);
+          await page.evaluate(setSel("hsName", NAME3));
+          await READ.horoscope(page);
+          await page.waitFor(`!!document.getElementById("hsNameNum")`, 8000);
+          await page.evaluate(setSel("hsNameNum", TYPED3));
+          await page.evaluate(setSel("hsPName", PNAME3));
+          await page.evaluate(setSel("hsPDay", "20")); await page.evaluate(setSel("hsPMonth", "9")); await page.evaluate(setSel("hsPYear", "2535"));
+          await page.evaluate(() => document.getElementById("hsPartner").requestSubmit());
+          await page.waitFor(`document.getElementById("hsCompat").textContent.trim().length > 20`, 10000);
+          await page.waitFor(`!!window.LQShare && [...document.querySelectorAll('[data-lq-sp="print-short"]')].some(b => b.offsetParent)`, 5000);
+          await page.evaluate(() => window.LQShare.printReady());
+          await page.waitFor(`!!window.LQPrint`, 8000);
+          const inc = await page.evaluate(() => [...document.querySelectorAll("[data-lq-sp-opt] input")].map(i => i.checked));
+          assert(!inc.some(Boolean), "include is not OFF: " + S(inc));
+          const r = await printPdf(page, "print-short"), all = r.pages.join(" "), f = fold(all), bad = [];
+          for (const v of [NAME3, TYPED3, PNAME3]) if (f.toLowerCase().includes(fold(v).toLowerCase())) bad.push("typed / name " + v);
+          for (const y of ["2533", "1990", "2535", "1992"]) if (f.includes(y)) bad.push("year " + y);
+          for (const d of ["20กันยายน", "20ก.ย.", "20September", "September20", "20Sep", "Sep20", "9月20日"]) if (f.includes(d)) bad.push("partner day-month " + d);
+          assert(!bad.length, bad.join("; ") + " | " + all.slice(0, 200));
+        } finally { await page.close(); }
+      });
     }
   } finally { await reader.close(); await browser.close(); }
 }

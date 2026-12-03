@@ -209,8 +209,8 @@ R2 / P1 / S5 / entry27 checks read. Design A avoids that:
 
 - The page's print button (`[data-lq-sp="print"]`, `#hsPrint` / `#plPrint` / `#frPrint`) still prints the FULL report, as before; its
   label now says so: "พิมพ์ฉบับเต็ม" / "Print full report" / "打印完整版" (i18n key `fortune.common.printFull`).
-- A new, visually primary control `[data-lq-sp="print-short"]` ("พิมพ์ฉบับย่อ (A4 2-3 หน้า)" / "Print short version (A4, 2-3 pages)" /
-  "打印简版（A4，2-3 页）"), on horoscope, palm and face reading only (page map `shortPrint`), sits right before it.
+- A new, visually primary control `[data-lq-sp="print-short"]` ("พิมพ์ฉบับย่อ (A4 1-2 หน้า)" / "Print short version (A4, 1-2 pages)" /
+  "打印简版（A4，1-2 页）"), on horoscope, palm and face reading only (page map `shortPrint`), sits right before it.
   It prints `LQPrint.shortA4(model)`: the figure (photo OFF by default), the summary, the main reading (first paragraph of up to five
   groups, cut at a sentence end), the 3-step plan with its colour / icon advice, the belief notice (the disclaimer line, also in every
   page footer) and the line "ฉบับย่อ · ฉบับเต็มมีครบทุกหัวข้อ เลือกพิมพ์ได้จากหน้าผลลัพธ์". Every sentence is the reading's own.
