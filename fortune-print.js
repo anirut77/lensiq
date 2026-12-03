@@ -280,20 +280,27 @@
   const SIGN_ZH = "大约|大概|日期|期间|星座|[火土风水]象|座";
   const LABEL_BEFORE = new RegExp("(?:(?:" + SIGN_TH + "|" + SIGN_ZH + ")|\\b(?:" + SIGN_EN + "))[\\s:：(（·.]*$", "i");
   const LABEL_AFTER = new RegExp("^\\s*[)）]?\\s*·\\s*(?:(?:" + SIGN_TH + "|" + SIGN_ZH + ")|(?:" + SIGN_EN + ")\\b)", "i");
+  const BIRTH_WORD = /เกิด|born|birth|出生|生日/i;
+  const BIRTH_SIGN = /ราศี\s*เกิด|birth\s*sign|出生\s*星座|本命\s*星座/gi;
   const TH_FULL = TH_MONTHS.split("|").slice(0, 12), TH_ABBR = TH_MONTHS.split("|").slice(12).map(s => s.replace(/\\/g, ""));
   const EN3 = ["jan", "feb", "mar", "apr", "may", "jun", "jul", "aug", "sep", "oct", "nov", "dec"];
   /** day and month (1-12) of a date text, or null: "15 สิงหาคม", "15 ส.ค.", "Aug 15", "15th August", "8月15日", "15日 8月", "15/8/2533" */
   function dayMonth(s) {
     s = String(s || "");
-    let m = /(?<!\d)(\d{1,2})\s*[/.-]\s*(\d{1,2})(?:\s*[/.-]\s*\d{2,4})?(?!\d)/.exec(s);
-    if (m && !/[年月日]/.test(s)) return { d: +m[1], m: +m[2] };
+    const ok = (d, mo) => (d >= 1 && d <= 31 && mo >= 1 && mo <= 12 ? { d, m: mo } : null);
+    // ISO "1990-08-15" (reviewer re-review N5)
+    let m = /(?<!\d)\d{4}\s*[-/.]\s*(\d{1,2})\s*[-/.]\s*(\d{1,2})(?!\d)/.exec(s);
+    if (m && ok(+m[2], +m[1])) return ok(+m[2], +m[1]);
+    // "15/8/2533", "15-8"; with a dot only when a year follows ("10.30" is a time, not a day-month)
+    m = /(?<![\d.:])(\d{1,2})\s*(?:([/-])\s*(\d{1,2})(?:\s*[/.-]\s*\d{2,4})?|(\.)\s*(\d{1,2})\s*[/.-]\s*\d{2,4})(?![\d.:])/.exec(s);
+    if (m && !/[年月日]/.test(s)) { const r = ok(+m[1], +(m[3] || m[5])); if (r) return r; }
     let mon = 0;
     if ((m = /(\d{1,2})\s*月/.exec(s))) mon = +m[1];
     if (!mon) { const i = TH_FULL.findIndex(x => s.includes(x)); if (i >= 0) mon = i + 1; }
     if (!mon) { const i = TH_ABBR.findIndex(x => s.includes(x)); if (i >= 0) mon = i + 1; }
     if (!mon) { const w = /\b([A-Za-z]{3})[A-Za-z]*/g; let x; while ((x = w.exec(s))) { const i = EN3.indexOf(x[1].toLowerCase()); if (i >= 0) { mon = i + 1; break; } } }
     if (!mon) return null;
-    const day = /(\d{1,2})\s*[日号]/.exec(s) || /(?<![\d年])(\d{1,2})(?![\d月])/.exec(s);
+    const day = /(\d{1,2})\s*[日号]/.exec(s) || /(?<![\d年.:])(\d{1,2})(?![\d月.:])/.exec(s);
     return day ? { d: +day[1], m: mon } : null;
   }
   /** every form a birth value can take in a date (a BE year also as CE and back) */
@@ -324,10 +331,12 @@
     // what the person typed and their names go first, whole, even when they hold a range ("\u0E1C\u0E21\u0E40\u0E01\u0E34\u0E14 15 \u0E2A.\u0E04. - 20 \u0E2A.\u0E04. \u0E08\u0E30\u0E14\u0E35\u0E44\u0E2B\u0E21");
     // a bare number ("15", "8") or a value that is only a piece of a range in the text is a date piece and waits for the date and
     // range rules below (taken first it would leave "8月 日")
+    // Only own values that themselves hold a date range go first (reviewer re-review N1): a value that is a piece of the birth
+    // date ("สิงหาคม", "August", a name "April" / "สิงหา") taken first broke the date phrase and left its day ("คุณเกิด 15 2533")
     const own = [].concat(per.typed || [], per.names || [], per.ages || []).map(v => String(v || "").trim()).filter(v => v && !/^\d+$/.test(v));
     if (scrub && own.length) {
-      const inRange = (t.match(RANGE) || []).map(r => r.toLowerCase());
-      const first = own.filter(v => !inRange.some(r => r !== v.toLowerCase() && r.includes(v.toLowerCase())));
+      const first = own.filter(v => { RANGE.lastIndex = 0; return RANGE.test(v); });
+      RANGE.lastIndex = 0;
       if (first.length) t = scrub(t, first, false);
     }
     const bd = dayMonth(per.birth);
@@ -337,14 +346,27 @@
     // a range with a year, or one that starts or ends on the birth day-month with no sign / period label beside it, holds the
     // person's own date and goes whole (never "15 Jul \u2013" or "\u0E04\u0E39\u0E48\u0E02\u0E2D\u0E07\u0E04\u0E38\u0E13: \u2013 20 \u0E01\u0E31\u0E19\u0E22\u0E32\u0E22\u0E19" on paper)
     const kept = [];
+    const years = forms.filter(f => /^\d{4}$/.test(f));
+    const keep = m => { kept.push(m); return "\uE000" + String.fromCharCode(0xE100 + kept.length - 1) + "\uE001"; };
     t = t.replace(RANGE, (m, at, all) => {
-      const ends = m.split(/\s*(?:[\u2013\u2014~\uFF5E]|(?<=[^\s\d])-|\s-\s|\u81F3|\u5230)\s*/).filter(Boolean);
-      const year = /\d{4}/.test(m);
+      // the ends split on any dash, "-" with or without spaces ("Jul 15-Aug 15", "15 Jul -15 Aug"; N3): inside a range match a
+      // hyphen can only be the separator
+      const ends = m.split(/\s*(?:[\u2013\u2014~\uFF5E-]|\u81F3|\u5230)\s*/).filter(Boolean);
+      // a range with a year: the person's own date only when it holds the birth year, BE or CE (N2: the period label
+      // "ช่วงนี้: 7 พ.ย. – 7 ธ.ค. 2569" is today's period and stays whole, even when an end is the birth day-month)
+      if (/\d{4}/.test(m)) {
+        if (years.some(y => new RegExp("(?<!\\d)" + y + "(?!\\d)").test(m))) { cut = true; return " "; }
+        return keep(m);
+      }
       const birthEnd = ends.some(isBirth);
-      const labelled = LABEL_BEFORE.test(all.slice(Math.max(0, at - 40), at)) || LABEL_AFTER.test(all.slice(at + m.length, at + m.length + 40));
-      if (!year && (labelled || !birthEnd)) { kept.push(m); return "\uE000" + String.fromCharCode(0xE100 + kept.length - 1) + "\uE001"; }
-      if (birthEnd || forms.some(f => m.toLowerCase().includes(f))) { cut = true; return " "; }
-      return m;
+      // a birth word right before the range, in its clause ("เกิดช่วง", "born in the period", "出生日期") cancels the label keep (N4); a sign label
+      // that holds the word ("ราศีเกิด", "Birth sign", "出生星座") is not a birth word
+      const before = all.slice(Math.max(0, at - 40), at), after = all.slice(at + m.length, at + m.length + 40);
+      // (only in the same clause: "周三出生 (…) 水象 · 大约日期 7月15日 – 8月15日" keeps its sign range, G1)
+      const born = BIRTH_WORD.test(before.replace(BIRTH_SIGN, " ").split(/[·•()（）。，,;；|\n]/).pop());
+      const labelled = !born && (LABEL_BEFORE.test(before) || LABEL_AFTER.test(after));
+      if (labelled || !birthEnd) return keep(m);
+      cut = true; return " ";
     });
     const back = s => (kept.length ? s.replace(/\uE000([\uE100-\uE1FF])\uE001/g, (_, c) => kept[c.charCodeAt(0) - 0xE100] || "") : s);
     if (forms.length) {
