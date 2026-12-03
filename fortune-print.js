@@ -617,10 +617,11 @@
     o = o || {};
     for (const b of joinParts(blocks, lang)) {
       if (o.marked && !(b.t === "p" && b.part != null)) continue;
-      const us = b.t === "p" && b.text && !b.caution ? [b.text] : b.t === "list" ? (b.items || []).filter(x => x && x.text).map(x => x.text) : [];
-      for (let u of us) {
+      const us = b.t === "p" && b.text && !b.caution ? [{ text: b.text }] : b.t === "list" ? (b.items || []).filter(x => x && x.text) : [];
+      for (const it of us) {
+        let u = it.text;
         if (o.drop && o.drop.length >= 8 && u.includes(o.drop)) { u = dropSentence(u, o.drop, lang); if (!u) continue; }
-        const t = fitA4(u, n, lang); if (t) return t;
+        const t = fitA4(u, n, lang); if (t) { if (o.info) o.info.label = it.label || ""; return t; }
       }
     }
     return "";
@@ -639,8 +640,9 @@
     const named = rest.findIndex(s => SUM_RE.test(s.heading || ""));
     if (named > 0) rest = rest.slice(named);
     const marked = secs.some(x => x.blocks.some(b => b && b.part != null));
-    const sum = rest[0], sumText = sum ? unitA4(sum.blocks, lim.sum, lang) : "";
-    if (sumText) out.push({ level: 2, heading: sum.heading || w.summary, blocks: [{ t: "p", text: sumText }] });
+    // the summary keeps its label as on screen and on the full A4 ("เด่นที่สุด …", owner inbox entry 54)
+    const sum = rest[0], sumInfo = {}, sumText = sum ? unitA4(sum.blocks, lim.sum, lang, { info: sumInfo }) : "";
+    if (sumText) out.push({ level: 2, heading: sum.heading || w.summary, blocks: [sumInfo.label ? { t: "list", items: [{ label: sumInfo.label, text: sumText }] } : { t: "p", text: sumText }] });
     const seen = new Set([normH(sum && sum.heading)]);
     const main = [];
     for (const s of rest.slice(1)) {

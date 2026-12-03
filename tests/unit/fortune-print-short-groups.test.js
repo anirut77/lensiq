@@ -12,6 +12,8 @@
 //   S5  the summary sentence is not printed again: a main unit holding it prints without it where it stands at the unit's start
 //       or end (Thai) or between sentence marks (EN / ZH); a unit holding it inside a sentence ("前者显示，<summary>。") is skipped
 //   S6  without marks (an older page) the main reading is chosen as before
+//   S7  (owner inbox entry 54) the summary keeps its label as on screen and on the full A4 ("เด่นที่สุด <sentence>"); a summary
+//       without a label prints as before
 const test = require("node:test");
 const assert = require("node:assert/strict");
 const LP = require("../../fortune-print.js");
@@ -68,3 +70,15 @@ test("S5b the summary inside a sentence: the unit is skipped, never left broken"
   assert.deepEqual(main, [["总览", "你适应力强，观察细腻。"], ["性格", "你很有主见。你相信自己的判断。"]]);
 });
 
+test("S7 the short summary keeps its label", () => {
+  const s = LP.shortA4(faceModel()), sum = s.sections.find(x => x.heading === "สรุปสั้น");
+  assert.ok(sum, "no summary");
+  const b = sum.blocks[0], items = b.t === "list" ? b.items : [{ text: b.text }];
+  assert.equal(items.length, 1);
+  assert.deepEqual([items[0].label, items[0].text], ["เด่นที่สุด", SUM], "summary: " + JSON.stringify(b));
+  const m = { lang: "en", title: "t", sections: [
+    { level: 2, heading: "Summary", blocks: [{ t: "p", text: "You think fast." }] },
+    { level: 2, heading: "Work", blocks: [{ t: "p", text: "You work well in a team." }] },
+  ] };
+  assert.deepEqual(LP.shortA4(m).sections.find(x => x.heading === "Summary").blocks, [{ t: "p", text: "You think fast." }]);
+});

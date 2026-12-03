@@ -13,6 +13,8 @@
 //   S4  (Fable G3) no paragraph of the result that is not the reading's own (a disclaimer, the pointer to the beliefs picker "เลือก
 //       ความเชื่อของคุณ…", a page note) fills a slot of the short paper
 //   S5  (Fable G3) the summary's sentence is not printed again under "ภาพรวม"
+//   S6  (owner inbox entry 54) the short summary keeps the label of the screen's first summary point ("เด่นที่สุด"); a list item's
+//       bold label is not part of its sentence for S1-S5 (both reports are read the same way)
 import { assert } from "./cdp.mjs";
 
 const S = JSON.stringify;
@@ -51,12 +53,12 @@ const READ = {
 };
 // the report's units: paragraphs and list items of the body (figure, footer and the closing "full version" line left out)
 const UNITS = `(() => { const pv = document.getElementById("lqPrint"); if (!pv) return null;
-  const t = e => { const c = e.cloneNode(true); c.querySelectorAll(".lqp-belief-i, .lqp-sw, .lqp-sws, [class*=lqp-sw]").forEach(x => x.remove());
+  const t = e => { const c = e.cloneNode(true); c.querySelectorAll(".lqp-belief-i, .lqp-sw, .lqp-sws, [class*=lqp-sw]" + (e.tagName === "LI" ? ", :scope > b" : "")).forEach(x => x.remove());
     return c.textContent.replace(/\\s+/g, " ").trim(); };
   const body = pv.querySelector(".lqp-body");
   const els = [...body.querySelectorAll("section p.lqp-p, section li")].filter(e => !e.closest(".lqp-photofig") && t(e));
   return { units: els.map(t), kinds: els.map(e => e.tagName),
-    lines: [...pv.querySelectorAll("p.lqp-line")].length, all: pv.textContent.replace(/\\s+/g, " ") }; })()`;
+    lines: [...pv.querySelectorAll("p.lqp-line")].length, sumLabel: ((body.querySelector("section li > b") || {}).textContent || "").trim(), all: pv.textContent.replace(/\\s+/g, " ") }; })()`;
 // the screen's paragraphs, whole: fortune-read.js folds a long paragraph into parts (data-lq-para); joined again with SEP
 const SCREEN_PARAS = `(() => { const sep = (document.documentElement.lang || "th").startsWith("zh") ? "" : " ", out = [];
   let last = null, cur = null;
@@ -133,6 +135,8 @@ export default async function ({ base, launch, check, fakeCams }) {
           if (units.length) { const sum = fold(units[0]), all = units.map(fold).join("|"); if (sum.length >= 12 && all.split(sum).length - 1 > 1) bad.push("S5 the summary is printed again: " + units[0].slice(0, 40)); }
           if (units.length < 4) bad.push("only " + units.length + " paragraphs: " + S(units.map(u => u.slice(0, 30))));
           if (short.lines !== 1) bad.push("S3 footer lines " + short.lines);
+          const scrLabel = await page.evaluate(() => ((document.querySelector(".fa-summary li > b") || {}).textContent || "").trim());
+          if (scrLabel && short.sumLabel !== scrLabel) bad.push("S6 summary label " + S(short.sumLabel) + " (screen " + S(scrLabel) + ")");
           const line = await page.evaluate(() => (document.querySelector(".lq-disc-line, [data-i18n='fortune.disc.line']") || {}).textContent || "");
           if (line.trim() && short.units.some(u => fold(u) === fold(line))) bad.push("S3 the belief notice is also a paragraph");
           assert(!bad.length, bad.join(" | "));
