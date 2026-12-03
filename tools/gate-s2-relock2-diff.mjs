@@ -8,9 +8,11 @@ import { createHash } from "node:crypto";
 import { readFileSync } from "node:fs";
 import { homedir } from "node:os";
 import { join } from "node:path";
+import { assertLocked } from "./eval-guard.mjs";
 
 const F = join(homedir(), "LENSIQ-field", "evals", "gate-85");
 const OLD = join(F, "tools", "gate-s2.mjs"), NEW = join(F, "relock-2", "gate-s2.mjs");
+assertLocked("gate-85", [OLD, NEW]); // both field copies locked and committed (throws otherwise)
 const sha = p => createHash("sha256").update(readFileSync(p)).digest("hex");
 const want = { [OLD]: "9fafe8442c082775b91d37a5d0091ef4136e9ed5db8a2d12c8d88a3a6144e859", [NEW]: "408f41adbabf50d90c0a5c449f0c72666347b27673ab95f97f91ac16b3d8b8a6" };
 const bad = [];
