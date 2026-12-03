@@ -153,6 +153,7 @@
   "fortune-print-report-en.e2e.mjs": 30,
   "fortune-print-report-th.e2e.mjs": 27,
   "fortune-print-report-zh.e2e.mjs": 33,
+  "fortune-print-nousertext.e2e.mjs": 30,
   "fortune-print-short-sentences.e2e.mjs": 60,
   "fortune-print-short.e2e.mjs": 74,
   "fortune-reword-note.e2e.mjs": 21,

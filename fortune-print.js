@@ -520,6 +520,104 @@
     }
     return back(t);
   }
+  /* ---------- "include" OFF: print, do not clean (owner inbox entry 63 item 2, 2026-12-04) ----------
+     The paper no longer tries to clean free text. With "include personal details" off:
+     (a) the reading prints only what the system built without the person's data: a sentence (Thai: the whole text, it has no
+         sentence mark) that holds the person's or the partner's date (day-month in any form, birth / partner year BE or CE, birth
+         time, an age, or a birth word with the birth month) is not printed at all; nothing is cut out of it;
+     (b) a text that holds anything the person typed (question, names, partner names, notes, a phone number) is not printed; the
+         neutral line NEUTRAL is printed in its place;
+     (c) no month-word filter runs over generated sentences ("You may find luck" stays with a May birth month).
+     scrubText() stays for the share card's rules and as the ON path's second layer; it is no longer the OFF path. Pure. */
+  const NEUTRAL = {
+    th: "(ข้อมูลที่คุณกรอกไม่ถูกพิมพ์เพื่อความเป็นส่วนตัว)",
+    en: "(What you entered is not printed, for your privacy.)",
+    zh: "（为保护隐私，你输入的内容不会打印。）",
+  };
+  const escRe = s => String(s).replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  const EN_FULL = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+  /** a typed value that is only a date piece (day / month select, a year, a time): the date rules below handle it */
+  const datePiece = v => /^\d{1,2}$/.test(v) || /^\d{4}$/.test(v) || /^\d{1,2}\s*[:.]\s*\d{2}(?:\s*(?:น\.|am|pm))?$/i.test(v) ||
+    /^\d{1,2}\s*[日号月]$/.test(v) || EN_MONTH_WORD.test(v) || new RegExp("^(?:" + TH_MONTHS + ")$").test(v);
+  /** what OFF looks for, from fortune-share.js personal(): { free: RegExp[], dateIn(s) } */
+  function offFacts(personal) {
+    const per = personal || {};
+    const own = [].concat(per.typed || [], per.names || []).map(v => String(v || "").trim()).filter(v => v.length >= 2);
+    const free = [];
+    for (const v of own) {
+      if (datePiece(v) && !(per.names || []).includes(v)) continue;
+      const d = v.replace(/\D+/g, "");
+      if (/^[\d\s.\-/()+]+$/.test(v)) { if (d.length >= 5) free.push(new RegExp(d.split("").join("[\\s.\\-/]?"))); continue; }
+      // a Latin word is found as a word (case kept for a short one: a name "May" is not the verb "may"); Thai / Chinese as typed
+      if (/^[\x20-\x7E]+$/.test(v)) free.push(new RegExp("(?<![A-Za-z0-9])" + escRe(v) + "(?![A-Za-z0-9])", v.length <= 4 ? "" : "i"));
+      else free.push(new RegExp(escRe(v), "i"));
+    }
+    const birthParts = String(per.birth || "").split(/\s+/).filter(Boolean);
+    const partners = [].concat(per.partner || []).map(v => String(v || "").trim()).filter(Boolean);
+    const bd = dayMonth(per.birth), pdm = partners.map(dayMonth).filter(Boolean);
+    const yNow = new Date().getFullYear(), near = y => Math.abs(y - yNow) <= 1 || Math.abs(y - 543 - yNow) <= 1;
+    const yrs = new Set();
+    const addYear = (v, always) => { if (!/^\d{4}$/.test(v)) return; const y = +v; if (!always && near(y)) return; for (const z of [y, y + 543, y - 543]) if (z > 1800 && z < 2800) yrs.add(String(z)); };
+    birthParts.forEach(v => addYear(v, true));
+    partners.forEach(p => p.split(/\s+/).forEach(v => addYear(v, true)));
+    (per.typed || []).forEach(v => addYear(String(v || "").trim(), false));
+    const times = birthParts.concat((per.typed || []).map(String)).filter(v => /^\d{1,2}\s*[:.]\s*\d{2}$/.test(v.trim())).map(v => v.trim());
+    const ages = (per.ages || []).map(v => String(v || "").trim()).filter(v => /^\d{1,3}$/.test(v));
+    const months = [bd].concat(pdm).filter(Boolean).map(x => x.m);
+    const yearRe = yrs.size ? new RegExp("(?<!\\d)(?:" + [...yrs].join("|") + ")(?!\\d)") : null;
+    const timeRe = times.length ? new RegExp("(?<![\\d:.])(?:" + times.map(t => escRe(t).replace(/\\?[:.]/, "\\s*[:.]\\s*")).join("|") + ")(?![\\d])") : null;
+    const ageRe = ages.length ? new RegExp("(?:อายุ|\\bage[ds]?|\\baged)\\s*(?:" + ages.join("|") + ")(?!\\d)|(?<!\\d)(?:" + ages.join("|") + ")\\s*(?:ปี|岁|歲|周岁|years?\\s*old|yrs?\\b)", "i") : null;
+    const monthRe = months.length ? new RegExp([...new Set(months)].map(m => [TH_FULL[m - 1], escRe(TH_ABBR[m - 1]), "(?<![A-Za-z])" + EN_FULL[m - 1] + "(?![A-Za-z])",
+      "(?<![A-Za-z])" + EN_FULL[m - 1].slice(0, 3) + "\\.?(?![A-Za-z])", "(?<!\\d)" + m + "\\s*月"].join("|")).join("|")) : null;
+    function dateIn(s) {
+      let hit = false;
+      // a range with the person's own day-month and a sign / period label beside it is the sign's dates; it stays unless it also
+      // holds a birth / partner year
+      const r = cutDayMonths(s, bd, pdm, m => (yearRe && yearRe.test(m) ? ((hit = true), " ") : ""), () => { hit = true; });
+      if (hit) return true;
+      if (yearRe && yearRe.test(r)) return true;
+      if (timeRe && timeRe.test(r)) return true;
+      if (ageRe && ageRe.test(r)) return true;
+      if (monthRe && BIRTH_WORD.test(r.replace(BIRTH_SIGN, " ")) && monthRe.test(r)) return true;
+      // a full numeric / ISO date holding the birth or partner day-month
+      for (const re of DATE_PHRASES.slice(3, 4)) {
+        re.lastIndex = 0; let x;
+        while ((x = re.exec(r))) { const dm = dayMonth(x[0]); if (dm && [bd].concat(pdm).some(q => q && q.d === dm.d && q.m === dm.m)) { re.lastIndex = 0; return true; } }
+        re.lastIndex = 0;
+      }
+      return false;
+    }
+    return { free, dateIn, any: !!(bd || pdm.length || yearRe || timeRe || ageRe) };
+  }
+  /** the sentences of a text: EN at a real sentence end (not an abbreviation dot), ZH after 。！？; Thai has no sentence mark (one) */
+  function sentencesOf(s, lang) {
+    if (lang === "th") return [s];
+    const out = []; let from = 0;
+    const re = lang === "zh" ? /[。！？]+/g : /[.!?]+(?=\s)/g;
+    let m;
+    while ((m = re.exec(s))) {
+      if (lang === "en" && !realEnd(s, m.index + m[0].length - 1, lang)) continue;
+      out.push(s.slice(from, m.index + m[0].length)); from = m.index + m[0].length;
+    }
+    if (from < s.length) out.push(s.slice(from));
+    return out.map(x => x.trim()).filter(Boolean);
+  }
+  /**
+   * One printed text. include ON: the text as it is. OFF: NEUTRAL[lang] when it holds anything the person typed; otherwise the
+   * text without the sentences that hold the person's or the partner's date ("" when none is left). Nothing is cut out of a
+   * sentence. @param {string} text @param {any} personal @param {{include?: boolean, lang?: string, facts?: any}} [o]
+   */
+  function paperText(text, personal, o) {
+    o = o || {};
+    const t = String(text == null ? "" : text);
+    if (o.include || !t.trim()) return t;
+    const lang = langOf(o.lang), F = o.facts || offFacts(personal);
+    if (F.free.some(re => re.test(t))) return NEUTRAL[lang];
+    if (!F.any || !F.dateIn(t)) return t;
+    const kept = sentencesOf(t.replace(/\s+/g, " ").trim(), lang).filter(s => !F.dateIn(s));
+    const out = kept.join(lang === "zh" ? "" : " ").trim();
+    return out && !F.dateIn(out) ? out : "";
+  }
   /* ---------- the same heading twice (owner inbox 2026-11-21 entry 27 item 7) ----------
      (1) A heading that repeats the heading just above it continues under that heading (its text is kept; only the repeated
      heading line goes). (2) A tab's name becomes a part heading (horoscope: tab "ภาพรวม"), and the reading inside that tab
@@ -757,7 +855,7 @@
     return Object.assign({}, model, { sections: out, short: true });
   }
 
-  const api = { W, RW, PAGE_NO, SIZES, FONT, ICON_PATH, LEGEND, LW, legendOf, render, pageCSS, langOf, scrubText, mergeHeads, receipt, shortA4, partsWhole, CSS_FILE: "fortune-print.css" };
+  const api = { W, RW, PAGE_NO, SIZES, FONT, ICON_PATH, LEGEND, LW, legendOf, render, pageCSS, langOf, scrubText, paperText, offFacts, NEUTRAL, mergeHeads, receipt, shortA4, partsWhole, CSS_FILE: "fortune-print.css" };
 
   /* ================================ browser ================================ */
   if (typeof document === "undefined" || (NODE && !root.document)) {
@@ -847,9 +945,13 @@
     o = o || {};
     const SP = share(), lang = langOf(o.lang || String(doc.documentElement.lang || "th").slice(0, 2));
     const per = o.personal || { names: [], birth: "", ages: [], typed: [] };
-    // include off: whole date phrases holding birth data go first, then the share card's scrub (entry 27 item 5)
-    const clean = o.include || !SP || !SP.scrub ? (s => s) : (s => (s ? scrubText(s, per, { include: false, scrub: SP.scrub }) : s));
-    const ctx = { lang, photo: o.photo || "", clean, figure: o.figure || null, figDone: false, capEl: null };
+    // include ON: the text as it is (scrubText's ON path, the second layer). OFF (owner inbox entry 63 item 2): print, do not clean:
+    // a text holding anything typed prints as the neutral line, a sentence holding the person's / partner's date is not printed
+    // (paperText); a heading, label, caption or colour name holding typed text is left out (no neutral line there)
+    const facts = o.include ? null : offFacts(per), NEU = NEUTRAL[lang];
+    const clean = o.include ? (s => (s ? scrubText(s, per, { include: true }) : s)) : (s => (s ? paperText(s, per, { include: false, lang, facts }) : s));
+    const label = s => { const x = clean(s); return x === NEU ? "" : x; };
+    const ctx = { lang, photo: o.photo || "", clean, label, figure: o.figure || null, figDone: false, capEl: null, skip: new Set() };
     const line = SP ? txt(SP.LINE[lang]) : "";
     const sections = [];
     let cur = { level: 2, heading: "", blocks: [] }; sections.push(cur);
@@ -867,6 +969,7 @@
     // Thai sentence at a space) carries data-lq-para; the short A4 version joins the parts again (entry 47 item 2). Kept as a
     // non-enumerable mark: the model's own fields (and every check that compares them) stay as they were
     const para = (e, extra) => {
+      if (ctx.skip.has(e)) return; // a later part of a paragraph printed whole (OFF) or not at all
       const r = inlineOf(e, ctx), b = Object.assign({ t: "p", text: r.text, sw: r.sw }, extra || {}), k = e.getAttribute && e.getAttribute("data-lq-para");
       if (k != null && k !== "") {
         Object.defineProperty(b, "part", { value: k, enumerable: false });
@@ -874,11 +977,17 @@
         const prevPart = x => { for (let q = x.previousElementSibling; q; q = q.previousElementSibling) { if (q.getAttribute("data-lq-para") != null) return q; if (!q.matches(".lq-advice")) return null; } return null; };
         const pv = prevPart(e);
         if (!pv || pv.getAttribute("data-lq-para") !== k) {
-          const raw = [e.textContent];
+          const raw = [e.textContent], rest = [];
           for (let q = e.nextElementSibling; q; q = q.nextElementSibling) {
-            if (q.getAttribute("data-lq-para") === k) raw.push(q.textContent); else if (!q.matches(".lq-advice")) break;
+            if (q.getAttribute("data-lq-para") === k) { raw.push(q.textContent); rest.push(q); } else if (!q.matches(".lq-advice")) break;
           }
           if (raw.length > 1) Object.defineProperty(b, "whole", { value: partsWhole(raw, lang, ctx.clean), enumerable: false });
+          // OFF: the paragraph is judged whole (a date or typed text may sit in any part): when it does not print as it is, it prints
+          // once as paperText gives it (the neutral line, the sentences left, or nothing) and its other parts are not read
+          if (!o.include && raw.length > 1 && b.whole !== partsWhole(raw, lang)) {
+            rest.forEach(q => ctx.skip.add(q));
+            b.text = b.whole;
+          }
         }
       }
       add(b);
@@ -887,7 +996,7 @@
       const items = [];
       for (const li of e.children) {
         if (li.tagName !== "LI" || skipEl(li, ctx.photo)) continue;
-        const first = li.firstElementChild, lead = first && /^(B|STRONG)$/.test(first.tagName) && li.firstChild === first ? ctx.clean(txt(first.textContent)) : "";
+        const first = li.firstElementChild, lead = first && /^(B|STRONG)$/.test(first.tagName) && li.firstChild === first ? ctx.label(txt(first.textContent)) : "";
         const r = inlineOf(li, ctx);
         let text = r.text; if (lead && text.startsWith(lead)) text = text.slice(lead.length).trim();
         const adv = li.querySelector(".lq-advice");
@@ -897,7 +1006,7 @@
       }
       return items;
     };
-    const swOf = box => [...box.querySelectorAll(".lq-sw")].map(s => ({ hex: toHex(getComputedStyle(s.querySelector(".lq-sw-chip") || s).backgroundColor) || s.getAttribute("data-hex") || "", name: ctx.clean(txt(s.textContent)) }));
+    const swOf = box => [...box.querySelectorAll(".lq-sw")].map(s => ({ hex: toHex(getComputedStyle(s.querySelector(".lq-sw-chip") || s).backgroundColor) || s.getAttribute("data-hex") || "", name: ctx.label(txt(s.textContent)) }));
     const advice = e => {
       const icons = [...e.querySelectorAll("svg[data-icon]")].map(s => s.getAttribute("data-icon"));
       const b = e.querySelector(".lq-belief");
@@ -911,7 +1020,7 @@
         if (r.length && r.some(c => c.text || c.sw.length)) rows.push(r);
       }
       const cap = e.querySelector("caption");
-      if (rows.length) add({ t: "table", caption: cap ? ctx.clean(txt(cap.textContent)) : "", rows });
+      if (rows.length) add({ t: "table", caption: cap ? ctx.label(txt(cap.textContent)) : "", rows });
     };
     const figure = e => {
       let src = "";
@@ -920,7 +1029,7 @@
       if (!src) return;
       const r = e.getBoundingClientRect();
       if (r.width && r.width < 40) return; // small decorations
-      add({ t: "figure", src, alt: ctx.clean(txt(e.getAttribute("alt") || e.getAttribute("aria-label") || "")), w: r.width ? Math.min(90, pxToMm(r.width)) : 60 });
+      add({ t: "figure", src, alt: ctx.label(txt(e.getAttribute("alt") || e.getAttribute("aria-label") || "")), w: r.width ? Math.min(90, pxToMm(r.width)) : 60 });
     };
     /** "label · value · note" when e is 2-4 short leaf blocks (no heading, list, table, picture, swatch); otherwise "" */
     const compact = e => {
@@ -951,9 +1060,9 @@
       if (e.nodeType === 1 && ctx.capEl && e === ctx.capEl) return;
       if (e.nodeType !== 1 || skipEl(e, ctx.photo)) return;
       const tag = e.tagName;
-      if (/^H[1-6]$/.test(tag)) { const h = ctx.clean(txt(e.textContent)); if (h) start(+tag[1] <= 2 ? 1 : tag === "H3" ? 2 : 3, h); return; }
+      if (/^H[1-6]$/.test(tag)) { const h = ctx.label(txt(e.textContent)); if (h) start(+tag[1] <= 2 ? 1 : tag === "H3" ? 2 : 3, h); return; }
       if (e.getAttribute("role") === "tabpanel") {
-        const lb = e.getAttribute("aria-labelledby"), t = lb ? doc.getElementById(lb) : null, h = t ? ctx.clean(txt(t.textContent)) : "";
+        const lb = e.getAttribute("aria-labelledby"), t = lb ? doc.getElementById(lb) : null, h = t ? ctx.label(txt(t.textContent)) : "";
         if (h) { start(1, h); cur.tab = true; }
       }
       if (e.classList.contains("lq-advice")) { advice(e); return; }
@@ -961,13 +1070,13 @@
       if (tag === "UL" || tag === "OL") { const items = listOf(e); if (items.length) add({ t: "list", ordered: tag === "OL", items }); return; }
       if (tag === "DL") {
         const items = []; let k = "";
-        for (const c of e.children) { if (c.tagName === "DT") k = ctx.clean(txt(c.textContent)); else if (c.tagName === "DD") { items.push({ label: k, text: ctx.clean(txt(c.textContent)) }); k = ""; } }
+        for (const c of e.children) { if (c.tagName === "DT") k = ctx.label(txt(c.textContent)); else if (c.tagName === "DD") { items.push({ label: k, text: ctx.clean(txt(c.textContent)) }); k = ""; } }
         if (items.length) add({ t: "list", items }); return;
       }
       if (tag === "TABLE") { table(e); return; }
       if (tag === "CANVAS" || tag === "IMG") { figure(e); return; }
       if (tag === "svg") return; // inline icons on screen; the report draws its own
-      if (tag === "SUMMARY") { const h = ctx.clean(txt(e.textContent)); if (h) start(3, h); return; } // a <details> label, printed as a heading
+      if (tag === "SUMMARY") { const h = ctx.label(txt(e.textContent)); if (h) start(3, h); return; } // a <details> label, printed as a heading
       if (tag === "HR") return;
       const kids = [...e.childNodes].filter(n => n.nodeType === 1 ? !skipEl(n, ctx.figure ? "" : ctx.photo) : n.nodeType === 3 && txt(n.textContent));
       // fact cards (label / value / note in small blocks) read as one line on paper; a row of them becomes a short list

@@ -309,3 +309,24 @@ All tests in `tests/unit/fortune-print-signrange7.test.js` except H1f (a guard t
 - Known gaps (not changed): item 5, paragraph consistency: with the element balance in words on the card, the horoscope reading
   paragraph still shows "ธาตุน้ำ 94%". The share card's own scrub (fortune-share.js cardModel) still takes "may" out when the birth
   or partner month is "May" (the card, not the paper; the same rule would fix it there).
+
+## 2026-12-04: owner inbox entry 63 item 2, "change the design, not the filter" (include OFF prints, does not clean)
+
+Tests written first: `tests/unit/fortune-print-nousertext.test.js` U1-U6 (7 of 7 failed on 80d9a7f3) and
+`tests/e2e/fortune-print-nousertext.e2e.mjs` N1-N5 (horoscope TH / EN / ZH, birth 15 May 2533, name, typed name-number text, partner
+name + 5 Sep 2535; short A4, full A4, 80 mm receipt, ON). On 80d9a7f3 the e2e file failed 4 of 13 (N2 TH / EN / ZH: no neutral line,
+the typed text was cleaned out instead; N4); N1 / N3 / N5 passed there (the old scrub already took those values out). After: 13 / 13.
+`tests/e2e/shard-weights.json`: fortune-print-nousertext 30 s, LOCAL measurement (refresh from CI).
+- With "include personal details" OFF the print path no longer cleans free text. fromDom reads every text through
+  `LQPrint.paperText`: (a) a sentence holding the person's or the partner's date (day-month in any form, birth / partner year BE or
+  CE, birth time, an age, a birth word with the birth month) is not printed at all (EN / ZH: that sentence; Thai has no sentence mark:
+  the whole text); nothing is cut out of it, so no shell and no partner weekday is left; (b) a text holding anything typed (question,
+  names, partner names, notes, a phone number) is not printed, and the neutral line `LQPrint.NEUTRAL` is printed in its place
+  ("(ข้อมูลที่คุณกรอกไม่ถูกพิมพ์เพื่อความเป็นส่วนตัว)" / "(What you entered is not printed, for your privacy.)" /
+  "（为保护隐私，你输入的内容不会打印。）"; a heading, label, caption or colour name holding typed text is left out); (c) no month-word
+  filter runs over generated sentences ("You may find luck this month. It may rain." stays with a May birth month). A folded
+  paragraph is judged whole. The short A4 and the 80 mm receipt are built from that model (E7b receipt rules unchanged).
+- Sign ranges beside their label, the period label and other dates still print (U4). ON prints everything as before; scrubText()
+  stays (share card rules, the locked signrange / entry27 E5 sets, and the ON path's call, which returns the text unchanged).
+- No locked or repo test was changed or loosened: signrange1-7 test scrubText() itself, which is unchanged.
+- Scripts: fortune-share.js v17 (fortune-print.js loads with its version), fortune-read.js v41, fortune-notice.js v18.
