@@ -50,3 +50,30 @@ b1fb4933c0c4d20ade7022a11e3b3c5b21cf291879d8a92465ac346e8ba1aef7  pin-4/eval-gua
 cdac3309b453306508ba70d9c3a304ac9f9192371dfa82bea221e934cdc6f65d  pin-4/eval-guard-no-overwrite.test.js
 b1fb4933c0c4d20ade7022a11e3b3c5b21cf291879d8a92465ac346e8ba1aef7  tools/eval-guard.mjs  # repo file (same commit as lock 2026-12-03T00:09:29Z; field: ~/LENSIQ-field/evals/eval-guard/pin-4/eval-guard.mjs)
 cdac3309b453306508ba70d9c3a304ac9f9192371dfa82bea221e934cdc6f65d  tests/unit/eval-guard-no-overwrite.test.js  # repo file (same commit as lock 2026-12-03T00:09:29Z; field: ~/LENSIQ-field/evals/eval-guard/pin-4/eval-guard-no-overwrite.test.js)
+# RE-LOCK 2026-12-03 (coordinator, owner-channel entry 42, pin-5; decision (A)): `tools/eval-guard.mjs repo --field` accepts, for a field path whose bytes DIFFER on disk, a regular file
+# <phase folder>/restored-<x>/<same file name> whose sha256 equals the ledger hash, and only then (no symlink, same phase, exact name; a missing path and the locked.sha256 listing are not
+# excused). `lock` unchanged. Test locked first: eval-guard-restored.test.js (17 tests; 12 pass / 5 fail on the old guard, 17 / 17 after). Real field: 15 "differs on disk" lines cleared, 0 remain
+# (faceread-90 3,8,15,19,25,35; fortune-90 11; and examlab-90 6,7,8,12,16, pii-guard 2, seller-settings 3,4, whose restored copies with the exact hash already existed since 2026-11-19/21).
+# locked 2026-12-03T03:57:24Z (tools/eval-guard.mjs lock, 2 files)
+551fae2c6a04a2372af6a8d02ca30b8217282b766a1e4dc3e722b7596c319d96  pin-5/eval-guard.mjs
+d3a8927784cdc056671bd3c5b2df7793fa17fc3da704b2e84d304e5706b41ebd  pin-5/eval-guard-restored.test.js
+551fae2c6a04a2372af6a8d02ca30b8217282b766a1e4dc3e722b7596c319d96  tools/eval-guard.mjs  # repo file (same commit as lock 2026-12-03T03:57:24Z; field: ~/LENSIQ-field/evals/eval-guard/pin-5/eval-guard.mjs)
+d3a8927784cdc056671bd3c5b2df7793fa17fc3da704b2e84d304e5706b41ebd  tests/unit/eval-guard-restored.test.js  # repo file (same commit as lock 2026-12-03T03:57:24Z; field: ~/LENSIQ-field/evals/eval-guard/pin-5/eval-guard-restored.test.js)
+# RE-LOCK 2026-12-03 (coordinator, owner-channel entry 42, pin-6 after the Fable review of pin-5 d481746d: "stricter or equal" FAILED on 3 fixture cases): `repo --field` now excuses a
+# differing field path only when BOTH restored-*/<same name> holds the line's hash AND the bytes now at the field path are recorded for that same path on a LATER line of the same lock file.
+# pin-6 excuses a subset of pin-5. Test locked first: eval-guard-restored-current.test.js (10 tests; 4 pass / 6 fail on pin-5, 10 / 10 after); the 17 pin-5 tests still pass. Real field unchanged:
+# 15 lines cleared, 0 remain. `lock` unchanged. pin-4 and pin-5 field files untouched.
+# locked 2026-12-03T04:23:30Z (tools/eval-guard.mjs lock, 2 files)
+5433a758aee172383fc4e4456ffb5748d0de37d01c22e73b20e183556b354be5  pin-6/eval-guard.mjs
+c2e2307caabdf9303659668e8e5311d16b8f3155d61ff6ebd8edc47f08f1749e  pin-6/eval-guard-restored-current.test.js
+5433a758aee172383fc4e4456ffb5748d0de37d01c22e73b20e183556b354be5  tools/eval-guard.mjs  # repo file (same commit as lock 2026-12-03T04:23:30Z; field: ~/LENSIQ-field/evals/eval-guard/pin-6/eval-guard.mjs)
+c2e2307caabdf9303659668e8e5311d16b8f3155d61ff6ebd8edc47f08f1749e  tests/unit/eval-guard-restored-current.test.js  # repo file (same commit as lock 2026-12-03T04:23:30Z; field: ~/LENSIQ-field/evals/eval-guard/pin-6/eval-guard-restored-current.test.js)
+# RE-LOCK 2026-12-03 (coordinator, owner-channel entry 42, pin-7 after the Fable re-review of pin-6 3bf8d155: H1 a later '# repo file' line counted as a field re-lock, H2 a recurring older hash hid a
+# rollback): `repo --field` excuses a differing field path only when restored-*/<same name> holds the line's hash AND the bytes on disk equal the hash of the LATEST UNMARKED line for that path in the
+# same lock file, and that line is later than the excused line. Test locked first: eval-guard-restored-latest.test.js (6 tests; 4 pass / 2 fail on pin-6, 6 / 6 after); the pin-5 (17) and pin-6 (10)
+# tests still pass. Real field unchanged: 15 lines cleared, 0 remain. `lock` unchanged. pin-4, pin-5 and pin-6 field files untouched.
+# locked 2026-12-03T04:41:53Z (tools/eval-guard.mjs lock, 2 files)
+12062904061a5f37585548326ea7e286fc545aa75dadb44eb28a22bba3ce7a28  pin-7/eval-guard.mjs
+4c2021d0b4164ebb38a07d7db15e080840db75fe2940cc7bb4f690639856e708  pin-7/eval-guard-restored-latest.test.js
+12062904061a5f37585548326ea7e286fc545aa75dadb44eb28a22bba3ce7a28  tools/eval-guard.mjs  # repo file (same commit as lock 2026-12-03T04:41:53Z; field: ~/LENSIQ-field/evals/eval-guard/pin-7/eval-guard.mjs)
+4c2021d0b4164ebb38a07d7db15e080840db75fe2940cc7bb4f690639856e708  tests/unit/eval-guard-restored-latest.test.js  # repo file (same commit as lock 2026-12-03T04:41:53Z; field: ~/LENSIQ-field/evals/eval-guard/pin-7/eval-guard-restored-latest.test.js)

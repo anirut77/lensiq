@@ -234,6 +234,108 @@ Phases still refused by N3 on 2026-12-03 (read-only replay; restoring them is an
 (3 legacy lines written with the phase name in the path), hall-detector (legacy glob line `images/*.jpg`), nutrition and
 nutrition__v2..v5 (legacy image lines, 141-349 each), palm__owner-photos (7 owner photos not on disk).
 
+## `repo --field` accepts a restored copy with the exact hash (owner-channel entry 42, pin-5, 2026-12-03)
+
+Why: field copies overwritten in place keep their ledger lines (append-only), and their original bytes were restored from
+git into `restored-<commit>/` folders, so `repo --field` reported "differs on disk" for them for good. Since pin-5, a
+ledger line whose field path DIFFERS on disk is satisfied by `<phase folder>/restored-<x>/<same file name>` whose sha256
+EQUALS the ledger hash, and only then:
+
+- the copy is a regular file (not a symlink) directly inside a real folder named `restored-*` that sits directly in the
+  SAME phase folder, with exactly the same file name (case included) as the ledger path's last part;
+- still reported: no restored copy, a different hash, a same-hash copy anywhere else (`relockN/`, `relock-N/`, other
+  folders, deeper folders, another phase), a copy under another file name;
+- not excused: a field path MISSING on disk, and the `locked.sha256` listing of the ledger hash;
+- `lock` is unchanged (it still refuses a file changed in place, restored copy or not).
+
+Test locked first: `tests/unit/eval-guard-restored.test.js` (17 tests; 12 pass / 5 fail on the pin-4 guard, 17 / 17
+after). Locked 2026-12-03T03:57:24Z as `~/LENSIQ-field/evals/eval-guard/pin-5/` (`eval-guard.mjs` 551fae2c,
+`eval-guard-restored.test.js` d3a89277); pin-4 files untouched.
+
+Real field (`node tools/eval-guard.mjs repo --field`): before 15 "differs on disk" lines, after 0. Cleared: faceread-90
+lines 3, 8, 15, 19, 25, 35 and fortune-90 line 11 (restored 2026-12-03, entry 36), and also the 8 older lines examlab-90
+6, 7, 8, 12, 16, pii-guard 2, seller-settings 3, 4. Those 8 were expected to stay reported on the belief that they had no
+restored copy; that was wrong: restored copies with the exact recorded hash already existed (restored 2026-11-19/21,
+recorded as field lines in their lock files: examlab-90 lines 26-30, pii-guard line 15, seller-settings lines 99-100), so
+the rule clears them.
+
+### pin-6: the current bytes must be a later lock of the same path (Fable review of pin-5, 2026-12-03)
+
+pin-5 was not stricter-or-equal: it never looked at the bytes now at the field path, so it also excused (1) never-locked
+bytes at the field path, (2) bytes recorded on no ledger line, and (3) a field path rolled back to OLD while the latest
+line says NEW, whenever `restored-*/` held the line's hash. Since pin-6 a line whose field path differs on disk is
+excused only when BOTH hold:
+
+- `<phase folder>/restored-*/<same file name>` holds the line's hash (pin-5 conditions unchanged), and
+- the bytes now at the field path are recorded for that SAME path on a LATER line of the SAME lock file
+  (`evals-locks/<phase>.sha256`). (Corrected by pin-7 below: "a later line" was any later line, a `# repo file` line
+  included, and an older hash that recurs later hid a rollback, so "the path was re-locked after the line" did not hold
+  in every case pin-6 excused.)
+
+pin-6 excuses a subset of what pin-5 excused, but not a subset of what pin-4 reported (see pin-7). Test locked first: `tests/unit/eval-guard-restored-current.test.js`
+(10 tests; 4 pass / 6 fail on pin-5, 10 / 10 after; the 17 pin-5 tests still pass). Locked 2026-12-03T04:23:30Z as
+`~/LENSIQ-field/evals/eval-guard/pin-6/` (`eval-guard.mjs` 5433a758, `eval-guard-restored-current.test.js` c2e2307c);
+pin-4 and pin-5 files untouched. Real field: still 15 cleared, 0 remain (every one of the 15 lines has a later line for
+its path whose hash is the bytes now on disk).
+
+Omissions and limits, stated plainly:
+
+- The restored copy is still matched by file NAME, not by the path's relative name: the real copies are flat
+  (`fortune-90/restored-faca24d9/fortune-cut-check.mjs` for `v2/fortune-cut-check.mjs`; examlab-90
+  `restored-4aac0db4/exam-states.e2e.mjs` for `tests/e2e/exam-states.e2e.mjs`), and matching the relative path would
+  report them again. A copy for `a/x.mjs` can therefore count for `b/x.mjs` of the same phase, but only with exactly the
+  line's hash (the bytes are kept either way) and only when `b/x.mjs` was re-locked later to its current bytes.
+- The 8 restored copies of 2026-12-03 (faceread-90 x7, including `restored-f667c880/report-late.e2e.mjs`, and
+  fortune-90 x1) are recorded only in the docs late entries of commit aa4d3217 (section "Incident 2026-11-23 to
+  2026-11-24" below), not as lock lines in `evals-locks/faceread-90.sha256` / `fortune-90.sha256` or in the field
+  `locked.sha256`, unlike the older 8 (recorded 2026-11-21 as field lines plus `# field only`). A read-only replay of
+  `lock`'s no-overwrite check on 2026-12-03 finds no N1/N3 refusal for them, so they can be locked through the guard
+  (`<file>=-`, field only) as a separate owner decision; pin-6 does not depend on it.
+
+### pin-7: the current bytes must be the LATEST unmarked lock of the path (Fable re-review of pin-6, 2026-12-03)
+
+pin-6 still excused two cases pin-4 reports: (H1) a later `# repo file` line whose repo path equals the field path
+(examlab-90 line 39 `tests/e2e/exam-widths.e2e.mjs # repo file (... field: .../relock-223/...)`, also line 44) counted
+as a re-lock of the field copy, so overwriting the field copy with the repo bytes and putting the old bytes in
+`restored-*/` was clean; (H2) OLD, NEW, OLD, NEW with OLD on disk and NEW restored was clean because a later OLD line
+existed. Since pin-7 a line whose field path differs on disk is excused only when ALL hold:
+
+- `<phase folder>/restored-*/<same file name>` holds the line's hash (pin-5 conditions unchanged);
+- the bytes on disk equal the hash of the LATEST UNMARKED line (not `# repo file`) for that path in the same lock file
+  (`evals-locks/<phase>.sha256`), i.e. the current field lock of the path; and
+- that latest line comes after a line for the path with the hash being excused.
+
+pin-7 excuses a subset of what pin-6 excused. Every case it excuses is a field path whose current bytes are the hash of
+its latest line not marked `# repo file` (exact marker), that line coming after the excused line, with the excused
+bytes kept in `restored-*/`; pin-4 reported these only
+because the overwritten older line never goes away (append-only). Test locked first:
+`tests/unit/eval-guard-restored-latest.test.js` (6 tests: H1, H2, the examlab-90 shape and controls; 4 pass / 2 fail on
+pin-6, 6 / 6 after; the 17 pin-5 and 10 pin-6 tests still pass). Locked 2026-12-03T04:41:53Z as
+`~/LENSIQ-field/evals/eval-guard/pin-7/` (`eval-guard.mjs` 12062904, `eval-guard-restored-latest.test.js` 4c2021d0);
+pin-4, pin-5 and pin-6 files untouched. Real field: still 15 cleared, 0 remain; the excusing line of each is the last
+unmarked line for its path (examlab-90 lines 20, 21, 17; faceread-90 lines 18, 41, 38; fortune-90 line 17; pii-guard
+line 5; seller-settings lines 21, 15).
+
+Residuals (Fable re-review of pin-7, 2026-12-03). Each needs a hand edit of a committed lock file, visible in `git diff`
+and review; `lock` itself never writes such a line (N1 changed in place refuses the overwritten bytes):
+
+- Hand-appended later line with the overwritten bytes plus the old bytes in `restored-*/`: excused. For a plain field
+  path the line must go into BOTH `evals-locks/<phase>.sha256` and the field `locked.sha256` (the listing check). For a
+  mirrored path under a folder named like a repo root folder (e.g. `<phase>/tests/e2e/x.mjs`), editing the REPO lock
+  file alone suffices (F2).
+- F1 marker spelling: only the exact `# repo file` marker counts as marked. A hand-written repo lock line with a variant
+  (`# Repo file`, `# repo-file`, or a bare `(field: …)` without the marker) counts as an unmarked line and so can revive
+  H1.
+- F3 legacy shape: a repo listing in a block stamped before `LEDGER_FROM` (unmarked repo path, written by old imports)
+  counts as an unmarked line for that path.
+- F4 marked self-reference placed last: a hand-written `# repo file` line for the path whose `field:` names the path
+  itself, appended as the last line.
+
+Recorded follow-up, pin-8 (not done here): count as "latest" only a line that pin-4 itself disk-checks (unmarked, no
+`field:` reference, no late entry, not a pre-`LEDGER_FROM` repo listing), and reject hash lines that carry `field:`
+without the exact `# repo file` marker. pin-8 also refreshes the header of `tools/eval-guard.mjs` (the `repo --field`
+lines still describe the pin-6 rule: "locked for that path on a LATER line of the same lock file").
+
 ## Lock records reconciled 2026-11-18
 
 Merge of main 8a0f5c7d into eval-guard-repo (commit a7552075; conflicts in `fortune-honest.sha256` and `merit.sha256`
