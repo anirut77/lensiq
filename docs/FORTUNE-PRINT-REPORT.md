@@ -174,3 +174,38 @@ Locked first: phase `fortune-print` relock3 (`~/LENSIQ-field/evals/fortune-print
   fortune-notice.js v9.
 - **D, entry27 Q5 relock: on hold** (owner, through the coordinator). `fortune-print-entry27.e2e.mjs` stays as locked in relock2
   and stays red on 2 checks.
+
+## 2026-12-03: reviewer re-review N1-N5 of 60f8ea31 (scrubText, include off)
+
+Written first: `tests/unit/fortune-print-signrange3.test.js` N1-N5 (5 of 5 failed on 60f8ea31; G1-G8 untouched). Commit
+`7f597ed6`; fortune-share.js v10, fortune-read.js v34, fortune-notice.js v11.
+
+- **N1 (privacy).** Only own values that themselves hold a date range are scrubbed before the date rules. A typed month or a
+  name that is a piece of the birth date ("สิงหาคม", "August", "April", "สิงหา") broke "คุณเกิด 15 สิงหาคม 2533" into
+  "คุณเกิด 15"; now the whole date phrase goes first.
+- **N2.** A range with a year is cut only when it holds the birth year (BE or CE). The period label
+  ("ช่วงนี้: 7 พ.ย. – 7 ธ.ค. 2569", "This period: 7 Nov – 7 Dec 2026", "近期：2026年11月7日 – 12月7日") stays whole.
+- **N3-N5.** Range ends split on any hyphen; a birth word (เกิด / born / birth / 出生 / 生日) in the same clause before a
+  no-year range cancels the sign / period label keep ("ราศีเกิด", "Birth sign", "出生星座" are not birth words); the birth
+  date may be ISO 1990-08-15; a dotted time ("10.30") is never a day-month.
+
+## 2026-12-03: entry27 Q5 relock4 (owner channel entry 39 item 1; owner approval entry 42, reviewer still to confirm)
+
+Phase `fortune-print` relock4 (`~/LENSIQ-field/evals/fortune-print/relock4/`, NOTE.txt with the before / after list), commit
+`d4049134`, checked after the merge of main 21c6bb0a with the new guard (pin-4: no N1 / N3 problem). Q5 include OFF now sets
+aside, as exact strings right after their labels, today's date in the page header / title block / footer (read from the
+printed DOM and checked to be today), the sign's fixed range beside "ช่วงโดยประมาณ" / "approx. dates" / "大约日期", the today
+line and two fixed ZH calendar facts; every relock2 pattern runs unchanged on the rest. Stricter: EN "Aug" and an EN era word
+without its year (pre-fix EN printed "15 Aug BE" and passed relock2), frame checks, and the same check at a fixed clock on
+15 August. Proof after the lock: 54 / 54 pass (the file + the 15th of every month 2026-01..12, TH / EN / ZH); on the pre-fix
+tree 74408b50 all 42 Q5 include-OFF checks fail on a birth-date piece (TH era word, EN "Aug", ZH "8月" / 年月日 shell).
+Finding (not changed, equal): relock2's "ที่ 15" check runs on text with Thai vowel / tone marks removed, where "ที่" is "ท",
+so it can never match; the TH pre-fix leak is caught by the era-word check.
+
+## A4 short print ("ฉบับย่อ", entry 39 item 3): not built
+
+Stopped before building. The default A4 print would no longer hold every heading / visible text, so print-report R2,
+fortune-print-photo P1 and share-print S5 can only stay equal on the "full version" option; on the default path the check
+necessarily shrinks to the short set. That is a product decision on what the short paper must hold, not something a test
+relock can prove "not looser". Needs the owner's list of what the short A4 must contain (and the reviewer's agreement that R2 /
+P1 / S5 on the full option plus new short-A4 checks is acceptable) before the tests are written.
