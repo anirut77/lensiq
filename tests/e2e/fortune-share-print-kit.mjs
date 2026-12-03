@@ -374,7 +374,10 @@ export async function run({ base, launch, check, fakeCams }, only) {
               const bytes = Buffer.from(pdf.data, "base64");
               assert(bytes.length > 2000 && bytes.slice(0, 5).toString() === "%PDF-", "PDF " + bytes.length + " bytes");
               const pages = await pdfText(reader, pdf.data);
-              const miss = pages.map((t, i) => fold(t, lang).includes(fold(lineOf(p, lang), lang)) && (!SCHOOL[p] || !fold(t, lang).includes(fold(LINE[lang], lang))) ? 0 : i + 1).filter(Boolean);
+              // relock2: on palm / face the school line holds SARA AM ("ตำรา"), which the PDF reader returns decomposed (U+0E4D U+0E32);
+              // those pages compare with NFKC first, as fortune-print-report-kit / -entry27 / -short already do; other pages unchanged
+              const fl = (s, l) => fold(SCHOOL[p] ? String(s).normalize("NFKC") : s, l);
+              const miss = pages.map((t, i) => fl(t, lang).includes(fl(lineOf(p, lang), lang)) && (!SCHOOL[p] || !fl(t, lang).includes(fl(LINE[lang], lang))) ? 0 : i + 1).filter(Boolean);
               assert(pages.length >= 1 && !miss.length, `S7 PDF: ${pages.length} page(s), disclaimer missing on page(s) ${miss.join(", ")}`);
             }
             await page.send("Emulation.setEmulatedMedia", { media: "" });

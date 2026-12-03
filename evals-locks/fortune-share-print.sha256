@@ -39,3 +39,8 @@ aa319b5b931716a7b4380f7f62d542afff9ac26dd409481c9d9c608155390870  tests/unit/for
 a9061d6403f741a9468016c8a29912c9593fa773da8acce8257fe4c076845bb8  relock1/NOTE.txt
 48e1674ca11d7ffb135bd607d9a32af3fd338a4c167be123626ec285dab92fbe  tests/e2e/fortune-share-print-kit.mjs  # repo file (same commit as lock 2026-12-03T22:42:37Z; field: ~/LENSIQ-field/evals/fortune-share-print/relock1/fortune-share-print-kit.mjs)
 # field only relock1/NOTE.txt (lock 2026-12-03T22:42:37Z: no repo file uses it)
+# locked 2026-12-03T23:55:40Z (tools/eval-guard.mjs lock, 2 files)
+3567d0d3beba5e0267d659b2b28fe091aaf020d8430a99845e54124b629e5561  relock2/fortune-share-print-kit.mjs
+dc68624e5ca47913bdb76bcfd5d00698626daadadf5ad0cfa2e3699d02392d8c  relock2/NOTE.txt
+3567d0d3beba5e0267d659b2b28fe091aaf020d8430a99845e54124b629e5561  tests/e2e/fortune-share-print-kit.mjs  # repo file (same commit as lock 2026-12-03T23:55:40Z; field: ~/LENSIQ-field/evals/fortune-share-print/relock2/fortune-share-print-kit.mjs)
+# field only relock2/NOTE.txt (lock 2026-12-03T23:55:40Z: no repo file uses it)
