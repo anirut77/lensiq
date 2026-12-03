@@ -28,3 +28,10 @@ a7c8d3200d46d1b656951c5c0b4551a9fcfa7fc78a0835ef820a2a5575781515  tests/e2e/fort
 9fc6cb8cd3795065739557dc5553cf53055d15d22bf21f971bf04919f865083b  tests/unit/fortune-print-signrange.test.js  # repo file (same commit as lock 2026-12-03T01:39:09Z; field: ~/LENSIQ-field/evals/fortune-print/relock3/fortune-print-signrange.test.js)
 da76ae709ad2f13b10ce8772ceaaf917013631f64f5b7f2d45b1a2cdefe40c2f  tests/e2e/faceread-share.e2e.mjs  # repo file (same commit as lock 2026-12-03T01:39:09Z; field: ~/LENSIQ-field/evals/fortune-print/relock3/faceread-share.e2e.mjs)
 # field only relock3/NOTE.txt (lock 2026-12-03T01:39:09Z: no repo file uses it)
+# locked 2026-12-03T03:32:48Z (tools/eval-guard.mjs lock, 3 files)
+7e58d359885ecb36b0b28eb75b32af3da49315001d5f81e8d395d2bca2fe4e5e  relock4/NOTE.txt
+5eb501a58e3dc04c6ec6fecd2ffcfaf25021b5fa13f5fc45510f3a7639235ba4  relock4/relock4-months.e2e.mjs
+c4f7138179e1c1e344f4e49f61d83bc27dbc5bfd3ad784b90e616b4b24a802f1  relock4/fortune-print-entry27.e2e.mjs
+c4f7138179e1c1e344f4e49f61d83bc27dbc5bfd3ad784b90e616b4b24a802f1  tests/e2e/fortune-print-entry27.e2e.mjs  # repo file (same commit as lock 2026-12-03T03:32:48Z; field: ~/LENSIQ-field/evals/fortune-print/relock4/fortune-print-entry27.e2e.mjs)
+# field only relock4/NOTE.txt (lock 2026-12-03T03:32:48Z: no repo file uses it)
+# field only relock4/relock4-months.e2e.mjs (lock 2026-12-03T03:32:48Z: no repo file uses it)
