@@ -967,6 +967,7 @@ if (typeof window !== "undefined" && typeof document !== "undefined" && document
   $("#fsKiosk").addEventListener("click", function () { setKiosk(!isKiosk()); });
   $("#fsKioskExit").addEventListener("click", function () { setKiosk(false); });
   document.addEventListener("fullscreenchange", function () { if (!document.fullscreenElement && wasFs) { wasFs = false; setKiosk(false); } });
+  if (/[?&](?:kiosk|booth)(?:[=&#]|$)/.test(String(location.search || ""))) setKiosk(true); // owner decision 2026-12-04 (inbox 63 item 5): ?booth / ?kiosk = kiosk mode, so the idle reset runs
   function resetAll() {
     $("#fsConsent").checked = false; if (AI && AI.clearSharedTick) AI.clearSharedTick(); // next person: no tick carried over, also on the idle timeout (entry 54)
     state.kuaSet = null; state.recorded = {}; state.recordedDeg = {}; state.facing = ""; state.cells = [[], [], [], [], [], [], [], [], []]; state.photos = []; state.counted = false;

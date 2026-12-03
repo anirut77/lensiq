@@ -296,6 +296,8 @@
     var idleT = null, idleTick = null, wasFs = false, ms = o.idleMs || 60000;
     var tg = document.getElementById(o.toggle), ex = document.getElementById(o.exit), idle = document.getElementById(o.idle);
     var on = function () { return document.body.classList.contains("fk-kiosk"); };
+    // one consent tick = one reading: an unused tick does not carry over to the next person (entry 54; no-op on a personal device)
+    function dropTick() { var FA = root.FortuneAI; if (FA && FA.clearSharedTick) FA.clearSharedTick(); }
     function touch() {
       clearTimeout(idleT); clearInterval(idleTick); idle.hidden = true;
       if (!on() || !o.busy()) return;
@@ -304,11 +306,13 @@
         var left = Math.ceil((until - Date.now()) / 1000);
         if (left <= 15) { idle.hidden = false; idle.textContent = T("fk.idle", "กลับหน้าเริ่มต้นใน {n} วินาที — แตะเพื่ออยู่ต่อ", { n: left }); }
       }, 1000);
-      idleT = setTimeout(function () { clearInterval(idleTick); idle.hidden = true; o.reset(); window.scrollTo(0, 0); }, ms);
+      idleT = setTimeout(function () { clearInterval(idleTick); idle.hidden = true; dropTick(); o.reset(); window.scrollTo(0, 0); }, ms);
     }
     ["pointerdown", "keydown", "wheel", "touchstart"].forEach(function (ev) { document.addEventListener(ev, function () { if (on()) touch(); }, { passive: true }); });
     function set(v) {
+      dropTick();
       document.body.classList.toggle("fk-kiosk", v);
+      dropTick();
       tg.setAttribute("aria-pressed", v ? "true" : "false"); ex.hidden = !v;
       if (v) {
         var de = document.documentElement;
@@ -320,7 +324,7 @@
     tg.addEventListener("click", function () { set(!on()); });
     ex.addEventListener("click", function () { set(false); });
     document.addEventListener("fullscreenchange", function () { if (!document.fullscreenElement && wasFs) { wasFs = false; set(false); } });
-    if (/[?&]kiosk\b/.test(location.search)) set(true);
+    if (/[?&](?:kiosk|booth)(?:[=&#]|$)/.test(location.search)) set(true); // owner decision 2026-12-04: ?booth / ?kiosk = kiosk mode, so the idle reset runs
     return { touch: touch, set: set };
   };
 

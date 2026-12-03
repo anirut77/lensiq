@@ -1414,6 +1414,7 @@ if (typeof window !== "undefined" && typeof document !== "undefined" && document
   function toast(msg) { var t = $("#hsToast"); t.textContent = msg; t.classList.add("show"); clearTimeout(toast.h); toast.h = setTimeout(function () { t.classList.remove("show"); }, 2200); }
 
   function reset() {
+    if (FA && FA.clearSharedTick) FA.clearSharedTick(); // kiosk / booth: an unused consent tick does not carry over to the next person (one tick = one reading)
     resultSec.hidden = true; current = null; lastPartner = null;
     $("#hsCardImg").hidden = true; if (cardUrl) { URL.revokeObjectURL(cardUrl); cardUrl = null; }
     $("#hsForm").reset(); $("#hsPartner").reset(); $("#hsCompat").innerHTML = ""; $("#hsYearHint").textContent = ""; $("#hsErr").textContent = "";
@@ -1453,7 +1454,9 @@ if (typeof window !== "undefined" && typeof document !== "undefined" && document
   }
   ["pointerdown", "keydown", "wheel", "touchstart"].forEach(function (ev) { document.addEventListener(ev, function () { if (document.body.classList.contains("hs-kiosk")) touch(); }, { passive: true }); });
   function setKiosk(on) {
+    if (FA && FA.clearSharedTick) FA.clearSharedTick(); // kiosk / booth: an unused consent tick does not carry over to the next person (one tick = one reading)
     document.body.classList.toggle("hs-kiosk", on);
+    if (FA && FA.clearSharedTick) FA.clearSharedTick(); // box shows the consent that applies in the new mode
     $("#hsKiosk").setAttribute("aria-pressed", on ? "true" : "false");
     $("#hsKioskExit").hidden = !on;
     if (on) {
@@ -1466,6 +1469,7 @@ if (typeof window !== "undefined" && typeof document !== "undefined" && document
   $("#hsKiosk").addEventListener("click", function () { setKiosk(!document.body.classList.contains("hs-kiosk")); });
   $("#hsKioskExit").addEventListener("click", function () { setKiosk(false); });
   document.addEventListener("fullscreenchange", function () { if (!document.fullscreenElement && wasFs) { wasFs = false; setKiosk(false); } });
+  if (/[?&](?:kiosk|booth)(?:[=&#]|$)/.test(String(location.search || ""))) setKiosk(true); // owner decision 2026-12-04 (inbox 63 item 5): ?booth / ?kiosk = kiosk mode, so the idle reset runs
 
   // citation list: back office / docs only (owner order 2026-11-12, tools/fortune-sources.mjs)
 

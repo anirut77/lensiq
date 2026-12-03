@@ -707,6 +707,7 @@
   $("#nmKiosk").addEventListener("click", () => setKiosk(!document.body.classList.contains("nm-kiosk")));
   $("#nmKioskExit").addEventListener("click", () => setKiosk(false));
   document.addEventListener("fullscreenchange", () => { if (!document.fullscreenElement && wasFs) { wasFs = false; setKiosk(false); } });
+  if (/[?&](?:kiosk|booth)(?:[=&#]|$)/.test(String(location.search || ""))) setKiosk(true); // owner decision 2026-12-04 (inbox 63 item 5): ?booth / ?kiosk = kiosk mode, so the idle reset runs
 
   // วันเกิด/แหล่งอ้างอิง/ตารางอักษรจาก KB (เรนเดอร์ใหม่เมื่อสลับภาษา)
   function renderKbText() {

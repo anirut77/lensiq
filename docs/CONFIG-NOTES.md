@@ -198,6 +198,13 @@ On a shared device one consent tick covers one reading. `FortuneAI.clearSharedTi
 the consent that applies in the mode it is entering. It runs on `reset()` (also the idle timeout) and on entering and leaving kiosk mode in palm,
 faceread, numbers and fengshui (fengshui also unticks its own `#fsConsent`). Test: tests/unit/booth-readiness-1204.test.js.
 
-Open point (owner decision, not changed): palm, faceread and numbers have an idle reset to the start page only under the `<xx>-kiosk` body
-class, not under `?kiosk` / `?booth` alone. With `?booth` alone the tick is still single-use (used up by the next reading), but an unused tick is
-cleared only by the next reset or kiosk toggle, not by an idle timeout.
+?booth / ?kiosk enter kiosk mode (owner decision 2026-12-04, inbox 63 item 5; closes the earlier open point). On load, `?booth` or `?kiosk`
+in the address (same pattern as `sharedDevice()`: `[?&](kiosk|booth)` followed by `=`, `&`, `#` or the end) calls the page's own kiosk setter
+(`setKiosk(true)`, fortune-kit `set(true)`), exactly as the kiosk button does, so the existing idle timer (60 s, fengshui 90 s) and the reset
+(consent box unticked, unused tick dropped, reading cleared, back to the start) run. Pages covered: palm, faceread, numbers, fengshui, tarot,
+horoscope, and the fortune-kit pages astro, dream, iching, zodiac. Palm entered this way does not open the camera by itself (no permission
+prompt at page load; the person presses the camera button). A personal device (no `?booth` / `?kiosk`) is unchanged: no kiosk, no idle reset,
+the stored consent still applies. `LENSIQ_SHARED_DEVICE` is still per booth config and never site-wide. One tick is still one reading.
+The idle reset starts once a reading or entry is on screen (the existing rule of each page: palm / faceread / horoscope need a result, tarot
+a started reading). Not covered: fortune pages that have no kiosk button (bazi, compat, lek7, lifegraph, petread, report, taksa): there the tick
+is single-use under `?booth` but has no idle reset. Test: tests/unit/booth-idle-1204.test.js.

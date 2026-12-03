@@ -2005,6 +2005,7 @@ if (typeof window !== "undefined" && typeof document !== "undefined" && document
     idleT = setTimeout(function () { clearInterval(idleTick); el.hidden = true; reset(); }, IDLE_MS);
   }
   ["pointerdown", "keydown", "wheel", "touchstart"].forEach(function (ev) { document.addEventListener(ev, function () { if (document.body.classList.contains("pl-kiosk")) touch(); }, { passive: true }); });
+  var kioskFromUrl = false; // set only while the address enters kiosk mode
   function setKiosk(on) {
     if (FA && FA.clearSharedTick) FA.clearSharedTick(); // one tick = one reading: an unused tick does not carry over (entry 54)
     document.body.classList.toggle("pl-kiosk", on);
@@ -2014,7 +2015,7 @@ if (typeof window !== "undefined" && typeof document !== "undefined" && document
     if (on) {
       var de = document.documentElement;
       if (de.requestFullscreen && !document.fullscreenElement) de.requestFullscreen().then(function () { wasFs = true; }).catch(function () { /* iOS ไม่รองรับ ใช้โหมดบูธได้ปกติ */ });
-      if (!camera.active) btnCam.click();
+      if (!camera.active && !kioskFromUrl) btnCam.click(); // from ?booth / ?kiosk: no camera prompt at page load, the person presses the camera button
       $("#plStage").scrollIntoView({ block: "start" });
     } else if (document.fullscreenElement && document.exitFullscreen) document.exitFullscreen().catch(function () {});
     touch();
@@ -2022,6 +2023,7 @@ if (typeof window !== "undefined" && typeof document !== "undefined" && document
   $("#plKiosk").addEventListener("click", function () { setKiosk(!document.body.classList.contains("pl-kiosk")); });
   $("#plKioskExit").addEventListener("click", function () { setKiosk(false); });
   document.addEventListener("fullscreenchange", function () { if (!document.fullscreenElement && wasFs) { wasFs = false; setKiosk(false); } });
+  if (/[?&](?:kiosk|booth)(?:[=&#]|$)/.test(String(location.search || ""))) { kioskFromUrl = true; setKiosk(true); kioskFromUrl = false; } // owner decision 2026-12-04 (inbox 63 item 5): ?booth / ?kiosk = kiosk mode, so the idle reset runs
   window.addEventListener("resize", function () { if (!editSec.hidden) renderEditor(); });
 
 
