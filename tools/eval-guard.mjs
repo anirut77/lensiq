@@ -13,12 +13,15 @@
 //                                                        stamped at or after LEDGER_FROM need, for every field file with a repo copy,
 //                                                        a repo ledger line with the same hash, and every "# repo file" line needs its
 //                                                        field copy (same-hash field line, or "field: ~/LENSIQ-field/evals/<phase>/<rel>"
-//                                                        naming a hash line of evals-locks/<phase>.sha256). Earlier gaps: --history.
+//                                                        naming an UNMARKED hash line of evals-locks/<phase>.sha256). Earlier gaps:
+//                                                        --history. A hash line with "field:" needs the exact "# repo file" marker.
 //   node tools/eval-guard.mjs repo --field               also checks on disk (local only) that each such field copy exists with
 //                                                        that hash and is listed in its phase's locked.sha256; a field path whose
 //                                                        bytes differ is satisfied only by <phase>/restored-<x>/<same name> with
-//                                                        that hash, and only when the bytes now at the field path were locked for
-//                                                        that path on a LATER line of the same lock file (pin-5 / pin-6, entry 42)
+//                                                        that hash, and only when the bytes now at the field path are the hash of
+//                                                        the path's latest line that this check itself verifies (unmarked, no
+//                                                        "field:", not a late entry, not before LEDGER_FROM; listed in the field
+//                                                        locked.sha256), later than the excused line (pin-5..8, entry 42)
 //   node tools/eval-guard.mjs lock  <phase> <files...>   append "# locked <UTC>" + "<sha256>  <path>" lines to
 //                                                        evals-locks/<phase>.sha256, then ~/LENSIQ-field/evals/<phase>/locked.sha256;
 //                                                        in the repo copy also one "<sha256>  <repo path>  # repo file (...; field: ...)"
@@ -286,10 +289,18 @@ function restoredCopy(dir, rel, hash) {
  */
 function checkLedger(repo, lockFiles, dirs, opts) {
   /** @type {string[]} */ const problems = [], history = [];
-  /** @type {Map<string, {raw: string[], events: ReturnType<typeof lockEvents>}>} */ const files = new Map();
+  /** @type {Map<string, {raw: string[], events: ReturnType<typeof lockEvents>, checked: Set<number>}>} */ const files = new Map();
   for (const f of lockFiles) {
     const text = readFileSync(join(repo, "evals-locks", f), "utf8");
-    files.set(f, { raw: text.split(/\r?\n/), events: lockEvents(text).filter(e => e.kind === "hash") });
+    const raw = text.split(/\r?\n/), events = lockEvents(text).filter(e => e.kind === "hash");
+    /** @type {string[]} */ const st = [];
+    let c = "";
+    raw.forEach((l, i) => { const m = l.match(LOCKED_RE); if (m) c = m[1]; st[i + 1] = c; });
+    // pin-8: lines that pin-4 itself disk-checks as a lock of their own path: unmarked, no "field:" reference, not a late
+    // entry, stamped at or after LEDGER_FROM
+    const checked = new Set(events.filter(e => !e.marked && !FIELD_REF_RE.test(raw[e.line - 1]) && !LATE_RE.test(raw[e.line - 1]) &&
+      st[e.line] >= LEDGER_FROM).map(e => e.line));
+    files.set(f, { raw, events, checked });
   }
   /** @type {Set<string>} */ const ledger = new Set();
   for (const { events } of files.values()) for (const e of events) if (isRepoPath(e, dirs)) ledger.add(e.path);
@@ -297,15 +308,19 @@ function checkLedger(repo, lockFiles, dirs, opts) {
   const root = opts.root || EVALS_ROOT;
   /** @type {Set<string>} */ const diskDone = new Set();
   /**
-   * pin-7: the bytes now at <rel> (hash `now`) are the LATEST field lock of <rel> and it came after the line with `hash`:
-   * in evals-locks/<phase>.sha256 the last UNMARKED line for <rel> (a "# repo file" line is a lock of the repo file, not of
-   * the field path) has `now`, and a line for <rel> with `hash` comes before it.
-   * @param {string} phase @param {string} rel @param {string} hash @param {string} now
+   * pin-8: the bytes now at <rel> (hash `now`) are the LATEST field lock of <rel> and it came after the line with `hash`:
+   * in evals-locks/<phase>.sha256 the last line for <rel> that pin-4 itself disk-checks (`checked`: unmarked, no "field:",
+   * not a late entry, not before LEDGER_FROM) has `now`, the field locked.sha256 lists `now` for <rel>, and a line for <rel>
+   * with `hash` comes before it.
+   * @param {string} phase @param {string} rel @param {string} hash @param {string} now @param {string} rec field locked.sha256
    */
-  const relockedLater = (phase, rel, hash, now) => {
-    const evs = (files.get(`${phase}.sha256`)?.events || []).filter(e => e.path === rel);
-    const latest = evs.filter(e => !e.marked).pop();
-    return !!latest && latest.hash === now && evs.some(a => a.hash === hash && a.line < latest.line);
+  const relockedLater = (phase, rel, hash, now, rec) => {
+    const lf = files.get(`${phase}.sha256`);
+    if (!lf) return false;
+    const evs = lf.events.filter(e => e.path === rel);
+    const latest = evs.filter(e => lf.checked.has(e.line)).pop();
+    if (!latest || latest.hash !== now || !evs.some(a => a.hash === hash && a.line < latest.line)) return false;
+    return existsSync(rec) && (parseLock(readFileSync(rec, "utf8")).get(now) || []).includes(rel);
   };
   /** on-disk field copy check @param {string} phase @param {string} rel @param {string} hash @param {string} where */
   const disk = (phase, rel, hash, where) => {
@@ -318,18 +333,21 @@ function checkLedger(repo, lockFiles, dirs, opts) {
     if (!existsSync(abs) || !statSync(abs).isFile()) why.push("missing on disk");
     else {
       const now = sha256(readFileSync(abs));
-      if (now !== hash && !(relockedLater(phase, rel, hash, now) && restoredCopy(dir, rel, hash))) why.push(`differs on disk (sha256 ${now}, ledger ${hash})`);
+      if (now !== hash && !(relockedLater(phase, rel, hash, now, rec) && restoredCopy(dir, rel, hash))) why.push(`differs on disk (sha256 ${now}, ledger ${hash})`);
     }
     if (!existsSync(rec) || !(parseLock(readFileSync(rec, "utf8")).get(hash) || []).includes(rel)) why.push(`not listed with ${hash} in ${fieldRef(phase, "locked.sha256")}`);
     if (why.length) problems.push(`${where}: field copy ${fieldRef(phase, rel)} ${why.join("; ")}.`);
   };
-  /** resolve "field: ~/LENSIQ-field/evals/<a>/<b>/<rel>" to a hash line of evals-locks/<phase>.sha256 @param {string} ref @param {string} hash */
+  /**
+   * resolve "field: ~/LENSIQ-field/evals/<a>/<b>/<rel>" to a hash line of evals-locks/<phase>.sha256; pin-8: an UNMARKED line
+   * (a "# repo file" line cannot be its own field copy) @param {string} ref @param {string} hash
+   */
   const resolveRef = (ref, hash) => {
     const parts = ref.split("/");
     for (let k = 1; k < parts.length; k++) {
       const phase = parts.slice(0, k).join("__"), rel = parts.slice(k).join("/");
       const lf = files.get(`${phase}.sha256`);
-      if (lf && lf.events.some(e => e.hash === hash && e.path === rel)) return { phase, rel };
+      if (lf && lf.events.some(e => e.hash === hash && e.path === rel && !e.marked)) return { phase, rel };
     }
     return null;
   };
@@ -345,11 +363,15 @@ function checkLedger(repo, lockFiles, dirs, opts) {
       const where = `evals-locks/${f} line ${e.line}`;
       const isNew = stamp[e.line] >= LEDGER_FROM;
       const line = raw[e.line - 1];
+      if (!e.marked && FIELD_REF_RE.test(line)) { // pin-8: a variant spelling would count as an unmarked (field) line
+        problems.push(`${where}: ${e.path}: a hash line with "field:" must carry the exact marker "# repo file" (a lock of a repo file); ` +
+          "fix the spelling in a documented re-lock, never by editing the line.");
+      }
       if (isRepoPath(e, dirs)) {
         const ref = line.match(FIELD_REF_RE);
         if (ref) {
           const r = resolveRef(ref[1], /** @type {string} */ (e.hash));
-          if (!r) problems.push(`${where}: ${e.path}: the field: reference ${FIELD_PREFIX}${ref[1]} names no line "${e.hash}  <rel>" in evals-locks/<phase>.sha256.`);
+          if (!r) problems.push(`${where}: ${e.path}: the field: reference ${FIELD_PREFIX}${ref[1]} names no unmarked line "${e.hash}  <rel>" in evals-locks/<phase>.sha256.`);
           else disk(r.phase, r.rel, /** @type {string} */ (e.hash), where);
         } else if (LATE_RE.test(line)) {
           problems.push(`${where}: ${e.path}: a late entry must name its field copy ("field: ${FIELD_PREFIX}<phase>/<rel>").`);
