@@ -15,7 +15,9 @@
 //                                                        field copy (same-hash field line, or "field: ~/LENSIQ-field/evals/<phase>/<rel>"
 //                                                        naming a hash line of evals-locks/<phase>.sha256). Earlier gaps: --history.
 //   node tools/eval-guard.mjs repo --field               also checks on disk (local only) that each such field copy exists with
-//                                                        that hash and is listed in its phase's locked.sha256
+//                                                        that hash and is listed in its phase's locked.sha256; a field path whose
+//                                                        bytes differ is satisfied only by <phase>/restored-<x>/<same name> with
+//                                                        that hash (pin-5, owner-channel entry 42)
 //   node tools/eval-guard.mjs lock  <phase> <files...>   append "# locked <UTC>" + "<sha256>  <path>" lines to
 //                                                        evals-locks/<phase>.sha256, then ~/LENSIQ-field/evals/<phase>/locked.sha256;
 //                                                        in the repo copy also one "<sha256>  <repo path>  # repo file (...; field: ...)"
@@ -31,7 +33,7 @@
 // Docs: docs/EVAL-LOCKS.md.
 import { createHash } from "node:crypto";
 import { execFileSync } from "node:child_process";
-import { appendFileSync, existsSync, mkdirSync, readFileSync, readdirSync, realpathSync, statSync } from "node:fs";
+import { appendFileSync, existsSync, lstatSync, mkdirSync, readFileSync, readdirSync, realpathSync, statSync } from "node:fs";
 import { homedir, tmpdir } from "node:os";
 import { dirname, isAbsolute, join, relative, resolve, sep } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
@@ -244,6 +246,32 @@ function repoCandidates(repo, rel, index, ledger) {
 /** "~/LENSIQ-field/evals/<phase dirs>/<rel>" of a field file @param {string} phase @param {string} rel */
 const fieldRef = (phase, rel) => `${FIELD_PREFIX}${phase.split("__").join("/")}/${rel}`;
 
+const RESTORED_DIR_RE = /^restored-[^/\\]+$/;
+/**
+ * pin-5 (owner-channel entry 42): the original bytes of a field copy that was overwritten in place are kept in
+ * <phase folder>/restored-<commit>/<file name>. True when such a file (a regular file, not a symlink, directly inside a
+ * real folder restored-* that sits directly in this phase folder; same file name as <rel>) has exactly `hash`. Used only by
+ * `repo --field` for a field path that DIFFERS on disk; a missing field path and the locked.sha256 listing are not excused.
+ * @param {string} dir phase folder @param {string} rel @param {string} hash
+ */
+function restoredCopy(dir, rel, hash) {
+  const name = baseName(rel);
+  if (!name) return false;
+  let list; try { list = readdirSync(dir, { withFileTypes: true }); } catch { return false; }
+  const dirReal = real(dir);
+  for (const d of list) {
+    if (!d.isDirectory() || !RESTORED_DIR_RE.test(d.name)) continue; // Dirent: a symlinked folder is not a directory
+    const abs = join(dir, d.name, name);
+    // exact file name (a case-insensitive disk would also open X.mjs for x.mjs)
+    let names; try { names = readdirSync(join(dir, d.name)); } catch { continue; }
+    if (!names.includes(name)) continue;
+    let st; try { st = lstatSync(abs); } catch { continue; }
+    if (!st.isFile() || !inside(real(abs), dirReal)) continue;
+    if (sha256(readFileSync(abs)) === hash) return true;
+  }
+  return false;
+}
+
 /**
  * Ledger rule (owner decision 110 ก condition 4, 2026-11-18). For lock blocks stamped "# locked <UTC>" at or after LEDGER_FROM:
  *   L1 a field lock line whose file has a repo copy needs, in the same lock file (same block or later), a repo ledger line with
@@ -276,7 +304,7 @@ function checkLedger(repo, lockFiles, dirs, opts) {
     const abs = join(dir, ...rel.split("/")), rec = join(dir, "locked.sha256");
     /** @type {string[]} */ const why = [];
     if (!existsSync(abs) || !statSync(abs).isFile()) why.push("missing on disk");
-    else if (sha256(readFileSync(abs)) !== hash) why.push(`differs on disk (sha256 ${sha256(readFileSync(abs))}, ledger ${hash})`);
+    else if (sha256(readFileSync(abs)) !== hash && !restoredCopy(dir, rel, hash)) why.push(`differs on disk (sha256 ${sha256(readFileSync(abs))}, ledger ${hash})`);
     if (!existsSync(rec) || !(parseLock(readFileSync(rec, "utf8")).get(hash) || []).includes(rel)) why.push(`not listed with ${hash} in ${fieldRef(phase, "locked.sha256")}`);
     if (why.length) problems.push(`${where}: field copy ${fieldRef(phase, rel)} ${why.join("; ")}.`);
   };
