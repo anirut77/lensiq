@@ -167,6 +167,8 @@
     "palm.sec.money": "财运",
     "palm.sec.love": "爱情与友谊",
     "palm.el.second": "次要元素",
+    "palm.el.balance": "为主，辅以{el}",
+    "palm.el.balanceOne": "明显为主",
     "palm.badge.from": "根据{side}解读",
     "palm.lineEn.life": "Life line",
     "palm.lineEn.head": "Head line",

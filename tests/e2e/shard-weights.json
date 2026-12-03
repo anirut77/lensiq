@@ -153,6 +153,7 @@
   "fortune-print-report-zh.e2e.mjs": 33,
   "fortune-print-short.e2e.mjs": 74,
   "fortune-print-short-sentences.e2e.mjs": 60,
+  "fortune-element-words.e2e.mjs": 40,
   "fortune-reword-note.e2e.mjs": 24,
   "fortune-share-art-optin.e2e.mjs": 25,
   "fortune-share-print-en.e2e.mjs": 117,

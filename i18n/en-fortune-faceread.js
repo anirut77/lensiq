@@ -153,6 +153,8 @@
     /* ---------- results table ---------- */
     "faceread.el.name": "{el} type",
     "faceread.el.second": "Secondary element: <b>{el}</b> {pct}%",
+    "faceread.el.balance": "Leading, with {el}",
+    "faceread.el.balanceOne": "Clearly leading",
     "faceread.pal.top": "Your most prominent palaces: {list} — tap the <b>Twelve palaces</b> button below the image to see where they are",
     "faceread.pal.est": "Estimated",
     "faceread.pal.measure": "{where} · measured {proxy} = {v} ({z})",

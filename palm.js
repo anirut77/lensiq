@@ -1752,7 +1752,8 @@ if (typeof window !== "undefined" && typeof document !== "undefined" && document
     $("#plElement").style.setProperty("--el", E.color);
     $("#plElement").style.setProperty("--el-soft", E.soft);
     $("#plElName").textContent = isZh() ? elHand(eid) : "ธาตุ" + E.th;
-    $("#plElPct").textContent = R.el.top.pct + "%";
+    // the balance in words, not a percentage (owner inbox entries 47 item 5 / 54); the bars below keep the numbers
+    $("#plElPct").textContent = R.el.second.pct >= 15 ? T("palm.el.balance", "เด่น เสริมด้วย{el}", { el: elTh(sid) }) : T("palm.el.balanceOne", "เด่นชัด");
     $("#plElShape").textContent = KT("elements." + eid + ".shape", E.shape);
     $("#plElSecond").innerHTML = esc(T("palm.el.second", "ธาตุรอง")) + ": <b>" + esc(elTh(sid)) + "</b> " + R.el.second.pct + "%";
     $("#plElBars").innerHTML = R.el.ranked.map(function (r) { var e = KB.elements[r.id]; return '<div class="elbar"><span>' + esc(elTh(r.id)) + '</span><i style="--w:' + r.pct + "%;--c:" + e.color + '"></i><b>' + r.pct + "%</b></div>"; }).join("");

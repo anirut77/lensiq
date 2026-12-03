@@ -1421,7 +1421,8 @@ if (typeof window !== "undefined" && typeof document !== "undefined" && document
     $("#frElement").style.setProperty("--el", E.color);
     $("#frElement").style.setProperty("--el-soft", E.soft);
     $("#frElName").textContent = T("faceread.el.name", "ธาตุ{el}", { el: E.th });
-    $("#frElPct").textContent = R.el.top.pct + "%";
+    // the balance in words, not a percentage (owner inbox entries 47 item 5 / 54); the bars below keep the numbers
+    $("#frElPct").textContent = R.el.second.pct >= 15 ? T("faceread.el.balance", "เด่น เสริมด้วยธาตุ{el}", { el: E2.th }) : T("faceread.el.balanceOne", "เด่นชัด");
     $("#frElShape").textContent = E.shape;
     $("#frElSecond").innerHTML = T("faceread.el.second", "ธาตุรอง: <b>{el}</b> {pct}%", { el: esc(E2.th), pct: R.el.second.pct });
     $("#frElBars").innerHTML = R.el.ranked.map(function (r) {

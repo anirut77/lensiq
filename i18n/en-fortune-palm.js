@@ -165,6 +165,8 @@
     "palm.sec.money": "Money",
     "palm.sec.love": "Love and friendship",
     "palm.el.second": "Secondary element",
+    "palm.el.balance": "Leading, with {el}",
+    "palm.el.balanceOne": "Clearly leading",
     "palm.badge.from": "Read from the {side}",
     "palm.lineEn.life": "Life line",
     "palm.lineEn.head": "Head line",
