@@ -327,7 +327,12 @@
     // change with the date (kua number, its directions, measured directions, room photos); "period" = the year and month flying
     // stars and the floor-plan rooms read with this year's stars (st.now = a moment inside the period). No layer = as before.
     var PERIOD_ID = /^(?:year|month|room)\./;
-    if (st.layer === "base") items = items.filter(function (it) { return !PERIOD_ID.test(it.id); });
+    if (st.layer === "base") {
+      items = items.filter(function (it) { return !PERIOD_ID.test(it.id); });
+      // no kua number: the headline must not be the date-dependent year star (Fable review 2026-11-24)
+      return { domain: "fengshui", topic: st.topic || "overall", subject: {}, headline: K ? "เลขกัว " + K.kua + " · " + KB.groups[K.group].th : "ฮวงจุ้ยในบ้านของคุณ",
+        items: items, extras: extras };
+    }
     if (st.layer === "period") {
       return { domain: "fengshui", topic: st.topic || "overall", subject: {}, headline: "", extras: {},
         items: items.filter(function (it) { return PERIOD_ID.test(it.id); }),
@@ -784,7 +789,11 @@ if (typeof window !== "undefined" && typeof document !== "undefined" && document
         var pNow = LP ? LP.BASE_EPOCH : undefined;
         var seed = typeof AI.seedFor === "function" ? AI.seedFor(["fengshui", facts], "m", pNow) : undefined, press = state.press || 0;
         if (press && seed != null) seed = AI.seedFor([seed, press], "m", pNow); // owner entry 20: the n-th press = the n-th wording
+        // answer 246 ก: on a shared device (kiosk / booth) this tick is handed over for this one reading only, never stored
+        var shared = typeof AI.sharedDevice === "function" && AI.sharedDevice();
+        if (shared && consent && typeof AI.setConsent === "function") AI.setConsent(true);
         res = await AI.interpret(facts, { useAI: consent, seed: seed });
+        if (shared) $("#fsConsent").checked = false; // the next reading asks again
       }
       else res = { source: "local", sections: [{ id: "overview", title: T("fengshui.overview", "ภาพรวม"), paragraphs: facts.items.map(function (it) { var m = it.meanings, k0 = Object.keys(m)[0]; return m[k0][0]; }) }] };
     } catch (e) { console.error(e); res = { source: "local", sections: [], note: T("fengshui.readFail", "แสดงคำทำนายไม่สำเร็จ ลองกด อ่านคำทำนายฮวงจุ้ย อีกครั้ง") }; }
@@ -840,6 +849,7 @@ if (typeof window !== "undefined" && typeof document !== "undefined" && document
   $("#fsAgain").addEventListener("click", function () { state.press = state.press || 0; state.press += 1; readFortune(true); });
   (function aiStatus() {
     var lab = $("#fsConsentWrap");
+    $("#fsConsent").checked = false; // a fresh page load starts unticked (no tick restored by the browser; answer 246 ก)
     if (!AI || typeof AI.status !== "function") { lab.hidden = true; return; }
     AI.status().then(function (s) { lab.hidden = !(s && s.enabled); }).catch(function () { lab.hidden = true; });
   })();

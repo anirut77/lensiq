@@ -45,3 +45,9 @@ e6d57aa6fd59bc817c12a134096ec0bd68a079e8bf352afe6e374556862c654f  relock2/phone-
 e6d57aa6fd59bc817c12a134096ec0bd68a079e8bf352afe6e374556862c654f  tests/e2e/phone-webkit-b.e2e.mjs  # repo file (same commit as lock 2026-11-23T03:38:59Z; field: ~/LENSIQ-field/evals/phone-quality/relock2/phone-webkit-b.e2e.mjs)
 # field only relock2/NOTE.txt (lock 2026-11-23T03:38:59Z: no repo file uses it)
 # re-lock relock2 2026-11-23 (SELL-READY decision 3 ก, D1; coordinator decision ก1, branch attendance-pin-default, found by CI run 45099821762): URL-ONLY: tests/e2e/phone-webkit-b.e2e.mjs opens attendance with ?mode=training (face mode, the old default) before its PIN / QR flow; nothing else changed. Field: relock2/ with NOTE.txt. Append-only.
+# relock3 (2026-12-03, branch gate-85; see ~/LENSIQ-field/evals/phone-quality/relock3/NOTE.txt): tests/unit/e2e-shards.test.js EQUAL in strength, CI wiring numbers only for a 5th Linux e2e shard (owner inbox entry 30 item 3): matrix shard: [1, 2, 3, 4, 5], --shard=i/6 --mac-last on the Linux shards, macOS WebKit shard 6/6 with manifest e2e-shard-6. Every assertion kept; no test dropped; 75-min job timeout and 65-min tool ceiling unchanged; no retries added. Diff: git diff --no-index ~/LENSIQ-field/evals/phone-quality/tests/unit/e2e-shards.test.js ~/LENSIQ-field/evals/phone-quality/relock3/e2e-shards.test.js
+# locked 2026-12-02T22:43:06Z (tools/eval-guard.mjs lock, 2 files)
+7ffd57e03638eb067a4fcd3182d0512dbb8f485dbeb2dc3cd0a84107bab5a953  relock3/e2e-shards.test.js
+b0fac7b94485ebf787ca61d6b13925b1d53432d0b46d166ad519a362c0bc89ec  relock3/NOTE.txt
+7ffd57e03638eb067a4fcd3182d0512dbb8f485dbeb2dc3cd0a84107bab5a953  tests/unit/e2e-shards.test.js  # repo file (same commit as lock 2026-12-02T22:43:06Z; field: ~/LENSIQ-field/evals/phone-quality/relock3/e2e-shards.test.js)
+# field only relock3/NOTE.txt (lock 2026-12-02T22:43:06Z: no repo file uses it)

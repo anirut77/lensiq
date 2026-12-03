@@ -85,7 +85,7 @@
   }
   function folkLine(x, lang) {
     for (const f of KB.folk) {
-      if (f.sp !== x.species) continue;
+      if (f.inactive || f.sp !== x.species) continue; // owner answer 251 ข: an entry marked inactive is kept in the code, never shown
       if (f.coat && f.coat !== x.traits.coat) continue;
       if (f.mark && !x.traits.marks.includes(f.mark)) continue;
       return f[lang];

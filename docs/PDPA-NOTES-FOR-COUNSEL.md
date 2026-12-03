@@ -1360,3 +1360,8 @@ English: "If you use face data (member recognition, check-in), get explicit cons
   data-lq-off while omr is off, as for the clauses of other switched-off products (decision 226). No sign rule changed.
 - privacy.html still describes the grader's data (student names and scores stay on the teacher's device): kept unchanged,
   because data already on a device is still covered and the privacy notice changes only with the owner and the lawyer.
+- Writing-assistant consent on shared devices (owner inbox 37, answer 246 ก, 2026-12-03; AI still off for customers): in the
+  kiosk / booth mode of a fortune page (or `?kiosk`, `?booth`, `LENSIQ_SHARED_DEVICE`) a tick covers one reading only, is kept in
+  page memory and never written to the device; every new reading and every page load asks again, and a consent stored earlier
+  on that device is ignored there. Personal devices keep the per-device `fa-consent` as before. privacy.html is unchanged (its
+  `fa-consent` row describes personal devices); whether it should mention shared devices is for the owner and counsel.

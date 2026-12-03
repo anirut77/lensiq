@@ -358,7 +358,7 @@
       msg.className = "form-msg ok";
       msg.textContent = ql
         ? T("home.ok.sentLine", "ขอบคุณคุณ{name} ส่งคำขอถึงทีมงานแล้ว เราจะติดต่อกลับตามข้อมูลที่ให้ไว้ หรือแอด LINE: {id}", { name: name, id: ql })
-        : T("home.ok.sent", "ขอบคุณคุณ{name} ส่งคำขอเดโมถึงทีมงานแล้ว ทีมงานจะติดต่อกลับทางอีเมลที่ให้ไว้", { name: name });
+        : T("home.ok.sent", "ขอบคุณคุณ{name} ส่งคำขอถึงทีมงานแล้ว ทีมงานจะติดต่อกลับทางอีเมลที่ให้ไว้", { name: name });
     };
     /** "not sent yet" + send again + LINE @param {any} r */
     var showNotSent = function (r) {

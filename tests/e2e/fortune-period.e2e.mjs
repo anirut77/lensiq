@@ -1,5 +1,8 @@
 // tests/e2e/fortune-period.e2e.mjs — FIXED TEST SET "fortune-period" (owner inbox 2026-11-21 entries 19, 21, 26), locked
 // (~/LENSIQ-field/evals/fortune-period/, evals-locks/fortune-period.sha256) BEFORE the period layer was built. Never edit to pass.
+// relock1 (2026-12-03, ~/LENSIQ-field/evals/fortune-period/relock1/NOTE.txt): check 2 inverted (no "base stays the same" line)
+// and made stricter (no machinery sentence, no Chinese characters in the Thai body, facts in the method line, horoscope titled as
+// the Chinese-element view). Everything else unchanged.
 // The page-level half of tests/unit/fortune-period.test.js, on horoscope.html and fengshui.html at phone width (360 px), with
 // the page clock moved (Date replaced before any page script runs) and one SYNTHETIC person:
 //   1. switch off (shipped config): no period block on the page
@@ -30,6 +33,7 @@ const BLOCK = `(() => { const b = [...document.querySelectorAll("[data-lq-period
   const e = b[0], body = e.querySelector(".lq-period-body"), h = e.querySelector("h2, h3");
   return { n: 1, label: (e.querySelector(".lq-period-label") || {}).textContent || "", heading: h ? h.textContent.trim() : "",
     constant: (e.querySelector(".lq-period-constant") || {}).textContent || "", text: body ? body.textContent.trim() : "",
+    hasConstant: !!e.querySelector(".lq-period-constant"), all: e.textContent.trim(), method: (e.querySelector(".lq-period-method") || {}).textContent || "",
     shown: e.getClientRects().length > 0 && !e.closest("[hidden]"), remedy: [...e.querySelectorAll("[data-lq-remedy]")].filter(x => x.getClientRects().length > 0).length,
     links: e.querySelectorAll("a[href]").length }; })()`;
 
@@ -61,7 +65,18 @@ export default async function ({ base, launch, check }) {
             assert(b.n === 1, `${p} ${iso}: exactly one period block (got ${b.n})`);
             assert(b.shown, `${p} ${iso}: the period block is visible`);
             assert(/^ช่วงนี้: \d{1,2} /.test(b.label.trim()), `${p} ${iso}: the period is stated (${b.label})`);
-            assert(b.heading.length > 3 && b.constant.trim().length > 10, `${p} ${iso}: heading and the "base stays the same" line`);
+            // relock1 (entry 27 items 1-3): INVERSION of the "base stays the same" line, which is gone; the body speaks to the reader
+            // with no Chinese characters in Thai; the pillar / star facts sit in the small method line; horoscope says it is the
+            // Chinese-element view (the Thai birth-date page does not present the Chinese month pillar as Thai astrology)
+            assert(b.heading.length > 3 && b.constant === "" && !b.hasConstant, `${p} ${iso}: heading, and no "base stays the same" line`);
+            assert(!/เหมือนเดิมทุกครั้ง|คำนวณใหม่|ไม่มีพื้นดวง/.test(b.all), `${p} ${iso}: a machinery sentence is in the block: ${b.all.slice(0, 200)}`);
+            assert(!/[\u4e00-\u9fff]/.test(b.text), `${p} ${iso}: Chinese characters in the Thai body: ${b.text.slice(0, 160)}`);
+            assert(!/โหราศาสตร์ไทย|ตำราไทย/.test(b.all), `${p} ${iso}: the block presents itself as Thai astrology`);
+            if (p === "horoscope") {
+              assert(/มุมมองธาตุแบบจีน/.test(b.heading), `${p} ${iso}: heading names the Chinese-element view (${b.heading})`);
+              assert(/[\u4e00-\u9fff]{2}/.test(b.method) && /เสาเดือน/.test(b.method), `${p} ${iso}: the month pillar is in the method line (${b.method})`);
+              assert(!/เสาเดือน/.test(b.text), `${p} ${iso}: the month pillar is in the body`);
+            } else assert(/ดาวประจำปี \d/.test(b.method) && !/ดาวประจำปี \d · ดาวประจำเดือน/.test(b.text), `${p} ${iso}: the star numbers sit in the method line (${b.method})`);
             assert(b.links === 0, `${p} ${iso}: no link in the period block`);
             const inBase = await pg.evaluate(`!!document.getElementById(${S(PAGES[p].base)}).querySelector("[data-lq-period]") || !!document.querySelector("[data-lq-period] #" + ${S(PAGES[p].base)})`);
             assert(!inBase, `${p} ${iso}: the period block is separate from the base reading`);

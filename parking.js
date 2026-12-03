@@ -210,7 +210,8 @@
     kit.correct(editing, "key", p.key, why); kit.correct(editing, "province", $("#pkEditProv").value, why);
     editing = null; $("#pkEdit").hidden = true; renderLog(); kit.renderAudit && kit.renderAudit();
   });
-  const evCols = () => [{ k: "at", label: "time", v: r => new Date(r.at).toISOString() }, { k: "dir" }, { k: "key", label: "plate", v: r => LP.format(r.key) }, { k: "province", v: r => LP.provinceName(r.province, "en") },
+  const evCols = () => [{ k: "at", label: "time", v: r => new Date(r.at).toISOString() }, { k: "dir" }, { k: "key", label: "plate", v: r => LP.format(r.key) },
+    { k: "province", v: r => kit.provName(r.province) },
     { k: "auto" }, { k: "conf" }, { k: "edited" }, { k: "void" }, { k: "fee" }, { k: "amount" }, { k: "method" }, { k: "rc" }, { k: "gate" }, { k: "by" }];
   $("#pkCsv").addEventListener("click", () => kit.csv("parking-log.csv", evs(), evCols()));
   $("#pkRcCsv").addEventListener("click", () => kit.csv("parking-receipts.csv", store.list("rc"), [{ k: "no" }, { k: "at", label: "time", v: r => new Date(r.at).toISOString() }, { k: "key", label: "plate", v: r => LP.format(r.key) },

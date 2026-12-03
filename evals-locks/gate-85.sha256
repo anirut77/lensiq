@@ -1,0 +1,25 @@
+# evals-locks/gate-85.sha256 — committed copy of the locks of ~/LENSIQ-field/evals/gate-85/ (owner rule 2026-11-13, locked sets persist). Append-only.
+# Gate to 85 (owner inbox entry 17, sheet docs/acceptance/gate.md locked 2026-11-18): tests for F must-do 7 (numbers-only and legacy plates),
+# E (camera with no frames, crash guard on gate / parking / village), L3 (CSV headers and cells, printed receipt, shift report, read error in the
+# page language) and P4 (parking + village main flow at 360 / 430 px), locked BEFORE any product change of branch gate-85 (base origin/main 190f0e79).
+# Run on the unchanged product (190f0e79): unit 2/4 pass (fromOcr refusal + old rejections already hold); gate-85-states 0/13 (F7 x4, E2 x6, E3 x3:
+# gate.html only, parking and village already pass E3); gate-85-out 4/10 (L3 en parking + village and P4 360 + 430 pass; L3 th + zh fail on English CSV headers).
+# locked 2026-11-23T23:27:49Z (tools/eval-guard.mjs lock, 3 files)
+2215e98d064f5f374651233f66f66abbb2adce463826652856ecbf8035992a66  tests/unit/gate-85-plate.test.js
+c7d83a0edda1329b127ab14f6f65f292a32cc44c54d4e0a275b8a6b9158038a1  tests/e2e/gate-85-states.e2e.mjs
+8510596661b0c99dedcea67a6d38bcc2d7ba08c32ebfee81186ba20533ceca31  tests/e2e/gate-85-out.e2e.mjs
+# relock-1 (test defect, after the first product change; see ~/LENSIQ-field/evals/gate-85/relock-1/NOTE.txt): F7a read the note after the exit had cleared the plate box; the same check now runs on the note of each typed plate right after typing (two notes instead of one). Nothing else changed. Run after the product change: gate-85-states 10/13 with the defect (only F7a x3 on this line), 13/13 fixed; gate-85-out 10/10.
+# locked 2026-11-23T23:33:00Z (tools/eval-guard.mjs lock, 2 files)
+9d55c7d1eb32512dd4c3973cb7beab192fef4530237d2030cdd46e58d1330dfd  relock-1/gate-85-states.e2e.mjs
+494938b83d1fd09abe1398aca8fabdb72abab3a28b4e7949f57261dec42f62d0  relock-1/NOTE.txt
+9d55c7d1eb32512dd4c3973cb7beab192fef4530237d2030cdd46e58d1330dfd  tests/e2e/gate-85-states.e2e.mjs  # repo file (same commit as lock 2026-11-23T23:33:00Z; field: ~/LENSIQ-field/evals/gate-85/relock-1/gate-85-states.e2e.mjs)
+# field only relock-1/NOTE.txt (lock 2026-11-23T23:33:00Z: no repo file uses it)
+# S2 harness tools/gate-s2.mjs (README S2 + the gate sheet's read <= 2 s), locked BEFORE it measured anything (no S2 run of gate pages exists; docs/SPEED.md lists gate, parking, village as 'not timed').
+# locked 2026-11-23T23:48:07Z (tools/eval-guard.mjs lock, 1 file)
+9fafe8442c082775b91d37a5d0091ef4136e9ed5db8a2d12c8d88a3a6144e859  tools/gate-s2.mjs
+# relock-2 (harness defect, owner inbox entry 30 item 1; see ~/LENSIQ-field/evals/gate-85/relock-2/NOTE.txt): tools/gate-s2.mjs never ticked the required consent boxes #gkAck1 / #gkAck2 before waiting for #gkAckBtn, so control stayed null on parking / village (run s2-2026-12-02T21-36-25-542Z). It now waits for and ticks them as a user would; ACK_CAM ticks only an unticked box; the self-check reads relock-2/gate-s2.mjs. Targets, measured points and thresholds unchanged (reviewer to confirm "not looser").
+# locked 2026-12-02T22:34:03Z (tools/eval-guard.mjs lock, 2 files)
+408f41adbabf50d90c0a5c449f0c72666347b27673ab95f97f91ac16b3d8b8a6  relock-2/gate-s2.mjs
+d970cd5c612955e44109338c21528d70b720cf472bbbc9673b534b8f8f133ec8  relock-2/NOTE.txt
+408f41adbabf50d90c0a5c449f0c72666347b27673ab95f97f91ac16b3d8b8a6  tools/gate-s2.mjs  # repo file (same commit as lock 2026-12-02T22:34:03Z; field: ~/LENSIQ-field/evals/gate-85/relock-2/gate-s2.mjs)
+# field only relock-2/NOTE.txt (lock 2026-12-02T22:34:03Z: no repo file uses it)

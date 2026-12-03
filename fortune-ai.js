@@ -4139,8 +4139,19 @@
 
   const CONSENT_KEY = "fa-consent";
   const CONSENT_TEXT = "ให้ผู้ช่วยเขียน (Claude โดย Anthropic) ช่วยเรียบเรียงคำทำนาย — ระบบจะส่งผลวิเคราะห์และชื่อเล่น (ถ้ากรอก) ไปประมวลผลที่บริการ Claude ของ Anthropic ซึ่งตั้งอยู่ต่างประเทศ (สหรัฐอเมริกา) ไม่ส่งรูป ชื่อจริง วันเกิด หรือข้อมูลติดต่อ และไม่เก็บไว้บนเซิร์ฟเวอร์ของเรา ยกเลิกได้ทุกเมื่อ";
-  function hasConsent() { try { return root.localStorage && root.localStorage.getItem(CONSENT_KEY) === "1"; } catch (e) { return false; } }
-  function setConsent(v) { try { if (root.localStorage) root.localStorage.setItem(CONSENT_KEY, v ? "1" : "0"); } catch (e) { /* โหมดส่วนตัว */ } }
+  /* Owner inbox 37, answer 246 ก (2026-12-03): on a shared device (the kiosk / booth mode of a fortune page: body class
+     "<xx>-kiosk", ?kiosk or ?booth in the address, or window.LENSIQ_SHARED_DEVICE = true) the consent is asked again for every
+     reading and after every page load: a tick lives in this page's memory only, is never written to the device, and is used
+     up by the next reading (interpret), which also unticks the boxes. A consent remembered on the device earlier is ignored
+     there. Personal devices keep the per-device consent as before. The AI switch itself is unchanged (no LENSIQ_API_BASE =
+     no consent box, nothing sent). Locked: tests/unit/ai-consent-246.test.js. */
+  const sharedDevice = () => { try { return root.LENSIQ_SHARED_DEVICE === true || /[?&](?:kiosk|booth)(?:[=&#]|$)/.test(String((root.location && root.location.search) || "")) || /(?:^|\s)[a-z]{2}-kiosk(?:\s|$)/.test(String((root.document && root.document.body && root.document.body.className) || "")); } catch (e) { return true; } }; // unknown = shared (stricter)
+  // shared device: this page's one-reading tick, the boxes to untick once it is used, and taking the tick (true once per tick)
+  let sharedTick = false, consentBoxes = []; const takeSharedTick = () => { const t = sharedTick; sharedTick = false; if (t) consentBoxes.forEach(cb => { cb.checked = false; }); return t; };
+  function hasConsent() { if (sharedDevice()) return sharedTick; try { return root.localStorage && root.localStorage.getItem(CONSENT_KEY) === "1"; } catch (e) { return false; } }
+  function setConsent(v) { if (sharedDevice()) { sharedTick = !!v; return; } /* never stored on a shared device */ try { if (root.localStorage) root.localStorage.setItem(CONSENT_KEY, v ? "1" : "0"); } catch (e) { /* โหมดส่วนตัว */ } }
+  const SHARED_NOTE = { th: "เครื่องนี้ใช้ร่วมกัน: ความยินยอมใช้ได้กับคำทำนายครั้งนี้ครั้งเดียว และไม่บันทึกไว้ในเครื่อง คำทำนายครั้งต่อไปจะถามใหม่", en: "Shared device: this consent covers this reading only and is not saved on the device. You will be asked again for the next reading.", zh: "共用设备：此同意仅适用于本次解读，不会保存在设备上。下次解读会再次询问。" };
+
 
   /* ======================= รอบ 11: ตาข่ายความปลอดภัยเมื่อผู้ใช้อาจอยู่ในภาวะวิกฤต =======================
      ถ้าข้อความที่ผู้ใช้พิมพ์เอง (เล่าความฝัน ชื่อเล่น คำถาม) มีคำเรื่องทำร้ายตัวเอง/อยากตาย หรือถูกทำร้าย/ล่วงละเมิด (TH/EN/ZH)
@@ -4208,6 +4219,9 @@
     return null;
   }
   async function interpret(facts, opts = {}) {
+    // answer 246 ก: on a shared device every reading uses up the tick given for it; without a fresh tick nothing is sent,
+    // whatever the page passes as useAI
+    if (sharedDevice()) opts = Object.assign({}, opts, { useAI: takeSharedTick() && opts.useAI !== false });
     // ข้อความที่ผู้ใช้พิมพ์เอง (ชื่อเล่น คำถาม) มีสัญญาณวิกฤต → การ์ดช่วยเหลือแทนคำทำนาย (ไม่ส่งไป AI)
     if (crisisCheck(facts && facts.subject && facts.subject.nickname, facts && facts.question, opts.userText, pageText())) {
       if (CR && CR.setActive) CR.setActive(); // crisis v3 (2026-11-17): the reading goes on, gently, local, never straight, nothing typed echoed
@@ -4390,14 +4404,15 @@
       if (!st.enabled || !container) return null;
       const doc = container.ownerDocument || root.document;
       const old = container.querySelector && container.querySelector(".fa-consent"); if (old) old.remove();
-      const label = doc.createElement("label"); label.className = "fa-consent";
-      label.style.cssText = "display:flex;gap:.5em;align-items:flex-start;cursor:pointer";
+      const label = doc.createElement("label"); label.className = "fa-consent"; label.style.cssText = "display:flex;gap:.5em;align-items:flex-start;cursor:pointer";
       const cb = doc.createElement("input"); cb.type = "checkbox"; cb.checked = hasConsent();
       const span = doc.createElement("span"); span.textContent = opts.text || CONSENT_TEXT;
       label.appendChild(cb); label.appendChild(span);
+      // answer 246 ก: on a shared device, say why the box is empty again after each reading
+      if (sharedDevice()) { const n = doc.createElement("small"); n.className = "fa-consent-shared"; n.style.cssText = "display:block;opacity:.85"; n.textContent = SHARED_NOTE[curLang()] || SHARED_NOTE.th; span.appendChild(n); }
+      consentBoxes = consentBoxes.filter(x => x.isConnected !== false).concat([cb]); // the boxes a used-up shared tick unticks
       cb.addEventListener("change", () => { setConsent(cb.checked); if (opts.onChange) opts.onChange(cb.checked); });
-      container.appendChild(label);
-      return label;
+      container.appendChild(label); return label;
     });
   }
 
@@ -4445,7 +4460,7 @@
       setActive: d => { if (CR && CR.setActive) CR.setActive(d); }, fields: doc => pageText(doc),
       active: doc => !!(CR && CR.active && CR.active(doc)), allow: (kind, doc) => (CR && CR.allow ? CR.allow(kind, doc) : !(CR && CR.active && CR.active(doc))) },
     straight: Object.assign({}, FS, { isSafe: isSafeStraight, hardLimit }),
-    privacy: { jakoScript: s => { canon(s); return TC && TC.jakoScript ? TC.jakoScript(s) : true; }, withoutJaKo: jk }, compose, interpret, regenerate, status, renderSections: renderWithHooks, registerHooks, toHTML, consentControl, hasConsent, setConsent,
+    privacy: { jakoScript: s => { canon(s); return TC && TC.jakoScript ? TC.jakoScript(s) : true; }, withoutJaKo: jk }, compose, interpret, regenerate, status, renderSections: renderWithHooks, registerHooks, toHTML, consentControl, hasConsent, setConsent, sharedDevice,
     rng, pick, shuffle, SECTION_TITLES, SECTION_IDS, CONSENT_TEXT, DOMAIN_NAMES, lint, lintSemantic, lintZh, lintEn, nearDupPairs, lintRepeats, leadEcho, PHRASE_BUDGET, FILLER_BUDGET,
     grammar: { roleOf, grammarIssues, tautology, polesOf, proseLabel, asNoun, RULES: GRAMMAR_RULES.map(x => x[0]) },
     en: { load: enLoad, item: (domain, it) => { enLoad(); return enItem(domain, it); }, data: () => enLoad(), TITLES: EN_TITLES, REMEDY: REMEDY_EN, REMINDER: REMINDER_EN, OPENERS: EN_OPENERS, sentences: enSentences, labelEcho: enLabelEcho, keyLines: enKeyLines },

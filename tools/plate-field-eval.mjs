@@ -187,7 +187,7 @@ export function parseLabels(text) {
     if (cat === "none") { if (plate) errors.push(`line ${line}: category none but a plate is given`); return; }
     const moto = cat === "moto", pr = plate && plate !== "?" ? P.parse(plate, { moto }) : null;
     ph.plates.push({ key: pr && pr.ok ? pr.key : P.normalize(plate === "?" ? "" : plate), text: plate, province: get("province"), box, cat, moto,
-      standard: !!(pr && pr.ok && !pr.legacy), sure: sureCell !== "n" && sureCell !== "no" && plate !== "?" && plate !== "" });
+      standard: !!(pr && pr.ok && !pr.legacy && !pr.numeric), sure: sureCell !== "n" && sureCell !== "no" && plate !== "?" && plate !== "" });
   });
   for (const g of ignores) {
     const ph = photos.get(g.file);

@@ -114,6 +114,52 @@
     return { span: "years", th: "ช่วงอายุราว " + r + " ปี", en: "About age " + r, zh: "约 " + r + " 岁" };
   }
 
+  /* period phrase table (DRAFT for the expert pack): the transiting Sun as a solar house from the natal Sun sign; o = the period, a = to do.
+     Entry 27 item 2 (2026-12-03): what the period means for the reader first, the house after it */
+  var Z = function (th, en, zh) { return { status: "draft", th: { o: th[0], a: th[1] }, en: { o: en[0], a: en[1] }, zh: { o: zh[0], a: zh[1] } }; };
+  var PERIOD_KB = [
+      Z(["ช่วงนี้ตัวคุณเองเป็นจุดสนใจ เป็นจังหวะเหมาะกับการเริ่มต้นใหม่ ตามตำราตะวันตก ดวงอาทิตย์กำลังผ่านราศีของคุณเอง", "เลือกเรื่องหนึ่งที่อยากเริ่มแล้วลงมือในช่วงนี้"],
+        ["You yourself are in focus this period, a time suited to fresh starts. In Western astrology, the Sun is passing through your own sign.",
+          "Pick one thing you want to begin and make a start this period."],
+        ["这段时间焦点在你自己身上，适合重新开始。按西方占星的说法，太阳正经过你自己的星座。", "挑一件想开始的事，在这段时间动手。"]),
+      Z(["ช่วงนี้เรื่องเงิน รายรับ และสิ่งที่คุณให้คุณค่าจะเด่นขึ้น ตามตำราตะวันตก ดวงอาทิตย์กำลังผ่านเรือนที่ 2 นับจากราศีของคุณ", "ทบทวนรายรับรายจ่ายและตั้งงบที่ทำได้จริง"],
+        ["Money, income and what you value come to the fore for you this period. In Western astrology, the Sun is passing through your second house.", "Review what comes in and goes out, and set a budget you can keep."],
+        ["这段时间你的金钱、收入和你重视的东西更受关注。按西方占星的说法，太阳正经过你的第二宫。", "看看收支情况，定一个做得到的预算。"]),
+      Z(["ช่วงนี้การพูดคุย การเรียนรู้ และการเดินทางใกล้ ๆ ของคุณจะเด่นขึ้น ตามตำราตะวันตก ดวงอาทิตย์กำลังผ่านเรือนที่ 3 นับจากราศีของคุณ", "เขียนหรือคุยเรื่องที่ค้างในใจให้ชัด และเรียนสิ่งใหม่สักเรื่อง"],
+        ["Conversations, learning and short trips come to the fore for you this period. In Western astrology, the Sun is passing through your third house.", "Write or talk through what has been on your mind, and learn one new thing."],
+        ["这段时间你的沟通、学习和短途出行更受关注。按西方占星的说法，太阳正经过你的第三宫。", "把心里的事写下来或说清楚，再学一样新东西。"]),
+      Z(["ช่วงนี้บ้าน ครอบครัว และพื้นที่ส่วนตัวของคุณจะเด่นขึ้น ตามตำราตะวันตก ดวงอาทิตย์กำลังผ่านเรือนที่ 4 นับจากราศีของคุณ", "จัดมุมบ้านให้สบายขึ้น และใช้เวลากับคนในบ้าน"],
+        ["Home, family and your private space come to the fore this period. In Western astrology, the Sun is passing through your fourth house.",
+          "Make a corner of your home more comfortable, and spend time with the people you live with."],
+        ["这段时间你的家庭、家人和个人空间更受关注。按西方占星的说法，太阳正经过你的第四宫。", "把家里一个角落整理得舒服些，多陪陪家人。"]),
+      Z(["ช่วงนี้ความคิดสร้างสรรค์ ความสนุก และความรักของคุณจะเด่นขึ้น ตามตำราตะวันตก ดวงอาทิตย์กำลังผ่านเรือนที่ 5 นับจากราศีของคุณ", "ให้เวลากับงานอดิเรกหรือคนที่คุณรัก"],
+        ["Creativity, enjoyment and romance come to the fore for you this period. In Western astrology, the Sun is passing through your fifth house.", "Give time to a hobby or to someone you love."],
+        ["这段时间你的创意、乐趣和感情更受关注。按西方占星的说法，太阳正经过你的第五宫。", "给爱好或心爱的人留出时间。"]),
+      Z(["ช่วงนี้งานประจำ ระเบียบชีวิต และการดูแลตัวเองของคุณจะเด่นขึ้น ตามตำราตะวันตก ดวงอาทิตย์กำลังผ่านเรือนที่ 6 นับจากราศีของคุณ", "จัดตารางงานให้เป็นระบบ และพักผ่อนให้พอ"],
+        ["Daily work, routines and looking after yourself come to the fore this period. In Western astrology, the Sun is passing through your sixth house.", "Put your task list in order, and get enough rest."],
+        ["这段时间你的日常工作、作息和照顾自己更受关注。按西方占星的说法，太阳正经过你的第六宫。", "把工作安排得有条理，也要休息够。"]),
+      Z(["ช่วงนี้คู่ครอง หุ้นส่วน และการตกลงร่วมกันจะเด่นขึ้นในชีวิตคุณ ตามตำราตะวันตก ดวงอาทิตย์กำลังผ่านเรือนที่ 7 นับจากราศีของคุณ", "ฟังมุมมองของอีกฝ่ายก่อนสรุป และคุยเรื่องที่ต้องตกลงกันให้ชัด"],
+        ["Partners, partnerships and shared agreements come to the fore for you this period. In Western astrology, the Sun is passing through your seventh house.",
+          "Hear the other side before you conclude, and talk agreements through clearly."],
+        ["这段时间你的伴侣、合作和共同约定更受关注。按西方占星的说法，太阳正经过你的第七宫。", "先听对方的看法再下结论，需要约定的事说清楚。"]),
+      Z(["ช่วงนี้เรื่องเงินที่ใช้ร่วมกับคนอื่น ความไว้ใจ และการทบทวนอย่างลึกซึ้งจะเด่นขึ้นสำหรับคุณ ตามตำราตะวันตก ดวงอาทิตย์กำลังผ่านเรือนที่ 8 นับจากราศีของคุณ", "จัดการเรื่องเงินที่ใช้ร่วมกับคนอื่นให้โปร่งใส"],
+        ["Money you share with others, trust and taking a deeper look at things come to the fore for you this period. In Western astrology, the Sun is passing through your eighth house.", "Keep any money you share with others clear and open."],
+        ["这段时间你和别人共用的钱、信任和深入反思更受关注。按西方占星的说法，太阳正经过你的第八宫。", "和别人共用的钱，账目要清楚透明。"]),
+      Z(["ช่วงนี้การเรียนรู้ การเดินทางไกล และมุมมองใหม่ของคุณจะเด่นขึ้น ตามตำราตะวันตก ดวงอาทิตย์กำลังผ่านเรือนที่ 9 นับจากราศีของคุณ", "อ่าน เรียน หรือวางแผนเดินทางที่อยากไปมานาน"],
+        ["Study, long journeys and new outlooks come to the fore for you this period. In Western astrology, the Sun is passing through your ninth house.", "Read, study, or plan the trip you have wanted to take for a long time."],
+        ["这段时间你的学习、远行和新视野更受关注。按西方占星的说法，太阳正经过你的第九宫。", "读书、学习，或计划一直想去的旅行。"]),
+      Z(["ช่วงนี้การงาน หน้าที่ต่อสังคม และชื่อเสียงของคุณจะเด่นขึ้น ตามตำราตะวันตก ดวงอาทิตย์กำลังผ่านเรือนที่ 10 นับจากราศีของคุณ", "ทำงานสำคัญให้คนเห็นผล และคุยเรื่องเป้าหมายกับหัวหน้าหรือทีม"],
+        ["Career, your public role and your reputation come to the fore this period. In Western astrology, the Sun is passing through your tenth house.", "Let your important work be seen, and talk about goals with your manager or team."],
+        ["这段时间你的事业、社会角色和名声更受关注。按西方占星的说法，太阳正经过你的第十宫。", "把重要的工作做出成果，和上司或团队聊聊目标。"]),
+      Z(["ช่วงนี้เพื่อน กลุ่ม และความหวังระยะยาวของคุณจะเด่นขึ้น ตามตำราตะวันตก ดวงอาทิตย์กำลังผ่านเรือนที่ 11 นับจากราศีของคุณ", "ติดต่อเพื่อนหรือกลุ่มที่สนใจเรื่องเดียวกัน"],
+        ["Friends, groups and your long-term hopes come to the fore this period. In Western astrology, the Sun is passing through your eleventh house.", "Reach out to friends or a group that shares your interests."],
+        ["这段时间你的朋友、团体和长远的心愿更受关注。按西方占星的说法，太阳正经过你的第十一宫。", "联系朋友，或兴趣相同的团体。"]),
+      Z(["ช่วงนี้เป็นจังหวะพักและทบทวนเงียบ ๆ ของคุณก่อนเริ่มรอบใหม่ ตามตำราตะวันตก ดวงอาทิตย์กำลังผ่านเรือนที่ 12 นับจากราศีของคุณ", "เก็บงานที่ค้างให้เรียบร้อย และให้เวลาพักกับตัวเอง"],
+        ["This period is a quieter time for you to rest and reflect before a new round begins. In Western astrology, the Sun is passing through your twelfth house.",
+          "Tidy up unfinished work, and give yourself time to rest."],
+        ["这段时间是你在新一轮开始前休息和反思的安静时段。按西方占星的说法，太阳正经过你的第十二宫。", "把未完成的事收尾，给自己留出休息时间。"]),
+    ];
+
   /* period layer (owner inbox 2026-11-21 entries 19/26; fortune-period.js): the Sun's tropical sign of the period
      (LQPeriod.signPeriod(ms).sign) as a solar house counted from the natal Sun sign, read with the reviewed house lines
      (KB.HOUSES; the day wording is read as the period by the frame). Existing code only: no other planet (decision 236). */
@@ -125,11 +171,11 @@
         { id: "day.house." + h, group: "ดวงช่วงนี้", label: "ดวงอาทิตย์ผ่าน" + H.th + " ของชาว" + signName(sunSign), short: "ช่วงนี้", strength: 0.95, tags: ["overview", "advice"],
           meanings: { overview: [H.o], advice: [H.a] } }
       ],
-      periodSunForMoon: true, periodLead: [{ key: "factSunSign", vars: { sign: period.sign, house: h + 1 } }] };
+      periodKB: { table: "astro", key: h, entry: PERIOD_KB[h] }, periodLead: [{ key: "factSunSign", vars: { sign: period.sign, house: h + 1 } }] };
   }
 
   var AS = { moonLongitude: moonLongitude, sunAt: sunAt, moonAt: moonAt, chart: chart, sunSignOf: sunSignOf, daily: daily, signOf: signOf, signName: signName,
-    buildFacts: buildFacts, dailyFacts: dailyFacts, periodFacts: periodFacts, ttFromUT: ttFromUT, MOON_TERMS: MOON_TERMS };
+    buildFacts: buildFacts, dailyFacts: dailyFacts, periodFacts: periodFacts, PERIOD_KB: PERIOD_KB, ttFromUT: ttFromUT, MOON_TERMS: MOON_TERMS };
   AS.SATURN_RETURNS = SATURN_RETURNS; AS.cautionItems = cautionItems; AS.cautionPeriod = cautionPeriod;
   if (typeof module !== "undefined" && module.exports) module.exports = AS;
   root.Astro = AS;
