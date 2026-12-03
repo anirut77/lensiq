@@ -243,7 +243,9 @@
     // no AI consent on this device = local (the AI writer cannot run without it); otherwise unknown, never a guess
     var prev = lastRes.get(c), FA = W.FortuneAI;
     res.source = prev && !prev.__fromDom && prev.source && onScreen(c, prev) ? prev.source
-      : c.querySelector(".fa-ai-badge") ? "ai" : FA && typeof FA.hasConsent === "function" && !FA.hasConsent() ? "local" : "unknown";
+      : c.querySelector(".fa-ai-badge") ? "ai"
+      : FA && typeof FA.sharedDevice === "function" && FA.sharedDevice() ? "unknown" // shared device: the one-reading tick is already used up, so "no consent" proves nothing (entry 54)
+      : FA && typeof FA.hasConsent === "function" && !FA.hasConsent() ? "local" : "unknown";
     var sm = c.querySelector(":scope > .fa-summary");
     if (sm) res.summary = { title: txt(sm.querySelector("h3")), lines: Array.prototype.map.call(sm.querySelectorAll("li"), function (/** @type {Element} */ li) {
       var b = li.querySelector("b"), k = txt(b); return { k: k, t: txt(li).slice(k.length).trim() }; }) };

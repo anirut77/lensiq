@@ -1690,6 +1690,7 @@ if (typeof window !== "undefined" && typeof document !== "undefined" && document
 
   function reset() {
     resultSec.hidden = true; current = null;
+    if (FA && FA.clearSharedTick) FA.clearSharedTick(); // kiosk / booth: an unused consent tick does not carry over to the next person (entry 54)
     var ctx = resCanvas.getContext("2d"); ctx.clearRect(0, 0, resCanvas.width, resCanvas.height);
     $("#frCardImg").hidden = true; if (cardUrl) { URL.revokeObjectURL(cardUrl); cardUrl = null; }
     if (document.body.classList.contains("fr-kiosk")) $("#frAge").value = "";
@@ -1726,7 +1727,9 @@ if (typeof window !== "undefined" && typeof document !== "undefined" && document
   }
   ["pointerdown", "keydown", "wheel", "touchstart"].forEach(function (ev) { document.addEventListener(ev, function () { if (document.body.classList.contains("fr-kiosk")) touch(); }, { passive: true }); });
   function setKiosk(on) {
+    if (FA && FA.clearSharedTick) FA.clearSharedTick(); // one tick = one reading: an unused tick does not carry over (entry 54)
     document.body.classList.toggle("fr-kiosk", on);
+    if (FA && FA.clearSharedTick) FA.clearSharedTick(); // box shows the consent that applies in the new mode
     $("#frKiosk").setAttribute("aria-pressed", on ? "true" : "false");
     $("#frKioskExit").hidden = !on;
     if (on) {

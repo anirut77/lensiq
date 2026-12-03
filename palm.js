@@ -1968,6 +1968,7 @@ if (typeof window !== "undefined" && typeof document !== "undefined" && document
   }
   function reset() {
     clearReading();
+    if (FA && FA.clearSharedTick) FA.clearSharedTick(); // kiosk / booth: an unused consent tick does not carry over to the next person (entry 54)
     $("#plNick").value = ""; // ชื่อเล่นไม่เก็บ ล้างทุกครั้งที่เริ่มคนถัดไป
     S.liveSide = S.liveCand = null; S.liveCount = 0;
     resetPair(); renderSide();
@@ -2005,7 +2006,9 @@ if (typeof window !== "undefined" && typeof document !== "undefined" && document
   }
   ["pointerdown", "keydown", "wheel", "touchstart"].forEach(function (ev) { document.addEventListener(ev, function () { if (document.body.classList.contains("pl-kiosk")) touch(); }, { passive: true }); });
   function setKiosk(on) {
+    if (FA && FA.clearSharedTick) FA.clearSharedTick(); // one tick = one reading: an unused tick does not carry over (entry 54)
     document.body.classList.toggle("pl-kiosk", on);
+    if (FA && FA.clearSharedTick) FA.clearSharedTick(); // box shows the consent that applies in the new mode
     $("#plKiosk").setAttribute("aria-pressed", on ? "true" : "false");
     $("#plKioskExit").hidden = !on;
     if (on) {
