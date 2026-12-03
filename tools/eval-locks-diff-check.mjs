@@ -19,7 +19,10 @@
 //       judged, whatever its header says. A "# repo file" line never changes the latest unmarked hash of a path;
 //   (3) an added hash line carries "field:" without the exact "# repo file" marker (a variant would count as a field line);
 //   (4) an added "# repo file" line whose "field:" names its own path in this lock file's phase with a hash that is not the
-//       latest unmarked hash of that path (a repo line cannot be its own, different, field copy).
+//       latest unmarked hash of that path (a repo line cannot be its own, different, field copy);
+//   (5) pin-10: an added line holds CR, a tab, another control character, DEL, a byte-order mark or a Unicode line
+//       separator (U+0085, U+2028, U+2029): lock files are plain LF text, and the guard (split on \r?\n) may read such a
+//       line differently from this tool. Lines are parsed as the guard parses them (a final "\r" hides nothing).
 // Docs: docs/EVAL-LOCKS.md.
 import { execFileSync } from "node:child_process";
 import { existsSync, readFileSync, readdirSync } from "node:fs";
@@ -33,6 +36,8 @@ const LOCKED_RE = /^#\s*locked\s+(\d{4}-\d\d-\d\dT\d\d:\d\d:\d\dZ)/; // as tools
 /** relockN/ rule (decision 153 ก, recorded 2026-11-19): in-place re-locks in blocks stamped before this are history */
 export const RELOCK_RULE_FROM = "2026-11-20T00:00:00Z";
 
+/** characters an added lock line may not hold (pin-10: fail closed where the guard's parsing could differ) */
+const BAD_CHAR_RE = /[\u0000-\u0009\u000B-\u001F\u007F\u0085\u2028\u2029\uFEFF]/;
 /** lines of a text, without the empty piece after a final newline @param {string} t */
 const linesOf = t => { const l = t.split("\n"); if (l[l.length - 1] === "") l.pop(); return l; };
 
@@ -53,7 +58,13 @@ export function diffProblems(base, head) {
     }
     const phase = name.replace(/\.sha256$/, "");
     const own = `${phase.split("__").join("/")}/`;
-    const events = lockEvents(h.join("\n")).filter(e => e.kind === "hash");
+    for (let i = b.length; i < h.length; i++) {
+      const bad = h[i].match(BAD_CHAR_RE);
+      if (bad) out.push(`${where(i + 1)}: added line holds U+${(/** @type {string} */ (bad[0])).charCodeAt(0).toString(16).toUpperCase().padStart(4, "0")} ` +
+        "(CR, tab, control character, BOM or line separator); lock files are plain LF text.");
+    }
+    // parsed as the guard parses a file (split on \r?\n): the final newline lets a last line ending "\r" be read too (pin-10)
+    const events = lockEvents(h.join("\n") + "\n").filter(e => e.kind === "hash");
     /** @type {Map<string, string>} path -> latest unmarked hash so far */ const latest = new Map();
     /** @type {{line: number, stamp: string}[]} */ const header = []; // per line: the "# locked" header above it
     let cur = { line: 0, stamp: "" };
