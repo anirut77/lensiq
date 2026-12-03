@@ -4,7 +4,9 @@
 // face reading), with the synthetic inputs of fortune-print-short.e2e.mjs:
 //   S1  every printed paragraph and list item of the short report (summary, main reading, plan) ends at a sentence end: it is a
 //       whole paragraph / item of the full report, that unit without its lead-in clause, or its start up to a sentence mark
-//       (. ! ? 。！？); nothing ends in "…" (the palm defect: "การงาน: … มือธาตุน้ำตีความได้ว่าในทีม", the owner's Q2)
+//       (. ! ? 。！？); nothing ends in "…" (the palm defect: "การงาน: … มือธาตุน้ำตีความได้ว่าในทีม", the owner's Q2); and it is not a
+//       part of a screen paragraph: the screen folds a long paragraph into parts at a space (fortune-read.js, data-lq-para), and
+//       the full report prints the parts as they are, so the check also reads the screen's paragraphs whole
 //   S2  no printed paragraph ends in a lead-in: TH "ดังนี้" / "ต่อไปนี้" / ":" / a last phrase "สำหรับ…" / a bare connective; EN "as
 //       follows" / "the following" / ":" / "and" / "but" / "with"; ZH "如下" / "以下" / "：" (horoscope "ความรัก: … มีจุดที่ควรรู้ดังนี้")
 //   S3  the belief notice is in the report once (the footer), not again as a paragraph
@@ -49,8 +51,20 @@ const UNITS = `(() => { const pv = document.getElementById("lqPrint"); if (!pv) 
   const t = e => { const c = e.cloneNode(true); c.querySelectorAll(".lqp-belief-i, .lqp-sw, .lqp-sws, [class*=lqp-sw]").forEach(x => x.remove());
     return c.textContent.replace(/\\s+/g, " ").trim(); };
   const body = pv.querySelector(".lqp-body");
-  return { units: [...body.querySelectorAll("section p.lqp-p, section li")].filter(e => !e.closest(".lqp-photofig")).map(t).filter(Boolean),
+  const els = [...body.querySelectorAll("section p.lqp-p, section li")].filter(e => !e.closest(".lqp-photofig") && t(e));
+  return { units: els.map(t), kinds: els.map(e => e.tagName),
     lines: [...pv.querySelectorAll("p.lqp-line")].length, all: pv.textContent.replace(/\\s+/g, " ") }; })()`;
+// the screen's paragraphs, whole: fortune-read.js folds a long paragraph into parts (data-lq-para); joined again with SEP
+const SCREEN_PARAS = `(() => { const sep = (document.documentElement.lang || "th").startsWith("zh") ? "" : " ", out = [];
+  let last = null, cur = null;
+  for (const p of document.querySelectorAll(".fa-section p[data-lq-para]")) {
+    const sec = p.closest(".fa-section"), k = p.getAttribute("data-lq-para");
+    if (cur && last && last.sec === sec && last.k === k) cur.t += sep + p.textContent.trim(); else { cur = { t: p.textContent.trim() }; out.push(cur); }
+    last = { sec, k };
+  }
+  // the summary's key points are whole elements of their own (a clause of the reading, quoted): not parts of a paragraph
+  const keys = [...document.querySelectorAll(".fa-summary li")].map(li => { const c = li.cloneNode(true); c.querySelectorAll("b").forEach(b => b.remove()); return c.textContent.trim(); });
+  return { paras: out.map(x => x.t.replace(/\\s+/g, " ")), keys }; })()`;
 const LEADIN = {
   th: [/(?:ดังนี้|ต่อไปนี้|[:：])$/, /(?:^|\s)(?:สำหรับ|เกี่ยวกับ|ในเรื่อง)\S*$/, /(?:และ|แต่|หรือ|กับ|ว่า|คือ|โดย|เพราะ|ซึ่ง)$/],
   en: [/(?:as follows|the following|below)[.:]?$/i, /[:：]$/, /\b(?:and|but|with|or)[.,]?$/i],
@@ -80,6 +94,7 @@ export default async function ({ base, launch, check, fakeCams }) {
       await check(`S1-S3 ${tag} short A4: every paragraph whole or to a sentence end, no lead-in ending, the belief notice once`, async () => {
         const page = await open(p, lang);
         try {
+          const bad0 = [];
           const more = await page.evaluate(() => window.LQPrint.RW[(document.documentElement.lang || "th").slice(0, 2)].moreA4);
           assert(await page.evaluate(() => !!window.LQPrint.build({ short: true })), "no short report");
           const short = await page.evaluate(UNITS);
@@ -87,12 +102,18 @@ export default async function ({ base, launch, check, fakeCams }) {
           assert(await page.evaluate(() => !!window.LQPrint.build({})), "no full report");
           const full = await page.evaluate(UNITS);
           await page.evaluate(() => window.LQPrint.unmount());
-          const fu = full.units.map(fold), bad = [];
-          const units = short.units.filter(u => u !== more);
-          for (const u of units) {
+          const scr = await page.evaluate(SCREEN_PARAS), paras = scr.paras.map(fold).filter(x => x.length > 20), keys = scr.keys.map(fold);
+          if (!paras.length) bad0.push("no screen paragraph parts found (data-lq-para)");
+          // the full report prints a folded screen paragraph as its parts: a whole paragraph is a run of consecutive full units
+          const fu0 = full.units.map(fold), fu = fu0.slice(), bad = bad0;
+          for (let i = 0; i < fu0.length; i++) for (let j = i + 1; j < Math.min(fu0.length, i + 8); j++) fu.push(fu0.slice(i, j + 1).join(""));
+          const units = short.units.filter(u => u !== more), kinds = short.kinds.filter((k, i) => short.units[i] !== more);
+          for (const [ui, u] of units.entries()) {
             const f = fold(u);
             if (/…$/.test(u)) bad.push("S1 cut with …: " + u.slice(-50));
             else if (!(fu.includes(f) || fu.some(x => x.endsWith(f)) || (MARK.test(u) && fu.some(x => x.startsWith(f))))) bad.push("S1 cut mid-sentence: " + u.slice(-50));
+            // a part of a screen paragraph (the fold's cut, e.g. "… มือธาตุน้ำตีความได้ว่าในทีม") is not a sentence end
+            if (kinds[ui] === "P" && !MARK.test(u) && !keys.includes(f) && paras.some(x => x !== f && x.includes(f) && !x.endsWith(f))) bad.push("S1 a part of a screen paragraph: " + u.slice(-50));
             if (LEADIN[lang].some(r => r.test(u))) bad.push("S2 lead-in: " + u.slice(-50));
           }
           if (units.length < 4) bad.push("only " + units.length + " paragraphs: " + S(units.map(u => u.slice(0, 30))));

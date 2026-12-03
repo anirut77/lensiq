@@ -124,3 +124,27 @@ test("B4 a lead-in clause in front of a statement is left out", () => {
     assert.deepEqual(printed(s, lang).filter(x => x[0] === d.money[0]).map(x => x[1]), [d.money[2]], lang + " money");
   }
 });
+
+test("B5 the parts of one screen paragraph (the read-more fold, data-lq-para) are joined again before choosing", () => {
+  const part = (text, k) => Object.defineProperty({ t: "p", text }, "part", { value: k, enumerable: false });
+  const cases = {
+    th: [["ลักษณะมือ", ["คนมือธาตุน้ำมีจินตนาการสูง ชอบเพลง", "หนัง หรืองานศิลปะที่แตะใจ"]], "คนมือธาตุน้ำมีจินตนาการสูง ชอบเพลง หนัง หรืองานศิลปะที่แตะใจ"],
+    en: [["Hand type", ["Water hands imagine a lot and love music,", "films and art that touches the heart."]], "Water hands imagine a lot and love music, films and art that touches the heart."],
+    zh: [["手型", ["水型手想象力丰富，喜欢音乐、", "电影和打动人心的艺术。"]], "水型手想象力丰富，喜欢音乐、电影和打动人心的艺术。"],
+  };
+  for (const lang of ["th", "en", "zh"]) {
+    const [[h, parts], whole] = cases[lang], m = model(lang);
+    m.sections.splice(2, 0, { level: 2, heading: h, blocks: parts.map(t => part(t, "0")) });
+    const got = printed(LP.shortA4(m), lang).filter(x => x[0] === h).map(x => x[1]);
+    assert.deepEqual(got, [whole], lang + " parts joined");
+    // parts of different paragraphs are not joined (each is a whole paragraph of its own)
+    const m2 = model(lang);
+    m2.sections.splice(2, 0, { level: 2, heading: h, blocks: [part(parts[0], "0"), part(parts[1], "1")] });
+    const g2 = printed(LP.shortA4(m2), lang).filter(x => x[0] === h).map(x => x[1]);
+    assert.deepEqual(g2, [parts[0]], lang + " different paragraphs stay apart");
+    // a part's advice box between two parts does not end the paragraph
+    const m3 = model(lang);
+    m3.sections.splice(2, 0, { level: 2, heading: h, blocks: [part(parts[0], "0"), { t: "advice", sw: [{ hex: "#1e40af", name: "blue" }] }, part(parts[1], "0")] });
+    assert.deepEqual(printed(LP.shortA4(m3), lang).filter(x => x[0] === h).map(x => x[1]), [whole], lang + " parts joined across an advice box");
+  }
+});

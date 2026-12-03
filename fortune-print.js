@@ -557,9 +557,27 @@
     const cut = at > 0 ? head.slice(0, at).trim() : "";
     return cut && !L.end.some(r => r.test(cut)) ? cut : "";
   }
+  /** consecutive parts of one screen paragraph (fromDom's non-enumerable "part" mark) joined back into the paragraph */
+  function joinParts(blocks, lang) {
+    // a part's advice box (colour / icon, fortune-read.js adviceBox) may sit between two parts: it does not end the paragraph
+    const out = [];
+    let at = -1; // index in out of the last paragraph part, while only advice boxes follow it
+    for (const b of blocks || []) {
+      const last = at >= 0 ? out[at] : null;
+      if (b && b.t === "p" && b.part != null && last && last.part === b.part && !last.caution && !b.caution) {
+        const j = Object.assign({}, last, { text: String(last.text || "").replace(/\s+$/, "") + (lang === "zh" ? "" : " ") + String(b.text || "").trim() });
+        Object.defineProperty(j, "part", { value: b.part, enumerable: false });
+        out[at] = j;
+        continue;
+      }
+      out.push(b);
+      if (b && b.t === "p" && b.part != null) at = out.length - 1; else if (!b || b.t !== "advice") at = -1;
+    }
+    return out;
+  }
   /** the first unit of a group that prints whole (paragraphs and list items in order; cautions left out) */
   function unitA4(blocks, n, lang) {
-    for (const b of blocks || []) {
+    for (const b of joinParts(blocks, lang)) {
       const us = b.t === "p" && b.text && !b.caution ? [b.text] : b.t === "list" ? (b.items || []).filter(x => x && x.text).map(x => x.text) : [];
       for (const u of us) { const t = fitA4(u, n, lang); if (t) return t; }
     }
@@ -709,7 +727,14 @@
       }
       cur.blocks.push(b);
     };
-    const para = (e, extra) => { const r = inlineOf(e, ctx); add(Object.assign({ t: "p", text: r.text, sw: r.sw }, extra || {})); };
+    // a screen paragraph cut into parts for the "read more" fold (fortune-read.js plan(): the overview cut and split() may part a
+    // Thai sentence at a space) carries data-lq-para; the short A4 version joins the parts again (entry 47 item 2). Kept as a
+    // non-enumerable mark: the model's own fields (and every check that compares them) stay as they were
+    const para = (e, extra) => {
+      const r = inlineOf(e, ctx), b = Object.assign({ t: "p", text: r.text, sw: r.sw }, extra || {}), k = e.getAttribute && e.getAttribute("data-lq-para");
+      if (k != null && k !== "") Object.defineProperty(b, "part", { value: k, enumerable: false });
+      add(b);
+    };
     const listOf = e => {
       const items = [];
       for (const li of e.children) {

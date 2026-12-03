@@ -254,3 +254,12 @@ R2 / P1 / S5 / entry27 checks read. Design A avoids that:
   files; the screen also shows the percentages (element bars, second element). No locked test was found pinning "69%" itself.
 - Entry 47 item 6: `tools/print-samples.mjs --fortune` sets the four palm lines to the page's own line templates, slightly bent
   (synthetic test lines; synthetic camera, no photo, no person) for the palm samples only; their file names end in "-sample-lines".
+- Follow-up (same day, after the fefc531d samples): the screen itself folds a long paragraph into parts at a space
+  (fortune-read.js plan(): the overview cut and split()), and the print read each part as a paragraph, so a whole "part" still ended
+  mid-sentence ("… คนมือธาตุน้ำมีจินตนาการสูง ชอบเพลง", "… เกิดวันพุธ ราศีกรกฎ"). fortune-read.js now marks each part with
+  `data-lq-para` (its paragraph number); fromDom keeps it as a non-enumerable mark (the model's fields and the full report are
+  unchanged), and the short version joins consecutive parts again (across a part's advice box) before choosing (unit B5, failed
+  first). The browser check S1 now also reads the screen's paragraphs whole and fails on a part (8 of 9 failed on the previous print
+  code; 9 / 9 after). The summary's key points (`.fa-summary li`) are whole elements of their own and are accepted as they are.
+  fortune-print-short H7 now reads each option label whole (a Thai label is wrapped word by word in spans; the single word
+  "ข้อมูล" in a reading was taken for the label).

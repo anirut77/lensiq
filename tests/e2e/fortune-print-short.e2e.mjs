@@ -75,7 +75,8 @@ const VIS = `const vis = e => { if (!e || !e.isConnected) return false; const cs
   const r = e.getBoundingClientRect(); return r.width > 0 && r.height > 0; };`;
 const CONTROLS = `(() => { ${VIS}
   const t = k => [...document.querySelectorAll('[data-lq-sp="' + k + '"]')].filter(vis).map(b => b.textContent.trim());
-  const opt = [...document.querySelectorAll("[data-lq-sp-opt] span, [data-lq-sp-photo] span")].map(s => s.textContent.trim());
+  // the whole option label (a Thai label is wrapped word by word in spans by the line-wrap code: a single word is not the label)
+  const opt = [...document.querySelectorAll("[data-lq-sp-opt], [data-lq-sp-photo]")].map(s => s.textContent.trim());
   return { short: t("print-short"), print: t("print"), share: t("share"), opt };
 })()`;
 // the screen's group headings of the reading (what the short report must take its main reading from)
