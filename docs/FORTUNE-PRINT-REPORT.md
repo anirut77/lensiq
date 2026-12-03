@@ -157,3 +157,20 @@ replaced): `tests/unit/fortune-print-entry27.test.js` (E5-E7b) and `tests/e2e/fo
 - **A4 2-3 page default ("ฉบับย่อ"): not built in this round** (hours first, entry 27). It changes what the locked print checks
   read by default (print-report R2 "every heading on paper", fortune-print-photo P1 "every visible text on paper", share-print S5),
   so it needs a reviewed re-lock of three e2e kits plus their e2e runs; estimate in the round report.
+
+## 2026-12-03: reviewer verdicts A-C on 2680633d (D on hold)
+
+Locked first: phase `fortune-print` relock3 (`~/LENSIQ-field/evals/fortune-print/relock3/`, NOTE.txt).
+
+- **A, colour K2 tarot.** The tarot wording is seeded by the Thai month as well as by Math.random, so seed 7 gave an advice icon
+  in November and none in December. The test keeps TAROT_SEED = 7 and runs the tarot page at a fixed clock
+  (2026-11-24T08:00+07:00, `new Date()` / `Date.now()` shifted by a constant); every K check is unchanged and unconditional.
+- **B, face reading share.** `tests/e2e/faceread-share.e2e.mjs` now checks the shared dialog (it replaced the page's own card):
+  S1-S4 as before plus S5 (crisis state: no share or print control; share() / print() refuse). Two visible changes follow:
+  sharing takes one more tap and the photo choice is no longer remembered.
+- **C, sign range on paper.** With "include" off the ZH paper printed "水象 · 大约日期 –": the sign's fixed date range
+  ("7月15日 – 8月15日") was cut because its day equals the birth day. `scrubText()` now keeps a date range with no year whole
+  (TH / EN / ZH; –, —, -, ~, 至); the birth date itself still goes whole. Scripts: fortune-share.js v8, fortune-read.js v32,
+  fortune-notice.js v9.
+- **D, entry27 Q5 relock: on hold** (owner, through the coordinator). `fortune-print-entry27.e2e.mjs` stays as locked in relock2
+  and stays red on 2 checks.
