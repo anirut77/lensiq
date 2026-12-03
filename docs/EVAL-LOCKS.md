@@ -348,6 +348,19 @@ decision. Relock 9 accepts "no section" only on a page with no overall rule (ast
 everywhere else. The same relock makes the live-pack draft check use synthetic register copies (never vacuous) and adds: a rule with no text
 never ranks as live. Relock 10 locks the register with the reviewer's 11 wording fixes (REGISTER-REVIEW-1.md); every entry stays draft.
 
+`faceread-90` relock3 (2026-12-03, branch `rr-diagnose`, base main f83c41c7), test defect, product unchanged:
+`tests/e2e/report-refresh.e2e.mjs` (field: ~/LENSIQ-field/evals/faceread-90/relock3/, NOTE.txt). relock2 detected the "tell it
+another way" re-render, and "the earlier reading is gone", by the first 50 chars of the first paragraph, and after the nickname change
+required "Nok" in the TH reading. Both depend on the month-keyed wording seed (faceread.js:1206, fortune-ai.js:1295 periodKey "m"): the
+face opener has 2 options, so in 2026-12 TH / EN press 0 and 1 open alike (CI red on every branch from 2026-12-01), and the TH name is
+drawn per slot with p 0.55, so in 9 of the months 2027-01..10 TH never says "Nok". relock3: re-render = mutation + not busy + full
+paragraph list changed; every paragraph of the earlier reading that is no longer on screen (at least one) must be gone from the dialog
+(superset of relock2's check), also after the nickname change (added); the dialog holds "Nok" exactly when the screen does. The must-fix
+check (dialog holds the reading on screen, one button, source "local") is unchanged. Evidence: passes TH / EN / ZH today and with the
+browser date forced to the 15th of each month 2026-11..2027-10 (36 / 36); on the pre-fix product (de13c27f, parent of the fix ff176a9a)
+it fails TH / EN / ZH today and in every one of those months (39 / 39 fail; in 4 EN months the new "earlier reading gone" check is the
+one that catches it).
+
 ### Incident 2026-11-14 to 2026-11-18: 80 field copies overwritten in place across 17 phases (recorded 2026-11-21, owner decision 208 ก; entered by the owner's assistant on the owner's instruction, per Entry 2 of OWNER-INBOX-2026-11-21)
 
 late entry 2026-11-21 (owner): examlab-90 re-locks of 2026-11-18T16:31-16:33Z overwrote 5 field copies in place, before the relockN/ rule (7cb2630b, e6c08d8b, 2e5dcbf7, d533420c, b7de7edd); original bytes restored from git 4aac0db4, 117af2ac, c23b5c29; field: ~/LENSIQ-field/evals/examlab-90/restored-4aac0db4/exam-states.e2e.mjs, ~/LENSIQ-field/evals/examlab-90/restored-4aac0db4/exam-pages-webkit.e2e.mjs, ~/LENSIQ-field/evals/examlab-90/restored-4aac0db4/exam-widths.e2e.mjs, ~/LENSIQ-field/evals/examlab-90/restored-117af2ac/exam-states.e2e.mjs, ~/LENSIQ-field/evals/examlab-90/restored-c23b5c29/exam-pages-webkit.e2e.mjs
