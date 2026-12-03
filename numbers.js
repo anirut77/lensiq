@@ -656,6 +656,7 @@
   function toast(msg) { const t = $("#nmToast"); t.textContent = msg; t.classList.add("show"); clearTimeout(toast.h); toast.h = setTimeout(() => t.classList.remove("show"), 2200); }
   function reset() {
     hideResults();
+    if (F && F.clearSharedTick) F.clearSharedTick(); // kiosk / booth: an unused consent tick does not carry over to the next person (entry 54)
     if (cardUrl) { URL.revokeObjectURL(cardUrl); cardUrl = null; }
     ["#nmPhone", "#nmPlate", "#nmHouse", "#nmAcct", "#nmName"].forEach(s => { $(s).value = ""; });
     document.querySelectorAll(".nm-cmp-in").forEach(i => { i.value = ""; });
@@ -691,6 +692,7 @@
   }
   ["pointerdown", "keydown", "wheel", "touchstart"].forEach(ev => document.addEventListener(ev, () => { if (document.body.classList.contains("nm-kiosk")) touch(); }, { passive: true }));
   function setKiosk(on) {
+    if (F && F.clearSharedTick) F.clearSharedTick(); // one tick = one reading: an unused tick does not carry over (entry 54)
     document.body.classList.toggle("nm-kiosk", on);
     $("#nmKiosk").setAttribute("aria-pressed", on ? "true" : "false");
     $("#nmKioskExit").hidden = !on;

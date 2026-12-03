@@ -2173,8 +2173,7 @@
   /* ความยาวรวมทั้งคำทำนาย (รวมส่วน "อ่านเพิ่มเติม") ไม่เกิน FULL_MAX ตัวอักษร
      ตัดจากหัวข้อที่สำคัญน้อยก่อน: ย่อหัวข้อรองให้เหลือย่อหน้าเดียว → ตัดหัวข้อรองทั้งหัวข้อ → ย่อภาพรวม/คำแนะนำ/หัวข้อที่ถาม
      หัวข้อที่ถามเก็บย่อหน้าสุดท้าย (ข้อแนะนำที่ลงมือได้) ไว้เสมอ */
-  const FULL_MAX = 3000;
-  const TRIM_ORDER = ["social", "timing", "brief", "personality", "work", "money", "love"];
+  const FULL_MAX = 3000; const TRIM_ORDER = ["social", "timing", "brief", "personality", "work", "money", "love"];
   /* ---------- รอบ 11: ประโยคเกือบซ้ำข้ามหัวข้อ (near-duplicate, ความคล้าย > 0.65) — TH/ZH/EN ----------
      ความคล้าย = Dice ของชุดคำเนื้อหา (อังกฤษ: คำที่ไม่ใช่คำเชื่อม; ไทย: คำจากตัวตัดคำ; จีน: คู่อักษร)
      จึงไม่นับประโยคโครงเดียวกันที่เนื้อความต่างกัน ("In palmistry the head line…" / "…the heart line…") ว่าซ้ำ */
@@ -4143,11 +4142,11 @@
      "<xx>-kiosk", ?kiosk or ?booth in the address, or window.LENSIQ_SHARED_DEVICE = true) the consent is asked again for every
      reading and after every page load: a tick lives in this page's memory only, is never written to the device, and is used
      up by the next reading (interpret), which also unticks the boxes. A consent remembered on the device earlier is ignored
-     there. Personal devices keep the per-device consent as before. The AI switch itself is unchanged (no LENSIQ_API_BASE =
-     no consent box, nothing sent). Locked: tests/unit/ai-consent-246.test.js. */
+     there. Personal devices keep the per-device consent. AI switch unchanged (no LENSIQ_API_BASE = no box, nothing sent). Locked: ai-consent-246.test.js. */
   const sharedDevice = () => { try { return root.LENSIQ_SHARED_DEVICE === true || /[?&](?:kiosk|booth)(?:[=&#]|$)/.test(String((root.location && root.location.search) || "")) || /(?:^|\s)[a-z]{2}-kiosk(?:\s|$)/.test(String((root.document && root.document.body && root.document.body.className) || "")); } catch (e) { return true; } }; // unknown = shared (stricter)
   // shared device: this page's one-reading tick, the boxes to untick once it is used, and taking the tick (true once per tick)
   let sharedTick = false, consentBoxes = []; const takeSharedTick = () => { const t = sharedTick; sharedTick = false; if (t) consentBoxes.forEach(cb => { cb.checked = false; }); return t; };
+  function clearSharedTick() { if (sharedDevice()) { sharedTick = false; consentBoxes.forEach(cb => { cb.checked = false; }); } } // entry 54: unused tick gone for the next person
   function hasConsent() { if (sharedDevice()) return sharedTick; try { return root.localStorage && root.localStorage.getItem(CONSENT_KEY) === "1"; } catch (e) { return false; } }
   function setConsent(v) { if (sharedDevice()) { sharedTick = !!v; return; } /* never stored on a shared device */ try { if (root.localStorage) root.localStorage.setItem(CONSENT_KEY, v ? "1" : "0"); } catch (e) { /* โหมดส่วนตัว */ } }
   const SHARED_NOTE = { th: "เครื่องนี้ใช้ร่วมกัน: ความยินยอมใช้ได้กับคำทำนายครั้งนี้ครั้งเดียว และไม่บันทึกไว้ในเครื่อง คำทำนายครั้งต่อไปจะถามใหม่", en: "Shared device: this consent covers this reading only and is not saved on the device. You will be asked again for the next reading.", zh: "共用设备：此同意仅适用于本次解读，不会保存在设备上。下次解读会再次询问。" };
@@ -4461,7 +4460,7 @@
       active: doc => !!(CR && CR.active && CR.active(doc)), allow: (kind, doc) => (CR && CR.allow ? CR.allow(kind, doc) : !(CR && CR.active && CR.active(doc))) },
     straight: Object.assign({}, FS, { isSafe: isSafeStraight, hardLimit }),
     privacy: { jakoScript: s => { canon(s); return TC && TC.jakoScript ? TC.jakoScript(s) : true; }, withoutJaKo: jk }, compose, interpret, regenerate, status, renderSections: renderWithHooks, registerHooks, toHTML, consentControl, hasConsent, setConsent, sharedDevice,
-    rng, pick, shuffle, SECTION_TITLES, SECTION_IDS, CONSENT_TEXT, DOMAIN_NAMES, lint, lintSemantic, lintZh, lintEn, nearDupPairs, lintRepeats, leadEcho, PHRASE_BUDGET, FILLER_BUDGET,
+    clearSharedTick, rng, pick, shuffle, SECTION_TITLES, SECTION_IDS, CONSENT_TEXT, DOMAIN_NAMES, lint, lintSemantic, lintZh, lintEn, nearDupPairs, lintRepeats, leadEcho, PHRASE_BUDGET, FILLER_BUDGET,
     grammar: { roleOf, grammarIssues, tautology, polesOf, proseLabel, asNoun, RULES: GRAMMAR_RULES.map(x => x[0]) },
     en: { load: enLoad, item: (domain, it) => { enLoad(); return enItem(domain, it); }, data: () => enLoad(), TITLES: EN_TITLES, REMEDY: REMEDY_EN, REMINDER: REMINDER_EN, OPENERS: EN_OPENERS, sentences: enSentences, labelEcho: enLabelEcho, keyLines: enKeyLines },
     zh: { load: zhLoad, keys: zhKeys, item: (domain, it) => { zhLoad(); return zhItem(domain, it); }, data: () => zhLoad(), TITLES: ZH_TITLES }, MAIN_LENGTH: { min: MAIN_MIN, target: MAIN_TARGET, max: MAIN_MAX, full: FULL_MAX },

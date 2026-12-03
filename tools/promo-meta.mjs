@@ -108,7 +108,7 @@ ${icon}
 </head>
 <body>
 <header class="nav" id="siteNav"></header>
-<script src="nav.js?v=42"></script>
+<script src="nav.js?v=43"></script>
 <script src="i18n/zh-notfound.js?v=1"></script>
 <main id="main" class="nf">
   <p class="nf-code">404</p>
@@ -120,7 +120,7 @@ ${icon}
     <a class="btn ghost" href="${base}help.html" data-i18n="nf.help">ช่วยเหลือ</a>
   </div>
 </main>
-<script src="lensiq-config.js?v=31"></script>
+<script src="lensiq-config.js?v=32"></script>
 </body>
 </html>
 `;
