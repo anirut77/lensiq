@@ -335,7 +335,7 @@ if (typeof window !== "undefined" && typeof document !== "undefined" && document
     FK.bindReading(rid, "astro", function (topic) { return AS.dailyFacts(sign, D, topic); }, { withTopics: true, topic: tp, period: "d" });
   }
   function reset() { $("#asResult").hidden = true; $("#asCardImg").hidden = true; $("#asForm").reset(); $("#asTime").disabled = false; $("#asLatLon").hidden = true; st.chart = null; }
-  $("#asAgain").addEventListener("click", function () { reset(); $("#asForm").scrollIntoView({ block: "start" }); });
+  $("#asAgain").addEventListener("click", function () { FK.dropTick(); reset(); $("#asForm").scrollIntoView({ block: "start" }); });
   $("#asPrint").addEventListener("click", function () { window.print(); });
   $("#asShare").addEventListener("click", function () {
     var C = st.chart; if (!C) return;

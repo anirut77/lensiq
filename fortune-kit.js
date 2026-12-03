@@ -290,14 +290,16 @@
     finally { btn.disabled = false; }
   };
 
+  /* one consent tick = one reading: an unused tick does not carry over to the next person (entry 54; no-op on a personal device) */
+  K.dropTick = function () { var FA = root.FortuneAI; if (FA && FA.clearSharedTick) FA.clearSharedTick(); };
+
   /* ---------- โหมดบูธ ---------- */
   /** o: { toggle, exit, idle (element ids), busy(), reset(), idleMs } */
   K.kiosk = function (o) {
     var idleT = null, idleTick = null, wasFs = false, ms = o.idleMs || 60000;
     var tg = document.getElementById(o.toggle), ex = document.getElementById(o.exit), idle = document.getElementById(o.idle);
     var on = function () { return document.body.classList.contains("fk-kiosk"); };
-    // one consent tick = one reading: an unused tick does not carry over to the next person (entry 54; no-op on a personal device)
-    function dropTick() { var FA = root.FortuneAI; if (FA && FA.clearSharedTick) FA.clearSharedTick(); }
+    var dropTick = K.dropTick;
     function touch() {
       clearTimeout(idleT); clearInterval(idleTick); idle.hidden = true;
       if (!on() || !o.busy()) return;

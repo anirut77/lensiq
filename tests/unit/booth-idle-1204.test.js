@@ -110,7 +110,9 @@ test("6 CONFIG-NOTES: open point closed, every covered page listed; one ?v= per 
   assert.doesNotMatch(doc, /Open point \(owner decision, not changed\)/, "open point closed");
   for (const w of ["palm", "faceread", "numbers", "fengshui", "tarot", "horoscope", "astro", "dream", "iching", "zodiac", "?booth", "?kiosk",
     "booth-idle-1204"]) assert.ok(doc.includes(w), "CONFIG-NOTES mentions " + w);
-  const old = { "palm.js": 34, "faceread.js": 27, "numbers.js": 12, "fengshui.js": 16, "tarot.js": 20, "horoscope.js": 27, "fortune-kit.js": 17 };
+  // floors: fortune-print holds palm 35, faceread 29, horoscope 28, fortune-kit 17, astro 13, zodiac 13, iching 17, dream 12: stay above them
+  const old = { "palm.js": 34, "faceread.js": 29, "numbers.js": 12, "fengshui.js": 16, "tarot.js": 20, "horoscope.js": 27, "fortune-kit.js": 18,
+    "astro.js": 13, "zodiac.js": 13, "iching.js": 17, "dream.js": 12 };
   const re = new RegExp("[\"'/ ](" + Object.keys(old).map(x => x.replace(/[./]/g, "\\$&")).join("|") + ")\\?v=(\\d+)", "g");
   const seen = {};
   for (const f of readdirSync(ROOT).filter(x => x.endsWith(".html") || x.endsWith(".js")))
@@ -120,4 +122,37 @@ test("6 CONFIG-NOTES: open point closed, every covered page listed; one ?v= per 
     assert.equal(vs.length, 1, name + " one version everywhere: " + vs);
     assert.ok(Number(vs[0]) > o, name + " above the old v" + o);
   }
+});
+
+test("7 faceread entered from the address does not open the camera by itself, same guard as palm", () => {
+  const src = read("faceread.js");
+  const k = src.indexOf("function setKiosk("); const sk = src.slice(k, src.indexOf("\n  }", k));
+  assert.match(sk, /if \(!camera\.active && !kioskFromUrl\) btnCam\.click\(\)/, "camera only on the button");
+  assert.match(src, /kioskFromUrl = true; setKiosk\(true\); kioskFromUrl = false;/);
+  assert.ok(src.indexOf("var kioskFromUrl") > -1 && src.indexOf("var kioskFromUrl") < k, "flag declared before setKiosk");
+});
+
+test("8 no other page changed here starts a camera or other action by itself from the address", () => {
+  for (const f of ["numbers.js", "fengshui.js", "tarot.js", "horoscope.js"]) {
+    const s = read(f), k = s.indexOf("function setKiosk("); const sk = s.slice(k, s.indexOf("\n  }", k));
+    assert.doesNotMatch(sk, /btnCam|camera\.|getUserMedia|\.click\(\)/, f + " setKiosk starts nothing");
+  }
+});
+
+test("9 fortune-kit pages: the again / back buttons drop the unused consent tick (K.dropTick), not only the idle timeout", () => {
+  assert.match(read("fortune-kit.js"), /K\.dropTick = dropTick|K\.dropTick = function/, "K.dropTick exported");
+  for (const [f, ids] of [["astro.js", ["asAgain"]], ["zodiac.js", ["zdAgain"]], ["iching.js", ["icAgain", "icBack"]], ["dream.js", ["drAgain"]]]) {
+    const s = read(f);
+    for (const id of ids) {
+      const i = s.indexOf('$("#' + id + '").addEventListener("click"'); assert.ok(i > 0, f + " " + id);
+      assert.match(s.slice(i, s.indexOf("\n", i)), /FK\.dropTick\(\)/, f + " " + id + " drops the tick");
+    }
+  }
+});
+
+test("10 CONFIG-NOTES lists palm AND faceread camera rule and the three known limits", () => {
+  const d = read("docs/CONFIG-NOTES.md");
+  assert.match(d, /palm and faceread[^.]*camera/i);
+  assert.match(d, /Known limits/);
+  for (const w of ["no reading on screen", "exit button", "bazi", "petread"]) assert.ok(d.includes(w), w);
 });

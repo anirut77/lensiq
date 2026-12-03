@@ -202,9 +202,11 @@ faceread, numbers and fengshui (fengshui also unticks its own `#fsConsent`). Tes
 in the address (same pattern as `sharedDevice()`: `[?&](kiosk|booth)` followed by `=`, `&`, `#` or the end) calls the page's own kiosk setter
 (`setKiosk(true)`, fortune-kit `set(true)`), exactly as the kiosk button does, so the existing idle timer (60 s, fengshui 90 s) and the reset
 (consent box unticked, unused tick dropped, reading cleared, back to the start) run. Pages covered: palm, faceread, numbers, fengshui, tarot,
-horoscope, and the fortune-kit pages astro, dream, iching, zodiac. Palm entered this way does not open the camera by itself (no permission
-prompt at page load; the person presses the camera button). A personal device (no `?booth` / `?kiosk`) is unchanged: no kiosk, no idle reset,
+horoscope, and the fortune-kit pages astro, dream, iching, zodiac. Palm and faceread entered this way do not open the camera by itself (no permission
+prompt, no live camera or auto capture at page load; the person presses the camera button, as before). A personal device (no `?booth` / `?kiosk`) is unchanged: no kiosk, no idle reset,
 the stored consent still applies. `LENSIQ_SHARED_DEVICE` is still per booth config and never site-wide. One tick is still one reading.
-The idle reset starts once a reading or entry is on screen (the existing rule of each page: palm / faceread / horoscope need a result, tarot
-a started reading). Not covered: fortune pages that have no kiosk button (bazi, compat, lek7, lifegraph, petread, report, taksa): there the tick
-is single-use under `?booth` but has no idle reset. Test: tests/unit/booth-idle-1204.test.js.
+Known limits (owner to decide, code unchanged): (1) an unused tick with no reading on screen is never cleared by the idle timer: touch() returns early
+unless a result is showing (palm, faceread, horoscope, tarot, astro, zodiac need a result or started reading; only fengshui always runs the timer; dream
+also counts typed text); (2) the kiosk exit button turns the idle reset off until the page is reloaded, even while ?booth stays in the address (the tick
+stays single-use); (3) pages with FortuneAI but no kiosk button (bazi, compat, lek7, lifegraph, petread, report, taksa) have no idle reset: under
+?booth the tick is single-use only. fortune-kit again / back buttons drop the unused tick like the idle reset does. Test: tests/unit/booth-idle-1204.test.js.

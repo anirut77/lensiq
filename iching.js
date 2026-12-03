@@ -253,7 +253,7 @@ if (typeof window !== "undefined" && typeof document !== "undefined" && document
   }
   $("#icToss").addEventListener("click", function () { if (st.values.length >= 6 && st.cast == null) showResult(IC.cast(st.values)); else tossOnce(); });
   $("#icAuto").addEventListener("click", async function () { while (st.values.length < 6) await tossOnce(); });
-  $("#icBack").addEventListener("click", reset);
+  $("#icBack").addEventListener("click", function () { FK.dropTick(); reset(); });
 
   function hexCard(n, bits, changing, role) {
     var h = KB.HEX[n], lo = IC.hexFromBits(bits);
@@ -293,7 +293,7 @@ if (typeof window !== "undefined" && typeof document !== "undefined" && document
     if (document.body.classList.contains("fk-kiosk")) $("#icQuestion").value = "";
     document.querySelectorAll(".ic-coin").forEach(function (el) { el.classList.remove("heads", "tails"); el.querySelector(".ic-coin-v").textContent = ""; });
   }
-  $("#icAgain").addEventListener("click", function () { reset(); $("#icSetup").scrollIntoView({ block: "start" }); });
+  $("#icAgain").addEventListener("click", function () { FK.dropTick(); reset(); $("#icSetup").scrollIntoView({ block: "start" }); });
   $("#icPrint").addEventListener("click", function () { window.print(); });
 
   function card(c, lines, kind) {

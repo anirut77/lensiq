@@ -325,7 +325,7 @@ if (typeof window !== "undefined" && typeof document !== "undefined" && document
     $("#zdResTitle").focus(); kiosk.touch();
   }
   function resetYear() { $("#zdResult").hidden = true; $("#zdCardImg").hidden = true; $("#zdForm").reset(); st.res = null; st.msg = null; showMsg(); }
-  $("#zdAgain").addEventListener("click", function () { resetYear(); $("#zdForm").scrollIntoView({ block: "start" }); });
+  $("#zdAgain").addEventListener("click", function () { FK.dropTick(); resetYear(); $("#zdForm").scrollIntoView({ block: "start" }); });
   $("#zdPrint").addEventListener("click", function () { window.print(); });
   function emojiArt(emos) {
     return function (c, x, y, w, h) {
