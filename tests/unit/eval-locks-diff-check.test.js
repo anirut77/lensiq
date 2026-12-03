@@ -124,3 +124,19 @@ test("CLI: exit 0 on a clean append, exit 1 with the problems on an edit; --base
   const none = gitRepo({ "p1.sha256": BASE }, { "p1.sha256": BASE });
   try { assert.equal(cli(none).status, 1); assert.equal(cli(none, "--base", "nope-not-a-ref").status, 1); } finally { none.done(); }
 });
+
+test("(2) history imported by a re-applied branch: blocks whose '# locked' header is itself added and stamped before the relockN/ rule (2026-11-20) are not re-judged", () => {
+  // fortune-print shape: print-report.sha256 is new on the branch and carries the 2026-11-16/17 in-place re-locks
+  const hist = "# locked 2026-11-16T17:11:04Z (tools/eval-guard.mjs lock, 1 file)\n" + `${A}  kit.mjs\n` +
+    "# locked 2026-11-16T23:19:54Z (tools/eval-guard.mjs lock, 1 file)\n" + `${B}  kit.mjs\n`;
+  assert.deepEqual(run({}, { "pr.sha256": hist }), []);
+  // the same shape stamped after the rule is judged
+  assert.equal(run({}, { "pr.sha256": hist.replace("2026-11-16T23:19:54Z", "2026-11-20T00:00:00Z") }).length, 1);
+  // a line added under an OLD header that is already in the base is judged (no new header, no history excuse)
+  const base = "# locked 2026-11-16T17:11:04Z (tools/eval-guard.mjs lock, 1 file)\n" + `${A}  kit.mjs\n`;
+  assert.equal(run({ "pr.sha256": base }, { "pr.sha256": base + `${B}  kit.mjs\n` }).length, 1);
+  // an added line before any header is judged
+  assert.equal(run({}, { "pr.sha256": `${A}  kit.mjs\n${B}  kit.mjs\n` }).length, 1);
+  // rules (3) and (4) apply whatever the stamp
+  assert.equal(run({}, { "pr.sha256": "# locked 2026-11-16T17:11:04Z\n" + `${A}  tools/k.mjs  # Repo file (field: ~/LENSIQ-field/evals/pr/kit.mjs)\n` }).length, 1);
+});
