@@ -126,6 +126,7 @@
     "fortune.common.luckTips": "开运小贴士 & 幸运色",
     "fortune.common.nextPerson": "下一位",
     "fortune.common.print": "打印",
+    "fortune.common.printFull": "打印完整版",
     "fortune.common.readingDetail": "详细解读",
     "fortune.common.regen": "换个方式说说",
     "fortune.common.share": "分享结果卡片",

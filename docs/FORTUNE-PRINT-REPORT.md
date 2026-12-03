@@ -202,10 +202,26 @@ tree 74408b50 all 42 Q5 include-OFF checks fail on a birth-date piece (TH era wo
 Finding (not changed, equal): relock2's "ที่ 15" check runs on text with Thai vowel / tone marks removed, where "ที่" is "ท",
 so it can never match; the TH pre-fix leak is caught by the era-word check.
 
-## A4 short print ("ฉบับย่อ", entry 39 item 3): not built
+## A4 short print ("ฉบับย่อ", entry 39 item 3): Design A (Fable review of 5a4d3e44), no relock
 
-Stopped before building. The default A4 print would no longer hold every heading / visible text, so print-report R2,
-fortune-print-photo P1 and share-print S5 can only stay equal on the "full version" option; on the default path the check
-necessarily shrinks to the short set. That is a product decision on what the short paper must hold, not something a test
-relock can prove "not looser". Needs the owner's list of what the short A4 must contain (and the reviewer's agreement that R2 /
-P1 / S5 on the full option plus new short-A4 checks is acceptable) before the tests are written.
+First round (5a4d3e44) stopped before building: making the short version the default print would have changed what the locked
+R2 / P1 / S5 / entry27 checks read. Design A avoids that:
+
+- The page's print button (`[data-lq-sp="print"]`, `#hsPrint` / `#plPrint` / `#frPrint`) still prints the FULL report, as before; its
+  label now says so: "พิมพ์ฉบับเต็ม" / "Print full report" / "打印完整版" (i18n key `fortune.common.printFull`).
+- A new, visually primary control `[data-lq-sp="print-short"]` ("พิมพ์ฉบับย่อ (A4 2-3 หน้า)" / "Print short version (A4, 2-3 pages)" /
+  "打印简版（A4，2-3 页）"), on horoscope, palm and face reading only (page map `shortPrint`), sits right before it.
+  It prints `LQPrint.shortA4(model)`: the figure (photo OFF by default), the summary, the main reading (first paragraph of up to five
+  groups, cut at a sentence end), the 3-step plan with its colour / icon advice, the belief notice (the disclaimer line, also in every
+  page footer) and the line "ฉบับย่อ · ฉบับเต็มมีครบทุกหัวข้อ เลือกพิมพ์ได้จากหน้าผลลัพธ์". Every sentence is the reading's own.
+- Same privacy, footer and crisis rules as the full report: "include" OFF by default, no web address, brand + date on every page; in
+  the crisis / calm state the control is hidden (the generic `[data-lq-sp]` rule), removed by sync(), and both `LQShare.print({ short:
+  true })` and `LQPrint.print({ short: true })` refuse.
+- Ctrl+P / the browser's print menu prints what it printed before: the full report (beforeprint builds the default report).
+- Tests written first: `tests/unit/fortune-print-short.test.js` A1-A4 and `tests/e2e/fortune-print-short.e2e.mjs` H1-H8 (horoscope /
+  palm / face reading × TH / EN / ZH: <= 3 A4 pages; summary, main reading, plan, belief notice, full-version line; Q5-style
+  privacy; no address, brand + date; neutral figure; zero requests; no control text, labelled swatches; full still longer; crisis
+  hides and refuses). Pre-build: 27 of 36 failed (H8 passes trivially when the control does not exist); after: 36 / 36.
+- Locked sets untouched (R2, P1, S5, entry27 relock4 bytes unchanged). The layout / compact-bar e2e sets were run before and after.
+- `tests/e2e/shard-weights.json`: fortune-print-short 74 s, LOCAL measurement (refresh from CI).
+- Samples: `node tools/print-samples.mjs <dir> --fortune` now also writes 7-9 `*-A4-short-TH.pdf`.

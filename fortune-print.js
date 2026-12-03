@@ -450,9 +450,12 @@
      disclaimer line, plus one line saying the full report prints on A4). Nothing is written for it: every sentence is the
      reading's own, cut at a sentence end. LQPrint.print({ size: "80mm", full: true }) still prints the whole reading. Pure. */
   const RW = {
-    th: { summary: "สรุป", key: "จุดสำคัญ 3 ข้อ", plan: "แนวทาง", more: "ฉบับย่อ · ฉบับเต็มพิมพ์ได้บนกระดาษ A4" },
-    en: { summary: "Summary", key: "3 key points", plan: "What to do", more: "Short version · the full report prints on A4 paper" },
-    zh: { summary: "摘要", key: "三个要点", plan: "建议", more: "简版 · 完整报告可用 A4 纸打印" },
+    th: { summary: "สรุป", key: "จุดสำคัญ 3 ข้อ", plan: "แนวทาง", more: "ฉบับย่อ · ฉบับเต็มพิมพ์ได้บนกระดาษ A4",
+      main: "คำทำนายหลัก", note: "หมายเหตุ", moreA4: "ฉบับย่อ · ฉบับเต็มมีครบทุกหัวข้อ เลือกพิมพ์ได้จากหน้าผลลัพธ์" },
+    en: { summary: "Summary", key: "3 key points", plan: "What to do", more: "Short version · the full report prints on A4 paper",
+      main: "Main reading", note: "Please note", moreA4: "Short version · the full report, with every section, prints from the result page" },
+    zh: { summary: "摘要", key: "三个要点", plan: "建议", more: "简版 · 完整报告可用 A4 纸打印",
+      main: "主要解读", note: "说明", moreA4: "简版 · 含全部内容的完整报告可在结果页打印" },
   };
   const PLAN_RE = /แผน|แนวทาง|ควรทำ|สิ่งที่ทำได้|คำแนะนำ|เสริมดวง|\bplan\b|what to do|advice|guidance|next step|建议|计划|行动|宜/i;
   const CAUTION_RE = /ระวัง|mindful|careful|留意|注意/i;
@@ -514,7 +517,50 @@
     return Object.assign({}, model, { sections: out, short: true });
   }
 
-  const api = { W, RW, PAGE_NO, SIZES, FONT, ICON_PATH, LEGEND, LW, legendOf, render, pageCSS, langOf, scrubText, mergeHeads, receipt, CSS_FILE: "fortune-print.css" };
+  /* ---------- the A4 short version ("ฉบับย่อ", owner channel entry 39 item 3; Design A) ----------
+     2-3 A4 pages: the figure (face / palm marks, photo OFF by default as everywhere), the summary, the main reading (the first
+     paragraph of up to five groups, cut at a sentence end), the 3-step plan with its colour / icon advice, the belief notice (the
+     disclaimer line, also in every page footer) and a line saying the full version has every section. Every sentence is the
+     reading's own. Printed by the new control [data-lq-sp="print-short"]; the print button keeps printing the full report. Pure. */
+  const LIMIT_A4 = { th: { sum: 600, main: 380, plan: 220 }, en: { sum: 700, main: 440, plan: 260 }, zh: { sum: 220, main: 140, plan: 90 } };
+  /** @param {any} model @returns {any} the short A4 model (same shape; render() prints it) */
+  function shortA4(model) {
+    model = model || {};
+    if (model.crisis) return { crisis: true };
+    const lang = langOf(model.lang), w = RW[lang], lim = LIMIT_A4[lang];
+    const secs = (model.sections || []).filter(s => s && (s.blocks || []).length);
+    const out = [];
+    for (const s of secs) { const f = s.blocks.find(b => b.t === "photofig"); if (f) { out.push({ level: 2, heading: "", blocks: [f] }); break; } }
+    const plain = secs.filter(s => !CAUTION_RE.test(s.heading || "") && firstText(s.blocks, "plain"));
+    const planSec = secs.find(s => PLAN_RE.test(s.heading || "") && !CAUTION_RE.test(s.heading || ""));
+    let rest = plain.filter(s => s !== planSec);
+    const named = rest.findIndex(s => SUM_RE.test(s.heading || ""));
+    if (named > 0) rest = rest.slice(named);
+    const sum = rest[0];
+    if (sum) out.push({ level: 2, heading: sum.heading || w.summary, blocks: [{ t: "p", text: lead(firstText(sum.blocks, "plain"), lim.sum, lang) }] });
+    const seen = new Set([normH(sum && sum.heading)]);
+    const main = [];
+    for (const s of rest.slice(1)) {
+      if (main.length >= 5) break;
+      const h = normH(s.heading); if (!h || seen.has(h)) continue;
+      seen.add(h);
+      main.push({ level: 3, heading: s.heading, blocks: [{ t: "p", text: lead(firstText(s.blocks, "plain"), lim.main, lang) }] });
+    }
+    if (main.length) out.push({ level: 2, heading: w.main, blocks: [] }, ...main);
+    if (planSec) {
+      const blocks = [];
+      const l = planSec.blocks.find(b => b.t === "list");
+      if (l) blocks.push({ t: "list", ordered: l.ordered, items: (l.items || []).slice(0, 3).map(it => Object.assign({}, it, { text: lead(it.text, lim.plan, lang) })) });
+      else { const t = firstText(planSec.blocks, "plain"); if (t) blocks.push({ t: "p", text: lead(t, lim.plan, lang) }); }
+      const adv = planSec.blocks.find(b => b.t === "advice"); if (adv) blocks.push(adv);
+      if (blocks.length) out.push({ level: 2, heading: planSec.heading || w.plan, blocks });
+    }
+    const line = SHARE_WORDS(lang).line;
+    out.push({ level: 2, heading: w.note, blocks: (line ? [{ t: "p", text: line }] : []).concat([{ t: "p", text: w.moreA4 }]) });
+    return Object.assign({}, model, { sections: out, short: true });
+  }
+
+  const api = { W, RW, PAGE_NO, SIZES, FONT, ICON_PATH, LEGEND, LW, legendOf, render, pageCSS, langOf, scrubText, mergeHeads, receipt, shortA4, CSS_FILE: "fortune-print.css" };
 
   /* ================================ browser ================================ */
   if (typeof document === "undefined" || (NODE && !root.document)) {
@@ -830,8 +876,9 @@
     const photoOn = o.photo != null ? !!o.photo : SP.photoChecked ? SP.photoChecked(r) : false;
     const fig = typeof prov === "function" ? () => { try { return prov({ photo: photoOn, width: size === "80mm" ? 900 : 1800, size }); } catch (e) { return null; } } : null;
     const model = fromDom(src, { lang: SP.lang(), page: SP.page, photo: P.photo || "", include, personal: SP.personal ? SP.personal() : null, link: SP.link ? SP.link() : "", figure: fig });
-    // 80 mm roll: the short receipt unless the whole reading is asked for ({ full: true })
-    return mount(size === "80mm" && !o.full ? receipt(model) : model, { size, paid: false });
+    // 80 mm roll: the short receipt unless the whole reading is asked for ({ full: true }); A4 short version: { short: true }
+    const m = size === "80mm" && !o.full ? receipt(model) : model;
+    return mount(o.short && m === model ? shortA4(model) : m, { size, paid: false });
   };
   api.print = function (o) {
     o = o || {};

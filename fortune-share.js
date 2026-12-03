@@ -41,17 +41,20 @@
       native: "แชร์ผ่านแอปในเครื่อง", line: "ส่งทาง LINE", facebook: "แชร์ลิงก์ทาง Facebook", save: "บันทึกรูปการ์ด", close: "ปิด",
       note: "การ์ดสร้างในเครื่องนี้ ไม่อัปโหลดไปที่ใด LINE ได้ข้อความกับลิงก์ Facebook ได้เฉพาะลิงก์หน้าเว็บ",
       saved: "บันทึกรูปการ์ดแล้ว", fail: "สร้างการ์ดไม่สำเร็จ", refused: "ตอนนี้ปิดการแชร์และการพิมพ์ไว้ก่อน", born: "เกิด", preview: "ตัวอย่างการ์ดผลลัพธ์",
-      printed: "พิมพ์เมื่อ", made: "สร้างจาก", include: "ใส่ชื่อและข้อมูลที่กรอกในหน้าที่พิมพ์", photoPrint: "ใส่รูปถ่ายในรายงาน" },
+      printed: "พิมพ์เมื่อ", made: "สร้างจาก", include: "ใส่ชื่อและข้อมูลที่กรอกในหน้าที่พิมพ์", photoPrint: "ใส่รูปถ่ายในรายงาน",
+      "print-short": "พิมพ์ฉบับย่อ (A4 2-3 หน้า)", printFull: "พิมพ์ฉบับเต็ม" },
     en: { share: "Share result card", print: "Print", title: "Share result card", photo: "Include my photo on the card", birth: "Include birth date, age and name",
       native: "Share with apps", line: "Send on LINE", facebook: "Share link on Facebook", save: "Save card image", close: "Close",
       note: "The card is made on this device and uploaded nowhere. LINE gets the text and link; Facebook gets the page link only.",
       saved: "Card image saved", fail: "Could not make the card", refused: "Sharing and printing are off for now", born: "Born", preview: "Result card preview",
-      printed: "Printed", made: "Made with", include: "Include my name and what I entered when printing", photoPrint: "Include my photo in the report" },
+      printed: "Printed", made: "Made with", include: "Include my name and what I entered when printing", photoPrint: "Include my photo in the report",
+      "print-short": "Print short version (A4, 2-3 pages)", printFull: "Print full report" },
     zh: { share: "分享结果卡片", print: "打印", title: "分享结果卡片", photo: "在卡片上放我的照片", birth: "在卡片上放出生日期、年龄和名字",
       native: "用手机应用分享", line: "通过 LINE 发送", facebook: "在 Facebook 分享链接", save: "保存卡片图片", close: "关闭",
       note: "卡片在本机生成，不上传到任何地方。LINE 只收到文字和链接，Facebook 只收到网页链接。",
       saved: "卡片图片已保存", fail: "卡片生成失败", refused: "目前已暂停分享和打印", born: "出生", preview: "结果卡片预览",
-      printed: "打印于", made: "生成自", include: "打印时包含我的姓名和填写的资料", photoPrint: "在报告中放入我的照片" },
+      printed: "打印于", made: "生成自", include: "打印时包含我的姓名和填写的资料", photoPrint: "在报告中放入我的照片",
+      "print-short": "打印简版（A4，2-3 页）", printFull: "打印完整版" },
   };
   const N3 = (th, en, zh) => ({ th, en, zh });
   /* page → its result(s). root: the result (its visibility = the result is on screen; it is what is printed); share / print:
@@ -62,11 +65,11 @@
     fortune: { name: N3("ศาสตร์ดูดวง", "Fortune Readings", "占卜"), results: [{ root: ".ft-hero", printRoot: "main.ft",
       blurb: N3("รวมศาสตร์ดูดวงไทย จีน และตะวันตกไว้ในที่เดียว เลือกศาสตร์ที่ตรงกับเรื่องที่อยากรู้ได้เลย",
         "Thai, Chinese and Western fortune traditions in one place. Pick the one that fits what you want to know.", "泰式、中式和西洋命理汇集一处，选一个适合你想了解的问题。") }] },
-    faceread: { name: N3("อ่านโหงวเฮ้ง", "Face Reading", "面相解读"), photo: "#frResCanvas", personal: true,
+    faceread: { name: N3("อ่านโหงวเฮ้ง", "Face Reading", "面相解读"), photo: "#frResCanvas", personal: true, shortPrint: true,
       results: [{ root: "#frResult", share: "#frShare", printBtn: "#frPrint" }] },
-    palm: { name: N3("ดูลายมือ", "Palm Reading", "看手相"), photo: "#plResCanvas", personal: true,
+    palm: { name: N3("ดูลายมือ", "Palm Reading", "看手相"), photo: "#plResCanvas", personal: true, shortPrint: true,
       artOpt: N3("ใส่ภาพลายเส้นมือของฉันในการ์ด", "Include my palm line drawing on the card", "在卡片上放我的掌纹线图"), results: [{ root: "#plResult", share: "#plShare", printBtn: "#plPrint" }] },
-    horoscope: { name: N3("ดวงวันเดือนปีเกิด", "Birth-date Horoscope", "生辰八字与泰国占星"), personal: true,
+    horoscope: { name: N3("ดวงวันเดือนปีเกิด", "Birth-date Horoscope", "生辰八字与泰国占星"), personal: true, shortPrint: true,
       results: [{ root: "#hsResult", share: "#hsShare", printBtn: "#hsPrint" }] },
     tarot: { name: N3("ไพ่ทาโรต์ & เซียมซี", "Tarot & Siam Si", "塔罗牌 & 求签"),
       results: [{ root: "#trResult", share: "#trShare" }, { root: "#ssResult", share: "#ssShare", gist: "#ssVerse" },
@@ -272,7 +275,7 @@
 
   /* ---------- buttons ---------- */
   function mkBtn(kind) {
-    const b = doc.createElement("button"); b.type = "button"; b.className = kind === "share" ? "btn primary big" : "btn ghost big";
+    const b = doc.createElement("button"); b.type = "button"; b.className = kind === "share" || kind === "print-short" ? "btn primary big" : "btn ghost big";
     b.setAttribute("data-lq-sp", kind); b.setAttribute("data-lq-sp-own", ""); b.textContent = T(kind); return b;
   }
   function wire() {
@@ -284,7 +287,12 @@
       const s = r.share ? q(r.share) : null, p = r.printBtn ? q(r.printBtn) : null;
       for (const [e, k] of [[s, "share"], [p, "print"]]) if (e) { e.setAttribute("data-lq-sp", k); e.setAttribute("data-lq-sp-for", r.root); }
       if (r.root === "#rpOut" && !p) continue; // report.js draws its print button with each report
-      if ((s && p) || doc.querySelector('[data-lq-sp-own][data-lq-sp-for="' + r.root + '"]')) continue;
+      // A4 short version (entry 39 item 3, Design A): a second, visually primary print control right before the print button,
+      // which keeps printing the full report (horoscope / palm / faceread)
+      if (P.shortPrint && p && !doc.querySelector('[data-lq-sp="print-short"][data-lq-sp-for="' + r.root + '"]')) {
+        const b = mkBtn("print-short"); b.setAttribute("data-lq-sp-for", r.root); p.before(b);
+      }
+      if ((s && p) || doc.querySelector('[data-lq-sp-own][data-lq-sp-for="' + r.root + '"]:not([data-lq-sp="print-short"])')) continue;
       const add = kind => { const b = mkBtn(kind); b.setAttribute("data-lq-sp-for", r.root); return b; };
       if (s) s.after(add("print"));
       else if (p) p.before(add("share"));
@@ -580,7 +588,7 @@
     const r = resultFor(o.button || null);
     if (!r) return false;
     const go = LP => {
-      if (!allowed(doc) || !LP.build({ button: o.button || null, size: o.size, include: o.include })) return false;
+      if (!allowed(doc) || !LP.build({ button: o.button || null, size: o.size, include: o.include, short: o.short })) return false;
       try { root.print(); } catch (e) { /* no print dialog */ }
       return true;
     };
@@ -606,6 +614,7 @@
     e.preventDefault();
     const k = b.getAttribute("data-lq-sp");
     if (k === "share") api.share({ button: b }); else if (k === "print") api.print({ button: b });
+    else if (k === "print-short") api.print({ button: b, short: true });
   });
   // fetched by the loader only after the page was used or a reading was rendered, so the card code may follow right away
   let tick = 0, used = !!root.LQShareLoader;

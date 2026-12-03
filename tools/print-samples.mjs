@@ -58,13 +58,15 @@ const READ = {
     await p.waitFor(`!document.getElementById("frResult").hidden && ` + sections(3), 20000);
   },
 };
-const PAPER = { A4: { paperWidth: 8.27, paperHeight: 11.69 }, A5: { paperWidth: 5.83, paperHeight: 8.27 }, "80mm": { paperWidth: 3.15, paperHeight: 11.69 } };
+const PAPER = { A4: { paperWidth: 8.27, paperHeight: 11.69 }, A4short: { paperWidth: 8.27, paperHeight: 11.69 }, A5: { paperWidth: 5.83, paperHeight: 8.27 }, "80mm": { paperWidth: 3.15, paperHeight: 11.69 } };
 // --colour (owner decision 82 ก): the two revised colour samples only
 // --photo (owner order 2026-11-17): the annotated photo, synthetic camera only (no image of a person): photo on / off, and 80 mm
 const PHOTO_JOBS = [["faceread", "A4", "6-faceread-A4-TH-photo-on.pdf", true], ["faceread", "A4", "7-faceread-A4-TH-photo-off.pdf", false],
   ["palm", "A4", "8-palm-A4-TH-photo-on.pdf", true], ["palm", "A4", "9-palm-A4-TH-photo-off.pdf", false], ["faceread", "80mm", "10-faceread-80mm-receipt-TH.pdf", true]];
 const FORTUNE_JOBS = [["horoscope", "A4", "1-horoscope-A4-TH.pdf"], ["horoscope", "80mm", "2-horoscope-80mm-TH.pdf"],
-  ["palm", "A4", "3-palm-A4-TH.pdf"], ["palm", "80mm", "4-palm-80mm-TH.pdf"], ["faceread", "A4", "5-faceread-A4-TH.pdf"], ["faceread", "80mm", "6-faceread-80mm-TH.pdf"]];
+  ["palm", "A4", "3-palm-A4-TH.pdf"], ["palm", "80mm", "4-palm-80mm-TH.pdf"], ["faceread", "A4", "5-faceread-A4-TH.pdf"], ["faceread", "80mm", "6-faceread-80mm-TH.pdf"],
+  // A4 short version ("ฉบับย่อ", entry 39 item 3): the new control [data-lq-sp="print-short"]; the files above are the full report
+  ["horoscope", "A4short", "7-horoscope-A4-short-TH.pdf"], ["palm", "A4short", "8-palm-A4-short-TH.pdf"], ["faceread", "A4short", "9-faceread-A4-short-TH.pdf"]];
 const JOBS = FORTUNE ? FORTUNE_JOBS : PHOTO ? PHOTO_JOBS : COLOUR ? [["horoscope", "A4", "1-horoscope-A4-TH-colour.pdf"], ["tarot", "A4", "2-tarot-A4-TH-colour.pdf"]] : [
   ["horoscope", "A4", "1-horoscope-A4-TH.pdf"], ["tarot", "A4", "2-tarot-A4-TH.pdf"], ["faceread", "A4", "3-faceread-A4-TH.pdf"],
   ["horoscope", "A5", "4-horoscope-A5-TH.pdf"], ["tarot", "80mm", "5-tarot-80mm-receipt-TH.pdf"],
@@ -91,7 +93,7 @@ try {
       await page.evaluate(() => window.LQShare.printReady());
       if (photoOn != null) await page.evaluate(on => { const c = document.querySelector("[data-lq-sp-photo] input"); if (c && c.checked !== on) c.click(); }, photoOn);
       if (size === "80mm") await page.evaluate(on => window.LQPrint.print(on == null ? { size: "80mm" } : { size: "80mm", photo: on }), photoOn == null ? null : photoOn);
-      else await page.evaluate(() => [...document.querySelectorAll('[data-lq-sp="print"]')].find(b => b.offsetParent).click());
+      else await page.evaluate(k => [...document.querySelectorAll('[data-lq-sp="' + k + '"]')].find(b => b.offsetParent).click(), size === "A4short" ? "print-short" : "print");
       await page.waitFor(`!!document.querySelector("#lqPrint.lqp")`, 5000);
       await page.send("Emulation.setEmulatedMedia", { media: "print" });
       await sleep(300);
