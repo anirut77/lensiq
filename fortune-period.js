@@ -69,36 +69,35 @@
   var PHRASES = {
     heading: { status: "draft", th: "ดวงช่วงนี้", en: "This period", zh: "近期运势" },
     label: { status: "draft", th: "ช่วงนี้: {range}", en: "This period: {range}", zh: "近期：{range}" },
-    constant: { status: "draft", th: "คำทำนายพื้นดวงด้านบนคำนวณจากข้อมูลเกิด จึงเหมือนเดิมทุกครั้ง ส่วนนี้คำนวณใหม่เมื่อเข้าช่วงใหม่",
-      en: "The base reading above comes from your birth data and stays the same. This part is worked out again when a new period begins.",
-      zh: "上面的基本解读来自出生资料，每次都一样；这一部分在进入新的时段时重新推算。" },
-    solarMonth: { status: "draft", th: "ช่วงเวลานับตามเดือนสุริยคติจีน ซึ่งเริ่มที่สารทจีน (節) ตามตำรา",
-      en: "Periods follow the Chinese solar months, which begin at the solar terms (jie).", zh: "时段按节气（节）划分的月份计算。" },
+    /* entry 27 item 1 (2026-12-03): the grey "base stays the same, this part is worked out again" line explained the machinery
+       (owner, entries 20 / 22 item 4) and is gone, with the luckycolor "no base reading" line; heading + dated range say it */
+    viewChinese: { status: "draft", th: "มุมมองธาตุแบบจีน", en: "Chinese element view", zh: "中式五行视角" },
+    solarMonth: { status: "draft", th: "เดือนเริ่มที่สารทจีน (節)", en: "Months begin at the solar terms (jie).", zh: "月份以节气为界。" },
     noMethod: { status: "draft", th: "ศาสตร์นี้ไม่มีวิธีดูตามช่วงเวลา คำทำนายในหน้านี้จึงเป็นพื้นดวงอย่างเดียว",
       en: "This school has no method for reading a period, so this page gives the base reading only.", zh: "这门学问没有按时段推算的方法，所以本页只有基本解读。" },
     belief: { status: "reviewed", th: "ตามความเชื่อ โปรดใช้วิจารณญาณ", en: "According to belief, please use your own judgement.", zh: "依据传统说法，请自行判断。" },
-    methodHoroscope: { status: "draft", th: "คำนวณจากเสาเดือน (ปาจื้อ 流月) ของช่วงนี้เทียบธาตุประจำตัว และกิ่งเดือนเทียบปีนักษัตรของคุณ",
-      en: "Worked out from this period's month pillar (BaZi liu yue) against your Day Master, and its branch against your animal sign.",
-      zh: "依据本时段的月柱（流月）对照你的日主，以及月支对照你的生肖推算。" },
-    methodFengshui: { status: "draft", th: "คำนวณจากดาวเหินประจำปี (เริ่มที่ลี่ชุน) และดาวเหินประจำเดือนของช่วงนี้ เทียบกับห้องในผังบ้านของคุณ",
-      en: "Worked out from the annual flying star (the year begins at Li Chun) and this period's monthly flying star, set against the rooms on your floor plan.",
-      zh: "依据年飞星（以立春为岁首）和本时段的月飞星，对照你户型图中的房间推算。" },
-    factMonthPillar: { status: "draft", th: "เสาเดือนของช่วงนี้: {gz} (ธาตุ{el})", en: "This period's month pillar: {gz} ({el})", zh: "本时段月柱：{gz}（{el}）" },
+    methodHoroscope: { status: "draft", th: "วิธีดู: ธาตุของเดือนตามปฏิทินจีน (流月) เทียบธาตุประจำตัวและปีนักษัตรของคุณ",
+      en: "Method: the Chinese month's element (liu yue) against your own element and animal sign.", zh: "方法：流月五行对照你的本命五行和生肖。" },
+    methodFengshui: { status: "draft", th: "วิธีดู: ดาวเหินประจำปีและประจำเดือน เทียบกับห้องในผังบ้านของคุณ",
+      en: "Method: the annual and monthly flying stars, set against the rooms on your floor plan.", zh: "方法：年、月飞星对照你户型图中的房间。" },
+    factMonthPillar: { status: "draft", th: "เสาเดือน {gz} (ธาตุ{el})", en: "month pillar {gz} ({el})", zh: "月柱{gz}（{el}）" },
     noMethodDraw: { status: "draft", th: "ศาสตร์นี้เป็นการเสี่ยงทาย ผลสุ่มใหม่ทุกครั้งที่ทำ จึงไม่มีชั้นดวงช่วงนี้แยก",
       en: "This school works by drawing: each draw is new, so there is no separate reading for the period.", zh: "这门学问靠抽取，每次结果都是新的，所以没有单独的近期解读。" },
-    constantNoBase: { status: "draft", th: "หน้านี้ไม่ใช้ข้อมูลเกิด จึงไม่มีพื้นดวง คำแนะนำนี้เปลี่ยนตามวัน",
-      en: "This page does not use birth data, so there is no base reading; this advice changes with the day.", zh: "本页不使用出生资料，所以没有基本解读；这里的建议随日期变化。" },
-    methodZodiac: { status: "draft", th: "คำนวณจากกิ่งของเดือนสุริยคติจีน (流月) ของช่วงนี้เทียบปีนักษัตรของคุณ",
-      en: "Worked out from the branch of this Chinese solar month (liu yue) against your animal sign.", zh: "依据本时段节气月的月支（流月）对照你的生肖推算。" },
-    methodAstro: { status: "draft", th: "คำนวณจากราศีที่ดวงอาทิตย์จรอยู่ในช่วงนี้ นับเป็นเรือนจากราศีอาทิตย์กำเนิดของคุณ (ยังไม่รวมดาวเคราะห์อื่น)",
-      en: "Worked out from the sign the Sun is passing through in this period, counted as a house from your birth Sun sign (other planets not included yet).",
-      zh: "依据本时段太阳所在的星座，从你的出生太阳星座起算宫位（暂不含其他行星）。" },
-    methodLucky: { status: "draft", th: "สีของวันคำนวณจากดาวประจำวันนี้ตามทักษา (ทักษาจร)", en: "The day's colours come from today's ruling planet in the Thai taksa order.",
-      zh: "当天的颜色依据泰式塔克萨（Taksa）当日星曜推算。" },
-    factMonthBranch: { status: "draft", th: "กิ่งเดือนของช่วงนี้: {br} · เทียบปีนักษัตรของคุณ: {rel}", en: "This period's month branch: {br} · against your animal sign: {rel}",
-      zh: "本时段月支：{br} · 对照你的生肖：{rel}" },
-    factSunSign: { status: "draft", th: "ดวงอาทิตย์จรอยู่ราศี{sign} · เรือนที่ {house} นับจากราศีอาทิตย์ของคุณ", en: "The Sun is in {sign} this period · house {house} from your Sun sign",
-      zh: "本时段太阳在{sign} · 从你的太阳星座起算第{house}宫" },
+    methodZodiac: { status: "draft", th: "วิธีดู: นักษัตรของเดือนตามปฏิทินจีน (流月) เทียบปีนักษัตรของคุณ",
+      en: "Method: the animal of the Chinese month (liu yue) against your animal sign.", zh: "方法：流月月支对照你的生肖。" },
+    methodAstro: { status: "draft", th: "วิธีดู: ราศีที่ดวงอาทิตย์ผ่าน นับเป็นเรือนจากราศีเกิดของคุณ (ยังไม่รวมดาวอื่น)",
+      en: "Method: the Sun's sign, counted as a house from your Sun sign (other planets not yet included).", zh: "方法：太阳所在星座，从你的太阳星座起算宫位（暂不含其他行星）。" },
+    methodLucky: { status: "draft", th: "วิธีดู: สีตามดาวประจำวันในทักษา (ทักษาจร)", en: "Method: colours from the day's planet in the Thai taksa order.",
+      zh: "方法：按泰式塔克萨当日星曜选色。" },
+    factMonthBranch: { status: "draft", th: "เดือน{br} · เทียบนักษัตรของคุณ: {rel}", en: "{br} month · against your animal sign: {rel}", zh: "{br}月 · 对照你的生肖：{rel}" },
+    factSunSign: { status: "draft", th: "ดวงอาทิตย์อยู่ราศี{sign} · เรือนที่ {house} นับจากราศีของคุณ", en: "Sun in {sign} · house {house} from your Sun sign",
+      zh: "太阳在{sign} · 从你的太阳星座起算第{house}宫" },
+    noteMonth: { status: "draft", th: "ตามปฏิทินจีน ช่วงนี้คือเดือน{br}", en: "In the Chinese calendar, this is the month of the {br}.", zh: "按节气，这段时间是{br}月。" },
+    secOverview: { status: "draft", th: "ภาพรวมช่วงนี้", en: "This period at a glance", zh: "本时段概况" },
+    closing: { status: "draft", th: "ทั้งหมดนี้เป็นแนวโน้มตามความเชื่อ ใช้เป็นข้อคิดประกอบ ส่วนสิ่งที่คุณเลือกทำเองสำคัญกว่าเสมอ",
+      en: "These are tendencies in traditional belief, offered as food for thought; what you choose to do matters more.",
+      zh: "这些只是传统说法里的倾向，可以作为参考；真正重要的，始终是你自己选择怎么做、怎么坚持。" },
+    secAdvice: { status: "draft", th: "สิ่งที่ทำได้", en: "What you can do", zh: "可以做的事" },
     factStars: { status: "draft", th: "ดาวประจำปี {y} · ดาวประจำเดือน {m}", en: "Year star {y} · month star {m}", zh: "年飞星{y} · 月飞星{m}" },
   };
   var EL = { wood: { th: "ไม้", en: "wood", zh: "木" }, fire: { th: "ไฟ", en: "fire", zh: "火" }, earth: { th: "ดิน", en: "earth", zh: "土" },
@@ -155,6 +154,8 @@
       .replace(/\btonight\b/gi, "in the evenings").replace(/\btomorrow\b/gi, "in the days ahead");
     if (L === "zh") return s.replace(/今天|今日|当天/g, "这段时间").replace(/明天|明日/g, "接下来几天");
     // "บทบาท" holds the letters of "บาท" (baht): read as "หน้าที่" so no price word can be mistaken in the block
+    // entry 27 item 2: the composer's log opener "ในส่วนของ{G} พบ…" reads like a report; the period block keeps only what follows
+    s = s.replace(/(^|\s)ในส่วนของ\S* พบ/g, "$1").replace(/ในส่วนของ/g, "ส่วน");
     return s.replace(/บทบาท/g, "หน้าที่").replace(/วันนี้/g, "ช่วงเวลานี้").replace(/พรุ่งนี้/g, "วันข้างหน้า").replace(/เมื่อวาน/g, "ที่ผ่านมา");
   }
   /** drop every sentence outside the hard limits or the safety lexicon (gentle and straight checks both) */
@@ -168,18 +169,73 @@
     return out && ok(out) ? out : "";
   }
 
+  /* period phrase tables (all DRAFT; docs/fortune/PERIOD-RULES-EXPERT.md) live with their page engines to keep this frame
+     light on every fortune page (speed budget): zodiac.js ZD.PERIOD_KB, astro.js AS.PERIOD_KB. The period facts carry their entry
+     (facts.periodKB = { table, key, entry }). */
+
   var S0 = function (FA, t) { return FA.safety.sentences(String(t || "")); };
   /** compose the period reading on the device. factsFn(rng) gives the period facts; opts: { lang, topic, domain, press } */
+  /* period guards (Fable review 2026-11-24): a month / sign / day block holds no day wording, no quarter and (except feng shui,
+     whose annual flying star is the method) no year doctrine; such sentences are left out of the borrowed composer text */
+  var G_DAY = /วันนี้|พรุ่งนี้|เมื่อวาน|วันที่\s*\d|วันดี|วันที่ดี|เป็นวัน|\btoday\b|\btomorrow\b|\btonight\b|good day|a day (?:to|for)|今天|今日|明天|明日|当天|好日子|这一天/i;
+  var G_QUARTER = /ไตรมาส|\bquarter(?:ly|s)?\b|季度/i;
+  // entry 27 (2026-12-03): a month block does not send the reader to "this week" (the composer's closing line)
+  var G_WEEK = /สัปดาห์นี้|this week|这周|本周/i;
+  var G_YEAR = { th: /ปีปกติ|ทั้งปี|ตลอดปี|ปีนี้|กลางปี|ปีชง|ปีที่|ปีเป็น|ปีแห่ง/,
+    en: /\b(?:this|the|whole|ordinary|harm|clash|every|a|an|each|good|hard) year\b|\byear's\b|\byearly\b|\bannual\b|Tai Sui/i,
+    zh: /这一年|今年|全年|一年|本年|年中|年份|太岁|平常年|害年|冲年/ };
+  var reEsc = function (x) { return x.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"); };
+  /** the base reading's opener at the start of a Thai paragraph (fortune-ai.js OPENERS_BY_DOMAIN / OPENERS; {N} = the name) */
+  function stripThOpener(FA, dom, t) {
+    var B = FA._internal && FA._internal.banks; if (!B) return t;
+    var list = (B.OPENERS_BY_DOMAIN && B.OPENERS_BY_DOMAIN[dom] || []).concat(B.OPENERS || []);
+    for (var i = 0; i < list.length; i++) {
+      var re = new RegExp("^\\s*" + list[i].split(/\{[ND]\}/).map(reEsc).join(".{0,30}?") + "\\s*");
+      if (re.test(t)) return t.replace(re, "");
+    }
+    return t;
+  }
+  function guard(FA, t, lang, dom) {
+    var zh = lang === "zh", keep = S0(FA, t).filter(function (x) {
+      return !G_DAY.test(x) && !G_QUARTER.test(x) && !G_WEEK.test(x) && (dom === "fengshui" || !G_YEAR[lang].test(x));
+    });
+    return keep.join(zh ? "" : " ").trim();
+  }
+  /** compose the period reading on the device. factsFn(rng) gives the period facts; opts: { lang, topic, domain, press }.
+   *  facts.periodKB = { table, key }: the block is written from the period phrase tables (PERIOD_KB) instead of the composer */
   function read(FA, factsFn, p, opts) {
     opts = opts || {};
     var lang = langOf(opts.lang), topic = opts.topic || "overall", dom = opts.domain || "fortune";
     var f0 = factsFn(FA.rng(0)), seed = periodSeed(FA, [dom, "period", topic, f0], p);
     if (opts.press) seed = FA.seedFor([seed, opts.press], "m", BASE_EPOCH);
     var facts = Object.assign({}, factsFn(FA.rng(seed)), { topic: topic }), yw = !!facts.periodYearWords, sm = !!facts.periodSunForMoon;
+    // the computed facts of the period (facts.periodLead: [{ key: PHRASES key, vars }]; vars.el = an element). Entry 27 item 2:
+    // they go to the small method line (res.facts), never into the body, which speaks to the reader first
+    var L2 = langOf(lang), vv = function (vars) {
+      var v = Object.assign({}, vars); if (v.el) v.el = elName(v.el, lang);
+      if (v.br != null) v.br = BR[L2][v.br]; if (v.sign != null) v.sign = SIGN[L2][v.sign]; if (v.rel) v.rel = (REL[v.rel] || REL.neutral)[L2];
+      return v;
+    };
+    var lead = (facts.periodLead || []).map(function (x) { return clean(FA, phrase(x.key, lang, vv(x.vars))); }).filter(Boolean);
+    // facts.periodNote: one plain sentence after the meaning that names the month in the reader's words (e.g. "เดือนกุน")
+    var note = facts.periodNote ? clean(FA, phrase(facts.periodNote.key, lang, vv(facts.periodNote.vars))) : "";
+    var K = facts.periodKB, E = K && K.entry;
+    if (E) {
+      var fill = function (t) { var v = vv(K.vars || {}); return String(t || "").replace(/\{(\w+)\}/g, function (m, k) { return v[k] != null ? v[k] : m; }); };
+      var joinS = function (xs) { return xs.filter(Boolean).join(lang === "zh" ? "" : " "); };
+      var secs0 = [{ id: "overview", title: phrase("secOverview", lang), paragraphs: [clean(FA, joinS([fill(E[lang].o), fill(E[lang].n), note]))].filter(Boolean) },
+        { id: "advice", title: phrase("secAdvice", lang), paragraphs: [clean(FA, fill(E[lang].a)), clean(FA, phrase("closing",
+          lang))].filter(Boolean) }].filter(function (s) { return s.paragraphs.length; });
+      return Promise.resolve({ source: "local", mode: "gentle", lang: lang, sections: secs0, plan: null, period: p.id, seed: seed, facts: lead });
+    }
     return Promise.resolve(FA.interpret(facts, { useAI: false, seed: seed, lang: lang, straight: false })).then(function (res) {
       res = res || {};
-      var secs = (res.sections || []).map(function (s) {
-        var paras = (s.paragraphs || []).map(function (x) { return clean(FA, localize(x, lang, yw, sm)); }).filter(function (x) { return x && x.length > 1; });
+      var secs = (res.sections || []).map(function (s, si) {
+        var paras = (s.paragraphs || []).map(function (x, pi) {
+          var t = localize(x, lang, yw, sm);
+          if (lang === "th" && si === 0 && pi === 0) t = stripThOpener(FA, dom, t);
+          return clean(FA, guard(FA, t, lang, dom));
+        }).filter(function (x) { return x && x.length > 1; });
         return Object.assign({}, s, { title: clean(FA, localize(s.title, lang, yw, sm)) || s.title, paragraphs: paras });
       }).filter(function (s) { return s.paragraphs.length; });
       // coordinator note 3: in EN / ZH the composer opens with the base reading's chart introduction ("Your birth date sets out a
@@ -188,35 +244,32 @@
         var first = S0(FA, secs[0].paragraphs[0]);
         if (first.length > 1) secs[0] = Object.assign({}, secs[0], { paragraphs: [first.slice(1).join(lang === "zh" ? "" : " ")].concat(secs[0].paragraphs.slice(1)) });
       }
-      // the computed facts of the period, stated first (facts.periodLead: [{ key: PHRASES key, vars }]; vars.el = an element)
-      var lead = (facts.periodLead || []).map(function (x) {
-        var v = Object.assign({}, x.vars), L2 = langOf(lang); if (v.el) v.el = elName(v.el, lang);
-        if (v.br != null) v.br = BR[L2][v.br]; if (v.sign != null) v.sign = SIGN[L2][v.sign]; if (v.rel) v.rel = (REL[v.rel] || REL.neutral)[L2];
-        return clean(FA, phrase(x.key, lang, v));
-      }).filter(Boolean);
-      if (lead.length) secs.unshift({ id: "period", title: "", paragraphs: lead });
-      return Object.assign({}, res, { sections: secs, plan: null, reminder: res.reminder ? clean(FA, localize(res.reminder, lang, yw, sm)) : res.reminder,
-        summary: res.summary ? JSON.parse(localize(JSON.stringify(res.summary), lang, yw, sm)) : res.summary, period: p.id, seed: seed });
+      var rem = res.reminder ? clean(FA, guard(FA, localize(res.reminder, lang, yw, sm), lang, dom)) : res.reminder;
+      return Object.assign({}, res, { sections: secs, plan: null, reminder: rem, summary: null, period: p.id, seed: seed, facts: lead });
     });
   }
 
   /* ---------- the block ---------- */
   var esc = function (s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); };
-  /** opts: { id, period, lang, calm, facts: [computed lines], advice: [free belief advice lines], method: PHRASES key } */
+  /** opts: { id, period, lang, calm, facts: [computed lines], advice: [free belief advice lines], method: PHRASES key,
+   *  view: PHRASES key of the school's view shown beside the heading (horoscope: "viewChinese"), methodFacts: [period facts] } */
   function html(opts) {
-    var L = langOf(opts.lang), id = esc(opts.id || "lqPeriod");
+    var L = langOf(opts.lang), id = esc(opts.id || "lqPeriod"), view = opts.view && PHRASES[opts.view] ? phrase(opts.view, L) : "";
+    var mf = (opts.methodFacts || []).map(esc).join(" · ");
     return '<section class="lq-period" id="' + id + '" data-lq-period aria-labelledby="' + id + '-h">' +
-      '<h3 id="' + id + '-h"><span class="lq-period-pill">' + esc(phrase("heading", L)) + "</span></h3>" +
+      '<h3 id="' + id + '-h"><span class="lq-period-pill">' + esc(phrase("heading", L)) + "</span>" +
+      (view ? ' <span class="lq-period-view">' + esc(view) + "</span>" : "") + "</h3>" +
       '<p class="lq-period-label">' + esc(label(opts.period, L)) + "</p>" +
-      '<p class="lq-period-constant">' + esc(phrase(opts.constant || "constant", L)) + "</p>" +
       ((opts.facts || []).length ? '<ul class="lq-period-facts">' + opts.facts.map(function (f) { return "<li>" + esc(f) + "</li>"; }).join("") + "</ul>" : "") +
       (!opts.calm && (opts.advice || []).length ? '<ul class="lq-period-advice" data-lq-remedy>' + opts.advice.map(function (f) { return "<li>" + esc(f) + "</li>"; }).join("") + "</ul>" : "") +
       (opts.noBody ? "" : '<div class="lq-period-body" id="' + id + '-body" aria-live="polite"></div>') +
-      '<p class="lq-period-method">' + esc((opts.method ? phrase(opts.method, L) + " " : "") + phrase("solarMonth", L) + " · " + phrase("belief", L)) + "</p></section>";
+      '<p class="lq-period-method">' + esc(opts.method ? phrase(opts.method, L) + " " : "") + '<span class="lq-period-mfacts">' + (mf ? mf + " · " : "") + "</span>" +
+      esc((opts.period && opts.period.kind === "solar-month" ? phrase("solarMonth", L) + " · " : "") + phrase("belief", L)) + "</p></section>";
   }
   var CSS = ".lq-period{margin:18px 0 8px;padding:14px 14px 10px;border:1px solid #c9c2f5;border-left:5px solid #674ff2;border-radius:12px;background:#f7f5ff}" +
     ".lq-period h3{margin:0 0 6px;font-size:1.05em}.lq-period-pill{display:inline-block;padding:2px 10px;border-radius:999px;background:#674ff2;color:#fff;font-size:.9em}" +
-    ".lq-period-label{margin:4px 0;font-weight:700;color:#3a2aa8}.lq-period-constant,.lq-period-method{margin:4px 0;font-size:.88em;color:#4a4f66}" +
+    ".lq-period-label{margin:4px 0;font-weight:700;color:#3a2aa8}.lq-period-method{margin:4px 0;font-size:.88em;color:#4a4f66}" +
+    ".lq-period-view{font-size:.85em;font-weight:600;color:#3a2aa8}" +
     ".lq-period-facts,.lq-period-advice{margin:6px 0;padding-left:1.2em}.lq-period-body .fa-section h4{margin:10px 0 4px;font-size:1em}.lq-period-body p{margin:4px 0}";
   function style(doc) {
     try { if (doc && doc.getElementById && !doc.getElementById("lq-period-style") && doc.head) {
@@ -240,6 +293,9 @@
       if (!body.isConnected) return res;
       // plain sections only: no summary box, read-more fold, report link or merit / place guidance inside the period block
       plain(body, res);
+      // the period's facts (pillar, branch, stars, Sun sign) go to the small method line (entry 27 item 2)
+      var mf = host.querySelector(".lq-period-mfacts");
+      if (mf && res && res.facts && res.facts.length) mf.textContent = res.facts.join(" · ") + " · ";
       return res;
     }).catch(function () { plain(body, { sections: [] }); return null; });
   }
@@ -261,9 +317,18 @@
     }
   } catch (e) { /* no DOM */ }
 
-  var api = { enabled: enabled, sunLon: sunLon, termMs: termMs, solarMonth: solarMonth, signPeriod: signPeriod, dayPeriod: dayPeriod, noMethodLines: noMethodLines,
+  /** luckycolor: the Thai day (UTC+7), its weekday and the day's colours for a goal, all from the same day (L = LQLucky) */
+  function luckyParts(L, ms, goal) { var p = dayPeriod(ms); return { period: p, weekday: p.weekday, rec: L.recommend(p.weekday, goal) }; }
+
+  var api = { enabled: enabled, sunLon: sunLon, termMs: termMs, solarMonth: solarMonth, signPeriod: signPeriod, dayPeriod: dayPeriod, luckyParts: luckyParts,
+    noMethodLines: noMethodLines,
     ictDate: ictDate, PHRASES: PHRASES, phrase: phrase, elName: elName,
     label: label, range: range, noMethod: noMethod, BASE_EPOCH: BASE_EPOCH, baseSeed: baseSeed, periodSeed: periodSeed, localize: localize, clean: clean,
     read: read, html: html, mount: mount, style: style };
+  // the phrase tables, for tests and the expert-pack export (Node only; pages read facts.periodKB.entry)
+  Object.defineProperty(api, "PERIOD_KB", { enumerable: true, get: function () {
+    try { return typeof require === "function" ? { zodiac: require("./zodiac.js").PERIOD_KB, astro: require("./astro.js").PERIOD_KB,
+      horoscope: require("./horoscope.js").PERIOD_KB } : null; } catch (e) { return null; }
+  } });
   if (typeof module !== "undefined" && module.exports) module.exports = api; else root.LQPeriod = api;
 })(typeof window !== "undefined" ? window : globalThis);

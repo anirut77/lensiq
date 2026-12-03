@@ -2,6 +2,8 @@
 // tests/unit/fortune-period.test.js — FIXED TEST SET "fortune-period" (owner inbox 2026-11-21 entries 19, 21, 26), written and
 // locked (~/LENSIQ-field/evals/fortune-period/, evals-locks/fortune-period.sha256) BEFORE the period layer was built.
 // Never edit to make it pass; fix the product.
+// relock1 (2026-12-03, ~/LENSIQ-field/evals/fortune-period/relock1/NOTE.txt): test (iv) frame phrases inverted: the "constant"
+// machinery line must be gone (entry 27 item 1); everything else unchanged.
 //
 // The period layer ("ดวงช่วงนี้") is a second, visibly separate block on a fortune page, computed on the device from the base
 // chart plus the present date by the school's own method. It ships behind window.LENSIQ_FORTUNE_PERIOD (default OFF).
@@ -284,7 +286,11 @@ test("(iv) frame phrases complete in TH/EN/ZH, each with a review status; drafts
     assert.ok(e.zh && CJK.test(e.zh) && !THAI.test(e.zh), `${k}: zh`);
     if (e.status === "draft") assert.ok(pack.includes("`" + k + "`"), `${k}: draft phrase not listed in the expert pack`);
   }
-  for (const req of ["heading", "label", "constant", "noMethod", "solarMonth"]) assert.ok(P[req], `phrase ${req} exists`);
+  for (const req of ["heading", "label", "noMethod", "solarMonth"]) assert.ok(P[req], `phrase ${req} exists`);
+  // relock1 (OWNER-INBOX-2026-11-21 entry 27 item 1, under the owner's entries 20 / 22 item 4): INVERSION. The grey "the base reading
+  // stays the same, this part is worked out again" line explained the machinery; it is gone from the table and from every block
+  for (const gone of ["constant", "constantNoBase"]) assert.ok(!P[gone], `phrase ${gone} must be gone (machinery line, entry 27 item 1)`);
+  for (const lang of LANGS) assert.ok(!/lq-period-constant/.test(LP.html({ id: "z", period: LP.solarMonth(NOV15), lang, constant: "constant", method: "methodHoroscope" })), `${lang}: no constant line`);
 });
 
 test("(iv) the label states the period in each language (\"ช่วงนี้: 7 พ.ย. – 7 ธ.ค. 2569\"); the no-method line exists in each language", () => {
