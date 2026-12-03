@@ -259,6 +259,12 @@
     /\d{1,2}\s*[/.-]\s*\d{1,2}\s*[/.-]\s*\d{2,4}|\b\d{4}-\d{2}-\d{2}\b/g,
     new RegExp(ERA + "\\s*\\d{4}", "g"),
   ];
+  /* a fixed date RANGE with no year ("15 ก.ค. – 15 ส.ค.", "15 Jul – 15 Aug", "7月15日 – 8月15日", "7月15日至8月15日"): the sign's
+     dates, the same for everyone born under it, never the person's own date. With "include" off it was cut because its day
+     equals the birth day, and the ZH paper printed "水象 · 大约日期 –" (reviewer verdict C, 2026-12-03); it is kept whole. */
+  const ONE_DAY = "(?:\\d{1,2}\\s*(?:" + TH_MONTHS + ")|\\d{1,2}(?:st|nd|rd|th)?\\s+(?:" + EN_MONTHS + ")|(?:" + EN_MONTHS + ")\\s+\\d{1,2}(?:st|nd|rd|th)?|" +
+    "\\d{1,2}\\s*月\\s*\\d{1,2}\\s*[日号])";
+  const RANGE = new RegExp("(?<![\\d年])" + ONE_DAY + "\\s*(?:[–—~～-]|至|到)\\s*" + ONE_DAY + "(?!\\s*(?:,\\s*)?(?:" + ERA + "\\s*)?\\d)", "gi");
   /** every form a birth value can take in a date (a BE year also as CE and back) */
   function birthForms(values) {
     const out = new Set();
@@ -283,6 +289,10 @@
     const per = personal || {};
     const parts = String(per.birth || "").split(/\s+/).filter(Boolean);
     const forms = birthForms(parts.filter(x => x.length >= 3 || /^\d{4}$/.test(x)));
+    // fixed ranges are set aside under a mark with no digit or letter in it (nothing below can match it), and put back at the end
+    const kept = [];
+    t = t.replace(RANGE, m => { kept.push(m); return "\uE000" + String.fromCharCode(0xE100 + kept.length - 1) + "\uE001"; });
+    const back = s => (kept.length ? s.replace(/\uE000([\uE100-\uE1FF])\uE001/g, (_, c) => kept[c.charCodeAt(0) - 0xE100] || "") : s);
     let cut = false;
     if (forms.length) {
       for (const re of DATE_PHRASES) {
@@ -292,7 +302,7 @@
     const values = [].concat(per.typed || [], per.names || [], per.ages || [], parts.filter(x => x.length >= 3));
     const SP = share(), scrub = o.scrub || (SP && SP.scrub);
     if (scrub) t = scrub(t, values, false);
-    if (cut || t !== String(text)) {
+    if (cut || back(t) !== String(text)) {
       // a date shell left behind ("ที่ 15 พ.ศ.", "15 พ.ศ.", "年8月", "Born on Wednesday · 15"): never a broken date on paper
       t = t.replace(new RegExp("(?:ที่\\s*)?(?:\\d{1,2}\\s*)?" + ERA + "(?!\\s*\\d)", "g"), " ")
         .replace(/(?:^|(?<=[\s·(（]))(?:ที่\s*)?\d{1,2}(?=\s*(?:$|[·(（,，]|เวลา|\(ไม่))/g, " ")
@@ -300,7 +310,7 @@
         .replace(/\s*·\s*(?=$|[·(（])/g, " ").replace(/^\s*·\s*/, "")
         .replace(/\(\s*\)|（\s*）/g, "").replace(/\s{2,}/g, " ").replace(/\s+([,，、.。:：)）])/g, "$1").trim();
     }
-    return t;
+    return back(t);
   }
   /* ---------- the same heading twice (owner inbox 2026-11-21 entry 27 item 7) ----------
      (1) A heading that repeats the heading just above it continues under that heading (its text is kept; only the repeated
