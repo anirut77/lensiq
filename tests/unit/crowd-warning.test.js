@@ -72,3 +72,18 @@ test("?v= cache-bust: one version per script across all html, above the previous
     assert.ok(Number([...seen][0]) >= min, `${s} bumped to >= ${min}`);
   }
 });
+
+test("review fixes: alert text written only when it changes; Stop resets the health state; crowd.css bumped with .cr-fail; docs do not over-claim", () => {
+  const js = read("crowd.js");
+  assert.match(js, /if \(fe\.textContent !== msg\) fe\.textContent = msg/, "role=alert text not rewritten every render");
+  assert.match(js, /function leaveDemo\(P\) \{\s*health\.reset\(\)/, "leaveDemo (run by Start and Stop) clears the warning state");
+  assert.match(js, /\$\("stopCam"\)\.addEventListener\("click", \(\) => leaveDemo\(P\)\)/);
+  const html = read("crowd.html");
+  assert.match(read("crowd.css"), /\.cr-fail/);
+  assert.match(html, /crowd\.css\?v=4/);
+  for (const f of ["docs/ONE-PAGER-CROWD.md", "docs/CROWD-ACCURACY.md"]) {
+    const d = read(f);
+    assert.doesNotMatch(d, /never shows 0 for a failed count|\(never 0\)/, f + " over-claims");
+    assert.match(d, /covered|muted|black/i, f + " states the covered-camera limit");
+  }
+});

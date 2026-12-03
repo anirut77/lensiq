@@ -160,10 +160,11 @@
     C.ensureDay(P.day);
     const hs = health.state(), failed = hs.failed && !P.zc.demo, fe = $("crFail");
     if (fe) {
-      fe.hidden = !failed;
-      fe.textContent = !failed ? "" : hs.kind === "noframe"
+      const msg = !failed ? "" : hs.kind === "noframe"
         ? T("cr.fail.noframe", "ไม่ได้รับภาพจากกล้อง จึงนับคนไม่ได้ในตอนนี้ ตัวเลขที่เห็นไม่ใช่จำนวนคนจริง (ไม่ใช่ 0): ตรวจว่ากล้องเปิดอยู่และไม่ถูกแอปอื่นใช้ แล้วกด \"เปิดกล้อง\" อีกครั้ง")
         : T("cr.fail.error", "ตัวตรวจจับนับคนไม่สำเร็จ จึงยังไม่มีตัวเลขที่ใช้ได้ (ไม่ใช่ 0): ลองรีเฟรชหน้านี้ ถ้ายังเป็นอีกให้ใช้การนับด้วยมือและแจ้งผู้ดูแล");
+      fe.hidden = !failed;
+      if (fe.textContent !== msg) fe.textContent = msg;
     }
     const day = P.day, h = new Date().getHours(), top = C.peakHours(day, 1)[0];
     const anyOn = P.zones.some(z => live.get(z.id) && live.get(z.id).on);
@@ -601,7 +602,8 @@
     dayRef = null;
   }
   function leaveDemo(P) {
-    if (!demoSave) return;
+    health.reset(); // Start / Stop clear any count-failed warning ("—" and the alert)
+    if (!demoSave) { if (P.render) P.render(); return; }
     for (const k of [...P.active.keys()]) P.clear(k); // demo banners; no log entry
     P.day = demoSave.day; P.log = demoSave.log; demoSave = null;
     ZC.store.del(DEMO_LOG);

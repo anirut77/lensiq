@@ -4,10 +4,10 @@
 > `lensiq-zonecam.js` the detector call returns an empty list when the model or camera picture is missing, so
 > `crowd.js` records "0 people" (and zero minutes into today's chart and heatmap) as if the area were empty; if the
 > detector throws, the frame is dropped, the tile freezes on the last number and only a generic engine line shows.
-> The warning: after 5 failed frames in a row (about 1 s) the "now" tile shows "—" (never 0) and a visible role=alert
+> The warning: after 5 failed frames in a row (about 1 s) the "now" tile shows "—" (not 0) and a visible role=alert
 > message says the count cannot be used (TH/EN/ZH, cr.fail.*), failed frames are not written to the day record, and one
 > good frame clears it. Out of scope: dense-crowd collapse and "people look small" labels (unchanged), other zone pages
-> (queue, tables, bays, afterhours: opt-in only), model changes, retry or auto-recovery logic, accuracy figures.
+> (queue, tables, bays, afterhours: opt-in only), model changes, retry or auto-recovery logic, accuracy figures. Known gap: a covered, black or muted camera track still delivers frames, so the detector returns an empty list without error and the page reads 0 people (not detected, not warned). Other known gaps from review (not done): the warning appears only after ~1 s, and failure while the page is in demo mode is not shown.
 
 > **Status: PRELIMINARY.** Every figure below compares the page's count with a reference count made by an **AI reviewer
 > looking at still frames**, not by two human counters. AI compared with AI is not ground truth.
