@@ -5,8 +5,10 @@
  *
  * PLATE TEXT (pure)
  *   normalize(s) -> string            NFC, Thai digits -> 0-9, drop spaces / dashes / dots, Latin upper-case
- *   parse(s, {moto}) -> {ok, kind:'car'|'moto', prefix, letters, number, key, line1, legacy, reason}
- *     car:  optional digit 1-9 + 2 Thai consonants + 1-4 digits ("1กข 2345", "กข 12"); legacy 1-consonant plates ok:true legacy:true
+ *   parse(s, {moto}) -> {ok, kind:'car'|'moto', prefix, letters, number, key, line1, legacy, numeric, reason}
+ *     car:  optional digit 1-9 + 2 Thai consonants + 1-4 digits ("1กข 2345", "กข 12"); legacy 1-consonant plates ok:true legacy:true;
+ *           numbers-only plates (commercial / public transport: group 10-99 + 4 digits, "70-1234") ok:true numeric:true, key "701234".
+ *           Legacy and numbers-only plates are never picked by fromOcr: the guard types them (a person confirms every read).
  *     moto: optional digit + 2-3 consonants (line 1) + 1-4 digits (line 3)   · digits never start with 0
  *     Latin look-alikes in the number part are repaired first: O->0, B->8, I/L->1 (OCR confusions)
  *   format(p|key) -> "1กข 2345"
@@ -68,11 +70,16 @@
   const RE_CAR = /^([1-9]?)([ก-ฮ]{2})([1-9][0-9]{0,3})$/;
   const RE_LEGACY = /^([ก-ฮ])([1-9][0-9]{0,3})$/;
   const RE_MOTO = /^([1-9]?)([ก-ฮ]{2,3})([1-9][0-9]{0,3})$/;
+  const RE_NUM = /^([1-9][0-9])([0-9]{4})$/; // numbers-only plate: group 10-99 + 0001-9999
   /** @param {any} s @param {{moto?: boolean}} [o] */
   function parse(s, o = {}) {
     let t = normalize(s);
-    const bad = reason => ({ ok: false, kind: o.moto ? "moto" : "car", prefix: "", letters: "", number: "", key: t, line1: "", legacy: false, reason });
+    const bad = reason => ({ ok: false, kind: o.moto ? "moto" : "car", prefix: "", letters: "", number: "", key: t, line1: "", legacy: false, numeric: false, reason });
     if (!t) return bad("empty");
+    if (!o.moto) {
+      const n = RE_NUM.exec(t);
+      if (n && n[2] !== "0000") return { ok: true, kind: "car", prefix: n[1], letters: "", number: n[2], key: n[1] + n[2], line1: n[1] + "-" + n[2], legacy: false, numeric: true, reason: "" };
+    }
     // repair Latin look-alikes after the last Thai letter (the number part) and a leading one before the letters
     const lastTh = Math.max(...[...t].map((c, i) => (/[ก-ฮ]/.test(c) ? i : -1)));
     if (lastTh >= 0) t = (/^[OQDBILSZG|]$/.test(t[0]) && lastTh > 0 ? fixDigits(t[0]) : t[0]) + t.slice(1, lastTh + 1) + fixDigits(t.slice(lastTh + 1));
@@ -82,7 +89,7 @@
     if (!m) return bad(/[^ก-ฮ0-9]/.test(t) ? "chars" : "format");
     if (![...m[2]].every(isCons)) return bad("letters");
     const key = m[1] + m[2] + m[3];
-    return { ok: true, kind: o.moto ? "moto" : "car", prefix: m[1], letters: m[2], number: m[3], key, line1: m[1] + m[2] + " " + m[3], legacy, reason: "" };
+    return { ok: true, kind: o.moto ? "moto" : "car", prefix: m[1], letters: m[2], number: m[3], key, line1: m[1] + m[2] + " " + m[3], legacy, numeric: false, reason: "" };
   }
   function format(p) {
     if (!p) return "";
@@ -281,7 +288,7 @@
       const s = cs.map(x => x.c).join("");
       for (let a = 0; a < s.length; a++) for (let b = s.length; b > a + 1; b--) {
         const p = parse(s.slice(a, b), { moto: !!o.moto });
-        if (p.ok && !p.legacy) {
+        if (p.ok && !p.legacy && !p.numeric) {
           const sub = cs.slice(a, b);
           /** @type {{key: string, chars: any[], conf: number, line: number, leadSuspect?: string, leadGuess?: string}} */
           const r = { key: p.key, chars: sub, conf: sub.reduce((x, y) => x + y.p, 0) / sub.length, line };

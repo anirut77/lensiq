@@ -77,12 +77,20 @@
     a.href = URL.createObjectURL(new Blob([text], { type })); a.download = name;
     document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 1500);
   }
+  // CSV header labels in the page language (acceptance sheet L3); Thai is the source, English / Chinese via gk.csv.* keys.
+  // Cell values stay as recorded (plate text, ISO times, codes such as "in" / "cash"), so a spreadsheet can filter them.
+  const CSV_TH = { time: "เวลา", dir: "ทิศทาง", plate: "ป้ายทะเบียน", province: "จังหวัด", auto: "อ่านอัตโนมัติ", conf: "ความมั่นใจ",
+    edited: "แก้ไขโดยเจ้าหน้าที่", void: "ยกเลิก", fee: "ค่าจอด", amount: "ยอดรับ", method: "วิธีชำระ", rc: "เลขใบเสร็จ", gate: "ประตู",
+    by: "ผู้ปฏิบัติงาน", no: "เลขที่", minutes: "นาที", rule: "กติกา", stamps: "ตราประทับ", shift: "กะ", house: "บ้านเลขที่",
+    status: "สถานะ", pass: "บัตรผ่าน", opened: "เปิดไม้กั้น", how: "เปิดโดย", relay: "รีเลย์", seq: "ลำดับ", at: "เวลา", ref: "รายการ",
+    field: "ช่องที่แก้", from: "ค่าเดิม", to: "ค่าใหม่", why: "เหตุผล", prev: "แฮชก่อนหน้า", hash: "แฮช" };
+  const csvLabel = k => T("gk.csv." + k, CSV_TH[k] || k);
   function plateHTML(key, chars) {
     const p = LP.parse(key), moto = LP.parse(key, { moto: true }), q = p.ok ? p : moto.ok ? moto : null;
     const low = new Set((chars || []).map((c, i) => (c && c.p < 0.6 ? i : -1)).filter(i => i >= 0));
     if (!q) return `<span class="gk-plate" lang="th" translate="no">${esc(key || "—")}</span>`;
     const s = [...q.key].map((c, i) => `<span class="${low.has(i) ? "low" : ""}">${esc(c)}</span>`), cut = q.prefix.length + q.letters.length;
-    return `<span class="gk-plate" lang="th" translate="no">${s.slice(0, cut).join("")} ${s.slice(cut).join("")}</span>`;
+    return `<span class="gk-plate" lang="th" translate="no">${s.slice(0, cut).join("")}${q.numeric ? "-" : " "}${s.slice(cut).join("")}</span>`;
   }
   function provinceOptions(sel, common, value) {
     const l = lang(), list = LP.provinceList(common || []);
@@ -285,7 +293,7 @@
       ev[field] = to; ev.edited = true; store.put(ev);
       return e;
     };
-    kit.csv = (name, rows, cols) => download(name, LP.toCSV(rows, cols));
+    kit.csv = (name, rows, cols) => download(name, LP.toCSV(rows, cols.map(c => ({ ...c, label: csvLabel(c.label || c.k) }))));
     kit.download = download;
 
     /* ---------------- PDPA setup ---------------- */
@@ -396,7 +404,22 @@
         const sx = b.x * f.width, sy = b.y * f.height, sw = b.w * f.width, sh = b.h * f.height;
         if (sw > 2 && sh > 2) x.drawImage(f, sx, sy, sw, sh, 0, 0, c.width, c.height);
       }
-      const ready = () => { $("#gkReadBtn").disabled = !st.source; };
+      const ready = () => { $("#gkReadBtn").disabled = !st.source || (st.source === "cam" && st.noFrames); };
+      // a camera that is on but sends no picture (stalled, or busy in another app): said plainly, reading stays off
+      // until frames arrive (acceptance sheet E)
+      const noFramesText = () => T("gk.st.noframes", "กล้องเปิดแล้วแต่ยังไม่มีภาพ — ตรวจว่าไม่มีแอปอื่นใช้กล้องอยู่ หรือปิดแล้วเปิดกล้องใหม่ หรือพิมพ์เลขทะเบียนเอง");
+      function setNoFrames(on) {
+        if (!!st.noFrames === on) return;
+        st.noFrames = on;
+        if (on) status(noFramesText(), "warn"); else status(T("gk.st.camon", "กล้องเปิดแล้ว"), "ok");
+        ready();
+      }
+      function watchFrames() {
+        if (st.source !== "cam") { st.noFrames = false; return; }
+        const t = video.currentTime, now = Date.now();
+        if (video.videoWidth > 0 && t !== st.vt) { st.vt = t; st.vtAt = now; setNoFrames(false); return; }
+        if (now - (st.vtAt || now) > 4000 || !video.videoWidth) setNoFrames(true);
+      }
 
       async function startCam() {
         if (!ackOk()) { status(T("gk.st.ack", "ยืนยันประกาศ PDPA ด้านบนก่อนเปิดกล้อง"), "err"); return; }
@@ -405,10 +428,13 @@
           if (!st.cam) st.cam = W.LQCam.create(video, { facing: "environment", ideal: { width: 1280, height: 720 }, persistKey: ns + "-cam", mirror: false });
           await st.cam.start();
           st.source = "cam"; demo.hidden = true; video.hidden = false; $("#gkNextBtn").hidden = true; $("#gkCamMsg").hidden = true;
-          $("#gkCamBtn").textContent = T("gk.cam.stop", "ปิดกล้อง"); status(T("gk.st.camon", "กล้องเปิดแล้ว"), "ok"); ready();
+          $("#gkCamBtn").textContent = T("gk.cam.stop", "ปิดกล้อง"); st.noFrames = false; st.vt = video.currentTime; st.vtAt = Date.now();
+          if (!video.videoWidth) setNoFrames(true); // LQCam already waited 4 s for a first frame
+          else status(T("gk.st.camon", "กล้องเปิดแล้ว"), "ok");
+          ready();
         } catch (e) { status((W.LQCam.errorText ? W.LQCam.errorText(e) : String(e)), "err"); }
       }
-      function stopCam() { if (st.cam) st.cam.stop(); st.source = ""; $("#gkCamBtn").textContent = T("gk.cam.start", "เปิดกล้อง"); $("#gkCamMsg").hidden = false; ready(); }
+      function stopCam() { if (st.cam) st.cam.stop(); st.source = ""; st.noFrames = false; $("#gkCamBtn").textContent = T("gk.cam.start", "เปิดกล้อง"); $("#gkCamMsg").hidden = false; ready(); }
       function demoNext() {
         const list = W.__LQ_DEMO_PLATES || DEMO_PLATES, [t, p, sty] = list[st.demoI++ % list.length];
         drawDemo(demo, t, p, { night: st.demoI % 4 === 0, ...(sty || {}) });
@@ -454,7 +480,7 @@
       }
       /** multi-frame read: N frames ~120 ms apart, plate box from the guard's tap or the detector, then a per-char vote */
       async function readNow(box, auto) {
-        if (st.busy || !st.source) return null;
+        if (st.busy || !st.source || (st.source === "cam" && st.noFrames)) return null;
         st.busy = true;
         try {
           if (!(await ensureOcr())) return null;
@@ -545,7 +571,7 @@
         kit.setCfg({ autoRead: $("#gkAuto").checked });
         if ($("#gkAuto").checked) await ensureOcr();
       });
-      st.loop = setInterval(() => { loopTick().catch(() => {}); }, 800);
+      st.loop = setInterval(() => { watchFrames(); loopTick().catch(() => {}); }, 800);
 
       // ---- confirm panel ----
       function setRead(read) {
@@ -586,7 +612,12 @@
       function validate() {
         const c = current(), v = $("#gkValid");
         if (!$("#gkPlate").value.trim()) { v.textContent = ""; v.dataset.kind = ""; }
-        else if (c.ok) { v.textContent = c.parsed.legacy ? T("gk.v.legacy", "รูปแบบป้ายรุ่นเก่า (อักษรตัวเดียว) — ตรวจอีกครั้ง") : T("gk.v.ok", "รูปแบบถูกต้อง"); v.dataset.kind = c.parsed.legacy ? "warn" : "ok"; }
+        else if (c.ok) {
+          // legacy one-letter and numbers-only plates: never offered by the system, the guard typed them -> ask to look again
+          v.textContent = c.parsed.legacy ? T("gk.v.legacy", "รูปแบบป้ายรุ่นเก่า (อักษรตัวเดียว) — ตรวจอีกครั้ง")
+            : c.parsed.numeric ? T("gk.v.numeric", "ป้ายตัวเลขล้วน (เช่น รถบรรทุก รถโดยสาร) — ตรวจอีกครั้ง") : T("gk.v.ok", "รูปแบบถูกต้อง");
+          v.dataset.kind = c.parsed.legacy || c.parsed.numeric ? "warn" : "ok";
+        }
         else { v.textContent = c.moto ? T("gk.v.badMoto", "รูปแบบไม่ถูก: ตัวเลข (ถ้ามี) + อักษร 2–3 ตัว + เลข 1–4 หลัก") : T("gk.v.bad", "รูปแบบไม่ถูก: ตัวเลข (ถ้ามี) + อักษร 2 ตัว + เลข 1–4 หลัก"); v.dataset.kind = "err"; }
         // an uncertain leading digit blocks saving until the guard picks a reading (or types the plate themselves)
         const leadWait = !!(st.read && !st.read.done && st.read.leadCheck && !st.read.altPicked);
