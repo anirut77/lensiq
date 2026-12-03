@@ -27,6 +27,16 @@ const SEEDED = seed => `(() => { let a = ${seed} >>> 0; const next = () => { a =
 // tarot wording, so seed 12 now gives no advice icon (measured: seeds 1-15, only seed 7 gives one) and K2 failed on content, not
 // on the report. Same rule as decision 88 A: only the fixed input moves (seed 12 -> 7); every K2 assertion stays unconditional.
 const TAROT_SEED = 7;
+// RE-LOCK 2026-12-03 (phase fortune-print relock3, equal; reviewer verdict A): the tarot wording is seeded by the Thai month as
+// well as Math.random (tarot.js / fortune-ai.js), so seed 7 gave an advice icon in November and none in December: K2 failed on
+// the calendar, not on the report. Same rule as decision 88 A: only the fixed input moves. The tarot page now also runs at a
+// fixed clock, 2026-11-24T08:00+07:00 (the date seed 7 was measured on): new Date() with no argument and Date.now() are shifted
+// by a constant offset (time still runs); Date with arguments is unchanged. Every K1-K4 assertion stays unconditional.
+const TAROT_CLOCK = Date.parse("2026-11-24T08:00:00+07:00");
+const FIXED_CLOCK = at => `(() => { const R = Date, off = ${at} - R.now();
+  function D(...a) { if (!new.target) return new D().toString(); return a.length ? new R(...a) : new R(R.now() + off); }
+  D.prototype = R.prototype; D.now = () => R.now() + off; D.parse = R.parse; D.UTC = R.UTC;
+  Object.defineProperty(D.prototype, "constructor", { value: D, writable: true, configurable: true }); window.Date = D; })();`;
 const PAGES = {
   horoscope: async p => {
     await p.evaluate(setSel("hsDay", "15")); await p.evaluate(setSel("hsMonth", "8")); await p.evaluate(setSel("hsYear", "1990"));
@@ -80,7 +90,7 @@ export default async function ({ base, launch, check }) {
     await reader.waitFor(`!!window.pdfjsLib`, 10000);
     for (const [p, read] of Object.entries(PAGES)) {
       const page = await browser.newPage(null, { initScripts: [`try { localStorage.setItem("lq-lang", "th"); } catch (e) {}`, `window.print = () => {};`]
-        .concat(p === "tarot" ? [SEEDED(TAROT_SEED)] : []) }); // decision 88 A: the fixed tarot reading
+        .concat(p === "tarot" ? [SEEDED(TAROT_SEED), FIXED_CLOCK(TAROT_CLOCK)] : []) }); // decision 88 A: the fixed tarot reading (seed + clock)
       let err = null;
       try {
         await page.send("Emulation.setDeviceMetricsOverride", { width: 375, height: 800, deviceScaleFactor: 2, mobile: true });
