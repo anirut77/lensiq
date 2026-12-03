@@ -455,7 +455,11 @@
       doc.head.appendChild(s);
     }).then(C => {
       const r = resultFor(null);
-      return C.fonts(r ? gistOf(r) : "").then(() => C, () => C);
+      // the card's faces, and the share dialog's own semibold face (its buttons and title, Thai + Latin): on iPhone a face is
+      // fetched the first time text needs it, so it is loaded here, before the tap (CI 46994514137: prompt-600-latin.woff2
+      // was requested while the iching card was shared)
+      const dlg = doc.fonts && doc.fonts.load ? doc.fonts.load("600 16px Prompt", "LINE Facebook ABCabc 0123456789 กขคงจ").catch(() => null) : null;
+      return Promise.all([C.fonts(r ? gistOf(r) : ""), dlg]).then(() => C, () => C);
     });
     loading.catch(() => { /* retried on the next tap */ });
     return loading;
@@ -591,7 +595,9 @@
     if (LP && printReady && LP.build({})) return;
     const r = resultFor(null); if (r) buildPrint(r);
   });
-  root.addEventListener("afterprint", () => setTimeout(() => { endPrint(); resetOpts(); }, 0));
+  // after printing, the switches next to the print button come back at once (they were hidden while the page was in print
+  // media); sync() runs here directly, not only on the next animation frame, which a background tab may never run
+  root.addEventListener("afterprint", () => setTimeout(() => { endPrint(); resetOpts(); try { wire(); sync(); } catch (e) { /* page gone */ } }, 0));
 
   /* ---------- start ---------- */
   doc.addEventListener("click", e => {
