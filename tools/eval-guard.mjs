@@ -297,13 +297,15 @@ function checkLedger(repo, lockFiles, dirs, opts) {
   const root = opts.root || EVALS_ROOT;
   /** @type {Set<string>} */ const diskDone = new Set();
   /**
-   * pin-6: the bytes now at <rel> (hash `now`) were locked AFTER the line with `hash`: evals-locks/<phase>.sha256 has a line
-   * for <rel> with `hash` and a later line for <rel> with `now`.
+   * pin-7: the bytes now at <rel> (hash `now`) are the LATEST field lock of <rel> and it came after the line with `hash`:
+   * in evals-locks/<phase>.sha256 the last UNMARKED line for <rel> (a "# repo file" line is a lock of the repo file, not of
+   * the field path) has `now`, and a line for <rel> with `hash` comes before it.
    * @param {string} phase @param {string} rel @param {string} hash @param {string} now
    */
   const relockedLater = (phase, rel, hash, now) => {
     const evs = (files.get(`${phase}.sha256`)?.events || []).filter(e => e.path === rel);
-    return evs.some(a => a.hash === hash && evs.some(b => b.line > a.line && b.hash === now));
+    const latest = evs.filter(e => !e.marked).pop();
+    return !!latest && latest.hash === now && evs.some(a => a.hash === hash && a.line < latest.line);
   };
   /** on-disk field copy check @param {string} phase @param {string} rel @param {string} hash @param {string} where */
   const disk = (phase, rel, hash, where) => {
