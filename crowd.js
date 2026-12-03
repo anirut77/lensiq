@@ -43,6 +43,7 @@
   let hourSeen = new Set(), passSeen = new Set(), stopSeen = new Set();
   // count quality: median person-box height over the last ~5 s (25 frames at 5 Hz) + the busiest zone's people per m²
   const medSmooth = Z.createSmoother(25);
+  const health = C.createHealth(); // the count itself failed (detector error / no camera picture): warn, never show a silent 0
   let qual = { estimate: false, small: false, collapse: false }, heatSel = -1; // heatSel: -1 = whole day, 0..23 = that hour's grid
   // per-zone runtime state is keyed by zone id; a zone whose shape changed (or an id reused after a delete) gets a new
   // generation so only that zone's dwell starts over — people inside the other zones keep their time and are not re-counted
@@ -51,7 +52,7 @@
   const polySig = z => JSON.stringify(z.poly);
   const mkRule = s => Z.createThresholdAlert({ holdMs: s.holdSec * 1000, clearMs: s.clearSec * 1000, cooldownMs: s.cooldownMin * 60000 });
   function resetRuntime() {
-    smooth.clear(); live.clear(); counted.clear(); dwell.reset(); counter.reset(); totalSmooth.reset(); medSmooth.reset();
+    smooth.clear(); live.clear(); counted.clear(); dwell.reset(); counter.reset(); totalSmooth.reset(); medSmooth.reset(); health.reset();
     qual = { estimate: false, small: false, collapse: false };
     hourSeen = new Set(); passSeen = new Set(); stopSeen = new Set(); hourKey = -1; lastNow = 0;
   }
@@ -157,12 +158,20 @@
   function render(P) {
     const tiles = $("tiles"); if (!tiles || !P.day) return;
     C.ensureDay(P.day);
+    const hs = health.state(), failed = hs.failed && !P.zc.demo, fe = $("crFail");
+    if (fe) {
+      const msg = !failed ? "" : hs.kind === "noframe"
+        ? T("cr.fail.noframe", "ไม่ได้รับภาพจากกล้อง จึงนับคนไม่ได้ในตอนนี้ ตัวเลขที่เห็นไม่ใช่จำนวนคนจริง (ไม่ใช่ 0): ตรวจว่ากล้องเปิดอยู่และไม่ถูกแอปอื่นใช้ แล้วกด \"เปิดกล้อง\" อีกครั้ง")
+        : T("cr.fail.error", "ตัวตรวจจับนับคนไม่สำเร็จ จึงยังไม่มีตัวเลขที่ใช้ได้ (ไม่ใช่ 0): ลองรีเฟรชหน้านี้ ถ้ายังเป็นอีกให้ใช้การนับด้วยมือและแจ้งผู้ดูแล");
+      fe.hidden = !failed;
+      if (fe.textContent !== msg) fe.textContent = msg;
+    }
     const day = P.day, h = new Date().getHours(), top = C.peakHours(day, 1)[0];
     const anyOn = P.zones.some(z => live.get(z.id) && live.get(z.id).on);
     tiles.textContent = "";
     tiles.append(
-      tile(T("cr.t.now", "คนในภาพตอนนี้"), qual.estimate ? "≈ " + total : String(total),
-        qual.estimate ? T("cr.q.tile", "ค่าประมาณความหนาแน่น ไม่ใช่ยอดนับที่แน่นอน") : T("cr.t.zones", "{n} โซน", { n: P.zones.length }), anyOn),
+      tile(T("cr.t.now", "คนในภาพตอนนี้"), failed ? "—" : qual.estimate ? "≈ " + total : String(total),
+        failed ? T("cr.fail.tile", "นับไม่ได้ในตอนนี้") : qual.estimate ? T("cr.q.tile", "ค่าประมาณความหนาแน่น ไม่ใช่ยอดนับที่แน่นอน") : T("cr.t.zones", "{n} โซน", { n: P.zones.length }), anyOn),
       tile(T("cr.t.peak", "มากสุดวันนี้"), String(day.peak), day.peakAt ? ZC.fmtClock(day.peakAt) : "—"),
       tile(T("cr.t.inout", "เข้า / ออก (เส้นนับ)"), line ? `${day.in} / ${day.out}` : "—",
         line ? T("cr.t.inside", "คงอยู่ข้างในราว {n} คน", { n: Math.max(0, day.in - day.out) }) : T("cr.t.noLine", "ยังไม่มีเส้นนับ")),
@@ -593,7 +602,8 @@
     dayRef = null;
   }
   function leaveDemo(P) {
-    if (!demoSave) return;
+    health.reset(); // Start / Stop clear any count-failed warning ("—" and the alert)
+    if (!demoSave) { if (P.render) P.render(); return; }
     for (const k of [...P.active.keys()]) P.clear(k); // demo banners; no log entry
     P.day = demoSave.day; P.log = demoSave.log; demoSave = null;
     ZC.store.del(DEMO_LOG);
@@ -632,6 +642,7 @@
     zoneFields: z => ({ role: ROLES.includes(z.role) ? z.role : "area", cap: Math.round(clampN(z.cap, 0, 10000)), area: Math.round(clampN(z.area, 0, 100000) * 10) / 10 }),
     defaults: { siteName: "", minVisitSec: 2, stopSec: 5, holdSec: 10, clearSec: 15, cooldownMin: 5, convKind: "signup", heatOverlay: true, sound: false, expectCrowd: 0 },
     newDay: () => C.newDay(ZC.dayKey()), onFrame, render, csv, demo, draw,
+    onDetectFail: kind => health.fail(kind), onDetectOk: () => health.ok(),
     demoZones: DEMO_ZONES.map(d => d.poly),
     zoneColor: z => live.get(z.id) && live.get(z.id).on ? "#f87171" : null,
     zoneLabel: z => { const v = live.get(z.id); return v ? T("cr.label", "{zone}: {n} คน", { zone: z.name, n: v.count }) : z.name; },
