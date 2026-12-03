@@ -259,6 +259,37 @@ restored copy; that was wrong: restored copies with the exact recorded hash alre
 recorded as field lines in their lock files: examlab-90 lines 26-30, pii-guard line 15, seller-settings lines 99-100), so
 the rule clears them.
 
+### pin-6: the current bytes must be a later lock of the same path (Fable review of pin-5, 2026-12-03)
+
+pin-5 was not stricter-or-equal: it never looked at the bytes now at the field path, so it also excused (1) never-locked
+bytes at the field path, (2) bytes recorded on no ledger line, and (3) a field path rolled back to OLD while the latest
+line says NEW, whenever `restored-*/` held the line's hash. Since pin-6 a line whose field path differs on disk is
+excused only when BOTH hold:
+
+- `<phase folder>/restored-*/<same file name>` holds the line's hash (pin-5 conditions unchanged), and
+- the bytes now at the field path are recorded for that SAME path on a LATER line of the SAME lock file
+  (`evals-locks/<phase>.sha256`): the path was re-locked after the line, and the line's own bytes are kept restored.
+
+pin-6 excuses a subset of what pin-5 excused. Test locked first: `tests/unit/eval-guard-restored-current.test.js`
+(10 tests; 4 pass / 6 fail on pin-5, 10 / 10 after; the 17 pin-5 tests still pass). Locked 2026-12-03T04:23:30Z as
+`~/LENSIQ-field/evals/eval-guard/pin-6/` (`eval-guard.mjs` 5433a758, `eval-guard-restored-current.test.js` c2e2307c);
+pin-4 and pin-5 files untouched. Real field: still 15 cleared, 0 remain (every one of the 15 lines has a later line for
+its path whose hash is the bytes now on disk).
+
+Omissions and limits, stated plainly:
+
+- The restored copy is still matched by file NAME, not by the path's relative name: the real copies are flat
+  (`fortune-90/restored-faca24d9/fortune-cut-check.mjs` for `v2/fortune-cut-check.mjs`; examlab-90
+  `restored-4aac0db4/exam-states.e2e.mjs` for `tests/e2e/exam-states.e2e.mjs`), and matching the relative path would
+  report them again. A copy for `a/x.mjs` can therefore count for `b/x.mjs` of the same phase, but only with exactly the
+  line's hash (the bytes are kept either way) and only when `b/x.mjs` was re-locked later to its current bytes.
+- The 8 restored copies of 2026-12-03 (faceread-90 x7, including `restored-f667c880/report-late.e2e.mjs`, and
+  fortune-90 x1) are recorded only in the docs late entries of commit aa4d3217 (section "Incident 2026-11-23 to
+  2026-11-24" below), not as lock lines in `evals-locks/faceread-90.sha256` / `fortune-90.sha256` or in the field
+  `locked.sha256`, unlike the older 8 (recorded 2026-11-21 as field lines plus `# field only`). A read-only replay of
+  `lock`'s no-overwrite check on 2026-12-03 finds no N1/N3 refusal for them, so they can be locked through the guard
+  (`<file>=-`, field only) as a separate owner decision; pin-6 does not depend on it.
+
 ## Lock records reconciled 2026-11-18
 
 Merge of main 8a0f5c7d into eval-guard-repo (commit a7552075; conflicts in `fortune-honest.sha256` and `merit.sha256`

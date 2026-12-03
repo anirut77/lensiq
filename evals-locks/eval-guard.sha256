@@ -59,3 +59,12 @@ cdac3309b453306508ba70d9c3a304ac9f9192371dfa82bea221e934cdc6f65d  tests/unit/eva
 d3a8927784cdc056671bd3c5b2df7793fa17fc3da704b2e84d304e5706b41ebd  pin-5/eval-guard-restored.test.js
 551fae2c6a04a2372af6a8d02ca30b8217282b766a1e4dc3e722b7596c319d96  tools/eval-guard.mjs  # repo file (same commit as lock 2026-12-03T03:57:24Z; field: ~/LENSIQ-field/evals/eval-guard/pin-5/eval-guard.mjs)
 d3a8927784cdc056671bd3c5b2df7793fa17fc3da704b2e84d304e5706b41ebd  tests/unit/eval-guard-restored.test.js  # repo file (same commit as lock 2026-12-03T03:57:24Z; field: ~/LENSIQ-field/evals/eval-guard/pin-5/eval-guard-restored.test.js)
+# RE-LOCK 2026-12-03 (coordinator, owner-channel entry 42, pin-6 after the Fable review of pin-5 d481746d: "stricter or equal" FAILED on 3 fixture cases): `repo --field` now excuses a
+# differing field path only when BOTH restored-*/<same name> holds the line's hash AND the bytes now at the field path are recorded for that same path on a LATER line of the same lock file.
+# pin-6 excuses a subset of pin-5. Test locked first: eval-guard-restored-current.test.js (10 tests; 4 pass / 6 fail on pin-5, 10 / 10 after); the 17 pin-5 tests still pass. Real field unchanged:
+# 15 lines cleared, 0 remain. `lock` unchanged. pin-4 and pin-5 field files untouched.
+# locked 2026-12-03T04:23:30Z (tools/eval-guard.mjs lock, 2 files)
+5433a758aee172383fc4e4456ffb5748d0de37d01c22e73b20e183556b354be5  pin-6/eval-guard.mjs
+c2e2307caabdf9303659668e8e5311d16b8f3155d61ff6ebd8edc47f08f1749e  pin-6/eval-guard-restored-current.test.js
+5433a758aee172383fc4e4456ffb5748d0de37d01c22e73b20e183556b354be5  tools/eval-guard.mjs  # repo file (same commit as lock 2026-12-03T04:23:30Z; field: ~/LENSIQ-field/evals/eval-guard/pin-6/eval-guard.mjs)
+c2e2307caabdf9303659668e8e5311d16b8f3155d61ff6ebd8edc47f08f1749e  tests/unit/eval-guard-restored-current.test.js  # repo file (same commit as lock 2026-12-03T04:23:30Z; field: ~/LENSIQ-field/evals/eval-guard/pin-6/eval-guard-restored-current.test.js)
