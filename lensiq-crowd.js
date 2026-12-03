@@ -51,6 +51,9 @@
  *     LIMIT (measured): a very dense crowd makes the count drop towards 0-2, NOT rise, so without the expected-crowd setting
  *     no automatic label appears for it.
  *
+ * DETECTION HEALTH: createHealth({failAt}) -> {ok(), fail("error"|"noframe"), reset(), state() -> {failed, kind, n}}; the page
+ *   shows a warning (and "—" instead of a number) once failAt frames in a row failed (HEALTH.failAt = 5, about 1 s).
+ *
  * STORAGE BUDGET (localStorage is ~5 MB for the whole origin, shared with every other LENSIQ page)
  *   compactDay(day) -> the same record without the per-minute map (only today's chart needs it) and with rounded numbers
  *     (a past day shrinks from ~50-75 KB to a few KB)
@@ -295,6 +298,21 @@
       small: count >= 2 && medH != null && medH > 0 && medH < QUALITY.smallH, collapse };
   }
 
+  // ---------- detection health (the count itself failed) ----------
+  // The detector can throw (model / backend error) or the camera can give no picture. Without this the page froze on the last
+  // number or recorded zeros as if nobody was there. failAt consecutive failed frames (5 Hz -> ~1 s) turn the warning on.
+  const HEALTH = Object.freeze({ failAt: 5 });
+  function createHealth({ failAt = HEALTH.failAt } = {}) {
+    let n = 0, kind = "";
+    const need = Math.max(1, Math.floor(Number(failAt)) || HEALTH.failAt);
+    return {
+      ok() { n = 0; kind = ""; },
+      fail(k) { n++; kind = k === "noframe" ? "noframe" : "error"; },
+      reset() { n = 0; kind = ""; },
+      state() { return n >= need ? { failed: true, kind, n } : { failed: false, kind: "", n: 0 }; }
+    };
+  }
+
   // ---------- storage budget ----------
   const DAY_KEEP = 60;
   const r2 = v => Math.round(v * 100) / 100;
@@ -319,7 +337,7 @@
   const api = { CROSS, lineSide, segmentsIntersect, crossStep, foot, createLineCounter, newGrid, gridAdd, gridMax, gridNorm, heatColor,
     newDay, ensureDay, addMinute, hourAvg, peakHours, series, zoneStat, avgDwellSec, density, rate, funnelRates, densityLevel, aggDay,
     DAY_KEEP, compactDay, planPrune, HEAT_H, heatHour, heatHours, addCross, quarterTable, zoneSummary, hotShare, peakReport, marketingTables,
-    QUALITY, countQuality };
+    QUALITY, countQuality, HEALTH, createHealth };
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   if (typeof window !== "undefined") root.LQCrowd = api;
 })(typeof window !== "undefined" ? window : globalThis);

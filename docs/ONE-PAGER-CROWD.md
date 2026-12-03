@@ -70,6 +70,8 @@ It runs on a phone or laptop camera and processes on the device. It does no face
 - **Line counting:** in / out, with an anonymous tracker.
 - **Warnings:** a "people look small" hint, and an "expected crowd at peak" setting that warns when the detector has
   collapsed.
+- **Count-failed warning:** if the detector errors or the camera gives no picture for about 1 s, the tile shows
+  "—" and a clear warning (TH/EN/ZH) says the count cannot be used; it never shows 0 for a failed count.
 - **Reports:** a marketing CSV (its header says the figures are estimates) and a JSON summary.
 
 **Never:** face recognition; age, gender or expression estimation (off in customer mode); video recording.
