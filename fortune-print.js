@@ -252,7 +252,7 @@
     // TH: "ที่ 15 สิงหาคม พ.ศ. 2533", "15 ส.ค. 2533", "เดือนสิงหาคม 2533", "สิงหาคม พ.ศ. 2533"
     new RegExp("(?:ที่\\s*)?(?:\\d{1,2}\\s*)?(?:เดือน\\s*)?(?:" + TH_MONTHS + ")(?:\\s*(?:ปี\\s*)?(?:" + ERA + "\\s*)?\\d{4})?", "g"),
     // EN: "15 August 1990", "August 15, 1990", "15th Aug 1990"
-    new RegExp("(?:\\b(?:the\\s+)?\\d{1,2}(?:st|nd|rd|th)?\\s+(?:of\\s+)?)?\\b(?:" + EN_MONTHS + ")(?:\\s+\\d{1,2}(?:st|nd|rd|th)?\\b)?(?:,?\\s*(?:" + ERA + "\\s*)?\\d{4}\\b)?", "gi"),
+    new RegExp("(?:\\b(?:the\\s+)?\\d{1,2}(?:st|nd|rd|th)?\\s+(?:of\\s+)?)?\\b(?:" + EN_MONTHS + ")(?![A-Za-z])(?:\\s+\\d{1,2}(?:st|nd|rd|th)?\\b)?(?:,?\\s*(?:" + ERA + "\\s*)?\\d{4}\\b)?", "gi"),
     // ZH: "1990年8月15日", "8月15日", "公元1990年"
     new RegExp("(?:" + ERA + "\\s*)?\\d{4}\\s*年(?:\\s*\\d{1,2}\\s*月)?(?:\\s*\\d{1,2}\\s*[日号])?|\\d{1,2}\\s*月\\s*\\d{1,2}\\s*[日号]", "g"),
     // numeric: "15/8/2533", "1990-08-15", and an era with its year "พ.ศ. 2533"
@@ -303,6 +303,76 @@
     const day = /(\d{1,2})\s*[日号]/.exec(s) || /(?<![\d年.:])(\d{1,2})(?![\d月.:])/.exec(s);
     return day ? { d: +day[1], m: mon } : null;
   }
+  /* ---------- the person's and the partner's day-month in any form (Fable review of 75677701, H1) ----------
+     A single date with an abbreviated month or no year ("Partner born 5 Sep", "Sep 5", "คู่ของคุณเกิด 5 ก.ย.", "9 月 5 号"), a range
+     with one month for both days ("5 - 9 ก.ย.", "Sep 5–9", "9月20日至25日"), a range with "to" / "ถึง" ("5 Sep to 9 Sep") or a numeric
+     "5/9 – 9/9" printed: only "d month – d month" and dates holding the full month word or the year were found, and a 1-digit day
+     never. Each form is found whole here, with every day-month it holds; one that holds the person's or the partner's day-month goes
+     whole (no "คู่ของคุณ: - 25 ก.ย." / "Partner Sep" / "伴侣 日至25日"). A range holding only the person's own day-month with a sign /
+     period label beside it stays (the sign's dates, as in the RANGE rule). */
+  const monthNo = s => {
+    s = String(s || "").replace(/\s+/g, "");
+    let i = TH_FULL.indexOf(s); if (i >= 0) return i + 1;
+    i = TH_ABBR.indexOf(s); if (i >= 0) return i + 1;
+    i = EN3.indexOf(s.slice(0, 3).toLowerCase()); return i >= 0 ? i + 1 : 0;
+  };
+  const DSEP = "\\s*(?:[–—~～-]|至|到|ถึง|\\bto\\b|\\buntil\\b|\\bthrough\\b)\\s*";
+  const DN = "(\\d{1,2})(?:st|nd|rd|th)?(?![\\d])";
+  const EMW = "((?:" + EN_MONTHS + ")(?![A-Za-z]))", THM = "(" + TH_MONTHS + ")";
+  // each: a regex and the day-months its match holds ([day, month-text-or-number] pairs; a missing month is the other end's)
+  const DAY_MONTH = [
+    // TH "5 ก.ย.", "วันที่ 5 กันยายน 2535", "5 - 9 ก.ย.", "5 ก.ย. ถึง 9 ก.ย."
+    [new RegExp("(?<![\\d.:/])(?:วันที่\\s*|ที่\\s*)?(\\d{1,2})(?:" + DSEP + "(\\d{1,2}))?\\s*(?:เดือน\\s*)?" + THM + YR + "?(?:" + DSEP + "(\\d{1,2})\\s*(?:เดือน\\s*)?" + THM + YR + "?)?", "g"),
+      x => [[x[1], x[3]], [x[2], x[3]], [x[4], x[5] || x[3]]]],
+    // ZH "9 月 5 号", "1992年9月5日", "9月20日至25日", "9月5日至9月9日"
+    [new RegExp("(?<!\\d)(?:(?:" + ERA + "\\s*)?\\d{4}\\s*年\\s*)?(\\d{1,2})\\s*月\\s*(\\d{1,2})\\s*([日号])?(?:" + DSEP + "(?:(\\d{1,2})\\s*月\\s*)?(\\d{1,2})\\s*[日号])?", "g"),
+      x => (x[3] || x[5] ? [[x[2], +x[1]], [x[5], +(x[4] || x[1])]] : [])],
+    // EN "5 Sep", "5th of September 1992", "5–9 Sep", "5 Sep to 9 Sep"
+    [new RegExp("(?<![\\d.:/])(?:\\bthe\\s+)?" + DN + "(?:" + DSEP + DN + ")?\\s+(?:of\\s+)?" + EMW + YR + "?(?:" + DSEP + DN + "\\s+(?:of\\s+)?" + EMW + YR + "?)?", "gi"),
+      x => [[x[1], x[3]], [x[2], x[3]], [x[4], x[5] || x[3]]]],
+    // EN "Sep 5", "Sep 5–9", "Sep 5 – Sep 9", "Sep 5, 1992"
+    [new RegExp("\\b" + EMW + "\\s+" + DN + "(?![A-Za-z])(?:" + DSEP + "(?:" + EMW + "\\s+)?" + DN + "(?![A-Za-z]))?" + YR + "?", "gi"),
+      x => [[x[2], x[1]], [x[4], x[3] || x[1]]]],
+    // numeric "5/9", "5/9 – 9/9" (a year after it is a full date: the date rules take it)
+    [/(?<![\d/.:])(\d{1,2})\s*\/\s*(\d{1,2})(?![\d/])(?:\s*(?:[–—~～-]|至|到|ถึง|\bto\b)\s*(\d{1,2})\s*\/\s*(\d{1,2})(?![\d/]))?/g,
+      x => [[x[1], +x[2]], [x[3], +x[4]]]],
+  ];
+  /** t with every day-month form that holds `mine` (the person's) or one of `theirs` (the partner's) taken out whole; hit() on each */
+  function cutDayMonths(t, mine, theirs, keep, hit) {
+    const eq = (a, b) => !!(a && b && a.d === b.d && a.m === b.m);
+    for (const [re, pairsOf] of DAY_MONTH) {
+      t = t.replace(re, (...a) => {
+        const m = a[0], all = a[a.length - 1], at = a[a.length - 2];
+        const ends = pairsOf(a).filter(p => p[0] && p[1]).map(p => ({ d: +p[0], m: typeof p[1] === "number" ? p[1] : monthNo(p[1]) }));
+        if (theirs.some(q => ends.some(e => eq(e, q)))) { hit(); return " "; }
+        if (!ends.some(e => eq(e, mine))) return m;
+        if (ends.length > 1) {
+          const before0 = all.slice(Math.max(0, at - 40), at), after = all.slice(at + m.length, at + m.length + 40);
+          const bornHere = BIRTH_WORD.test(before0.replace(BIRTH_SIGN, " ").split(/[·•()（）。，,;；|\n]/).pop());
+          if (!bornHere && (LABEL_BEFORE.test(before0) || LABEL_AFTER.test(after))) return keep(m);
+        }
+        hit(); return " ";
+      });
+    }
+    return t;
+  }
+  /* ---------- a month word is a date only as a date (Fable review of 75677701, H2) ----------
+     With the birth or partner month "May" every "may" was taken out ("You may find luck" -> "You find luck": a hedged reading read as
+     certain). "may", "march", "mar" and "august" are also ordinary words: alone (no day or year beside it) such a word is the month
+     only after "in / of / during / since / until / from / born …", or capitalised and, for "May", not a sentence's first word
+     ("May you find peace" is the verb). */
+  const AMBIG_MONTH = /^(?:may|march|mar\.?|august)$/i;
+  function monthMeant(m, at, all) {
+    const w = m.trim();
+    if (/\d/.test(w) || !AMBIG_MONTH.test(w)) return true;
+    const before = all.slice(Math.max(0, at - 30), at);
+    if (/\b(?:in|of|during|since|until|till|from|born|early|late|mid|month)\s*[-:]?\s*$/i.test(before)) return true;
+    if (!/^[A-Z]/.test(w)) return false;
+    if (/^may$/i.test(w)) return !/(?:^|[.!?。！？:;"“(\n])\s*$/.test(before);
+    return true;
+  }
+  const WEEKDAY = /วัน(?:อาทิตย์|จันทร์|อังคาร|พุธ|พฤหัส|ศุกร์|เสาร์)|(?:sun|mon|tues|wednes|thurs|fri|satur)day|周[一二三四五六日天]|星期[一二三四五六日天]/i;
+  const EN_MONTH_WORD = new RegExp("^(?:" + EN_MONTHS + ")$", "i");
   /** every form a birth value can take in a date (a BE year also as CE and back) */
   function birthForms(values) {
     const out = new Set();
@@ -330,7 +400,9 @@
     // birth date's, and a range with the partner's day-month at an end, or the partner's year, goes whole (privacy wins)
     const partners = [].concat(per.partner || []).map(v => String(v || "").trim()).filter(Boolean);
     const pParts = [].concat(...partners.map(v => v.split(/\s+/))).filter(x => x.length >= 3 || /^\d{4}$/.test(x));
-    const forms = birthForms(parts.filter(x => x.length >= 3 || /^\d{4}$/.test(x)).concat(pParts));
+    // an English month word typed (a partner's month select) is a date word like the birth month: it goes only as a date (H2)
+    const typedMonths = (per.typed || []).map(v => String(v || "").trim()).filter(v => EN_MONTH_WORD.test(v));
+    const forms = birthForms(parts.filter(x => x.length >= 3 || /^\d{4}$/.test(x)).concat(pParts, typedMonths));
     const SP = share(), scrub = o.scrub || (SP && SP.scrub);
     // what the person typed and their names go first, whole, even when they hold a range ("\u0E1C\u0E21\u0E40\u0E01\u0E34\u0E14 15 \u0E2A.\u0E04. - 20 \u0E2A.\u0E04. \u0E08\u0E30\u0E14\u0E35\u0E44\u0E2B\u0E21");
     // a bare number ("15", "8") or a value that is only a piece of a range in the text is a date piece and waits for the date and
@@ -341,13 +413,25 @@
     // goes first, whole, also when a birth-date word sits inside it ("is August good for my secret surgery?", "… may fire me",
     // name "August Smith"): the date rules are case-insensitive and would cut the word and leave the rest of the typed text.
     const own = [].concat(per.typed || [], per.names || [], per.ages || []).map(v => String(v || "").trim()).filter(v => v && !/^\d+$/.test(v));
+    const notMonth = v => !EN_MONTH_WORD.test(String(v || "").trim());
+    const bd = dayMonth(per.birth), pdm = partners.map(dayMonth).filter(Boolean);
     if (scrub && own.length) {
       /** @type {number[][]} */ const spans = [];
       for (const re of DATE_PHRASES.concat([RANGE])) {
         re.lastIndex = 0; let x;
         while ((x = re.exec(t))) {
           if (!x[0]) { re.lastIndex++; continue; }
-          if (re === RANGE || forms.some(f => x[0].toLowerCase().includes(f))) spans.push([x.index, x.index + x[0].length]);
+          if (re === RANGE || (forms.some(f => x[0].toLowerCase().includes(f)) && monthMeant(x[0], x.index, t))) spans.push([x.index, x.index + x[0].length]);
+        }
+        re.lastIndex = 0;
+      }
+      // a day-month form holding the person's or the partner's day-month is a date too ("9月" in "9月5日", H1)
+      for (const [re, pairsOf] of DAY_MONTH) {
+        re.lastIndex = 0; let x;
+        while ((x = re.exec(t))) {
+          if (!x[0]) { re.lastIndex++; continue; }
+          const ends = pairsOf(x).filter(p => p[0] && p[1]).map(p => ({ d: +p[0], m: typeof p[1] === "number" ? p[1] : monthNo(p[1]) }));
+          if ([bd].concat(pdm).some(q => q && ends.some(e => e.d === q.d && e.m === q.m))) spans.push([x.index, x.index + x[0].length]);
         }
         re.lastIndex = 0;
       }
@@ -360,7 +444,7 @@
         }
         return false;
       };
-      const first = own.filter(v => { RANGE.lastIndex = 0; const r = RANGE.test(v); RANGE.lastIndex = 0; return r || !piece(v); });
+      const first = own.filter(notMonth).filter(v => { RANGE.lastIndex = 0; const r = RANGE.test(v); RANGE.lastIndex = 0; return r || !piece(v); });
       if (first.length) t = scrub(t, first, false);
     }
     // own values that mark a range as the person's (F2 / F3), without over-cutting (Fable K1-K4): a value shorter than 2
@@ -371,9 +455,7 @@
     const yNow = new Date().getFullYear(), nearYear = y => [yNow - 1, yNow, yNow + 1, yNow + 542, yNow + 543, yNow + 544].includes(+y);
     const ownLow = own.filter(v => v.length >= 2 && !DATE_PIECE.test(v)).map(v => v.toLowerCase());
     const typedYears = (per.typed || []).map(v => String(v || "").trim()).filter(v => /^\d{4}$/.test(v) && !nearYear(v));
-    const bd = dayMonth(per.birth);
     const isBirth = e => { const x = dayMonth(e); return !!(bd && x && x.d === bd.d && x.m === bd.m); };
-    const pdm = partners.map(dayMonth).filter(Boolean);
     const isPartner = e => { const x = dayMonth(e); return !!(x && pdm.some(q => q.d === x.d && q.m === x.m)); };
     let cut = false;
     // fixed ranges are set aside under a mark with no digit or letter in it (nothing below can match it), and put back at the end;
@@ -411,17 +493,26 @@
       if (labelled || !birthEnd) return keep(m);
       cut = true; return " ";
     });
+    // H1: the person's and the partner's day-month in any other form (single, one month for both days, "to" / "ถึง", d/m)
+    if (bd || pdm.length) t = cutDayMonths(t, bd, pdm, keep, () => { cut = true; });
     const back = s => (kept.length ? s.replace(/\uE000([\uE100-\uE1FF])\uE001/g, (_, c) => kept[c.charCodeAt(0) - 0xE100] || "") : s);
     if (forms.length) {
       for (const re of DATE_PHRASES) {
-        t = t.replace(re, m => (forms.some(f => m.toLowerCase().includes(f)) ? ((cut = true), " ") : m));
+        // a bare month word that is not meant as a month ("you may find") stays (H2); one that goes leaves a mark so its
+        // preposition goes with it ("born in May," -> "born,")
+        t = t.replace(re, (m, at, all) => (!forms.some(f => m.toLowerCase().includes(f)) ? m : !monthMeant(m, at, all) ? m
+          : ((cut = true), /\d/.test(m) ? " " : "\uE002")));
       }
     }
-    const values = [].concat(per.typed || [], per.names || [], per.ages || [], parts.filter(x => x.length >= 3));
+    // month words go only as dates (above), never as a plain word anywhere (H2)
+    const values = [].concat(per.typed || [], per.names || [], per.ages || [], parts.filter(x => x.length >= 3)).filter(v => notMonth(v) || (per.names || []).includes(v));
     if (scrub) t = scrub(t, values, false);
     if (cut || back(t) !== String(text)) {
       // a date shell left behind ("ที่ 15 พ.ศ.", "15 พ.ศ.", "年8月", "Born on Wednesday · 15"): never a broken date on paper
-      t = t.replace(new RegExp("(?:ที่\\s*)?(?:\\d{1,2}\\s*)?" + ERA + "(?!\\s*\\d)", "g"), " ")
+      t = t.replace(/(?:\b(?:in|of|during|since|until|till|from)\s+)?\uE002/gi, " ")
+        // the partner's weekday left alone in the page line's brackets ("(วันเสาร์ · 5 ก.ย. 2535)" -> "(วันเสาร์ ·)"): it goes too
+        .replace(/[(（]\s*((?:[^()（）·]|[(（][^()（）]*[)）]){1,40}?)\s*·\s*[)）]/g, (w, inner) => (WEEKDAY.test(inner) ? " " : w.replace(/\s*·\s*(?=[)）]$)/, "")))
+        .replace(new RegExp("(?:ที่\\s*)?(?:\\d{1,2}\\s*)?" + ERA + "(?!\\s*\\d)", "g"), " ")
         .replace(/(?:^|(?<=[\s·(（]))(?:ที่\s*)?\d{1,2}(?=\s*(?:$|[·(（,，]|เวลา|\(ไม่))/g, " ")
         .replace(/(?<!\d)年\s*\d{1,2}\s*月(?:\s*\d{1,2}\s*[日号])?|(?<!\d)月\s*\d{1,2}\s*[日号]/g, " ")
         .replace(/\s*·\s*(?=$|[·(（])/g, " ").replace(/^\s*·\s*/, "")
@@ -545,18 +636,18 @@
      own cut, locked). No unit fits: the group is left out. */
   const LIMIT_A4 = { th: { sum: 600, main: 380, plan: 220 }, en: { sum: 700, main: 440, plan: 260 }, zh: { sum: 220, main: 140, plan: 90 } };
   const LEADIN_A4 = {
-    th: { end: [/(?:ดังนี้|ต่อไปนี้|ได้แก่|เช่น|[:：])$/, /(?:^|\s)(?:สำหรับ|เกี่ยวกับ|ในเรื่อง)\S*$/, /(?:และ|แต่|หรือ|กับ|ว่า|คือ|โดย|เพราะ|ซึ่ง)$/],
+    th: { end: [/(?:ดังนี้|ต่อไปนี้|ได้แก่|เช่น|ประกอบด้วย|อาทิ)(?:นะ)?(?:ครับ|ค่ะ|คะ|จ้ะ)?[:：]?$/, /[:：]$/, /(?:^|\s)(?:สำหรับ|เกี่ยวกับ|ในเรื่อง)\S*$/, /(?:และ|แต่|หรือ|กับ|ว่า|คือ|โดย|เพราะ|ซึ่ง)$/],
       front: /^.{0,80}?(?:ดังนี้|ต่อไปนี้)[:：]?\s+(?=\S)/ },
-    en: { end: [/(?:as follows|the following|below|including|includes?|such as|for example)[.:,]?$/i, /[:：]$/, /\b(?:and|but|with|or)[.,]?$/i],
+    en: { end: [/(?:as follows|the following|below|including|includes?|such as|for example|namely|e\.g|i\.e)[.:,]?$/i, /[:：]$/, /\b(?:and|but|with|or)[.,]?$/i],
       front: /^.{0,120}?(?:as follows|the following)[:.]?\s+(?=\S)/i },
-    zh: { end: [/(?:如下|以下|包括|例如|比如)[。：:，,]?$/, /[：:]$/, /(?:和|但|与|而|对于|关于)[。，,]?$/], front: /^.{0,60}?(?:如下|以下)[：:，,]\s*(?=\S)/ },
+    zh: { end: [/(?:如下|以下|包括|例如|比如说?|详见下文|分别是|分别为)[。：:，,]?$/, /[：:]$/, /(?:和|但|与|而|对于|关于)[。，,]?$/], front: /^.{0,60}?(?:如下|以下)[：:，,]\s*(?=\S)/ },
   };
   // a sentence mark followed by a space. A dot is not one after an abbreviation or in a number (Fable G2): Thai uses the dot for
   // abbreviations ("พ.ศ.", "ก.ค.", "10.30 น."), so in Thai text a dot ends a sentence only after a Latin word (an English sentence
   // quoted in Thai text); in English a dot after a short abbreviation ("No.", "Dr.", "vs.", "a.m.", "Sep."), a single letter,
   // or before a small letter or a digit is not a sentence end
   const SENT_END = { th: /[.!?](?=\s)/g, en: /[.!?](?=\s)/g, zh: /[。！？]/g };
-  const EN_ABBR = /(?:^|[\s(])(?:[A-Za-z]|no|nos|dr|mr|mrs|ms|st|vs|etc|approx|jr|sr|prof|fig|figs|vol|ca|cf|incl|dept|est|jan|feb|mar|apr|jun|jul|aug|sep|sept|oct|nov|dec|mon|tue|tues|wed|thu|thur|thurs|fri|sat|sun|[a-z]+\.[a-z]+)$/i;
+  const EN_ABBR = /(?:^|[\s(])(?:[A-Za-z]|no|nos|dr|mr|mrs|ms|st|vs|mt|rd|ave|ltd|co|inc|etc|approx|jr|sr|prof|fig|figs|vol|ca|cf|incl|dept|est|jan|feb|mar|apr|jun|jul|aug|sep|sept|oct|nov|dec|mon|tue|tues|wed|thu|thur|thurs|fri|sat|sun|[a-z]+\.[a-z]+)$/i;
   const realEnd = (s, i, lang) => {
     if (s[i] !== ".") return true;
     if (lang === "th" && !/[A-Za-z]$/.test(s.slice(0, i))) return false;

@@ -288,3 +288,24 @@ fortune-print-short-sentences S4 / S5).
   characters, so a one-character name ("明", "A") is not taken out of the text, on the card or on paper; K3 only stopped it from
   marking a range. Taking out one character everywhere would cut ordinary words ("明白"); a whole-word rule for such names needs a
   decision (the same scrub serves the share card).
+
+## 2026-12-03: Fable review of 75677701 (H1, H2, G2 minor), test first
+
+All tests in `tests/unit/fortune-print-signrange7.test.js` except H1f (a guard that sign ranges stay) failed on 75677701 first (8 of 9).
+- H1 (privacy): with birth data off, the person's and the partner's day-month went only as "d month – d month" or with the full
+  month word / the year; "Partner born 5 Sep", "Sep 5–9", "5 Sep to 9 Sep", "คู่ของคุณเกิด 5 ก.ย.", "5 - 9 ก.ย.", "5 ก.ย. ถึง 9 ก.ย.",
+  "5/9 – 9/9", "9 月 5 号" printed, and a two-digit day left a shell ("คู่ของคุณ: - 25 ก.ย.", "Partner Sep", "伴侣 日至25日").
+  scrubText now finds each day-month form whole (single date, one month for both days, "to" / "ถึง" / "至", numeric d/m; TH / EN /
+  ZH, abbreviated or full month, with or without a year) and takes out the whole form when it holds the person's or the partner's
+  day-month. A range with only the person's own day-month at an end and a sign / period label beside it stays (as before); the
+  partner's always goes. The page's partner line ("(วันเสาร์ · 5 ก.ย. 2535)", horoscope.js compatWho) loses its date, its "·" and
+  the partner's weekday, not "(วันเสาร์ ·)". K1-K4 and signrange2-6 still pass.
+- H2 (claim rule): a birth or partner month "May" took every "may" out ("You may find luck" -> "You find luck"). An English month
+  word now goes only as a date: beside a day or a year, after "in / of / during / since / until / from / born", or capitalised
+  ("May" not as a sentence's first word: "May you find peace" is the verb). A typed month word (partner's month select) is no
+  longer taken out as a plain word everywhere; "born in May," prints as "born,". A name is still taken out as typed.
+- G2 (minor): "Mt.", "Rd.", "Ave.", "Ltd." (also "Co.", "Inc.") are not sentence ends; lead-in endings also "ประกอบด้วย", "อาทิ",
+  "ดังนี้ครับ / ค่ะ", "namely", "e.g.", "i.e.", "详见下文", "分别是 / 分别为", "比如说".
+- Known gaps (not changed): item 5, paragraph consistency: with the element balance in words on the card, the horoscope reading
+  paragraph still shows "ธาตุน้ำ 94%". The share card's own scrub (fortune-share.js cardModel) still takes "may" out when the birth
+  or partner month is "May" (the card, not the paper; the same rule would fix it there).
