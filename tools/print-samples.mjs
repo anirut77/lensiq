@@ -29,6 +29,8 @@ const detScript = `(() => { window.__LQ_FAKE_CAMS = { n: 1, mode: "ok" }; window
 const sections = n => `document.querySelectorAll(".fa-section").length >= ${n} && !document.querySelector(".fa-loading, [aria-busy=true] .fa-section")`;
 const setSel = (id, v) => `(() => { const e = document.getElementById(${S(id)}); e.value = ${S(v)};
   e.dispatchEvent(new Event("input", { bubbles: true })); e.dispatchEvent(new Event("change", { bubbles: true })); })()`;
+const LC = `(() => { document.getElementById("lcDay").value = "15"; document.getElementById("lcMonth").value = "5"; document.getElementById("lcYear").value = "2533";
+  document.getElementById("lcTime").value = "07:30"; document.querySelector("#lcForm button[type=submit]").click(); })()`;
 const READ = {
   palm: async p => {
     await p.waitFor(`!!(window.__palm && document.getElementById("plEngine").classList.contains("ok"))`, 10000);
@@ -66,6 +68,19 @@ const READ = {
     await p.evaluate(() => document.getElementById("nmGo").click());
     await p.waitFor(`!document.getElementById("nmResult").hidden && document.getElementById("nmStrip").textContent.trim().length > 0`, 15000);
   },
+  // bazi / lifegraph / report (relock10, owner entry 73): synthetic birth 15 May 2533 07:30 (no person); OFF, so no day / hour pillar
+  // and no exact age on paper
+  bazi: async p => { await p.evaluate(LC); await p.waitFor(sections(2), 20000); },
+  lifegraph: async p => { await p.evaluate(LC); await p.waitFor(sections(2), 20000); },
+  report: async p => {
+    await p.waitFor(`!!window.__rp && document.getElementById("rpMode").textContent.length > 10`, 10000);
+    await p.evaluate(() => {
+      document.querySelector('[data-rp-type="report_basic"]').click();
+      const set = (id, v) => { const e = document.getElementById(id); if (e) { e.value = v; e.dispatchEvent(new Event("change", { bubbles: true })); } };
+      set("rpADay", "15"); set("rpAMonth", "5"); set("rpAYear", "2533"); document.getElementById("rpGo").click();
+    });
+    await p.waitFor(`document.querySelectorAll("#rpOut .rp-part").length >= 3`, 15000);
+  },
   faceread: async p => {
     await p.evaluate(() => document.getElementById("frStartCam").click());
     await p.waitFor(`!document.getElementById("frRead").hidden && document.querySelector("#frCam.live")`, 10000);
@@ -85,7 +100,9 @@ const FORTUNE_JOBS = [["horoscope", "A4", "1-horoscope-A4-TH.pdf"], ["horoscope"
   // A4 short version ("ฉบับย่อ", entry 39 item 3): the new control [data-lq-sp="print-short"]; the files above are the full report
   ["horoscope", "A4short", "7-horoscope-A4-short-TH.pdf"], ["palm", "A4short", "8-palm-A4-short-TH-sample-lines.pdf"], ["faceread", "A4short", "9-faceread-A4-short-TH.pdf"],
   // numbers page (entry 74 item 1, synthetic phone number): full A4 and 80 mm (the page offers no short A4 control)
-  ["numbers", "A4", "10-numbers-A4-TH.pdf"], ["numbers", "80mm", "11-numbers-80mm-TH.pdf"]];
+  ["numbers", "A4", "10-numbers-A4-TH.pdf"], ["numbers", "80mm", "11-numbers-80mm-TH.pdf"],
+  // relock10: bazi, life graph and report (synthetic birth; no day / hour pillar, no exact age with OFF)
+  ["bazi", "A4", "12-bazi-A4-TH.pdf"], ["lifegraph", "A4", "13-lifegraph-A4-TH.pdf"], ["report", "A4", "14-report-A4-TH.pdf"]];
 const JOBS = FORTUNE ? FORTUNE_JOBS : PHOTO ? PHOTO_JOBS : COLOUR ? [["horoscope", "A4", "1-horoscope-A4-TH-colour.pdf"], ["tarot", "A4", "2-tarot-A4-TH-colour.pdf"]] : [
   ["horoscope", "A4", "1-horoscope-A4-TH.pdf"], ["tarot", "A4", "2-tarot-A4-TH.pdf"], ["faceread", "A4", "3-faceread-A4-TH.pdf"],
   ["horoscope", "A5", "4-horoscope-A5-TH.pdf"], ["tarot", "80mm", "5-tarot-80mm-receipt-TH.pdf"],
@@ -101,7 +118,7 @@ const done = [];
 try {
   for (const [p, size, file, photoOn] of JOBS) {
     const cam = p === "faceread" || p === "palm";
-    const page = await browser.newPage(null, { initScripts: [`try { localStorage.setItem("lq-lang", "th"); } catch (e) {}`, `window.print = () => { window.__printed = (window.__printed || 0) + 1; };`].concat(cam ? [fakeCams, detScript] : []) });
+    const page = await browser.newPage(null, { initScripts: [`try { localStorage.setItem("lq-lang", "th"); } catch (e) {}`, `window.print = () => { window.__printed = (window.__printed || 0) + 1; };`].concat(cam ? [fakeCams, detScript] : []), isolated: p === "report" });
     try {
       await page.send("Emulation.setDeviceMetricsOverride", { width: 375, height: 800, deviceScaleFactor: 2, mobile: true });
       await page.goto(`${base}/${p}.html${cam ? "?cpu&fakedet&nosw" : "?nosw"}`);

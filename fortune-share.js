@@ -111,7 +111,13 @@
   }
   /** every way a typed value can show up again in the text (numbers with or without separators, a BE / CE year) */
   function patternsOf(v) {
-    v = String(v || "").trim(); if (v.length < 2) return [];
+    v = String(v || "").trim();
+    // a name typed with < > { } is written into the reading without them (palm.js, faceread.js, fortune-ai.js; Fable G2)
+    const bare = v.replace(/[<>{}]/g, "").trim();
+    if (bare && bare !== v) return patternsOf(bare).concat(v.length < 2 ? [] : [new RegExp(esc(v), "gi")]);
+    // a 1-character name only where the Thai reading writes it: after คุณ / น้อง / พี่, not before a Thai mark (Fable G1)
+    if (v.length === 1) return [new RegExp("(?<=คุณ|น้อง|พี่)" + esc(v) + "(?!\\p{M})", "gu")];
+    if (v.length < 2) return [];
     const out = [new RegExp(esc(v), "gi")];
     const d = v.replace(/\D+/g, "");
     if (d.length >= 5) out.push(new RegExp(d.split("").join("[\\s.-]?"), "g"));
@@ -153,12 +159,17 @@
     const birthOn = !!inc.birth, photoOn = !!(inc.photo && o.hasPhoto && P.photo), artOn = P.artOpt ? !!inc.art : true;
     const always = [].concat(per.typed || []);
     const personal = [].concat(per.names || [], per.ages || [], String(per.birth || "").split(/\s+/).filter(x => x.length >= 3));
-    let t = scrub(o.gist, birthOn ? always : always.concat(personal), !birthOn);
+    // the numbers page with personal details off: a line holding a number (a pair, the sum, the score) is made from the typed value
+    // and is left out whole, before the scrub joins the lines (G4)
+    const numOff = o.page === "numbers" && !birthOn;
+    const gist = numOff ? splitLines(String(o.gist || ""), lang).filter(s => !/\d/.test(s)).join(lang === "th" ? "  " : lang === "zh" ? "" : " ") : o.gist;
+    let t = scrub(gist, birthOn ? always : always.concat(personal), !birthOn);
     const C = crisis(), safe = s => !!s && (!o.safety || !o.safety.isSafe || o.safety.isSafe(s)) && !(C && C.check && C.check(s));
     if (o.safety && o.safety.filterText) { try { t = o.safety.filterText(t); } catch (e) { /* keep the per-line check */ } }
     const lines = []; let used = 0;
     for (const s of splitLines(t, lang)) {
       if (!safe(s) || used >= MAX[lang]) continue;
+      if (numOff && /\d/.test(s)) continue;
       const x = cut(s, MAX[lang] - used, lang);
       if (!safe(x.replace(/…$/, ""))) continue;
       lines.push(x); used += x.length;

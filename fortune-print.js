@@ -552,6 +552,35 @@
   /** a text that states the lagna / ascendant's sign (owner inbox entry 73: lagna is not printed with OFF); a heading or the
    * "enter your birth time" note names no sign and stays */
   const SIGNS = "เมษ|พฤษภ|เมถุน|มิถุน|กรกฎ|สิงห์|กันย์|ตุลย์|พิจิก|ธนู|มังกร|กุมภ์|มีน|Aries|Taurus|Gemini|Cancer|Leo|Virgo|Libra|Scorpio|Sagittarius|Capricorn|Aquarius|Pisces|白羊|金牛|双子|巨蟹|狮子|处女|天秤|天蝎|射手|摩羯|水瓶|双鱼";
+  /* relock10 (Fable review of eab2c92d, G3): the BaZi day and hour pillars of the person (and the partner) are worked out here from
+     the birth date and time (day pillar by the Julian day number, 2000-01-01 = 戊午; hour stem by 五鼠遁), with the next / previous
+     day and the next hour branch when the time is near a boundary (true solar time, the late 子 hour); a text holding one of them
+     is not printed with OFF. Three or more pillars in a row ("庚午 辛巳 庚辰 庚辰") are the chart itself and never print with OFF.
+     Today's / this month's pillar and the month / year pillar are other values and stay (unless they happen to equal one). */
+  const STEMS = "甲乙丙丁戊己庚辛壬癸", BRANCHES = "子丑寅卯辰巳午未申酉戌亥";
+  const PILLAR_RUN = new RegExp("(?:[" + STEMS + "][" + BRANCHES + "]\\s*){3,}");
+  const jdn = (y, m, d) => { const a = Math.floor((14 - m) / 12), y2 = y + 4800 - a, m2 = m + 12 * a - 3; return d + Math.floor((153 * m2 + 2) / 5) + 365 * y2 + Math.floor(y2 / 4) - Math.floor(y2 / 100) + Math.floor(y2 / 400) - 32045; };
+  const gz = i => STEMS[((i % 10) + 10) % 10] + BRANCHES[((i % 12) + 12) % 12];
+  /** the day / hour pillars a birth text ("15 พฤษภาคม 2533 07:30") can give, or [] */
+  function ownPillars(birth) {
+    const s = String(birth || ""), dm = dayMonth(s), ym = /(?<!\d)(\d{4})(?!\d)/.exec(s);
+    if (!dm || !ym) return [];
+    const y = +ym[1] > 2300 ? +ym[1] - 543 : +ym[1], tm = /(?<![\d/])(\d{1,2})\s*[:.]\s*(\d{2})(?!\d)/.exec(s);
+    const mins = tm ? +tm[1] * 60 + +tm[2] : -1, out = new Set(), offs = [0];
+    if (mins >= 22 * 60) offs.push(1);
+    if (mins >= 0 && mins < 60) offs.push(-1);
+    for (const o of offs) {
+      const i = (((jdn(y, dm.m, dm.d) + o - 2451545 + 54) % 60) + 60) % 60;
+      out.add(gz(i));
+      if (mins < 0) continue;
+      const r = (mins + 60) % 120, hb = Math.floor(((mins + 60) % 1440) / 120);
+      for (const b of [hb].concat(r < 50 ? [hb - 1] : [], r > 70 ? [hb + 1] : [])) { const bb = ((b % 12) + 12) % 12; out.add(STEMS[((i % 10) % 5 * 2 + bb) % 10] + BRANCHES[bb]); }
+    }
+    return [...out];
+  }
+  // an exact age (owner inbox entry 73: exact ages are not printed with OFF; the life-graph age list counts as exact ages, owner call
+  // still open): "อายุ 43", "ตอน 43 ปี", "43岁", "3.1 岁", "age 43"; only on a page that holds a birth date (palm / face ages stay)
+  const AGE_ANY = /อายุ\s*\d|(?:ตอน|เมื่อ|ราว|ที่|ถึง)\s*\d{1,3}(?:[.,]\d+)?\s*ปี|\d{1,3}(?:[.,]\d+)?\s*(?:岁|歲)|\b(?:ages?|aged)\s+\d/i;
   const LAGNA_VAL = new RegExp("(?:ลัคนา|\\bascendant\\b|\\brising\\s+sign\\b|上升(?:星座)?)[^。.!?\\n()（）]{0,16}?(?:" + SIGNS + ")", "i");
   /** what OFF looks for, from fortune-share.js personal(): { free: tests, dateIn(s) } */
   function offFacts(personal) {
@@ -564,10 +593,16 @@
     const own = Array.isArray(per.free) ? [].concat(per.free, per.names || []) :
       [].concat(per.typed || [], per.names || []).map(v => String(v || "").trim()).filter(v => v.length >= 2 && (!datePiece(v) || (per.names || []).includes(v)));
     const free = [];
-    for (const v0 of own) {
+    // the pages strip < > { } from a name before writing it into the reading (palm.js, faceread.js, fortune-ai.js; Fable G2): that
+    // form is matched too
+    const forms0 = [];
+    for (const v0 of own) { forms0.push(v0); const x = String(v0 || "").replace(/[<>{}]/g, "").trim(); if (x && x !== String(v0 || "").trim()) forms0.push(x); }
+    for (const v0 of forms0) {
       const v = normT(v0), sq = v.replace(/\s+/g, ""); if (!sq) continue;
       if (/^[\d\s.\-/()+]+$/.test(v)) { const d = v.replace(/\D+/g, ""); if (d) { const re = new RegExp("(?<!\\d)" + d.split("").join("[\\s.\\-/]?") + "(?!\\d)"); free.push((nt) => re.test(nt)); } continue; }
-      if (sq.length === 1) { const re = new RegExp("(?<![\\p{L}\\p{N}\\p{M}])" + escRe(sq) + "(?![\\p{L}\\p{N}\\p{M}])", "u"); free.push((nt) => re.test(nt)); continue; }
+      // a 1-character value: as a word, or written after คุณ / น้อง / พี่ ("คุณ明", "คุณฮมี": fortune-ai.js writes the nickname as
+      // "คุณ" + name; Fable G1), never before a Thai mark ("คุณค่า" with a name "ค")
+      if (sq.length === 1) { const re = new RegExp("(?<![\\p{L}\\p{N}\\p{M}])" + escRe(sq) + "(?![\\p{L}\\p{N}\\p{M}])|(?<=คุณ|น้อง|พี่)" + escRe(sq) + "(?!\\p{M})", "u"); free.push((nt) => re.test(nt)); continue; }
       if (/^[a-z\s'.-]+$/.test(v)) { const re = new RegExp("(?<![a-z0-9])" + escRe(v).replace(/\s+/g, "\\s*") + "(?![a-z0-9])"); free.push((nt) => re.test(nt)); }
       else free.push((nt, st) => st.includes(sq));
       if (sq.length > 12) { const pre = sq.slice(0, 12); free.push((nt, st) => st.includes(pre)); }
@@ -609,8 +644,12 @@
     const yyRe = yy.length ? new RegExp("[''‘’`]\\s?(?:" + yy.join("|") + ")(?!\\d)|(?<![\\d'‘’])(?:" + yy.join("|") + ")\\s*年") : null;
     const xu = [...new Set(ages.flatMap(a => [+a + 1, +a + 2]).map(String))];
     const xuRe = ages.length ? new RegExp("(?:虚岁|虛歲)\\s*(?:" + xu.concat(ages).join("|") + ")(?!\\d)") : null;
+    const pills = [...new Set([per.birth].concat(partners).flatMap(ownPillars))];
+    const pillRe = pills.length ? new RegExp(pills.join("|")) : null;
+    const ageAny = bd || pdm.length || birthParts.some(v => /^\d{4}$/.test(v)) ? AGE_ANY : null;
     function dateIn(s) {
       let hit = false;
+      if (PILLAR_RUN.test(s) || (pillRe && pillRe.test(s)) || (ageAny && ageAny.test(s))) return true;
       s = zhNumDate(String(s));
       // a range with the person's own day-month and a sign / period label beside it is the sign's dates; it stays unless it also
       // holds a birth / partner year
@@ -625,6 +664,7 @@
       if (xuRe && xuRe.test(r)) return true;
       if (LAGNA_VAL.test(r)) return true;
       if (/[(（]\s*\d+[.,]\d+\s*°\s*[)）]/.test(r)) return true; // a synastry orb "(2.3°)": an exact value from both births
+      if (/[(（]\s*(?:\d|10)(?:[.,]\d+)?\s*°\s*[)）]/.test(r)) return true; // and "(2°)" (compat.js rounds it; an aspect angle is 60° or more)
       mdRe.lastIndex = 0; let q;
       while ((q = mdRe.exec(r))) { const a = +q[1], b = +q[2]; if (dms.some(x => x.m === a && x.d === b)) { mdRe.lastIndex = 0; return true; } }
       if (monthRe && BIRTH_WORD.test(r.replace(BIRTH_SIGN, " ")) && monthRe.test(r)) return true;
@@ -636,7 +676,7 @@
       }
       return false;
     }
-    return { free, dateIn, any: !!(bd || pdm.length || yearRe || timeRe || ageRe || dayRe) };
+    return { free, dateIn, any: !!(bd || pdm.length || yearRe || timeRe || ageRe || dayRe || pillRe) };
   }
   /** the sentences of a text: EN at a real sentence end (not an abbreviation dot), ZH after 。！？; Thai has no sentence mark (one) */
   function sentencesOf(s, lang) {
@@ -663,7 +703,7 @@
     const lang = langOf(o.lang), F = o.facts || offFacts(personal);
     const nt = normT(t), st = nt.replace(/\s+/g, "");
     if (F.free.some(f => f(nt, st))) return NEUTRAL[lang];
-    if (!F.any || !F.dateIn(t)) return t;
+    if ((!F.any && !PILLAR_RUN.test(t)) || !F.dateIn(t)) return t;
     const kept = sentencesOf(t.replace(/\s+/g, " ").trim(), lang).filter(s => !F.dateIn(s));
     const out = kept.join(lang === "zh" ? "" : " ").trim();
     return out && !F.dateIn(out) ? out : "";
@@ -1062,7 +1102,10 @@
       const items = [];
       for (const li of e.children) {
         if (li.tagName !== "LI" || skipEl(li, ctx.photo) || derivedEl(li)) continue;
-        const first = li.firstElementChild, lead = first && /^(B|STRONG)$/.test(first.tagName) && li.firstChild === first ? ctx.label(txt(first.textContent)) : "";
+        const first = li.firstElementChild;
+        let lead = first && /^(B|STRONG)$/.test(first.tagName) && li.firstChild === first ? ctx.label(txt(first.textContent)) : "";
+        // OFF, the numbers reading: a label holding a digit ("คู่ 11", "ผลรวม 30") is made from the typed number; it is left out (G4)
+        if (scope.num > 0 && /\d/.test(lead)) lead = "";
         const r = inlineOf(li, ctx);
         let text = r.text; if (lead && text.startsWith(lead)) text = text.slice(lead.length).trim();
         const adv = li.querySelector(".lq-advice");
@@ -1070,6 +1113,8 @@
         const note = adv && adv.querySelector(".lq-belief") ? txt(adv.querySelector(".lq-belief").textContent) : "";
         // OFF: an item whose text is not printed (it holds the person's date) is left out whole, never its label alone
         if (!text && !o.include && lead && txt(li.textContent).length > txt(first ? first.textContent : "").length + 1) continue;
+        const prev = items[items.length - 1];
+        if (!lead && !sw.length && text === NEU && prev && !prev.label && prev.text === NEU && !prev.sw.length) continue; // one neutral line
         if (text || lead || sw.length) items.push({ label: lead, text, sw, note });
       }
       return items;

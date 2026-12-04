@@ -429,7 +429,7 @@
     if (st.mode === "sample") head.appendChild(h("p", { class: "rp-sample", role: "note", "data-lq-upsell": "sample", "data-lq-crisis-sales": "", text: T("rp.sampleTag", "ตัวอย่างรายงาน (โหมดเดโม) — ไม่มีการชำระเงิน ไม่บันทึก") }));
     // personal cover line (name typed on this page only — never saved or sent) + table of contents
     var forName = plainName(String(($("rpName") && $("rpName").value) || "").trim().slice(0, 60));
-    if (forName) head.appendChild(h("p", { class: "rp-for", text: T("rp.for", "จัดทำสำหรับ {name}", { name: forName }) }));
+    if (forName) head.appendChild(h("p", { class: "rp-for", "data-lq-typed": "name", text: T("rp.for", "จัดทำสำหรับ {name}", { name: forName }) }));
     out.appendChild(head);
     var toc = h("nav", { class: "rp-toc lq-toc", "aria-label": T("rp.toc", "สารบัญ") }, h("p", { class: "rp-toch", text: T("rp.toc", "สารบัญ") }));
     var tl = h("ol");
@@ -448,7 +448,8 @@
     }
     rep.parts.forEach(function (/** @type {any} */ p) {
       var part = h("section", { class: "rp-part", id: "rp-p-" + p.id, "data-part": p.id }, h("h3", { text: p.title }));
-      if (p.headline) part.appendChild(h("p", { class: "rp-headline", text: p.headline }));
+      // the BaZi part's headline is the four pillars (day / hour included): left out of the paper with personal details OFF (G3)
+      if (p.headline) part.appendChild(h("p", { class: "rp-headline", "data-lq-derived": p.id === "bazi" ? "" : false, text: p.headline }));
       part.appendChild(sectionsEl(p.sections));
       out.appendChild(part);
     });

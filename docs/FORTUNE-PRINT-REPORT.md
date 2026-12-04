@@ -390,3 +390,24 @@ Tests first (relock6, locked before the change; unit D2 / D3 / D5 / D6 failed on
   ('九月五日'), 'วัย N' / '周岁N' / '虚岁N+1', '7:30' vs '07:30' either way, 'day number is 15'.
 - Scripts: fortune-share.js v20 (fortune-print.js follows it), fortune-notice.js v21 and fortune-read.js v44 (they load fortune-share.js
   by its version), horoscope.js v31, astro.js v17, lifecal-ui.js v10, compat-ui.js v4.
+
+## 2026-12-04: relock10, Fable review of eab2c92d (NO)
+
+Tests first: tests/unit/fortune-print-gaps10.test.js, tests/e2e/fortune-print-gaps10.e2e.mjs (~/LENSIQ-field/evals/fortune-print/relock10/).
+With "include personal details" OFF:
+- G1: a 1-character name is also found where the Thai reading writes it after คุณ / น้อง / พี่ ("คุณ明"; not before a Thai mark, so
+  "คุณค่า" stays); paper (offFacts) and share card (fortune-share.js patternsOf).
+- G2: a name typed with < > { } is also matched without them (the form palm.js / faceread.js / fortune-ai.js write).
+- G3: a text holding the person's (or partner's) BaZi day or hour pillar (worked out in fortune-print.js from the birth date and time:
+  Julian day number, 五鼠遁, neighbours near a day / hour boundary), three or more pillars in a row, or an exact age ("อายุ 43",
+  "ตอน 43 ปี", "43岁", "age 43"; only when the page holds a birth date) is not printed. The luck-pillar table (lifecal-ui.js) and the
+  report's BaZi headline (report.js) are marked data-lq-derived. The life-graph age list counts as exact ages (owner call open).
+  Kept: Day Master, month / year pillar, today's and this month's pillar, the animal year, element, weekday, sign.
+- G4: numbers: the score breakdown and the sum (numbers.html) are data-lq-typed="numbers"; a list label holding a digit inside the
+  numbers reading ("คู่ 11") is left out (the reading headings stay); the numbers share card leaves out lines holding a number.
+- G5: report "จัดทำสำหรับ <name>" is data-lq-typed (a name cleared from the field after the report is made is not printed).
+- Orb: a bracketed whole-number degree of 10 or less ("(2°)", compat.js's rounded synastry orb) is not printed; "(120°)" stays.
+- Scripts: fortune-share.js v21 (fortune-print.js follows it), fortune-notice.js v22, fortune-read.js v45, lifecal-ui.js v11, report.js v20.
+- relock11 (same 17 checks in fortune-print-gaps10.e2e.mjs): E4's TH animal-year keep asked for "มะเมีย", which the bazi page never
+  prints (not even with ON); now the year pillar 庚午 must be on the full OFF paper (ZH keeps "马"), plus any animal-year word the ON
+  paper holds. Samples: tools/print-samples.mjs --fortune adds bazi, life graph and report A4.
