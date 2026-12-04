@@ -1263,8 +1263,9 @@
       page: o.page || (SP && SP.page) || "", lang,
       title: SP ? SP.pageName(o.page || SP.page, lang) : "LENSIQ",
       date: new Date(), link: o.link || "",
-      name: o.include && per.names && per.names[0] ? per.names[0] : "",
-      birth: o.include && per.birth ? per.birth : "",
+      // ON: the name the reading on screen holds and the reading's own birth (fortune-share.js personal().shown; relock18, Fable G5)
+      name: !o.include ? "" : per.shown ? per.shown.name || "" : per.names && per.names[0] ? per.names[0] : "",
+      birth: !o.include ? "" : per.shown ? per.shown.birth || "" : per.birth || "",
       sections: out,
     };
   }

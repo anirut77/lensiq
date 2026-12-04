@@ -261,6 +261,7 @@ if (typeof window !== "undefined" && typeof document !== "undefined" && document
   /** quiet = วาดใหม่ตอนเปลี่ยนภาษา (ไม่นับสถิติ ไม่ย้ายโฟกัส) */
   function show(ids, mood, time, quiet) {
     st.res = { ids: ids, mood: mood, time: time };
+    if (!quiet && window.LQSnap) window.LQSnap(); // a new reading's own data for print / share; the language re-draw keeps it (relock18)
     var tk = DR.dreamType(ids, mood, time), ty = KB.TYPES[tk], dom = DR.dominantTheme(ids);
     $("#drResult").hidden = false;
     $("#drCards").innerHTML = ids.map(function (id) { var s = DR.BY[id]; return '<article class="dr-card"><span class="dr-ic" aria-hidden="true">' + s.ic + "</span><div><h3>" + esc(T("dream.cardH", "ฝันเห็น{n}", { n: symName(id) })) + '</h3><p class="dr-theme">' + esc(T("dream.cardTheme", "ธีม{t} · {c}", { t: themeName(s.theme), c: catName(s.cat) })) + "</p><p>" + esc(zk("sym." + id, "o", s.o)) + "</p></div></article>"; }).join("");
@@ -274,6 +275,7 @@ if (typeof window !== "undefined" && typeof document !== "undefined" && document
     $("#drResTitle").focus(); kiosk.touch();
   }
   function reset() {
+    if (window.LQSnapReset) window.LQSnapReset(); // next person (relock18)
     st.detected = []; st.manual = []; st.removed = {}; st.res = null; st.support = false;
     var sb = document.getElementById("drSupport"); if (sb) { sb.hidden = true; sb.textContent = ""; }
     $("#drText").value = ""; $("#drForm").reset(); $("#drResult").hidden = true; $("#drCardImg").hidden = true; renderList();

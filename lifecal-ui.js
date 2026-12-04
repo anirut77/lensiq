@@ -67,9 +67,9 @@ if (typeof window !== "undefined" && typeof document !== "undefined" && document
     e.preventDefault(); st.msg = null; showMsg();
     var b = readForm();
     if (b.err) { st.msg = b.err === "lc.yearRange" ? "lc.yearRange" : b.err; if (b.err === "lc.yearRange") $("#lcMsg").textContent = T("lc.yearRange", "รองรับปีเกิด ค.ศ. 1900–2100"); else showMsg(); return; }
-    st.b = b; compute(); render(true);
+    st.b = b; compute(); if (window.LQSnap) window.LQSnap(); render(true); // the reading's own data for print / share (relock18)
   });
-  $("#lcAgain").addEventListener("click", function () { $("#lcResult").hidden = true; $("#lcForm").reset(); st.b = st.res = null; $("#lcForm").scrollIntoView({ block: "start" }); });
+  $("#lcAgain").addEventListener("click", function () { if (window.LQSnapReset) window.LQSnapReset(); $("#lcResult").hidden = true; $("#lcForm").reset(); st.b = st.res = null; $("#lcForm").scrollIntoView({ block: "start" }); });
   // #lcPrint: the shared print of fortune-share.js (owner order 2026-11-16), which also adds the share button next to it
 
   var ageNow = function (b) { var n = new Date(), a = n.getFullYear() - b.y; if (n.getMonth() + 1 < b.m || (n.getMonth() + 1 === b.m && n.getDate() < b.d)) a--; return Math.max(0, a); };

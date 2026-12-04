@@ -883,7 +883,7 @@ if (typeof window !== "undefined" && typeof document !== "undefined" && document
     var t = $("#hsNoTime").checked ? null : parseTime($("#hsTime").value);
     var name = $("#hsName").value.trim();
     var inp = Object.assign({ y: dt.y, m: dt.m, d: dt.d, time: t, name: name }, settings());
-    try { show(HS.analyze(inp)); } catch (ex) { console.error(ex); err.textContent = T("horoscope.x.errCalc", "คำนวณไม่สำเร็จ กรุณาตรวจสอบข้อมูล"); }
+    try { var R0 = HS.analyze(inp); if (window.LQSnap) window.LQSnap(); show(R0); } catch (ex) { console.error(ex); err.textContent = T("horoscope.x.errCalc", "คำนวณไม่สำเร็จ กรุณาตรวจสอบข้อมูล"); }
   });
 
   /* ---------- แท็บ ---------- */
@@ -1255,6 +1255,7 @@ if (typeof window !== "undefined" && typeof document !== "undefined" && document
     if (dt.err) { err.textContent = dt.err; return; }
     var s = settings();
     var P2 = HS.analyze(Object.assign({}, s, { y: dt.y, m: dt.m, d: dt.d, time: parseTime($("#hsPTime").value), name: "", lunarMonthOverride: null }));
+    if (window.LQSnap) window.LQSnap({ add: true });
     lastPartner = { P2: P2, name: plainName($("#hsPName").value.trim()) }; // v3: a crisis partner name is never shown back
     renderCompat(current, P2, lastPartner.name);
   });
@@ -1393,6 +1394,7 @@ if (typeof window !== "undefined" && typeof document !== "undefined" && document
 
   function reset() {
     if (FA && FA.clearSharedTick) FA.clearSharedTick(); // kiosk / booth: an unused consent tick does not carry over to the next person (one tick = one reading)
+    if (window.LQSnapReset) window.LQSnapReset(); // next person / idle: the last reading's personal data goes (relock18)
     resultSec.hidden = true; current = null; lastPartner = null;
     $("#hsCardImg").hidden = true; if (cardUrl) { URL.revokeObjectURL(cardUrl); cardUrl = null; }
     $("#hsForm").reset(); $("#hsPartner").reset(); $("#hsCompat").innerHTML = ""; $("#hsYearHint").textContent = ""; $("#hsErr").textContent = "";

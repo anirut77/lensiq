@@ -446,6 +446,7 @@
     else if (mode === "account") r = analyzeAccount($("#nmAcct").value);
     else r = analyzeName($("#nmName").value, wdId);
     if (r.error) { err.textContent = T(r.error, r.error); return; }
+    if (window.LQSnap) window.LQSnap(); // the reading's own data for print / share (relock18)
     hideResults(); current = r; renderResult(r); stat(mode);
   });
 
@@ -636,6 +637,7 @@
   $("#nmAgain").addEventListener("click", reset);
 
   function reset() {
+    if (window.LQSnapReset) window.LQSnapReset(); // next person (relock18)
     hideResults();
     if (F && F.clearSharedTick) F.clearSharedTick(); // kiosk / booth: an unused consent tick does not carry over to the next person (entry 54)
     if (cardUrl) { URL.revokeObjectURL(cardUrl); cardUrl = null; }

@@ -777,6 +777,7 @@ if (typeof window !== "undefined" && typeof document !== "undefined" && document
     var LP = window.LQPeriod && window.LQPeriod.enabled() ? window.LQPeriod : null;
     var btn = $("#fsReadBtn"), out = $("#fsReading"), facts = FS.buildFacts(LP ? Object.assign(collect(), { layer: "base" }) : collect());
     state.lastFacts = facts;
+    if (!again) if (window.LQSnap) window.LQSnap(); // a new reading's own data for print / share; a re-word keeps it (relock18)
     btn.disabled = true; $("#fsAgain").disabled = true;
     out.setAttribute("aria-busy", "true");
     var consent = $("#fsConsent").checked, res;
@@ -951,6 +952,7 @@ if (typeof window !== "undefined" && typeof document !== "undefined" && document
   document.addEventListener("fullscreenchange", function () { if (!document.fullscreenElement && wasFs) { wasFs = false; setKiosk(false); } });
   if (/[?&](?:kiosk|booth)(?:[=&#]|$)/.test(String(location.search || ""))) setKiosk(true); // owner decision 2026-12-04 (inbox 63 item 5): ?booth / ?kiosk = kiosk mode, so the idle reset runs
   function resetAll() {
+    if (window.LQSnapReset) window.LQSnapReset(); // next person / idle (relock18)
     $("#fsConsent").checked = false; if (AI && AI.clearSharedTick) AI.clearSharedTick(); // next person: no tick carried over, also on the idle timeout (entry 54)
     state.kuaSet = null; state.recorded = {}; state.recordedDeg = {}; state.facing = ""; state.cells = [[], [], [], [], [], [], [], [], []]; state.photos = []; state.counted = false;
     $("#fsKuaForm").reset(); $("#fsKuaOut").hidden = true; $("#fsFacing").value = ""; $("#fsReading").hidden = true;

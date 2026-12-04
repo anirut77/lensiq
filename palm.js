@@ -1074,6 +1074,7 @@ if (typeof window !== "undefined" && typeof document !== "undefined" && document
     var seed = Math.round(S.hand.wrist[0] + S.hand.wrist[1]);
     var R = PC.analyze({ hand: S.hand, lines: lines, R: S.R, F: S.F, minor: S.minor, mounts: S.mounts, isDominant: S.side === S.dom, side: S.side, seed: seed });
     S.result = R; S.narr = null; S.cmp = null; S.cmpFirst = null;
+    if (window.LQSnap) window.LQSnap(); // the reading's own data for print / share (relock18)
     if (S.sideMode === "both" && S.pairStep === 1 && S.pair[0]) {
       // มือที่ติดตัว (ไม่ถนัด) อยู่ฝั่ง a เสมอ แม้ผู้ใช้จะสลับข้างเอง
       var h1 = S.pair[0], h2 = { side: S.side, R: R }, A = h1, B = h2;
@@ -1477,6 +1478,7 @@ if (typeof window !== "undefined" && typeof document !== "undefined" && document
     renderQc([{ label: ["palm.qc.hand", "พบมือ"], ok: false, tip: ["palm.qc.startTip", "เปิดกล้องหรืออัปโหลดรูป"] }]);
   }
   function reset() {
+    if (window.LQSnapReset) window.LQSnapReset(); // next person (relock18)
     clearReading();
     if (FA && FA.clearSharedTick) FA.clearSharedTick(); // kiosk / booth: an unused consent tick does not carry over to the next person (entry 54)
     $("#plNick").value = ""; // ชื่อเล่นไม่เก็บ ล้างทุกครั้งที่เริ่มคนถัดไป

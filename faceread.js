@@ -1151,7 +1151,7 @@ if (typeof window !== "undefined" && typeof document !== "undefined" && document
     var img = cv.getContext("2d", { willReadFrequently: true }).getImageData(0, 0, cv.width, cv.height);
     var ageV = parseInt($("#frAge").value, 10);
     var R = FR.analyze(pts, img, ageV >= 1 && ageV <= 120 ? ageV : null);
-    current = { cv: cv, pts: pts, box: box, R: R, age: ageV >= 1 && ageV <= 120 ? ageV : null, narr: null };
+    current = { cv: cv, pts: pts, box: box, R: R, age: ageV >= 1 && ageV <= 120 ? ageV : null, narr: null }; if (window.LQSnap) window.LQSnap(); // print / share (relock18)
     drawResultImage(resCanvas, cv, pts, R);
     renderReading(R);
     narrate(false);
@@ -1694,7 +1694,7 @@ if (typeof window !== "undefined" && typeof document !== "undefined" && document
   $("#frAgain").addEventListener("click", reset);
 
 
-  function reset() {
+  function reset() { if (window.LQSnapReset) window.LQSnapReset(); // next person / idle (relock18)
     resultSec.hidden = true; current = null; if (FA && FA.clearSharedTick) FA.clearSharedTick(); // kiosk / booth: an unused tick does not carry over (entry 54)
     var ctx = resCanvas.getContext("2d"); ctx.clearRect(0, 0, resCanvas.width, resCanvas.height);
     $("#frCardImg").hidden = true; if (cardUrl) { URL.revokeObjectURL(cardUrl); cardUrl = null; }

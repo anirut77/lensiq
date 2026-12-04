@@ -119,15 +119,19 @@
   let done = 0;
   const go = () => {
     if (done || w.LQShare || !d.querySelector(R + ",#recBox,.ft-hero")) return;
-    done = 1; const s = d.createElement("script"); s.src = "fortune-share.js?v=26"; s.async = true; d.head.appendChild(s);
+    done = 1; const s = d.createElement("script"); s.src = "fortune-share.js?v=27"; s.async = true; d.head.appendChild(s);
   };
   for (const e of ["pointerdown", "touchstart", "keydown", "scroll", "focusin"]) w.addEventListener(e, go, { capture: true, passive: true, once: true });
   const sh = n => n.nodeType === 1 && (n.matches(".fa-section,.rp-part") || !!n.querySelector(".fa-section,.rp-part") || (n.matches(R) && !n.hidden));
-  // the fields as they are when a reading is built, until fortune-share.js is there to take its own (memory only; relock16/17)
+  // the fields as they are when a reading is built (memory only): the first render's copy only when the page took none (relock16-18)
   const keep = () => { try { w.LQShareSnap0 = [...d.querySelectorAll("input,textarea,select")].map((/** @type {any} */ e) => [e, e.value, e.selectedOptions && e.selectedOptions[0] ? e.selectedOptions[0].textContent : null]); } catch (e) { } };
+  // the page's own hooks (relock18): LQSnap() when it builds a reading from the person's data (add: a partner / pair form),
+  // LQSnapReset() on its next-person / idle reset; held here until fortune-share.js is there
+  w.LQSnap = (/** @type {any} */ o) => { const S = w.LQShare; if (S && S.snapshotNow) S.snapshotNow(o); else { const p = o && o.add && Array.isArray(w.LQShareSnap0) ? w.LQShareSnap0 : []; keep(); w.LQShareSnap0 = p.concat(w.LQShareSnap0 || []); } };
+  w.LQSnapReset = () => { const S = w.LQShare; if (S && S.resetSnapshot) S.resetSnapshot(); w.LQShareSnap0 = null; };
   const watch = () => {
     try {
-      const mo = new MutationObserver(ms => { for (const m of ms) if ((m.type === "attributes" && sh(m.target)) || [...m.addedNodes].some(sh)) { if (w.LQShare) { mo.disconnect(); return; } keep(); go(); return; } });
+      const mo = new MutationObserver(ms => { for (const m of ms) if ((m.type === "attributes" && sh(m.target)) || [...m.addedNodes].some(sh)) { if (w.LQShare) { mo.disconnect(); return; } if (!w.LQShareSnap0) keep(); go(); return; } });
       mo.observe(d.body, { childList: true, subtree: true, attributes: true, attributeFilter: ["hidden"] });
     } catch (e) { }
   };

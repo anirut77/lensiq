@@ -281,7 +281,8 @@ if (typeof window !== "undefined" && typeof document !== "undefined" && document
     e.preventDefault();
     var inp = readInput(); $("#asMsg").textContent = inp.err || "";
     if (inp.err) return;
-    showChart(AS.chart(inp));
+    var C0 = AS.chart(inp); if (window.LQSnap) window.LQSnap(); // the reading's own data for print / share (relock18)
+    showChart(C0);
   });
   var topicOf = function (id) { return (FK.readings[id] || {}).topic || "overall"; };
   /** quiet = วาดใหม่ตอนเปลี่ยนภาษา (ไม่นับสถิติ ไม่ย้ายโฟกัส ไม่รีเซ็ตเวลาบูธ) */
@@ -334,7 +335,7 @@ if (typeof window !== "undefined" && typeof document !== "undefined" && document
       '</p><p class="fk-small">' + esc(T("astro.dailyNote", "ดวงจันทร์ย้ายราศีทุก 2–3 วัน คำทำนายรายวันจึงเปลี่ยนตาม")) + "</p></div>" + FK.readingBlock(rid, T("astro.dailyRdTitle", "คำทำนายวันนี้"), true, tp);
     FK.bindReading(rid, "astro", function (topic) { return AS.dailyFacts(sign, D, topic); }, { withTopics: true, topic: tp, period: "d" });
   }
-  function reset() { $("#asResult").hidden = true; $("#asCardImg").hidden = true; $("#asForm").reset(); $("#asTime").disabled = false; $("#asLatLon").hidden = true; st.chart = null; }
+  function reset() { if (window.LQSnapReset) window.LQSnapReset(); $("#asResult").hidden = true; $("#asCardImg").hidden = true; $("#asForm").reset(); $("#asTime").disabled = false; $("#asLatLon").hidden = true; st.chart = null; }
   $("#asAgain").addEventListener("click", function () { FK.dropTick(); reset(); $("#asForm").scrollIntoView({ block: "start" }); });
   // #asShare / #asPrint: the shared share and print of fortune-share.js (owner order 2026-11-16); the Big Three signs are the card's art
   if (window.LQShareArt) window.LQShareArt("#asResult", function (c, x, y, w, h) {

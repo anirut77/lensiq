@@ -559,7 +559,7 @@
     if (r.err) { msg.textContent = T(r.err, ERR[r.err] || ERR["rp.err.date"]); return; }
     var m = M(), signed = !!(m && m.signedIn && m.signedIn());
     st.saveable = signed && st.mode !== "sample";
-    if (st.mode !== "paid") { st.last = r.rep; renderReport(r.rep); if (st.saveable) save(r.rep); return; }
+    if (st.mode !== "paid") { st.last = r.rep; if (W.LQSnap) W.LQSnap(); renderReport(r.rep); if (st.saveable) save(r.rep); return; }
     // paid: the server takes one credit first; the report is shown only when it says allowed
     if (!m || !signed || typeof m.useEntitlement !== "function") { msg.textContent = T("rp.gate.signin", "เข้าสู่ระบบเพื่อใช้สิทธิ์รายงานที่ซื้อไว้"); if (m && typeof m.signIn === "function") m.signIn(); return; }
     var go = $("rpGo"); go.disabled = true;
@@ -573,6 +573,7 @@
       }
       msg.textContent = "";
       st.last = r.rep;
+      if (W.LQSnap) W.LQSnap(); // the report's own data for print / share (relock18)
       renderReport(r.rep);
       save(r.rep);
       if (typeof m.refresh === "function") m.refresh(); // the account chip / account page see the new balance (lq-member -> loadCredits)

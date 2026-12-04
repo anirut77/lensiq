@@ -577,6 +577,7 @@ if (typeof window !== "undefined" && typeof document !== "undefined" && document
     st.phase = "result"; setStep(3);
     var Y = TR.synthesize(st.picks, st.topic, st.spread);
     current = { kind: "tarot", picks: st.picks.slice(), spread: st.spread, topic: st.topic, synth: Y };
+    if (window.LQSnap) window.LQSnap(); // the reading's own data for print / share (relock18)
     renderResult();
     $("#trResult").hidden = false;
     $("#trCardImg").hidden = true;
@@ -879,6 +880,7 @@ if (typeof window !== "undefined" && typeof document !== "undefined" && document
   var idleT = null, idleTick = null, wasFs = false;
   function busy() { return st.phase !== "setup" || !$("#ssResult").hidden || $("#trDailyCard").classList.contains("flip"); }
   function resetAll() {
+    if (window.LQSnapReset) window.LQSnapReset(); // next person / idle (relock18)
     if (FA && FA.clearSharedTick) FA.clearSharedTick(); // kiosk / booth: an unused consent tick does not carry over to the next person (one tick = one reading)
     if (modal.open) modal.close();
     resetTarot();

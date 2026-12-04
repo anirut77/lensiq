@@ -70,6 +70,11 @@ interface Window {
   LQShareCard?: any;
   LQShareArt?: any;
   LQShareLoader?: any;
+  /** the fortune-share loader (fortune-notice.js / fortune-read.js): the page's copy of its fields when a reading is built (memory only), and
+   *  the page's own hooks: LQSnap() when it builds a reading from the person's data, LQSnapReset() on its next-person / idle reset (relock18) */
+  LQShareSnap0?: any;
+  LQSnap?: (o?: { add?: boolean }) => void;
+  LQSnapReset?: () => void;
   LQPrint?: any;
   LQPrintFig?: any;
   /** lensiq-config.js: Part C "read it straight" fortune option (owner order 2026-11-12); false until the owner approves */

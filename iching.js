@@ -281,7 +281,7 @@ if (typeof window !== "undefined" && typeof document !== "undefined" && document
     FK.bindReading("icRd", "iching", function (topic, r) { return IC.buildFacts(c, topic, { rng: r }); }, { withTopics: true, topic: st.topic, onTopic: function (t) { st.topic = t; }, userText: function () { return ($("#icQuestion") || {}).value || ""; } });
   }
   function showResult(c) {
-    st.cast = c;
+    st.cast = c; if (window.LQSnap) window.LQSnap(); // the reading's own data for print / share (relock18)
     $("#icStage").hidden = true; $("#icResult").hidden = false;
     renderResult(c);
     stats.add({ hex: c.primary, topics: st.topic, changing: c.changing.length });
@@ -289,6 +289,7 @@ if (typeof window !== "undefined" && typeof document !== "undefined" && document
     kiosk.touch();
   }
   function reset() {
+    if (window.LQSnapReset) window.LQSnapReset(); // next person (relock18)
     st.values = []; st.cast = null; st.coins = null;
     $("#icSetup").hidden = false; $("#icStage").hidden = true; $("#icResult").hidden = true; $("#icCardImg").hidden = true;
     if (document.body.classList.contains("fk-kiosk")) $("#icQuestion").value = "";

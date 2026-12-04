@@ -283,6 +283,7 @@ if (typeof window !== "undefined" && typeof document !== "undefined" && document
       st.note = { animal: z.animal, element: z.element, y: b.y, cny: z.cny, differ: z.differ };
     } else if (picked) { st.animal = +picked.value; st.birthYear = null; st.note = { manual: true }; }
     else { st.msg = "กรุณาเลือกปีนักษัตร หรือกรอกวันเกิด"; showMsg(); return; }
+    if (window.LQSnap) window.LQSnap(); // the reading's own data (print / share; relock18)
     showYear();
   });
   function scoreBars(sc) {
@@ -321,7 +322,7 @@ if (typeof window !== "undefined" && typeof document !== "undefined" && document
     stats.add({ animal: R.animal, rel: R.rel });
     $("#zdResTitle").focus(); kiosk.touch();
   }
-  function resetYear() { $("#zdResult").hidden = true; $("#zdCardImg").hidden = true; $("#zdForm").reset(); st.res = null; st.msg = null; showMsg(); }
+  function resetYear() { if (window.LQSnapReset) window.LQSnapReset(); $("#zdResult").hidden = true; $("#zdCardImg").hidden = true; $("#zdForm").reset(); st.res = null; st.msg = null; showMsg(); }
   $("#zdAgain").addEventListener("click", function () { FK.dropTick(); resetYear(); $("#zdForm").scrollIntoView({ block: "start" }); });
   function emojiArt(emos) {
     return function (c, x, y, w, h) {
@@ -361,7 +362,7 @@ if (typeof window !== "undefined" && typeof document !== "undefined" && document
     var a = document.querySelector('input[name="zdA"]:checked'), b = document.querySelector('input[name="zdB"]:checked');
     if (!a || !b) { st.pairMsg = true; showPairMsg(); return; }
     st.pairMsg = false; showPairMsg();
-    st.pair = ZD.compat(+a.value, +b.value);
+    st.pair = ZD.compat(+a.value, +b.value); if (window.LQSnap) window.LQSnap({ add: true });
     $("#zdPairRes").hidden = false;
     renderPair();
     stats.add({ pair: st.pair.rel });
