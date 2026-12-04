@@ -1094,6 +1094,22 @@
    "reason": "synthetic phone number typed into the numbers page to prove it is never printed with include off"
   },
   {
+   "path": "tests/e2e/fortune-print-gaps10.e2e.mjs",
+   "types": {
+    "phone": 2
+   },
+   "kind": "synthetic",
+   "reason": "synthetic phone number (made-up digits) typed into the numbers page to prove its pairs / sum are never printed with include off"
+  },
+  {
+   "path": "tests/unit/fortune-print-gaps10.test.js",
+   "types": {
+    "phone": 3
+   },
+   "kind": "synthetic",
+   "reason": "the same synthetic phone number (made-up digits) as the typed value of the numbers share-card check"
+  },
+  {
    "path": "tools/print-samples.mjs",
    "types": {
     "phone": 1
