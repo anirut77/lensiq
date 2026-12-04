@@ -47,7 +47,7 @@ const DERIVED = {
 };
 const DERIVED_DATE = { th: "(ตรุษจีน", en: "(Lunar New Year", zh: "（春节" }; // followed by a date: the birth year's
 // each entry: one of the forms must be on the full paper
-const KEEP = { th: [["อังคาร"], ["มะเมีย"]], en: [["Tuesday"], ["Horse"]], zh: [["周二", "星期二"], ["马", "馬"]] };
+const KEEP = { th: [["อังคาร"], ["มะเมีย"]], en: [["Tuesday"], ["Horse"]], zh: [["周二", "星期二"], ["马", "馬", "\u2EE2"]] }; // ⻢ U+2EE2: how the PDF text layer gives 马 back (no NFKC mapping)
 const FALLBACK = {
   th: "เพื่อความเป็นส่วนตัว หน้านี้ยังไม่พิมพ์ผลลัพธ์ระหว่างเตรียมรายงาน กรุณากดปุ่มพิมพ์ในหน้าผลลัพธ์อีกครั้ง",
   en: "For your privacy, the result is not printed while the report is being prepared. Please press the print button on the result page again.",

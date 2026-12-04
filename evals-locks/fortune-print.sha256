@@ -52,3 +52,8 @@ dc0bc3b7c60fb904dc04601f990302d32def6f0e9ab61223292da4e799c8ae76  relock8/fortun
 8a3402dd0450b22860696ffd06818ccb2c22e75607d2200723474f5dc74fd2f3  relock8/NOTE.txt
 dc0bc3b7c60fb904dc04601f990302d32def6f0e9ab61223292da4e799c8ae76  tests/e2e/fortune-print-nousertext.e2e.mjs  # repo file (same commit as lock 2026-12-04T13:20:03Z; field: ~/LENSIQ-field/evals/fortune-print/relock8/fortune-print-nousertext.e2e.mjs)
 # field only relock8/NOTE.txt (lock 2026-12-04T13:20:03Z: no repo file uses it)
+# locked 2026-12-04T13:23:55Z (tools/eval-guard.mjs lock, 2 files)
+7428cfaa5fabeea8b8b871da9239fd1c0856fb4b6f2dc598419a3b53ca17bf15  relock9/fortune-print-nousertext.e2e.mjs
+878e39744cd1b5cb0e072e15153eae86f3ce3f99a841d621376835010fc9f3c7  relock9/NOTE.txt
+7428cfaa5fabeea8b8b871da9239fd1c0856fb4b6f2dc598419a3b53ca17bf15  tests/e2e/fortune-print-nousertext.e2e.mjs  # repo file (same commit as lock 2026-12-04T13:23:55Z; field: ~/LENSIQ-field/evals/fortune-print/relock9/fortune-print-nousertext.e2e.mjs)
+# field only relock9/NOTE.txt (lock 2026-12-04T13:23:55Z: no repo file uses it)
