@@ -84,8 +84,8 @@ const FORTUNE_JOBS = [["horoscope", "A4", "1-horoscope-A4-TH.pdf"], ["horoscope"
   ["palm", "A4", "3-palm-A4-TH-sample-lines.pdf"], ["palm", "80mm", "4-palm-80mm-TH-sample-lines.pdf"], ["faceread", "A4", "5-faceread-A4-TH.pdf"], ["faceread", "80mm", "6-faceread-80mm-TH.pdf"],
   // A4 short version ("ฉบับย่อ", entry 39 item 3): the new control [data-lq-sp="print-short"]; the files above are the full report
   ["horoscope", "A4short", "7-horoscope-A4-short-TH.pdf"], ["palm", "A4short", "8-palm-A4-short-TH-sample-lines.pdf"], ["faceread", "A4short", "9-faceread-A4-short-TH.pdf"],
-  // numbers page (entry 74 item 1, synthetic phone number): full A4, 80 mm, short A4
-  ["numbers", "A4", "10-numbers-A4-TH.pdf"], ["numbers", "80mm", "11-numbers-80mm-TH.pdf"], ["numbers", "A4short", "12-numbers-A4-short-TH.pdf"]];
+  // numbers page (entry 74 item 1, synthetic phone number): full A4 and 80 mm (the page offers no short A4 control)
+  ["numbers", "A4", "10-numbers-A4-TH.pdf"], ["numbers", "80mm", "11-numbers-80mm-TH.pdf"]];
 const JOBS = FORTUNE ? FORTUNE_JOBS : PHOTO ? PHOTO_JOBS : COLOUR ? [["horoscope", "A4", "1-horoscope-A4-TH-colour.pdf"], ["tarot", "A4", "2-tarot-A4-TH-colour.pdf"]] : [
   ["horoscope", "A4", "1-horoscope-A4-TH.pdf"], ["tarot", "A4", "2-tarot-A4-TH.pdf"], ["faceread", "A4", "3-faceread-A4-TH.pdf"],
   ["horoscope", "A5", "4-horoscope-A5-TH.pdf"], ["tarot", "80mm", "5-tarot-80mm-receipt-TH.pdf"],

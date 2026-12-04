@@ -624,6 +624,7 @@
       if (yyRe && yyRe.test(r)) return true;
       if (xuRe && xuRe.test(r)) return true;
       if (LAGNA_VAL.test(r)) return true;
+      if (/[(（]\s*\d+[.,]\d+\s*°\s*[)）]/.test(r)) return true; // a synastry orb "(2.3°)": an exact value from both births
       mdRe.lastIndex = 0; let q;
       while ((q = mdRe.exec(r))) { const a = +q[1], b = +q[2]; if (dms.some(x => x.m === a && x.d === b)) { mdRe.lastIndex = 0; return true; } }
       if (monthRe && BIRTH_WORD.test(r.replace(BIRTH_SIGN, " ")) && monthRe.test(r)) return true;
@@ -1149,7 +1150,7 @@
       if (tag === "UL" || tag === "OL") { const items = listOf(e); if (items.length) add({ t: "list", ordered: tag === "OL", items }); return; }
       if (tag === "DL") {
         const items = []; let k = "";
-        for (const c of e.children) { if (derivedEl(c)) { if (c.tagName === "DD") k = ""; continue; } if (c.tagName === "DT") k = ctx.label(txt(c.textContent)); else if (c.tagName === "DD") { const raw = txt(c.textContent), t = ctx.clean(raw); if (t || !raw || o.include) items.push({ label: k, text: t }); k = ""; } } // OFF: no label left alone
+        for (const c of e.children) { if (derivedEl(c)) { if (c.tagName === "DD") k = ""; continue; } if (c.tagName === "DT") k = ctx.label(txt(c.textContent)); else if (c.tagName === "DD") { const raw = txt(c.textContent), t = !o.include && c.querySelector("[data-lq-derived]") ? inlineOf(c, ctx).text : ctx.clean(raw); if (t || !raw || o.include) items.push({ label: k, text: t }); k = ""; } } // OFF: no label left alone
         if (items.length) add({ t: "list", items }); return;
       }
       if (tag === "TABLE") { table(e); return; }
