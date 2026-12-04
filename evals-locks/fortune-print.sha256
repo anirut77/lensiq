@@ -96,3 +96,9 @@ befdcdade64363fb1e70c95f2a11b6dee741b5dfff6e8f44bd75f6109063a1af  relock16/fortu
 42d8c88e8d8890c2610e23b06f36172ca4a26fdec32bd90952d9f3f22834933d  relock16/NOTE.txt
 8d5e2d4043f6d34ee927475b2f515325c2e848803022d9404a2f603929dba090  tests/unit/fortune-print-gaps16.test.js  # repo file (same commit as lock 2026-12-04T20:27:48Z; field: ~/LENSIQ-field/evals/fortune-print/relock16/fortune-print-gaps16.test.js)
 befdcdade64363fb1e70c95f2a11b6dee741b5dfff6e8f44bd75f6109063a1af  tests/e2e/fortune-print-gaps16.e2e.mjs  # repo file (same commit as lock 2026-12-04T20:27:48Z; field: ~/LENSIQ-field/evals/fortune-print/relock16/fortune-print-gaps16.e2e.mjs)
+# locked 2026-12-04T22:12:07Z (tools/eval-guard.mjs lock, 3 files)
+a596ee41b388e1169145d5f1ea411b1aa03fa6ae33dba8cc1d0a6381985427e8  relock17/fortune-print-gaps17.test.js
+59dab85a63a64959aca529c3b635492403daeb247b38082b57a21dad540c9a18  relock17/fortune-print-gaps17.e2e.mjs
+c8afc7fe7836a2972408ad5afb067e59557b9f7626ee9318c033913894826263  relock17/NOTE.txt
+a596ee41b388e1169145d5f1ea411b1aa03fa6ae33dba8cc1d0a6381985427e8  tests/unit/fortune-print-gaps17.test.js  # repo file (same commit as lock 2026-12-04T22:12:07Z; field: ~/LENSIQ-field/evals/fortune-print/relock17/fortune-print-gaps17.test.js)
+59dab85a63a64959aca529c3b635492403daeb247b38082b57a21dad540c9a18  tests/e2e/fortune-print-gaps17.e2e.mjs  # repo file (same commit as lock 2026-12-04T22:12:07Z; field: ~/LENSIQ-field/evals/fortune-print/relock17/fortune-print-gaps17.e2e.mjs)
