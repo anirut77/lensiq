@@ -1689,8 +1689,7 @@ if (typeof window !== "undefined" && typeof document !== "undefined" && document
   function toast(msg) { var t = $("#frToast"); t.textContent = msg; t.classList.add("show"); clearTimeout(toast.h); toast.h = setTimeout(function () { t.classList.remove("show"); }, 2200); }
 
   function reset() {
-    resultSec.hidden = true; current = null;
-    if (FA && FA.clearSharedTick) FA.clearSharedTick(); // kiosk / booth: an unused consent tick does not carry over to the next person (entry 54)
+    resultSec.hidden = true; current = null; if (FA && FA.clearSharedTick) FA.clearSharedTick(); // kiosk / booth: an unused tick does not carry over (entry 54)
     var ctx = resCanvas.getContext("2d"); ctx.clearRect(0, 0, resCanvas.width, resCanvas.height);
     $("#frCardImg").hidden = true; if (cardUrl) { URL.revokeObjectURL(cardUrl); cardUrl = null; }
     if (document.body.classList.contains("fr-kiosk")) $("#frAge").value = "";
@@ -1713,7 +1712,7 @@ if (typeof window !== "undefined" && typeof document !== "undefined" && document
   renderStats();
 
   /* ---------- โหมดบูธ: เต็มจอ ปุ่มใหญ่ กลับหน้าเริ่มอัตโนมัติเมื่อไม่มีการใช้งาน 60 วินาที ---------- */
-  var idleT = null, idleTick = null, wasFs = false;
+  var idleT = null, idleTick = null, wasFs = false; var kioskFromUrl = false; // kioskFromUrl: set only while the address enters kiosk mode
   function touch() {
     clearTimeout(idleT); clearInterval(idleTick);
     var el = $("#frIdle"); el.hidden = true;
@@ -1726,7 +1725,6 @@ if (typeof window !== "undefined" && typeof document !== "undefined" && document
     idleT = setTimeout(function () { clearInterval(idleTick); el.hidden = true; reset(); }, IDLE_MS);
   }
   ["pointerdown", "keydown", "wheel", "touchstart"].forEach(function (ev) { document.addEventListener(ev, function () { if (document.body.classList.contains("fr-kiosk")) touch(); }, { passive: true }); });
-  var kioskFromUrl = false; // set only while the address enters kiosk mode
   function setKiosk(on) {
     if (FA && FA.clearSharedTick) FA.clearSharedTick(); // one tick = one reading: an unused tick does not carry over (entry 54)
     document.body.classList.toggle("fr-kiosk", on);
