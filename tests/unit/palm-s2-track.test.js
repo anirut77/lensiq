@@ -48,3 +48,44 @@ test("palm.js: 3. PalmCore.pickHand reads LQTrack when called; Node still works 
   assert.equal(r.n, 2);
   assert.ok(r.index === 0 || r.index === 1);
 });
+
+// Review r1 (coordinator, 2026-12-04):
+//   4. palm.js changed, so palm.html names it with a new ?v= (script tag and preload agree): a cached old palm.js would never
+//      fetch the tracker;
+//   5. the tracker does not gate the reading tables: deps() starts it, but outside the Promise.all that waits for palm-kb.js and
+//      fortune-ai.js (a tracker-only failure must not block the manual-tap reading);
+//   6. i18n/zh-kb-palm.js (Chinese reading data, about 34 KB) is not a tag in palm.html; palm.js loads the reading data of the
+//      page language itself (zh-kb-palm.js for Chinese, en-kb-palm.js for English, the URLs lensiq-i18n.js used for them,
+//      ?v=1) inside deps() before onDeps() renders, never in Thai; a file that fails leaves the Thai text (it does not
+//      reject deps()); a language switch loads it before re-rendering.
+test("palm.html: 4. palm.js has a new ?v= (above 33), the same in the script tag and the preload", () => {
+  const h = read("palm.html");
+  const urls = [...new Set(h.match(/(?<![\w\/-])palm\.js\?v=\d+/g))];
+  assert.equal(urls.length, 1, "one palm.js URL: " + urls.join(", "));
+  assert.ok(+urls[0].split("=")[1] > 33, "palm.js ?v= bumped: " + urls[0]);
+  assert.ok(h.includes('<script src="' + urls[0] + '"></script>') && h.includes('<link rel="preload" as="script" href="' + urls[0] + '">'));
+});
+
+test("palm.js: 5. the tracker is started by deps() outside the Promise.all that gates the reading tables", () => {
+  const c = code(read("palm.js"));
+  const dp = c.slice(c.indexOf("function deps("), c.indexOf("function deps(") + 1200);
+  const all = dp.slice(dp.indexOf("Promise.all(["), dp.indexOf("])", dp.indexOf("Promise.all([")));
+  assert.ok(all.length > 0, "Promise.all in deps()");
+  assert.doesNotMatch(all, /trackDep/, "trackDep() not inside the Promise.all");
+  assert.match(dp, /trackDep\(\)\.catch\(/, "deps() starts trackDep() and ignores its failure there");
+});
+
+test("palm: 6. zh-kb-palm.js is loaded by palm.js for zh / en only, inside deps(), and never rejects deps()", () => {
+  const h = read("palm.html");
+  assert.doesNotMatch(h, /kb-palm\.js/, "palm.html names no zh-kb-palm.js / en-kb-palm.js tag");
+  const c = code(read("palm.js"));
+  assert.ok(c.includes('"i18n/zh-kb-palm.js?v=1"') && c.includes('"i18n/en-kb-palm.js?v=1"'), "the two URLs");
+  const dp = c.slice(c.indexOf("function deps("), c.indexOf("function deps(") + 1200);
+  const all = dp.slice(dp.indexOf("Promise.all(["), dp.indexOf("])", dp.indexOf("Promise.all([")));
+  assert.match(all, /kbLang\(\)/, "deps() waits for the language reading data before onDeps()");
+  const kl = c.slice(c.indexOf("function kbLang("), c.indexOf("function kbLang(") + 700);
+  assert.match(kl, /Promise\.resolve\(\)/, "Thai (or data already there): nothing loaded");
+  assert.match(kl, /\.catch\(/, "a failed file leaves the Thai text, does not reject");
+  const ll = c.slice(c.indexOf('window.addEventListener("lq-lang"'), c.indexOf('window.addEventListener("lq-lang"') + 300);
+  assert.match(ll, /kbLang\(\)/, "a language switch loads the reading data first");
+});

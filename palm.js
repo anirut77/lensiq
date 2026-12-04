@@ -881,25 +881,39 @@ if (typeof window !== "undefined" && typeof document !== "undefined" && document
   }
   /* lensiq-track.js (hand box tracker, about 30 KB) is used only once a hand is looked for, so palm.html has no tag for it (S2,
      fortune-s2-speed): deps() and loadModels() fetch it, detectHands() waits for it. Same URL as on every other page. */
-  var trackP = null;
-  function trackDep() {
-    if (window.LQTrack) return Promise.resolve();
-    if (!trackP) trackP = new Promise(function (res, rej) {
-      var sc = document.createElement("script"); sc.src = "lensiq-track.js?v=3"; sc.async = true;
-      var fail = function () { trackP = null; sc.remove(); rej(new Error("load")); };
-      sc.onload = function () { if (window.LQTrack) res(); else fail(); };
+  var addP = {};
+  /** one script by URL, added once (same promise for every caller); rejects when it fails or ok() stays false (may be tried again) */
+  function addScript(src, ok) {
+    if (ok()) return Promise.resolve();
+    if (!addP[src]) addP[src] = new Promise(function (res, rej) {
+      var sc = document.createElement("script"); sc.src = src; sc.async = true;
+      var fail = function () { delete addP[src]; sc.remove(); rej(new Error("load")); };
+      sc.onload = function () { if (ok()) res(); else fail(); };
       sc.onerror = fail;
       document.body.appendChild(sc);
     });
-    return trackP;
+    return addP[src];
+  }
+  function trackDep() { return addScript("lensiq-track.js?v=3", function () { return !!window.LQTrack; }); }
+  /* the translated reading data (i18n/zh-kb-palm.js or i18n/en-kb-palm.js, about 34 KB) is used only once a reading is shown, and
+     only in Chinese or English, so palm.html has no tag for it (S2, fortune-s2-speed): deps() loads the one for the page language
+     before onDeps() renders (the same URLs lensiq-i18n.js used); a file that fails leaves the Thai text, as in lensiq-i18n.js. */
+  var KB_LANG = { zh: "i18n/zh-kb-palm.js?v=1", en: "i18n/en-kb-palm.js?v=1" };
+  function kbLang() {
+    var l = window.LQI18N ? String(window.LQI18N.lang) : "th", src = KB_LANG[l];
+    var ok = function () { var z = l === "en" ? window.FORTUNE_EN : window.FORTUNE_ZH; return !!(z && z.palm); };
+    if (!src || ok()) return Promise.resolve();
+    return addScript(src, ok).catch(function () { /* the Thai text stays */ });
   }
   var depsP = null, domReady = new Promise(function (r) { if (document.readyState !== "loading") r(); else document.addEventListener("DOMContentLoaded", function () { r(); }, { once: true }); });
   function deps() { // the lazy tags come after this file in palm.html: wait until the parser has reached them
-    if (!depsP) depsP = domReady.then(function () { return Promise.all([
-      lazyLoad(/(^|\/)palm-kb\.js(\?|$)/, function () { return !!window.PALM_KB; }),
-      lazyLoad(/(^|\/)fortune-ai\.js(\?|$)/, function () { return !!window.FortuneAI; }),
-      trackDep()
-    ]); }).then(function () { onDeps(); }, function (e) { depsP = null; throw e; });
+    if (!depsP) depsP = domReady.then(function () {
+      trackDep().catch(function () { /* the camera path waits for it in detectHands(); the reading does not need it */ });
+      return Promise.all([
+        lazyLoad(/(^|\/)palm-kb\.js(\?|$)/, function () { return !!window.PALM_KB; }),
+        lazyLoad(/(^|\/)fortune-ai\.js(\?|$)/, function () { return !!window.FortuneAI; }),
+        kbLang()
+      ]); }).then(function () { onDeps(); }, function (e) { depsP = null; throw e; });
     return depsP;
   }
   function loadErr() { engine(function () { return T("palm.eng.loadErr", "โหลดข้อมูลคำอ่านไม่สำเร็จ กรุณาตรวจการเชื่อมต่ออินเทอร์เน็ตแล้วลองอีกครั้ง"); }, "err"); }
@@ -2055,7 +2069,8 @@ if (typeof window !== "undefined" && typeof document !== "undefined" && document
   renderPair();
 
   /* ---------- สลับภาษา (TH | 中文): วาดข้อความที่สร้างจาก JS ใหม่ และเรียบเรียงคำทำนายใหม่จากผลวัดชุดเดิม ---------- */
-  window.addEventListener("lq-lang", function () {
+  window.addEventListener("lq-lang", function () { kbLang().then(onLang); });
+  function onLang() {
     if (!KB) { renderTopics(); if (lastEngine && typeof lastEngine[0] === "function") engine(lastEngine[0], lastEngine[1]); return; }
     renderSide(); renderTradition(); renderTopics(); renderMinor(); renderMounts(); renderMountNote(); renderStats();
     if (lastQcItems) renderQc(lastQcItems);
@@ -2064,7 +2079,7 @@ if (typeof window !== "undefined" && typeof document !== "undefined" && document
     if (!editSec.hidden && S.src) { if (S.mode === "tap") renderTapMsg(); else renderLineChips(); renderEditor(); }
     renderPair();
     if (S.result) { renderResult(S.result); $("#plCardImg").hidden = true; narrate(false); }
-  });
+  }
   window.__palm = { get S() { return S; }, get guide() { return S.guide; }, deps: deps, makeCard: makeCard, narrate: narrate, keySentences: keySentences, reset: reset, detectHand: detectHand, detectHands: detectHands, loadModels: loadModels }; // ใช้ทดสอบ
 })();
 
