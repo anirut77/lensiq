@@ -156,6 +156,8 @@
     /* ---------- 结果表格 ---------- */
     "faceread.el.name": "{el}形",
     "faceread.el.second": "次五行：<b>{el}</b> {pct}%",
+    "faceread.el.balance": "为主，辅以{el}",
+    "faceread.el.balanceOne": "明显为主",
     "faceread.pal.top": "你最突出的宫位：{list} — 点击图片下方的 <b>十二宫</b> 按钮查看位置",
     "faceread.pal.est": "估算",
     "faceread.pal.measure": "{where} · 测量 {proxy} = {v}（{z}）",

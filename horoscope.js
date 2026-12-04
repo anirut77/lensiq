@@ -1206,7 +1206,7 @@ if (typeof window !== "undefined" && typeof document !== "undefined" && document
       '<section class="hs-block bignum"><span class="fact-k">' + esc(T("horoscope.x.bdK", "เลขวันเกิด (Birthday Number)")) + '</span><b class="big">' + P.birthday + "</b><h3>" + esc(bd.k) + "</h3><p>" + esc(bd.t) + "</p><p class=\"hs-small\">" + esc(T("horoscope.x.bdHow", "จากวันที่ {d} ลดเหลือหลักเดียว (ยกเว้น 11, 22)", { d: inp.d })) + "</p></section></div>";
     html += '<section class="hs-block"><h3>' + esc(T("horoscope.x.hName", "ผลรวมเลขชื่อ (เลขศาสตร์ไทย)")) + "</h3><label>" + esc(T("horoscope.x.nameLabel", "ชื่อที่ต้องการคำนวณ")) +
       '<input id="hsNameNum" type="text" maxlength="60" autocomplete="off" value="' + esc(plainName(inp.name)) + '" placeholder="' + esc(T("horoscope.x.namePh", "พิมพ์ชื่อภาษาไทย")) +
-      '"></label><div id="hsNameOut" aria-live="polite"></div>' +
+      '"></label><div id="hsNameOut" aria-live="polite" data-lq-typed></div>' +
       '<p class="hs-small">' + esc(T("horoscope.x.nameNote", "ค่าพยัญชนะตามตารางที่เผยแพร่ทั่วไป (ก ด ถ ท ภ = 1, ข บ ป ง ช = 2 …) ส่วนสระและวรรณยุกต์ใช้ค่าที่พบบ่อย แต่ละสำนักกำหนดต่างกันเล็กน้อย ชื่อไม่ถูกบันทึก")) + "</p></section>";
     $("#pn-nu").innerHTML = html;
     var upd = function () {
@@ -1384,29 +1384,10 @@ if (typeof window !== "undefined" && typeof document !== "undefined" && document
     return cv;
   }
   var cardUrl = null;
-  $("#hsShare").addEventListener("click", async function () {
-    if (!current) return; touch();
-    var b = this; b.disabled = true;
-    try {
-      var cv = await makeCard();
-      var blob = await new Promise(function (r) { cv.toBlob(r, "image/png"); });
-      if (cardUrl) URL.revokeObjectURL(cardUrl);
-      cardUrl = URL.createObjectURL(blob);
-      var im = $("#hsCardImg"); im.src = cardUrl; im.hidden = false;
-      var file = new File([blob], isZh() ? "lensiq-horoscope.png" : "lensiq-ดวงวันเกิด.png", { type: "image/png" });
-      if (navigator.canShare && navigator.canShare({ files: [file] })) {
-        try { await navigator.share({ files: [file], title: T("horoscope.x.shareTitle", "ดวงวันเดือนปีเกิด — LENSIQ"), text: bornOn(dayTitle(current)) + " · " + K.disclaimerShort }); return; }
-        catch (e) { if (e.name === "AbortError") return; }
-      }
-      var a = document.createElement("a"); a.href = cardUrl; a.download = "lensiq-horoscope.png"; document.body.append(a); a.click(); a.remove();
-      toast(T("horoscope.x.saved", "บันทึกการ์ดแล้ว"));
-    } catch (e) { console.error(e); toast(T("horoscope.x.cardFail", "สร้างการ์ดไม่สำเร็จ")); }
-    finally { b.disabled = false; }
-  });
-  $("#hsPrint").addEventListener("click", function () { touch(); window.print(); });
+  // share / print buttons: the shared share and print of fortune-share.js (owner order 2026-11-16: overview card, no photo or birth
+  // data by default, nothing uploaded; print view with every group open). makeCard above stays for the page's own tests.
   $("#hsAgain").addEventListener("click", reset);
 
-  function toast(msg) { var t = $("#hsToast"); t.textContent = msg; t.classList.add("show"); clearTimeout(toast.h); toast.h = setTimeout(function () { t.classList.remove("show"); }, 2200); }
 
   function reset() {
     if (FA && FA.clearSharedTick) FA.clearSharedTick(); // kiosk / booth: an unused consent tick does not carry over to the next person (one tick = one reading)

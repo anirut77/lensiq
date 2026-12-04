@@ -107,6 +107,9 @@ and `nav.js` `selFull()`: a select whose chosen text still does not fit shows th
 changed). (c) see-through sticky read bar: 32 of 52 failed on main (alpha 0.96 on 11 of 17 pages); bar now solid white.
 Open for the owner: long descriptive option labels (booth mode, studio cover, crowd tiles, zodiac year EN ...) still need the
 caption line on phones; shorter wording is a separate decision.
+**2026-11-16 fortune share & print (branch `fortune-share-print`, not merged / not deployed):** one shared module (`fortune-share.js`, fetched by a 2 KB loader in fortune-notice.js only after first use or a rendered reading, so no speed budget changes; + `fortune-share-card.js`) gives every fortune result (18 pages, TH / EN / ZH) a device-drawn overview card (photo and birth data off by default, share sheet / LINE text+link / Facebook link / save image, zero network requests) and a print view (groups expanded, disclaimer on every page, labelled swatches); none in crisis or calm. Tests locked in `evals-locks/fortune-share-print.sha256`; `docs/FORTUNE-SHARE-PRINT.md`.
+
+**2026-11-16 print layout (branch `print-report` on top of fortune-share-print, not merged / not deployed; owner approves PDF samples first):** print now produces a paper report from one renderer (`fortune-print.js` + `.css`, lazy-loaded with the card code): running header (LENSIQ mark, title, name only when the person opts in, date), sections with headings that never end a page, two columns for short lists, labelled icons / swatches for black-and-white, footer with the disclaimer and page X / Y; A4 / A5 portrait and an 80 mm receipt style; refused in crisis. `LQPrint.render(model, {size, paid})` is the same call the paid PDF will use. Also owner decision 76 (option ก): palm drawing and birth-derived sign / animal art off on the share card by default, own switch. Tests locked in `evals-locks/print-report.sha256`; `docs/FORTUNE-PRINT-REPORT.md`.
 
 ## Crisis v3 (owner decision 2026-11-17; decision 84 = ก; branch `crisis-v3-2`, waiting for the independent reviewer)
 
@@ -829,3 +832,8 @@ listings, insights modules, the sitemap and the buyer documents (rows removed); 
 the on / off state are in the back office (admin status / visibility table). Step 2 (an owner-only back-office switch with
 a change log) is a separate proposal (accuracy-removal/STEP2-ADMIN-SWITCH-PLAN-TH.md). Speed: the home / about
 dictionaries moved to i18n/{zh,en}-home.js so nav.js growth stays within the locked page budgets. Locks: docs/RELOCK-223.md.
+
+## Fortune print / share up to main (owner inbox 2026-11-21 entry 26 item 1, branch `fortune-print`, not merged)
+
+print-report (share card, A4 / A5 / 80 mm paper report) merged onto merge-fortune-90b; photo on paper OFF by default; samples
+(Thai, A4 + 80 mm, horoscope / palm / face, synthetic) in `~/Desktop/LENSIQ-review/fortune/print-samples/` for the owner's look.
