@@ -6,7 +6,8 @@
 //   E2  palm TH, a 1-character name 明 and a name typed "<มานี>": "คุณ明" / "มานี" are on no paper and not on the card
 //   E3  faceread TH, a 1-character name ฮ and a name typed "<มานี>": the same
 //   E4  bazi TH / ZH, born 15 May 2533 07:30 (day and hour pillar 庚辰): OFF papers hold neither 庚辰 nor an exact age ("อายุ 3", "43岁",
-//       "3.1 岁"); the Day Master ("เจ้าชะตา" / "日主") and the animal year ("มะเมีย" / "马") stay; ON prints 庚辰 as before
+//       "3.1 岁"); the Day Master ("เจ้าชะตา" / "日主") and the animal year stay (relock11: the year pillar 庚午 on the full OFF
+//       paper, ZH "马" too, and any animal-year word the ON paper holds); ON prints 庚辰 as before
 //   E5  report TH: OFF papers hold no run of three pillars and no exact age; a name typed, the report made, then the field cleared:
 //       the name is on no paper
 //   E6  lifegraph TH: OFF papers hold no exact age ("อายุ 45", "ตอน 43 ปี")
@@ -155,7 +156,12 @@ export default async function ({ base, launch, check, fakeCams }) {
         const o = await run("bazi", lang, lc);
         const bad = found(o, ["庚辰", PILLARS3, lang === "zh" ? AGE_ZH : AGE_TH], OFFK);
         if (!o.a4.includes(lang === "zh" ? "日主" : "เจ้าชะตา")) bad.push("a4: Day Master missing");
-        if (!(lang === "zh" ? /[马馬]/ : /มะเมีย/).test(o.a4)) bad.push("a4: animal year missing");
+        // relock11: bazi TH prints no "มะเมีย" even with ON (the page shows the animal year as the year pillar), and ZH "马" was met by
+        // "马上"; now the year pillar 庚午 (午 = the Horse) must be on the full OFF paper (as N10; the short / 80 mm papers carry no chart), ZH keeps the "马" check, and an animal-year word
+        // the ON paper holds must also be on the full OFF paper
+        if (!o.a4.includes("庚午")) bad.push("a4: year pillar 庚午 missing");
+        if (lang === "zh" && !/[马馬]/.test(o.a4)) bad.push("a4: 马 missing");
+        for (const w of ["มะเมีย", "ปีม้า", "午马", "午馬", "马年", "馬年"]) if (o.on.includes(w) && !o.a4.includes(w)) bad.push("a4: animal year " + w + " missing");
         if (!o.on.includes("庚辰")) bad.push("ON: 庚辰 not printed");
         assert(!bad.length, bad.join("; "));
       });
