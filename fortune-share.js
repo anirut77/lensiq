@@ -103,6 +103,7 @@
 
   /* ---------- the card (pure) ---------- */
   const esc = s => String(s).replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  const ZWS = /[​-‍⁠﻿­]/g;
   const MAX = { th: 360, en: 380, zh: 150 };
   function dateText(d, lang) {
     lang = langOf(lang); d = d instanceof Date ? d : new Date();
@@ -119,6 +120,10 @@
     if (v.length === 1) return [new RegExp("(?<=คุณ|น้อง|พี่)" + esc(v) + "(?!\\p{M})", "gu")];
     if (v.length < 2) return [];
     const out = [new RegExp(esc(v), "gi")];
+    // the same value however its spaces were typed or written back (two spaces, a tab, one space, none) and in NFKC form: the
+    // card reads the result with its whitespace collapsed (relock16, Fable G2: "คุณสมใจ ทดสอบqx" from "สมใจ  ทดสอบqx")
+    const n = v.normalize("NFKC").replace(ZWS, "").trim(), words = n.split(/\s+/).filter(Boolean);
+    if (words.length > 1 || n !== v) out.push(new RegExp(words.map(esc).join(words.join("").length >= 4 ? "[\\s\\u200B-\\u200D\\u2060\\uFEFF]*" : "[\\s\\u200B-\\u200D\\u2060\\uFEFF]+"), "gi"));
     const d = v.replace(/\D+/g, "");
     if (d.length >= 5) out.push(new RegExp(d.split("").join("[\\s.-]?"), "g"));
     if (/^\d{4}$/.test(v)) { const y = +v; for (const z of [y + 543, y - 543]) if (z > 1800 && z < 2800) out.push(new RegExp("(?<!\\d)" + z + "(?!\\d)", "g")); }
@@ -160,7 +165,9 @@
     const lang = langOf(o.lang), inc = o.include || {}, per = o.personal || {}, P = PAGES[o.page] || {};
     const birthOn = !!inc.birth, photoOn = !!(inc.photo && o.hasPhoto && P.photo), artOn = P.artOpt ? !!inc.art : true;
     const always = [].concat(per.typed || []);
-    const personal = [].concat(per.names || [], per.ages || [], String(per.birth || "").split(/\s+/).filter(x => x.length >= 3));
+    // an earlier birth the reading on screen was made from comes as a date pair in per.partner (personalUnion; relock16): its words
+    // go with OFF like the birth's
+    const personal = [].concat(per.names || [], per.ages || [], [String(per.birth || "")].concat(per.partner || []).join(" ").split(/\s+/).filter(x => x.length >= 3));
     // the numbers page with personal details off: a line holding a number (a pair, the sum, the score) is made from the typed value
     // and is left out whole, before the scrub joins the lines (G4)
     const numOff = o.page === "numbers" && !birthOn;
@@ -263,7 +270,40 @@
     "@page{margin:14mm 12mm}" +
     "}";
 
-  const api = { PAGES, L, LINE, HELP, pageName, artLabel, cardModel, scrub, lineUrl, fbUrl, allowed, dateText, PRINT_CSS, last: null };
+  /* ---------- the personal data a reading was made from (relock16, Fable on 09cbd0e5 G1) ----------
+     The fields can be emptied or changed while the reading made from them is still on screen; print and share then read the
+     fields' values at RESULT time (a snapshot taken when the reading is built) together with the live ones, never the live ones
+     alone. snapAdd keeps every value seen at result time (a value typed on, "Bob" -> "Bobby", replaces the shorter one);
+     personalUnion gives personal() its usual shape: the live birth (else the last one in the snapshot) as birth, every other
+     birth as a date pair in partner (the partner's date rules: its day-month, year, pillars and age) with its time in typed. */
+  const SNAP_KEYS = ["names", "ages", "typed", "free", "partner"];
+  /** @param {any} s @param {any} per */
+  function snapAdd(s, per) {
+    s = s || { births: [], names: [], ages: [], typed: [], free: [], partner: [] }; per = per || {};
+    const keep = (/** @type {string[]} */ list, /** @type {any} */ v0) => {
+      const v = String(v0 == null ? "" : v0).trim(); if (!v || list.includes(v)) return;
+      const i = list.findIndex(x => v.startsWith(x)); if (i >= 0) list[i] = v; else list.push(v);
+      if (list.length > 24) list.shift();
+    };
+    keep(s.births, per.birth);
+    for (const k of SNAP_KEYS) for (const v of [].concat(per[k] || [])) keep(s[k], v);
+    return s;
+  }
+  /** @param {any} live @param {any} s */
+  function personalUnion(live, s) {
+    live = live || {}; s = s || {};
+    const uniq = (/** @type {any[]} */ a) => [...new Set(a.map(v => String(v == null ? "" : v).trim()).filter(Boolean))];
+    /** @type {any} */ const out = {};
+    for (const k of SNAP_KEYS) out[k] = uniq([].concat(live[k] || [], s[k] || []));
+    const lb = String(live.birth || "").trim(), olds = uniq([].concat(s.births || [])).filter(b => b !== lb);
+    out.birth = lb || (olds.length ? olds[olds.length - 1] : "");
+    const extra = olds.filter(b => b !== out.birth);
+    out.partner = uniq(out.partner.concat(extra));
+    out.typed = uniq(out.typed.concat(...extra.map(b => b.split(/\s+/).filter(x => /^\d{1,2}[:.]\d{2}$/.test(x)))));
+    return out;
+  }
+
+  const api = { PAGES, L, LINE, HELP, pageName, artLabel, cardModel, scrub, lineUrl, fbUrl, allowed, dateText, PRINT_CSS, snapAdd, personalUnion, last: null };
 
   /* ================================ browser ================================ */
   if (typeof document === "undefined" || NODE && !root.document) {
@@ -416,14 +456,16 @@
     for (const e of el.querySelectorAll(".fa-section p, p")) if (txt(e).length >= 20) return txt(e);
     return txt(el).slice(0, 400);
   }
-  function personalOf() {
+  /** the fields as they are now; vals: the values the loader kept when the first reading was built (element -> [value, option text]) */
+  function liveOf(/** @type {Map<any, any[]>|null} */ vals) {
     const out = { birth: "", names: [], ages: [], typed: [], partner: [], free: [] }, parts = [], pdate = {};
     for (const e of /** @type {any[]} */ ([...doc.querySelectorAll("input, textarea, select")])) {
       if (e.closest("#lqShareDlg")) continue;
       const id = e.id || "", type = (e.type || "").toLowerCase();
       if (/^(checkbox|radio|button|submit|range|hidden|file|color)$/.test(type)) continue;
-      const v = e.tagName === "SELECT" ? (e.selectedOptions && e.selectedOptions[0] ? e.selectedOptions[0].textContent.trim() : "") : String(e.value || "").trim();
-      const raw = String(e.value || "").trim();
+      const kept = vals && vals.has(e) ? vals.get(e) : null, val = kept ? String(kept[0] == null ? "" : kept[0]) : e.value;
+      const v = e.tagName === "SELECT" ? String(kept ? kept[1] || "" : e.selectedOptions && e.selectedOptions[0] ? e.selectedOptions[0].textContent : "").trim() : String(val || "").trim();
+      const raw = String(val || "").trim();
       if (!v && !raw) continue;
       // a select left on its empty first option ("เดือน", "วัน") holds nothing the person entered: its label is not personal
       // data (it was taken out of every printed text, so "ดวงเดือนนี้" printed as "ดวง นี้")
@@ -450,6 +492,29 @@
     out.birth = parts.join(" ").trim();
     out.partner = Object.values(pdate).map(a => a.join(" ").trim()).filter(Boolean);
     return out;
+  }
+  // the snapshot (relock16): taken whenever a result on this page is built or changed (and from the loader's copy of the fields
+  // when the first reading was built before this module loaded); personal() is the snapshot with the live fields
+  let SNAP = snapAdd(null, {});
+  const snapNow = (/** @type {Map<any, any[]>|null} */ vals) => { try { SNAP = snapAdd(SNAP, liveOf(vals || null)); } catch (e) { /* keep the last */ } };
+  const personalOf = () => personalUnion(liveOf(null), SNAP);
+  function watchResults() {
+    if (!P) return;
+    const sel = P.results.map(r => r.root).join(",");
+    const inRes = (/** @type {any} */ n) => !!n && n.nodeType === 1 && (!!n.closest(sel) || !!n.querySelector(sel));
+    try {
+      const k0 = /** @type {any} */ (root).LQShareSnap0;
+      if (Array.isArray(k0)) snapNow(new Map(k0.map(x => [x[0], [x[1], x[2]]])));
+    } catch (e) { /* none */ }
+    if (P.results.some(r => vis(q(r.root)))) snapNow(null);
+    try {
+      new MutationObserver(ms => {
+        for (const m of ms) {
+          const t = /** @type {any} */ (m.target && (m.target.nodeType === 1 ? m.target : m.target.parentElement));
+          if ((t && t.closest && t.closest(sel)) || [...m.addedNodes].some(inRes)) { snapNow(null); return; }
+        }
+      }).observe(doc.body, { childList: true, subtree: true, characterData: true, attributes: true, attributeFilter: ["hidden"] });
+    } catch (e) { /* old browser */ }
   }
   function linkOf() {
     try { if (/^https?:$/.test(location.protocol)) return location.origin + location.pathname; } catch (e) { /* file: */ }
@@ -662,6 +727,7 @@
   let tick = 0, used = !!root.LQShareLoader;
   const later = () => { if (tick) return; tick = root.requestAnimationFrame ? root.requestAnimationFrame(() => { tick = 0; wire(); sync(); }) : setTimeout(() => { tick = 0; wire(); sync(); }, 50); };
   function start() {
+    watchResults();
     ensureStyle(); wire(); sync();
     const watch = { childList: true, subtree: true, attributes: true, attributeFilter: ["hidden", "data-lq-crisis", "data-lq-calm"] };
     try { new MutationObserver(later).observe(doc.body, watch); } catch (e) { /* old browser */ }

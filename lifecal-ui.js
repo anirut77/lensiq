@@ -189,7 +189,12 @@ if (typeof window !== "undefined" && typeof document !== "undefined" && document
   function render(focus) {
     var R = st.res, b = st.b; if (!R) return;
     $("#lcResult").hidden = false;
-    $("#lcResTitle").textContent = T("lc.resTitle." + page, { bazi: "ผังแปดอักษร", taksa: "ผังทักษา", lek7: "ผังเลข 7 ตัว", lifegraph: "กราฟชีวิต" }[page]) + " · " + T("lc.bornOn", "เกิด {d}/{m}/{y}", { d: b.d, m: b.m, y: yearOut(b.y) });
+    // the birth date in the title is in its own span marked data-lq-derived: print / share leave it out with personal details off,
+    // also after the fields were emptied (relock16)
+    var ttl = $("#lcResTitle"), born = document.createElement("span");
+    ttl.textContent = T("lc.resTitle." + page, { bazi: "ผังแปดอักษร", taksa: "ผังทักษา", lek7: "ผังเลข 7 ตัว", lifegraph: "กราฟชีวิต" }[page]);
+    born.setAttribute("data-lq-derived", "birth"); born.textContent = " · " + T("lc.bornOn", "เกิด {d}/{m}/{y}", { d: b.d, m: b.m, y: yearOut(b.y) });
+    ttl.appendChild(born);
     $("#lcChart").innerHTML = tzNote(R) + unsureNotes(R) + (page === "bazi" ? renderBazi(R.bazi) : page === "taksa" ? renderTaksa(R.taksa) : page === "lek7" ? renderLek7(R.lek7) : renderLife(R));
     $("#lcReadWrap").innerHTML = FK.readingBlock("lcRd", T("lc.rdTitle", "คำอ่านตามตำรา"), true);
     FK.bindReading("lcRd", DOMAIN[page], function (topic) { return factsFor(topic); }, { withTopics: true });

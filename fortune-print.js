@@ -1060,7 +1060,8 @@
     // review of aaa96d61: the structural rule; paperText is the second layer)
     const typedEl = e => !o.include && e.nodeType === 1 && e.matches('[data-lq-typed]:not([data-lq-typed="numbers"])');
     // a heading read without its data-lq-typed parts with OFF ("คำอ่านตามตำรา · <nickname>", palm v2; relock12)
-    const TYPED_PART = '[data-lq-typed]:not([data-lq-typed="numbers"])';
+    // and without its data-lq-derived parts ("ผังแปดอักษร · เกิด 15/5/2533", lifecal-ui.js; relock16)
+    const TYPED_PART = '[data-lq-typed]:not([data-lq-typed="numbers"]), [data-lq-derived]';
     const headTxt = e => {
       if (o.include || !e.querySelector(TYPED_PART)) return txt(e.textContent);
       const c = e.cloneNode(true); c.querySelectorAll(TYPED_PART).forEach(x => x.remove()); return txt(c.textContent);
