@@ -4,7 +4,8 @@
 //   M1  lensiq-merit.js marks the "chosen for your result" line data-lq-derived on the numbers page (it holds the digit sum of the
 //       typed number); nav.js loads lensiq-merit.js above ?v=4
 //   P1  palm-v2-ui.js writes the nickname of the reading title (#pv2ResTitle) into its own element marked data-lq-typed (never as
-//       plain text of the heading); palm.html loads palm-v2-ui.js above ?v=5
+//       plain text of the heading); palm-switch-loader.js loads palm-v2-ui.js above
+//       ?v=5 and palm.html loads palm-switch-loader.js above ?v=3 (relock13; relock12 looked in palm.html)
 //   H   fortune-print.js reads a heading without its [data-lq-typed] parts with OFF; fortune-share.js reads the card gist without them
 const test = require("node:test");
 const assert = require("node:assert/strict");
@@ -31,8 +32,11 @@ test("P1 the palm v2 reading title holds the nickname only inside a data-lq-type
   const i = s.indexOf('"#pv2ResTitle"');
   assert.ok(i > 0);
   assert.match(s.slice(i, i + 900), /data-lq-typed/, "nickname element marked data-lq-typed");
-  const v = /palm-v2-ui\.js\?v=(\d+)/.exec(SRC("palm.html"));
-  assert.ok(v && +v[1] > 5, "palm.html loads palm-v2-ui.js above v5: " + (v && v[0]));
+  // relock13: palm-v2-ui.js is loaded by palm-switch-loader.js (not palm.html); both steps of the chain must carry a new version
+  const v = /palm-v2-ui\.js\?v=(\d+)/.exec(SRC("palm-switch-loader.js"));
+  assert.ok(v && +v[1] > 5, "palm-switch-loader.js loads palm-v2-ui.js above v5: " + (v && v[0]));
+  const w = [...SRC("palm.html").matchAll(/palm-switch-loader\.js\?v=(\d+)/g)];
+  assert.ok(w.length >= 1 && w.every(x => +x[1] > 3), "palm.html loads palm-switch-loader.js above v3: " + w.map(x => x[0]).join(", "));
 });
 
 test("H headings (print) and the card gist (share) are read without their data-lq-typed parts with OFF", () => {
