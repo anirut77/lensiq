@@ -330,3 +330,11 @@ the typed text was cleaned out instead; N4); N1 / N3 / N5 passed there (the old 
   stays (share card rules, the locked signrange / entry27 E5 sets, and the ON path's call, which returns the text unchanged).
 - No locked or repo test was changed or loosened: signrange1-7 test scrubText() itself, which is unchanged.
 - Scripts: fortune-share.js v17 (fortune-print.js loads with its version), fortune-read.js v41, fortune-notice.js v18.
+- Follow-up (same day, after the 7134cace samples): a fact (dt / dd, a label + value card, a list item with a bold label) whose value
+  is not printed is left out whole, never its label alone (the 7134cace horoscope sample printed "แบบไทย" and "แบบจีน (ตรุษจีน)"
+  with no value under "ปีนักษัตร": the value held the birth year's change-of-year date).
+- What changes on paper with the default settings (Thai samples, same day, old vs new print code): only the full A4 horoscope.
+  The cleaned birth line "เกิดวันพุธ (ไม่ระบุเวลา)" (the weekday line below it stays), the zodiac-year facts that held the birth
+  year's dates, the year pillar's Lichun line and the life-path "วิธีคิด" line (it printed with its digits cut out) are no longer
+  printed; the page breaks after them move up by those lines. The 80 mm receipts, the short A4 versions and palm / face reading
+  are unchanged.

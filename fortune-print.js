@@ -1002,6 +1002,8 @@
         const adv = li.querySelector(".lq-advice");
         const sw = r.sw.concat(adv ? swOf(adv) : []);
         const note = adv && adv.querySelector(".lq-belief") ? txt(adv.querySelector(".lq-belief").textContent) : "";
+        // OFF: an item whose text is not printed (it holds the person's date) is left out whole, never its label alone
+        if (!text && !o.include && lead && txt(li.textContent).length > txt(first ? first.textContent : "").length + 1) continue;
         if (text || lead || sw.length) items.push({ label: lead, text, sw, note });
       }
       return items;
@@ -1032,6 +1034,7 @@
       add({ t: "figure", src, alt: ctx.label(txt(e.getAttribute("alt") || e.getAttribute("aria-label") || "")), w: r.width ? Math.min(90, pxToMm(r.width)) : 60 });
     };
     /** "label · value · note" when e is 2-4 short leaf blocks (no heading, list, table, picture, swatch); otherwise "" */
+    const DROP = "\u0000drop";
     const compact = e => {
       if (e.nodeType !== 1 || e.matches("p, li, h1, h2, h3, h4, h5, h6, .lq-advice, .lq-sw") || e.querySelector("h1, h2, h3, h4, h5, h6, ul, ol, table, canvas, img, .lq-advice, .lq-sw")) return "";
       const kids = [...e.childNodes].filter(n => n.nodeType === 1 ? !skipEl(n, ctx.photo) : n.nodeType === 3 && txt(n.textContent));
@@ -1040,8 +1043,9 @@
       const parts = [];
       for (const n of kids) {
         if (n.querySelector("*") && [...n.querySelectorAll("*")].some(x => isBlock(x) || isSwatchEl(x))) return "";
-        const t = ctx.clean(txt(n.textContent));
-        if (!t) continue;
+        const raw = txt(n.textContent), t = ctx.clean(raw);
+        // OFF: a fact whose value is not printed (it holds the person's date) is left out whole, never its label alone
+        if (!t) { if (raw && !o.include) return DROP; continue; }
         if (t.length > 48) return "";
         parts.push(t);
       }
@@ -1070,7 +1074,7 @@
       if (tag === "UL" || tag === "OL") { const items = listOf(e); if (items.length) add({ t: "list", ordered: tag === "OL", items }); return; }
       if (tag === "DL") {
         const items = []; let k = "";
-        for (const c of e.children) { if (c.tagName === "DT") k = ctx.label(txt(c.textContent)); else if (c.tagName === "DD") { items.push({ label: k, text: ctx.clean(txt(c.textContent)) }); k = ""; } }
+        for (const c of e.children) { if (c.tagName === "DT") k = ctx.label(txt(c.textContent)); else if (c.tagName === "DD") { const raw = txt(c.textContent), t = ctx.clean(raw); if (t || !raw || o.include) items.push({ label: k, text: t }); k = ""; } } // OFF: no label left alone
         if (items.length) add({ t: "list", items }); return;
       }
       if (tag === "TABLE") { table(e); return; }
@@ -1082,9 +1086,11 @@
       // fact cards (label / value / note in small blocks) read as one line on paper; a row of them becomes a short list
       const els = kids.filter(n => n.nodeType === 1);
       if (els.length >= 3 && els.length === kids.length && els.every(n => compact(n))) {
-        add({ t: "list", items: els.map(n => ({ text: compact(n) })) }); return;
+        const items = els.map(n => compact(n)).filter(x => x !== DROP).map(text => ({ text }));
+        if (items.length) add({ t: "list", items }); return;
       }
       const one = compact(e);
+      if (one === DROP) return;
       if (one) { add({ t: "p", text: one }); return; }
       const hasBlock = kids.some(n => n.nodeType === 1 && (isBlock(n) || /^(CANVAS|IMG)$/.test(n.tagName) || n.querySelector("canvas, img, h1, h2, h3, h4, ul, ol, table, p, div, section")));
       if (!hasBlock) { if (isBlock(e) || tag === "P" || tag === "SPAN") para(e, e.classList.contains("lq-caution") ? { caution: true } : null); return; }
