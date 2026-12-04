@@ -187,7 +187,7 @@ test("U7 a sentence echoing a birth-derived number (day of month, calculation, a
   const keep = [
     ["เลขวันเกิด 6", TH, "th"], ["Birthday Number 6", EN, "en"], ["生日数字 6", ZH, "zh"], ["ช่วงที่ 3 ของคำทำนาย", TH, "th"],
     ["นัดดีวันที่ 7 ก.ย. นี้", TH, "th"], ["A good day: Sep 7.", EN, "en"], ["吉日：2027年1月12日", ZH, "zh"],
-    ["ทำได้ 15 นาทีต่อวันก็พอ", TH, "th"], ["Walk for 15 minutes a day.", EN, "en"],
+    ["ทำได้ 15 นาทีต่อวันก็พอ", TH, "th"], ["เสาเดือน: ลองจิจูดดวงอาทิตย์ 142.13° → เดือนที่ 7 (เปลี่ยนทุก 30° ที่ 315°, 345°, 15° …)", TH, "th"], ["Walk for 15 minutes a day.", EN, "en"],
   ];
   for (const [t, p, lang] of keep) assert.equal(OFF(t, p, lang), t, "kept: " + t);
   for (const [t, p, lang] of gone) assert.equal(ON(t, p, lang), t, "ON unchanged: " + t);

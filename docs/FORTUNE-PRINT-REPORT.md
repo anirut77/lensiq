@@ -345,7 +345,9 @@ the typed text was cleaned out instead; N4); N1 / N3 / N5 passed there (the old 
   echoing a number taken from the birth / partner date is not printed: the day of month ("จากวันที่ 15 ลดเหลือหลักเดียว", "day 15",
   "the 15th", "15日" / "15号"; a day followed by a month, or after 月, is left to the day-month rules), a calculation line holding the
   date's day or month ("→", "=", "+"), an age worked out from the birth / partner year (this year minus it, or one less). Derived
-  results that do not give the date back ("เลขวันเกิด 6") still print.
+  results that do not give the date back ("เลขวันเกิด 6") still print; an angle ("15°") is not the day.
+- Paper vs the old code (Thai samples, same day): only the full A4 horoscope; besides the lines listed above, the line
+  "จากวันที่ 15 ลดเหลือหลักเดียว (ยกเว้น 11, 22)" under "เลขวันเกิด" is no longer printed.
 - 7b: the fallback print view (fortune-share.js buildPrint, the browser's print menu before fortune-print.js has loaded) copied the
   screen with no filtering. e2e N6 (fortune-print.js blocked) failed first in TH / EN / ZH (name, partner name, years, dates on
   paper). With include OFF it now prints only the header, the footer and a privacy notice ("เพื่อความเป็นส่วนตัว หน้านี้ยังไม่พิมพ์

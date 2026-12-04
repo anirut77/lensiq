@@ -578,7 +578,7 @@
     const D = days.join("|"), DM = [...new Set([bd].concat(pdm).filter(Boolean).flatMap(x => [x.d, x.m]))].join("|");
     const dayRe = days.length ? new RegExp("(?:วันที่|(?<![ก-๛])ที่|วัน|เกิด)\\s*(?:" + D + ")(?!\\d)(?!\\s*(?:" + TH_MONTHS + "))|\\bday\\s*(?:" + D + ")\\b|" +
       "\\b(?:" + D + ")(?:st|nd|rd|th)\\b(?!\\s+(?:of\\s+)?(?:" + EN_MONTHS + "))|(?<![\\d月]\\s*)(?<!\\d)(?:" + D + ")\\s*[日号]", "i") : null;
-    const calcRe = DM ? new RegExp("(?<![\\d.:])(?:" + DM + ")(?![\\d.:%])") : null;
+    const calcRe = DM ? new RegExp("(?<![\\d.:])(?:" + DM + ")(?![\\d.:%°])") : null; // "15°" is an angle, not the day
     const monthRe = months.length ? new RegExp([...new Set(months)].map(m => [TH_FULL[m - 1], escRe(TH_ABBR[m - 1]), "(?<![A-Za-z])" + EN_FULL[m - 1] + "(?![A-Za-z])",
       "(?<![A-Za-z])" + EN_FULL[m - 1].slice(0, 3) + "\\.?(?![A-Za-z])", "(?<!\\d)" + m + "\\s*月"].join("|")).join("|")) : null;
     function dateIn(s) {
