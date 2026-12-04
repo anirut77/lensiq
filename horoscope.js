@@ -267,13 +267,8 @@
   function sunRasi(jdUT) { var s = sidereal(sunLongitude(ttFromUT(jdUT)), jdUT); return { index: Math.floor(s / RASI_BOUND), lon: s, deg: s % 30 }; }
   function lagna(jdUT, lat, lon) { var a = ascendant(jdUT, lat, lon), s = sidereal(a, jdUT); return { index: Math.floor(s / 30), lon: s, deg: s % 30, tropical: a }; }
 
-  /** เดือนจันทรคติไทย (ใช้ร่วมกันทุกหน้า: horoscope, taksa, lek7, lifegraph ผ่าน lifecal.js)
-      ปฏิทินไทยวางอธิกมาสเป็น "เดือน 8 สองหน" เสมอ (ไม่ใช่ตามเดือนอธิกของจีนหรืออินเดีย) — จับหลักด้วยวันอาสาฬหบูชา:
-        เดือน 8 (หรือ 8 หลังในปีอธิกมาส) = เดือนจันทร์ที่จันทร์เพ็ญแรกตกตั้งแต่ 00:00 ของ 5 ก.ค. (เวลาไทย) ของปีนั้นเป็นต้นไป
-        ปีอธิกมาส = ปีที่ช่วงระหว่างเดือน 8 ของปีก่อนกับปีนั้นมี 13 เดือนจันทร์ (เดือนที่เพิ่มคือ 8 แรก)
-      ตรวจกับวันวิสาขบูชา อาสาฬหบูชา ออกพรรษา และลอยกระทงที่ประกาศจริงปี 2012–2030 (tests/unit/lifecal.test.js)
-      เป็นการคำนวณทางดาราศาสตร์ อาจต่างจากปฏิทินหลวง (สุริยยาตร) ได้หนึ่งวันในบางปี แต่เลขเดือนตรงกัน
-      คืน {month 1–12, startJD (UT, จันทร์ดับต้นเดือน), leap (true = เดือน 8 หลังของปีอธิกมาส), firstEight, adhikamas} */
+  /** เดือนจันทรคติไทย (ใช้ร่วมกันทุกหน้า ผ่าน lifecal.js): เดือน 8 = เดือนจันทร์ที่จันทร์เพ็ญแรกตกตั้งแต่ 00:00 ของ 5 ก.ค. (เวลาไทย); ปีอธิกมาสมีเดือน 8 สองหน; ตรวจใน tests/unit/lifecal.test.js
+      คืน {month 1–12, startJD, leap, firstEight, adhikamas} */
   /** จันทร์เพ็ญหลังจันทร์ดับลำดับ k (Meeus บทที่ 49 เฟส 0.5 พจน์หลัก) → JD (UT) */
   function fullMoonOf(k) {
     var kk = k + 0.5, T = kk / 1236.85, T2 = T * T, E = 1 - 0.002516 * T - 0.0000074 * T2;

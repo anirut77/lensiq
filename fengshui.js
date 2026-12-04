@@ -1,7 +1,5 @@
 /* fengshui.js — ฮวงจุ้ย (LENSIQ)
- * ส่วนที่ 1: FSCore — ฟังก์ชันคำนวณล้วน (ทดสอบด้วย Node ได้): ลี่ชุน/เดือนสุริยคติ, เลขกัว, ดาวเหิน, ทิศจากเข็มทิศ,
- *           ผังบ้าน 3×3, วิเคราะห์ภาพห้อง, สร้าง facts สำหรับ fortune-ai.js
- * ส่วนที่ 2: ส่วนติดต่อผู้ใช้ (เบราว์เซอร์เท่านั้น)
+ * FSCore: ฟังก์ชันคำนวณล้วน (ทดสอบด้วย Node) · ส่วนติดต่อผู้ใช้: เบราว์เซอร์เท่านั้น
  * ไม่ส่งวันเกิดหรือรูปออกจากเครื่อง — ส่งให้ AI เฉพาะผลคำนวณเมื่อผู้ใช้ยินยอม
  */
 (function (root) {
@@ -510,8 +508,7 @@ if (typeof window !== "undefined" && typeof document !== "undefined" && document
     startCam();
     if (heading == null) setHeading(+slider.value, false);
   }
-  /* กล้องผ่านโมดูลกลาง LQCam: ลำดับสำรองเมื่อกล้องไม่รองรับ, หยุด/เปิดเองเมื่อสลับแอปหรือออกจากหน้า (visibilitychange/pagehide/pageshow)
-     และปุ่มสลับ/เลือกกล้องบนภาพ AR (ซ่อนเมื่อมีกล้องตัวเดียว) — ไม่มีกล้องก็ยังใช้เข็มทิศได้ */
+  /* กล้องผ่านโมดูลกลาง LQCam (ลำดับสำรอง, หยุด/เปิดเองเมื่อสลับแอป, ปุ่มสลับกล้อง); ไม่มีกล้องก็ใช้เข็มทิศได้ */
   function camNote(msg) { var n = $("#fsCamNote"); n.hidden = !msg; n.textContent = msg || ""; }
   function camErrMsg(e) {
     if (e && e.name === "Insecure") return T("fengshui.cam.insecure", "เปิดกล้องได้เฉพาะ https:// หรือ localhost — เข็มทิศยังใช้ได้โดยไม่มีภาพกล้อง");
