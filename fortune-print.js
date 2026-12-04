@@ -1052,6 +1052,12 @@
     // by letter, a number's digits and pairs, the partner block) is left out whole, with the neutral line in its place (Fable
     // review of aaa96d61: the structural rule; paperText is the second layer)
     const typedEl = e => !o.include && e.nodeType === 1 && e.matches('[data-lq-typed]:not([data-lq-typed="numbers"])');
+    // a heading read without its data-lq-typed parts with OFF ("คำอ่านตามตำรา · <nickname>", palm v2; relock12)
+    const TYPED_PART = '[data-lq-typed]:not([data-lq-typed="numbers"])';
+    const headTxt = e => {
+      if (o.include || !e.querySelector(TYPED_PART)) return txt(e.textContent);
+      const c = e.cloneNode(true); c.querySelectorAll(TYPED_PART).forEach(x => x.remove()); return txt(c.textContent);
+    };
     // OFF (owner inbox entry 73): an element the page marks data-lq-derived holds a chart value worked out from the birth data that,
     // with the others, can rebuild the birth date (an exact degree, the BaZi day / hour pillar, the lagna / ascendant, a date of the
     // birth year); it is left out silently (no neutral line: nothing typed is missing), a DL value with its label, a table cell alone.
@@ -1185,7 +1191,7 @@
       if (typedEl(e)) { if (txt(e.textContent)) add({ t: "p", text: NEU }); return; }
       if (derivedEl(e)) return;
       const tag = e.tagName;
-      if (/^H[1-6]$/.test(tag)) { const h = ctx.label(txt(e.textContent)); if (h) start(+tag[1] <= 2 ? 1 : tag === "H3" ? 2 : 3, h); return; }
+      if (/^H[1-6]$/.test(tag)) { const h = ctx.label(headTxt(e)); if (h) start(+tag[1] <= 2 ? 1 : tag === "H3" ? 2 : 3, h); return; }
       if (e.getAttribute("role") === "tabpanel") {
         const lb = e.getAttribute("aria-labelledby"), t = lb ? doc.getElementById(lb) : null, h = t ? ctx.label(txt(t.textContent)) : "";
         if (h) { start(1, h); cur.tab = true; }
@@ -1201,7 +1207,7 @@
       if (tag === "TABLE") { table(e); return; }
       if (tag === "CANVAS" || tag === "IMG") { figure(e); return; }
       if (tag === "svg") return; // inline icons on screen; the report draws its own
-      if (tag === "SUMMARY") { const h = ctx.label(txt(e.textContent)); if (h) start(3, h); return; } // a <details> label, printed as a heading
+      if (tag === "SUMMARY") { const h = ctx.label(headTxt(e)); if (h) start(3, h); return; } // a <details> label, printed as a heading
       if (tag === "HR") return;
       const kids = [...e.childNodes].filter(n => n.nodeType === 1 ? !skipEl(n, ctx.figure ? "" : ctx.photo) : n.nodeType === 3 && txt(n.textContent));
       // fact cards (label / value / note in small blocks) read as one line on paper; a row of them becomes a short list

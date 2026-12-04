@@ -178,7 +178,13 @@
     p.appendChild(el("p", "lq-merit-privacy", U.privacy));
     if (m.off) { p.appendChild(el("p", "lq-merit-off", U.off)); return; }
     if (!m.cards.length) { p.appendChild(el("p", "lq-merit-empty", U.empty)); p.appendChild(el("p", "lq-merit-foot", m.footer)); return; }
-    if (m.focus) p.appendChild(el("p", "lq-merit-focus", m.focus));
+    if (m.focus) {
+      var fl = el("p", "lq-merit-focus", m.focus);
+      // the numbers page: the line names the digit sum of the number the person typed ("digit sum 14"); paper with personal details
+      // off leaves it out (fortune-print.js, data-lq-derived; relock12)
+      if (/^numbers(\.html)?$/.test(page)) fl.setAttribute("data-lq-derived", "");
+      p.appendChild(fl);
+    }
     var lastType = "", wrap = el("div", "lq-merit-cards");
     m.cards.forEach(function (/** @type {any} */ c) {
       if (c.type !== lastType) { lastType = c.type; wrap.appendChild(el("h3", "lq-merit-type", c.typeLabel)); }

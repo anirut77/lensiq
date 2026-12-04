@@ -394,10 +394,13 @@
     const list = P.results.filter(r => (!sel || r.root === sel) && vis(q(r.root)));
     return list[0] || P.results.find(r => vis(q(r.root))) || null;
   }
-  function gistOf(r) {
+  function gistOf(r, off) {
     if (r.blurb) return r.blurb[lang()]; // a page without a reading: a fixed, reviewed line (passes FortuneAI.safety)
     const el = q(r.root); if (!el) return "";
-    const txt = e => (e && (e.innerText || e.textContent) || "").replace(/\s+/g, " ").trim();
+    // personal details off: the parts the page marks data-lq-typed / data-lq-derived are not read into the card (relock12)
+    const HIDE = '[data-lq-typed]:not([data-lq-typed="numbers"]), [data-lq-derived]';
+    const txt0 = e => (e && (e.innerText || e.textContent) || "").replace(/\s+/g, " ").trim();
+    const txt = e => { if (!off || !e || !e.querySelector || !e.querySelector(HIDE)) return txt0(e); const c = e.cloneNode(true); c.querySelectorAll(HIDE).forEach(x => x.remove()); return (c.textContent || "").replace(/\s+/g, " ").trim(); };
     const pick = [el.querySelector('.fa-section[data-section="overview"] .lq-gist'), el.querySelector(".lq-gist"), el.querySelector(".fa-summary li")];
     for (const e of pick) if (txt(e).length >= 8) return txt(e);
     if (r.gist) { const g = [...doc.querySelectorAll(r.gist)].map(txt).filter(Boolean).join("  "); if (g.length >= 8) return g; }
@@ -450,7 +453,7 @@
   }
   api.model = function (r, include) {
     const FA = root.FortuneAI;
-    return cardModel({ page, lang: lang(), gist: gistOf(r), date: new Date(), link: linkOf(), personal: personalOf(), include, hasPhoto: !!photoOf(),
+    return cardModel({ page, lang: lang(), gist: gistOf(r, !include), date: new Date(), link: linkOf(), personal: personalOf(), include, hasPhoto: !!photoOf(),
       safety: FA && FA.safety ? FA.safety : null });
   };
   api.photo = photoOf;

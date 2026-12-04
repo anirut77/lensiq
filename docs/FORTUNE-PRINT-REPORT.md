@@ -411,3 +411,14 @@ With "include personal details" OFF:
 - relock11 (same 17 checks in fortune-print-gaps10.e2e.mjs): E4's TH animal-year keep asked for "มะเมีย", which the bazi page never
   prints (not even with ON); now the year pillar 庚午 must be on the full OFF paper (ZH keeps "马"), plus any animal-year word the ON
   paper holds. Samples: tools/print-samples.mjs --fortune adds bazi, life graph and report A4.
+- relock11 TH E4, why: on bazi.html the Thai animal-year names (ANIMALS_TH, "มะเมีย") exist only in lifecal-ui.js's เลข 7 ตัว
+  renderer (lek7 page); the bazi renderer shows the year as the pillar 庚午 in Chinese characters, so "มะเมีย" is on neither the screen
+  nor the ON paper (checked: ON A4 text holds no มะเมีย / ม้า). TH checks that replaced it, both on the full OFF A4: (a) "庚午" present;
+  (b) for each of "มะเมีย", "ปีม้า", "午马", "午馬", "马年", "馬年": if the ON A4 holds it, the OFF A4 holds it too. Unchanged TH checks:
+  no 庚辰 / 3-pillar run / exact age on A4, short, 80 mm; "เจ้าชะตา" on A4; ON prints 庚辰.
+- relock12 / 13: the merit "chosen for your result" line on numbers.html (lensiq-merit.js) is data-lq-derived ("digit sum 14" from the
+  typed number); the palm v2 title nickname (palm-v2-ui.js) is in a span data-lq-typed="name"; fortune-print.js reads headings and
+  fortune-share.js the card gist without [data-lq-typed] parts with OFF. relock13 moves gaps12 P1's version check to the file that
+  really loads palm-v2-ui.js (palm-switch-loader.js) plus palm.html's loader reference (stricter).
+  Scripts: lensiq-merit.js v5 (nav.js v45), palm-v2-ui.js v6 (palm-switch-loader.js v4), fortune-share.js v22, fortune-notice.js v23,
+  fortune-read.js v46.
