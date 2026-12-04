@@ -87,6 +87,7 @@
     "studio-qa.js",
     "palm.js",
     "palm-handmodel.js",
+    "palm-analysis.js",
     "insights-analysis.js",
     "insights-data.js",
     "insights-cards.js",

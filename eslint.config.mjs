@@ -57,9 +57,9 @@ const RULES = {
 //   round 11 -> 12: fortune-ai.js 3460 -> 3720 (the round-12 crisis net / hook API landed before the ratchet
 //   became an error; this is the last raise — the next split must bring it down), palm 1830 -> 1820,
 //   studio-core 1800 -> 1790, store 1650 -> 1670 (round 12 work in progress), faceread 1550 -> 1540, qc 1550 -> 1540.
+//   2026-12-04 (fortune-s2-palm-1205, owner entry 74 item 3): palm.js entry deleted, split under the default (photo-analysis half in palm-analysis).
 export const SIZE_CAPS = {
   "fortune-ai.js": 3720,
-  "palm.js": 1820,
   "studio-core.js": 1790,
   "store.js": 1670,
   "faceread.js": 1540,
