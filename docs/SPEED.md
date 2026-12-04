@@ -326,9 +326,8 @@ Profile and harness as above (`tools/fortune-s2.mjs`, locked; median of 3 cold r
 
 - fortune.html and luckycolor.html: every script (and nav.js's two files) is preloaded in `<head>` with the same URL. The
   script tags, their order and the crisis net's place are unchanged. Guard: `tests/unit/fortune-s2-load.test.js`.
-- palm.html: lensiq-track.js (30 KB) and i18n/zh-kb-palm.js (34 KB) are no longer parser-run. palm-deps.js (loaded right
-  before palm.js) fetches the tracker after DOMContentLoaded (detectHands() waits for it; the reading does not) and the
-  zh / en reading data of the page language inside deps(), never in Thai. Guard: `tests/unit/palm-s2-track.test.js`.
-- Known limits (review, 2026-12-04): a failed zh / en reading-data file is not retried until the next language switch (the
-  Thai text stays meanwhile); the en-fortune.js note "English readings unavailable", which counts the zh-kb-* tags on the
-  page, can no longer fire on palm.
+- palm.html: lensiq-track.js (30 KB) is no longer parser-run. palm-deps.js (loaded right before palm.js) fetches it after
+  DOMContentLoaded; detectHands() waits for it, the reading does not. Guard: `tests/unit/palm-s2-track.test.js`.
+- Tried and withdrawn (review r3): fetching i18n/zh-kb-palm.js (34 KB) from code. The locked crisis price scan
+  (`tests/unit/crisis-price-scan.test.js` P2) finds a page's zh / en reading data through its zh-* script tags, so without the
+  tag palm's reading data would leave the scan. zh-kb-palm.js stays a parser-run tag.

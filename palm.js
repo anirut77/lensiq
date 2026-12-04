@@ -879,16 +879,15 @@ if (typeof window !== "undefined" && typeof document !== "undefined" && document
     });
     return lazyP[src];
   }
-  /* lensiq-track.js and the zh / en reading data are fetched by palm-deps.js (S2, fortune-s2-speed; size cap of this file) */
-  var trackDep = window.PalmDeps.trackDep, kbLang = window.PalmDeps.kbLang;
+  /* lensiq-track.js is fetched by palm-deps.js (S2, fortune-s2-speed; size cap of this file) */
+  var trackDep = window.PalmDeps.trackDep;
   var depsP = null, domReady = new Promise(function (r) { if (document.readyState !== "loading") r(); else document.addEventListener("DOMContentLoaded", function () { r(); }, { once: true }); });
   function deps() { // the lazy tags come after this file in palm.html: wait until the parser has reached them
     if (!depsP) depsP = domReady.then(function () {
       trackDep().catch(function () { /* the camera path waits for it in detectHands(); the reading does not need it */ });
       return Promise.all([
         lazyLoad(/(^|\/)palm-kb\.js(\?|$)/, function () { return !!window.PALM_KB; }),
-        lazyLoad(/(^|\/)fortune-ai\.js(\?|$)/, function () { return !!window.FortuneAI; }),
-        kbLang()
+        lazyLoad(/(^|\/)fortune-ai\.js(\?|$)/, function () { return !!window.FortuneAI; })
       ]); }).then(function () { onDeps(); }, function (e) { depsP = null; throw e; });
     return depsP;
   }
@@ -2045,7 +2044,7 @@ if (typeof window !== "undefined" && typeof document !== "undefined" && document
   renderPair();
 
   /* ---------- สลับภาษา (TH | 中文): วาดข้อความที่สร้างจาก JS ใหม่ และเรียบเรียงคำทำนายใหม่จากผลวัดชุดเดิม ---------- */
-  window.addEventListener("lq-lang", function () { kbLang().then(onLang); });
+  window.addEventListener("lq-lang", function () { onLang(); });
   function onLang() {
     if (!KB) { renderTopics(); if (lastEngine && typeof lastEngine[0] === "function") engine(lastEngine[0], lastEngine[1]); return; }
     renderSide(); renderTradition(); renderTopics(); renderMinor(); renderMounts(); renderMountNote(); renderStats();
