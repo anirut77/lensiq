@@ -328,6 +328,17 @@ Profile and harness as above (`tools/fortune-s2.mjs`, locked; median of 3 cold r
   script tags, their order and the crisis net's place are unchanged. Guard: `tests/unit/fortune-s2-load.test.js`.
 - palm.html: lensiq-track.js (30 KB) is no longer parser-run. palm-deps.js (loaded right before palm.js) fetches it after
   DOMContentLoaded; detectHands() waits for it, the reading does not. Guard: `tests/unit/palm-s2-track.test.js`.
-- Tried and withdrawn (review r3): fetching i18n/zh-kb-palm.js (34 KB) from code. The locked crisis price scan
-  (`tests/unit/crisis-price-scan.test.js` P2) finds a page's zh / en reading data through its zh-* script tags, so without the
-  tag palm's reading data would leave the scan. zh-kb-palm.js stays a parser-run tag.
+- Palm, what was tried (all timings: locked `tools/fortune-s2.mjs`, median of 3 cold runs, load average under 10):
+  1. tracker deferral (lensiq-track.js, 30 KB, kept on this branch): about 20 ms. Main 1c2d7355: control 8,002 ms (load
+     8.4-9.9) and 8,028 ms (most runs at load 10-12, indicative only). Branch 20b41c01: 7,967 / 7,980 / 7,984 ms, median
+     7,980 ms (load 6.0-7.6); a second set gave 8,008 ms (two runs at load 11.4-11.9, not valid). 20 ms under 8,000 is
+     within run-to-run noise (runs vary by about 100 ms), so palm is NOT counted as passing S2 on this branch.
+  2. moving i18n/zh-kb-palm.js (34 KB) from a script tag to a load from code: about 250 ms more (medians 7,729 and 7,700 on
+     7a5d44b2), but it breaks the locked crisis price scan (`tests/unit/crisis-price-scan.test.js` P2): the scan finds a
+     page's zh / en reading data through its zh-* script tags, so palm's reading data would leave the scan. Withdrawn
+     (zh-kb-palm.js stays a parser-run tag).
+- Palm, options that need an owner decision (not done):
+  a. extend the crisis price scan to cover reading data loaded from code, then make the zh-kb-palm move again: a lock change
+     (crisis-v3-protect) with an independent (Fable) review;
+  b. defer lensiq-detect.js (30 KB) and lensiq-capture-hint.js (11 KB): riskier, because both run at page load today
+     (test-detector switch, capture hint mounted on the camera view).
