@@ -150,6 +150,8 @@ jobs:
             echo "scanning $base..HEAD"
             node tools/pii-scan.mjs --range "$base..HEAD"
           fi
+      - name: evals-locks entries are regular 100644 files (node tools/eval-locks-mode-check.mjs)
+        run: node tools/eval-locks-mode-check.mjs
 
   python:
     name: Server tests (Python 3.11)
