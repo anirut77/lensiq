@@ -422,3 +422,15 @@ With "include personal details" OFF:
   really loads palm-v2-ui.js (palm-switch-loader.js) plus palm.html's loader reference (stricter).
   Scripts: lensiq-merit.js v5 (nav.js v45), palm-v2-ui.js v6 (palm-switch-loader.js v4), fortune-share.js v22, fortune-notice.js v23,
   fortune-read.js v46.
+
+## 2026-12-05: relock14, Fable review of f9cb2704 (NO)
+- B1 typecheck: fortune-print.js 15 -> 0 and fortune-share.js 4 -> 0 errors (JSDoc types only: DAY_MONTH tuple type, fromDom options,
+  the CSS link element, the receipt fit hook, the colour table, the include label); TYPECHECK_MAX unchanged.
+- B2 share card: personal details off and a birth date known: a line holding a BaZi pillar is left out of the card; api.model reads
+  the dialog's include object by .birth (an object was always truthy, so the relock12 gist rule never ran from the dialog).
+- B3 / B4 dayMonth() reads the month words the selects write: EN "Month 5" (bazi / lifegraph / lek7 / taksa), ZH "五月" ... "十二月"
+  (report); the person's day / hour pillar is then worked out and kept off paper in every language ("日柱庚辰", "Luck pillar 庚辰").
+- B5 a paragraph the "read more" fold cuts mid-sentence (EN / ZH) prints as one paragraph ("a good chance of going smoothly today.");
+  the locked N4 failed whenever the cut fell inside a sentence (date-driven wording, e.g. around midnight). Thai is cut at a space and
+  stays as two paragraphs.
+- Scripts: fortune-share.js v23 (fortune-print.js follows it), fortune-notice.js v24, fortune-read.js v46 -> v47.

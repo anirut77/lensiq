@@ -283,6 +283,7 @@
   const BIRTH_WORD = /เกิด|born|birth|出生|生日/i;
   const BIRTH_SIGN = /ราศี\s*เกิด|birth\s*sign|出生\s*星座|本命\s*星座/gi;
   const TH_FULL = TH_MONTHS.split("|").slice(0, 12), TH_ABBR = TH_MONTHS.split("|").slice(12).map(s => s.replace(/\\/g, ""));
+  const ZH_NUM = "一二三四五六七八九";
   const EN3 = ["jan", "feb", "mar", "apr", "may", "jun", "jul", "aug", "sep", "oct", "nov", "dec"];
   /** day and month (1-12) of a date text, or null: "15 สิงหาคม", "15 ส.ค.", "Aug 15", "15th August", "8月15日", "15日 8月", "15/8/2533" */
   function dayMonth(s) {
@@ -296,6 +297,10 @@
     if (m && !/[年月日]/.test(s)) { const r = ok(+m[1], +(m[3] || m[5])); if (r) return r; }
     let mon = 0;
     if ((m = /(\d{1,2})\s*月/.exec(s))) mon = +m[1];
+    // the month word as the pages' selects write it (relock14, Fable B3 / B4): EN "Month 5" (bazi / lifegraph / lek7 / taksa), ZH
+    // "五月" / "十二月" (report)
+    if (!mon && (m = /\bMonth\s*(\d{1,2})(?!\d)/i.exec(s))) mon = +m[1];
+    if (!mon && (m = /(十[一二]?|[一二三四五六七八九])\s*月/.exec(s))) mon = m[1][0] === "十" ? 10 + (m[1].length > 1 ? ZH_NUM.indexOf(m[1][1]) + 1 : 0) : ZH_NUM.indexOf(m[1]) + 1;
     if (!mon) { const i = TH_FULL.findIndex(x => s.includes(x)); if (i >= 0) mon = i + 1; }
     if (!mon) { const i = TH_ABBR.findIndex(x => s.includes(x)); if (i >= 0) mon = i + 1; }
     if (!mon) { const w = /\b([A-Za-z]{3})[A-Za-z]*/g; let x; while ((x = w.exec(s))) { const i = EN3.indexOf(x[1].toLowerCase()); if (i >= 0) { mon = i + 1; break; } } }
@@ -320,6 +325,7 @@
   const DN = "(\\d{1,2})(?:st|nd|rd|th)?(?![\\d])";
   const EMW = "((?:" + EN_MONTHS + ")(?![A-Za-z]))", THM = "(" + TH_MONTHS + ")";
   // each: a regex and the day-months its match holds ([day, month-text-or-number] pairs; a missing month is the other end's)
+  /** @type {[RegExp, (x: any) => any[][]][]} */
   const DAY_MONTH = [
     // TH "5 ก.ย.", "วันที่ 5 กันยายน 2535", "5 - 9 ก.ย.", "5 ก.ย. ถึง 9 ก.ย."
     [new RegExp("(?<![\\d.:/])(?:วันที่\\s*|ที่\\s*)?(\\d{1,2})(?:" + DSEP + "(\\d{1,2}))?\\s*(?:เดือน\\s*)?" + THM + YR + "?(?:" + DSEP + "(\\d{1,2})\\s*(?:เดือน\\s*)?" + THM + YR + "?)?", "g"),
@@ -387,7 +393,7 @@
    * Text for paper with "include" off: every date phrase that holds a birth value is taken out whole, then the share card's
    * scrub takes out the rest of what the person entered; a leftover era word or day number with no date is tidied away.
    * include on: the text as it is (the full date). Pure; fromDom uses it for every printed text.
-   * @param {string} text @param {{birth?: string, names?: string[], ages?: string[], typed?: string[]}|null} personal
+   * @param {string} text @param {{birth?: string, names?: string[], ages?: string[], typed?: string[], partner?: string[]}|null} personal
    * @param {{include?: boolean, scrub?: Function}} [o]
    */
   function scrubText(text, personal, o) {
@@ -1029,7 +1035,8 @@
    * order; headings start sections (a tab panel takes its tab's name as its heading). Never taken: controls, forms, menus,
    * banners, help controls, the in-page menu, the camera photo. With include off (the default) the names, birth data and
    * anything the person typed are taken out of every text (fortune-share.js scrub, the share card's rule).
-   * @param {Element|Element[]} rootEl @param {{lang?: string, page?: string, photo?: string, include?: boolean, personal?: any}} [o]
+   * @param {Element|Element[]} rootEl
+   * @param {{lang?: string, page?: string, photo?: string, include?: boolean, personal?: any, figure?: Function|null, link?: string}} [o]
    */
   function fromDom(rootEl, o) {
     o = o || {};
@@ -1080,6 +1087,7 @@
     // a screen paragraph cut into parts for the "read more" fold (fortune-read.js plan(): the overview cut and split() may part a
     // Thai sentence at a space) carries data-lq-para; the short A4 version joins the parts again (entry 47 item 2). Kept as a
     // non-enumerable mark: the model's own fields (and every check that compares them) stay as they were
+    const SENT_END = /[.!?。！？…:;：；"”’')）]\s*$/;
     const para = (e, extra) => {
       if (ctx.skip.has(e)) return; // a later part of a paragraph printed whole (OFF) or not at all
       const r = inlineOf(e, ctx), b = Object.assign({ t: "p", text: r.text, sw: r.sw }, extra || {}), k = e.getAttribute && e.getAttribute("data-lq-para");
@@ -1094,6 +1102,18 @@
             if (q.getAttribute("data-lq-para") === k) { raw.push(q.textContent); rest.push(q); } else if (!q.matches(".lq-advice")) break;
           }
           if (raw.length > 1) Object.defineProperty(b, "whole", { value: partsWhole(raw, lang, ctx.clean), enumerable: false });
+          // the "read more" fold may cut a sentence: the gist part ends mid-sentence and its next part opens the folded body
+          // (another parent). EN / ZH (sentence marks): that part is joined back here, so no sentence is cut across two paper
+          // paragraphs ("a good chance of" | "going smoothly today."; relock14, Fable B5). Thai is cut at a space and stays.
+          if (lang !== "th" && raw.length === 1 && !SENT_END.test(raw[0])) {
+            const sc = e.closest(".fa-section") || e.parentElement, all = sc ? [...sc.querySelectorAll('[data-lq-para="' + k + '"]')] : [];
+            for (let i = all.indexOf(e) + 1; i > 0 && i < all.length && !SENT_END.test(raw[raw.length - 1]); i++) {
+              const q = all[i];
+              if (ctx.skip.has(q) || q.contains(e) || e.contains(q)) break;
+              raw.push(q.textContent); ctx.skip.add(q);
+            }
+            if (raw.length > 1) { const w = partsWhole(raw, lang, ctx.clean); Object.defineProperty(b, "whole", { value: w, enumerable: false }); b.text = w; }
+          }
           // OFF: the paragraph is judged whole (a date or typed text may sit in any part): when it does not print as it is, it prints
           // once as paperText gives it (the neutral line, the sentences left, or nothing) and its other parts are not read
           if (!o.include && raw.length > 1 && b.whole !== partsWhole(raw, lang)) {
@@ -1251,9 +1271,9 @@
     return new Promise(res => {
       const me = [...doc.scripts].find(s => /fortune-print\.js/.test(s.src)), v = me && /\?v=(\d+)/.exec(me.src);
       const href = "fortune-print.css" + (v ? "?v=" + v[1] : "");
-      let l = doc.getElementById("lqp-css");
+      let l = /** @type {HTMLLinkElement|null} */ (doc.getElementById("lqp-css"));
       if (l) { if (l.sheet) res(true); else { l.addEventListener("load", () => res(true), { once: true }); l.addEventListener("error", () => res(false), { once: true }); } return; }
-      l = doc.createElement("link"); l.id = "lqp-css"; l.rel = "stylesheet"; l.href = href;
+      l = /** @type {HTMLLinkElement} */ (doc.createElement("link")); l.id = "lqp-css"; l.rel = "stylesheet"; l.href = href;
       l.onload = () => res(true); l.onerror = () => res(false);
       doc.head.appendChild(l);
     });
@@ -1292,9 +1312,9 @@
       st.textContent = st.textContent.replace(/size:80mm [\d.]+mm/, "size:80mm " + mm + "mm");
     };
     measure();
-    pv.__lqpFit = measure;
+    /** @type {any} */ (pv).__lqpFit = measure;
   }
-  api.fitReceipt = () => { const pv = doc.getElementById("lqPrint"); if (pv && pv.__lqpFit) pv.__lqpFit(); };
+  api.fitReceipt = () => { const pv = /** @type {any} */ (doc.getElementById("lqPrint")); if (pv && pv.__lqpFit) pv.__lqpFit(); };
   /**
    * A page's annotated photo as a print figure. spec = { page, mode, neutral, alt, draw(canvas, {width, photo, print}),
    * head: [ids of the headline result], cap: id of the caption, consent: [box id, line id] }. Made on this device only.

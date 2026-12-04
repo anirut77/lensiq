@@ -153,6 +153,7 @@
    * The card's content. o = { page, lang, gist, date, link, personal: { birth, names[], ages[], typed[] }, include: { photo, birth },
    * hasPhoto, safety (FortuneAI.safety) }. Defaults: no photo, no birth data / age / name; typed text never.
    */
+  const GZ_PAIR = /[甲乙丙丁戊己庚辛壬癸][子丑寅卯辰巳午未申酉戌亥]/;
   function cardModel(o) {
     o = o || {};
     const lang = langOf(o.lang), inc = o.include || {}, per = o.personal || {}, P = PAGES[o.page] || {};
@@ -162,14 +163,18 @@
     // the numbers page with personal details off: a line holding a number (a pair, the sum, the score) is made from the typed value
     // and is left out whole, before the scrub joins the lines (G4)
     const numOff = o.page === "numbers" && !birthOn;
-    const gist = numOff ? splitLines(String(o.gist || ""), lang).filter(s => !/\d/.test(s)).join(lang === "th" ? "  " : lang === "zh" ? "" : " ") : o.gist;
+    // personal details off and a birth date known: a line holding a BaZi pillar ("แปดอักษร 庚午 辛巳 庚辰", the person's own day /
+    // hour pillar) is worked out from the birth; it is left out whole (relock14, Fable B2)
+    const gzOff = !birthOn && !!String(per.birth || "").trim();
+    const dropLine = (/** @type {string} */ s) => (numOff && /\d/.test(s)) || (gzOff && GZ_PAIR.test(s));
+    const gist = numOff || gzOff ? splitLines(String(o.gist || ""), lang).filter(s => !dropLine(s)).join(lang === "th" ? "  " : lang === "zh" ? "" : " ") : o.gist;
     let t = scrub(gist, birthOn ? always : always.concat(personal), !birthOn);
     const C = crisis(), safe = s => !!s && (!o.safety || !o.safety.isSafe || o.safety.isSafe(s)) && !(C && C.check && C.check(s));
     if (o.safety && o.safety.filterText) { try { t = o.safety.filterText(t); } catch (e) { /* keep the per-line check */ } }
     const lines = []; let used = 0;
     for (const s of splitLines(t, lang)) {
       if (!safe(s) || used >= MAX[lang]) continue;
-      if (numOff && /\d/.test(s)) continue;
+      if (dropLine(s)) continue;
       const x = cut(s, MAX[lang] - used, lang);
       if (!safe(x.replace(/…$/, ""))) continue;
       lines.push(x); used += x.length;
@@ -351,7 +356,7 @@
   }
   const hasPersonal = () => { const x = personalOf(); return !!(x.birth || x.names.length || x.ages.length || x.typed.length); };
   function includeChecked(r) {
-    const l = r ? doc.querySelector('[data-lq-sp-opt][data-lq-sp-for="' + r.root + '"]') : null, c = l && l.querySelector("input");
+    const l = r ? /** @type {HTMLElement|null} */ (doc.querySelector('[data-lq-sp-opt][data-lq-sp-for="' + r.root + '"]')) : null, c = l && l.querySelector("input");
     return !!(c && c.checked && !l.hidden && vis(l));
   }
   function resetOpts() { for (const c of doc.querySelectorAll("[data-lq-sp-opt] input")) /** @type {HTMLInputElement} */ (c).checked = false; }
@@ -452,8 +457,11 @@
     return c && c.width > 8 && c.height > 8 ? c : null;
   }
   api.model = function (r, include) {
-    const FA = root.FortuneAI;
-    return cardModel({ page, lang: lang(), gist: gistOf(r, !include), date: new Date(), link: linkOf(), personal: personalOf(), include, hasPhoto: !!photoOf(),
+    const FA = root.FortuneAI, opts = include;
+    // the dialog passes { birth, photo, art } (fortune-share-card.js): personal details are on only with .birth (relock14, Fable B2;
+    // an object is always truthy)
+    include = opts && typeof opts === "object" ? !!opts.birth : !!opts;
+    return cardModel({ page, lang: lang(), gist: gistOf(r, !include), date: new Date(), link: linkOf(), personal: personalOf(), include: opts, hasPhoto: !!photoOf(),
       safety: FA && FA.safety ? FA.safety : null });
   };
   api.photo = photoOf;
@@ -512,6 +520,7 @@
   };
 
   /* ---------- print ---------- */
+  /** @type {[number[], string, string, string][]} */
   const COLOURS = [
     [[220, 38, 38], "แดง", "red", "红色"], [[234, 88, 12], "ส้ม", "orange", "橙色"], [[234, 179, 8], "เหลือง", "yellow", "黄色"],
     [[212, 175, 55], "ทอง", "gold", "金色"], [[22, 163, 74], "เขียว", "green", "绿色"], [[56, 189, 248], "ฟ้า", "light blue", "浅蓝色"],
