@@ -433,4 +433,4 @@ With "include personal details" OFF:
 - B5 a paragraph the "read more" fold cuts mid-sentence (EN / ZH) prints as one paragraph ("a good chance of going smoothly today.");
   the locked N4 failed whenever the cut fell inside a sentence (date-driven wording, e.g. around midnight). Thai is cut at a space and
   stays as two paragraphs.
-- Scripts: fortune-share.js v23 (fortune-print.js follows it), fortune-notice.js v24, fortune-read.js v46 -> v47.
+- Scripts: fortune-share.js v24 (fortune-print.js follows it), fortune-notice.js v25, fortune-read.js v48. The card keeps the line and takes the pillars out of it (the locked S2 needs the overview on the card).

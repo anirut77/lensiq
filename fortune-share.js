@@ -154,6 +154,7 @@
    * hasPhoto, safety (FortuneAI.safety) }. Defaults: no photo, no birth data / age / name; typed text never.
    */
   const GZ_PAIR = /[甲乙丙丁戊己庚辛壬癸][子丑寅卯辰巳午未申酉戌亥]/;
+  const GZ_RUN = /[ \t]*(?:[甲乙丙丁戊己庚辛壬癸][子丑寅卯辰巳午未申酉戌亥][ \t]*)+/g;
   function cardModel(o) {
     o = o || {};
     const lang = langOf(o.lang), inc = o.include || {}, per = o.personal || {}, P = PAGES[o.page] || {};
@@ -163,11 +164,14 @@
     // the numbers page with personal details off: a line holding a number (a pair, the sum, the score) is made from the typed value
     // and is left out whole, before the scrub joins the lines (G4)
     const numOff = o.page === "numbers" && !birthOn;
-    // personal details off and a birth date known: a line holding a BaZi pillar ("แปดอักษร 庚午 辛巳 庚辰", the person's own day /
-    // hour pillar) is worked out from the birth; it is left out whole (relock14, Fable B2)
+    // personal details off and a birth date known: a BaZi pillar ("แปดอักษร 庚午 辛巳 庚辰", the person's own day / hour pillar) is
+    // worked out from the birth; the pillars are taken out of the card text, the rest of the line stays (the overview is kept;
+    // relock14, Fable B2)
     const gzOff = !birthOn && !!String(per.birth || "").trim();
+    const noGz = (/** @type {string} */ s) => gzOff ? String(s || "").replace(GZ_RUN, " ").replace(/[ \t]+([,，。、；;.:：)）])/g, "$1").replace(/([(（])[ \t]+/g, "$1").replace(/[ \t]{3,}/g, "  ").trim() : String(s || "");
     const dropLine = (/** @type {string} */ s) => (numOff && /\d/.test(s)) || (gzOff && GZ_PAIR.test(s));
-    const gist = numOff || gzOff ? splitLines(String(o.gist || ""), lang).filter(s => !dropLine(s)).join(lang === "th" ? "  " : lang === "zh" ? "" : " ") : o.gist;
+    const gist0 = gzOff ? splitLines(String(o.gist || ""), lang).map(noGz).filter(Boolean).join(lang === "th" ? "  " : lang === "zh" ? "" : " ") : o.gist;
+    const gist = numOff ? splitLines(String(gist0 || ""), lang).filter(s => !dropLine(s)).join(lang === "th" ? "  " : lang === "zh" ? "" : " ") : gist0;
     let t = scrub(gist, birthOn ? always : always.concat(personal), !birthOn);
     const C = crisis(), safe = s => !!s && (!o.safety || !o.safety.isSafe || o.safety.isSafe(s)) && !(C && C.check && C.check(s));
     if (o.safety && o.safety.filterText) { try { t = o.safety.filterText(t); } catch (e) { /* keep the per-line check */ } }
