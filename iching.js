@@ -1,7 +1,6 @@
 /* อี้จิง (易經) — LENSIQ
    ส่วนบน: ฟังก์ชันล้วน (โยนเหรียญ 3 เหรียญ, หากว้าจากเส้น, เส้นเปลี่ยน → กว้าที่จะกลายเป็น, กฎอ่านเส้นเปลี่ยน, facts) — ทดสอบใน Node
    ส่วนล่าง: UI ในเบราว์เซอร์ (ทำงานเมื่อพบ #icApp)
-   วิธีโยนเหรียญ: หัว = 3 ก้อย = 2 รวม 3 เหรียญ → 6 หยินเก่า (เปลี่ยน), 7 หยางอ่อน, 8 หยินอ่อน, 9 หยางเก่า (เปลี่ยน)
    ตามความเชื่อ (โปรดใช้วิจารณญาณ) ไม่ใช่การพยากรณ์ทางวิทยาศาสตร์ */
 (function (root) {
   "use strict";
@@ -253,7 +252,7 @@ if (typeof window !== "undefined" && typeof document !== "undefined" && document
   }
   $("#icToss").addEventListener("click", function () { if (st.values.length >= 6 && st.cast == null) showResult(IC.cast(st.values)); else tossOnce(); });
   $("#icAuto").addEventListener("click", async function () { while (st.values.length < 6) await tossOnce(); });
-  $("#icBack").addEventListener("click", reset);
+  $("#icBack").addEventListener("click", function () { FK.dropTick(); reset(); });
 
   function hexCard(n, bits, changing, role) {
     var h = KB.HEX[n], lo = IC.hexFromBits(bits);
@@ -293,7 +292,7 @@ if (typeof window !== "undefined" && typeof document !== "undefined" && document
     if (document.body.classList.contains("fk-kiosk")) $("#icQuestion").value = "";
     document.querySelectorAll(".ic-coin").forEach(function (el) { el.classList.remove("heads", "tails"); el.querySelector(".ic-coin-v").textContent = ""; });
   }
-  $("#icAgain").addEventListener("click", function () { reset(); $("#icSetup").scrollIntoView({ block: "start" }); });
+  $("#icAgain").addEventListener("click", function () { FK.dropTick(); reset(); $("#icSetup").scrollIntoView({ block: "start" }); });
   $("#icPrint").addEventListener("click", function () { window.print(); });
 
   function card(c, lines, kind) {

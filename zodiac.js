@@ -1,6 +1,5 @@
 /* 12 นักษัตร · ดวงรายปี · ปีชง · คู่มงคล — LENSIQ
-   ส่วนบน: ฟังก์ชันล้วน (ความสัมพันธ์กิ่งดิน, ปีนักษัตรจากวันเกิดตามขอบเขตตรุษจีน/ลี่ชุน/ไทย, คะแนนรายปี, facts)
-           ใช้ HSCore (horoscope.js) คำนวณตรุษจีนและลี่ชุนด้วยสูตรดาราศาสตร์ของ Meeus
+   ส่วนบน: ฟังก์ชันล้วน (กิ่งดิน, ปีนักษัตรตามขอบเขตตรุษจีน/ลี่ชุน/ไทย, คะแนนรายปี, facts) ใช้ HSCore (horoscope.js)
    ส่วนล่าง: UI ในเบราว์เซอร์ (ทำงานเมื่อพบ #zdApp) — วันเกิดคำนวณในเครื่อง ไม่ส่งและไม่บันทึก
    ตามความเชื่อ (โปรดใช้วิจารณญาณ) ไม่ใช่การพยากรณ์ทางวิทยาศาสตร์ */
 (function (root) {
@@ -325,7 +324,7 @@ if (typeof window !== "undefined" && typeof document !== "undefined" && document
     $("#zdResTitle").focus(); kiosk.touch();
   }
   function resetYear() { $("#zdResult").hidden = true; $("#zdCardImg").hidden = true; $("#zdForm").reset(); st.res = null; st.msg = null; showMsg(); }
-  $("#zdAgain").addEventListener("click", function () { resetYear(); $("#zdForm").scrollIntoView({ block: "start" }); });
+  $("#zdAgain").addEventListener("click", function () { FK.dropTick(); resetYear(); $("#zdForm").scrollIntoView({ block: "start" }); });
   $("#zdPrint").addEventListener("click", function () { window.print(); });
   function emojiArt(emos) {
     return function (c, x, y, w, h) {

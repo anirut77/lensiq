@@ -278,7 +278,7 @@ if (typeof window !== "undefined" && typeof document !== "undefined" && document
     var sb = document.getElementById("drSupport"); if (sb) { sb.hidden = true; sb.textContent = ""; }
     $("#drText").value = ""; $("#drForm").reset(); $("#drResult").hidden = true; $("#drCardImg").hidden = true; renderList();
   }
-  $("#drAgain").addEventListener("click", function () { reset(); $("#drForm").scrollIntoView({ block: "start" }); });
+  $("#drAgain").addEventListener("click", function () { FK.dropTick(); reset(); $("#drForm").scrollIntoView({ block: "start" }); });
   $("#drPrint").addEventListener("click", function () { window.print(); });
   $("#drShare").addEventListener("click", function () {
     var R = st.res; if (!R) return;

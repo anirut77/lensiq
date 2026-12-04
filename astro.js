@@ -1,7 +1,7 @@
 /* ราศีตะวันตก (Big Three: อาทิตย์ · จันทร์ · ลัคนา) — LENSIQ
    ส่วนบน: ฟังก์ชันล้วน — ทดสอบใน Node
      ดวงอาทิตย์: HSCore.sunLongitude (Meeus บทที่ 25, ~0.01°)
-     ดวงจันทร์: Meeus บทที่ 47 ตัดเหลือพจน์หลัก 34 พจน์ + นิวเทชันอย่างง่าย (ความคลาดเคลื่อน ~0.02° ≈ 2–3 นาทีของเวลา)
+     ดวงจันทร์: Meeus บทที่ 47 (34 พจน์หลัก + นิวเทชันอย่างง่าย ~0.02°)
      ลัคนา: HSCore.ascendant (เวลาดาราคติกรีนิช Meeus บทที่ 12 + สูตรลัคนามาตรฐาน)
    ส่วนล่าง: UI ในเบราว์เซอร์ (ทำงานเมื่อพบ #asApp) — วัน เวลา และสถานที่เกิดคำนวณในเครื่อง ไม่ส่งและไม่บันทึก
    ตามความเชื่อ (โปรดใช้วิจารณญาณ) ไม่ใช่การพยากรณ์ทางวิทยาศาสตร์ */
@@ -335,7 +335,7 @@ if (typeof window !== "undefined" && typeof document !== "undefined" && document
     FK.bindReading(rid, "astro", function (topic) { return AS.dailyFacts(sign, D, topic); }, { withTopics: true, topic: tp, period: "d" });
   }
   function reset() { $("#asResult").hidden = true; $("#asCardImg").hidden = true; $("#asForm").reset(); $("#asTime").disabled = false; $("#asLatLon").hidden = true; st.chart = null; }
-  $("#asAgain").addEventListener("click", function () { reset(); $("#asForm").scrollIntoView({ block: "start" }); });
+  $("#asAgain").addEventListener("click", function () { FK.dropTick(); reset(); $("#asForm").scrollIntoView({ block: "start" }); });
   $("#asPrint").addEventListener("click", function () { window.print(); });
   $("#asShare").addEventListener("click", function () {
     var C = st.chart; if (!C) return;
