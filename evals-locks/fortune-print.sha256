@@ -35,3 +35,12 @@ c4f7138179e1c1e344f4e49f61d83bc27dbc5bfd3ad784b90e616b4b24a802f1  relock4/fortun
 c4f7138179e1c1e344f4e49f61d83bc27dbc5bfd3ad784b90e616b4b24a802f1  tests/e2e/fortune-print-entry27.e2e.mjs  # repo file (same commit as lock 2026-12-03T03:32:48Z; field: ~/LENSIQ-field/evals/fortune-print/relock4/fortune-print-entry27.e2e.mjs)
 # field only relock4/NOTE.txt (lock 2026-12-03T03:32:48Z: no repo file uses it)
 # field only relock4/relock4-months.e2e.mjs (lock 2026-12-03T03:32:48Z: no repo file uses it)
+# locked 2026-12-03T22:42:33Z (tools/eval-guard.mjs lock, 4 files)
+3cf8da7dd9dc66a172c0bf0483cd778ed997aaef5bee8bebf49eda3be5345504  relock5/fortune-print-entry27.test.js
+524aed2d75c23550ec04faa48d7b1045a6c8438c84cfcec0c3907c10e829d02e  relock5/fortune-print-entry27.e2e.mjs
+0cf853fe3893b2ce47b788e77c5d4af134d93aa04fbf6064a43ef9534c4167a8  relock5/fortune-print-report-kit.mjs
+6b72db8a48fee7b0630db5409045b396f9494eb16cf68fd4c8ab505d664e5e51  relock5/NOTE.txt
+3cf8da7dd9dc66a172c0bf0483cd778ed997aaef5bee8bebf49eda3be5345504  tests/unit/fortune-print-entry27.test.js  # repo file (same commit as lock 2026-12-03T22:42:33Z; field: ~/LENSIQ-field/evals/fortune-print/relock5/fortune-print-entry27.test.js)
+524aed2d75c23550ec04faa48d7b1045a6c8438c84cfcec0c3907c10e829d02e  tests/e2e/fortune-print-entry27.e2e.mjs  # repo file (same commit as lock 2026-12-03T22:42:33Z; field: ~/LENSIQ-field/evals/fortune-print/relock5/fortune-print-entry27.e2e.mjs)
+0cf853fe3893b2ce47b788e77c5d4af134d93aa04fbf6064a43ef9534c4167a8  tests/e2e/fortune-print-report-kit.mjs  # repo file (same commit as lock 2026-12-03T22:42:33Z; field: ~/LENSIQ-field/evals/fortune-print/relock5/fortune-print-report-kit.mjs)
+# field only relock5/NOTE.txt (lock 2026-12-03T22:42:33Z: no repo file uses it)

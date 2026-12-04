@@ -165,7 +165,7 @@
   function render(model, opts) {
     opts = opts || {}; model = model || {};
     if (model.crisis) return "";
-    const lang = langOf(model.lang), w = W[lang], S = SHARE_WORDS(lang);
+    const lang = langOf(model.lang), w = W[lang], S = SHARE_WORDS(lang, model.page);
     const size = SIZES[opts.size] ? opts.size : "auto";
     const title = String(model.title || S.title || "LENSIQ");
     const date = model.date instanceof Date || !model.date ? S.dateText(model.date) : String(model.date);
@@ -197,10 +197,11 @@
       '<tbody><tr><td class="lqp-body">' + body + "</td></tr></tbody></table></div>";
   }
   // words shared with the share card (disclaimer line, page names, date format) come from fortune-share.js
-  function SHARE_WORDS(lang) {
+  function SHARE_WORDS(lang, page) {
     const SP = share();
     return {
-      line: SP ? SP.LINE[lang] : "",
+      // the page's own belief notice: palm / face reading name their school (owner inbox entries 47 item 3 / 54)
+      line: SP ? (SP.lineOf ? SP.lineOf(page || SP.page, lang) : SP.LINE[lang]) : "",
       title: "",
       dateText: d => (SP ? SP.dateText(d instanceof Date ? d : new Date(), lang) : new Date().toISOString().slice(0, 10)),
     };
@@ -966,7 +967,7 @@
     const clean = o.include ? (s => (s ? scrubText(s, per, { include: true }) : s)) : (s => (s ? paperText(s, per, { include: false, lang, facts }) : s));
     const label = s => { const x = clean(s); return x === NEU ? "" : x; };
     const ctx = { lang, photo: o.photo || "", clean, label, figure: o.figure || null, figDone: false, capEl: null, skip: new Set() };
-    const line = SP ? txt(SP.LINE[lang]) : "";
+    const line = SP ? txt(SP.lineOf ? SP.lineOf(o.page || SP.page, lang) : SP.LINE[lang]) : "";
     const sections = [];
     let cur = { level: 2, heading: "", blocks: [] }; sections.push(cur);
     const seen = new Set();

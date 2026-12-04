@@ -41,6 +41,17 @@ const LINE = {
   en: "Based on astrological principles, which are a matter of personal belief. Please use your own judgement.",
   zh: "基于命理学原则，属个人信仰，请自行判断。",
 };
+// RE-LOCK (owner inbox entry 54, item 3 of entry 47): the palm and face-reading pages name their own school instead of astrology.
+// On those two pages only this exact line counts, and the astrology line must not be shown there; every other page is unchanged.
+const SCHOOL = {
+  palm: { th: "เป็นหลักตำราลายมือ ซึ่งเป็นความเชื่อส่วนบุคคล โปรดใช้วิจารณญาณ",
+    en: "Based on palm-reading principles, which are a matter of personal belief. Please use your own judgement.",
+    zh: "基于手相学原则，属个人信仰，请自行判断。" },
+  faceread: { th: "เป็นหลักตำราโหงวเฮ้ง ซึ่งเป็นความเชื่อส่วนบุคคล โปรดใช้วิจารณญาณ",
+    en: "Based on face-reading principles, which are a matter of personal belief. Please use your own judgement.",
+    zh: "基于面相学原则，属个人信仰，请自行判断。" },
+};
+const lineOf = (p, lang) => (SCHOOL[p] || LINE)[lang];
 const SCRIPT = { th: "[\\u0E00-\\u0E7F]", en: "^[A-Za-z][\\x20-\\x7E]*$", zh: "[\\u4E00-\\u9FFF]" };
 const PHOTO = new Set(["faceread", "palm"]);
 const PERSONAL = new Set(["horoscope", "bazi", "taksa", "lek7", "lifegraph", "zodiac", "astro", "fengshui", "report", "numbers", "faceread"]);
@@ -302,7 +313,7 @@ export async function run({ base, launch, check, fakeCams }, only) {
               assert(!d.last.text.includes(t), "card holds " + t);
               if (/^\d[\d -]+$/.test(t) && digits(t).length >= 8) assert(!digits(d.last.text).includes(digits(t)), "card holds the number " + t);
             }
-            assert(d.last.text.includes(LINE[lang]), "disclaimer line on the card");
+            assert(d.last.text.includes(lineOf(p, lang)) && (!SCHOOL[p] || !d.last.text.includes(LINE[lang])), "disclaimer line on the card");
             assert(/1323/.test(d.last.text), "help line on the card");
             assert(d.last.link && d.last.link.includes(p + ".html") && d.last.text.includes(d.last.link), "site link " + d.last.link);
             assert(d.last.lines.length >= 1, "no overview on the card");
@@ -356,14 +367,17 @@ export async function run({ base, launch, check, fakeCams }, only) {
             assert((await page.evaluate(() => window.__sp.printed)) === 1, "the print dialog was not opened");
             await page.send("Emulation.setEmulatedMedia", { media: "print" });
             await sleep(300);
-            const r = await page.evaluate(`${PRINTED}(${S(LINE[lang])})`);
+            const r = await page.evaluate(`${PRINTED}(${S(lineOf(p, lang))})`);
             assert(r.ok, r.bad.join("\n"));
             if (lang === "th" || ((p === "horoscope" || p === "tarot") && lang !== "th")) {
               const pdf = await page.send("Page.printToPDF", { printBackground: true, preferCSSPageSize: true });
               const bytes = Buffer.from(pdf.data, "base64");
               assert(bytes.length > 2000 && bytes.slice(0, 5).toString() === "%PDF-", "PDF " + bytes.length + " bytes");
               const pages = await pdfText(reader, pdf.data);
-              const miss = pages.map((t, i) => fold(t, lang).includes(fold(LINE[lang], lang)) ? 0 : i + 1).filter(Boolean);
+              // relock2: on palm / face the school line holds SARA AM ("ตำรา"), which the PDF reader returns decomposed (U+0E4D U+0E32);
+              // those pages compare with NFKC first, as fortune-print-report-kit / -entry27 / -short already do; other pages unchanged
+              const fl = (s, l) => fold(SCHOOL[p] ? String(s).normalize("NFKC") : s, l);
+              const miss = pages.map((t, i) => fl(t, lang).includes(fl(lineOf(p, lang), lang)) && (!SCHOOL[p] || !fl(t, lang).includes(fl(LINE[lang], lang))) ? 0 : i + 1).filter(Boolean);
               assert(pages.length >= 1 && !miss.length, `S7 PDF: ${pages.length} page(s), disclaimer missing on page(s) ${miss.join(", ")}`);
             }
             await page.send("Emulation.setEmulatedMedia", { media: "" });

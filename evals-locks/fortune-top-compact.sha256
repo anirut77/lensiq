@@ -37,3 +37,9 @@ f8522c1414e76f8fcb46ba9966d8c2ace48e1125f9e4bf96d72d32f4fcd2c64e  tests/e2e/fort
 cf34ded8599e7cfdd5dc730aaeedd2a928861801e38ddd9b44131e1a5a197bfc  tests/e2e/helpline-call.e2e.mjs  # repo file
 # RE-LOCK 2026-11-17 (branch crisis-v3): RE-LOCK v3-e2e-b 2026-11-17: (1) test fault found measuring the build (build-3-e2e.log): English echo pieces are 3 consecutive words, not 5 letters ('night' in 'Knight', 'antto' in 'want to do') in crisis-v3-kit (re-lock 5) and crisis-net-hotfix-kit; (2) v3 re-locks missed in the first pass: fortune-crisis-fields-2 (card -> crisis state, no card; no echo of every variant kept and widened to the whole page) and fortune-helpline WANT (the printed / calm help line is the closing line, rule d). Copy: ~/LENSIQ-field/evals/crisis-v3/relock-e2e-b/.
 52ec11739663cff705ae2b5799276dcf181b45c97a0a68943db0da52e8641ba2  tests/e2e/fortune-helpline.e2e.mjs  # repo file
+f46a87dc2ca915e390a1ecc77edb96d56156d9ae6ea28f36cddf316cd1e9dad2  tests/e2e/fortune-live.e2e.mjs  # repo file (re-locked in evals-locks/fortune-live.sha256 at 2026-12-03T22:42:16Z, replaces f8522c1414e76f8fcb46ba9966d8c2ace48e1125f9e4bf96d72d32f4fcd2c64e of line 36; field: ~/LENSIQ-field/evals/fortune-live/relock3/fortune-live.e2e.mjs)
+# locked 2026-12-03T22:42:32Z (tools/eval-guard.mjs lock, 2 files)
+4e9a459d8196138a350b8f214db02a80838e1f6e284d6478193237141e408506  relock70/fortune-top-compact.e2e.mjs
+dc8d3e1646c6e383b400741d91b03b6feb774ebbe7c5f9c883622acff293c098  relock70/NOTE.txt
+4e9a459d8196138a350b8f214db02a80838e1f6e284d6478193237141e408506  tests/e2e/fortune-top-compact.e2e.mjs  # repo file (same commit as lock 2026-12-03T22:42:32Z; field: ~/LENSIQ-field/evals/fortune-top-compact/relock70/fortune-top-compact.e2e.mjs)
+# field only relock70/NOTE.txt (lock 2026-12-03T22:42:32Z: no repo file uses it)

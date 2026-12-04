@@ -34,7 +34,9 @@
     "faceread.nick.ph": "例如 小李",
     "faceread.topicL": "最想了解哪个方面",
     "faceread.privacy": "全部在浏览器内处理，不上传也不保存照片",
-    "faceread.discMini": "基于命理学原则，属个人信仰，请自行判断。",
+    "faceread.discMini": "基于面相学原则，属个人信仰，请自行判断。",
+    /* 本页说明写明本页所依据的学说（owner inbox entries 47 item 3 / 54）；在 zh-fortune.js 之后加载，故在本页生效 */
+    "fortune.disc.line": "基于面相学原则，属个人信仰，请自行判断。",
     "faceread.resCanvas": "带三停分界线和重要部位标注的面部图像",
     "faceread.ovlGroup": "选择面部叠加图层",
     "faceread.elK": "脸型五行",
@@ -280,8 +282,8 @@
 
   /* ---------- faceread-kb.js 的中文版（只含页面显示的字段） ---------- */
   root.FR_KB_ZH = {
-    disclaimer: "基于命理学原则，属个人信仰，请自行判断。不应用于招聘、财务、感情等决策，也不应用来评价他人",
-    disclaimerShort: "基于命理学原则，属个人信仰，请自行判断。",
+    disclaimer: "基于面相学原则，属个人信仰，请自行判断。不应用于招聘、财务、感情等决策，也不应用来评价他人",
+    disclaimerShort: "基于面相学原则，属个人信仰，请自行判断。",
     sources: [
       { label: "Wikipedia — Mien Shiang（英文）" },
       { label: "维基百科 — 面相（十二宫、五岳、四渎、三停）" },

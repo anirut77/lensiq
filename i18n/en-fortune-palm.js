@@ -34,7 +34,9 @@
     "palm.mountsH": "Mounts that look full ",
     "palm.mountsSmall": "(optional, select any)",
     "palm.read": "Read the palm",
-    "palm.discMini": "Based on astrological principles, which are a matter of personal belief. Please use your own judgement.",
+    "palm.discMini": "Based on palm-reading principles, which are a matter of personal belief. Please use your own judgement.",
+    // the notice names this page's own school (owner inbox entries 47 item 3 / 54); loaded after en-fortune.js, so it wins here
+    "fortune.disc.line": "Based on palm-reading principles, which are a matter of personal belief. Please use your own judgement.",
     "palm.nextHand": "Capture the second hand",
     "palm.resAria": "Palm image with the main lines and mount positions",
     "palm.figcap": "Orange = life line · Blue = head line · Pink = heart line · Purple = fate line",
@@ -247,7 +249,7 @@
     "palm.idle": "Returning to the home screen in {n} s — tap the screen to stay",
 
     /* ---------- Display data from palm-kb.js ---------- */
-    "palm.kb.disclaimerShort": "Based on astrological principles, which are a matter of personal belief. Please use your own judgement.",
+    "palm.kb.disclaimerShort": "Based on palm-reading principles, which are a matter of personal belief. Please use your own judgement.",
     "palm.kb.lifeLineNote": "The life line has nothing to do with lifespan; modern palmistry reads it only as a sign of vitality, enthusiasm and pace of life.",
     "palm.kb.ethics": "Principle: when you choose \"Read it straight\" (after confirming you are 18 or older), unfavourable results are stated plainly as the tradition's rules give them; otherwise the wording stays gentle. No predictions of death, terminal illness or an accident stated as certain or dated; no instructions to stop treatment, invest or end a relationship; no lottery numbers; no paid rituals; hand photos are not saved",
     "palm.kb.elementsNote": "Palmistry books assign a hand element from palm shape (square/long) and finger length; criteria differ slightly between schools, and most hands combine traits of several elements.",

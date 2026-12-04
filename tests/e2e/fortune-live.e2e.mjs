@@ -31,6 +31,17 @@ const LINE = {
   en: "Based on astrological principles, which are a matter of personal belief. Please use your own judgement.",
   zh: "基于命理学原则，属个人信仰，请自行判断。",
 };
+// RE-LOCK (owner inbox entry 54, item 3 of entry 47): the palm and face-reading pages name their own school instead of astrology.
+// On those two pages only this exact line counts, and the astrology line must not be shown there; every other page is unchanged.
+const SCHOOL = {
+  palm: { th: "เป็นหลักตำราลายมือ ซึ่งเป็นความเชื่อส่วนบุคคล โปรดใช้วิจารณญาณ",
+    en: "Based on palm-reading principles, which are a matter of personal belief. Please use your own judgement.",
+    zh: "基于手相学原则，属个人信仰，请自行判断。" },
+  faceread: { th: "เป็นหลักตำราโหงวเฮ้ง ซึ่งเป็นความเชื่อส่วนบุคคล โปรดใช้วิจารณญาณ",
+    en: "Based on face-reading principles, which are a matter of personal belief. Please use your own judgement.",
+    zh: "基于面相学原则，属个人信仰，请自行判断。" },
+};
+const lineOf = (p, lang) => (SCHOOL[p] || LINE)[lang];
 
 // RE-LOCK 2026-11-15 (owner decision 54 option ข 2026-11-15: rule is at most once per page in normal state, 1669 only in crisis
 // card): in the normal state each help number appears at most once; 1323 (the one top button) exactly once; 1669, 191, 1300 and
@@ -158,7 +169,8 @@ export default async function ({ base, launch, check }) {
             await phone(page, 375);
             try { await load(page, base, p, lang); } catch (e) { bad.push(`${p} ${lang}: did not load`); continue; }
             if (p !== "report") {
-              const line = await page.evaluate(`[...document.querySelectorAll('[data-i18n="fortune.disc.line"], .lq-disc-line')].some(e => e.getClientRects().length && e.textContent.replace(/\\s+/g, " ").trim() === ${S(LINE[lang])})`);
+              const line = await page.evaluate(`(() => { const t = [...document.querySelectorAll('[data-i18n="fortune.disc.line"], .lq-disc-line')].filter(e => e.getClientRects().length).map(e => e.textContent.replace(/\\s+/g, " ").trim());
+                return t.includes(${S(lineOf(p, lang))}) && (${!SCHOOL[p]} || !t.includes(${S(LINE[lang])})); })()`);
               if (!line) bad.push(`${p} ${lang}: the final disclaimer line is not shown in ${lang}`);
             }
             // RE-LOCK 2026-11-16 (owner, real iPhone 16 Pro / iOS 27.0.1 = 393 CSS px wide): 393 px added; at 393 px the whole
