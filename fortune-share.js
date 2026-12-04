@@ -103,7 +103,12 @@
 
   /* ---------- the card (pure) ---------- */
   const esc = s => String(s).replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
-  const ZWS = /[​-‍⁠﻿­]/g;
+  const ZWS = /[\u200B-\u200D\u2060\uFEFF\u00AD]/g;
+  /** a typed value's letters for matching: zero-width characters out, SARA AM as one letter (ํ + า -> ำ), spaces collapsed */
+  const foldName = (/** @type {string} */ s) => String(s).replace(ZWS, "").replace(/\u0E4D\u0E32/g, "\u0E33").replace(/\s+/g, " ").trim();
+  /** the one normaliser for matching typed text (card and paper; fortune-print.js normT is the same): NFKC, SARA AM folded,
+   * zero-width out, whitespace collapsed, lower case */
+  const normName = (/** @type {any} */ s) => foldName(String(s == null ? "" : s).normalize("NFKC")).toLowerCase();
   const MAX = { th: 360, en: 380, zh: 150 };
   function dateText(d, lang) {
     lang = langOf(lang); d = d instanceof Date ? d : new Date();
@@ -120,10 +125,13 @@
     if (v.length === 1) return [new RegExp("(?<=คุณ|น้อง|พี่)" + esc(v) + "(?!\\p{M})", "gu")];
     if (v.length < 2) return [];
     const out = [new RegExp(esc(v), "gi")];
-    // the same value however its spaces were typed or written back (two spaces, a tab, one space, none) and in NFKC form: the
-    // card reads the result with its whitespace collapsed (relock16, Fable G2: "คุณสมใจ ทดสอบqx" from "สมใจ  ทดสอบqx")
-    const n = v.normalize("NFKC").replace(ZWS, "").trim(), words = n.split(/\s+/).filter(Boolean);
-    if (words.length > 1 || n !== v) out.push(new RegExp(words.map(esc).join(words.join("").length >= 4 ? "[\\s\\u200B-\\u200D\\u2060\\uFEFF]*" : "[\\s\\u200B-\\u200D\\u2060\\uFEFF]+"), "gi"));
+    // the same value however its spaces were typed or written back (two spaces, a tab, one space, none), composed (NFC) and in
+    // NFKC form, with SARA AM written either way (ำ or ํ + า: NFKC splits it; relock17, Fable N4): the card reads the result with
+    // its whitespace collapsed and in NFC (relock16, Fable G2: "คุณสมใจ ทดสอบqx" from "สมใจ  ทดสอบqx")
+    for (const n of new Set([foldName(v.normalize("NFC")), foldName(v.normalize("NFKC"))])) {
+      const words = n.split(/\s+/).filter(Boolean);
+      if (words.length > 1 || n !== v) out.push(new RegExp(words.map(w => esc(w).replace(/\u0E33/g, "(?:\u0E33|\u0E4D\u0E32)")).join(words.join("").length >= 4 ? "[\\s\\u200B-\\u200D\\u2060\\uFEFF]*" : "[\\s\\u200B-\\u200D\\u2060\\uFEFF]+"), "gi"));
+    }
     const d = v.replace(/\D+/g, "");
     if (d.length >= 5) out.push(new RegExp(d.split("").join("[\\s.-]?"), "g"));
     if (/^\d{4}$/.test(v)) { const y = +v; for (const z of [y + 543, y - 543]) if (z > 1800 && z < 2800) out.push(new RegExp("(?<!\\d)" + z + "(?!\\d)", "g")); }
@@ -134,7 +142,7 @@
   const MK = "\u2063"; // marks where something was taken out, so only a label right before it is tidied away
   const LABEL = new RegExp("(?:เบอร์(?:โทร)?|หมายเลข|วันเกิด|เกิด(?:วันที่)?|ชื่อ(?:เล่น)?|อายุ|\\b(?:born(?: on)?|aged?|name|phone)|出生于?|名字|电话)\\s*[:：]?\\s*" + MK, "gi");
   function scrub(text, values, generic) {
-    let t = String(text || "");
+    let t = String(text || "").normalize("NFC"); // composed, as the patterns (an NFD "José" in the reading; relock17)
     if (generic) for (const re of AGE.concat(DATES)) t = t.replace(re, MK);
     for (const v of values) for (const re of patternsOf(v)) t = t.replace(re, MK);
     if (t.indexOf(MK) < 0) return t.replace(/\s{2,}/g, " ").trim();
@@ -303,13 +311,14 @@
     return out;
   }
 
-  const api = { PAGES, L, LINE, HELP, pageName, artLabel, cardModel, scrub, lineUrl, fbUrl, allowed, dateText, PRINT_CSS, snapAdd, personalUnion, last: null };
+  const api = { PAGES, L, LINE, HELP, pageName, artLabel, cardModel, scrub, lineUrl, fbUrl, allowed, dateText, PRINT_CSS, snapAdd, personalUnion, normName, last: null };
 
   /* ================================ browser ================================ */
   if (typeof document === "undefined" || NODE && !root.document) {
     api.share = async (o) => { if (!allowed(o && o.doc)) return false; return false; };
     api.print = (o) => { if (!allowed(o && o.doc)) return false; return false; };
     api.ready = () => Promise.resolve();
+    api.resetSnapshot = () => {};
     if (NODE) module.exports = api;
     return;
   }
@@ -493,26 +502,53 @@
     out.partner = Object.values(pdate).map(a => a.join(" ").trim()).filter(Boolean);
     return out;
   }
-  // the snapshot (relock16): taken whenever a result on this page is built or changed (and from the loader's copy of the fields
-  // when the first reading was built before this module loaded); personal() is the snapshot with the live fields
-  let SNAP = snapAdd(null, {});
-  const snapNow = (/** @type {Map<any, any[]>|null} */ vals) => { try { SNAP = snapAdd(SNAP, liveOf(vals || null)); } catch (e) { /* keep the last */ } };
+  // the snapshot (relock16 / relock17): the personal data of the reading on screen, memory only (never stored or sent).
+  // ONE reading at a time (Fable on baa19510, N1-N3): a render that follows the person's own submit / button press (outside the
+  // result, the nav and these controls) is a NEW reading and REPLACES the snapshot with the fields as they are then; any other
+  // change of the result (a re-word, a tab, the language) adds to it (union within the reading, so an emptied or changed field
+  // still counts). When no result is on screen (every "again" / next person / back / idle reset hides it) the snapshot is
+  // dropped, and resetSnapshot() (called by fortune-kit.js K.dropTick: next person, idle and kiosk resets) drops it at once.
+  let SNAP = snapAdd(null, {}), armed = 0;
+  const snapNow = (/** @type {Map<any, any[]>|null} */ vals, /** @type {boolean} */ fresh) => {
+    try { SNAP = snapAdd(fresh ? null : SNAP, liveOf(vals || null)); } catch (e) { /* keep the last */ }
+  };
   const personalOf = () => personalUnion(liveOf(null), SNAP);
+  const anyResult = () => !!P && P.results.some(r => vis(q(r.root)));
+  function resetSnapshot() {
+    SNAP = snapAdd(null, {}); armed = 0;
+    try { /** @type {any} */ (root).LQShareSnap0 = null; } catch (e) { /* none */ }
+    if (anyResult()) snapNow(null, true); // a reading still on screen (a kiosk switch): its fields as they are now
+  }
+  api.resetSnapshot = resetSnapshot;
   function watchResults() {
     if (!P) return;
     const sel = P.results.map(r => r.root).join(",");
     const inRes = (/** @type {any} */ n) => !!n && n.nodeType === 1 && (!!n.closest(sel) || !!n.querySelector(sel));
     try {
       const k0 = /** @type {any} */ (root).LQShareSnap0;
-      if (Array.isArray(k0)) snapNow(new Map(k0.map(x => [x[0], [x[1], x[2]]])));
+      if (Array.isArray(k0) && anyResult()) snapNow(new Map(k0.map(x => [x[0], [x[1], x[2]]])), true);
+      /** @type {any} */ (root).LQShareSnap0 = null;
     } catch (e) { /* none */ }
-    if (P.results.some(r => vis(q(r.root)))) snapNow(null);
+    if (anyResult()) snapNow(null, false);
+    // the person starts a reading: a form sent, or a button pressed outside the result, the site nav and the share / print controls
+    const arm = (/** @type {any} */ t) => {
+      if (!t || !t.closest || t.closest(sel) || t.closest("nav, header, #siteNav, .lq-helpbar, #lqShareDlg, [data-lq-sp], [data-lq-sp-opt], [data-lq-sp-photo], [data-lq-sp-bar]")) return;
+      armed = Date.now();
+    };
+    doc.addEventListener("submit", e => arm(e.target), true);
+    doc.addEventListener("click", e => { const t = /** @type {any} */ (e.target), b = t && t.closest ? t.closest("button, input[type=submit], input[type=button], [role=button]") : null; if (b) arm(b); }, true);
     try {
       new MutationObserver(ms => {
+        let hit = false, shown = false;
         for (const m of ms) {
           const t = /** @type {any} */ (m.target && (m.target.nodeType === 1 ? m.target : m.target.parentElement));
-          if ((t && t.closest && t.closest(sel)) || [...m.addedNodes].some(inRes)) { snapNow(null); return; }
+          if ((t && t.closest && t.closest(sel)) || [...m.addedNodes].some(inRes)) hit = true;
+          if (m.type === "attributes") shown = true;
         }
+        if ((hit || shown) && !anyResult()) { if (SNAP.births.length || SNAP.names.length || SNAP.typed.length || SNAP.ages.length || SNAP.free.length) resetSnapshot(); return; }
+        if (!hit) return;
+        const fresh = !!armed && Date.now() - armed < 120000; armed = 0;
+        snapNow(null, fresh);
       }).observe(doc.body, { childList: true, subtree: true, characterData: true, attributes: true, attributeFilter: ["hidden"] });
     } catch (e) { /* old browser */ }
   }

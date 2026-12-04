@@ -547,7 +547,9 @@
     /^\d{1,2}\s*[日号月]$/.test(v) || EN_MONTH_WORD.test(v) || new RegExp("^(?:" + TH_MONTHS + ")$").test(v);
   const ZW = /[\u200B-\u200D\u2060\uFEFF\u00AD]/g;
   /** text for matching: NFKC, zero-width removed, whitespace collapsed, lower case */
-  const normT = s => String(s == null ? "" : s).normalize("NFKC").replace(ZW, "").replace(/\s+/g, " ").trim().toLowerCase();
+  // and SARA AM as one letter (NFKC splits ำ into ํ + า on both sides; folded back so paper and card match alike): the same as
+  // fortune-share.js normName (relock17)
+  const normT = s => String(s == null ? "" : s).normalize("NFKC").replace(ZW, "").replace(/\u0E4D\u0E32/g, "\u0E33").replace(/\s+/g, " ").trim().toLowerCase();
   /** Chinese-numeral month / day before 月 / 日 / 号 as digits ("八月十五日" -> "8月15日"), for the date rules */
   const ZD = { 〇: 0, 零: 0, 一: 1, 二: 2, 两: 2, 三: 3, 四: 4, 五: 5, 六: 6, 七: 7, 八: 8, 九: 9 };
   const zhNumDate = s => s.replace(/([〇零一二两三四五六七八九十]{1,3})(?=\s*[月日号])/g, w => {
