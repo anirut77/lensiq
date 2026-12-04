@@ -123,6 +123,7 @@
     "fortune.common.luckTips": "Luck tips & lucky colors",
     "fortune.common.nextPerson": "Next person",
     "fortune.common.print": "Print",
+    "fortune.common.printFull": "Print full report",
     "fortune.common.readingDetail": "Detailed reading",
     "fortune.common.regen": "Tell it another way",
     "fortune.common.share": "Share result card",

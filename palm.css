@@ -148,7 +148,7 @@
 .el-head{display:flex;justify-content:space-between;align-items:flex-end;gap:12px}
 .el-k{font-size:.82rem;color:var(--muted)}
 .pl-element h3{font-size:clamp(2rem,6vw,2.8rem);line-height:1.15;margin:0;color:var(--el);filter:brightness(.82)}
-.el-pct{font-size:1.6rem;font-weight:600;color:var(--navy)}
+.el-pct{font-size:1.05rem;font-weight:600;color:var(--navy)}
 .el-shape{margin:8px 0 10px;color:var(--text)}
 .el-traits{list-style:none;padding:0;margin:0 0 12px;display:flex;flex-wrap:wrap;gap:6px}
 .el-traits li{background:#fff;border:1px solid var(--line);border-radius:99px;padding:4px 12px;font-size:.88rem;color:var(--navy)}
