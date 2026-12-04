@@ -46,26 +46,29 @@ test("N4 SARA AM / NFD names with two spaces or a tab: off the card however writ
   assert.match(SRC("fortune-print.js"), /const normT = [^\n]*\\u0E4D\\u0E32/, "fortune-print.js normT folds SARA AM like normName");
 });
 
-test("N1 one central reset: resetSnapshot, a new reading replaces, no result drops; K.dropTick calls it; versions", () => {
+// relock18 (Fable NO on 2a72c751): the relock17 heuristics (a submit / click arming a replace, no result on screen dropping, the kiosk
+// switch's K.dropTick resetting) are replaced by an explicit snapshot (the page's LQSnap() when it builds a reading) and an explicit
+// reset (the page's next-person / idle LQSnapReset()); same number of checks, each as strict
+test("N1 one central reset: resetSnapshot empties and never re-takes; a new reading replaces explicitly; nothing else drops; versions", () => {
   const s = SRC("fortune-share.js");
   assert.match(s, /api\.resetSnapshot = resetSnapshot/, "fortune-share.js exports resetSnapshot()");
   const i = s.indexOf("function resetSnapshot()");
   assert.ok(i > 0);
   const body = s.slice(i, s.indexOf("\n  }\n", i));
-  assert.match(body, /SNAP = snapAdd\(null/, "resetSnapshot empties the snapshot");
+  assert.match(body, /SNAP = snapAdd\(null, \{\}\); taken = false;/, "resetSnapshot empties the snapshot, nothing re-taken");
   assert.match(body, /LQShareSnap0 = null/, "and the loader's copy");
   const w = s.slice(s.indexOf("function watchResults()"), s.indexOf("function linkOf()"));
-  assert.match(w, /addEventListener\("submit"/, "a form sent arms a new reading");
-  assert.match(w, /snapNow\(null, fresh\)/, "a render after it replaces the snapshot");
-  assert.match(w, /!anyResult\(\)[^\n]*resetSnapshot\(\)/, "no result on screen drops the snapshot");
+  assert.match(s, /api\.snapshotNow = [^\n]*takeNow\(null, !!\(o && o\.add\)\)/, "a new reading is taken by the page explicitly (replace, or add)");
+  assert.match(w, /new MutationObserver\(ms => \{\n\s*if \(taken\) return;/, "the render fallback never replaces a snapshot");
+  assert.doesNotMatch(w, /resetSnapshot\(\)|addEventListener\("(?:submit|click)"/, "no automatic drop, no submit / click arming");
   const k = SRC("fortune-kit.js");
   const d = /K\.dropTick = function \(\) \{[^\n]*\};/.exec(k);
   assert.ok(d, "K.dropTick");
-  assert.match(d[0], /resetSnapshot\(\)/, "K.dropTick resets the share snapshot");
-  assert.match(d[0], /LQShareSnap0 = null/, "K.dropTick drops the loader's copy");
+  assert.doesNotMatch(d[0], /resetSnapshot|LQSnapReset/, "K.dropTick (the kiosk switch) keeps the reading's snapshot (G4)");
+  assert.doesNotMatch(d[0], /LQShareSnap0/, "K.dropTick keeps the loader's copy");
   for (const p of ["zodiac", "astro", "dream", "iching"]) {
     const m = /fortune-kit\.js\?v=(\d+)/.exec(SRC(p + ".html"));
-    assert.ok(m && +m[1] > 20, p + ".html loads fortune-kit.js above v20: " + (m && m[0]));
+    assert.ok(m && +m[1] > 21, p + ".html loads fortune-kit.js above v21: " + (m && m[0]));
   }
 });
 
@@ -74,12 +77,12 @@ test("N1b the loader takes its copy of the fields on every reading until the sha
     const s = SRC(f);
     const m = /\/\* BEGIN fortune-share loader \*\/[\s\S]*?\/\* END fortune-share loader \*\//.exec(s);
     assert.ok(m, f + " loader block");
-    assert.doesNotMatch(m[0], /\{ mo\.disconnect\(\); keep\(\); go\(\); return; \}/, f + ": no disconnect after the first reading");
+    assert.doesNotMatch(m[0], /\{ mo\.disconnect\(\); (?:if \(!w\.LQShareSnap0\) )?keep\(\); go\(\); return; \}/, f + ": no disconnect after the first reading");
     assert.match(m[0], /if \(w\.LQShare\) \{ mo\.disconnect\(\); return; \}/, f + ": disconnects once the module is there");
     const v = /fortune-share\.js\?v=(\d+)/.exec(m[0]);
-    assert.ok(v && +v[1] > 25, f + " loads fortune-share.js above v25");
+    assert.ok(v && +v[1] > 26, f + " loads fortune-share.js above v26");
   }
-  for (const [p, f, old] of [["zodiac", "fortune-read.js", 49], ["fortune", "fortune-notice.js", 26]]) {
+  for (const [p, f, old] of [["zodiac", "fortune-read.js", 50], ["fortune", "fortune-notice.js", 27]]) {
     const m = new RegExp(f.replace(".", "\\.") + "\\?v=(\\d+)").exec(SRC(p + ".html"));
     assert.ok(m && +m[1] > old, p + ".html loads " + f + " above v" + old + ": " + (m && m[0]));
   }
