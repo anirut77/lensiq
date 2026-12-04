@@ -37,14 +37,17 @@ const PARTNER_DM = ["5ก.ย.", "5กันยายน", "5Sep", "Sep5", "5Sep
 const AGE = String(new Date().getFullYear() - 1990), AGE1 = String(new Date().getFullYear() - 1991);
 const BIRTH_DM = ["15พ.ค.", "15พฤษภาคม", "15May", "May15", "5月15日", "15/5", "วันที่15", "day15", "15th", "15日", "15号",
   "อายุ" + AGE, "อายุ" + AGE1, AGE + "ปี", AGE + "岁", AGE1 + "岁", AGE + "yearsold", "age" + AGE];
-// entry 73: the derived values OFF leaves out (pillar labels, the lagna value / note, the birth year's dates) and what it keeps
+// entry 73: the derived values OFF leaves out and what it keeps (relock8: the pillar CELL labels "· ตัวเรา / · Day Master / · 日主",
+// not the words "Day pillar" / "日柱", which the generic method notes and today's reading also use; the birth year's Lunar New Year
+// DATE "(ตรุษจีน 27 …", not the row label "แบบจีน (ตรุษจีน)"; ZH glyphs read back from the PDF as their NFKC form, "马" or "馬")
 const DERIVED = {
-  th: ["วัน 日", "ยาม 時", "ใส่เวลาเกิดเพื่อคำนวณลัคนา", "(ตรุษจีน", "ปีนี้ตรงกับ"],
-  en: ["Day pillar", "Hour pillar", "Add your birth time to calculate the ascendant", "(Lunar New Year", "this year's Lichun"],
-  zh: ["日柱", "时柱", "填写出生时间后计算上升星座", "（春节", "今年立春"],
+  th: ["วัน 日 · ตัวเรา", "ยาม 時 · ? · ?", "ใส่เวลาเกิดเพื่อคำนวณลัคนา", "ปีนี้ตรงกับ"],
+  en: ["Day pillar · Day Master", "Hour pillar · ? · ?", "Add your birth time to calculate the ascendant", "this year's Lichun"],
+  zh: ["日柱 · 日主", "时柱 · ? · ?", "填写出生时间后计算上升星座", "今年立春"],
 };
+const DERIVED_DATE = { th: "(ตรุษจีน", en: "(Lunar New Year", zh: "（春节" }; // followed by a date: the birth year's
 // each entry: one of the forms must be on the full paper
-const KEEP = { th: [["อังคาร"], ["มะเมีย"]], en: [["Tuesday"], ["Horse"]], zh: [["周二", "星期二"], ["马"]] };
+const KEEP = { th: [["อังคาร"], ["มะเมีย"]], en: [["Tuesday"], ["Horse"]], zh: [["周二", "星期二"], ["马", "馬"]] };
 const FALLBACK = {
   th: "เพื่อความเป็นส่วนตัว หน้านี้ยังไม่พิมพ์ผลลัพธ์ระหว่างเตรียมรายงาน กรุณากดปุ่มพิมพ์ในหน้าผลลัพธ์อีกครั้ง",
   en: "For your privacy, the result is not printed while the report is being prepared. Please press the print button on the result page again.",
@@ -179,6 +182,8 @@ export default async function ({ base, launch, check }) {
             const t = outs[k], f = fold(t);
             if (/\d[.,]\d+\s*°/.test(t)) bad.push(k + ": exact degree " + t.match(/\d+[.,]\d+\s*°/)[0]);
             for (const w of DERIVED[lang]) if (f.includes(fold(w))) bad.push(k + ": " + w);
+            const dd = fold(DERIVED_DATE[lang]).replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+            if (new RegExp(dd + "[0-9A-Za-z]").test(f)) bad.push(k + ": the birth year's Lunar New Year date");
           }
           const f = fold(outs.full);
           for (const ws of KEEP[lang]) if (!ws.some(w => f.includes(fold(w)))) bad.push("full: kept value missing " + ws.join(" / "));
