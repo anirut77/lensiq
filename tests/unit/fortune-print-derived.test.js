@@ -3,7 +3,8 @@
 // Written before the change; must fail on 92d6f2c8 merged into main (integ-print-1205 merge commit).
 //   D1  KEEP with OFF: weekday of birth, zodiac sign, Chinese animal year, element (and ordinary numbers / generic angles)
 //   D2  DROP with OFF: the Sun longitude in degrees ("142.13°") and every other exact degree the pages work out from the birth
-//       data (sign degree, lagna degree, ASC / Sun / Moon degree, true-solar-time longitude, synastry orb): marked data-lq-derived
+//       data (sign degree, lagna degree, ASC / Sun / Moon degree, true-solar-time longitude): marked data-lq-derived; the synastry
+//       orb "(2.3°)" by text (relock7: compat's result HTML is locked byte-identical to main)
 //   D3  the forms Fable rated low (review of 92d6f2c8), birth 15 Aug 1990 07:30, partner 5 Sep 1992, OFF: "9/5" (month/day),
 //       "'92" / "'90", "92年" / "90年", "九月五日" / "八月十五日", "วัย 36" / "虚岁37" / "周岁36", "7:30" vs "07:30" both ways,
 //       "day number is 15": the text holding one is not printed
@@ -47,7 +48,7 @@ test("D2 OFF drops every exact degree the pages print from the birth data: by it
   // from the birth data, and fromDom leaves the marked element out with OFF (e2e N10 reads the paper)
   const read = f => fs.readFileSync(path.join(ROOT, f), "utf8");
   const spots = [["horoscope.js", "P.sunRasi.deg.toFixed(1)"], ["horoscope.js", "lag.deg.toFixed(1)"], ["horoscope.js", "b.sunLon.toFixed(2)"],
-    ["astro.js", "Math.floor(p.deg)"], ["lifecal-ui.js", '"lc.solarUsed"'], ["compat-ui.js", "m.detail.map"]];
+    ["astro.js", "Math.floor(p.deg)"], ["lifecal-ui.js", '"lc.solarUsed"']];
   for (const [f, key] of spots) {
     const src = read(f), i = src.indexOf(key);
     assert.ok(i >= 0, f + ": missing " + key);
@@ -55,6 +56,11 @@ test("D2 OFF drops every exact degree the pages print from the birth data: by it
     assert.match(line, /data-lq-derived/, f + ": the degree value " + key + " is not marked data-lq-derived");
   }
   assert.equal(OFF("มุมนิ้วโป้ง 45° กางกว้าง", TH, "th"), "มุมนิ้วโป้ง 45° กางกว้าง");
+  // compat (relock7): the synastry orb, "(2.3°)" after an aspect, is worked out from both births; the compat result HTML must stay
+  // byte-identical to main (locked compat-v2 O1), so it is not marked: a text holding a bracketed exact degree is not printed
+  for (const [t, p, lang] of [["ดาวศุกร์ของ A มุม 120° ดาวอังคารของ B (2.3°)", TH, "th"], ["A's Venus trine (120°) B's Mars (2.3°).", EN, "en"],
+    ["A的金星与B的火星拱相（120°） (2.3°)。", ZH, "zh"]]) assert.equal(OFF(t, p, lang), "", "orb printed: " + t);
+  assert.equal(OFF("trine (120°)", EN, "en"), "trine (120°)");
 });
 
 test("D3 OFF: the forms Fable rated low are not printed", () => {

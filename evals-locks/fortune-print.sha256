@@ -42,3 +42,8 @@ c0fd3c6c214f0c027d2207d4e9c904e2c9e72568c283e68a9624ceb11666ea3c  relock6/NOTE.t
 6f702a6c7263246e7abe3a6a3e20b56d99599362dd3f358e7e08d6c6c396c11b  tests/unit/fortune-print-derived.test.js  # repo file (same commit as lock 2026-12-04T12:56:17Z; field: ~/LENSIQ-field/evals/fortune-print/relock6/fortune-print-derived.test.js)
 e258c0bf90ca8d4a5ff4f065a41f90472556b4d59ba42e33ed7e4649611d21d6  tests/e2e/fortune-print-nousertext.e2e.mjs  # repo file (same commit as lock 2026-12-04T12:56:17Z; field: ~/LENSIQ-field/evals/fortune-print/relock6/fortune-print-nousertext.e2e.mjs)
 # field only relock6/NOTE.txt (lock 2026-12-04T12:56:17Z: no repo file uses it)
+# locked 2026-12-04T13:12:49Z (tools/eval-guard.mjs lock, 2 files)
+f79da0d02c1647a79118517b107636895f142a457f2b5004bc39db5a51a583fd  relock7/fortune-print-derived.test.js
+bbf9558018e7e615083c8a19ddcf50dde5a70bbca6c53326bdfddc7acebde743  relock7/NOTE.txt
+f79da0d02c1647a79118517b107636895f142a457f2b5004bc39db5a51a583fd  tests/unit/fortune-print-derived.test.js  # repo file (same commit as lock 2026-12-04T13:12:49Z; field: ~/LENSIQ-field/evals/fortune-print/relock7/fortune-print-derived.test.js)
+# field only relock7/NOTE.txt (lock 2026-12-04T13:12:49Z: no repo file uses it)
