@@ -388,4 +388,5 @@ Tests first (relock6, locked before the change; unit D2 / D3 / D5 / D6 failed on
   screen, so the screen is unchanged.
 - Fable "low" forms now left out with OFF: '9/5' (month/day of the person or partner), "'92" / '92年', Chinese-numeral dates
   ('九月五日'), 'วัย N' / '周岁N' / '虚岁N+1', '7:30' vs '07:30' either way, 'day number is 15'.
-- Scripts: fortune-share.js v20 (fortune-print.js follows it), horoscope.js v31, astro.js v17, lifecal-ui.js v10, compat-ui.js v4.
+- Scripts: fortune-share.js v20 (fortune-print.js follows it), fortune-notice.js v21 and fortune-read.js v44 (they load fortune-share.js
+  by its version), horoscope.js v31, astro.js v17, lifecal-ui.js v10, compat-ui.js v4.
