@@ -17,6 +17,9 @@
 //       neutral line is; ON: the value prints as before
 //   N9  horoscope numerology tab with a Thai name (letters spelled with their values) and EN with a 1-character name: OFF, the name
 //       is not on paper, not even letter by letter
+//   N10 (owner inbox entry 73, derived chart values) N1-N3 OFF: no exact degree ("142.13°", "28.4°"), no day / hour pillar cell, no
+//       lagna value / note, no birth year's Lunar New Year / Lichun date; KEPT: the weekday of birth (Tuesday) and the Chinese animal
+//       year (Horse); N5 ON: the exact degree prints, as before
 //   (gap 7a) N1-N3 also: no birth day of month echoed ("วันที่ 15", "day 15", "15th", "15日"), no age from the birth year
 // Synthetic inputs only (no person).
 import { assert } from "./cdp.mjs";
@@ -34,6 +37,14 @@ const PARTNER_DM = ["5ก.ย.", "5กันยายน", "5Sep", "Sep5", "5Sep
 const AGE = String(new Date().getFullYear() - 1990), AGE1 = String(new Date().getFullYear() - 1991);
 const BIRTH_DM = ["15พ.ค.", "15พฤษภาคม", "15May", "May15", "5月15日", "15/5", "วันที่15", "day15", "15th", "15日", "15号",
   "อายุ" + AGE, "อายุ" + AGE1, AGE + "ปี", AGE + "岁", AGE1 + "岁", AGE + "yearsold", "age" + AGE];
+// entry 73: the derived values OFF leaves out (pillar labels, the lagna value / note, the birth year's dates) and what it keeps
+const DERIVED = {
+  th: ["วัน 日", "ยาม 時", "ใส่เวลาเกิดเพื่อคำนวณลัคนา", "(ตรุษจีน", "ปีนี้ตรงกับ"],
+  en: ["Day pillar", "Hour pillar", "Add your birth time to calculate the ascendant", "(Lunar New Year", "this year's Lichun"],
+  zh: ["日柱", "时柱", "填写出生时间后计算上升星座", "（春节", "今年立春"],
+};
+// each entry: one of the forms must be on the full paper
+const KEEP = { th: [["อังคาร"], ["มะเมีย"]], en: [["Tuesday"], ["Horse"]], zh: [["周二", "星期二"], ["马"]] };
 const FALLBACK = {
   th: "เพื่อความเป็นส่วนตัว หน้านี้ยังไม่พิมพ์ผลลัพธ์ระหว่างเตรียมรายงาน กรุณากดปุ่มพิมพ์ในหน้าผลลัพธ์อีกครั้ง",
   en: "For your privacy, the result is not printed while the report is being prepared. Please press the print button on the result page again.",
@@ -120,23 +131,24 @@ export default async function ({ base, launch, check }) {
       const need = () => { if (err) throw new Error("no result / print module: " + err.message); };
       try {
         const neutral = page ? await page.evaluate(l => (window.LQPrint.NEUTRAL || {})[l] || "", lang) : "";
+        const outs = {};
         await check(`N1 ${tag} short A4, include OFF: no typed text, no birth / partner date`, async () => {
           need();
-          const all = await toPdf(page, "print-short");
+          const all = outs.short = await toPdf(page, "print-short");
           const bad = offProblems(all, lang, "");
           assert(!bad.length, bad.join("; ") + " | " + all.slice(0, 300));
         });
         let full = "";
         await check(`N2 ${tag} full A4, include OFF: no typed text, no birth / partner date; the neutral line instead`, async () => {
           need();
-          full = await toPdf(page, "print");
+          full = outs.full = await toPdf(page, "print");
           const bad = offProblems(full, lang, neutral);
           if (neutral.length < 8) bad.push("LQPrint.NEUTRAL." + lang + " missing");
           assert(!bad.length, bad.join("; ") + " | " + full.slice(0, 300));
         });
         await check(`N3 ${tag} 80 mm receipt, include OFF: no typed text, no birth / partner date`, async () => {
           need();
-          const all = await toPdf(page, `LQPrint.print({ size: "80mm" })`, 3.15);
+          const all = outs.r80 = await toPdf(page, `LQPrint.print({ size: "80mm" })`, 3.15);
           const bad = offProblems(all, lang, "");
           assert(!bad.length, bad.join("; ") + " | " + all.slice(0, 300));
         });
@@ -156,8 +168,22 @@ export default async function ({ base, launch, check }) {
         }
         await check(`N5 ${tag} include ON: the name prints, as before`, async () => {
           need();
-          const all = await toPdf(page, `LQPrint.print({ include: true })`);
+          const all = outs.on = await toPdf(page, `LQPrint.print({ include: true })`);
           assert(fold(all).includes(NAME), "name not on paper with include ON | " + all.slice(0, 200));
+        });
+        await check(`N10 ${tag} derived chart values (entry 73), OFF: no exact degree, day / hour pillar, lagna, birth-year dates; weekday and animal year kept`, async () => {
+          need();
+          if (!outs.full || !outs.short || !outs.r80 || !outs.on) throw new Error("an earlier print is missing");
+          const bad = [];
+          for (const k of ["short", "full", "r80"]) {
+            const t = outs[k], f = fold(t);
+            if (/\d[.,]\d+\s*°/.test(t)) bad.push(k + ": exact degree " + t.match(/\d+[.,]\d+\s*°/)[0]);
+            for (const w of DERIVED[lang]) if (f.includes(fold(w))) bad.push(k + ": " + w);
+          }
+          const f = fold(outs.full);
+          for (const ws of KEEP[lang]) if (!ws.some(w => f.includes(fold(w)))) bad.push("full: kept value missing " + ws.join(" / "));
+          if (!/\d[.,]\d+\s*°/.test(outs.on)) bad.push("ON: the exact degree is not on paper (include ON prints as before)");
+          assert(!bad.length, bad.join("; ") + " | " + outs.full.slice(0, 200));
         });
       } finally { if (page) await page.close(); }
       // N6 / N7: the fallback print view (fortune-print.js not loaded)
