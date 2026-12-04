@@ -434,3 +434,6 @@ With "include personal details" OFF:
   the locked N4 failed whenever the cut fell inside a sentence (date-driven wording, e.g. around midnight). Thai is cut at a space and
   stays as two paragraphs.
 - Scripts: fortune-share.js v24 (fortune-print.js follows it), fortune-notice.js v25, fortune-read.js v48. The card keeps the line and takes the pillars out of it (the locked S2 needs the overview on the card).
+- relock15: the question iching.js / tarot.js show back ("คำถาม: <q>…</q>") is in a span data-lq-typed="question": with personal
+  details off it is on no paper and not on the card, also after the field is cleared (it used to print from the screen line).
+  dream does not show the typed text back (checked). Scripts: iching.js v21, tarot.js v23.
