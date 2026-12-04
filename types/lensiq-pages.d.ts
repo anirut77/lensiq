@@ -36,6 +36,8 @@ interface Window {
   FortuneAI?: any;
   FORTUNE_EN?: any;
   FORTUNE_ZH?: any;
+  /** palm-deps.js: files palm.js fetches after the page is usable (trackDep, kbLang) */
+  PalmDeps?: any;
   /** palm.js test hook */
   __palm?: any;
   /** fortune engines and knowledge bases of horoscope / astro / lifecal pages */

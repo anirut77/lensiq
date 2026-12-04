@@ -319,3 +319,16 @@ Cause: the CSP `<meta>` turns off Chrome's preload scanner, so scripts were fetc
 face-api.js (1.3 MB), fortune-ai.js (0.58 MB) and palm-kb.js (0.39 MB). Margin to 8 s is small (about 0.2 s): measured at a
 load average above about 8 the control time goes over 8 s. The page is bandwidth-bound on Fast 3G (about 0.85 MB before
 the first control works: page scripts, the Chinese dictionaries and the crisis scripts, which stay parser-run).
+
+## Fortune S2: hub, luckycolor, palm (branch fortune-s2-speed, 2026-12-04; owner entry 63 item 3)
+
+Profile and harness as above (`tools/fortune-s2.mjs`, locked; median of 3 cold runs, load average under 10).
+
+- fortune.html and luckycolor.html: every script (and nav.js's two files) is preloaded in `<head>` with the same URL. The
+  script tags, their order and the crisis net's place are unchanged. Guard: `tests/unit/fortune-s2-load.test.js`.
+- palm.html: lensiq-track.js (30 KB) and i18n/zh-kb-palm.js (34 KB) are no longer parser-run. palm-deps.js (loaded right
+  before palm.js) fetches the tracker after DOMContentLoaded (detectHands() waits for it; the reading does not) and the
+  zh / en reading data of the page language inside deps(), never in Thai. Guard: `tests/unit/palm-s2-track.test.js`.
+- Known limits (review, 2026-12-04): a failed zh / en reading-data file is not retried until the next language switch (the
+  Thai text stays meanwhile); the en-fortune.js note "English readings unavailable", which counts the zh-kb-* tags on the
+  page, can no longer fire on palm.

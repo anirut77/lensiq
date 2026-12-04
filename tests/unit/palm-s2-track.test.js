@@ -27,7 +27,7 @@ test("palm.js: 2. loads lensiq-track.js itself, with the site's one URL, before 
   const urls = new Set();
   for (const f of fs.readdirSync(ROOT).filter(f => f.endsWith(".html"))) for (const m of read(f).matchAll(/lensiq-track\.js\?v=\d+/g)) urls.add(m[0]);
   assert.equal(urls.size, 1, "one lensiq-track.js URL across the html pages: " + [...urls].join(", "));
-  const c = code(read("palm.js"));
+  const c = code(read("palm.js") + "\n" + read("palm-deps.js"));
   const url = [...urls][0];
   assert.ok(c.includes('"' + url + '"'), "palm.js names " + url);
   assert.equal((c.match(/lensiq-track\.js\?v=\d+/g) || []).filter(u => u !== url).length, 0, "no other lensiq-track.js URL in palm.js");
@@ -78,7 +78,7 @@ test("palm.js: 5. the tracker is started by deps() outside the Promise.all that 
 test("palm: 6. zh-kb-palm.js is loaded by palm.js for zh / en only, inside deps(), and never rejects deps()", () => {
   const h = read("palm.html");
   assert.doesNotMatch(h, /kb-palm\.js/, "palm.html names no zh-kb-palm.js / en-kb-palm.js tag");
-  const c = code(read("palm.js"));
+  const c = code(read("palm.js") + "\n" + read("palm-deps.js"));
   assert.ok(c.includes('"i18n/zh-kb-palm.js?v=1"') && c.includes('"i18n/en-kb-palm.js?v=1"'), "the two URLs");
   const dp = c.slice(c.indexOf("function deps("), c.indexOf("function deps(") + 1200);
   const all = dp.slice(dp.indexOf("Promise.all(["), dp.indexOf("])", dp.indexOf("Promise.all([")));
@@ -88,4 +88,19 @@ test("palm: 6. zh-kb-palm.js is loaded by palm.js for zh / en only, inside deps(
   assert.match(kl, /\.catch\(/, "a failed file leaves the Thai text, does not reject");
   const ll = c.slice(c.indexOf('window.addEventListener("lq-lang"'), c.indexOf('window.addEventListener("lq-lang"') + 300);
   assert.match(ll, /kbLang\(\)/, "a language switch loads the reading data first");
+});
+
+// Review r2 (2026-12-04): palm.js stays under its size cap (eslint.config.mjs SIZE_CAPS), so the loader (addScript, trackDep,
+// kbLang) lives in palm-deps.js; guards 2 and 6 read palm.js together with palm-deps.js.
+//   7. palm-deps.js is a parser-run tag after fortune-crisis.js and right before palm.js, preloaded with the same URL; palm.js
+//      takes trackDep and kbLang from window.PalmDeps.
+test("palm: 7. palm-deps.js runs after the crisis scripts and right before palm.js; palm.js uses window.PalmDeps", () => {
+  const h = read("palm.html");
+  const srcs = [...h.matchAll(/<script src="([^"]+)"><\/script>/g)].map(m => m[1]);
+  const i = srcs.findIndex(s => /^palm-deps\.js\?v=\d+$/.test(s));
+  assert.ok(i > 0, "palm-deps.js parser-run tag");
+  assert.ok(/^palm\.js\?v=/.test(srcs[i + 1]), "palm.js right after palm-deps.js");
+  assert.ok(srcs.findIndex(s => s.startsWith("fortune-crisis.js")) < i, "after fortune-crisis.js");
+  assert.ok(h.includes('<link rel="preload" as="script" href="' + srcs[i] + '">'), "preloaded with the same URL");
+  assert.match(code(read("palm.js")), /window\.PalmDeps\.trackDep[\s\S]{0,40}window\.PalmDeps\.kbLang/);
 });
