@@ -1076,6 +1076,14 @@
    },
    "kind": "synthetic",
    "reason": "synthetic sequential test number typed into the numbers page (numerology input) to prove print / share leave typed text out; not a real number"
+  },
+  {
+   "path": "tests/unit/fortune-print-nousertext.test.js",
+   "types": {
+    "phone": 2
+   },
+   "kind": "synthetic",
+   "reason": "synthetic typed phone number (a made-up digit sequence, with and without dashes) proving a typed phone number is never printed with include off"
   }
  ]
 }

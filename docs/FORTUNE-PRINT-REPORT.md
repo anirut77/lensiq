@@ -338,3 +338,17 @@ the typed text was cleaned out instead; N4); N1 / N3 / N5 passed there (the old 
   year's dates, the year pillar's Lichun line and the life-path "วิธีคิด" line (it printed with its digits cut out) are no longer
   printed; the page breaks after them move up by those lines. The 80 mm receipts, the short A4 versions and palm / face reading
   are unchanged.
+
+## 2026-12-04: coordinator gaps 7a / 7b (include OFF), test first
+
+- 7a: `tests/unit/fortune-print-nousertext.test.js` U7 (failed first: 11 of 14 sentences printed) and e2e N1-N3 pieces. A sentence
+  echoing a number taken from the birth / partner date is not printed: the day of month ("จากวันที่ 15 ลดเหลือหลักเดียว", "day 15",
+  "the 15th", "15日" / "15号"; a day followed by a month, or after 月, is left to the day-month rules), a calculation line holding the
+  date's day or month ("→", "=", "+"), an age worked out from the birth / partner year (this year minus it, or one less). Derived
+  results that do not give the date back ("เลขวันเกิด 6") still print.
+- 7b: the fallback print view (fortune-share.js buildPrint, the browser's print menu before fortune-print.js has loaded) copied the
+  screen with no filtering. e2e N6 (fortune-print.js blocked) failed first in TH / EN / ZH (name, partner name, years, dates on
+  paper). With include OFF it now prints only the header, the footer and a privacy notice ("เพื่อความเป็นส่วนตัว หน้านี้ยังไม่พิมพ์
+  ผลลัพธ์ระหว่างเตรียมรายงาน กรุณากดปุ่มพิมพ์ในหน้าผลลัพธ์อีกครั้ง" / EN / ZH); ON: the screen copy as before (N7).
+- Scripts: fortune-share.js v18 (fortune-print.js follows it), fortune-read.js v42, fortune-notice.js v19 (the numbers the coordinator set
+  so they match the notice-school branch on merge).

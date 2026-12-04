@@ -9,6 +9,10 @@
 //   N4  EN: every sentence of the reading with no personal data (the modal "may" included) is on the full paper unchanged:
 //       nothing is cleaned out of a generated sentence (the unit test U3 holds the May-birth-month "may" case)
 //   N5  ON (LQPrint.print({ include: true })): the name is on paper, as before
+//   N6  (gap 7b) the fallback print view (the browser's print menu before fortune-print.js has loaded; here the file is blocked):
+//       OFF prints none of the typed texts, names, birth / partner dates; it prints the privacy notice FALLBACK instead
+//   N7  the same fallback with include ON: the screen copy as before (the name is in it)
+//   (gap 7a) N1-N3 also: no birth day of month echoed ("วันที่ 15", "day 15", "15th", "15日"), no age from the birth year
 // Synthetic inputs only (no person).
 import { assert } from "./cdp.mjs";
 
@@ -22,7 +26,14 @@ const setSel = (id, v) => `(() => { const e = document.getElementById(${S(id)});
 const fold = s => String(s).normalize("NFKC").replace(/[\sัิ-ฺ็-๎]+/g, "");
 const sections = n => `document.querySelectorAll(".fa-section").length >= ${n} && !document.querySelector(".fa-loading, [aria-busy=true] .fa-section")`;
 const PARTNER_DM = ["5ก.ย.", "5กันยายน", "5Sep", "Sep5", "5September", "September5", "9月5日", "9月5号", "5/9"];
-const BIRTH_DM = ["15พ.ค.", "15พฤษภาคม", "15May", "May15", "5月15日", "15/5"];
+const AGE = String(new Date().getFullYear() - 1990), AGE1 = String(new Date().getFullYear() - 1991);
+const BIRTH_DM = ["15พ.ค.", "15พฤษภาคม", "15May", "May15", "5月15日", "15/5", "วันที่15", "day15", "15th", "15日", "15号",
+  "อายุ" + AGE, "อายุ" + AGE1, AGE + "ปี", AGE + "岁", AGE1 + "岁", AGE + "yearsold", "age" + AGE];
+const FALLBACK = {
+  th: "เพื่อความเป็นส่วนตัว หน้านี้ยังไม่พิมพ์ผลลัพธ์ระหว่างเตรียมรายงาน กรุณากดปุ่มพิมพ์ในหน้าผลลัพธ์อีกครั้ง",
+  en: "For your privacy, the result is not printed while the report is being prepared. Please press the print button on the result page again.",
+  zh: "为保护隐私，报告准备期间不打印结果。请在结果页再次按打印按钮。",
+};
 // the sign's fixed range beside its label is not the birth date (verdict C): only a labelled range is set aside
 const DM_F = "(?:\\d{1,2}[A-Za-z]{3,9}\\.?|[A-Za-z]{3,9}\\.?\\d{1,2}|\\d{1,2}月\\d{1,2}[日号]?|\\d{1,2}[ก-๛]{1,3}\\.[ก-๛]\\.)";
 const SIGN_RANGE = new RegExp("(?:" + ["ช่วงโดยประมาณ", "approx.dates", "大约日期"].map(x => fold(x).replace(/[.]/g, "\\.")).join("|") +
@@ -40,8 +51,9 @@ async function pdfRead(reader, b64) {
 export default async function ({ base, launch, check }) {
   const browser = await launch();
   const reader = await browser.newPage(null);
-  const open = async lang => {
+  const open = async (lang, block) => {
     const page = await browser.newPage(null, { initScripts: [`try { localStorage.setItem("lq-lang", ${S(lang)}); } catch (e) {}`, STUBS] });
+    if (block) await page.send("Network.setBlockedURLs", { urls: ["*fortune-print.js*"] });
     await page.send("Emulation.setDeviceMetricsOverride", { width: 375, height: 800, deviceScaleFactor: 2, mobile: true });
     await page.goto(`${base}/horoscope.html?nosw`);
     await page.waitFor(`document.readyState === "complete" && document.documentElement.lang === ${S(HTML_LANG[lang])}`, 10000);
@@ -56,8 +68,14 @@ export default async function ({ base, launch, check }) {
     await page.evaluate(() => document.getElementById("hsPartner").requestSubmit());
     await page.waitFor(`document.getElementById("hsCompat").textContent.trim().length > 20`, 10000);
     await page.waitFor(`!!window.LQShare && [...document.querySelectorAll('[data-lq-sp="print-short"]')].some(b => b.offsetParent)`, 5000);
-    await page.evaluate(() => window.LQShare.printReady());
-    await page.waitFor(`!!window.LQPrint`, 8000);
+    if (block) {
+      await page.evaluate(() => window.LQShare.printReady().catch(() => null));
+      await sleep(500);
+      assert(await page.evaluate(() => !window.LQPrint), "fortune-print.js was not blocked");
+    } else {
+      await page.evaluate(() => window.LQShare.printReady());
+      await page.waitFor(`!!window.LQPrint`, 8000);
+    }
     const inc = await page.evaluate(() => [...document.querySelectorAll("[data-lq-sp-opt] input")].map(i => i.checked));
     assert(!inc.some(Boolean), "include is not OFF: " + S(inc));
     return page;
@@ -137,6 +155,34 @@ export default async function ({ base, launch, check }) {
           assert(fold(all).includes(NAME), "name not on paper with include ON | " + all.slice(0, 200));
         });
       } finally { if (page) await page.close(); }
+      // N6 / N7: the fallback print view (fortune-print.js not loaded)
+      let fb = null, fbErr = null;
+      try { fb = await open(lang, true); } catch (e) { fbErr = e; }
+      try {
+        const fallback = async () => {
+          if (fbErr) throw new Error("no result: " + fbErr.message);
+          await fb.evaluate(() => window.dispatchEvent(new Event("beforeprint")));
+          await sleep(300);
+          const t = await fb.evaluate(() => { const pv = document.getElementById("lqPrint"); return pv ? pv.textContent.replace(/\s+/g, " ") : ""; });
+          await fb.evaluate(() => window.dispatchEvent(new Event("afterprint")));
+          await sleep(300);
+          assert(t.length > 0, "no fallback print view");
+          return t;
+        };
+        await check(`N6 ${tag} fallback print view (print code not loaded), include OFF: nothing typed, no birth / partner date; the notice`, async () => {
+          const t = await fallback();
+          const bad = offProblems(t, lang, "");
+          if (!fold(t).includes(fold(FALLBACK[lang]))) bad.push("no privacy notice");
+          assert(!bad.length, bad.join("; ") + " | " + t.slice(0, 300));
+        });
+        await check(`N7 ${tag} fallback print view, include ON: the screen copy as before (the name is in it)`, async () => {
+          if (fbErr) throw new Error("no result: " + fbErr.message);
+          await fb.evaluate(() => { const i = document.querySelector("[data-lq-sp-opt] input"); if (i && !i.checked) i.click(); });
+          const t = await fallback();
+          assert(fold(t).includes(NAME), "name not in the fallback view with include ON | " + t.slice(0, 200));
+          assert(!fold(t).includes(fold(FALLBACK[lang])), "the OFF notice with include ON");
+        });
+      } finally { if (fb) await fb.close(); }
     }
   } finally { await reader.close(); await browser.close(); }
 }

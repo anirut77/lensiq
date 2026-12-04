@@ -165,3 +165,30 @@ test("U6 fromDom: OFF goes through paperText (no scrubText over generated text);
     assert.ok(html.includes("You may find luck this month."), "the hedge is on paper");
   }
 });
+
+// Coordinator follow-up (gap 7a): a sentence that echoes a number taken from the birth or partner date (the day of month in a
+// "from day 15" / "วันที่ 15" / "15日" reduction, a calculation line holding the date's numbers, an age worked out from the birth
+// year) is not printed when OFF; derived results that do not give the date back ("เลขวันเกิด 6") still print
+test("U7 a sentence echoing a birth-derived number (day of month, calculation, age) is not printed (OFF)", () => {
+  const nowY = new Date().getFullYear(), age = nowY - 1990;
+  const TH = per("15 สิงหาคม 2533"), EN = per("15 August 1990"), ZH = per("15 8月 1990");
+  const gone = [
+    ["จากวันที่ 15 ลดเหลือหลักเดียว (ยกเว้น 11, 22)", TH, "th"], ["วันที่ 15 ของเดือนเกิดบอกว่าคุณใจดี", TH, "th"],
+    ["From day 15, reduced to one digit (except 11, 22).", EN, "en"], ["You were born on the 15th, a calm day.", EN, "en"],
+    ["由出生日15日化为个位数（11、22除外）。", ZH, "zh"], ["你生于15号，性格温和。", ZH, "zh"],
+    ["วิธีคิด: เดือน 8 → · วัน 15 → · ปี → · รวม 15 →", TH, "th"], ["Method: month 8 + day 15 + year = 33 → 6", EN, "en"],
+    [`อายุ ${age} ปี เป็นช่วงสร้างฐาน`, TH, "th"], [`At ${age} years old you build a base.`, EN, "en"], [`你今年${age}岁，正是打基础的时候。`, ZH, "zh"],
+    [`อายุ ${age - 1} ปี เป็นช่วงสร้างฐาน`, TH, "th"],
+    ["คู่ของคุณเกิดวันที่ 5 จึงใจเย็น", TH5, "th"], ["Your partner's day 5 makes them calm.", EN5, "en"],
+  ];
+  const bad = [];
+  for (const [t, p, lang] of gone) { const r = OFF(t, p, lang); if (r) bad.push(`"${t}" -> "${r}"`); }
+  assert.deepEqual(bad, [], "printed");
+  const keep = [
+    ["เลขวันเกิด 6", TH, "th"], ["Birthday Number 6", EN, "en"], ["生日数字 6", ZH, "zh"], ["ช่วงที่ 3 ของคำทำนาย", TH, "th"],
+    ["นัดดีวันที่ 7 ก.ย. นี้", TH, "th"], ["A good day: Sep 7.", EN, "en"], ["吉日：2027年1月12日", ZH, "zh"],
+    ["ทำได้ 15 นาทีต่อวันก็พอ", TH, "th"], ["Walk for 15 minutes a day.", EN, "en"],
+  ];
+  for (const [t, p, lang] of keep) assert.equal(OFF(t, p, lang), t, "kept: " + t);
+  for (const [t, p, lang] of gone) assert.equal(ON(t, p, lang), t, "ON unchanged: " + t);
+});

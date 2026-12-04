@@ -563,10 +563,22 @@
     (per.typed || []).forEach(v => addYear(String(v || "").trim(), false));
     const times = birthParts.concat((per.typed || []).map(String)).filter(v => /^\d{1,2}\s*[:.]\s*\d{2}$/.test(v.trim())).map(v => v.trim());
     const ages = (per.ages || []).map(v => String(v || "").trim()).filter(v => /^\d{1,3}$/.test(v));
+    // an age worked out from the birth / partner year (this year minus it, or one less) is the person's data too (gap 7a)
+    for (const v of birthParts.concat(...partners.map(p => p.split(/\s+/)))) if (/^\d{4}$/.test(v)) {
+      const ce = +v > 2300 ? +v - 543 : +v; for (const a of [yNow - ce, yNow - ce - 1]) if (a >= 0 && a < 130) ages.push(String(a));
+    }
     const months = [bd].concat(pdm).filter(Boolean).map(x => x.m);
     const yearRe = yrs.size ? new RegExp("(?<!\\d)(?:" + [...yrs].join("|") + ")(?!\\d)") : null;
     const timeRe = times.length ? new RegExp("(?<![\\d:.])(?:" + times.map(t => escRe(t).replace(/\\?[:.]/, "\\s*[:.]\\s*")).join("|") + ")(?![\\d])") : null;
     const ageRe = ages.length ? new RegExp("(?:อายุ|\\bage[ds]?|\\baged)\\s*(?:" + ages.join("|") + ")(?!\\d)|(?<!\\d)(?:" + ages.join("|") + ")\\s*(?:ปี|岁|歲|周岁|years?\\s*old|yrs?\\b)", "i") : null;
+    // the day of month of the birth / partner date echoed as a number ("จากวันที่ 15", "day 15", "the 15th", "15日" / "15号"),
+    // and a calculation line holding the date's day or month ("เดือน 8 → · วัน 15 →", "month 8 + day 15"); a day followed by a
+    // month is a date (the day-month rules above decide), and a day after 月 is part of a month-day date (gap 7a)
+    const days = [...new Set([bd].concat(pdm).filter(Boolean).map(x => x.d))];
+    const D = days.join("|"), DM = [...new Set([bd].concat(pdm).filter(Boolean).flatMap(x => [x.d, x.m]))].join("|");
+    const dayRe = days.length ? new RegExp("(?:วันที่|(?<![ก-๛])ที่|วัน|เกิด)\\s*(?:" + D + ")(?!\\d)(?!\\s*(?:" + TH_MONTHS + "))|\\bday\\s*(?:" + D + ")\\b|" +
+      "\\b(?:" + D + ")(?:st|nd|rd|th)\\b(?!\\s+(?:of\\s+)?(?:" + EN_MONTHS + "))|(?<![\\d月]\\s*)(?<!\\d)(?:" + D + ")\\s*[日号]", "i") : null;
+    const calcRe = DM ? new RegExp("(?<![\\d.:])(?:" + DM + ")(?![\\d.:%])") : null;
     const monthRe = months.length ? new RegExp([...new Set(months)].map(m => [TH_FULL[m - 1], escRe(TH_ABBR[m - 1]), "(?<![A-Za-z])" + EN_FULL[m - 1] + "(?![A-Za-z])",
       "(?<![A-Za-z])" + EN_FULL[m - 1].slice(0, 3) + "\\.?(?![A-Za-z])", "(?<!\\d)" + m + "\\s*月"].join("|")).join("|")) : null;
     function dateIn(s) {
@@ -578,6 +590,8 @@
       if (yearRe && yearRe.test(r)) return true;
       if (timeRe && timeRe.test(r)) return true;
       if (ageRe && ageRe.test(r)) return true;
+      if (dayRe && dayRe.test(r)) return true;
+      if (calcRe && /[→=+]/.test(r) && calcRe.test(r)) return true;
       if (monthRe && BIRTH_WORD.test(r.replace(BIRTH_SIGN, " ")) && monthRe.test(r)) return true;
       // a full numeric / ISO date holding the birth or partner day-month
       for (const re of DATE_PHRASES.slice(3, 4)) {
@@ -587,7 +601,7 @@
       }
       return false;
     }
-    return { free, dateIn, any: !!(bd || pdm.length || yearRe || timeRe || ageRe) };
+    return { free, dateIn, any: !!(bd || pdm.length || yearRe || timeRe || ageRe || dayRe) };
   }
   /** the sentences of a text: EN at a real sentence end (not an abbreviation dot), ZH after 。！？; Thai has no sentence mark (one) */
   function sentencesOf(s, lang) {

@@ -42,19 +42,22 @@
       note: "การ์ดสร้างในเครื่องนี้ ไม่อัปโหลดไปที่ใด LINE ได้ข้อความกับลิงก์ Facebook ได้เฉพาะลิงก์หน้าเว็บ",
       saved: "บันทึกรูปการ์ดแล้ว", fail: "สร้างการ์ดไม่สำเร็จ", refused: "ตอนนี้ปิดการแชร์และการพิมพ์ไว้ก่อน", born: "เกิด", preview: "ตัวอย่างการ์ดผลลัพธ์",
       printed: "พิมพ์เมื่อ", made: "สร้างจาก", include: "ใส่ชื่อและข้อมูลที่กรอกในหน้าที่พิมพ์", photoPrint: "ใส่รูปถ่ายในรายงาน",
-      "print-short": "พิมพ์ฉบับย่อ (A4 1-2 หน้า)", printFull: "พิมพ์ฉบับเต็ม" },
+      "print-short": "พิมพ์ฉบับย่อ (A4 1-2 หน้า)", printFull: "พิมพ์ฉบับเต็ม",
+      notPrinted: "เพื่อความเป็นส่วนตัว หน้านี้ยังไม่พิมพ์ผลลัพธ์ระหว่างเตรียมรายงาน กรุณากดปุ่มพิมพ์ในหน้าผลลัพธ์อีกครั้ง" },
     en: { share: "Share result card", print: "Print", title: "Share result card", photo: "Include my photo on the card", birth: "Include birth date, age and name",
       native: "Share with apps", line: "Send on LINE", facebook: "Share link on Facebook", save: "Save card image", close: "Close",
       note: "The card is made on this device and uploaded nowhere. LINE gets the text and link; Facebook gets the page link only.",
       saved: "Card image saved", fail: "Could not make the card", refused: "Sharing and printing are off for now", born: "Born", preview: "Result card preview",
       printed: "Printed", made: "Made with", include: "Include my name and what I entered when printing", photoPrint: "Include my photo in the report",
-      "print-short": "Print short version (A4, 1-2 pages)", printFull: "Print full report" },
+      "print-short": "Print short version (A4, 1-2 pages)", printFull: "Print full report",
+      notPrinted: "For your privacy, the result is not printed while the report is being prepared. Please press the print button on the result page again." },
     zh: { share: "分享结果卡片", print: "打印", title: "分享结果卡片", photo: "在卡片上放我的照片", birth: "在卡片上放出生日期、年龄和名字",
       native: "用手机应用分享", line: "通过 LINE 发送", facebook: "在 Facebook 分享链接", save: "保存卡片图片", close: "关闭",
       note: "卡片在本机生成，不上传到任何地方。LINE 只收到文字和链接，Facebook 只收到网页链接。",
       saved: "卡片图片已保存", fail: "卡片生成失败", refused: "目前已暂停分享和打印", born: "出生", preview: "结果卡片预览",
       printed: "打印于", made: "生成自", include: "打印时包含我的姓名和填写的资料", photoPrint: "在报告中放入我的照片",
-      "print-short": "打印简版（A4，1-2 页）", printFull: "打印完整版" },
+      "print-short": "打印简版（A4，1-2 页）", printFull: "打印完整版",
+      notPrinted: "为保护隐私，报告准备期间不打印结果。请在结果页再次按打印按钮。" },
   };
   const N3 = (th, en, zh) => ({ th, en, zh });
   /* page → its result(s). root: the result (its visibility = the result is on screen; it is what is printed); share / print:
@@ -526,6 +529,9 @@
     endPrint();
     const src = (r.printRoot && q(r.printRoot)) || q(r.root); if (!src) return null;
     const lg = lang(), clone = src.cloneNode(true);
+    // include OFF (the default): this screen copy cannot leave out what the person typed or their birth data, so it prints only a
+    // privacy notice; the paper report (fortune-print.js) does that once loaded (coordinator gap 7b). ON: the screen copy as before
+    const off = !includeChecked(r);
     // canvases (charts, wheels) become pictures; the person's photo is never printed
     const oc = [...src.querySelectorAll("canvas")], cc = [...clone.querySelectorAll("canvas")];
     cc.forEach((c, i) => {
@@ -555,7 +561,8 @@
     const head = `<div class="lq-pr-head"><span>LENSIQ · ${escH(pageName(page, lg))}</span><span>${escH(dateText(new Date(), lg))}</span></div><div class="lq-pr-line">${escH(LINE[lg])}</div>`;
     pv.innerHTML = '<table class="lq-pr-t"><thead><tr><td>' + head + '</td></tr></thead><tfoot><tr><td><div class="lq-pr-foot">' + escH(L[lg].made) + " LENSIQ · " + escH(dateText(new Date(), lg)) + // brand and date, no web address (entry 27 item 6)
       '</div></td></tr></tfoot><tbody><tr><td class="lq-pr-body"></td></tr></tbody></table>';
-    pv.querySelector(".lq-pr-body").appendChild(body);
+    if (off) { const n = doc.createElement("p"); n.className = "lq-pr-off"; n.textContent = L[lg].notPrinted; pv.querySelector(".lq-pr-body").appendChild(n); }
+    else pv.querySelector(".lq-pr-body").appendChild(body);
     doc.body.appendChild(pv);
     // black-and-white: every colour swatch gets its colour name next to it
     for (const e of [...pv.querySelectorAll(".lq-pr-body *")]) {
