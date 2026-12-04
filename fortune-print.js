@@ -539,18 +539,27 @@
   /** a typed value that is only a date piece (day / month select, a year, a time): the date rules below handle it */
   const datePiece = v => /^\d{1,2}$/.test(v) || /^\d{4}$/.test(v) || /^\d{1,2}\s*[:.]\s*\d{2}(?:\s*(?:น\.|am|pm))?$/i.test(v) ||
     /^\d{1,2}\s*[日号月]$/.test(v) || EN_MONTH_WORD.test(v) || new RegExp("^(?:" + TH_MONTHS + ")$").test(v);
-  /** what OFF looks for, from fortune-share.js personal(): { free: RegExp[], dateIn(s) } */
+  const ZW = /[\u200B-\u200D\u2060\uFEFF\u00AD]/g;
+  /** text for matching: NFKC, zero-width removed, whitespace collapsed, lower case */
+  const normT = s => String(s == null ? "" : s).normalize("NFKC").replace(ZW, "").replace(/\s+/g, " ").trim().toLowerCase();
+  /** what OFF looks for, from fortune-share.js personal(): { free: tests, dateIn(s) } */
   function offFacts(personal) {
     const per = personal || {};
-    const own = [].concat(per.typed || [], per.names || []).map(v => String(v || "").trim()).filter(v => v.length >= 2);
+    // free values: what personal() lists as typed in text fields and names (per.free, any length); without it (older callers) the
+    // typed values that are not date pieces. Matched on normalised text (Fable review of aaa96d61): NFKC, zero-width characters
+    // removed, whitespace collapsed, case-insensitive; a number as its digits with any separator; Thai / Chinese / mixed values also
+    // with all spaces removed (the page may reformat "1กข2345" as "1กข 2345"), and a long value by its first 12 characters (a page
+    // may clip it); a 1-character value only as a word
+    const own = Array.isArray(per.free) ? [].concat(per.free, per.names || []) :
+      [].concat(per.typed || [], per.names || []).map(v => String(v || "").trim()).filter(v => v.length >= 2 && (!datePiece(v) || (per.names || []).includes(v)));
     const free = [];
-    for (const v of own) {
-      if (datePiece(v) && !(per.names || []).includes(v)) continue;
-      const d = v.replace(/\D+/g, "");
-      if (/^[\d\s.\-/()+]+$/.test(v)) { if (d.length >= 5) free.push(new RegExp(d.split("").join("[\\s.\\-/]?"))); continue; }
-      // a Latin word is found as a word (case kept for a short one: a name "May" is not the verb "may"); Thai / Chinese as typed
-      if (/^[\x20-\x7E]+$/.test(v)) free.push(new RegExp("(?<![A-Za-z0-9])" + escRe(v) + "(?![A-Za-z0-9])", v.length <= 4 ? "" : "i"));
-      else free.push(new RegExp(escRe(v), "i"));
+    for (const v0 of own) {
+      const v = normT(v0), sq = v.replace(/\s+/g, ""); if (!sq) continue;
+      if (/^[\d\s.\-/()+]+$/.test(v)) { const d = v.replace(/\D+/g, ""); if (d) { const re = new RegExp("(?<!\\d)" + d.split("").join("[\\s.\\-/]?") + "(?!\\d)"); free.push((nt) => re.test(nt)); } continue; }
+      if (sq.length === 1) { const re = new RegExp("(?<![\\p{L}\\p{N}\\p{M}])" + escRe(sq) + "(?![\\p{L}\\p{N}\\p{M}])", "u"); free.push((nt) => re.test(nt)); continue; }
+      if (/^[a-z\s'.-]+$/.test(v)) { const re = new RegExp("(?<![a-z0-9])" + escRe(v).replace(/\s+/g, "\\s*") + "(?![a-z0-9])"); free.push((nt) => re.test(nt)); }
+      else free.push((nt, st) => st.includes(sq));
+      if (sq.length > 12) { const pre = sq.slice(0, 12); free.push((nt, st) => st.includes(pre)); }
     }
     const birthParts = String(per.birth || "").split(/\s+/).filter(Boolean);
     const partners = [].concat(per.partner || []).map(v => String(v || "").trim()).filter(Boolean);
@@ -626,7 +635,8 @@
     const t = String(text == null ? "" : text);
     if (o.include || !t.trim()) return t;
     const lang = langOf(o.lang), F = o.facts || offFacts(personal);
-    if (F.free.some(re => re.test(t))) return NEUTRAL[lang];
+    const nt = normT(t), st = nt.replace(/\s+/g, "");
+    if (F.free.some(f => f(nt, st))) return NEUTRAL[lang];
     if (!F.any || !F.dateIn(t)) return t;
     const kept = sentencesOf(t.replace(/\s+/g, " ").trim(), lang).filter(s => !F.dateIn(s));
     const out = kept.join(lang === "zh" ? "" : " ").trim();
@@ -916,7 +926,7 @@
         sw.push({ hex: toHex(c), name: "" }); return;
       }
       if (n.tagName === "BR") { out += " "; return; }
-      if (n.tagName === "svg" || n.classList.contains("lq-advice") || skipEl(n, ctx.photo)) return; // advice boxes: read on their own
+      if (n.tagName === "svg" || n.classList.contains("lq-advice") || skipEl(n, ctx.photo) || (ctx.typedEl && ctx.typedEl(n))) return; // advice boxes: read on their own
       for (const k of n.childNodes) walk(k);
     };
     for (const k of nodes) walk(k);
@@ -963,9 +973,20 @@
     // a text holding anything typed prints as the neutral line, a sentence holding the person's / partner's date is not printed
     // (paperText); a heading, label, caption or colour name holding typed text is left out (no neutral line there)
     const facts = o.include ? null : offFacts(per), NEU = NEUTRAL[lang];
-    const clean = o.include ? (s => (s ? scrubText(s, per, { include: true }) : s)) : (s => (s ? paperText(s, per, { include: false, lang, facts }) : s));
-    const label = s => { const x = clean(s); return x === NEU ? "" : x; };
-    const ctx = { lang, photo: o.photo || "", clean, label, figure: o.figure || null, figDone: false, capEl: null, skip: new Set() };
+    // data-lq-typed="numbers" (the numbers page's reading, written from the typed number): its texts holding a digit (a pair with
+    // its positions, a sum) print as the neutral line; texts without a digit and the headings print as they are
+    const scope = { num: 0 };
+    const clean = o.include ? (s => (s ? scrubText(s, per, { include: true }) : s)) : (s => {
+      const x = s ? paperText(s, per, { include: false, lang, facts }) : s;
+      return scope.num > 0 && /\d/.test(x || "") ? NEU : x;
+    });
+    // headings, labels, captions: the numbers-reading digit rule does not apply (a heading "แผนปรับดวง 3 ข้อ" prints)
+    const label = s => { const x = o.include ? clean(s) : s ? paperText(s, per, { include: false, lang, facts }) : s; return x === NEU ? "" : x; };
+    // OFF: an element the page marks data-lq-typed (it shows what the person typed, or values made from it: a name spelled letter
+    // by letter, a number's digits and pairs, the partner block) is left out whole, with the neutral line in its place (Fable
+    // review of aaa96d61: the structural rule; paperText is the second layer)
+    const typedEl = e => !o.include && e.nodeType === 1 && e.matches('[data-lq-typed]:not([data-lq-typed="numbers"])');
+    const ctx = { lang, photo: o.photo || "", clean, label, figure: o.figure || null, figDone: false, capEl: null, skip: new Set(), typedEl };
     const line = SP ? txt(SP.LINE[lang]) : "";
     const sections = [];
     let cur = { level: 2, heading: "", blocks: [] }; sections.push(cur);
@@ -1053,6 +1074,7 @@
       if (e.nodeType !== 1 || e.matches("p, li, h1, h2, h3, h4, h5, h6, .lq-advice, .lq-sw") || e.querySelector("h1, h2, h3, h4, h5, h6, ul, ol, table, canvas, img, .lq-advice, .lq-sw")) return "";
       const kids = [...e.childNodes].filter(n => n.nodeType === 1 ? !skipEl(n, ctx.photo) : n.nodeType === 3 && txt(n.textContent));
       if (kids.length < 2 || kids.length > 4 || kids.some(n => n.nodeType !== 1 || n.tagName === "P" || n.tagName === "BLOCKQUOTE")) return "";
+      if (!o.include && (e.matches("[data-lq-typed]") || e.querySelector("[data-lq-typed]"))) return ""; // walked part by part
       if (!kids.some(n => isBlock(n))) return ""; // plain inline text: an ordinary paragraph
       const parts = [];
       for (const n of kids) {
@@ -1073,10 +1095,16 @@
       const f = e.closest("figure"); ctx.capEl = f ? f.querySelector("figcaption") : null; // its text is in the print figure
     };
     const walk = e => {
+      if (o.include || e.nodeType !== 1 || !e.matches('[data-lq-typed="numbers"]')) { walk0(e); return; }
+      scope.num++;
+      try { walk0(e); } finally { scope.num--; }
+    };
+    const walk0 = e => {
       if (e.nodeType === 3) { const t = ctx.clean(txt(e.textContent)); if (t) add({ t: "p", text: t }); return; }
       if (e.nodeType === 1 && ctx.photo && e.matches(ctx.photo)) { addFigure(e); return; }
       if (e.nodeType === 1 && ctx.capEl && e === ctx.capEl) return;
       if (e.nodeType !== 1 || skipEl(e, ctx.photo)) return;
+      if (typedEl(e)) { if (txt(e.textContent)) add({ t: "p", text: NEU }); return; }
       const tag = e.tagName;
       if (/^H[1-6]$/.test(tag)) { const h = ctx.label(txt(e.textContent)); if (h) start(+tag[1] <= 2 ? 1 : tag === "H3" ? 2 : 3, h); return; }
       if (e.getAttribute("role") === "tabpanel") {

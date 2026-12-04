@@ -1211,7 +1211,7 @@ if (typeof window !== "undefined" && typeof document !== "undefined" && document
       '<section class="hs-block bignum"><span class="fact-k">' + esc(T("horoscope.x.bdK", "เลขวันเกิด (Birthday Number)")) + '</span><b class="big">' + P.birthday + "</b><h3>" + esc(bd.k) + "</h3><p>" + esc(bd.t) + "</p><p class=\"hs-small\">" + esc(T("horoscope.x.bdHow", "จากวันที่ {d} ลดเหลือหลักเดียว (ยกเว้น 11, 22)", { d: inp.d })) + "</p></section></div>";
     html += '<section class="hs-block"><h3>' + esc(T("horoscope.x.hName", "ผลรวมเลขชื่อ (เลขศาสตร์ไทย)")) + "</h3><label>" + esc(T("horoscope.x.nameLabel", "ชื่อที่ต้องการคำนวณ")) +
       '<input id="hsNameNum" type="text" maxlength="60" autocomplete="off" value="' + esc(plainName(inp.name)) + '" placeholder="' + esc(T("horoscope.x.namePh", "พิมพ์ชื่อภาษาไทย")) +
-      '"></label><div id="hsNameOut" aria-live="polite"></div>' +
+      '"></label><div id="hsNameOut" aria-live="polite" data-lq-typed></div>' +
       '<p class="hs-small">' + esc(T("horoscope.x.nameNote", "ค่าพยัญชนะตามตารางที่เผยแพร่ทั่วไป (ก ด ถ ท ภ = 1, ข บ ป ง ช = 2 …) ส่วนสระและวรรณยุกต์ใช้ค่าที่พบบ่อย แต่ละสำนักกำหนดต่างกันเล็กน้อย ชื่อไม่ถูกบันทึก")) + "</p></section>";
     $("#pn-nu").innerHTML = html;
     var upd = function () {

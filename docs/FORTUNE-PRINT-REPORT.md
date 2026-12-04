@@ -354,3 +354,21 @@ the typed text was cleaned out instead; N4); N1 / N3 / N5 passed there (the old 
   ผลลัพธ์ระหว่างเตรียมรายงาน กรุณากดปุ่มพิมพ์ในหน้าผลลัพธ์อีกครั้ง" / EN / ZH); ON: the screen copy as before (N7).
 - Scripts: fortune-share.js v18 (fortune-print.js follows it), fortune-read.js v42, fortune-notice.js v19 (the numbers the coordinator set
   so they match the notice-school branch on merge).
+
+## 2026-12-04: Fable review of aaa96d61 (NO): typed text left out by structure, not by pattern
+
+Tests first: unit U8 / U9 (failed on aaa96d61) and e2e N8 (numbers page TH: phone / plate / house / account / name) and N9 (horoscope
+numerology tab with a Thai name; EN with a 1-character name): 6 of 7 failed on aaa96d61 (N8 name passed).
+- Source marking: an element that shows what the person typed, or values made from it, carries `data-lq-typed`; with include OFF
+  fromDom leaves it out whole and prints the neutral line once in its place (dedup). Marked: horoscope `#hsResSub` (name + birth line),
+  `#hsNameOut` (name-number letters), `#hsCompat` (partner block); numbers `#nmResNum` (the typed number / name), the `#nmStrip`
+  block (digits / letters with values), `#nmPairsBlock`, `#nmPatBlock`, `#nmKala`, `#nmGoals`. The numbers reading `#nmNarr` is
+  `data-lq-typed="numbers"`: its texts holding a digit (pairs with positions, sums) print as the neutral line; texts without a
+  digit and every heading print as they are.
+- Second layer (paperText) on normalised text: NFKC, zero-width characters removed, whitespace collapsed, case-insensitive. Values:
+  `personal().free` (fortune-share.js: every text field outside the date fields and every name, any length). A number matches as its
+  digits with any separator; Thai / Chinese / mixed values also with spaces removed (plate "1กข 2345"); a value over 12 characters
+  also by its first 12 (a clipped nickname); a 1-character value only as a word.
+- Not done (Fable "low"): synthetic forms '9/5', "'92", '92年', '九月五日', 'วัย 36' / '虚岁37', '7:30' vs '07:30', 'Your day number is
+  15'.
+- Scripts: fortune-share.js v19 (fortune-print.js follows it), fortune-read.js v43, fortune-notice.js v20, horoscope.js v29.

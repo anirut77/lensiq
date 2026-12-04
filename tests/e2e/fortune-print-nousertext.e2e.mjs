@@ -12,6 +12,11 @@
 //   N6  (gap 7b) the fallback print view (the browser's print menu before fortune-print.js has loaded; here the file is blocked):
 //       OFF prints none of the typed texts, names, birth / partner dates; it prints the privacy notice FALLBACK instead
 //   N7  the same fallback with include ON: the screen copy as before (the name is in it)
+//   N8  (Fable review of aaa96d61, structural) numbers page TH, each mode (phone / plate / house / account / name), full A4 OFF: the
+//       typed value is not on paper in any form (digits strip, pairs with their positions, name letters with their values); the
+//       neutral line is; ON: the value prints as before
+//   N9  horoscope numerology tab with a Thai name (letters spelled with their values) and EN with a 1-character name: OFF, the name
+//       is not on paper, not even letter by letter
 //   (gap 7a) N1-N3 also: no birth day of month echoed ("วันที่ 15", "day 15", "15th", "15日"), no age from the birth year
 // Synthetic inputs only (no person).
 import { assert } from "./cdp.mjs";
@@ -183,6 +188,61 @@ export default async function ({ base, launch, check }) {
           assert(!fold(t).includes(fold(FALLBACK[lang])), "the OFF notice with include ON");
         });
       } finally { if (fb) await fb.close(); }
+    }
+    // N8: the numbers page, every typed mode (synthetic values)
+    const NUM = [["phone", "nmPhone", "0891112233"], ["plate", "nmPlate", "1กข2345"], ["house", "nmHouse", "99/1"], ["account", "nmAcct", "4589"], ["name", "nmName", "สมใจ"]];
+    for (const [tab, id, val] of NUM) {
+      await check(`N8 [numbers/th/${tab}] full A4, include OFF: the typed value in no form on paper (strip, pairs, letters); ON prints it`, async () => {
+        const page = await browser.newPage(null, { initScripts: [`try { localStorage.setItem("lq-lang", "th"); } catch (e) {}`, STUBS] });
+        try {
+          await page.send("Emulation.setDeviceMetricsOverride", { width: 375, height: 800, deviceScaleFactor: 2, mobile: true });
+          await page.goto(`${base}/numbers.html?nosw`);
+          await page.waitFor(`document.readyState === "complete" && document.documentElement.lang === "th"`, 10000);
+          await sleep(400);
+          await page.evaluate(t => document.querySelector('.nm-tab[data-tab="' + t + '"]').click(), tab);
+          await page.evaluate(setSel(id, val));
+          await page.evaluate(() => document.getElementById("nmGo").click());
+          await page.waitFor(`!document.getElementById("nmResult").hidden && document.getElementById("nmStrip").textContent.trim().length > 0`, 15000);
+          await page.waitFor(`!!window.LQShare`, 8000);
+          await page.evaluate(() => window.LQShare.printReady());
+          await page.waitFor(`!!window.LQPrint`, 8000);
+          const neutral = await page.evaluate(() => window.LQPrint.NEUTRAL.th);
+          const off = await toPdf(page, `LQPrint.print({})`), f = fold(off), bad = [];
+          const digits = val.replace(/\D+/g, "");
+          if (f.includes(fold(val))) bad.push("typed value " + val);
+          if (digits.length >= 3 && f.replace(/\D+/g, " ").split(" ").some(x => x.includes(digits))) bad.push("its digits " + digits);
+          if (f.includes(fold("ตำแหน่ง"))) bad.push("digit positions (strip / pairs) on paper");
+          if (tab === "name" && /ส\d{1,2}ม\d{1,2}/.test(f)) bad.push("name letters with their values");
+          if (!f.includes(fold(neutral))) bad.push("no neutral line");
+          assert(!bad.length, bad.join("; ") + " | " + off.slice(0, 300));
+          const on = await toPdf(page, `LQPrint.print({ include: true })`);
+          assert(fold(on).includes(fold(val)) || fold(on).replace(/\D+/g, "").includes(digits || "-"), "ON: the typed value is not on paper | " + on.slice(0, 200));
+        } finally { await page.close(); }
+      });
+    }
+    // N9: the horoscope numerology tab, Thai name; EN 1-character name
+    for (const [lang, name] of [["th", "สมใจ"], ["en", "J"]]) {
+      await check(`N9 [horoscope/${lang}] name "${name}" (numerology letters / 1 character), full A4 OFF: not on paper`, async () => {
+        const page = await browser.newPage(null, { initScripts: [`try { localStorage.setItem("lq-lang", ${S(lang)}); } catch (e) {}`, STUBS] });
+        try {
+          await page.send("Emulation.setDeviceMetricsOverride", { width: 375, height: 800, deviceScaleFactor: 2, mobile: true });
+          await page.goto(`${base}/horoscope.html?nosw`);
+          await page.waitFor(`document.readyState === "complete" && document.documentElement.lang === ${S(HTML_LANG[lang])}`, 10000);
+          await sleep(400);
+          await page.evaluate(setSel("hsName", name));
+          await page.evaluate(setSel("hsDay", "15")); await page.evaluate(setSel("hsMonth", "5")); await page.evaluate(setSel("hsYear", "2533"));
+          await page.evaluate(() => document.getElementById("hsGo").click()); await page.waitFor(sections(3), 20000);
+          await page.waitFor(`!!window.LQShare`, 8000);
+          await page.evaluate(() => window.LQShare.printReady());
+          await page.waitFor(`!!window.LQPrint`, 8000);
+          const off = await toPdf(page, `LQPrint.print({})`), f = fold(off), bad = [];
+          if (lang === "th") {
+            if (f.includes(fold(name))) bad.push("name");
+            if (/ส\d{1,2}ม\d{1,2}/.test(f) || /ส\s*\d{1,2}\s*ม\s*\d{1,2}/.test(off)) bad.push("name letters with their values");
+          } else if (/(?<![A-Za-z])J(?![A-Za-z])/.test(off)) bad.push("1-character name J");
+          assert(!bad.length, bad.join("; ") + " | " + off.slice(0, 300));
+        } finally { await page.close(); }
+      });
     }
   } finally { await reader.close(); await browser.close(); }
 }

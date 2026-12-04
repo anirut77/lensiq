@@ -1084,6 +1084,14 @@
    },
    "kind": "synthetic",
    "reason": "synthetic typed phone number (a made-up digit sequence, with and without dashes) proving a typed phone number is never printed with include off"
+  },
+  {
+   "path": "tests/e2e/fortune-print-nousertext.e2e.mjs",
+   "types": {
+    "phone": 1
+   },
+   "kind": "synthetic",
+   "reason": "synthetic phone number typed into the numbers page to prove it is never printed with include off"
   }
  ]
 }

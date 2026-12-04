@@ -192,3 +192,43 @@ test("U7 a sentence echoing a birth-derived number (day of month, calculation, a
   for (const [t, p, lang] of keep) assert.equal(OFF(t, p, lang), t, "kept: " + t);
   for (const [t, p, lang] of gone) assert.equal(ON(t, p, lang), t, "ON unchanged: " + t);
 });
+
+// Fable review of aaa96d61 (NO): typed text still printed. Structural fix: elements that render typed input or values derived
+// from it carry data-lq-typed and are left out whole with OFF (fromDom); the text match is only a second layer, on normalised text
+// (NFKC, whitespace collapsed, zero-width removed, case-insensitive), on the free values personal() lists (per.free: text fields,
+// names; any length, a 1-character value as a word), the page's own reformatting and clipping included
+test("U8 second layer: normalised, any length, reformatted or clipped typed values are found (OFF)", () => {
+  const free = v => per("15 August 1990", { free: [].concat(v) });
+  const hit = [
+    ["Your name, Jo, brings luck.", free("JO"), "en"], ["李 的运势平稳。", free("李"), "zh"], ["J · calm and kind", free("J"), "en"],
+    ["คุณ บ เป็นคนใจดี", free("บ"), "th"], ["คุณสมใจดีมาก", free("สมใจ"), "th"],
+    ["Your question: will I pass the exam", free("Will I\npass  the\u200b exam"), "en"],
+    ["ชื่อ นำ ใจดี", free("น\u0E4D\u0E32"), "th"], ["ทะเบียน 1กข 2345 เลขดี", free("1กข2345"), "th"],
+    ["บ้านเลขที่ 99/1 อยู่ทิศดี", free("99/1"), "th"], ["Account 4589 is calm.", free("4589"), "en"], ["House 120 faces east.", free("120"), "en"],
+    ["คุณAbcdefghijklmnopqrstuvwx อ่านว่าใจเย็น", free("Abcdefghijklmnopqrstuvwxyz1234"), "th"],
+  ];
+  const bad = [];
+  for (const [t, p, lang] of hit) { const r = OFF(t, p, lang); if (r !== LP.NEUTRAL[lang]) bad.push(`"${t}" -> "${r}"`); }
+  assert.deepEqual(bad, [], "typed value printed");
+  // a 1-character value is a word: not every letter inside other words
+  for (const [t, p, lang] of [["Just a calm day.", free("J"), "en"], ["李子很甜。", free("李"), "zh"], ["Plan 1205 later", free("120"), "en"]]) assert.equal(OFF(t, p, lang), t, "kept: " + t);
+});
+
+test("U9 fromDom leaves out every [data-lq-typed] element whole with OFF (one neutral line), and reads it as before with ON", () => {
+  const src = fs.readFileSync(path.join(__dirname, "..", "..", "fortune-print.js"), "utf8");
+  const i = src.indexOf("function fromDom"), body = src.slice(i, src.indexOf("\n  }\n", i));
+  assert.ok(/data-lq-typed/.test(body), "fromDom knows data-lq-typed");
+  const SRC = f => fs.readFileSync(path.join(__dirname, "..", "..", f), "utf8");
+  // marked at the source: the horoscope name line, name-number letters, partner block; the numbers page's typed number / name,
+  // its digit / letter strip, pairs, patterns, kala letters and goals
+  assert.ok(/id="hsResSub"[^>]*data-lq-typed|data-lq-typed[^>]*id="hsResSub"/.test(SRC("horoscope.html")), "#hsResSub");
+  assert.ok(/id="hsCompat"[^>]*data-lq-typed|data-lq-typed[^>]*id="hsCompat"/.test(SRC("horoscope.html")), "#hsCompat");
+  assert.ok(/id=\\?"hsNameOut\\?"[^>]*data-lq-typed|data-lq-typed[^>]*id=\\?"hsNameOut/.test(SRC("horoscope.js")), "#hsNameOut");
+  const nm = SRC("numbers.html");
+  for (const id of ["nmResNum", "nmPairsBlock", "nmPatBlock", "nmKala", "nmGoals"]) assert.ok(new RegExp('id="' + id + '"[^>]*data-lq-typed|data-lq-typed[^>]*id="' + id + '"').test(nm), "#" + id);
+  assert.ok(/<div class="nm-block" data-lq-typed>\s*<div class="nm-strip" id="nmStrip">/.test(nm), "#nmStrip block");
+  // the numbers page's reading is written from the typed number: its texts with a digit (pairs with positions) are not printed
+  assert.ok(/id="nmNarr"[^>]*data-lq-typed="numbers"/.test(nm), "#nmNarr data-lq-typed=numbers");
+  // personal() lists the free values (text fields and names, any length) apart from the date fields
+  assert.ok(/free:\s*\[\]/.test(SRC("fortune-share.js")), "fortune-share.js personalOf returns free");
+});

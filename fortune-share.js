@@ -394,7 +394,7 @@
     return txt(el).slice(0, 400);
   }
   function personalOf() {
-    const out = { birth: "", names: [], ages: [], typed: [], partner: [] }, parts = [], pdate = {};
+    const out = { birth: "", names: [], ages: [], typed: [], partner: [], free: [] }, parts = [], pdate = {};
     for (const e of /** @type {any[]} */ ([...doc.querySelectorAll("input, textarea, select")])) {
       if (e.closest("#lqShareDlg")) continue;
       const id = e.id || "", type = (e.type || "").toLowerCase();
@@ -406,7 +406,7 @@
       // data (it was taken out of every printed text, so "ดวงเดือนนี้" printed as "ดวง นี้")
       if (e.tagName === "SELECT" && !raw) continue;
       const partner = /^(hsP|rpB)/.test(id);
-      if (/(Name|Nick)$/i.test(id) && !/Lead/.test(id)) { (partner ? out.typed : out.names).push(raw); continue; }
+      if (/(Name|Nick)$/i.test(id) && !/Lead/.test(id)) { (partner ? out.typed : out.names).push(raw); out.free.push(raw); continue; }
       if (/Age$/i.test(id)) { out.ages.push(raw); continue; }
       if (/(Day|Month|Year|BirthYear|Time)$/.test(id) && !/^(plTime|zdYear|zdChongYear|rpYear)$/.test(id)) {
         if (partner) {
@@ -421,6 +421,8 @@
       }
       if (e.tagName === "SELECT") continue; // options the page offers (topic, province), not typed
       if (raw.length >= 2) out.typed.push(raw);
+      // free: every text the person typed outside the date fields, any length (print, include OFF: Fable review of aaa96d61)
+      out.free.push(raw);
     }
     out.birth = parts.join(" ").trim();
     out.partner = Object.values(pdate).map(a => a.join(" ").trim()).filter(Boolean);
