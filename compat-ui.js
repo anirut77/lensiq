@@ -209,7 +209,7 @@
     if (!rep.overview.methods.length) return "";
     return '<section class="cp-methods"><h3>' + esc(T("compat.methodsH", "ผลของแต่ละศาสตร์")) + "</h3>" + rep.overview.methods.map(m => {
       const sc = m.score == null ? "" : '<p class="cp-score" data-compat-score>' + esc(fmtScore(m)) + "</p>";
-      return '<div class="cp-method" data-compat-method="' + m.id + '" data-compat-detail><h4>' + esc(m.name) + "</h4>" + sc + "<ul>" + m.detail.map(x => "<li>" + esc(x) + "</li>").join("") + "</ul></div>";
+      return '<div class="cp-method" data-compat-method="' + m.id + '" data-compat-detail><h4>' + esc(m.name) + "</h4>" + sc + "<ul>" + m.detail.map(x => "<li" + (/\(\d+(?:[.,]\d+)?°\)/.test(x) ? " data-lq-derived" : "") + ">" + esc(x) + "</li>").join("") + "</ul></div>";
     }).join("") + "</section>";
   }
   const fmtScore = m => (Math.round(m.score * 10) / 10) + "/" + m.max + (m.guide ? " · " + T("compat.guide", "เกณฑ์อ้างอิง") : " · " + T("compat.traditional", "คะแนนตามตำรา"));

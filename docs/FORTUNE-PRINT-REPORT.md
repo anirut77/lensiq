@@ -372,3 +372,20 @@ numerology tab with a Thai name; EN with a 1-character name): 6 of 7 failed on a
 - Not done (Fable "low"): synthetic forms '9/5', "'92", '92年', '九月五日', 'วัย 36' / '虚岁37', '7:30' vs '07:30', 'Your day number is
   15'.
 - Scripts: fortune-share.js v19 (fortune-print.js follows it), fortune-read.js v43, fortune-notice.js v20, horoscope.js v29.
+
+## 2026-12-04: integ-print-1205 (main 97239324 + fortune-print 92d6f2c8), entry 73 derived chart values, Fable "low" forms
+
+Tests first (relock6, locked before the change; unit D2 / D3 / D5 / D6 failed on the merge d73e776c, D1 / D4 passed).
+- With include OFF the paper keeps the weekday of birth, the zodiac sign, the Chinese animal year and the element, and leaves out what
+  together can rebuild the birth date. Structural: the page marks those values `data-lq-derived`; fromDom leaves a marked element out
+  silently (no neutral line), a DL value with its label, a table cell alone. Marked: horoscope sign degree, lagna fact card and lagna
+  row (value, degree, coordinates line), the BaZi day and hour pillar cells and the pillar line, the zi-hour note, the birth year's
+  Lunar New Year / month-5 / Lichun dates and the Sun longitude at birth ("142.13°"); astro the degree on each big card and the whole
+  ascendant card; bazi / lek7 / lifegraph / taksa (lifecal-ui) the day and hour pillar columns and the true-solar-time line; compat a
+  synastry line with an orb in degrees. Text second layer: a text stating the lagna / ascendant sign is not printed.
+- Interpretation recorded: the Day Master (element + yin / yang + stem) counts as "element" and stays; generic angles (315°, palm and
+  face angles) stay; today's date, the report date and the sign's fixed range stay (locked tests). No page offers an OFF mode on
+  screen, so the screen is unchanged.
+- Fable "low" forms now left out with OFF: '9/5' (month/day of the person or partner), "'92" / '92年', Chinese-numeral dates
+  ('九月五日'), 'วัย N' / '周岁N' / '虚岁N+1', '7:30' vs '07:30' either way, 'day number is 15'.
+- Scripts: fortune-share.js v20 (fortune-print.js follows it), horoscope.js v31, astro.js v17, lifecal-ui.js v10, compat-ui.js v4.

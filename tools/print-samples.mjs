@@ -6,7 +6,8 @@
 // synthetic camera (tests/e2e/fake-cams.js) and the camera photo is never printed.
 //   node tools/print-samples.mjs [outDir] [--colour | --photo | --fortune]   default ~/Desktop/LENSIQ-review/print; --colour: the two *-colour.pdf samples
 //   --fortune (owner inbox 2026-11-21 entry 26): A4 and 80 mm, Thai, horoscope (text page), palm and face reading, every switch at
-//   its default (photo OFF, name / birth data OFF): what a person gets when they press print without changing anything
+//   its default (photo OFF, name / birth data OFF): what a person gets when they press print without changing anything; also the
+//   numbers page (synthetic phone number, entry 74)
 import { spawn } from "node:child_process";
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { createServer } from "node:net";
@@ -57,6 +58,14 @@ const READ = {
     await sleep(600); await p.evaluate(() => document.getElementById("trAuto").click()); await sleep(900); await p.evaluate(() => document.getElementById("trReveal").click());
     await p.waitFor(sections(3), 25000);
   },
+  // numbers (owner inbox entry 74 item 1): the phone tab with a synthetic number (no person); include stays OFF, so the typed
+  // number is not on paper (the neutral line is)
+  numbers: async p => {
+    await p.evaluate(() => document.querySelector('.nm-tab[data-tab="phone"]').click());
+    await p.evaluate(setSel("nmPhone", "0891112233"));
+    await p.evaluate(() => document.getElementById("nmGo").click());
+    await p.waitFor(`!document.getElementById("nmResult").hidden && document.getElementById("nmStrip").textContent.trim().length > 0`, 15000);
+  },
   faceread: async p => {
     await p.evaluate(() => document.getElementById("frStartCam").click());
     await p.waitFor(`!document.getElementById("frRead").hidden && document.querySelector("#frCam.live")`, 10000);
@@ -74,7 +83,9 @@ const PHOTO_JOBS = [["faceread", "A4", "6-faceread-A4-TH-photo-on.pdf", true], [
 const FORTUNE_JOBS = [["horoscope", "A4", "1-horoscope-A4-TH.pdf"], ["horoscope", "80mm", "2-horoscope-80mm-TH.pdf"],
   ["palm", "A4", "3-palm-A4-TH-sample-lines.pdf"], ["palm", "80mm", "4-palm-80mm-TH-sample-lines.pdf"], ["faceread", "A4", "5-faceread-A4-TH.pdf"], ["faceread", "80mm", "6-faceread-80mm-TH.pdf"],
   // A4 short version ("ฉบับย่อ", entry 39 item 3): the new control [data-lq-sp="print-short"]; the files above are the full report
-  ["horoscope", "A4short", "7-horoscope-A4-short-TH.pdf"], ["palm", "A4short", "8-palm-A4-short-TH-sample-lines.pdf"], ["faceread", "A4short", "9-faceread-A4-short-TH.pdf"]];
+  ["horoscope", "A4short", "7-horoscope-A4-short-TH.pdf"], ["palm", "A4short", "8-palm-A4-short-TH-sample-lines.pdf"], ["faceread", "A4short", "9-faceread-A4-short-TH.pdf"],
+  // numbers page (entry 74 item 1, synthetic phone number): full A4, 80 mm, short A4
+  ["numbers", "A4", "10-numbers-A4-TH.pdf"], ["numbers", "80mm", "11-numbers-80mm-TH.pdf"], ["numbers", "A4short", "12-numbers-A4-short-TH.pdf"]];
 const JOBS = FORTUNE ? FORTUNE_JOBS : PHOTO ? PHOTO_JOBS : COLOUR ? [["horoscope", "A4", "1-horoscope-A4-TH-colour.pdf"], ["tarot", "A4", "2-tarot-A4-TH-colour.pdf"]] : [
   ["horoscope", "A4", "1-horoscope-A4-TH.pdf"], ["tarot", "A4", "2-tarot-A4-TH.pdf"], ["faceread", "A4", "3-faceread-A4-TH.pdf"],
   ["horoscope", "A5", "4-horoscope-A5-TH.pdf"], ["tarot", "80mm", "5-tarot-80mm-receipt-TH.pdf"],

@@ -45,7 +45,7 @@ if (typeof window !== "undefined" && typeof document !== "undefined" && document
     var z = b.zone ? LC.ZONES.filter(function (x) { return x.id === b.zone; })[0] : null;
     var h = '<p class="fk-small lc-tzused" id="lcTzUsed">' + esc(z ? T("lc.tzUsed", "เขตเวลาที่ใช้คำนวณ: {o} — {z} ตามประวัติเขตเวลา ณ วันเวลาเกิด", { o: LC.fmtOffset(b.tz), z: T(z.key, z.th) }) : T("lc.tzUsedFixed", "เขตเวลาที่ใช้คำนวณ: {o} (ค่าคงที่ที่เลือก ไม่ปรับตามประวัติ)", { o: LC.fmtOffset(b.tz) }));
     var S = R && R.bazi && R.bazi.solar;
-    if (S) h += " " + esc(T("lc.solarUsed", "ยามและวันของ八字ใช้เวลาสุริยะจริง {t} ({d} นาทีจากเวลานาฬิกา · ลองจิจูด {lon}° · สมการเวลา {e} นาที)", { t: String(S.at.h).padStart(2, "0") + ":" + String(S.at.mi).padStart(2, "0"), d: (S.offsetMin > 0 ? "+" : "") + S.offsetMin, lon: S.lon, e: (S.eotMin > 0 ? "+" : "") + S.eotMin }));
+    if (S) h += ' <span data-lq-derived>' + esc(T("lc.solarUsed", "ยามและวันของ八字ใช้เวลาสุริยะจริง {t} ({d} นาทีจากเวลานาฬิกา · ลองจิจูด {lon}° · สมการเวลา {e} นาที)", { t: String(S.at.h).padStart(2, "0") + ":" + String(S.at.mi).padStart(2, "0"), d: (S.offsetMin > 0 ? "+" : "") + S.offsetMin, lon: S.lon, e: (S.eotMin > 0 ? "+" : "") + S.eotMin })) + "</span>";
     return h + "</p>";
   }
   function showMsg() { $("#lcMsg").textContent = st.msg ? T(st.msg, st.msg) : ""; }
@@ -86,9 +86,11 @@ if (typeof window !== "undefined" && typeof document !== "undefined" && document
 
   /* ---------- 八字 ---------- */
   function renderBazi(B) {
+    // the day / hour pillar columns are left out of the paper with personal details OFF (owner inbox entry 73)
+    var dv = function (c) { return c[0] === "day" || c[0] === "hour" ? " data-lq-derived" : ""; };
     var P = B.pillars, cols = [["year", "lc.p.year", "ปี"], ["month", "lc.p.month", "เดือน"], ["day", "lc.p.day", "วัน"], ["hour", "lc.p.hour", "ยาม"]];
-    var h = '<table class="lc-table lc-pillars"><caption>' + esc(T("lc.pillarsCap", "สี่เสาชะตา (天干 ก้านฟ้า · 地支 กิ่งดิน)")) + "</caption><thead><tr>" + cols.map(function (c) { return '<th scope="col">' + esc(T(c[1], c[2])) + "</th>"; }).join("") + "</tr></thead><tbody><tr>" +
-      cols.map(function (c) { return "<td>" + (P[c[0]] ? pz(P[c[0]]) : '<span class="muted">' + esc(T("lc.noHour", "ไม่ทราบเวลา")) + "</span>") + "</td>"; }).join("") + "</tr></tbody></table>";
+    var h = '<table class="lc-table lc-pillars"><caption>' + esc(T("lc.pillarsCap", "สี่เสาชะตา (天干 ก้านฟ้า · 地支 กิ่งดิน)")) + "</caption><thead><tr>" + cols.map(function (c) { return '<th scope="col"' + dv(c) + ">" + esc(T(c[1], c[2])) + "</th>"; }).join("") + "</tr></thead><tbody><tr>" +
+      cols.map(function (c) { return "<td" + dv(c) + ">" + (P[c[0]] ? pz(P[c[0]]) : '<span class="muted">' + esc(T("lc.noHour", "ไม่ทราบเวลา")) + "</span>") + "</td>"; }).join("") + "</tr></tbody></table>";
     h += '<dl class="fk-kv"><div><dt>' + esc(T("lc.dm", "เจ้าชะตา (日主)")) + "</dt><dd>" + esc(LC.STEMS[B.dayMaster.stem] + " · " + elName(B.dayMaster.el) + (B.dayMaster.yang ? T("lc.yang", "หยาง") : T("lc.yin", "หยิน"))) + "</dd></div>" +
       "<div><dt>" + esc(T("lc.strength", "กำลังเจ้าชะตา")) + "</dt><dd>" + esc(T("lc.str." + B.strength, KB.STRENGTH[B.strength].th)) + "</dd></div>" +
       "<div><dt>" + esc(T("lc.favour", "ธาตุที่หนุน")) + "</dt><dd>" + esc(B.favour.map(elName).join(" · ")) + "</dd></div>" +

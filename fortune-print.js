@@ -542,6 +542,17 @@
   const ZW = /[\u200B-\u200D\u2060\uFEFF\u00AD]/g;
   /** text for matching: NFKC, zero-width removed, whitespace collapsed, lower case */
   const normT = s => String(s == null ? "" : s).normalize("NFKC").replace(ZW, "").replace(/\s+/g, " ").trim().toLowerCase();
+  /** Chinese-numeral month / day before 月 / 日 / 号 as digits ("八月十五日" -> "8月15日"), for the date rules */
+  const ZD = { 〇: 0, 零: 0, 一: 1, 二: 2, 两: 2, 三: 3, 四: 4, 五: 5, 六: 6, 七: 7, 八: 8, 九: 9 };
+  const zhNumDate = s => s.replace(/([〇零一二两三四五六七八九十]{1,3})(?=\s*[月日号])/g, w => {
+    const i = w.indexOf("十"); if (i < 0) return w.length === 1 ? String(ZD[w]) : w;
+    const n = (i === 0 ? 1 : ZD[w[i - 1]]) * 10 + (i === w.length - 1 ? 0 : ZD[w[i + 1]]);
+    return isNaN(n) ? w : String(n);
+  });
+  /** a text that states the lagna / ascendant's sign (owner inbox entry 73: lagna is not printed with OFF); a heading or the
+   * "enter your birth time" note names no sign and stays */
+  const SIGNS = "เมษ|พฤษภ|เมถุน|มิถุน|กรกฎ|สิงห์|กันย์|ตุลย์|พิจิก|ธนู|มังกร|กุมภ์|มีน|Aries|Taurus|Gemini|Cancer|Leo|Virgo|Libra|Scorpio|Sagittarius|Capricorn|Aquarius|Pisces|白羊|金牛|双子|巨蟹|狮子|处女|天秤|天蝎|射手|摩羯|水瓶|双鱼";
+  const LAGNA_VAL = new RegExp("(?:ลัคนา|\\bascendant\\b|\\brising\\s+sign\\b|上升(?:星座)?)[^。.!?\\n()（）]{0,16}?(?:" + SIGNS + ")", "i");
   /** what OFF looks for, from fortune-share.js personal(): { free: tests, dateIn(s) } */
   function offFacts(personal) {
     const per = personal || {};
@@ -578,20 +589,29 @@
     }
     const months = [bd].concat(pdm).filter(Boolean).map(x => x.m);
     const yearRe = yrs.size ? new RegExp("(?<!\\d)(?:" + [...yrs].join("|") + ")(?!\\d)") : null;
-    const timeRe = times.length ? new RegExp("(?<![\\d:.])(?:" + times.map(t => escRe(t).replace(/\\?[:.]/, "\\s*[:.]\\s*")).join("|") + ")(?![\\d])") : null;
-    const ageRe = ages.length ? new RegExp("(?:อายุ|\\bage[ds]?|\\baged)\\s*(?:" + ages.join("|") + ")(?!\\d)|(?<!\\d)(?:" + ages.join("|") + ")\\s*(?:ปี|岁|歲|周岁|years?\\s*old|yrs?\\b)", "i") : null;
+    const timeRe = times.length ? new RegExp("(?<![\\d:.])(?:" + times.map(t => { const m = /^(\d{1,2})\s*[:.]\s*(\d{2})$/.exec(t); return "0?" + (+m[1]) + "\\s*[:.]\\s*" + m[2]; }).join("|") + ")(?![\\d])") : null;
+    const ageRe = ages.length ? new RegExp("(?:อายุ|วัย|周岁|實歲|实岁|\\bage[ds]?|\\baged)\\s*(?:" + ages.join("|") + ")(?!\\d)|(?<!\\d)(?:" + ages.join("|") + ")\\s*(?:ปี|岁|歲|周岁|years?\\s*old|yrs?\\b)", "i") : null;
     // the day of month of the birth / partner date echoed as a number ("จากวันที่ 15", "day 15", "the 15th", "15日" / "15号"),
     // and a calculation line holding the date's day or month ("เดือน 8 → · วัน 15 →", "month 8 + day 15"); a day followed by a
     // month is a date (the day-month rules above decide), and a day after 月 is part of a month-day date (gap 7a)
     const days = [...new Set([bd].concat(pdm).filter(Boolean).map(x => x.d))];
     const D = days.join("|"), DM = [...new Set([bd].concat(pdm).filter(Boolean).flatMap(x => [x.d, x.m]))].join("|");
-    const dayRe = days.length ? new RegExp("(?:วันที่|(?<![ก-๛])ที่|วัน|เกิด)\\s*(?:" + D + ")(?!\\d)(?!\\s*(?:" + TH_MONTHS + "))|\\bday\\s*(?:" + D + ")\\b|" +
+    const dayRe = days.length ? new RegExp("(?:วันที่|(?<![ก-๛])ที่|วัน|เกิด)\\s*(?:" + D + ")(?!\\d)(?!\\s*(?:" + TH_MONTHS + "))|\\bday\\s*(?:number\\s*)?(?:(?:is|of)\\s+|[:=]\\s*)?(?:" + D + ")\\b|" +
       "\\b(?:" + D + ")(?:st|nd|rd|th)\\b(?!\\s+(?:of\\s+)?(?:" + EN_MONTHS + "))|(?<![\\d月]\\s*)(?<!\\d)(?:" + D + ")\\s*[日号]", "i") : null;
     const calcRe = DM ? new RegExp("(?<![\\d.:])(?:" + DM + ")(?![\\d.:%°])") : null; // "15°" is an angle, not the day
     const monthRe = months.length ? new RegExp([...new Set(months)].map(m => [TH_FULL[m - 1], escRe(TH_ABBR[m - 1]), "(?<![A-Za-z])" + EN_FULL[m - 1] + "(?![A-Za-z])",
       "(?<![A-Za-z])" + EN_FULL[m - 1].slice(0, 3) + "\\.?(?![A-Za-z])", "(?<!\\d)" + m + "\\s*月"].join("|")).join("|")) : null;
+    // owner inbox entry 73 / Fable on 92d6f2c8, forms rated low: a month/day pair ("9/5" for 5 Sep), a 2-digit year ("'92", "92年"),
+    // Chinese-numeral dates ("九月五日"), "วัย 36" / "虚岁37" / "周岁36", a time with or without its leading zero, "day number is 15"
+    const dms = [bd].concat(pdm).filter(Boolean);
+    const mdRe = /(?<![\d/.:])(\d{1,2})\s*\/\s*(\d{1,2})(?![\d/])/g;
+    const yy = [...new Set([...yrs].filter(v => +v > 1800 && +v < 2200).map(v => v.slice(2)))];
+    const yyRe = yy.length ? new RegExp("[''‘’`]\\s?(?:" + yy.join("|") + ")(?!\\d)|(?<![\\d'‘’])(?:" + yy.join("|") + ")\\s*年") : null;
+    const xu = [...new Set(ages.flatMap(a => [+a + 1, +a + 2]).map(String))];
+    const xuRe = ages.length ? new RegExp("(?:虚岁|虛歲)\\s*(?:" + xu.concat(ages).join("|") + ")(?!\\d)") : null;
     function dateIn(s) {
       let hit = false;
+      s = zhNumDate(String(s));
       // a range with the person's own day-month and a sign / period label beside it is the sign's dates; it stays unless it also
       // holds a birth / partner year
       const r = cutDayMonths(s, bd, pdm, m => (yearRe && yearRe.test(m) ? ((hit = true), " ") : ""), () => { hit = true; });
@@ -601,6 +621,11 @@
       if (ageRe && ageRe.test(r)) return true;
       if (dayRe && dayRe.test(r)) return true;
       if (calcRe && /[→=+]/.test(r) && calcRe.test(r)) return true;
+      if (yyRe && yyRe.test(r)) return true;
+      if (xuRe && xuRe.test(r)) return true;
+      if (LAGNA_VAL.test(r)) return true;
+      mdRe.lastIndex = 0; let q;
+      while ((q = mdRe.exec(r))) { const a = +q[1], b = +q[2]; if (dms.some(x => x.m === a && x.d === b)) { mdRe.lastIndex = 0; return true; } }
       if (monthRe && BIRTH_WORD.test(r.replace(BIRTH_SIGN, " ")) && monthRe.test(r)) return true;
       // a full numeric / ISO date holding the birth or partner day-month
       for (const re of DATE_PHRASES.slice(3, 4)) {
@@ -926,7 +951,7 @@
         sw.push({ hex: toHex(c), name: "" }); return;
       }
       if (n.tagName === "BR") { out += " "; return; }
-      if (n.tagName === "svg" || n.classList.contains("lq-advice") || skipEl(n, ctx.photo) || (ctx.typedEl && ctx.typedEl(n))) return; // advice boxes: read on their own
+      if (n.tagName === "svg" || n.classList.contains("lq-advice") || skipEl(n, ctx.photo) || (ctx.typedEl && ctx.typedEl(n)) || (ctx.derivedEl && ctx.derivedEl(n))) return; // advice boxes: read on their own
       for (const k of n.childNodes) walk(k);
     };
     for (const k of nodes) walk(k);
@@ -986,7 +1011,12 @@
     // by letter, a number's digits and pairs, the partner block) is left out whole, with the neutral line in its place (Fable
     // review of aaa96d61: the structural rule; paperText is the second layer)
     const typedEl = e => !o.include && e.nodeType === 1 && e.matches('[data-lq-typed]:not([data-lq-typed="numbers"])');
-    const ctx = { lang, photo: o.photo || "", clean, label, figure: o.figure || null, figDone: false, capEl: null, skip: new Set(), typedEl };
+    // OFF (owner inbox entry 73): an element the page marks data-lq-derived holds a chart value worked out from the birth data that,
+    // with the others, can rebuild the birth date (an exact degree, the BaZi day / hour pillar, the lagna / ascendant, a date of the
+    // birth year); it is left out silently (no neutral line: nothing typed is missing), a DL value with its label, a table cell alone.
+    // The weekday of birth, the sign, the animal year and the element are never marked and print.
+    const derivedEl = e => !o.include && !!e && e.nodeType === 1 && e.matches("[data-lq-derived]");
+    const ctx = { lang, photo: o.photo || "", clean, label, figure: o.figure || null, figDone: false, capEl: null, skip: new Set(), typedEl, derivedEl };
     const line = SP ? txt(SP.LINE[lang]) : "";
     const sections = [];
     let cur = { level: 2, heading: "", blocks: [] }; sections.push(cur);
@@ -1030,7 +1060,7 @@
     const listOf = e => {
       const items = [];
       for (const li of e.children) {
-        if (li.tagName !== "LI" || skipEl(li, ctx.photo)) continue;
+        if (li.tagName !== "LI" || skipEl(li, ctx.photo) || derivedEl(li)) continue;
         const first = li.firstElementChild, lead = first && /^(B|STRONG)$/.test(first.tagName) && li.firstChild === first ? ctx.label(txt(first.textContent)) : "";
         const r = inlineOf(li, ctx);
         let text = r.text; if (lead && text.startsWith(lead)) text = text.slice(lead.length).trim();
@@ -1053,7 +1083,7 @@
       const rows = [];
       for (const tr of e.querySelectorAll("tr")) {
         if (skipEl(tr, ctx.photo)) continue;
-        const r = [...tr.children].filter(c => /^T[HD]$/.test(c.tagName)).map(c => { const x = inlineOf(c, ctx); return { text: x.text, head: c.tagName === "TH", sw: x.sw }; });
+        const r = [...tr.children].filter(c => /^T[HD]$/.test(c.tagName) && !derivedEl(c)).map(c => { const x = inlineOf(c, ctx); return { text: x.text, head: c.tagName === "TH", sw: x.sw }; });
         if (r.length && r.some(c => c.text || c.sw.length)) rows.push(r);
       }
       const cap = e.querySelector("caption");
@@ -1072,7 +1102,9 @@
     const DROP = "\u0000drop";
     const compact = e => {
       if (e.nodeType !== 1 || e.matches("p, li, h1, h2, h3, h4, h5, h6, .lq-advice, .lq-sw") || e.querySelector("h1, h2, h3, h4, h5, h6, ul, ol, table, canvas, img, .lq-advice, .lq-sw")) return "";
-      const kids = [...e.childNodes].filter(n => n.nodeType === 1 ? !skipEl(n, ctx.photo) : n.nodeType === 3 && txt(n.textContent));
+      if (derivedEl(e)) return DROP;
+      const kids = [...e.childNodes].filter(n => n.nodeType === 1 ? !skipEl(n, ctx.photo) && !derivedEl(n) : n.nodeType === 3 && txt(n.textContent));
+      if (!o.include && kids.some(n => n.nodeType === 1 && n.querySelector("[data-lq-derived]"))) return ""; // walked part by part
       if (kids.length < 2 || kids.length > 4 || kids.some(n => n.nodeType !== 1 || n.tagName === "P" || n.tagName === "BLOCKQUOTE")) return "";
       if (!o.include && (e.matches("[data-lq-typed]") || e.querySelector("[data-lq-typed]"))) return ""; // walked part by part
       if (!kids.some(n => isBlock(n))) return ""; // plain inline text: an ordinary paragraph
@@ -1105,6 +1137,7 @@
       if (e.nodeType === 1 && ctx.capEl && e === ctx.capEl) return;
       if (e.nodeType !== 1 || skipEl(e, ctx.photo)) return;
       if (typedEl(e)) { if (txt(e.textContent)) add({ t: "p", text: NEU }); return; }
+      if (derivedEl(e)) return;
       const tag = e.tagName;
       if (/^H[1-6]$/.test(tag)) { const h = ctx.label(txt(e.textContent)); if (h) start(+tag[1] <= 2 ? 1 : tag === "H3" ? 2 : 3, h); return; }
       if (e.getAttribute("role") === "tabpanel") {
@@ -1116,7 +1149,7 @@
       if (tag === "UL" || tag === "OL") { const items = listOf(e); if (items.length) add({ t: "list", ordered: tag === "OL", items }); return; }
       if (tag === "DL") {
         const items = []; let k = "";
-        for (const c of e.children) { if (c.tagName === "DT") k = ctx.label(txt(c.textContent)); else if (c.tagName === "DD") { const raw = txt(c.textContent), t = ctx.clean(raw); if (t || !raw || o.include) items.push({ label: k, text: t }); k = ""; } } // OFF: no label left alone
+        for (const c of e.children) { if (derivedEl(c)) { if (c.tagName === "DD") k = ""; continue; } if (c.tagName === "DT") k = ctx.label(txt(c.textContent)); else if (c.tagName === "DD") { const raw = txt(c.textContent), t = ctx.clean(raw); if (t || !raw || o.include) items.push({ label: k, text: t }); k = ""; } } // OFF: no label left alone
         if (items.length) add({ t: "list", items }); return;
       }
       if (tag === "TABLE") { table(e); return; }

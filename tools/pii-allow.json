@@ -1092,6 +1092,14 @@
    },
    "kind": "synthetic",
    "reason": "synthetic phone number typed into the numbers page to prove it is never printed with include off"
+  },
+  {
+   "path": "tools/print-samples.mjs",
+   "types": {
+    "phone": 1
+   },
+   "kind": "synthetic",
+   "reason": "the same synthetic phone number typed into the numbers page for the print samples (include off: never on paper)"
   }
  ]
 }

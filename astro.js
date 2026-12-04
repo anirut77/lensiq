@@ -260,7 +260,7 @@ if (typeof window !== "undefined" && typeof document !== "undefined" && document
   function bigCard(role, p, sub, alt) {
     if (!p) return '<div class="as-big muted"><p class="as-role">' + esc(role) + '</p><p class="as-gl">?</p><p>' + esc(T("astro.noAsc", "ระบุเวลาและสถานที่เกิดเพื่อคำนวณลัคนา")) + "</p></div>";
     var S = KB.SIGNS[p.sign];
-    return '<div class="as-big" style="--c:' + EL_COL[S.el] + '"><p class="as-role">' + esc(role) + '</p><p class="as-gl" aria-hidden="true">' + g(p.sign) + "</p><h3>" + esc(sName(p.sign)) + ' <small lang="en">' + S.en + "</small></h3><p class=\"fk-small\">" + Math.floor(p.deg) + "° · " + esc(elName(S.el)) + "</p>" + (alt ? '<p class="as-alt">' + esc(alt) + "</p>" : "") + '<p class="as-sub">' + esc(sub) + "</p></div>";
+    return '<div class="as-big" style="--c:' + EL_COL[S.el] + '"><p class="as-role">' + esc(role) + '</p><p class="as-gl" aria-hidden="true">' + g(p.sign) + "</p><h3>" + esc(sName(p.sign)) + ' <small lang="en">' + S.en + "</small></h3><p class=\"fk-small\"><span data-lq-derived>" + Math.floor(p.deg) + "°</span> · " + esc(elName(S.el)) + "</p>" + (alt ? '<p class="as-alt">' + esc(alt) + "</p>" : "") + '<p class="as-sub">' + esc(sub) + "</p></div>";
   }
   function dateErr(y, m, d, th) {
     if (!(y >= 1900 && y <= 2100)) return T("astro.err.year", th);
@@ -304,7 +304,7 @@ if (typeof window !== "undefined" && typeof document !== "undefined" && document
     $("#asWheel").innerHTML = wheel(C);
     $("#asBig").innerHTML = bigCard(T("astro.roleSun", "☉ ราศีอาทิตย์ · ตัวตน"), C.sun, kwList(C.sun.sign).join(" · "), C.sunAlt ? T("astro.sunAlt", "วันนั้นดวงอาทิตย์ย้ายราศีพอดี ระบุเวลาเกิดเพื่อความแม่นยำ") : "") +
       bigCard(T("astro.roleMoon", "☽ ราศีจันทร์ · อารมณ์"), C.moon, zk("moon." + C.moon.sign, "p", KB.SIGNS[C.moon.sign].moon[0]), alt(C.moonAlt)) +
-      bigCard(T("astro.roleAsc", "ASC ลัคนา · ภาพลักษณ์"), C.asc, C.asc ? zk("asc." + C.asc.sign, "c", KB.SIGNS[C.asc.sign].rise[0]) : "");
+      bigCard(T("astro.roleAsc", "ASC ลัคนา · ภาพลักษณ์"), C.asc, C.asc ? zk("asc." + C.asc.sign, "c", KB.SIGNS[C.asc.sign].rise[0]) : "").replace('<div class="as-big', '<div data-lq-derived class="as-big'); // lagna: not on paper with OFF (entry 73)
     var tot = 0; Object.keys(C.elements).forEach(function (k) { tot += C.elements[k]; });
     $("#asBal").innerHTML = "<h3>" + esc(T("astro.balance", "สมดุลธาตุ")) + "</h3>" + Object.keys(C.elements).map(function (k) { return '<div class="elbar"><span>' + esc(elName(k)) + '</span><i style="--w:' + Math.round(C.elements[k] / tot * 100) + "%;--c:" + EL_COL[k] + '"></i><b>' + C.elements[k] + "</b></div>"; }).join("") +
       '<p class="fk-small">' + esc(T("astro.domLabel", "ธาตุเด่น:")) + " <b>" + esc(elName(C.dominant)) + "</b> · " + esc(modeName(C.dominantMode)) + " " + esc(T("astro.weights", "(น้ำหนัก อาทิตย์ 3 · จันทร์ 2 · ลัคนา 2)")) + "</p>";
