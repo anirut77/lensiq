@@ -404,13 +404,23 @@ Remaining residuals of the CI check, stated plainly:
   commit of the same range (the range diff sees one new file). It is visible in `git diff` and review.
 - A force-push to main whose old tip is gone leaves no usable "before": the step then checks only HEAD~1..HEAD.
 - Up to eef69aed, lock file names with non-ASCII characters were skipped in `--head` mode (git quotes them); since
-  pin-9 they are read NUL-separated. All 154 current names are ASCII.
+  pin-9 they are read NUL-separated. All 158 current names are ASCII.
 - The guard alone (`repo --field`) still accepts an in-place line written to BOTH records with the old bytes in
   `restored-*/`; only CI check 2 stops it (in an existing lock file), which is why the check must parse lock files
   exactly as the guard does (pin-10).
 - Path spelling variants (e.g. `./x.mjs`, `x.mjs ` with a trailing space) are normalised alike by both; other spellings
   of the same file (case, `a//x.mjs`) are a new path to CI check 2 and pass it; per the Fable review the guard catches
   them (the old path's line still differs on disk). Not separately probed in pin-10.
+- Push-range bypass: on a push to main the base is `github.event.before` (`.github/workflows/ci.yml` line 167), so a
+  first push that edits a lock line turns CI red, and a second push that appends anything is checked only against the
+  first and turns green, leaving the edit on main. Only the red run of the first push records it.
+- The workflow and the tool run from the checked commit's own tree: a pull request or branch that deletes the step
+  (ci.yml lines 158-172), adds `continue-on-error` or edits `tools/eval-locks-diff-check.mjs` passes its own run; the
+  `eval-guard repo` step (ci.yml line 60) can be removed the same way. Such a change is visible only in review.
+- Nothing on GitHub enforces the check: main is not a protected branch and the repo has no rulesets (checked
+  2026-12-06 with `gh api`); the only workflow that waits on CI is pages-lfs (deploy runs only after a green CI on
+  main), which does not stop a merge. The check is advisory until the owner turns on a required status check for
+  main. That is a repo setting only the owner may change.
 
 ## Lock records reconciled 2026-11-18
 
