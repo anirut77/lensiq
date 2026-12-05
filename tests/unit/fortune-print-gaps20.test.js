@@ -1,17 +1,21 @@
 "use strict";
-// tests/unit/fortune-print-gaps18.test.js — fortune-print relock18 (2026-12-05), coordinator after the Fable review of 2a72c751
-// ("stop patching heuristics; redesign once, simply"). Written before the fix; must fail on 2a72c751. Pure / source half
-// (tests/e2e/fortune-print-gaps18.e2e.mjs drives the pages):
-//   S1  the snapshot is taken EXPLICITLY by the page when it builds a reading from the person's submitted data, after its checks
-//       pass (LQSnap() -> LQShare.snapshotNow), never by a field, tab, chip, re-word, kiosk switch or K.dropTick; a failed submit
-//       returns before the hook (G1-G4)
-//   S2  it is dropped ONLY by the page's own next-person / idle reset (LQSnapReset -> resetSnapshot: empty, never re-taken); the
-//       render observer only takes one when there is none, never replaces one; no submit / click arming, no automatic drop
-//   S3  the loader (fortune-notice.js / fortune-read.js) has the two hooks before the module is there; its first-render copy
-//       only when the page took none
-//   G5  ON (include on): the card and the paper header hold the name the reading on screen holds (personal().shown), not a union
-//       of every name typed; the birth is the reading's own
-//   V   the pages load the changed scripts above their 2a72c751 versions
+// tests/unit/fortune-print-gaps20.test.js — fortune-print relock20 (2026-12-05), owner inbox entry 76 item 1 (option (a)):
+// relock19 supersedes relock18. This file is the successor of tests/unit/fortune-print-gaps18.test.js (73f64aa5, relock18), which
+// is retired in evals-locks/fortune-print.sha256; its relock18 copy stays untouched in ~/LENSIQ-field/evals/fortune-print/relock18/.
+// Every relock18 unit assert is carried here, byte-for-byte where it does not contradict relock17 N1 / relock19 X3; the ones that
+// do are replaced by the relock17 / relock19 direction (each named below; the opposite direction is locked in gaps17 / gaps19):
+//   G5  as relock18 (unchanged)
+//   S1  the page takes the snapshot when it builds a reading, after its checks (unchanged for 12 pages; horoscope: after show(),
+//       relock19 X5; fengshui: a re-word / language re-read takes it AGAIN (adds, never replaces), relock19 X2)
+//   S2  resetSnapshot empties and never re-takes (unchanged); the render observer never replaces a taken snapshot (unchanged in
+//       meaning: "if (taken) ... return" before the observer's own take); the personal() union / the reading's own birth / shown
+//       (unchanged in meaning, ONS = the reading's names / birth, relock19 X3); the idle reset runs the page's reset (unchanged).
+//       Replaced (contradict relock17 N1, owner option (a)): "K.dropTick does not touch the snapshot" -> gaps17 N1 (dropTick resets
+//       it) + gaps19 W (the reading goes with it, the kiosk switch keeps it); "no submit arming" -> a submit arms a replace ONLY on
+//       a page without build hooks (hooked pages say it themselves); "nothing on screen drops it" -> gaps17 N1 (no result drops it)
+//       + here: it is parked for the same reading only (restored only for that reading)
+//   S3  the loader's two hooks (now also mark the page as hooked) and its render copy only when the page took none
+//   V   as relock18 (unchanged)
 // Synthetic values only (no person).
 const test = require("node:test");
 const assert = require("node:assert/strict");
@@ -41,25 +45,32 @@ test("G5 ON card: only the name the reading holds (personal().shown), the readin
   assert.match(fp, /birth: !o\.include \? "" : per\.shown \? per\.shown\.birth/, "the ON paper header: the reading's birth (per.shown)");
 });
 
-test("S1 / S2 fortune-share.js: explicit snapshot, explicit reset, the render observer only when there is none", () => {
+test("S1 / S2 fortune-share.js: explicit snapshot, explicit reset, the render observer never replaces one (relock17 N1 direction)", () => {
   const s = SRC("fortune-share.js");
-  const sec = s.slice(s.indexOf("let SNAP = snapAdd(null, {}), taken = false;"), s.indexOf("function linkOf()"));
-  assert.ok(sec.length > 200, "one snapshot (SNAP) and its taken flag");
-  assert.match(sec, /api\.snapshotNow = \(\/\*\* @type \{any\} \*\/ o\) => takeNow\(null, !!\(o && o\.add\)\);/, "LQShare.snapshotNow: replace, or add (a partner form)");
+  const sec = s.slice(s.indexOf("let SNAP = snapAdd(null, {}), ONS = null, parked = null;"), s.indexOf("function linkOf()"));
+  assert.ok(sec.length > 200, "one snapshot (SNAP), the reading's own names / birth (ONS) and its taken flag");
+  assert.match(sec, /let taken = false, armed = false,/, "the taken flag");
+  assert.match(sec, /api\.snapshotNow = \(\/\*\* @type \{any\} \*\/ o\) => snapNow\(null, !\(o && \(o\.add \|\| o\.again\)\), !!\(o && o\.again\)\);/,
+    "LQShare.snapshotNow: replace, or add (a partner form / a re-composition)");
   const r = sec.slice(sec.indexOf("function resetSnapshot()"), sec.indexOf("api.resetSnapshot"));
-  assert.match(r, /SNAP = snapAdd\(null, \{\}\); taken = false;/, "resetSnapshot empties");
+  assert.match(r, /SNAP = snapAdd\(null, \{\}\); ONS = null; parked = null; taken = false; armed = false;/, "resetSnapshot empties");
   assert.doesNotMatch(r, /takeNow|snapNow|liveOf/, "resetSnapshot never re-takes from the fields");
   const w = sec.slice(sec.indexOf("function watchResults()"));
-  assert.match(w, /if \(!taken && anyResult\(\)\) takeNow\(null, false\);/, "a result already on screen when the module arrives: taken once, if none");
-  assert.match(w, /new MutationObserver\(ms => \{\n\s*if \(taken\) return;/, "the render observer never replaces a snapshot");
-  assert.doesNotMatch(sec, /armed|addEventListener\("(?:submit|click|pointerdown)"|visibilitychange/, "no arming, no event heuristics");
-  assert.doesNotMatch(w, /resetSnapshot\(\)/, "nothing on screen drops the snapshot by itself");
+  const ck = w.slice(w.indexOf("const check = () => {"), w.indexOf("};\n    check();"));
+  assert.ok(ck.length > 100, "the render check");
+  const iTaken = ck.indexOf("if (taken) {"), iTake = ck.lastIndexOf("snapNow(null, true); check();");
+  assert.ok(iTaken > 0 && iTake > iTaken && /if \(taken\) \{[^\n]*return; \}/.test(ck), "a taken snapshot returns before the observer's own take: the render observer never replaces one");
+  assert.match(ck, /if \(armed && !hooked\(\)\)/, "a submit arms a replace only on a page without build hooks (relock17 N1, limited)");
+  assert.match(w, /doc\.addEventListener\("submit", \(\) => \{ if \(!hooked\(\)\) armed = true; \}, true\);/, "a page with build hooks is never armed by a submit");
+  assert.doesNotMatch(sec, /addEventListener\("(?:click|pointerdown)"|visibilitychange/, "no click / visibility heuristics");
+  assert.match(ck, /if \(!anyResult\(\)\) \{ if \(was && taken && !WITHDRAWN\) \{ const p = \{ snap: SNAP, ons: ONS, fp: fp\(\), roots: ROOTS \}; resetSnapshot\(\); parked = p; \}/,
+    "no result on screen drops the snapshot (relock17 N1) and parks it");
+  assert.match(ck, /if \(parked && \(hooked\(\) \|\| parked\.fp === fp\(\)\)\) \{ SNAP = parked\.snap; ONS = parked\.ons;/, "restored only for the same reading");
   const po = s.slice(s.indexOf("const personalOf = () => {"), s.indexOf("function watchResults()"));
-  assert.match(po, /u = personalUnion\(live, SNAP\), b0 = taken && SNAP\.births\.length \? SNAP\.births\[0\] : ""/, "personal(): the union (OFF scrub)");
+  assert.match(po, /u = personalUnion\(live, SNAP\), b0 = taken && ONS \? ONS\.birth : ""/, "personal(): the union (OFF scrub)");
   assert.match(po, /if \(b0 && u\.birth !== b0\) \{[^\n]*u\.birth = b0; \}/, "the birth is the reading's own once taken (a failed submit's half date is not)");
-  assert.match(po, /u\.shown = shownOf\(live\); return u;/, "plus what the reading shows (ON)");
-  const k = /K\.dropTick = function \(\) \{[^\n]*\};/.exec(SRC("fortune-kit.js"));
-  assert.ok(k && !/Snap|snapshot/i.test(k[0]), "K.dropTick (also the kiosk switch) does not touch the snapshot (G4)");
+  assert.match(po, /u\.shown = taken && ONS \? \{ name: ONS\.names\[0\] \|\| "", names: ONS\.names\.slice\(\), birth: ONS\.birth \}/, "plus what the reading shows (ON)");
+  assert.match(po, /return u;/, "personal() returns it");
   assert.match(SRC("fortune-kit.js"), /dropTick\(\); o\.reset\(\);/, "the idle reset runs the page's own reset (which drops it)");
 });
 
@@ -69,13 +80,15 @@ test("S1 / S2 the pages: LQSnap() where a reading is built after the checks, LQS
   // build: the hook comes after the page's own check returned (a failed submit never reaches it) and before the result is drawn
   at("zodiac.js", /else \{ st\.msg = [^\n]*return; \}\n\s*if \(window\.LQSnap\) window\.LQSnap\(\);[^\n]*\n\s*showYear\(\);/, "LQSnap after the checks, before showYear()");
   at("zodiac.js", /st\.pair = ZD\.compat\([^\n]*\); if \(window\.LQSnap\) window\.LQSnap\(\{ add: true \}\);/, "the pair form adds");
-  at("horoscope.js", /if \(dt\.err\) \{ err\.textContent = dt\.err; return; \}[\s\S]{0,400}try \{ var R0 = HS\.analyze\(inp\); if \(window\.LQSnap\) window\.LQSnap\(\); show\(R0\); \}/, "LQSnap after HS.analyze, before show()");
+  // relock19 X5: after show() (the fields show() fills are then this reading's); still after the checks, inside the same try
+  at("horoscope.js", /if \(dt\.err\) \{ err\.textContent = dt\.err; return; \}[\s\S]{0,600}try \{ show\(HS\.analyze\(inp\)\); if \(window\.LQSnap\) window\.LQSnap\(\); \}/, "LQSnap after the checks, after show()");
   at("horoscope.js", /if \(window\.LQSnap\) window\.LQSnap\(\{ add: true \}\);\n\s*lastPartner = /, "the partner form adds");
   at("lifecal-ui.js", /if \(b\.err\) \{[^\n]*return; \}\n\s*st\.b = b; compute\(\); if \(window\.LQSnap\) window\.LQSnap\(\); render\(true\);/, "LQSnap after the checks and compute()");
   at("faceread.js", /current = \{ cv: cv[^\n]*narr: null \}; if \(window\.LQSnap\) window\.LQSnap\(\);/, "LQSnap when the reading is made");
   at("palm.js", /S\.result = R;[^\n]*\n\s*if \(window\.LQSnap\) window\.LQSnap\(\);/, "LQSnap when the reading is made");
   at("numbers.js", /if \(r\.error\) \{[^\n]*return; \}\n\s*if \(window\.LQSnap\) window\.LQSnap\(\);[^\n]*\n\s*hideResults\(\); current = r;/, "LQSnap after the checks");
-  at("fengshui.js", /state\.lastFacts = facts;\n\s*if \(!again\) if \(window\.LQSnap\) window\.LQSnap\(\);/, "LQSnap on a new reading, not a re-word");
+  // relock19 X2: a new reading replaces; a re-word / language re-read takes it again ({ again }: adds, never replaces)
+  at("fengshui.js", /state\.lastFacts = facts;\n\s*if \(window\.LQSnap\) window\.LQSnap\(again \? \{ again: true \} : undefined\);/, "LQSnap on a new reading; a re-word adds");
   at("astro.js", /if \(inp\.err\) return;\n\s*var C0 = AS\.chart\(inp\); if \(window\.LQSnap\) window\.LQSnap\(\);[^\n]*\n\s*showChart\(C0\);/, "LQSnap after the checks");
   const rp = SRC("report.js").match(/if \(W\.LQSnap\) W\.LQSnap\(\);[^\n]*\n?\s*renderReport\(r\.rep\);/g) || [];
   if (rp.length !== 2) bad.push("report.js: LQSnap before both renderReport(r.rep) (free / sample and paid): " + rp.length);
@@ -96,8 +109,8 @@ test("S3 the loader: LQSnap / LQSnapReset before the module is there; its render
   for (const f of ["fortune-notice.js", "fortune-read.js"]) {
     const m = /\/\* BEGIN fortune-share loader \*\/[\s\S]*?\/\* END fortune-share loader \*\//.exec(SRC(f));
     assert.ok(m, f + " loader block");
-    assert.match(m[0], /w\.LQSnap = \(\/\*\* @type \{any\} \*\/ o\) => \{ const S = w\.LQShare; if \(S && S\.snapshotNow\) S\.snapshotNow\(o\); else \{/, f + ": LQSnap -> snapshotNow, or the loader's copy");
-    assert.match(m[0], /w\.LQSnapReset = \(\) => \{ const S = w\.LQShare; if \(S && S\.resetSnapshot\) S\.resetSnapshot\(\); w\.LQShareSnap0 = null; \};/, f + ": LQSnapReset drops both");
+    assert.match(m[0], /w\.LQSnap = \(\/\*\* @type \{any\} \*\/ o\) => \{ w\.LQSnapHooked = true; const S = w\.LQShare; if \(S && S\.snapshotNow\) S\.snapshotNow\(o\); else \{/, f + ": LQSnap -> snapshotNow, or the loader's copy");
+    assert.match(m[0], /w\.LQSnapReset = \(\) => \{ w\.LQSnapHooked = true; const S = w\.LQShare; if \(S && S\.resetSnapshot\) S\.resetSnapshot\(\); w\.LQShareSnap0 = null; \};/, f + ": LQSnapReset drops both");
     assert.match(m[0], /if \(w\.LQShare\) \{ mo\.disconnect\(\); return; \} if \(!w\.LQShareSnap0\) keep\(\); go\(\); return; \}/, f + ": the render copy only when there is none");
     const v = /fortune-share\.js\?v=(\d+)/.exec(m[0]);
     assert.ok(v && +v[1] > 26, f + " loads fortune-share.js above v26");
