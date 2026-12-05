@@ -499,3 +499,31 @@ they fail where they contradict relock17 / X3: unit S1/S2 (fortune-share asserts
 relock18 output checks (each kept or stricter): G1 x4, G2 x9, G3 x3, G4 kiosk x5 unchanged; G4 dropTick x2 -> W (off screen, no
 paper, not allowed, B = fresh page); G5 x3 -> the re-told nickname on ON and never the old one, OFF neither, a condition wait (X4);
 plus X3 x6 (gaps19).
+
+## 2026-12-05: print round 10 (owner inbox entry 76, items 1-3), branch work only
+
+Tests first: relock20 (`~/LENSIQ-field/evals/fortune-print/relock20/`, NOTE.txt with the full before / after mapping), locked
+in 74924ec7 before any measurement. No code change this round; relock1-19 field folders untouched; no locked file edited.
+
+- Item 1, relock19 supersedes relock18 (option (a)). The eval-guard supersede form: `evals-locks/fortune-print.sha256` gets a
+  ledger line ("relock19 supersedes relock18" and why) and `# retired` lines for `tests/unit/fortune-print-gaps18.test.js`
+  (73f64aa5) and `tests/e2e/fortune-print-gaps18.e2e.mjs` (2f8e120b), which are removed from the repo in the same commit; their
+  relock18 copies stay in the field folder. Every relock18 check that does not contradict relock17 N1 / relock19 X3 is carried
+  into `tests/unit/fortune-print-gaps20.test.js` (5 tests; 0/5 on 2a72c751, 5/5 here) and `tests/e2e/fortune-print-gaps20.e2e.mjs`
+  (26 checks, 26/26 here): G1-G3 and G4 kiosk unchanged; G4 dropTick x2 -> W (zodiac ZH, lifegraph TH: the reading leaves the
+  screen, no paper, not allowed, personal() empty of A, then B = a fresh page); G5 x3 -> re-told nickname with a condition wait
+  (old nickname on no paper / card at all, ON holds the new one / none). Harness fix: both pages of a pair start at the same
+  clock minute (relock18 G2 report/zh failed on correct output across a minute boundary, "22:59" / "23:00"; seen this round).
+- Item 2, relock11 TH E4 under the Q5 standard: `tests/e2e/fortune-print-bazi-year.e2e.mjs`, bazi TH / EN / ZH x the 15th of every
+  month of 2026 (36 checks): OFF papers / card hold no 庚辰 / pillar run / exact age; ON prints 庚午 and 庚辰; the full OFF paper
+  keeps 庚午, the Day Master label and every animal-year word ON prints. Pre-fix eab2c92d: 0/36 (OFF papers print 庚辰);
+  here: 36/36. Found: relock11's unconditional ZH "马" keep is met only by unrelated text ("马上", this year's Horse lines) and
+  fails on correct output on 6 of the 12 clocks; in the new file it is conditional like TH. gaps10 E4 ZH is left as locked: open
+  gap, it may fail on correct output after 2027-02-04 (Goat year); needs a relock decision before then.
+- Item 3, leak sweep: 16 pages with input (horoscope, zodiac, astro, bazi, taksa, lek7, lifegraph, fengshui, numbers, iching,
+  tarot, dream, planner, report, faceread, palm) x TH / EN / ZH x (A's reading; then the fields changed to B and the language
+  switched): OFF A4 / short / 80 mm and the OFF card hold no name, birth year (BE / CE), time, phone or typed question of A or B:
+  96/96 clean (fortune and luckycolor take no personal input). No new leak, so no scope cut: print and share stay on every page.
+  The sweep probe is not a locked test (copy and log in the relock20 folder). Its limit: on 2a72c751 the same probe is also
+  clean (16/16, report / face / palm / fengshui TH+EN), so it catches typed values reaching paper, not the snapshot-order cases
+  that gaps17-20 lock; those locked files are the control for that class.
