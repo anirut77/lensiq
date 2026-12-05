@@ -285,9 +285,10 @@
   };
 
   /* one consent tick = one reading: an unused tick does not carry over to the next person (entry 54; no-op on a personal device) */
-  // the consent tick only: the share module's snapshot of the reading on screen is dropped by the pages' own next-person / idle
-  // reset functions (LQSnapReset), never by this (a kiosk switch keeps the reading and its snapshot; relock18)
-  K.dropTick = function () { var FA = root.FortuneAI; if (FA && FA.clearSharedTick) FA.clearSharedTick(); };
+  // shared device: the consent tick and the share module's snapshot of the reading go together (relock17 N1); a reading still on
+  // screen after it goes with it (fortune-share.js resetSnapshot). The kiosk switch keeps the reading: it clears only the tick (relock19)
+  K.dropTick = function () { var FA = root.FortuneAI; if (FA && FA.clearSharedTick) FA.clearSharedTick(); var S = root.LQShare; if (S && S.resetSnapshot) S.resetSnapshot(); root.LQShareSnap0 = null; };
+  var tickOnly = function () { var FA = root.FortuneAI; if (FA && FA.clearSharedTick) FA.clearSharedTick(); };
 
   /* ---------- โหมดบูธ ---------- */
   /** o: { toggle, exit, idle (element ids), busy(), reset(), idleMs } */
@@ -308,9 +309,9 @@
     }
     ["pointerdown", "keydown", "wheel", "touchstart"].forEach(function (ev) { document.addEventListener(ev, function () { if (on()) touch(); }, { passive: true }); });
     function set(v) {
-      dropTick();
+      tickOnly(); // one tick = one reading (entry 54); the reading on screen and its snapshot stay (relock19 G4)
       document.body.classList.toggle("fk-kiosk", v);
-      dropTick();
+      tickOnly();
       tg.setAttribute("aria-pressed", v ? "true" : "false"); ex.hidden = !v;
       if (v) {
         var de = document.documentElement;

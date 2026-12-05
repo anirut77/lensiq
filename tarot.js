@@ -621,6 +621,7 @@ if (typeof window !== "undefined" && typeof document !== "undefined" && document
   $("#trAgain").addEventListener("click", function () { resetTarot(); });
 
   function resetTarot() {
+    if (window.LQSnapReset) window.LQSnapReset(); // again / back: the next spread is a new reading (relock19)
     st.phase = "setup"; st.picks = []; st.deck = null; current = current && current.kind === "tarot" ? null : current;
     pickSec.hidden = true; $("#trResult").hidden = true; $("#trSetup").hidden = false; setStep(1);
     if (document.body.classList.contains("tr-kiosk")) $("#trQuestion").value = "";

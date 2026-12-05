@@ -883,7 +883,8 @@ if (typeof window !== "undefined" && typeof document !== "undefined" && document
     var t = $("#hsNoTime").checked ? null : parseTime($("#hsTime").value);
     var name = $("#hsName").value.trim();
     var inp = Object.assign({ y: dt.y, m: dt.m, d: dt.d, time: t, name: name }, settings());
-    try { var R0 = HS.analyze(inp); if (window.LQSnap) window.LQSnap(); show(R0); } catch (ex) { console.error(ex); err.textContent = T("horoscope.x.errCalc", "คำนวณไม่สำเร็จ กรุณาตรวจสอบข้อมูล"); }
+    // the snapshot after show(): the fields it fills (#hsNameNum) are then this reading's (relock19)
+    try { show(HS.analyze(inp)); if (window.LQSnap) window.LQSnap(); } catch (ex) { console.error(ex); err.textContent = T("horoscope.x.errCalc", "คำนวณไม่สำเร็จ กรุณาตรวจสอบข้อมูล"); }
   });
 
   /* ---------- แท็บ ---------- */

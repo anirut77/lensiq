@@ -428,6 +428,7 @@ if (typeof window !== "undefined" && typeof document !== "undefined" && document
     var g = (document.querySelector('input[name="fsGender"]:checked') || {}).value || "n";
     var err = !d || !m ? T("fengshui.err.date", "เลือกวันและเดือนเกิด") : !isFinite(y) ? T("fengshui.err.year", "กรอกปีเกิด") : (y < 1900 || y > new Date().getFullYear() + 1) ? T("fengshui.err.range", "ปีเกิดอยู่นอกช่วงที่รองรับ (ค.ศ. 1900 ขึ้นไป) — ตรวจว่าเลือก พ.ศ./ค.ศ. ถูกต้อง") : !FS.validDate(y, m, d) ? T("fengshui.err.invalid", "วันที่นี้ไม่มีในปฏิทิน") : "";
     if (err) { msg.textContent = err; msg.classList.add("err"); return; }
+    if (window.LQSnap) window.LQSnap({ again: true }); // the birth the next reading uses, kept with the snapshot (relock19)
     var sol = FS.solarYear(y, m, d);
     var forms = g === "m" ? ["yang"] : g === "f" ? ["yin"] : ["yang", "yin"];
     state.kuaSet = { solar: sol, gender: g, active: 0, ce: y, options: forms.map(function (f) { var k = FS.kua(sol.year, f); k.solarYear = sol.year; return k; }) };
@@ -777,7 +778,7 @@ if (typeof window !== "undefined" && typeof document !== "undefined" && document
     var LP = window.LQPeriod && window.LQPeriod.enabled() ? window.LQPeriod : null;
     var btn = $("#fsReadBtn"), out = $("#fsReading"), facts = FS.buildFacts(LP ? Object.assign(collect(), { layer: "base" }) : collect());
     state.lastFacts = facts;
-    if (!again) if (window.LQSnap) window.LQSnap(); // a new reading's own data for print / share; a re-word keeps it (relock18)
+    if (window.LQSnap) window.LQSnap(again ? { again: true } : undefined); // a new reading's own data; a re-word / language re-read uses the page's data again (relock19)
     btn.disabled = true; $("#fsAgain").disabled = true;
     out.setAttribute("aria-busy", "true");
     var consent = $("#fsConsent").checked, res;

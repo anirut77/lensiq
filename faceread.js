@@ -1194,7 +1194,7 @@ if (typeof window !== "undefined" && typeof document !== "undefined" && document
   function narrate(again) {
     if (!current) return;
     var my = ++narrToken, box = $("#frNarr"), btn = $("#frRegen"), R = current.R;
-    var facts = current.facts = FR.buildFacts(R, { topic: topic, nickname: $("#frNick").value, age: current.age });
+    var facts = current.facts = FR.buildFacts(R, { topic: topic, nickname: $("#frNick").value, age: current.age }); if (window.LQSnap) window.LQSnap({ again: true }); // the nickname as it is now (relock19)
     var useAI = !!(FA && FA.hasConsent && FA.hasConsent());
     box.setAttribute("aria-busy", "true"); btn.disabled = true;
     if (!box.firstChild || useAI) box.innerHTML = '<p class="fa-loading">' + esc(useAI ? T("faceread.narr.ai", "กำลังให้ผู้ช่วยเขียนคำทำนาย (Claude โดย Anthropic) เรียบเรียง...") : T("faceread.narr.local", "รอสักครู่ คำทำนายกำลังจะขึ้น...")) + "</p>";

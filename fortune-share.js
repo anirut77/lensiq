@@ -213,9 +213,13 @@
     return "https://www.facebook.com/sharer/sharer.php?u=" + encodeURIComponent(link);
   }
 
+  /** the reading on screen lost its snapshot (consent withdrawn on a shared device): no print / share until the next reading */
+  let WITHDRAWN = false;
+
   /* ---------- crisis ---------- */
   /** share / print allowed on this page: not in the crisis state, not calm, no distress words in the page's fields */
   function allowed(doc) {
+    if (WITHDRAWN) return false; // the reading on screen lost its snapshot (fortune-share snapshot: resetSnapshot)
     const C = crisis();
     if (!C || !C.allow) { // no crisis module at all: refuse in the crisis / calm state (fail closed), as the page CSS does
       try {
@@ -503,61 +507,83 @@
     out.partner = Object.values(pdate).map(a => a.join(" ").trim()).filter(Boolean);
     return out;
   }
-  // the snapshot (relock16-18): the personal data of the reading on screen, memory only (never stored or sent). Taken EXPLICITLY
-  // by the page when it builds a reading from what the person submitted (after its checks pass: LQSnap() from the loader in
-  // fortune-notice.js / fortune-read.js -> snapshotNow; a new submit replaces it, a partner / pair form adds to it), dropped ONLY by
-  // the page's own next-person / idle reset (LQSnapReset -> resetSnapshot: empty, never re-taken from the fields). A failed submit,
-  // a field changed or emptied, a tab, a chip, a re-word, the language or the kiosk switch neither re-take nor drop it (Fable on
-  // 2a72c751, G1-G4). A page that has no build hook (and the first reading before this module loaded, when the page did not call
-  // LQSnap) gets it once from the result's first render, never as a replacement.
-  let SNAP = snapAdd(null, {}), taken = false;
-  const takeNow = (/** @type {Map<any, any[]>|null} */ vals, /** @type {boolean} */ add) => {
-    try { SNAP = snapAdd(add ? SNAP : null, liveOf(vals || null)); taken = true; } catch (e) { /* keep the last */ }
-  };
-  api.snapshotNow = (/** @type {any} */ o) => takeNow(null, !!(o && o.add));
+  // the snapshot (relock16-19): the personal data of the reading on screen, memory only (never stored or sent).
+  //  - taken by the page when it builds a reading from the person's data, after its checks pass (LQSnap() from the loader in
+  //    fortune-notice.js / fortune-read.js -> snapshotNow): a new reading replaces it, a partner / pair form adds ({ add }), a
+  //    re-composition from the page's data (a re-word with the nickname as it is now, the report in another language) takes it
+  //    again ({ again }: OFF keeps every value the reading has used, ON shows what the text now uses). A failed submit, a field
+  //    changed or emptied, a tab, a chip, the kiosk switch do not touch it (Fable G1-G4 on 2a72c751).
+  //  - dropped by resetSnapshot(): the page's next-person / idle reset (LQSnapReset), the shared-device consent withdrawal
+  //    (fortune-kit K.dropTick) and no result on screen (relock17 N1). The reading goes with its snapshot: one still on screen a
+  //    moment later (a withdrawal with no page reset) is taken off the screen, and print / share stay off until the next reading.
+  //    A result hidden only for a while (a tab away) parks the snapshot: the same reading shown again gets it back (a page with
+  //    build hooks: no new build in between; any other page: the same text), anything else takes a new one.
+  //  - a page without build hooks (and a reading made before this module loaded with no LQSnap) is taken from its render: once
+  //    when there is none, again after the person's own submit (a form sent arms the next render to replace it).
+  /** @type {any} */ let SNAP = snapAdd(null, {}), ONS = null, parked = null;
+  let taken = false, armed = false, /** @type {string[]} */ ROOTS = []; // the reading's result roots on screen
+  const hooked = () => !!(/** @type {any} */ (root).LQSnapHooked);
+  const uniqS = (/** @type {any[]} */ a) => [...new Set(a.map(v => String(v == null ? "" : v).trim()).filter(Boolean))];
+  /** fresh: a new reading (replace); else added to it (again: ON shows the newest values, add: a partner's are added) */
+  function snapNow(/** @type {Map<any, any[]>|null} */ vals, /** @type {boolean} */ fresh, again = false) {
+    try {
+      const live = liveOf(vals || null), nm = uniqS([].concat(live.names || [])), b = String(live.birth || "").trim();
+      SNAP = snapAdd(fresh ? null : SNAP, live);
+      ONS = fresh || !ONS ? { names: nm, birth: b } : again ? { names: nm, birth: b || ONS.birth } : { names: uniqS(ONS.names.concat(nm)), birth: ONS.birth || b };
+      taken = true; armed = false; parked = null; WITHDRAWN = false; if (fresh) ROOTS = [];
+    } catch (e) { /* keep the last */ }
+  }
+  api.snapshotNow = (/** @type {any} */ o) => snapNow(null, !(o && (o.add || o.again)), !!(o && o.again));
+  const anyResult = () => !!P && P.results.some(r => vis(q(r.root)));
   function resetSnapshot() {
-    SNAP = snapAdd(null, {}); taken = false;
+    SNAP = snapAdd(null, {}); ONS = null; parked = null; taken = false; armed = false;
     try { /** @type {any} */ (root).LQShareSnap0 = null; } catch (e) { /* none */ }
+    // a page's reset hides its reading at once; the reading still on screen after it lost its snapshot goes too (shared device)
+    const was = ROOTS; ROOTS = [];
+    setTimeout(() => { if (taken || !P || !was.some(x => vis(q(x)))) return; WITHDRAWN = true;
+      for (const r of P.results) { const e = /** @type {any} */ (q(r.root)); if (e && was.includes(r.root) && /^#[\w-]+$/.test(r.root) && vis(e)) e.hidden = true; } }, 0);
   }
   api.resetSnapshot = resetSnapshot;
-  const anyResult = () => !!P && P.results.some(r => vis(q(r.root)));
-  /* ON (include on): the name printed / put on the card is one the reading on screen actually holds (Fable G5: a nickname changed
-     or emptied after the reading re-words it); the birth is the reading's own (the snapshot's) */
-  function shownOf(/** @type {any} */ live) {
-    const t = P ? normName(P.results.map(r => q(r.root)).filter(e => e && vis(e)).map(e => /** @type {any} */ (e).innerText || e.textContent || "").join(" ")) : "";
-    const has = (/** @type {any} */ v) => { const n = normName(String(v || "").replace(/[<>{}]/g, "")); return !!n && t.includes(n); };
-    const names = [...new Set([].concat(live.names || [], SNAP.names).map(v => String(v).trim()))].filter(has);
-    return { name: names[0] || "", names, birth: taken && SNAP.births.length ? SNAP.births[0] : String(live.birth || "") };
-  }
-  /* the birth is the reading's own once taken: a birth typed since (also half of one, a failed submit) only goes with OFF's words */
+  api.withdrawn = () => WITHDRAWN;
+  /* the birth is the reading's own once taken: a birth typed since (also half of one, a failed submit) only goes with OFF's words.
+     ON (shown): the names and birth the reading uses (its snapshot), not every name typed since (relock18 G5, relock19 X3) */
   const personalOf = () => {
-    const live = liveOf(null), u = personalUnion(live, SNAP), b0 = taken && SNAP.births.length ? SNAP.births[0] : "";
+    const live = liveOf(null), u = personalUnion(live, SNAP), b0 = taken && ONS ? ONS.birth : "";
     if (b0 && u.birth !== b0) { u.partner = [...new Set([u.birth].concat(u.partner))].filter(b => b && b !== b0); u.birth = b0; }
-    u.shown = shownOf(live); return u;
+    u.shown = taken && ONS ? { name: ONS.names[0] || "", names: ONS.names.slice(), birth: ONS.birth }
+      : { name: uniqS([].concat(live.names || []))[0] || "", names: uniqS([].concat(live.names || [])), birth: String(live.birth || "").trim() };
+    return u;
   };
   function watchResults() {
     if (!P) return;
-    const sel = P.results.map(r => r.root).join(",");
-    const inRes = (/** @type {any} */ n) => !!n && n.nodeType === 1 && (!!n.closest(sel) || !!n.querySelector(sel));
+    const fp = () => { let h = 7; const t = P.results.map(r => { const e = q(r.root); return e ? e.textContent : ""; }).join("\u0001"); for (let i = 0; i < t.length; i++) h = (h * 31 + t.charCodeAt(i)) | 0; return h; };
     try {
       const k0 = /** @type {any} */ (root).LQShareSnap0;
-      // the loader's copy (one per LQSnap before this module was there; a field seen again starts the next, added copy)
+      // the loader's copy: one part per LQSnap before this module was there ([null, "add" | "again"] starts an added part)
       if (Array.isArray(k0)) {
-        /** @type {Map<any, any[]>[]} */ const parts = [new Map()];
-        for (const x of k0) { if (parts[parts.length - 1].has(x[0])) parts.push(new Map()); parts[parts.length - 1].set(x[0], [x[1], x[2]]); }
-        parts.forEach((m, i) => takeNow(m, i > 0));
+        /** @type {[Map<any, any[]>, string][]} */ const parts = [[new Map(), "new"]];
+        for (const x of k0) { if (x[0] == null) parts.push([new Map(), x[1]]); else parts[parts.length - 1][0].set(x[0], [x[1], x[2]]); }
+        parts.forEach(([m, k], i) => { if (i === 0 || m.size) snapNow(m, i === 0, k === "again"); });
       }
       /** @type {any} */ (root).LQShareSnap0 = null;
     } catch (e) { /* none */ }
-    if (!taken && anyResult()) takeNow(null, false);
+    // a form sent on a page without build hooks: its next render is a new reading (pages with hooks say so themselves)
+    doc.addEventListener("submit", () => { if (!hooked()) armed = true; }, true);
+    let was = false;
+    const check = () => {
+      if (!anyResult()) { if (was && taken && !WITHDRAWN) { const p = { snap: SNAP, ons: ONS, fp: fp(), roots: ROOTS }; resetSnapshot(); parked = p; } was = false; return; }
+      was = true;
+      if (armed && !hooked()) { const fresh = true; snapNow(null, fresh); check(); return; }
+      if (WITHDRAWN) return;
+      if (taken) { if (!ROOTS.length) ROOTS = P.results.filter(r => vis(q(r.root))).map(r => r.root); return; }
+      if (parked && (hooked() || parked.fp === fp())) { SNAP = parked.snap; ONS = parked.ons; ROOTS = parked.roots; taken = true; parked = null; return; }
+      snapNow(null, true); check();
+    };
+    check();
     try {
-      new MutationObserver(ms => {
-        if (taken) return;
-        for (const m of ms) {
-          const t = /** @type {any} */ (m.target && (m.target.nodeType === 1 ? m.target : m.target.parentElement));
-          if ((t && t.closest && t.closest(sel)) || [...m.addedNodes].some(inRes)) { if (anyResult()) takeNow(null, false); return; }
-        }
-      }).observe(doc.body, { childList: true, subtree: true, characterData: true, attributes: true, attributeFilter: ["hidden"] });
+      let due = false;
+      new MutationObserver(() => { if (due) return; due = true; Promise.resolve().then(() => { due = false; check(); }); })
+        .observe(doc.body, { childList: true, subtree: true, characterData: true, attributes: true, attributeFilter: ["hidden"] });
     } catch (e) { /* old browser */ }
   }
   function linkOf() {

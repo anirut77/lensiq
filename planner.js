@@ -202,7 +202,7 @@ if (typeof window !== "undefined" && typeof document !== "undefined" && document
     $("#plMsg").textContent = "";
     var run = function () {
       st.form = f; st.ev = f.event; st.picked = {};
-      st.res = P.plan(f);
+      st.res = P.plan(f); if (window.LQSnap) window.LQSnap(); // the reading's own data for print / share (relock19)
       renderResult();
       $("#plResult").hidden = false;
       $("#plResH").focus();
@@ -221,7 +221,7 @@ if (typeof window !== "undefined" && typeof document !== "undefined" && document
     renderPicked();
   });
   $$(".pl-seg").forEach(function (b) { b.addEventListener("click", function () { st.sort = b.getAttribute("data-sort"); renderResult(); }); });
-  $("#plAgain").addEventListener("click", function () { $("#plResult").hidden = true; $("#plForm").scrollIntoView({ block: "start" }); });
+  $("#plAgain").addEventListener("click", function () { if (window.LQSnapReset) window.LQSnapReset(); $("#plResult").hidden = true; $("#plForm").scrollIntoView({ block: "start" }); });
   // #plPrint: the shared print of fortune-share.js (owner order 2026-11-16), which also adds the share button next to it
   function icsText() {
     var days = pickedDays().map(function (x) {

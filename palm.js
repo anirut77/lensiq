@@ -1123,6 +1123,7 @@ if (typeof window !== "undefined" && typeof document !== "undefined" && document
     var my = ++narrToken, box = $("#plNarr"), btn = $("#plRegen"), R = S.result;
     var facts = S.facts = PC.buildFacts(R, { topic: topic, nickname: $("#plNick").value, minor: S.minor, mounts: S.mounts, side: S.side, isDominant: S.side === S.dom, asp: S.F ? S.F.asp : null,
       compare: S.cmpFirst ? { first: S.cmpFirst.R, sideA: SIDE_TH[S.cmpFirst.side], sideB: SIDE_TH[S.side] } : null });
+    if (window.LQSnap) window.LQSnap({ again: true }); // the reading re-told with the nickname as it is now: print / share follow it (relock19)
     var useAI = !!(FA && FA.hasConsent && FA.hasConsent());
     box.setAttribute("aria-busy", "true"); btn.disabled = true;
     if (!box.firstChild || useAI) box.innerHTML = '<p class="fa-loading">' + esc(useAI ? T("palm.narr.loadingAI", "กำลังให้ผู้ช่วยเขียนคำทำนาย (Claude โดย Anthropic) เรียบเรียง...") : T("palm.narr.loading", "รอสักครู่ คำทำนายกำลังจะขึ้น...")) + "</p>";

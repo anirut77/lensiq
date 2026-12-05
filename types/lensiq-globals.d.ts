@@ -73,6 +73,7 @@ interface Window {
   /** the fortune-share loader (fortune-notice.js / fortune-read.js): the page's copy of its fields when a reading is built (memory only), and
    *  the page's own hooks: LQSnap() when it builds a reading from the person's data, LQSnapReset() on its next-person / idle reset (relock18) */
   LQShareSnap0?: any;
+  LQSnapHooked?: boolean;
   LQSnap?: (o?: { add?: boolean }) => void;
   LQSnapReset?: () => void;
   LQPrint?: any;
