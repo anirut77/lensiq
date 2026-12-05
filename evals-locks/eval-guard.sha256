@@ -77,3 +77,35 @@ c2e2307caabdf9303659668e8e5311d16b8f3155d61ff6ebd8edc47f08f1749e  tests/unit/eva
 4c2021d0b4164ebb38a07d7db15e080840db75fe2940cc7bb4f690639856e708  pin-7/eval-guard-restored-latest.test.js
 12062904061a5f37585548326ea7e286fc545aa75dadb44eb28a22bba3ce7a28  tools/eval-guard.mjs  # repo file (same commit as lock 2026-12-03T04:41:53Z; field: ~/LENSIQ-field/evals/eval-guard/pin-7/eval-guard.mjs)
 4c2021d0b4164ebb38a07d7db15e080840db75fe2940cc7bb4f690639856e708  tests/unit/eval-guard-restored-latest.test.js  # repo file (same commit as lock 2026-12-03T04:41:53Z; field: ~/LENSIQ-field/evals/eval-guard/pin-7/eval-guard-restored-latest.test.js)
+# RE-LOCK 2026-12-03 (coordinator, owner-channel entry 42, pin-8 after the Fable ruling on pin-7: residuals F1-F4 need only ADDED lock lines; branch eval-guard-pin8, base origin/main de1d0298):
+# `repo --field` lets only a line that its own disk check verifies (unmarked, no "field:", not a late entry, stamped at or after LEDGER_FROM, listed for the path in the field locked.sha256) be
+# the latest line that excuses a differing field line; `repo` reports a hash line with "field:" but without the exact "# repo file" marker, and a "field:" reference must name an UNMARKED line.
+# New CI tool tools/eval-locks-diff-check.mjs (pii job): evals-locks append-only, no in-place re-lock of a field path, exact marker, no own-path field copy. Tests locked first:
+# eval-guard-restored-eligible.test.js (8 tests; 3 pass / 5 fail on pin-7) and eval-locks-diff-check.test.js (9 tests; 0 / 9 before the tool). Real field unchanged: 15 cleared, 0 remain.
+# `lock` unchanged. pin-4..7 field files untouched.
+# locked 2026-12-03T08:48:26Z (tools/eval-guard.mjs lock, 4 files)
+4376962df319b83e5b134e22567e7d1999482cabfe6dfc9bb66a1a065e8c451b  pin-8/eval-guard.mjs
+0976dd5b26792205487dec5706a2d390cb7c7e3efe7200c2943433811e022701  pin-8/eval-guard-restored-eligible.test.js
+87048d22db5041b65baccec527e2460bc1cba6b7344fff4f41b7927346f2d5b0  pin-8/eval-locks-diff-check.mjs
+9060be31d2dea4573887bb05e39d0d214746d3e5d23ec3474d88e59cf661c224  pin-8/eval-locks-diff-check.test.js
+4376962df319b83e5b134e22567e7d1999482cabfe6dfc9bb66a1a065e8c451b  tools/eval-guard.mjs  # repo file (same commit as lock 2026-12-03T08:48:26Z; field: ~/LENSIQ-field/evals/eval-guard/pin-8/eval-guard.mjs)
+0976dd5b26792205487dec5706a2d390cb7c7e3efe7200c2943433811e022701  tests/unit/eval-guard-restored-eligible.test.js  # repo file (same commit as lock 2026-12-03T08:48:26Z; field: ~/LENSIQ-field/evals/eval-guard/pin-8/eval-guard-restored-eligible.test.js)
+87048d22db5041b65baccec527e2460bc1cba6b7344fff4f41b7927346f2d5b0  tools/eval-locks-diff-check.mjs  # repo file (same commit as lock 2026-12-03T08:48:26Z; field: ~/LENSIQ-field/evals/eval-guard/pin-8/eval-locks-diff-check.mjs)
+9060be31d2dea4573887bb05e39d0d214746d3e5d23ec3474d88e59cf661c224  tests/unit/eval-locks-diff-check.test.js  # repo file (same commit as lock 2026-12-03T08:48:26Z; field: ~/LENSIQ-field/evals/eval-guard/pin-8/eval-locks-diff-check.test.js)
+# RE-LOCK 2026-12-03 (coordinator, pin-9 after the Fable ruling on eef69aed, one blocker): tools/eval-locks-diff-check.mjs grants the rule-2 history exception (block header stamped before
+# 2026-11-20) only in a lock file ABSENT from the base and under a real "# locked" header; a back-dated header appended to an existing lock file no longer excuses an in-place re-lock
+# (single block and launder form). Lock file names read with ls-tree -z. tools/eval-guard.mjs unchanged (pin-8). Test locked first: eval-locks-diff-check-history.test.js (5 tests; 2 pass /
+# 3 fail on eef69aed, 5 / 5 after; its marked-line case catches the mutation 'latest.set for marked lines'); the pin-8 tests still pass. pin-4..8 field files untouched.
+# locked 2026-12-03T09:12:50Z (tools/eval-guard.mjs lock, 2 files)
+ba5967be2624e506a61e9958fa33b5eda10572d2e67e7462f1b6070c77d4fc9f  pin-9/eval-locks-diff-check.mjs
+3245426f4f43d078a270c5824e3b88e219c61d9ccbf5d07fb5af323aaf0c8aa6  pin-9/eval-locks-diff-check-history.test.js
+ba5967be2624e506a61e9958fa33b5eda10572d2e67e7462f1b6070c77d4fc9f  tools/eval-locks-diff-check.mjs  # repo file (same commit as lock 2026-12-03T09:12:50Z; field: ~/LENSIQ-field/evals/eval-guard/pin-9/eval-locks-diff-check.mjs)
+3245426f4f43d078a270c5824e3b88e219c61d9ccbf5d07fb5af323aaf0c8aa6  tests/unit/eval-locks-diff-check-history.test.js  # repo file (same commit as lock 2026-12-03T09:12:50Z; field: ~/LENSIQ-field/evals/eval-guard/pin-9/eval-locks-diff-check-history.test.js)
+# RE-LOCK 2026-12-03 (coordinator, pin-10 after the Fable verdict on d9adad29, one blocker): tools/eval-locks-diff-check.mjs parses lock lines as the guard does (a final added line ending CR LF
+# was never judged) and reports any added line holding CR, tab, another control character, DEL, a BOM or U+0085 / U+2028 / U+2029. tools/eval-guard.mjs unchanged (pin-8). Test locked first:
+# eval-locks-diff-check-chars.test.js (6 tests; 2 pass / 4 fail on d9adad29, 6 / 6 after); the pin-8 and pin-9 tests still pass. pin-4..9 field files untouched.
+# locked 2026-12-03T10:03:56Z (tools/eval-guard.mjs lock, 2 files)
+aa08e21d49aaf2e70fbcde731e8d1cd4274a1ca057364ab94089f76821f806d0  pin-10/eval-locks-diff-check.mjs
+66b5932779643fb0073428dfb0f04ab16ba365c5af8053f4973ff83c04bf2563  pin-10/eval-locks-diff-check-chars.test.js
+aa08e21d49aaf2e70fbcde731e8d1cd4274a1ca057364ab94089f76821f806d0  tools/eval-locks-diff-check.mjs  # repo file (same commit as lock 2026-12-03T10:03:56Z; field: ~/LENSIQ-field/evals/eval-guard/pin-10/eval-locks-diff-check.mjs)
+66b5932779643fb0073428dfb0f04ab16ba365c5af8053f4973ff83c04bf2563  tests/unit/eval-locks-diff-check-chars.test.js  # repo file (same commit as lock 2026-12-03T10:03:56Z; field: ~/LENSIQ-field/evals/eval-guard/pin-10/eval-locks-diff-check-chars.test.js)
