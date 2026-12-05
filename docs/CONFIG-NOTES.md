@@ -208,5 +208,15 @@ the stored consent still applies. `LENSIQ_SHARED_DEVICE` is still per booth conf
 Known limits (owner to decide, code unchanged): (1) an unused tick with no reading on screen is never cleared by the idle timer: touch() returns early
 unless a result is showing (palm, faceread, horoscope, tarot, astro, zodiac need a result or started reading; only fengshui always runs the timer; dream
 also counts typed text); (2) the kiosk exit button turns the idle reset off until the page is reloaded, even while ?booth stays in the address (the tick
-stays single-use); (3) pages with FortuneAI but no kiosk button (bazi, compat, lek7, lifegraph, petread, report, taksa) have no idle reset: under
-?booth the tick is single-use only. fortune-kit again / back buttons drop the unused tick like the idle reset does. Test: tests/unit/booth-idle-1204.test.js.
+stays single-use); (3) closed 2026-12-06 (owner inbox 78 b): the pages with FortuneAI but no kiosk button (bazi, compat, lek7, lifegraph, petread,
+report, taksa) now have an idle reset under ?booth / ?kiosk, see the next paragraph. fortune-kit again / back buttons drop the unused tick like the idle reset does. Test: tests/unit/booth-idle-1204.test.js.
+
+Booth idle reset without a kiosk button (owner inbox 78 b, 2026-12-06): bazi, lek7, lifegraph, taksa (lifecal-ui.js), compat (compat-ui.js),
+petread (petread.js) and report (report.js) load `lensiq-booth-idle.js` only when the address has ?booth / ?kiosk (the same pattern as
+`sharedDevice()`), so a personal device never downloads it and the page weight without ?booth is unchanged. Nothing runs until a person uses
+the page (trusted touch, key, wheel or typing; a page's own scripted events never count), so an untouched page is never reset and an unused
+tick with no reading on screen IS cleared (unlike known limit 1 of the kiosk pages). After 60 s without use (the last 15 s show the same
+"returning to start in n s, tap to stay" notice as the kiosk pages) the unused tick is dropped, every form is reset and the page is loaded
+again at the same address without its #fragment: typed birth data, names, the reading, a pet photo and the camera are gone and ?booth stays.
+A booth may set `window.LENSIQ_BOOTH_IDLE_MS` (a number >= 2000; anything else = 60 s); it has no effect without ?booth. Tests:
+tests/unit/booth-idle-1206.test.js, tests/e2e/booth-idle-1206.e2e.mjs.

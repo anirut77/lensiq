@@ -213,5 +213,6 @@ if (typeof window !== "undefined" && typeof document !== "undefined" && document
     if (!LQC.mount(host, { domain: "bazi", facts: { items: c.items }, period: c.period })) wrap.removeChild(host);
   }
   window.addEventListener("lq-lang", function () { renderOptions(); showMsg(); if (st.res && !$("#lcResult").hidden) render(false); });
+  if (/[?&](?:kiosk|booth)(?:[=&#]|$)/.test(String(location.search || ""))) { var lqBi = document.createElement("script"); lqBi.src = "lensiq-booth-idle.js?v=1"; document.head.appendChild(lqBi); } // booth idle reset (owner inbox 78 b): ?booth / ?kiosk only, so a personal device never loads it
   window.__lc = { state: st, compute: compute, render: render, page: page };
 })();

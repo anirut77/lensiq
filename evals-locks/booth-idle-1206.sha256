@@ -1,0 +1,7 @@
+# locked 2026-12-05T16:47:37Z (tools/eval-guard.mjs lock, 3 files)
+b24262e379b3a86b849773affa8d5c11538a019956594837b7fbfae38c0a4b46  booth-idle-1206.test.js
+b6a160b1e83aecdfaddb2b1a96d1feadffb602289dea7b2df67ec27217e88058  booth-idle-1206.e2e.mjs
+5809c6129406a90cc75602447d9b56bc3adb7fd9379c211c6a68b1083f2545aa  NOTE.txt
+b24262e379b3a86b849773affa8d5c11538a019956594837b7fbfae38c0a4b46  tests/unit/booth-idle-1206.test.js  # repo file (same commit as lock 2026-12-05T16:47:37Z; field: ~/LENSIQ-field/evals/booth-idle-1206/booth-idle-1206.test.js)
+b6a160b1e83aecdfaddb2b1a96d1feadffb602289dea7b2df67ec27217e88058  tests/e2e/booth-idle-1206.e2e.mjs  # repo file (same commit as lock 2026-12-05T16:47:37Z; field: ~/LENSIQ-field/evals/booth-idle-1206/booth-idle-1206.e2e.mjs)
+# field only NOTE.txt (lock 2026-12-05T16:47:37Z: no repo file uses it)

@@ -605,5 +605,6 @@
     // re-compose an on-screen report in the new language (same input, same seed); nothing is charged again
     if (st.last && !$("rpOut").hidden) { var r = build(); if (r.rep) { st.last = r.rep; if (W.LQSnap) W.LQSnap({ again: true }); renderReport(r.rep); } } // from the fields as they are now (relock19)
   });
+  if (/[?&](?:kiosk|booth)(?:[=&#]|$)/.test(String(location.search || ""))) { var lqBi = document.createElement("script"); lqBi.src = "lensiq-booth-idle.js?v=1"; document.head.appendChild(lqBi); } // booth idle reset (owner inbox 78 b): ?booth / ?kiosk only, so a personal device never loads it
   W.__rp = { state: st, build: build };
 })(typeof window !== "undefined" ? window : /** @type {any} */ (globalThis));
