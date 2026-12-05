@@ -2,9 +2,21 @@
 // ("ทุกครั้งที่กด ระบบจะเรียบเรียงใหม่จากผลวัดชุดเดิม ความหมายหลักไม่เปลี่ยน", EN/ZH and variants) is not shown on palm
 // and face reading in TH / EN / ZH, on screen or in print; the button is still there, re-words the same reading (opening
 // and closing sections kept) and is enabled again afterwards. Fake camera + scripted detector, 390 px.
+// RELOCK 3 2026-12-06 (date-dependent tests, owner inbox entry 78 Team 3 a; lock-records/DATE-DEPENDENT-TESTS-2026-12-03-TH.md), locked BEFORE
+// the proof runs; field note ~/LENSIQ-field/evals/reword-note/relock3/NOTE.txt. The wording seed is input + Thai-date month + press index
+// (fortune-ai.js periodKey), so on the real clock "one of four presses re-words" was judged on a different reading every month. Now every
+// page runs on a fixed page clock FIXED_NOW (new Date() / Date.now() shifted; it still ticks); LQ_FAKE_DATE=<ISO> moves it (evidence runs
+// only: the 15th of 12 months). The sentence scans (before, after reading, after a press, print) are unchanged. STRICTER: the button is
+// pressed exactly 4 times (relock2 stopped at the first change) and EVERY press must re-word (text differs from the reading before that
+// press) and keep the opening and closing sections; the page clock is asserted to be at FIXED_NOW.
 import { assert } from "./cdp.mjs";
 
 const sleep = ms => new Promise(r => setTimeout(r, ms));
+const FIXED_NOW = Date.parse(process.env.LQ_FAKE_DATE || "2026-12-15T03:00:00Z");
+if (!isFinite(FIXED_NOW)) throw new Error("LQ_FAKE_DATE is not a date: " + process.env.LQ_FAKE_DATE);
+const CLOCK = `(() => { const R = Date, off = ${FIXED_NOW} - R.now();
+  class D extends R { constructor(...a) { if (a.length) super(...a); else super(R.now() + off); } static now() { return R.now() + off; } }
+  window.Date = D; })();`;
 const VARIANTS = [
   "ทุกครั้งที่กด[^\\n]{0,60}เรียบเรียง", "เรียบเรียง(?:ใหม่)?จากผลวัด", "ผลวัดชุดเดิม", "ความหมายหลัก(?:ยัง)?ไม่เปลี่ยน",
   "\\b(?:each|every)\\s+(?:tap|press|click)\\b[^\\n]{0,80}\\b(?:re-?word|rephras|re-?arrang|re-?compos)",
@@ -55,7 +67,7 @@ export default async function ({ base, launch, check, fakeCams }) {
     for (const P of PAGES) for (const lang of ["th", "en", "zh"]) {
       await check(`entry 20: ${P.page} (${lang}) shows no re-word explanation on screen or in print; the button still re-words the same reading`, async () => {
         const init = `try { localStorage.setItem("lq-lang", ${JSON.stringify(lang)}); } catch (e) {}`;
-        const page = await browser.newPage(null, { initScripts: [init, fakeCams, detScript] });
+        const page = await browser.newPage(null, { initScripts: [CLOCK, init, fakeCams, detScript] });
         try {
           await page.send("Emulation.setDeviceMetricsOverride", { width: 390, height: 844, deviceScaleFactor: 1, mobile: true });
           await page.goto(`${base}/${P.page}?cpu&fakedet`);
@@ -68,17 +80,20 @@ export default async function ({ base, launch, check, fakeCams }) {
           assert(!s1.hits.length && !s1.keys, `${P.page} ${lang} after reading: ${s1.hits.join(", ")}`);
           const btnOk = await ev(page, id => { const b = document.getElementById(id); return !!b && !b.hidden && b.offsetWidth > 0 && b.textContent.trim().length > 0; }, P.btn);
           assert(btnOk, `${P.page} ${lang}: re-word button missing or hidden`);
-          const secs1 = await page.evaluate(SECS(P.narr)), text1 = await page.evaluate(TEXT(P.narr));
-          // press up to 4 times: every press keeps the opening and closing sections; at least one press re-words
-          let changed = false;
-          for (let i = 0; i < 4 && !changed; i++) {
+          const secs1 = await page.evaluate(SECS(P.narr)), text0 = await page.evaluate(TEXT(P.narr));
+          assert(await page.evaluate(`new Date().getTime() >= ${FIXED_NOW} && new Date().getTime() - ${FIXED_NOW} < 600000`), `${P.page} ${lang}: page clock not at FIXED_NOW`);
+          // RELOCK 3 (stricter): press exactly 4 times: every press keeps the opening and closing sections AND re-words
+          let text1 = text0;
+          for (let i = 0; i < 4; i++) {
             await ev(page, id => document.getElementById(id).click(), P.btn);
             await page.waitFor(`!document.getElementById(${JSON.stringify(P.btn)}).disabled && !document.querySelector("${P.narr}").hasAttribute("aria-busy") && document.querySelectorAll("${P.narr} .fa-section").length >= 3`, 20000);
+            // relock 3: allow the re-worded text up to 3 s to land (a re-render still in flight is not "the same wording")
+            await page.waitFor(`${TEXT(P.narr)} !== ${JSON.stringify(text1)}`, 3000).catch(() => {});
             const secs2 = await page.evaluate(SECS(P.narr)), text2 = await page.evaluate(TEXT(P.narr));
             assert(secs2[0] === secs1[0] && secs2[secs2.length - 1] === secs1[secs1.length - 1], `${P.page} ${lang}: press changed the reading frame ${secs1} → ${secs2}`);
-            changed = text2 !== text1;
+            assert(text2 !== text1, `${P.page} ${lang}: press ${i + 1} of 4 gave the same wording as before it (re-word broken)`);
+            text1 = text2;
           }
-          assert(changed, `${P.page} ${lang}: four presses gave the same wording (re-word broken)`);
           const s2 = await page.evaluate(SCAN);
           assert(!s2.hits.length, `${P.page} ${lang} after a press: ${s2.hits.join(", ")}`);
           await page.send("Emulation.setEmulatedMedia", { media: "print" });
