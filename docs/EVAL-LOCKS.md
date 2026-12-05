@@ -601,3 +601,11 @@ late entry 2026-11-21 (owner): gist-fix field copy of tests/unit/fortune-gist.te
 
 late entry 2026-12-03 (owner): faceread-90 re-locks of 2026-11-23T15:59Z-2026-11-23T21:38Z overwrote 6 field copies in place and moved 1, after the relockN/ rule (ee1d8642, da6c6051, 0a38a627, 63c32dea, 0b09d666, 4269d9ca; tests/report-late.e2e.mjs f84be473 moved to the phase root); original bytes restored from git d4797ecc, d7f0066e, b73d624a, 60f6d641, e86f7865, 7e240818, f667c880; field: ~/LENSIQ-field/evals/faceread-90/restored-d4797ecc/faceread-consistency-eval.mjs, ~/LENSIQ-field/evals/faceread-90/restored-d7f0066e/faceread-consistency-eval.mjs, ~/LENSIQ-field/evals/faceread-90/restored-b73d624a/faceread-consistency-eval.mjs, ~/LENSIQ-field/evals/faceread-90/restored-60f6d641/faceread-calibrate-mp.mjs, ~/LENSIQ-field/evals/faceread-90/restored-e86f7865/faceread-calibrate-mp.mjs, ~/LENSIQ-field/evals/faceread-90/restored-7e240818/report-refresh.e2e.mjs, ~/LENSIQ-field/evals/faceread-90/restored-f667c880/report-late.e2e.mjs
 late entry 2026-12-03 (owner): fortune-90 v2 field copy v2/fortune-cut-check.mjs locked 2026-11-23T02:01:41Z (2cb6f1ae) was overwritten in place 11 s later, after the relockN/ rule, before any commit; no git blob; original bytes rebuilt from git faca24d9 by reversing the one logged sed (sha256 checked equal); field: ~/LENSIQ-field/evals/fortune-90/restored-faca24d9/fortune-cut-check.mjs
+
+fortune-period relock1 (2026-12-03, branch fortune-period-fix, OWNER-INBOX-2026-11-21 entry 27 items 1-3 / entry 28, under the
+owner's entries 20 and 22 item 4; locked before the product commit): INVERSION of the "base reading stays the same" machinery line
+(tests/unit/fortune-period.test.js (iv), tests/unit/fortune-period-2.test.js (iv), tests/e2e/fortune-period.e2e.mjs check 2: the
+line must now be absent) plus STRICTER checks (no Chinese characters in the Thai body, facts in the method line, horoscope titled
+as the Chinese-element view) and the new tests/unit/fortune-period-4.test.js (reader's voice, school honesty, shorter method line,
+draft phrase tables). No threshold, hard-limit, crisis or determinism assertion relaxed. Field:
+~/LENSIQ-field/evals/fortune-period/relock1/ (NOTE.txt); earlier copies untouched.

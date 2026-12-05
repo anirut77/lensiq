@@ -319,3 +319,17 @@ Cause: the CSP `<meta>` turns off Chrome's preload scanner, so scripts were fetc
 face-api.js (1.3 MB), fortune-ai.js (0.58 MB) and palm-kb.js (0.39 MB). Margin to 8 s is small (about 0.2 s): measured at a
 load average above about 8 the control time goes over 8 s. The page is bandwidth-bound on Fast 3G (about 0.85 MB before
 the first control works: page scripts, the Chinese dictionaries and the crisis scripts, which stay parser-run).
+
+## Palm S2: palm.js split (branch fortune-s2-palm-1205, 2026-12-04; owner entry 74 item 3)
+
+Harness `tools/fortune-s2.mjs` (locked, `fortune-90`), `--pages=palm`, median of 3 cold runs, load average under 10; source:
+synthetic, emulated mid-range phone. Guard: `tests/unit/palm-s2-split.test.js` (locked `palm-s2-split` before the change).
+
+- The photo-analysis half of PalmCore (image filters, line tracing, line classes, reading, FortuneAI facts, mounts, two-hand
+  comparison; 49 KB) moved unchanged from palm.js to palm-analysis.js. palm.html has no tag for it: palm.js fetches it by the
+  literal URL `palm-analysis.js?v=1` in deps() after DOMContentLoaded (with palm-kb.js and fortune-ai.js), so the crisis price
+  scan's page-script walk still reads it. Node `require("palm.js")` attaches it; PalmCore's API and outputs are unchanged.
+- palm.js 184 KB -> 138 KB, under the 1500-code-line default (its SIZE_CAPS entry deleted). Script tags and crisis order unchanged.
+- Result a35f5661: first usable control 7,729 / 7,653 / 7,666 ms, median **7,666 ms** (target 8,000; before: 7,980-8,028);
+  FCP median 2,748 ms (target 3,000); camera ready 128 ms. Load 6.9-9.0. File: s2-2026-12-04T13-10-03-061Z.json.
+- S1 (unthrottled, 3 runs): palm.html 1,933 KB / 39 requests against 3,390 KB / 41 (≥ 2 % headroom kept). Budgets unchanged.

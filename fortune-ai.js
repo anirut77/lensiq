@@ -2173,8 +2173,7 @@
   /* ความยาวรวมทั้งคำทำนาย (รวมส่วน "อ่านเพิ่มเติม") ไม่เกิน FULL_MAX ตัวอักษร
      ตัดจากหัวข้อที่สำคัญน้อยก่อน: ย่อหัวข้อรองให้เหลือย่อหน้าเดียว → ตัดหัวข้อรองทั้งหัวข้อ → ย่อภาพรวม/คำแนะนำ/หัวข้อที่ถาม
      หัวข้อที่ถามเก็บย่อหน้าสุดท้าย (ข้อแนะนำที่ลงมือได้) ไว้เสมอ */
-  const FULL_MAX = 3000;
-  const TRIM_ORDER = ["social", "timing", "brief", "personality", "work", "money", "love"];
+  const FULL_MAX = 3000; const TRIM_ORDER = ["social", "timing", "brief", "personality", "work", "money", "love"];
   /* ---------- รอบ 11: ประโยคเกือบซ้ำข้ามหัวข้อ (near-duplicate, ความคล้าย > 0.65) — TH/ZH/EN ----------
      ความคล้าย = Dice ของชุดคำเนื้อหา (อังกฤษ: คำที่ไม่ใช่คำเชื่อม; ไทย: คำจากตัวตัดคำ; จีน: คู่อักษร)
      จึงไม่นับประโยคโครงเดียวกันที่เนื้อความต่างกัน ("In palmistry the head line…" / "…the heart line…") ว่าซ้ำ */
@@ -3370,19 +3369,7 @@
     return out;
   }
 
-  /* ---------- ตัวตรวจความสอดคล้องเชิงความหมาย (semantic lint) — ใช้ได้กับทุกศาสตร์ ----------
-     lintSemantic(facts, result) ต้องใช้ผลจาก compose(facts, { trace: true }) (มี _claims/_sentences)
-     คืน [{ rule, section, excerpt }] — กฎ:
-      omen-vs-reflect  ฝันที่ตำราไม่ถือเป็นลาง (register "reflect") ต้องไม่มีถ้อยคำทำนายล่วงหน้า (ลางดี/สัญญาณของ…/จะมีโชคเข้ามา)
-      claim-support    ประโยคผสาน "A กับ B หนุนเรื่อง X" ต้องเป็นสิ่งที่พบซึ่งพูดถึงเรื่อง X จริง (focus/tags + มีความหมายของหัวข้อนั้น)
-                       และประโยคของสิ่งที่พบในหัวข้อใด ต้องมาจากสิ่งที่พบที่มีความหมายของหัวข้อนั้น
-      number-evidence  ตัวเลขทุกตัวในคำทำนายต้องมีอยู่ในข้อมูลที่วัด/คำนวณได้ (facts) หรือในคลังสำนวน — ห้ามแต่งตัวเลข
-      trait-conflict   ลักษณะนิสัยที่ขัดกันเอง (ใจร้อน/ใจเย็น, เก็บตัว/ชอบเข้าสังคม …) ต้องไม่อยู่ในคำทำนายเดียวกัน
-      advice-repeat    คำแนะนำหมวดเดียวกัน (สีมงคล กระเป๋าสตางค์ ทำบุญ ทิศ …) ใช้ได้ครั้งเดียวต่อคำทำนาย
-      tense-position   ไพ่/สิ่งที่พบในตำแหน่ง "อดีต/รากเหง้า" ต้องไม่ใช้กาลอนาคต
-      section-fit      หัวข้อที่ไม่เหมาะกับศาสตร์ (เช่น "บุคลิกและตัวตน" ในการทำนายฝัน) ต้องไม่ปรากฏ
-      formulaic        กรอบสำเร็จรูป "X ยังบอกอีกว่า/ยังช่วยเสริมด้วยว่า" ต้องไม่ปรากฏ
-      summary          การ์ดสรุปต้องมี 2–3 บรรทัด ปลอดภัย และ (ฝันแบบภาพสะท้อนใจ) ไม่มีถ้อยคำทำนายล่วงหน้า */
+  /* semantic lint: lintSemantic(facts, result) needs compose(facts, { trace: true }); returns [{ rule, section, excerpt }] (rules named in the code below) */
   const OMEN_CLAIM = /(?<!มากกว่า|ไม่ใช่|ไม่ได้เป็น)ลาง(?:ดี|ร้าย|ของ|มงคล|บอกเหตุ)|(?<!ไม่ใช่|ไม่ได้|ไม่ถือ)เป็นลาง|สัญญาณ(?:ของ|บวก|ดี|ว่า)|นิมิตมงคล|เห็นผลเร็ว|(?:กำลัง|จะ)เข้ามา|ไหลมาเทมา|โชคดีที่กำลัง/;
   const FUTURE = /(?<!ไม่)จะ(?!ๆ)|ในอนาคต|กำลังจะ|ต่อจากนี้ไป|(?<!สถานการณ์)ตอนนี้|ขณะนี้/;
   const PAST_ITEM = it => /\.(?:past|root)/.test(it.id) || /^(?:อดีต|รากเหง้า|ที่มา)$/.test(it.group || "");
@@ -4139,8 +4126,19 @@
 
   const CONSENT_KEY = "fa-consent";
   const CONSENT_TEXT = "ให้ผู้ช่วยเขียน (Claude โดย Anthropic) ช่วยเรียบเรียงคำทำนาย — ระบบจะส่งผลวิเคราะห์และชื่อเล่น (ถ้ากรอก) ไปประมวลผลที่บริการ Claude ของ Anthropic ซึ่งตั้งอยู่ต่างประเทศ (สหรัฐอเมริกา) ไม่ส่งรูป ชื่อจริง วันเกิด หรือข้อมูลติดต่อ และไม่เก็บไว้บนเซิร์ฟเวอร์ของเรา ยกเลิกได้ทุกเมื่อ";
-  function hasConsent() { try { return root.localStorage && root.localStorage.getItem(CONSENT_KEY) === "1"; } catch (e) { return false; } }
-  function setConsent(v) { try { if (root.localStorage) root.localStorage.setItem(CONSENT_KEY, v ? "1" : "0"); } catch (e) { /* โหมดส่วนตัว */ } }
+  /* Owner inbox 37, answer 246 ก (2026-12-03): on a shared device (the kiosk / booth mode of a fortune page: body class
+     "<xx>-kiosk", ?kiosk or ?booth in the address, or window.LENSIQ_SHARED_DEVICE = true) the consent is asked again for every
+     reading and after every page load: a tick lives in this page's memory only, is never written to the device, and is used
+     up by the next reading (interpret), which also unticks the boxes. A consent remembered on the device earlier is ignored
+     there. Personal devices keep the per-device consent. AI switch unchanged (no LENSIQ_API_BASE = no box, nothing sent). Locked: ai-consent-246.test.js. */
+  const sharedDevice = () => { try { return root.LENSIQ_SHARED_DEVICE === true || /[?&](?:kiosk|booth)(?:[=&#]|$)/.test(String((root.location && root.location.search) || "")) || /(?:^|\s)[a-z]{2}-kiosk(?:\s|$)/.test(String((root.document && root.document.body && root.document.body.className) || "")); } catch (e) { return true; } }; // unknown = shared (stricter)
+  // shared device: this page's one-reading tick, the boxes to untick once it is used, and taking the tick (true once per tick)
+  let sharedTick = false, consentBoxes = []; const takeSharedTick = () => { const t = sharedTick; sharedTick = false; if (t) consentBoxes.forEach(cb => { cb.checked = false; }); return t; };
+  function clearSharedTick() { if (sharedDevice()) sharedTick = false; consentBoxes.forEach(cb => { cb.checked = hasConsent(); }); } // entry 54: unused tick gone; boxes show the consent that applies
+  function hasConsent() { if (sharedDevice()) return sharedTick; try { return root.localStorage && root.localStorage.getItem(CONSENT_KEY) === "1"; } catch (e) { return false; } }
+  function setConsent(v) { if (sharedDevice()) { sharedTick = !!v; return; } /* never stored on a shared device */ try { if (root.localStorage) root.localStorage.setItem(CONSENT_KEY, v ? "1" : "0"); } catch (e) { /* โหมดส่วนตัว */ } }
+  const SHARED_NOTE = { th: "เครื่องนี้ใช้ร่วมกัน: ความยินยอมใช้ได้กับคำทำนายครั้งนี้ครั้งเดียว และไม่บันทึกไว้ในเครื่อง คำทำนายครั้งต่อไปจะถามใหม่", en: "Shared device: this consent covers this reading only and is not saved on the device. You will be asked again for the next reading.", zh: "共用设备：此同意仅适用于本次解读，不会保存在设备上。下次解读会再次询问。" };
+
 
   /* ======================= รอบ 11: ตาข่ายความปลอดภัยเมื่อผู้ใช้อาจอยู่ในภาวะวิกฤต =======================
      ถ้าข้อความที่ผู้ใช้พิมพ์เอง (เล่าความฝัน ชื่อเล่น คำถาม) มีคำเรื่องทำร้ายตัวเอง/อยากตาย หรือถูกทำร้าย/ล่วงละเมิด (TH/EN/ZH)
@@ -4208,6 +4206,9 @@
     return null;
   }
   async function interpret(facts, opts = {}) {
+    // answer 246 ก: on a shared device every reading uses up the tick given for it; without a fresh tick nothing is sent,
+    // whatever the page passes as useAI
+    if (sharedDevice()) opts = Object.assign({}, opts, { useAI: takeSharedTick() && opts.useAI !== false });
     // ข้อความที่ผู้ใช้พิมพ์เอง (ชื่อเล่น คำถาม) มีสัญญาณวิกฤต → การ์ดช่วยเหลือแทนคำทำนาย (ไม่ส่งไป AI)
     if (crisisCheck(facts && facts.subject && facts.subject.nickname, facts && facts.question, opts.userText, pageText())) {
       if (CR && CR.setActive) CR.setActive(); // crisis v3 (2026-11-17): the reading goes on, gently, local, never straight, nothing typed echoed
@@ -4390,14 +4391,15 @@
       if (!st.enabled || !container) return null;
       const doc = container.ownerDocument || root.document;
       const old = container.querySelector && container.querySelector(".fa-consent"); if (old) old.remove();
-      const label = doc.createElement("label"); label.className = "fa-consent";
-      label.style.cssText = "display:flex;gap:.5em;align-items:flex-start;cursor:pointer";
+      const label = doc.createElement("label"); label.className = "fa-consent"; label.style.cssText = "display:flex;gap:.5em;align-items:flex-start;cursor:pointer";
       const cb = doc.createElement("input"); cb.type = "checkbox"; cb.checked = hasConsent();
       const span = doc.createElement("span"); span.textContent = opts.text || CONSENT_TEXT;
       label.appendChild(cb); label.appendChild(span);
+      // answer 246 ก: on a shared device, say why the box is empty again after each reading
+      if (sharedDevice()) { const n = doc.createElement("small"); n.className = "fa-consent-shared"; n.style.cssText = "display:block;opacity:.85"; n.textContent = SHARED_NOTE[curLang()] || SHARED_NOTE.th; span.appendChild(n); }
+      consentBoxes = consentBoxes.filter(x => x.isConnected !== false).concat([cb]); // the boxes a used-up shared tick unticks
       cb.addEventListener("change", () => { setConsent(cb.checked); if (opts.onChange) opts.onChange(cb.checked); });
-      container.appendChild(label);
-      return label;
+      container.appendChild(label); return label;
     });
   }
 
@@ -4445,8 +4447,8 @@
       setActive: d => { if (CR && CR.setActive) CR.setActive(d); }, fields: doc => pageText(doc),
       active: doc => !!(CR && CR.active && CR.active(doc)), allow: (kind, doc) => (CR && CR.allow ? CR.allow(kind, doc) : !(CR && CR.active && CR.active(doc))) },
     straight: Object.assign({}, FS, { isSafe: isSafeStraight, hardLimit }),
-    privacy: { jakoScript: s => { canon(s); return TC && TC.jakoScript ? TC.jakoScript(s) : true; }, withoutJaKo: jk }, compose, interpret, regenerate, status, renderSections: renderWithHooks, registerHooks, toHTML, consentControl, hasConsent, setConsent,
-    rng, pick, shuffle, SECTION_TITLES, SECTION_IDS, CONSENT_TEXT, DOMAIN_NAMES, lint, lintSemantic, lintZh, lintEn, nearDupPairs, lintRepeats, leadEcho, PHRASE_BUDGET, FILLER_BUDGET,
+    privacy: { jakoScript: s => { canon(s); return TC && TC.jakoScript ? TC.jakoScript(s) : true; }, withoutJaKo: jk }, compose, interpret, regenerate, status, renderSections: renderWithHooks, registerHooks, toHTML, consentControl, hasConsent, setConsent, sharedDevice,
+    clearSharedTick, rng, pick, shuffle, SECTION_TITLES, SECTION_IDS, CONSENT_TEXT, DOMAIN_NAMES, lint, lintSemantic, lintZh, lintEn, nearDupPairs, lintRepeats, leadEcho, PHRASE_BUDGET, FILLER_BUDGET,
     grammar: { roleOf, grammarIssues, tautology, polesOf, proseLabel, asNoun, RULES: GRAMMAR_RULES.map(x => x[0]) },
     en: { load: enLoad, item: (domain, it) => { enLoad(); return enItem(domain, it); }, data: () => enLoad(), TITLES: EN_TITLES, REMEDY: REMEDY_EN, REMINDER: REMINDER_EN, OPENERS: EN_OPENERS, sentences: enSentences, labelEcho: enLabelEcho, keyLines: enKeyLines },
     zh: { load: zhLoad, keys: zhKeys, item: (domain, it) => { zhLoad(); return zhItem(domain, it); }, data: () => zhLoad(), TITLES: ZH_TITLES }, MAIN_LENGTH: { min: MAIN_MIN, target: MAIN_TARGET, max: MAIN_MAX, full: FULL_MAX },

@@ -267,13 +267,8 @@
   function sunRasi(jdUT) { var s = sidereal(sunLongitude(ttFromUT(jdUT)), jdUT); return { index: Math.floor(s / RASI_BOUND), lon: s, deg: s % 30 }; }
   function lagna(jdUT, lat, lon) { var a = ascendant(jdUT, lat, lon), s = sidereal(a, jdUT); return { index: Math.floor(s / 30), lon: s, deg: s % 30, tropical: a }; }
 
-  /** เดือนจันทรคติไทย (ใช้ร่วมกันทุกหน้า: horoscope, taksa, lek7, lifegraph ผ่าน lifecal.js)
-      ปฏิทินไทยวางอธิกมาสเป็น "เดือน 8 สองหน" เสมอ (ไม่ใช่ตามเดือนอธิกของจีนหรืออินเดีย) — จับหลักด้วยวันอาสาฬหบูชา:
-        เดือน 8 (หรือ 8 หลังในปีอธิกมาส) = เดือนจันทร์ที่จันทร์เพ็ญแรกตกตั้งแต่ 00:00 ของ 5 ก.ค. (เวลาไทย) ของปีนั้นเป็นต้นไป
-        ปีอธิกมาส = ปีที่ช่วงระหว่างเดือน 8 ของปีก่อนกับปีนั้นมี 13 เดือนจันทร์ (เดือนที่เพิ่มคือ 8 แรก)
-      ตรวจกับวันวิสาขบูชา อาสาฬหบูชา ออกพรรษา และลอยกระทงที่ประกาศจริงปี 2012–2030 (tests/unit/lifecal.test.js)
-      เป็นการคำนวณทางดาราศาสตร์ อาจต่างจากปฏิทินหลวง (สุริยยาตร) ได้หนึ่งวันในบางปี แต่เลขเดือนตรงกัน
-      คืน {month 1–12, startJD (UT, จันทร์ดับต้นเดือน), leap (true = เดือน 8 หลังของปีอธิกมาส), firstEight, adhikamas} */
+  /** เดือนจันทรคติไทย (ใช้ร่วมกันทุกหน้า ผ่าน lifecal.js): เดือน 8 = เดือนจันทร์ที่จันทร์เพ็ญแรกตกตั้งแต่ 00:00 ของ 5 ก.ค. (เวลาไทย); ปีอธิกมาสมีเดือน 8 สองหน; ตรวจใน tests/unit/lifecal.test.js
+      คืน {month 1–12, startJD, leap, firstEight, adhikamas} */
   /** จันทร์เพ็ญหลังจันทร์ดับลำดับ k (Meeus บทที่ 49 เฟส 0.5 พจน์หลัก) → JD (UT) */
   function fullMoonOf(k) {
     var kk = k + 0.5, T = kk / 1236.85, T2 = T * T, E = 1 - 0.002516 * T - 0.0000074 * T2;
@@ -657,6 +652,69 @@
      the chart: the month pillar's stem element against the day master, and the month branch against the birth-year animal.
      period = LQPeriod.solarMonth(ms); computed at the period's middle, so every instant inside it gives the same facts. Month
      range only: no day item, so nothing in the caution voice is ever tied to a single day. */
+  /* period phrase table (DRAFT for the expert pack, entry 27 item 2, 2026-12-03): the reader's words for the month, meaning first.
+     rel = the month stem's element against the day master (the five relations of horoscope-kb.js relations / R.rel, same meaning);
+     branch = the month branch against the birth-year animal (R.branch, same meaning). o = the period, a = to do, n = the month in
+     plain words ({br} the month's animal, {el} its element). Read as the Chinese-element view (entry 27 item 3): no Thai-school wording */
+  var PZ = function (th, en, zh) { return { status: "draft", th: { o: th[0], a: th[1], n: th[2] }, en: { o: en[0], a: en[1], n: en[2] }, zh: { o: zh[0], a: zh[1], n: zh[2] } }; };
+  var PERIOD_KB = {
+    rel: {
+      same: PZ(["ช่วงนี้คุณมีพลังเสริมจากคนที่คิดคล้ายกัน เหมาะทำงานร่วมกับเพื่อน แบ่งปันไอเดีย และสร้างเครือข่าย", "แบ่งปันไอเดียกับคนรอบตัวแทนการเก็บไว้คนเดียว",
+          "ตามธาตุแบบจีน ช่วงนี้คือเดือน{br} ธาตุ{el} ซึ่งเป็นธาตุเดียวกับธาตุประจำตัวของคุณ"],
+        ["You get a boost from like-minded people this period: a good time to work with friends, share ideas and build your network.",
+          "Share your ideas with the people around you instead of keeping them to yourself.",
+          "In the Chinese element view, this is the month of the {br} (element: {el}), the same element as your own."],
+        ["这段时间志同道合的人能给你助力，适合和朋友合作、分享想法、扩展人脉。", "把想法和身边的人分享，不要只放在心里。",
+          "按中式五行看，这段时间是{br}月，五行属{el}，与你的本命五行相同。"]),
+      resource: PZ(["ช่วงนี้คุณมีแรงหนุนจากผู้ใหญ่และข้อมูลดี ๆ เหมาะเรียนรู้ ขอคำแนะนำ และเติมพลังให้ตัวเอง", "ก่อนตัดสินใจเรื่องเงินหรือเรื่องใหญ่ ลองถามผู้รู้ และพักผ่อนให้พอ",
+          "ตามธาตุแบบจีน ช่วงนี้คือเดือน{br} ธาตุ{el} ซึ่งหนุนธาตุประจำตัวของคุณ"],
+        ["Support from mentors and good information comes your way this period: a good time to learn, ask for advice and recharge.",
+          "Before a money decision or any big step, ask someone who knows, and get enough rest.",
+          "In the Chinese element view, this is the month of the {br} (element: {el}), which feeds your own element."],
+        ["这段时间有长辈和好信息帮你一把，适合学习、请教、给自己充电。", "做钱的决定或大事之前，先问问懂行的人，也要休息够。",
+          "按中式五行看，这段时间是{br}月，五行属{el}，正好生扶你的本命五行。"]),
+      output: PZ(["ช่วงนี้ความคิดสร้างสรรค์ของคุณไหลลื่น เหมาะนำเสนอ เขียน หรือสร้างผลงาน และฝีมือของคุณอาจเปลี่ยนเป็นรายได้ได้ดี", "ปล่อยไอเดียออกมาให้คนเห็น ไม่ต้องรอให้สมบูรณ์แบบ",
+          "ตามธาตุแบบจีน ช่วงนี้คือเดือน{br} ธาตุ{el} ซึ่งธาตุประจำตัวของคุณเป็นผู้ให้กำเนิด"],
+        ["Your creativity flows this period: a good time to present, write or make something, and your skills may turn into income.",
+          "Show your ideas to others instead of waiting for them to be perfect.",
+          "In the Chinese element view, this is the month of the {br} (element: {el}), which your own element feeds."],
+        ["这段时间你的创意源源不断，适合做简报、写作或创作作品，手艺也可能转化为收入。", "把点子拿出来给大家看，不必等到完美。",
+          "按中式五行看，这段时间是{br}月，五行属{el}，由你的本命五行所生。"]),
+      wealth: PZ(["ช่วงนี้คุณมองเห็นโอกาสชัด เหมาะจัดการงานที่ต้องตัดสินใจ และเรื่องเงินที่วางแผนไว้อย่างรอบคอบ", "ทำรายการสิ่งที่ต้องจัดการแล้วลงมือทีละข้อ",
+          "ตามธาตุแบบจีน ช่วงนี้คือเดือน{br} ธาตุ{el} ซึ่งธาตุประจำตัวของคุณคุมได้"],
+        ["You see openings clearly this period: a good time for work that needs decisions and for money matters you have planned with care.",
+          "List what needs doing and take it one item at a time.",
+          "In the Chinese element view, this is the month of the {br} (element: {el}), which your own element keeps in check."],
+        ["这段时间你看机会看得清楚，适合处理需要拍板的工作，以及事先规划好的钱财事务。", "把要处理的事列成清单，一项一项来。",
+          "按中式五行看，这段时间是{br}月，五行属{el}，是你的本命五行所克。"]),
+      power: PZ(["ช่วงนี้เป็นจังหวะฝึกวินัยของคุณ ทำงานตามแผนและใจเย็น แล้วคนรอบตัวจะเห็นความรับผิดชอบของคุณ", "ใช้จ่ายตามงบที่ตั้งไว้ และรับฟังคนอื่นให้มากขึ้น",
+          "ตามธาตุแบบจีน ช่วงนี้คือเดือน{br} ธาตุ{el} ซึ่งคุมธาตุประจำตัวของคุณ"],
+        ["This period is a time for discipline for you: work to plan and stay calm, and the people around you will see how reliable you are.",
+          "Spend within the budget you set, and listen to others a little more.",
+          "In the Chinese element view, this is the month of the {br} (element: {el}), which keeps your own element in check."],
+        ["这段时间适合你练习自律，按计划做事、沉住气，身边的人会看到你的可靠。", "按设定的预算花钱，多听听别人的意见。",
+          "按中式五行看，这段时间是{br}月，五行属{el}，会克制你的本命五行。"])
+    },
+    branch: {
+      clash: PZ(["ตามความเชื่อ เดือนนี้ชงกับปีนักษัตรของคุณ จึงควรใจเย็น ค่อย ๆ ตัดสินใจ และเผื่อเวลาให้ทุกเรื่อง", "", ""],
+        ["In folk belief this month clashes with your animal sign, so stay calm, decide step by step and leave extra time for everything.", "", ""],
+        ["按民间说法，本月与你的生肖相冲，宜沉住气、慢慢做决定，凡事多留些时间。", "", ""]),
+      harmony: PZ(["เดือนนี้ยังประสานกับปีนักษัตรของคุณ เป็นจังหวะดีสำหรับความร่วมมือและการเริ่มต้นสิ่งใหม่", "", ""],
+        ["This month also harmonizes with your animal sign, a good moment for teamwork and new beginnings.", "", ""],
+        ["本月也与你的生肖相合，是合作和开始新事情的好时机。", "", ""]),
+      trine: PZ(["เดือนนี้ยังอยู่ในกลุ่มสามประสานกับปีนักษัตรของคุณ เป้าหมายของคุณกับคนรอบตัวจึงไปทางเดียวกันได้ง่าย", "", ""],
+        ["This month also sits in the same trine as your animal sign, so your goals and those of the people around you line up more easily.", "", ""],
+        ["本月也与你的生肖同属三合，你和身边人的目标更容易一致。", "", ""])
+    }
+  };
+  /** the period entry: the element relation, then the branch line (clash / harmony / trine) inside the same overview */
+  function periodEntry(rel, branchRel) {
+    var E = PERIOD_KB.rel[rel] || PERIOD_KB.rel.same, B = PERIOD_KB.branch[branchRel], out = { status: "draft" };
+    ["th", "en", "zh"].forEach(function (l) {
+      out[l] = { o: B ? E[l].o + (l === "zh" ? "" : " ") + B[l].o : E[l].o, a: E[l].a, n: E[l].n };
+    });
+    return out;
+  }
   function periodFacts(P, period, opts) {
     opts = opts || {};
     var K = KB, R = K.R, rnd = opts.rng || detRng(["horoscope.period", P, period.id, opts.topic]);
@@ -669,6 +727,7 @@
       mo.branchRel === "clash" ? "challenge" : "");
     it.tags = tagsOf(it.meanings); if (!it.polarity) delete it.polarity;
     return { domain: "horoscope", topic: opts.topic || "overall", subject: {}, headline: "", items: [it], extras: {},
+      periodKB: { table: "horoscope", key: mo.rel + "/" + mo.branchRel, entry: periodEntry(mo.rel, mo.branchRel), vars: { br: mo.pillar.branch, el: STEM_EL[mo.pillar.stem] } },
       periodLead: [{ key: "factMonthPillar", vars: { gz: mo.pillar.gz, el: STEM_EL[mo.pillar.stem] } }] };
   }
 
@@ -699,7 +758,7 @@
     STEMS: STEMS, BRANCHES: BRANCHES, STEM_EL: STEM_EL, BRANCH_EL: BRANCH_EL, HIDDEN: HIDDEN, ELEMENTS: ELEMENTS, GEN: GEN, CTRL: CTRL,
     TAKSA_ORDER: TAKSA_ORDER, BHUMI: BHUMI, PLANET_NUM: PLANET_NUM, TERM_NAMES: TERM_NAMES, pad2: pad2,
     tenGod: tenGod, tenGods: tenGods, GOD_KEYS: GOD_KEYS, GOD_ZH: GOD_ZH, GOD_TH: GOD_TH, buildFacts: buildFacts, buildDailyFacts: buildDailyFacts,
-    cautionItems: cautionItems, CAUTION_PERIOD: CAUTION_PERIOD, periodFacts: periodFacts
+    cautionItems: cautionItems, CAUTION_PERIOD: CAUTION_PERIOD, periodFacts: periodFacts, PERIOD_KB: PERIOD_KB
   };
   if (typeof module !== "undefined" && module.exports) module.exports = HS;
   root.HSCore = HS;
@@ -1039,7 +1098,9 @@ if (typeof window !== "undefined" && typeof document !== "undefined" && document
     var host = document.createElement("div"), lang = isZh() ? "zh" : window.LQI18N && String(window.LQI18N.lang) === "en" ? "en" : "th";
     host.id = "hsPeriodHost"; pn.appendChild(host);
     var period = LP.solarMonth(Date.now());
-    LP.mount(host, { id: "hsPeriod", period: period, lang: lang, FA: FA, domain: "horoscope", topic: "overall", method: "methodHoroscope",
+    // entry 27 item 3: the Thai birth-date page reads this period with the Chinese month pillar (流月), so the block is titled as
+    // the Chinese-element view; the Thai ทักษาจร is a day method and stays in the "วันนี้" tab (docs/fortune/PERIOD-RULES-EXPERT.md)
+    LP.mount(host, { id: "hsPeriod", period: period, lang: lang, FA: FA, domain: "horoscope", topic: "overall", method: "methodHoroscope", view: "viewChinese",
       factsFn: function (rng) { return HS.periodFacts(P, period, { topic: "overall", rng: rng }); } });
   }
   /* item 177: the closed "สิ่งที่ควรระวัง" section after the detailed reading (nothing unless LENSIQ_FORTUNE_CAUTIONS is on) */
@@ -1348,6 +1409,7 @@ if (typeof window !== "undefined" && typeof document !== "undefined" && document
   function toast(msg) { var t = $("#hsToast"); t.textContent = msg; t.classList.add("show"); clearTimeout(toast.h); toast.h = setTimeout(function () { t.classList.remove("show"); }, 2200); }
 
   function reset() {
+    if (FA && FA.clearSharedTick) FA.clearSharedTick(); // kiosk / booth: an unused consent tick does not carry over to the next person (one tick = one reading)
     resultSec.hidden = true; current = null; lastPartner = null;
     $("#hsCardImg").hidden = true; if (cardUrl) { URL.revokeObjectURL(cardUrl); cardUrl = null; }
     $("#hsForm").reset(); $("#hsPartner").reset(); $("#hsCompat").innerHTML = ""; $("#hsYearHint").textContent = ""; $("#hsErr").textContent = "";
@@ -1387,7 +1449,9 @@ if (typeof window !== "undefined" && typeof document !== "undefined" && document
   }
   ["pointerdown", "keydown", "wheel", "touchstart"].forEach(function (ev) { document.addEventListener(ev, function () { if (document.body.classList.contains("hs-kiosk")) touch(); }, { passive: true }); });
   function setKiosk(on) {
+    if (FA && FA.clearSharedTick) FA.clearSharedTick(); // kiosk / booth: an unused consent tick does not carry over to the next person (one tick = one reading)
     document.body.classList.toggle("hs-kiosk", on);
+    if (FA && FA.clearSharedTick) FA.clearSharedTick(); // box shows the consent that applies in the new mode
     $("#hsKiosk").setAttribute("aria-pressed", on ? "true" : "false");
     $("#hsKioskExit").hidden = !on;
     if (on) {
@@ -1400,6 +1464,7 @@ if (typeof window !== "undefined" && typeof document !== "undefined" && document
   $("#hsKiosk").addEventListener("click", function () { setKiosk(!document.body.classList.contains("hs-kiosk")); });
   $("#hsKioskExit").addEventListener("click", function () { setKiosk(false); });
   document.addEventListener("fullscreenchange", function () { if (!document.fullscreenElement && wasFs) { wasFs = false; setKiosk(false); } });
+  if (/[?&](?:kiosk|booth)(?:[=&#]|$)/.test(String(location.search || ""))) setKiosk(true); // owner decision 2026-12-04 (inbox 63 item 5): ?booth / ?kiosk = kiosk mode, so the idle reset runs
 
   // citation list: back office / docs only (owner order 2026-11-12, tools/fortune-sources.mjs)
 

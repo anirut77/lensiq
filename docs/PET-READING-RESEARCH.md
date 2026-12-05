@@ -126,6 +126,10 @@ marked [C]. Coat descriptions paraphrased.
 | 16 | จตุบท (Jatubot) | Black with four white paws; yellow eyes | benefits the owner [C] (source adds "only for nobles": drop that clause) | Daily News (coat); postjung [C] |
 | 17 | โกญจา (Konja, ดำปลอด / ดำมงคล) | Fine smooth all-black coat, yellow-green eyes, tapered tail, lion-like gait | "should be sought and preserved", honour and wealth [B]; wealth, career, favour of superiors [B] | Thai PBS; Bangkok Biznews |
 
+In the product (owner answer 251 ข, 2026-12-03): rows 4 (เก้าแต้ม, trade) and 6 (แซมเศวต, loyal / grateful) rest only on [C]
+sources and are **hidden, awaiting source**: kept in `lensiq-pet-kb.js` (`folkHidden`, `inactive: true`), never shown;
+record for the expert: docs/fortune/PET-HIDDEN-AWAITING-SOURCE.md.
+
 Related modern breeds (Thai breed names, often grouped with the auspicious cats in media):
 - **สีสวาด / โคราช (Si-Sawat, Korat)**: silver-blue like สวาด seeds, green eyes; luck and blessing; traditionally
   given in pairs as a wedding gift for a happy marriage; used in แห่นางแมว rain ritual. [B] Bangkok Biznews;

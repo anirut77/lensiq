@@ -900,6 +900,7 @@ if (typeof window !== "undefined" && typeof document !== "undefined" && document
   var idleT = null, idleTick = null, wasFs = false;
   function busy() { return st.phase !== "setup" || !$("#ssResult").hidden || $("#trDailyCard").classList.contains("flip"); }
   function resetAll() {
+    if (FA && FA.clearSharedTick) FA.clearSharedTick(); // kiosk / booth: an unused consent tick does not carry over to the next person (one tick = one reading)
     if (modal.open) modal.close();
     resetTarot();
     $("#ssResult").hidden = true; $("#ssFall").hidden = true; $("#ssCardImg").hidden = true;
@@ -921,7 +922,9 @@ if (typeof window !== "undefined" && typeof document !== "undefined" && document
   }
   ["pointerdown", "keydown", "wheel", "touchstart"].forEach(function (ev) { document.addEventListener(ev, function () { if (document.body.classList.contains("tr-kiosk")) touch(); }, { passive: true }); });
   function setKiosk(on) {
+    if (FA && FA.clearSharedTick) FA.clearSharedTick(); // kiosk / booth: an unused consent tick does not carry over to the next person (one tick = one reading)
     document.body.classList.toggle("tr-kiosk", on);
+    if (FA && FA.clearSharedTick) FA.clearSharedTick(); // box shows the consent that applies in the new mode
     $("#trKiosk").setAttribute("aria-pressed", on ? "true" : "false");
     $("#trKioskExit").hidden = !on;
     if (on) {
@@ -934,6 +937,7 @@ if (typeof window !== "undefined" && typeof document !== "undefined" && document
   $("#trKiosk").addEventListener("click", function () { setKiosk(!document.body.classList.contains("tr-kiosk")); });
   $("#trKioskExit").addEventListener("click", function () { setKiosk(false); });
   document.addEventListener("fullscreenchange", function () { if (!document.fullscreenElement && wasFs) { wasFs = false; setKiosk(false); } });
+  if (/[?&](?:kiosk|booth)(?:[=&#]|$)/.test(String(location.search || ""))) setKiosk(true); // owner decision 2026-12-04 (inbox 63 item 5): ?booth / ?kiosk = kiosk mode, so the idle reset runs
 
   // card-image credit: not shown (public domain; owner decision 2026-11-18)
 

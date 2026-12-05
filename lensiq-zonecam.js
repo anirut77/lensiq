@@ -8,7 +8,8 @@
  * API
  *   T(key, thai, vars) -> text in the current language (LQI18N.tf; Thai default)
  *   create({key, root, classes=['person'], minScore=0.4, hz=5, anchorKind, engine, onFrame(dets, now), draw(ctx, W, H, now),
- *           demo(now) -> dets}) -> ZC
+ *           demo(now) -> dets,
+ *           onDetectFail(kind 'error'|'noframe', err), onDetectOk()}) -> ZC   (opt-in: a failed frame is NOT passed to onFrame)
  *     root = element holding <video class="zc-video"> + <canvas class="zc-ov"> (+ optional .zc-switch)
  *     ZC = {start() -> Promise, startDemo(), stop(), get running, get demo, get kind, canvas, video, camera,
  *           toNorm(ev) -> {x,y} (unmirrored, 0..1), drawPoly(ctx, poly, {color, label, fill}), drawBoxes(ctx, dets)}
@@ -202,7 +203,10 @@
         const f = LQDetect.fake(o.key, now);
         return (f || []).map(d => ({ ...d, label: d.label || "person" }));
       }
-      if (!model || !video.videoWidth) return [];
+      if (!model || !video.videoWidth) {
+        if (o.onDetectFail) throw Object.assign(new Error("no camera frame"), { lqNoFrame: true }); // opt-in: the page warns instead of counting zero
+        return [];
+      }
       const r = await LQDetect.detectPeople(model, video, { classes: o._cls, minScore: o.minScore, detW: 416, max: 40, split: "auto" });
       return r.map(d => ({ ...d, label: Z().labelOf(d, kind) }));
     }
@@ -263,11 +267,16 @@
           const dets = raw.map(d => ({ x: d.x, y: d.y, w: d.w, h: d.h, score: d.score, label: d.label, id: byDet.get(d) || 0 }));
           ctx.clearRect(0, 0, canvas.width, canvas.height);
           if (demo) drawDemoBg(ctx, dets);
+          if (o.onDetectOk) o.onDetectOk();
           if (o.onFrame) o.onFrame(dets, Date.now());
           if (o.draw) o.draw(ctx, canvas.width, canvas.height, t0);
           drawBoxes(ctx, dets);
           if (editorRef && editorRef.active) editorRef.paint(ctx);
-        } catch (e) { console.error(e); engine(T("zc.err.frame", "ประมวลผลภาพไม่สำเร็จ: {m}", { m: e && e.message || e }), "err"); }
+        } catch (e) {
+          // opt-in (o.onDetectFail): the page owns the warning and no frame (no zero count) is passed to onFrame
+          if (o.onDetectFail) o.onDetectFail(e && e.lqNoFrame ? "noframe" : "error", e);
+          if (!(e && e.lqNoFrame && o.onDetectFail)) { console.error(e); engine(T("zc.err.frame", "ประมวลผลภาพไม่สำเร็จ: {m}", { m: e && e.message || e }), "err"); }
+        }
         finally { busy = false; }
       } else if (!running) return;
       else if (editorRef && editorRef.active) { // camera paused: keep the drawing visible
@@ -421,6 +430,8 @@
     const zc = create({
       key: cfg.key, root: $("cam"), classes: cfg.classes || ["person"], anchorKind: cfg.anchorKind || "foot", hz: cfg.hz || 5,
       minScore: cfg.minScore || 0.4, engine: $("engine"),
+      onDetectFail: cfg.onDetectFail ? (k, e) => { cfg.onDetectFail(k, e, P); renderSoon(); } : undefined,
+      onDetectOk: cfg.onDetectOk ? () => cfg.onDetectOk(P) : undefined,
       onFrame: (dets, now) => {
         if (P.day.date !== dayKey()) { P.saveDay(true); P.day = Object.assign(cfg.newDay(), { date: dayKey() }); }
         // demo mode runs a faster clock (cfg.demoSpeed) so seat / leave timers are visible within seconds

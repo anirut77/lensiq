@@ -1,11 +1,5 @@
 /* fortune-kit.js — ตัวช่วยร่วมของหน้าดูดวงชุดใหม่ (อี้จิง · 12 นักษัตร · ราศีตะวันตก · ทำนายฝัน)
- *
- * ส่วนบน (pure, ทดสอบใน Node ได้): สุ่มด้วย crypto, seed ตามวันที่, สถิติแบบไม่ระบุตัวตน, ชื่อศาสตร์ในคำทำนาย
- * ส่วนล่าง (เบราว์เซอร์): กล่องคำทำนาย (fortune-ai.js + ช่องยินยอม AI), การ์ดแชร์ 1080×1350, โหมดบูธ, แผงสถิติ, toast
- *
- * ชื่อศาสตร์: fortune-ai.js / server.py รับ domain ได้เฉพาะชุดเดิม จึงส่ง domain สำรองที่ใกล้เคียง (FALLBACK)
- * แล้วแทนชื่อศาสตร์ในข้อความที่เรียบเรียงแล้วด้วยชื่อจริง (relabel) — ถ้าภายหลัง fortune-ai.js ส่งออก DOMAIN_NAMES
- * ที่มี domain ใหม่ ระบบจะใช้ domain จริงทันที
+ * ส่วนบน: ฟังก์ชันล้วน (ทดสอบใน Node) · ส่วนล่าง: UI ในเบราว์เซอร์ · ชื่อศาสตร์: domain สำรอง (FALLBACK) แล้ว relabel เป็นชื่อจริง
  * ตามความเชื่อ (โปรดใช้วิจารณญาณ) ไม่ใช่การพยากรณ์ทางวิทยาศาสตร์ */
 (function (root) {
   "use strict";
@@ -290,12 +284,16 @@
     finally { btn.disabled = false; }
   };
 
+  /* one consent tick = one reading: an unused tick does not carry over to the next person (entry 54; no-op on a personal device) */
+  K.dropTick = function () { var FA = root.FortuneAI; if (FA && FA.clearSharedTick) FA.clearSharedTick(); };
+
   /* ---------- โหมดบูธ ---------- */
   /** o: { toggle, exit, idle (element ids), busy(), reset(), idleMs } */
   K.kiosk = function (o) {
     var idleT = null, idleTick = null, wasFs = false, ms = o.idleMs || 60000;
     var tg = document.getElementById(o.toggle), ex = document.getElementById(o.exit), idle = document.getElementById(o.idle);
     var on = function () { return document.body.classList.contains("fk-kiosk"); };
+    var dropTick = K.dropTick;
     function touch() {
       clearTimeout(idleT); clearInterval(idleTick); idle.hidden = true;
       if (!on() || !o.busy()) return;
@@ -304,11 +302,13 @@
         var left = Math.ceil((until - Date.now()) / 1000);
         if (left <= 15) { idle.hidden = false; idle.textContent = T("fk.idle", "กลับหน้าเริ่มต้นใน {n} วินาที — แตะเพื่ออยู่ต่อ", { n: left }); }
       }, 1000);
-      idleT = setTimeout(function () { clearInterval(idleTick); idle.hidden = true; o.reset(); window.scrollTo(0, 0); }, ms);
+      idleT = setTimeout(function () { clearInterval(idleTick); idle.hidden = true; dropTick(); o.reset(); window.scrollTo(0, 0); }, ms);
     }
     ["pointerdown", "keydown", "wheel", "touchstart"].forEach(function (ev) { document.addEventListener(ev, function () { if (on()) touch(); }, { passive: true }); });
     function set(v) {
+      dropTick();
       document.body.classList.toggle("fk-kiosk", v);
+      dropTick();
       tg.setAttribute("aria-pressed", v ? "true" : "false"); ex.hidden = !v;
       if (v) {
         var de = document.documentElement;
@@ -320,7 +320,7 @@
     tg.addEventListener("click", function () { set(!on()); });
     ex.addEventListener("click", function () { set(false); });
     document.addEventListener("fullscreenchange", function () { if (!document.fullscreenElement && wasFs) { wasFs = false; set(false); } });
-    if (/[?&]kiosk\b/.test(location.search)) set(true);
+    if (/[?&](?:kiosk|booth)(?:[=&#]|$)/.test(location.search)) set(true); // owner decision 2026-12-04: ?booth / ?kiosk = kiosk mode, so the idle reset runs
     return { touch: touch, set: set };
   };
 

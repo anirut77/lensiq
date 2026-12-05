@@ -1,7 +1,8 @@
 "use strict";
 // tests/unit/fortune-period-2.test.js — FIXED TEST SET "fortune-period" part 2 (owner inbox 2026-11-21 entries 19, 26; coordinator
 // 2026-11-24), written and locked (~/LENSIQ-field/evals/fortune-period/p2/, evals-locks/fortune-period.sha256) BEFORE these pages
-// were built. Never edit to make it pass; fix the product. Same rules as tests/unit/fortune-period.test.js, for:
+// were built. Never edit to make it pass; fix the product. relock1 (2026-12-03): test (iv) phrases inverted for constantNoBase
+// (machinery line removed, entry 27 item 1; ~/LENSIQ-field/evals/fortune-period/relock1/NOTE.txt); everything else unchanged. Same rules as tests/unit/fortune-period.test.js, for:
 //   zodiac     base = the birth animal + the reading of the year the reader picked; period = 流月: the branch of the Chinese solar
 //              month against the birth animal (solar month from LQPeriod.solarMonth, which now carries .branch)
 //   astro      base = the natal chart; period = the Sun's tropical sign (LQPeriod.signPeriod, 30 degrees from 0 Aries) as a solar
@@ -160,7 +161,9 @@ test("(iii) crisis rules: a crisis signal in the facts gives a calm zodiac / ast
 // ---------------------------------------------------------------- (iv) languages + note 3 ----------------------------------------------
 test("(iv) phrases: the new frame phrases are complete in TH/EN/ZH with a status, drafts in the expert pack; the draw line exists", () => {
   const pack = read("docs/fortune/PERIOD-RULES-EXPERT.md");
-  for (const k of ["noMethodDraw", "constantNoBase", "methodZodiac", "methodAstro", "methodLucky", "factMonthBranch", "factSunSign"]) {
+  // relock1 (entry 27 item 1): INVERSION, the luckycolor "no base reading, this changes with the day" machinery line is gone
+  assert.ok(!LP.PHRASES.constantNoBase, "constantNoBase must be gone (machinery line, entry 27 item 1)");
+  for (const k of ["noMethodDraw", "methodZodiac", "methodAstro", "methodLucky", "factMonthBranch", "factSunSign"]) {
     const e = LP.PHRASES[k]; assert.ok(e, k);
     assert.ok(THAI.test(e.th) && e.en && !THAI.test(e.en) && !CJK.test(e.en) && CJK.test(e.zh) && !THAI.test(e.zh), k + " TH/EN/ZH");
     if (e.status === "draft") assert.ok(pack.includes("`" + k + "`"), k + " in the expert pack");

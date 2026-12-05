@@ -81,6 +81,24 @@ export default async function ({ base, launch, check, fakeCams }) {
       await page.close();
     });
 
+    await check("count failure: detector throws -> warning, tile shows a dash (never 0), no zero frames recorded; recovers", async () => {
+      const page = await openSeeded(browser, base, fakeCams, "crowd.html", "lqcr", { zones: [ZONE], settings: { siteName: "Hall", sound: false } });
+      await startFake(page, () => {
+        window.__LQ_FAIL = false;
+        window.__LQ_FAKE_DET = key => { if (key !== "crowd") return []; if (window.__LQ_FAIL) throw new Error("detector down"); return [{ x: 0.04, y: 0.5, w: 0.06, h: 0.3, score: 0.9 }]; };
+      });
+      await page.evaluate(() => { window.__LQ_FAIL = true; });
+      await page.waitFor(`(() => { const e = document.getElementById("crFail"); return e && !e.hidden && e.textContent.length > 20; })()`, 8000);
+      const snap = () => page.evaluate(() => ({ role: document.getElementById("crFail").getAttribute("role"), now: document.querySelector("#tiles .tile .v").textContent,
+        hourly: __LQZ.day.hourly.occMs.reduce((s, v) => s + v, 0) }));
+      const r1 = await snap(); await sleep(1500); const r2 = await snap();
+      assert(r1.role === "alert" && r1.now.trim() === "\u2014", JSON.stringify(r1));
+      assert(r2.hourly === r1.hourly, "failed frames must not be recorded: " + JSON.stringify([r1, r2]));
+      await page.evaluate(() => { window.__LQ_FAIL = false; });
+      await page.waitFor(`document.getElementById("crFail").hidden`, 8000);
+      await page.close();
+    });
+
     await check("demo mode: no camera, walkway + window zones and door line, funnel fills, phone widths", async () => {
       const page = await openSeeded(browser, base, fakeCams, "crowd.html", "lqcr");
       // the real record before the demo (a reload during seeding may have re-saved an earlier page's day)

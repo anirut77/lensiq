@@ -1,14 +1,11 @@
 /* lensiq-report.js — "แจ้งปัญหาคำทำนายนี้" / "Report a problem with this reading" on every fortune result.
  *
  * Loaded by nav.js on the fortune pages (no extra <script> tag). Works with no backend:
- *   - it wraps FortuneAI.renderSections(container, result, opts) from the outside (same arguments, same return value,
- *     the reading is never changed) and puts a small "report" button right AFTER the reading container, so the button
- *     sits outside the reading's lang="th"/"zh-Hans" block and survives re-renders without duplicating;
- *   - the button opens a <dialog>: problem type, optional note, "attach the reading text" (on by default) and an
- *     editable preview, so the visitor sees and can redact exactly what would be sent;
- *   - three ways out, none automatic: open the visitor's own e-mail app (mailto:, recipient = window.LENSIQ_REPORT_EMAIL
- *     when the owner sets it, otherwise blank), copy to the clipboard, or save on this device (localStorage
- *     "lq-report-log", newest 20, for booth operators who collect reports at the end of the day).
+ *   - it wraps FortuneAI.renderSections(container, result, opts) from the outside (same arguments and return value, the reading is
+ *     never changed) and puts a small "report" button right AFTER the reading container (outside its lang block, no duplicates);
+ *   - the button opens a <dialog>: problem type, optional note, "attach the reading text" (editable preview: the visitor can redact it);
+ *   - three ways out, none automatic: the visitor's own e-mail app (mailto:, recipient = window.LENSIQ_REPORT_EMAIL when set), copy to the
+ *     clipboard, or save on this device (localStorage "lq-report-log", newest 20, for booth operators).
  * Nothing is sent over the network by this file. The report format ("LENSIQ reading report v1") is what
  * tools/fortune-review-ingest.mjs --reports reads, so collected reports join the native-speaker review.
  *
@@ -243,7 +240,9 @@
     // no AI consent on this device = local (the AI writer cannot run without it); otherwise unknown, never a guess
     var prev = lastRes.get(c), FA = W.FortuneAI;
     res.source = prev && !prev.__fromDom && prev.source && onScreen(c, prev) ? prev.source
-      : c.querySelector(".fa-ai-badge") ? "ai" : FA && typeof FA.hasConsent === "function" && !FA.hasConsent() ? "local" : "unknown";
+      : c.querySelector(".fa-ai-badge") ? "ai"
+      : FA && typeof FA.sharedDevice === "function" && FA.sharedDevice() ? "unknown" // shared device: the one-reading tick is already used up, so "no consent" proves nothing (entry 54)
+      : FA && typeof FA.hasConsent === "function" && !FA.hasConsent() ? "local" : "unknown";
     var sm = c.querySelector(":scope > .fa-summary");
     if (sm) res.summary = { title: txt(sm.querySelector("h3")), lines: Array.prototype.map.call(sm.querySelectorAll("li"), function (/** @type {Element} */ li) {
       var b = li.querySelector("b"), k = txt(b); return { k: k, t: txt(li).slice(k.length).trim() }; }) };

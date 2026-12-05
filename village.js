@@ -253,7 +253,8 @@
   $("#vgCsv").addEventListener("click", () => {
     const h = $("#vgLogHouse").value;
     kit.csv(h ? "village-log-" + h.replace(/[^\w-]+/g, "_") + ".csv" : "village-log.csv", evs().filter(e => !h || e.house === h), [{ k: "at", label: "time", v: r => new Date(r.at).toISOString() }, { k: "dir" }, { k: "key", label: "plate", v: r => LP.format(r.key) },
-      { k: "province", v: r => LP.provinceName(r.province, "en") }, { k: "house" }, { k: "status" }, { k: "pass" }, { k: "opened" }, { k: "how" }, { k: "relay" }, { k: "auto" }, { k: "conf" }, { k: "edited" }, { k: "gate" }, { k: "by" }]);
+      { k: "province", v: r => kit.provName(r.province) }, { k: "house" }, { k: "status" },
+      { k: "pass" }, { k: "opened" }, { k: "how" }, { k: "relay" }, { k: "auto" }, { k: "conf" }, { k: "edited" }, { k: "gate" }, { k: "by" }]);
   });
   kit.mountAudit($("#vgAudit"));
 
