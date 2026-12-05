@@ -13,3 +13,21 @@ f4dca981dc3c8c1a0f7e044033626ff04f66b20964f49ef3dcd1926308aa4a37  tests/unit/for
 b095c5f07709303808480569ad66f8c41b9f78b37729fcb3d8ae481c9cb08038  relock2/NOTE.txt
 13fd3762d0be39319e72198ff7305038b04dac03c442711bea584bfc6feb0260  tests/unit/fortune-reword-note.test.js  # repo file (same commit as lock 2026-11-23T12:03:08Z; field: ~/LENSIQ-field/evals/reword-note/relock2/fortune-reword-note.test.js)
 # field only relock2/NOTE.txt (lock 2026-11-23T12:03:08Z: no repo file uses it)
+# RELOCK 3 2026-12-06 (owner inbox 78 Team 3 a, date-dependent tests, Q5 standard; branch date-tests-1206), locked BEFORE the proof runs:
+# fortune-reword-note.e2e.mjs runs on a fixed page clock FIXED_NOW 2026-12-15T03:00Z (LQ_FAKE_DATE moves it for evidence only); STRICTER:
+# every one of 4 presses must re-word (was: at least one). Field note: relock3/NOTE.txt; 12-month harness relock3/sweep.mjs + sweep-loop.sh.
+# locked 2026-12-05T16:36:08Z (tools/eval-guard.mjs lock, 4 files)
+6e18396d61684e75da3e5a88c99d355ffd25675db5a5160f13652f1a1f0dc1a7  relock3/fortune-reword-note.e2e.mjs
+e8fda972613d2d053566006fac1e26296afa996a459c86ab80f8561f747e6bbc  relock3/NOTE.txt
+8335218d581a7f27dcf4b430c1ebee5efc4d4696379cc8e8295ca3c60ad7779b  relock3/sweep.mjs
+b691519aedca429087ced4e0ebb150cc156735a3766165c238f00f983d5d0178  relock3/sweep-loop.sh
+6e18396d61684e75da3e5a88c99d355ffd25675db5a5160f13652f1a1f0dc1a7  tests/e2e/fortune-reword-note.e2e.mjs  # repo file (same commit as lock 2026-12-05T16:36:08Z; field: ~/LENSIQ-field/evals/reword-note/relock3/fortune-reword-note.e2e.mjs)
+# field only relock3/NOTE.txt (lock 2026-12-05T16:36:08Z: no repo file uses it)
+# field only relock3/sweep.mjs (lock 2026-12-05T16:36:08Z: no repo file uses it)
+# field only relock3/sweep-loop.sh (lock 2026-12-05T16:36:08Z: no repo file uses it)
+# relock3 harness v2 (sweep2.mjs / sweep2-loop.sh): holds the load-guard slot BEFORE the per-file time limit starts; v1 counted queue time (void run noted in relock3/RESULTS-after.log). Test files unchanged.
+# locked 2026-12-05T16:52:21Z (tools/eval-guard.mjs lock, 2 files)
+312f46d3b1cd8dd1678387de055c8b17fe9d9df57cfb2a1ff5ce033e3990de28  relock3/sweep2.mjs
+1a19a3375da24ba62169cfbf61aa3a854556c6b62eb0058397027a17d15da20f  relock3/sweep2-loop.sh
+# field only relock3/sweep2.mjs (lock 2026-12-05T16:52:21Z: no repo file uses it)
+# field only relock3/sweep2-loop.sh (lock 2026-12-05T16:52:21Z: no repo file uses it)

@@ -10,6 +10,12 @@
 // approved disclaimer, content in TH / EN / ZH (bazi: Chinese rules, the 大运 period; astro: w.saturn.return with the modern-practice
 // label, the "about age" period, no "overall" part), no day word, closed again on a new reading; crisis words or the calm flag =
 // no section; T12 one caution request before the tap, <= 30 KB after; 44 px buttons; no link; T11 line wrap 360 / 393 / 430 px.
+// RELOCK 14 2026-12-06 (date-dependent tests, owner inbox entry 78 Team 3 a; lock-records/DATE-DEPENDENT-TESTS-2026-12-03-TH.md), locked BEFORE
+// the proof runs; field note ~/LENSIQ-field/evals/fortune-caution/relock14/NOTE.txt. relock11 ran on the real clock: the astro births were
+// "29.5 / 36 years before today" (Node clock) and every page judged its period, wording and line wrap on its own clock, so the input and the
+// text checked changed every day. Now every page runs on a fixed page clock FIXED_NOW (new Date() / Date.now() shifted; it still ticks) and
+// the astro births are computed from the same FIXED_NOW; LQ_FAKE_DATE=<ISO> moves it (evidence runs only: the 15th of 12 months). Every
+// check and threshold is unchanged; ADDED: each preview check first asserts the page clock is at FIXED_NOW.
 import { statSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -20,6 +26,12 @@ const here = dirname(fileURLToPath(import.meta.url));
 const repo = resolve(here, "..", "..");
 const S = JSON.stringify;
 const sleep = ms => new Promise(r => setTimeout(r, ms));
+const FIXED_NOW = Date.parse(process.env.LQ_FAKE_DATE || "2026-12-15T03:00:00Z");
+if (!isFinite(FIXED_NOW)) throw new Error("LQ_FAKE_DATE is not a date: " + process.env.LQ_FAKE_DATE);
+const CLOCK = `(() => { const R = Date, off = ${FIXED_NOW} - R.now();
+  class D extends R { constructor(...a) { if (a.length) super(...a); else super(R.now() + off); } static now() { return R.now() + off; } }
+  window.Date = D; })();`;
+const AT_CLOCK = `new Date().getTime() >= ${FIXED_NOW} && new Date().getTime() - ${FIXED_NOW} < 600000`;
 const LANGS = ["th", "en", "zh"];
 const DISCLAIMER = {
   th: "คำทำนายในส่วนนี้เป็นการคาดการณ์ของระบบตามหลักความเชื่อของศาสตร์นี้ ไม่ได้ชี้ขาดว่าสิ่งใดถูกหรือผิด จริงหรือไม่จริง โปรดใช้วิจารณญาณของคุณเองในการตัดสินใจ",
@@ -33,7 +45,7 @@ const DATA = /fortune-caution-(?:core|pack|rules|filter)/;
 const isCaution = u => /\/fortune-caution[^/]*\.js/.test(u);
 const DAYWORD = /วันนี้|พรุ่งนี้|\btoday\b|\btomorrow\b|今天|明天/i;
 /** a birth date `years` before today (Buddhist-era year for the form) */
-const birthAgo = years => { const t = new Date(Date.now() - years * 365.2425 * 864e5); return { d: t.getDate(), m: t.getMonth() + 1, be: t.getFullYear() + 543 }; };
+const birthAgo = years => { const t = new Date(FIXED_NOW - years * 365.2425 * 864e5); return { d: t.getDate(), m: t.getMonth() + 1, be: t.getFullYear() + 543 }; };
 const PAGES = {
   bazi: { host: "lcCaution", wrap: "lcReadWrap", body: "lcRd-body",
     fill: b => `(() => { document.getElementById("lcDay").value = ${S(String(b.d))}; document.getElementById("lcMonth").value = ${S(String(b.m))};
@@ -58,7 +70,7 @@ const STATE = p => `(() => {
 const click = (pg, sel) => pg.evaluate(`(() => { const e = document.querySelector(${S(sel)}); if (!e) return false; e.click(); return true; })()`);
 
 async function reading(browser, base, p, birth, { lang = "th", init = [] } = {}) {
-  const pg = await browser.newPage(null, { initScripts: [LANG(lang)].concat(init), isolated: true });
+  const pg = await browser.newPage(null, { initScripts: [CLOCK, LANG(lang)].concat(init), isolated: true });
   await pg.send("Emulation.setDeviceMetricsOverride", { width: 393, height: 800, deviceScaleFactor: 2, mobile: true });
   await pg.goto(`${base}/${p}.html`); await sleep(500);
   await pg.evaluate(PAGES[p].fill(birth));
@@ -93,6 +105,7 @@ export default async function ({ base, launch, check }) {
           const pg = await reading(browser, base, p, birth, { lang, init: [ON, CN] });
           try {
             await pg.waitFor(ready(p), 15000); await pg.waitFor("!!document.querySelector('.lq-caution-sec')", 5000);
+            assert(await pg.evaluate(AT_CLOCK), lang + ": page clock not at FIXED_NOW");
             let s = await pg.evaluate(STATE(p));
             assert(s.n === 1 && s.host && s.afterReading && s.open && !s.body && s.rules.length === 0, lang + ": one closed section after the reading " + S(s).slice(0, 200));
             const before = [...new Set(pg.requests.map(q => q.url).filter(isCaution).map(u => new URL(u).pathname))];

@@ -174,3 +174,27 @@ a3db73fce090573f9204768a86366386a62feee666bdc7087bd148c7611e2335  relock13/fortu
 a3db73fce090573f9204768a86366386a62feee666bdc7087bd148c7611e2335  tests/unit/fortune-caution-pages.test.js  # repo file (same commit as lock 2026-11-23T08:10:03Z; field: ~/LENSIQ-field/evals/fortune-caution/relock13/fortune-caution-pages.test.js)
 57df251327425f4a8d0f5cba88920096380a318ea8e3e3b6adcaee149a8896f2  tests/unit/fixtures/fortune-caution-horoscope-snapshot.json  # repo file (same commit as lock 2026-11-23T08:10:03Z; field: ~/LENSIQ-field/evals/fortune-caution/relock13/fortune-caution-horoscope-snapshot.json)
 # field only relock13/NOTE.txt (lock 2026-11-23T08:10:03Z: no repo file uses it)
+# RELOCK 14 2026-12-06 (owner inbox 78 Team 3 a, date-dependent tests, Q5 standard; branch date-tests-1206), locked BEFORE the proof runs: gaps +
+# bazi-astro run on a fixed page clock FIXED_NOW 2026-12-15T03:00Z (LQ_FAKE_DATE moves it for evidence only), astro births from the same now;
+# gaps STRICTER (added control: the section does show at that clock without calm / crisis / drafts-off); bazi-astro equal + clock check.
+# Field note: relock14/NOTE.txt (old -> new, proof plan); 12-month harness relock14/sweep.mjs + sweep-loop.sh.
+# locked 2026-12-05T16:36:07Z (tools/eval-guard.mjs lock, 5 files)
+9fae7911eae4e1e82f851ee7551d1d6bcd9637e95cb1987116624bc061782125  relock14/fortune-caution-gaps.e2e.mjs
+6bc37dd823976139c4c37359e531fca27174aa4cac2dde8cec6e41f974d57a1f  relock14/fortune-caution-bazi-astro.e2e.mjs
+e84cd93bafc8e449d203b0840538a92e6f22a0c4d0d3dfa537f5c1ed3b58eaab  relock14/NOTE.txt
+8335218d581a7f27dcf4b430c1ebee5efc4d4696379cc8e8295ca3c60ad7779b  relock14/sweep.mjs
+b691519aedca429087ced4e0ebb150cc156735a3766165c238f00f983d5d0178  relock14/sweep-loop.sh
+9fae7911eae4e1e82f851ee7551d1d6bcd9637e95cb1987116624bc061782125  tests/e2e/fortune-caution-gaps.e2e.mjs  # repo file (same commit as lock 2026-12-05T16:36:07Z; field: ~/LENSIQ-field/evals/fortune-caution/relock14/fortune-caution-gaps.e2e.mjs)
+6bc37dd823976139c4c37359e531fca27174aa4cac2dde8cec6e41f974d57a1f  tests/e2e/fortune-caution-bazi-astro.e2e.mjs  # repo file (same commit as lock 2026-12-05T16:36:07Z; field: ~/LENSIQ-field/evals/fortune-caution/relock14/fortune-caution-bazi-astro.e2e.mjs)
+# field only relock14/NOTE.txt (lock 2026-12-05T16:36:07Z: no repo file uses it)
+# field only relock14/sweep.mjs (lock 2026-12-05T16:36:07Z: no repo file uses it)
+# field only relock14/sweep-loop.sh (lock 2026-12-05T16:36:07Z: no repo file uses it)
+# relock14 harness v2 (sweep2.mjs / sweep2-loop.sh): holds the load-guard slot BEFORE the per-file time limit starts; v1 counted queue time (void run noted in relock14/RESULTS-after.log). Test files unchanged.
+# locked 2026-12-05T16:52:21Z (tools/eval-guard.mjs lock, 2 files)
+312f46d3b1cd8dd1678387de055c8b17fe9d9df57cfb2a1ff5ce033e3990de28  relock14/sweep2.mjs
+1a19a3375da24ba62169cfbf61aa3a854556c6b62eb0058397027a17d15da20f  relock14/sweep2-loop.sh
+# field only relock14/sweep2.mjs (lock 2026-12-05T16:52:21Z: no repo file uses it)
+# field only relock14/sweep2-loop.sh (lock 2026-12-05T16:52:21Z: no repo file uses it)
+# locked 2026-12-05T19:11:06Z (tools/eval-guard.mjs lock, 1 file)
+e4da3ab3b9d4fd9eb53ee8e0c677b2c713e28af69bbc2295df3f2b4039b51215  relock14/NOTE-mutants.txt
+# field only relock14/NOTE-mutants.txt (lock 2026-12-05T19:11:06Z: no repo file uses it)
