@@ -33,6 +33,7 @@
   "attendance.e2e.mjs": 28,
   "bays.e2e.mjs": 17,
   "booth-multicam.e2e.mjs": 10,
+  "booth-idle-1206.e2e.mjs": 200,
   "booth.e2e.mjs": 36,
   "buttons-busy.e2e.mjs": 98,
   "buttons-chrome-1.e2e.mjs": 87,
