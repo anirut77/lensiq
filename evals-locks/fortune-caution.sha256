@@ -195,3 +195,6 @@ b691519aedca429087ced4e0ebb150cc156735a3766165c238f00f983d5d0178  relock14/sweep
 1a19a3375da24ba62169cfbf61aa3a854556c6b62eb0058397027a17d15da20f  relock14/sweep2-loop.sh
 # field only relock14/sweep2.mjs (lock 2026-12-05T16:52:21Z: no repo file uses it)
 # field only relock14/sweep2-loop.sh (lock 2026-12-05T16:52:21Z: no repo file uses it)
+# locked 2026-12-05T19:11:06Z (tools/eval-guard.mjs lock, 1 file)
+e4da3ab3b9d4fd9eb53ee8e0c677b2c713e28af69bbc2295df3f2b4039b51215  relock14/NOTE-mutants.txt
+# field only relock14/NOTE-mutants.txt (lock 2026-12-05T19:11:06Z: no repo file uses it)
