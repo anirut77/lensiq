@@ -316,8 +316,11 @@ pin-4, pin-5 and pin-6 files untouched. Real field: still 15 cleared, 0 remain; 
 unmarked line for its path (examlab-90 lines 20, 21, 17; faceread-90 lines 18, 41, 38; fortune-90 line 17; pii-guard
 line 5; seller-settings lines 21, 15).
 
-Residuals (Fable re-review of pin-7, 2026-12-03). Each needs a hand edit of a committed lock file, visible in `git diff`
-and review; `lock` itself never writes such a line (N1 changed in place refuses the overwritten bytes):
+Residuals (Fable re-review of pin-7, 2026-12-03). Each needs only lines ADDED to a lock file (no edit of an existing
+line), and not every one is a hand edit: F3 needs one honest-looking late-entry line, after which nothing is edited, and
+the old pre-pin-4 copies of `tools/eval-guard.mjs` in other worktrees (and `eval-locks-import`) can write the F4 line or
+an in-place re-lock themselves, since they never ran the N1 check. The current `lock` never writes such a line. Closed by
+pin-8 and the CI check below:
 
 - Hand-appended later line with the overwritten bytes plus the old bytes in `restored-*/`: excused. For a plain field
   path the line must go into BOTH `evals-locks/<phase>.sha256` and the field `locked.sha256` (the listing check). For a
@@ -331,10 +334,93 @@ and review; `lock` itself never writes such a line (N1 changed in place refuses 
 - F4 marked self-reference placed last: a hand-written `# repo file` line for the path whose `field:` names the path
   itself, appended as the last line.
 
-Recorded follow-up, pin-8 (not done here): count as "latest" only a line that pin-4 itself disk-checks (unmarked, no
-`field:` reference, no late entry, not a pre-`LEDGER_FROM` repo listing), and reject hash lines that carry `field:`
-without the exact `# repo file` marker. pin-8 also refreshes the header of `tools/eval-guard.mjs` (the `repo --field`
-lines still describe the pin-6 rule: "locked for that path on a LATER line of the same lock file").
+Recorded follow-up, pin-8: done, see the next section.
+
+### pin-8 and the CI check: only verified lines excuse; lock files change by clean appends only (2026-12-03)
+
+`tools/eval-guard.mjs` (pin-8, branch `eval-guard-pin8`):
+
+- The "latest" line that may excuse a differing field line (pin-7) counts only if `repo --field` itself verifies that
+  line as a lock of its own path: unmarked, no `field:` reference, not a late entry, stamped at or after `LEDGER_FROM`
+  (so no pre-`LEDGER_FROM` repo listing), and its hash listed for the path in the field `locked.sha256`. This closes F1
+  (variant markers), F2 (a line added to the repo lock only is not listed in the field record) and F3 (legacy lines).
+- `repo` (with or without `--field`) reports a hash line that carries `field:` without the exact `# repo file` marker.
+- A `field:` reference must name an UNMARKED hash line of `evals-locks/<phase>.sha256`; a `# repo file` line cannot be
+  its own field copy (F4). No line on main was affected.
+- The header comment of `tools/eval-guard.mjs` describes the pin-8 rule. `lock` is unchanged.
+
+Test locked first: `tests/unit/eval-guard-restored-eligible.test.js` (8 tests; 3 pass / 5 fail on pin-7, 8 / 8 after;
+the pin-4..7 tests all still pass). Real field: still 15 cleared, 0 remain (each of the 15 excusing lines is verified:
+examlab-90 lines 20, 21, 17; faceread-90 lines 18, 41, 38; fortune-90 line 17; pii-guard line 5; seller-settings lines
+21, 15).
+
+CI (`tools/eval-locks-diff-check.mjs`, a step of the `pii` job, which has the full history): compares
+`evals-locks/*.sha256` of the merge base with main (workflow_dispatch, pull request; on main itself the parent commit)
+or of the pushed range with HEAD, and fails when
+
+1. an existing line is edited or removed (byte for byte, comments included) or a lock file is deleted;
+2. an added unmarked hash line names a path whose previous latest unmarked hash in that lock file differs (N1 enforced
+   in CI, for stale-branch tools and `eval-locks-import`). A `# repo file` line never changes a path's latest unmarked
+   hash. History is not re-judged, but only in a lock file ABSENT from the base (pin-9): there, lines under a
+   `# locked <UTC>` header stamped before 2026-11-20 (the relockN/ rule, decision 153 ก) are accepted, because re-applied
+   branches carry old blocks (fortune-print's `print-report.sha256` and `fortune-share-print.sha256` are new on that
+   branch and hold the in-place re-locks of 2026-11-16/17). In a lock file of the base every added line is judged,
+   whatever its header says (pin-8 also accepted a back-dated header appended to an existing file: Fable blocker on
+   eef69aed), and since pin-10 it is parsed as the guard parses it (at d9adad29 a final added line ending CR LF was
+   not read as a hash line, so checks 2-4 skipped it: Fable blocker on d9adad29);
+3. an added hash line carries `field:` without the exact `# repo file` marker;
+4. an added `# repo file` line whose `field:` names its own path (same phase) with a hash that is not that path's
+   latest unmarked hash;
+5. (pin-10) an added line holds CR, a tab, another control character (NUL, VT, FF, ESC, ...), DEL, a byte-order mark or
+   a Unicode line separator (U+0085, U+2028, U+2029): lock files are plain LF text, and the check fails closed wherever
+   the guard could read a line differently. No lock file on main or on `origin/fortune-print` holds one.
+
+Checked clean on 2026-12-03: main (parent commit), main since 21c6bb0a and since the pin-4 lock (the pin-4..7 chain),
+and `origin/fortune-print` against its merge base (its relock4 lines included). Test locked first:
+`tests/unit/eval-locks-diff-check.test.js` (9 tests). Locked 2026-12-03T08:48:26Z as
+`~/LENSIQ-field/evals/eval-guard/pin-8/` (`eval-guard.mjs` 4376962d, `eval-guard-restored-eligible.test.js` 0976dd5b,
+`eval-locks-diff-check.mjs` 87048d22, `eval-locks-diff-check.test.js` 9060be31); pin-4..7 files untouched.
+
+pin-9 (2026-12-03, Fable ruling on eef69aed): the history exception above was limited to lock files absent from the base
+(it also applied to existing files at eef69aed, so CI check 2 could be bypassed there); lock file names are read with
+`git ls-tree -z`. Test locked first: `tests/unit/eval-locks-diff-check-history.test.js` (5 tests; 2 pass / 3 fail on
+eef69aed; the marked-line case catches a tool that lets `# repo file` lines reset the latest hash). Locked
+2026-12-03T09:12:50Z as `~/LENSIQ-field/evals/eval-guard/pin-9/` (`eval-locks-diff-check.mjs` ba5967be,
+`eval-locks-diff-check-history.test.js` 3245426f); `tools/eval-guard.mjs` is unchanged since pin-8; pin-4..8 files
+untouched. Still clean: `origin/fortune-print` against 21c6bb0a, 21c6bb0a..eef69aed, de1d0298..eef69aed.
+
+pin-10 (2026-12-03, Fable verdict on d9adad29): lock lines are parsed as the guard parses them and check 5 was added.
+Test locked first: `tests/unit/eval-locks-diff-check-chars.test.js` (6 tests; 2 pass / 4 fail on d9adad29: CR LF in the
+rule 2, 3 and 4 forms, CR-only, tab, NUL, VT, FF, DEL, BOM, NEL, LS, PS, ESC). Locked 2026-12-03T10:03:56Z as
+`~/LENSIQ-field/evals/eval-guard/pin-10/` (`eval-locks-diff-check.mjs` aa08e21d, `eval-locks-diff-check-chars.test.js`
+66b59327); `tools/eval-guard.mjs` unchanged since pin-8; pin-4..9 files untouched. Still clean: `origin/fortune-print`
+against 21c6bb0a, origin/main~1..origin/main, origin/main..d9adad29, 21c6bb0a..d9adad29. Probed and parsed alike by the
+guard and the check (no fail-closed needed): trailing spaces, non-breaking spaces as separators, non-ASCII text.
+
+Remaining residuals of the CI check, stated plainly:
+
+- A block with a back-dated `# locked` header (before 2026-11-20) in a lock file that is NEW in the checked range is
+  taken as history by check 2, including a file added benignly in one commit and given a back-dated block in a later
+  commit of the same range (the range diff sees one new file). It is visible in `git diff` and review.
+- A force-push to main whose old tip is gone leaves no usable "before": the step then checks only HEAD~1..HEAD.
+- Up to eef69aed, lock file names with non-ASCII characters were skipped in `--head` mode (git quotes them); since
+  pin-9 they are read NUL-separated. All 158 current names are ASCII.
+- The guard alone (`repo --field`) still accepts an in-place line written to BOTH records with the old bytes in
+  `restored-*/`; only CI check 2 stops it (in an existing lock file), which is why the check must parse lock files
+  exactly as the guard does (pin-10).
+- Path spelling variants (e.g. `./x.mjs`, `x.mjs ` with a trailing space) are normalised alike by both; other spellings
+  of the same file (case, `a//x.mjs`) are a new path to CI check 2 and pass it; per the Fable review the guard catches
+  them (the old path's line still differs on disk). Not separately probed in pin-10.
+- Push-range bypass: on a push to main the base is `github.event.before` (`.github/workflows/ci.yml` line 167), so a
+  first push that edits a lock line turns CI red, and a second push that appends anything is checked only against the
+  first and turns green, leaving the edit on main. Only the red run of the first push records it.
+- The workflow and the tool run from the checked commit's own tree: a pull request or branch that deletes the step
+  (ci.yml lines 158-172), adds `continue-on-error` or edits `tools/eval-locks-diff-check.mjs` passes its own run; the
+  `eval-guard repo` step (ci.yml line 60) can be removed the same way. Such a change is visible only in review.
+- Nothing on GitHub enforces the check: main is not a protected branch and the repo has no rulesets (checked
+  2026-12-06 with `gh api`); the only workflow that waits on CI is pages-lfs (deploy runs only after a green CI on
+  main), which does not stop a merge. The check is advisory until the owner turns on a required status check for
+  main. That is a repo setting only the owner may change.
 
 ## Lock records reconciled 2026-11-18
 
