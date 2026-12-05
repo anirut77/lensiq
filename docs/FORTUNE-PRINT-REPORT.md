@@ -527,3 +527,11 @@ in 74924ec7 before any measurement. No code change this round; relock1-19 field 
   The sweep probe is not a locked test (copy and log in the relock20 folder). Its limit: on 2a72c751 the same probe is also
   clean (16/16, report / face / palm / fengshui TH+EN), so it catches typed values reaching paper, not the snapshot-order cases
   that gaps17-20 lock; those locked files are the control for that class.
+- Round 10 checks on aa3a4cbe (local): eslint 0 errors; eval-guard check fortune-print (relock19 / 20) OK, repo and repo --field
+  OK (592 locked, 31 retired); mode-check OK; pii-scan tracked / range clean; typecheck report 596 (max 607); `npm run typecheck`
+  was red on 7782b868 (palm.js passes LQSnap({ again }), the Window type allowed only { add }): types/lensiq-globals.d.ts fixed,
+  green. Unit 3527/3528 (the one: load-guard "under 50 ms on an idle machine" at load ~75; 21/21 when re-run). e2e fortune-print*,
+  fortune-share*, speed-budget: 798 passed, 3 failed: fortune-print-report-en tarot/en A4 / A5 "control text on paper: Home"
+  (random spread wording matched the nav word; 20/20 on re-run, open flake), fortune-share-print-webkit (playwright not installed
+  locally; runs on the CI macOS shard). Samples: ~/Desktop/LENSIQ-review/fortune/print-samples/2026-12-06-aa3a4cbe/ (14 PDFs,
+  no 2533 / 1990 / 07:30 / 庚辰 in their text).
