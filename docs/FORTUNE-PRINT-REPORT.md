@@ -517,9 +517,10 @@ in 74924ec7 before any measurement. No code change this round; relock1-19 field 
 - Item 2, relock11 TH E4 under the Q5 standard: `tests/e2e/fortune-print-bazi-year.e2e.mjs`, bazi TH / EN / ZH x the 15th of every
   month of 2026 (36 checks): OFF papers / card hold no 庚辰 / pillar run / exact age; ON prints 庚午 and 庚辰; the full OFF paper
   keeps 庚午, the Day Master label and every animal-year word ON prints. Pre-fix eab2c92d: 0/36 (OFF papers print 庚辰);
-  here: 36/36. Found: relock11's unconditional ZH "马" keep is met only by unrelated text ("马上", this year's Horse lines) and
-  fails on correct output on 6 of the 12 clocks; in the new file it is conditional like TH. gaps10 E4 ZH is left as locked: open
-  gap, it may fail on correct output after 2027-02-04 (Goat year); needs a relock decision before then.
+  here: 36/36. Found: relock11's unconditional ZH "马" keep is met only by unrelated text (the word "马上" in a sentence picked by
+  the month) and fails on correct output on 6 of the 12 clocks; in the new file it is conditional like TH. gaps10 E4 ZH is left as
+  locked: open gap, it fails on correct output from 2027-02-01 (Fable review of round 10; corrects "after 2027-02-04 (Goat year)"
+  written here first, also in relock20/NOTE.txt, which is locked and stays as written); needs a relock decision before then.
 - Item 3, leak sweep: 16 pages with input (horoscope, zodiac, astro, bazi, taksa, lek7, lifegraph, fengshui, numbers, iching,
   tarot, dream, planner, report, faceread, palm) x TH / EN / ZH x (A's reading; then the fields changed to B and the language
   switched): OFF A4 / short / 80 mm and the OFF card hold no name, birth year (BE / CE), time, phone or typed question of A or B:
