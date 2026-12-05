@@ -333,3 +333,32 @@ synthetic, emulated mid-range phone. Guard: `tests/unit/palm-s2-split.test.js` (
 - Result a35f5661: first usable control 7,729 / 7,653 / 7,666 ms, median **7,666 ms** (target 8,000; before: 7,980-8,028);
   FCP median 2,748 ms (target 3,000); camera ready 128 ms. Load 6.9-9.0. File: s2-2026-12-04T13-10-03-061Z.json.
 - S1 (unthrottled, 3 runs): palm.html 1,933 KB / 39 requests against 3,390 KB / 41 (≥ 2 % headroom kept). Budgets unchanged.
+
+## Gate S2 read time: where the time goes (branch gate-s2-1205, 2026-12-05; owner entry 74 item 5)
+
+Harness `tools/gate-s2.mjs` (locked, `gate-85` relock-2), median of 3 cold runs; source: synthetic, emulated mid-range phone.
+Target: read <= 2,000 ms after "read now" on the steady sample plate.
+
+| State | parking read (ms) | village read (ms) | Load avg | Result file (`~/LENSIQ-field/evals/gate-85/results/`) |
+|---|---|---|---|---|
+| 6cfefe26 (earlier record) | 2,928 | 6,320 (runs at load 3.6-4.0: 3,323; at 12-18: 6,320-6,645) | 3.6-17.7 | s2-2026-12-03T00-10-27-251Z.json |
+| main a341960f | 11,000 | 10,189 | 7.1-12.8 | s2-2026-12-05T16-04-14-120Z.json |
+
+The parking / village gap is machine load, not the page: both pages run the same `gate-kit.js` read; village read 3.3 s
+at load under 4 and 6.3 s at load 12 to 18 in the same harness run. The read time roughly triples between load 4 and load 8.
+
+CPU profile of one sample read (CDP Profiler, CPU 4x, load about 6): 6.9 s main-thread time, of which ONNX Runtime WASM is
+about 6.0 s (87 %), JavaScript (finder, blur, crops) about 0.4 s, idle 0.4 s (the 120 ms gap between frames). Per press:
+LPD-YuNet on the whole frame + 4 tiles (5 runs, input fixed at batch 1, so they cannot be batched) about 55 %, then two
+plate reads of 2 OCR runs each (key line, province line) about 40 %. At load under 4 that is about 3 s; 2 s cannot be
+reached by trimming JavaScript (at most about 0.2 s, exact-output changes only).
+
+No product change on this branch. What would reach 2 s, each a trade-off for a decision, not a code-only fix:
+1. On "read", run LPD-YuNet only when the read of the classical top box fails the plate guard. Sample read: about 4 OCR
+   runs and no YuNet (estimated 1.3-1.5 s at low load). Cost: on the real-photo set YuNet on the read press put the plate
+   in the top 3 for 4 / 6 plates against 2 / 6 without it (section 3b); needs a re-measure on the locked plate sets.
+2. Run inference in a Web Worker. Not an honest S2 number: CDP CPU throttling does not slow dedicated workers (same loop:
+   main thread 1,684 ms, worker 489 ms at rate 4), so the harness would show a gain a phone does not get in full.
+3. int8-quantised OCR / YuNet models: a model change, needs an accuracy re-measure.
+Note: with the camera (not the sample) a read takes all 5 frames (no early stop after two agreeing reads), so a live read
+is slower than the sample read the harness measures.
