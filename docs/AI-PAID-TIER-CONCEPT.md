@@ -35,7 +35,7 @@
 | Fortune consent step (tick box, remembered per device) | `fortune-ai.js` (`fa-consent`, `consentControl`), only derived "facts" sent (`factsForAI`) | Built; a **separate** consent UI from `lensiq-ai.js` |
 | Key on the Worker only; 8 provider adapters; admin shows only "set / not set" | `ai/adapters/*`, `ai/keystore.js`, `docs/AI-GATEWAY.md` §3, §3c | Built; owner enters secrets |
 | Fallback policy as data (budget, limit, timeout, bad output each have their own message) | `ai/fallback.js`, `docs/AI-GATEWAY.md` §4 | Built |
-| Local fallback when AI is off | `fortune-ai.js` local composer (`docs/../AI-SETUP.md`: "free, always, used when AI fails") | Built for fortune; Product Check keeps its on-device results |
+| Local fallback when AI is off | `fortune-ai.js` local composer (`AI-SETUP.md`: "free, always, used when AI fails") | Built for fortune; Product Check keeps its on-device results |
 | Usage log, counts and cost only, no content (tests plant text/IP/id and check they are absent) | `ai.attempt` log line, `ai_usage_monthly` (migration 0010), admin `GET /admin/api/ai/usage` | Built |
 | Kill switch | global `enabled` in the gateway; Worker env `SERVICE_OFF=1` answers 503 on every public route except `/health` (`backend/src/tester.js`) | Built (global; per feature via its own switch) |
 | Admin changes need re-auth and are audited | `PUT /admin/api/ai/gateway` | Built |
