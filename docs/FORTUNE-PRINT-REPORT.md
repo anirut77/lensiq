@@ -437,3 +437,40 @@ With "include personal details" OFF:
 - relock15: the question iching.js / tarot.js show back ("คำถาม: <q>…</q>") is in a span data-lq-typed="question": with personal
   details off it is on no paper and not on the card, also after the field is cleared (it used to print from the screen line).
   dream does not show the typed text back (checked). Scripts: iching.js v21, tarot.js v23.
+
+## 2026-12-05: owner decision needed, relock17 vs relock18 (Fable review of df19b9a6, NO)
+
+The coordinator asked to restore `tests/unit/fortune-print-gaps17.test.js` byte for byte to its relock17 lock (a596ee41) and to make
+both relock17 and relock18 pass. They cannot both pass: two locked tests assert opposite things about the same source line and
+the same function, so the code cannot satisfy both. Locked tests were not edited. This needs an owner decision.
+
+The three pairs of opposite asserts (relock17 `relock17/fortune-print-gaps17.test.js` a596ee41, test "N1 one central reset";
+relock18 `relock18/fortune-print-gaps18.test.js` 73f64aa5, test "S1 / S2 fortune-share.js: explicit snapshot, explicit reset, the
+render observer only when there is none"):
+
+1. fortune-kit.js `K.dropTick`
+   - relock17: `assert.match(d[0], /resetSnapshot\(\)/, "K.dropTick resets the share snapshot");` and
+     `assert.match(d[0], /LQShareSnap0 = null/, "K.dropTick drops the loader's copy");`
+   - relock18: `assert.ok(k && !/Snap|snapshot/i.test(k[0]), "K.dropTick (also the kiosk switch) does not touch the snapshot (G4)");`
+2. fortune-share.js `watchResults`: a submit listener
+   - relock17: `assert.match(w, /addEventListener\("submit"/, "a form sent arms a new reading");`
+   - relock18: `assert.doesNotMatch(sec, /armed|addEventListener\("(?:submit|click|pointerdown)"|visibilitychange/, "no arming, no event heuristics");`
+3. fortune-share.js `watchResults`: no result on screen
+   - relock17: `assert.match(w, /!anyResult\(\)[^\n]*resetSnapshot\(\)/, "no result on screen drops the snapshot");`
+   - relock18: `assert.doesNotMatch(w, /resetSnapshot\(\)/, "nothing on screen drops the snapshot by itself");`
+
+relock18 was written on the coordinator's round-8 instruction (Fable NO on 2a72c751: "K.dropTick / kiosk toggle must not drop the
+snapshot", "no arming heuristics"); relock17 on the round-7 instruction. The coordinator offered to fix relock18 by a relock19
+copy; changing a locked test's asserts was not done here without the owner (the same rule as for relock17).
+
+A design that satisfies relock17 and Fable's G1-G5 / X1-X5 exists (in the working tree of integ-print-1205, not committed):
+K.dropTick drops the snapshot again and a reading still on screen after it is taken off the screen with print / share off until
+the next reading; the kiosk switch clears only the consent tick (the reading stays); a submit arms a replace only on pages without
+build hooks; no result on screen drops the snapshot and parks it for that same reading (restored when it is shown again); ON shows
+the names / birth the reading uses (X3); hooks added for X1 (report language), X2 (fengshui kua / again / language), X5 (horoscope
+after show(), tarot again / back, planner). It fails relock18's three asserts above (and relock18 e2e G4 "dropTick keeps the
+reading", G5 where a re-told face / palm reading does not hold the new nickname in its text).
+
+Owner choices: (a) relock18's three asserts (and its e2e G4 dropTick / G5) are superseded by a relock19 copy in the relock17
+direction (the working-tree design is then committed with relock19 tests for X1-X5), or (b) relock17 N1's three asserts are
+superseded in the relock18 direction (as committed in c8900489 / df19b9a6), with X1-X5 fixed on that design.
