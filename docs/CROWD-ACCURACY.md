@@ -1,5 +1,19 @@
 # Crowd counting accuracy (`crowd.html`)
 
+> **Warning when counting fails (2026-12-03).** Gap (owner entry 54, queue item 6): when the crowd count itself fails there is no clear warning today. In
+> `lensiq-zonecam.js` the detector call returns an empty list when the model or camera picture is missing, so
+> `crowd.js` records "0 people" (and zero minutes into today's chart and heatmap) as if the area were empty; if the
+> detector throws, the frame is dropped, the tile freezes on the last number and only a generic engine line shows.
+> The warning: after 5 failed frames in a row (about 1 s) the "now" tile shows "—" (not 0) and a visible role=alert
+> message says the count cannot be used (TH/EN/ZH, cr.fail.*), failed frames are not written to the day record, and one
+> good frame clears it. Out of scope: dense-crowd collapse and "people look small" labels (unchanged), other zone pages
+> (queue, tables, bays, afterhours: opt-in only), model changes, retry or auto-recovery logic, accuracy figures. Known gap: a covered, black or muted camera track still delivers frames, so the detector returns an empty list without error and the page reads 0 people (not detected, not warned). Other known gaps from review (not done): the warning appears only after ~1 s, and failure while the page is in demo mode is not shown.
+> Known gaps from review (Fable), not fixed, no code change:
+> (3) the "noframe" path is nearly unreachable: the tick runs only while `camera.active` and the model loads before running, so a track that ends (unplugged, or taken by another app) skips the tick entirely: no failure, no `#crFail`, the tile stays on the last number, and only the offline badge shows.
+> (5) only the "now" tile shows "—": the `#zoneState` lines, canvas zone labels and boxes, and any raised capacity alert keep their last values during a failure while the message says there is no usable number.
+> (7) a throwing `onFrame` never warns: `onDetectOk()` runs before `onFrame`, so the counter alternates 0/1 and never reaches 5.
+> (8) exports carry no failure marker: failed periods are simply absent, like camera-off time, and `quarterTable` still prints in/out 0/0 for a gap slot between recorded ones.
+
 > **Status: PRELIMINARY.** Every figure below compares the page's count with a reference count made by an **AI reviewer
 > looking at still frames**, not by two human counters. AI compared with AI is not ground truth.
 > **FINAL accuracy: pending human count.** It is computed by `tools/crowd-eval.mjs score` once two people have filled

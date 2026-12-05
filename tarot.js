@@ -577,6 +577,7 @@ if (typeof window !== "undefined" && typeof document !== "undefined" && document
     st.phase = "result"; setStep(3);
     var Y = TR.synthesize(st.picks, st.topic, st.spread);
     current = { kind: "tarot", picks: st.picks.slice(), spread: st.spread, topic: st.topic, synth: Y };
+    if (window.LQSnap) window.LQSnap(); // the reading's own data for print / share (relock18)
     renderResult();
     $("#trResult").hidden = false;
     $("#trCardImg").hidden = true;
@@ -592,7 +593,9 @@ if (typeof window !== "undefined" && typeof document !== "undefined" && document
     // E row (review 2026-11-23): a blank or spaces-only question says plainly that the reading is a general one for the topic
     var noQ = raw ? "" : "<br>" + esc(T("tarot.metaNoQ", "ไม่ได้พิมพ์คำถาม จึงอ่านเป็นภาพรวมตามหัวข้อที่เลือก"));
     $("#trResMeta").innerHTML = esc(T("tarot.metaTopic", "หัวข้อ")) + " <b>" + esc(topicName(tk)) + "</b> · " + esc(spreadName(sk)) + " (" + esc(spreadSub(sk)) + ")" +
-      (q ? "<br>" + esc(T("tarot.metaQ", "คำถาม: ")) + "<q>" + esc(q) + "</q>" : noQ);
+      (q ? '<br><span class="tr-q" data-lq-typed="question">' + esc(T("tarot.metaQ", "คำถาม: ")) + "<q>" + esc(q) + "</q></span>" : noQ);
+    // the question line is what the person typed: marked data-lq-typed, so paper and the share card with personal details off leave
+    // it out even after the field is cleared (relock15)
     var bars = Object.keys(KB.elements).map(function (k) {
       var e = KB.elements[k], v = Y.elements[k];
       return '<div class="elbar"><span>' + e.icon + " " + esc(elName(k)) + '</span><i style="--w:' + Math.round(v / Y.n * 100) + "%;--c:" + e.color + '"></i><b>' + v + "</b></div>";
@@ -618,6 +621,7 @@ if (typeof window !== "undefined" && typeof document !== "undefined" && document
   $("#trAgain").addEventListener("click", function () { resetTarot(); });
 
   function resetTarot() {
+    if (window.LQSnapReset) window.LQSnapReset(); // again / back: the next spread is a new reading (relock19)
     st.phase = "setup"; st.picks = []; st.deck = null; current = current && current.kind === "tarot" ? null : current;
     pickSec.hidden = true; $("#trResult").hidden = true; $("#trSetup").hidden = false; setStep(1);
     if (document.body.classList.contains("tr-kiosk")) $("#trQuestion").value = "";
@@ -877,6 +881,8 @@ if (typeof window !== "undefined" && typeof document !== "undefined" && document
   var idleT = null, idleTick = null, wasFs = false;
   function busy() { return st.phase !== "setup" || !$("#ssResult").hidden || $("#trDailyCard").classList.contains("flip"); }
   function resetAll() {
+    if (window.LQSnapReset) window.LQSnapReset(); // next person / idle (relock18)
+    if (FA && FA.clearSharedTick) FA.clearSharedTick(); // kiosk / booth: an unused consent tick does not carry over to the next person (one tick = one reading)
     if (modal.open) modal.close();
     resetTarot();
     $("#ssResult").hidden = true; $("#ssFall").hidden = true; $("#ssCardImg").hidden = true;
@@ -898,7 +904,9 @@ if (typeof window !== "undefined" && typeof document !== "undefined" && document
   }
   ["pointerdown", "keydown", "wheel", "touchstart"].forEach(function (ev) { document.addEventListener(ev, function () { if (document.body.classList.contains("tr-kiosk")) touch(); }, { passive: true }); });
   function setKiosk(on) {
+    if (FA && FA.clearSharedTick) FA.clearSharedTick(); // kiosk / booth: an unused consent tick does not carry over to the next person (one tick = one reading)
     document.body.classList.toggle("tr-kiosk", on);
+    if (FA && FA.clearSharedTick) FA.clearSharedTick(); // box shows the consent that applies in the new mode
     $("#trKiosk").setAttribute("aria-pressed", on ? "true" : "false");
     $("#trKioskExit").hidden = !on;
     if (on) {
@@ -911,6 +919,7 @@ if (typeof window !== "undefined" && typeof document !== "undefined" && document
   $("#trKiosk").addEventListener("click", function () { setKiosk(!document.body.classList.contains("tr-kiosk")); });
   $("#trKioskExit").addEventListener("click", function () { setKiosk(false); });
   document.addEventListener("fullscreenchange", function () { if (!document.fullscreenElement && wasFs) { wasFs = false; setKiosk(false); } });
+  if (/[?&](?:kiosk|booth)(?:[=&#]|$)/.test(String(location.search || ""))) setKiosk(true); // owner decision 2026-12-04 (inbox 63 item 5): ?booth / ?kiosk = kiosk mode, so the idle reset runs
 
   // card-image credit: not shown (public domain; owner decision 2026-11-18)
 

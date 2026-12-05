@@ -150,6 +150,26 @@ jobs:
             echo "scanning $base..HEAD"
             node tools/pii-scan.mjs --range "$base..HEAD"
           fi
+      - name: evals-locks entries are regular 100644 files (node tools/eval-locks-mode-check.mjs)
+        run: node tools/eval-locks-mode-check.mjs
+      # evals-locks/*.sha256 are append-only and every added line keeps the lock rules (Fable ruling on eval-guard pin-7,
+      # 2026-12-03: no edited / removed line, no in-place re-lock of a field path, exact "# repo file" marker on "field:"
+      # lines, no repo line naming its own path as a different field copy). Needs only git + node (no npm ci).
+      - name: evals-locks change keeps the lock rules (node tools/eval-locks-diff-check.mjs)
+        env:
+          EVENT: ${{ github.event_name }}
+          BEFORE: ${{ github.event.before }}
+          PR_BASE: ${{ github.event.pull_request.base.sha }}
+        run: |
+          git fetch --no-tags origin main
+          head=$(git rev-parse HEAD)
+          if [ "$EVENT" = "pull_request" ]; then base=$(git merge-base "$PR_BASE" HEAD)
+          elif [ "$EVENT" = "push" ] && [ -n "$BEFORE" ] && ! echo "$BEFORE" | grep -qE '^0+$' && git cat-file -e "$BEFORE^{commit}" 2>/dev/null; then base="$BEFORE"
+          else
+            base=$(git merge-base FETCH_HEAD HEAD)
+            if [ "$base" = "$head" ]; then base=$(git rev-parse HEAD~1); fi
+          fi
+          node tools/eval-locks-diff-check.mjs --base "$base" --head HEAD
 
   python:
     name: Server tests (Python 3.11)

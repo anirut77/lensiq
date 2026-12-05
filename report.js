@@ -429,7 +429,7 @@
     if (st.mode === "sample") head.appendChild(h("p", { class: "rp-sample", role: "note", "data-lq-upsell": "sample", "data-lq-crisis-sales": "", text: T("rp.sampleTag", "ตัวอย่างรายงาน (โหมดเดโม) — ไม่มีการชำระเงิน ไม่บันทึก") }));
     // personal cover line (name typed on this page only — never saved or sent) + table of contents
     var forName = plainName(String(($("rpName") && $("rpName").value) || "").trim().slice(0, 60));
-    if (forName) head.appendChild(h("p", { class: "rp-for", text: T("rp.for", "จัดทำสำหรับ {name}", { name: forName }) }));
+    if (forName) head.appendChild(h("p", { class: "rp-for", "data-lq-typed": "name", text: T("rp.for", "จัดทำสำหรับ {name}", { name: forName }) }));
     out.appendChild(head);
     var toc = h("nav", { class: "rp-toc lq-toc", "aria-label": T("rp.toc", "สารบัญ") }, h("p", { class: "rp-toch", text: T("rp.toc", "สารบัญ") }));
     var tl = h("ol");
@@ -448,7 +448,8 @@
     }
     rep.parts.forEach(function (/** @type {any} */ p) {
       var part = h("section", { class: "rp-part", id: "rp-p-" + p.id, "data-part": p.id }, h("h3", { text: p.title }));
-      if (p.headline) part.appendChild(h("p", { class: "rp-headline", text: p.headline }));
+      // the BaZi part's headline is the four pillars (day / hour included): left out of the paper with personal details OFF (G3)
+      if (p.headline) part.appendChild(h("p", { class: "rp-headline", "data-lq-derived": p.id === "bazi" ? "" : false, text: p.headline }));
       part.appendChild(sectionsEl(p.sections));
       out.appendChild(part);
     });
@@ -558,7 +559,7 @@
     if (r.err) { msg.textContent = T(r.err, ERR[r.err] || ERR["rp.err.date"]); return; }
     var m = M(), signed = !!(m && m.signedIn && m.signedIn());
     st.saveable = signed && st.mode !== "sample";
-    if (st.mode !== "paid") { st.last = r.rep; renderReport(r.rep); if (st.saveable) save(r.rep); return; }
+    if (st.mode !== "paid") { st.last = r.rep; if (W.LQSnap) W.LQSnap(); renderReport(r.rep); if (st.saveable) save(r.rep); return; }
     // paid: the server takes one credit first; the report is shown only when it says allowed
     if (!m || !signed || typeof m.useEntitlement !== "function") { msg.textContent = T("rp.gate.signin", "เข้าสู่ระบบเพื่อใช้สิทธิ์รายงานที่ซื้อไว้"); if (m && typeof m.signIn === "function") m.signIn(); return; }
     var go = $("rpGo"); go.disabled = true;
@@ -572,6 +573,7 @@
       }
       msg.textContent = "";
       st.last = r.rep;
+      if (W.LQSnap) W.LQSnap(); // the report's own data for print / share (relock18)
       renderReport(r.rep);
       save(r.rep);
       if (typeof m.refresh === "function") m.refresh(); // the account chip / account page see the new balance (lq-member -> loadCredits)
@@ -601,7 +603,7 @@
   W.addEventListener("lq-lang", function () {
     fillSelects(); eraDefault(); setType(st.type);
     // re-compose an on-screen report in the new language (same input, same seed); nothing is charged again
-    if (st.last && !$("rpOut").hidden) { var r = build(); if (r.rep) { st.last = r.rep; renderReport(r.rep); } }
+    if (st.last && !$("rpOut").hidden) { var r = build(); if (r.rep) { st.last = r.rep; if (W.LQSnap) W.LQSnap({ again: true }); renderReport(r.rep); } } // from the fields as they are now (relock19)
   });
   W.__rp = { state: st, build: build };
 })(typeof window !== "undefined" ? window : /** @type {any} */ (globalThis));

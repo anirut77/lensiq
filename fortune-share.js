@@ -42,19 +42,22 @@
       note: "การ์ดสร้างในเครื่องนี้ ไม่อัปโหลดไปที่ใด LINE ได้ข้อความกับลิงก์ Facebook ได้เฉพาะลิงก์หน้าเว็บ",
       saved: "บันทึกรูปการ์ดแล้ว", fail: "สร้างการ์ดไม่สำเร็จ", refused: "ตอนนี้ปิดการแชร์และการพิมพ์ไว้ก่อน", born: "เกิด", preview: "ตัวอย่างการ์ดผลลัพธ์",
       printed: "พิมพ์เมื่อ", made: "สร้างจาก", include: "ใส่ชื่อและข้อมูลที่กรอกในหน้าที่พิมพ์", photoPrint: "ใส่รูปถ่ายในรายงาน",
-      "print-short": "พิมพ์ฉบับย่อ (A4 1-2 หน้า)", printFull: "พิมพ์ฉบับเต็ม" },
+      "print-short": "พิมพ์ฉบับย่อ (A4 1-2 หน้า)", printFull: "พิมพ์ฉบับเต็ม",
+      notPrinted: "เพื่อความเป็นส่วนตัว หน้านี้ยังไม่พิมพ์ผลลัพธ์ระหว่างเตรียมรายงาน กรุณากดปุ่มพิมพ์ในหน้าผลลัพธ์อีกครั้ง" },
     en: { share: "Share result card", print: "Print", title: "Share result card", photo: "Include my photo on the card", birth: "Include birth date, age and name",
       native: "Share with apps", line: "Send on LINE", facebook: "Share link on Facebook", save: "Save card image", close: "Close",
       note: "The card is made on this device and uploaded nowhere. LINE gets the text and link; Facebook gets the page link only.",
       saved: "Card image saved", fail: "Could not make the card", refused: "Sharing and printing are off for now", born: "Born", preview: "Result card preview",
       printed: "Printed", made: "Made with", include: "Include my name and what I entered when printing", photoPrint: "Include my photo in the report",
-      "print-short": "Print short version (A4, 1-2 pages)", printFull: "Print full report" },
+      "print-short": "Print short version (A4, 1-2 pages)", printFull: "Print full report",
+      notPrinted: "For your privacy, the result is not printed while the report is being prepared. Please press the print button on the result page again." },
     zh: { share: "分享结果卡片", print: "打印", title: "分享结果卡片", photo: "在卡片上放我的照片", birth: "在卡片上放出生日期、年龄和名字",
       native: "用手机应用分享", line: "通过 LINE 发送", facebook: "在 Facebook 分享链接", save: "保存卡片图片", close: "关闭",
       note: "卡片在本机生成，不上传到任何地方。LINE 只收到文字和链接，Facebook 只收到网页链接。",
       saved: "卡片图片已保存", fail: "卡片生成失败", refused: "目前已暂停分享和打印", born: "出生", preview: "结果卡片预览",
       printed: "打印于", made: "生成自", include: "打印时包含我的姓名和填写的资料", photoPrint: "在报告中放入我的照片",
-      "print-short": "打印简版（A4，1-2 页）", printFull: "打印完整版" },
+      "print-short": "打印简版（A4，1-2 页）", printFull: "打印完整版",
+      notPrinted: "为保护隐私，报告准备期间不打印结果。请在结果页再次按打印按钮。" },
   };
   const N3 = (th, en, zh) => ({ th, en, zh });
   /* page → its result(s). root: the result (its visibility = the result is on screen; it is what is printed); share / print:
@@ -100,6 +103,12 @@
 
   /* ---------- the card (pure) ---------- */
   const esc = s => String(s).replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  const ZWS = /[\u200B-\u200D\u2060\uFEFF\u00AD]/g;
+  /** a typed value's letters for matching: zero-width characters out, SARA AM as one letter (ํ + า -> ำ), spaces collapsed */
+  const foldName = (/** @type {string} */ s) => String(s).replace(ZWS, "").replace(/\u0E4D\u0E32/g, "\u0E33").replace(/\s+/g, " ").trim();
+  /** the one normaliser for matching typed text (card and paper; fortune-print.js normT is the same): NFKC, SARA AM folded,
+   * zero-width out, whitespace collapsed, lower case */
+  const normName = (/** @type {any} */ s) => foldName(String(s == null ? "" : s).normalize("NFKC")).toLowerCase();
   const MAX = { th: 360, en: 380, zh: 150 };
   function dateText(d, lang) {
     lang = langOf(lang); d = d instanceof Date ? d : new Date();
@@ -108,8 +117,21 @@
   }
   /** every way a typed value can show up again in the text (numbers with or without separators, a BE / CE year) */
   function patternsOf(v) {
-    v = String(v || "").trim(); if (v.length < 2) return [];
+    v = String(v || "").trim();
+    // a name typed with < > { } is written into the reading without them (palm.js, faceread.js, fortune-ai.js; Fable G2)
+    const bare = v.replace(/[<>{}]/g, "").trim();
+    if (bare && bare !== v) return patternsOf(bare).concat(v.length < 2 ? [] : [new RegExp(esc(v), "gi")]);
+    // a 1-character name only where the Thai reading writes it: after คุณ / น้อง / พี่, not before a Thai mark (Fable G1)
+    if (v.length === 1) return [new RegExp("(?<=คุณ|น้อง|พี่)" + esc(v) + "(?!\\p{M})", "gu")];
+    if (v.length < 2) return [];
     const out = [new RegExp(esc(v), "gi")];
+    // the same value however its spaces were typed or written back (two spaces, a tab, one space, none), composed (NFC) and in
+    // NFKC form, with SARA AM written either way (ำ or ํ + า: NFKC splits it; relock17, Fable N4): the card reads the result with
+    // its whitespace collapsed and in NFC (relock16, Fable G2: "คุณสมใจ ทดสอบqx" from "สมใจ  ทดสอบqx")
+    for (const n of new Set([foldName(v.normalize("NFC")), foldName(v.normalize("NFKC"))])) {
+      const words = n.split(/\s+/).filter(Boolean);
+      if (words.length > 1 || n !== v) out.push(new RegExp(words.map(w => esc(w).replace(/\u0E33/g, "(?:\u0E33|\u0E4D\u0E32)")).join(words.join("").length >= 4 ? "[\\s\\u200B-\\u200D\\u2060\\uFEFF]*" : "[\\s\\u200B-\\u200D\\u2060\\uFEFF]+"), "gi"));
+    }
     const d = v.replace(/\D+/g, "");
     if (d.length >= 5) out.push(new RegExp(d.split("").join("[\\s.-]?"), "g"));
     if (/^\d{4}$/.test(v)) { const y = +v; for (const z of [y + 543, y - 543]) if (z > 1800 && z < 2800) out.push(new RegExp("(?<!\\d)" + z + "(?!\\d)", "g")); }
@@ -120,7 +142,7 @@
   const MK = "\u2063"; // marks where something was taken out, so only a label right before it is tidied away
   const LABEL = new RegExp("(?:เบอร์(?:โทร)?|หมายเลข|วันเกิด|เกิด(?:วันที่)?|ชื่อ(?:เล่น)?|อายุ|\\b(?:born(?: on)?|aged?|name|phone)|出生于?|名字|电话)\\s*[:：]?\\s*" + MK, "gi");
   function scrub(text, values, generic) {
-    let t = String(text || "");
+    let t = String(text || "").normalize("NFC"); // composed, as the patterns (an NFD "José" in the reading; relock17)
     if (generic) for (const re of AGE.concat(DATES)) t = t.replace(re, MK);
     for (const v of values) for (const re of patternsOf(v)) t = t.replace(re, MK);
     if (t.indexOf(MK) < 0) return t.replace(/\s{2,}/g, " ").trim();
@@ -144,26 +166,43 @@
    * The card's content. o = { page, lang, gist, date, link, personal: { birth, names[], ages[], typed[] }, include: { photo, birth },
    * hasPhoto, safety (FortuneAI.safety) }. Defaults: no photo, no birth data / age / name; typed text never.
    */
+  const GZ_PAIR = /[甲乙丙丁戊己庚辛壬癸][子丑寅卯辰巳午未申酉戌亥]/;
+  const GZ_RUN = /[ \t]*(?:[甲乙丙丁戊己庚辛壬癸][子丑寅卯辰巳午未申酉戌亥][ \t]*)+/g;
   function cardModel(o) {
     o = o || {};
     const lang = langOf(o.lang), inc = o.include || {}, per = o.personal || {}, P = PAGES[o.page] || {};
     const birthOn = !!inc.birth, photoOn = !!(inc.photo && o.hasPhoto && P.photo), artOn = P.artOpt ? !!inc.art : true;
     const always = [].concat(per.typed || []);
-    const personal = [].concat(per.names || [], per.ages || [], String(per.birth || "").split(/\s+/).filter(x => x.length >= 3));
-    let t = scrub(o.gist, birthOn ? always : always.concat(personal), !birthOn);
+    // an earlier birth the reading on screen was made from comes as a date pair in per.partner (personalUnion; relock16): its words
+    // go with OFF like the birth's
+    const personal = [].concat(per.names || [], per.ages || [], [String(per.birth || "")].concat(per.partner || []).join(" ").split(/\s+/).filter(x => x.length >= 3));
+    // the numbers page with personal details off: a line holding a number (a pair, the sum, the score) is made from the typed value
+    // and is left out whole, before the scrub joins the lines (G4)
+    const numOff = o.page === "numbers" && !birthOn;
+    // personal details off and a birth date known: a BaZi pillar ("แปดอักษร 庚午 辛巳 庚辰", the person's own day / hour pillar) is
+    // worked out from the birth; the pillars are taken out of the card text, the rest of the line stays (the overview is kept;
+    // relock14, Fable B2)
+    const gzOff = !birthOn && !!String(per.birth || "").trim();
+    const noGz = (/** @type {string} */ s) => gzOff ? String(s || "").replace(GZ_RUN, " ").replace(/[ \t]+([,，。、；;.:：)）])/g, "$1").replace(/([(（])[ \t]+/g, "$1").replace(/[ \t]{3,}/g, "  ").trim() : String(s || "");
+    const dropLine = (/** @type {string} */ s) => (numOff && /\d/.test(s)) || (gzOff && GZ_PAIR.test(s));
+    const gist0 = gzOff ? splitLines(String(o.gist || ""), lang).map(noGz).filter(Boolean).join(lang === "th" ? "  " : lang === "zh" ? "" : " ") : o.gist;
+    const gist = numOff ? splitLines(String(gist0 || ""), lang).filter(s => !dropLine(s)).join(lang === "th" ? "  " : lang === "zh" ? "" : " ") : gist0;
+    let t = scrub(gist, birthOn ? always : always.concat(personal), !birthOn);
     const C = crisis(), safe = s => !!s && (!o.safety || !o.safety.isSafe || o.safety.isSafe(s)) && !(C && C.check && C.check(s));
     if (o.safety && o.safety.filterText) { try { t = o.safety.filterText(t); } catch (e) { /* keep the per-line check */ } }
     const lines = []; let used = 0;
     for (const s of splitLines(t, lang)) {
       if (!safe(s) || used >= MAX[lang]) continue;
+      if (dropLine(s)) continue;
       const x = cut(s, MAX[lang] - used, lang);
       if (!safe(x.replace(/…$/, ""))) continue;
       lines.push(x); used += x.length;
       if (lines.length >= 8) break;
     }
-    const birthLine = birthOn && per.birth ? L[lang].born + " " + String(per.birth).trim() : null;
+    const sh = per.shown || null, birthOn0 = sh ? sh.birth : per.birth; // ON: what the reading holds (relock18, Fable G5)
+    const birthLine = birthOn && birthOn0 ? L[lang].born + " " + String(birthOn0).trim() : null;
     const m = { page: o.page, lang, title: pageName(o.page, lang), lines, birth: birthOn, photo: photoOn, art: artOn, birthLine,
-      names: birthOn ? [].concat(per.names || []).filter(Boolean) : [],
+      names: birthOn ? [].concat((sh ? sh.names : per.names) || []).filter(Boolean) : [],
       help: HELP[lang], disclaimer: lineOf(o.page, lang), link: String(o.link || ""), dateText: dateText(o.date, lang) };
     m.text = [m.title, m.dateText].concat(m.names, lines, birthLine ? [birthLine] : [], [m.help, m.disclaimer, m.link]).filter(Boolean).join("\n");
     return m;
@@ -174,9 +213,13 @@
     return "https://www.facebook.com/sharer/sharer.php?u=" + encodeURIComponent(link);
   }
 
+  /** the reading on screen lost its snapshot (consent withdrawn on a shared device): no print / share until the next reading */
+  let WITHDRAWN = false;
+
   /* ---------- crisis ---------- */
   /** share / print allowed on this page: not in the crisis state, not calm, no distress words in the page's fields */
   function allowed(doc) {
+    if (WITHDRAWN) return false; // the reading on screen lost its snapshot (fortune-share snapshot: resetSnapshot)
     const C = crisis();
     if (!C || !C.allow) { // no crisis module at all: refuse in the crisis / calm state (fail closed), as the page CSS does
       try {
@@ -240,19 +283,53 @@
     "@page{margin:14mm 12mm}" +
     "}";
 
+  /* ---------- the personal data a reading was made from (relock16, Fable on 09cbd0e5 G1) ----------
+     The fields can be emptied or changed while the reading made from them is still on screen; print and share then read the
+     fields' values at RESULT time (a snapshot taken when the reading is built) together with the live ones, never the live ones
+     alone. snapAdd keeps every value seen at result time (a value typed on, "Bob" -> "Bobby", replaces the shorter one);
+     personalUnion gives personal() its usual shape: the live birth (else the last one in the snapshot) as birth, every other
+     birth as a date pair in partner (the partner's date rules: its day-month, year, pillars and age) with its time in typed. */
+  const SNAP_KEYS = ["names", "ages", "typed", "free", "partner"];
+  /** @param {any} s @param {any} per */
+  function snapAdd(s, per) {
+    s = s || { births: [], names: [], ages: [], typed: [], free: [], partner: [] }; per = per || {};
+    const keep = (/** @type {string[]} */ list, /** @type {any} */ v0) => {
+      const v = String(v0 == null ? "" : v0).trim(); if (!v || list.includes(v)) return;
+      const i = list.findIndex(x => v.startsWith(x)); if (i >= 0) list[i] = v; else list.push(v);
+      if (list.length > 24) list.shift();
+    };
+    keep(s.births, per.birth);
+    for (const k of SNAP_KEYS) for (const v of [].concat(per[k] || [])) keep(s[k], v);
+    return s;
+  }
+  /** @param {any} live @param {any} s */
+  function personalUnion(live, s) {
+    live = live || {}; s = s || {};
+    const uniq = (/** @type {any[]} */ a) => [...new Set(a.map(v => String(v == null ? "" : v).trim()).filter(Boolean))];
+    /** @type {any} */ const out = {};
+    for (const k of SNAP_KEYS) out[k] = uniq([].concat(live[k] || [], s[k] || []));
+    const lb = String(live.birth || "").trim(), olds = uniq([].concat(s.births || [])).filter(b => b !== lb);
+    out.birth = lb || (olds.length ? olds[olds.length - 1] : "");
+    const extra = olds.filter(b => b !== out.birth);
+    out.partner = uniq(out.partner.concat(extra));
+    out.typed = uniq(out.typed.concat(...extra.map(b => b.split(/\s+/).filter(x => /^\d{1,2}[:.]\d{2}$/.test(x)))));
+    return out;
+  }
+
   // the palm and face-reading pages name their own school (owner inbox entries 47 item 3 / 54); every other page keeps LINE
   const SCHOOL_LINE = {
     palm: { th: "เป็นหลักตำราลายมือ ซึ่งเป็นความเชื่อส่วนบุคคล โปรดใช้วิจารณญาณ", en: "Based on palm-reading principles, which are a matter of personal belief. Please use your own judgement.", zh: "基于手相学原则，属个人信仰，请自行判断。" },
     faceread: { th: "เป็นหลักตำราโหงวเฮ้ง ซึ่งเป็นความเชื่อส่วนบุคคล โปรดใช้วิจารณญาณ", en: "Based on face-reading principles, which are a matter of personal belief. Please use your own judgement.", zh: "基于面相学原则，属个人信仰，请自行判断。" },
   };
   const lineOf = (p, lang) => (SCHOOL_LINE[p] || LINE)[langOf(lang)];
-  const api = { PAGES, L, LINE, SCHOOL_LINE, lineOf, HELP, pageName, artLabel, cardModel, scrub, lineUrl, fbUrl, allowed, dateText, PRINT_CSS, last: null };
+  const api = { PAGES, L, LINE, SCHOOL_LINE, lineOf, HELP, pageName, artLabel, cardModel, scrub, lineUrl, fbUrl, allowed, dateText, PRINT_CSS, snapAdd, personalUnion, normName, last: null };
 
   /* ================================ browser ================================ */
   if (typeof document === "undefined" || NODE && !root.document) {
     api.share = async (o) => { if (!allowed(o && o.doc)) return false; return false; };
     api.print = (o) => { if (!allowed(o && o.doc)) return false; return false; };
     api.ready = () => Promise.resolve();
+    api.resetSnapshot = () => {};
     if (NODE) module.exports = api;
     return;
   }
@@ -343,7 +420,7 @@
   }
   const hasPersonal = () => { const x = personalOf(); return !!(x.birth || x.names.length || x.ages.length || x.typed.length); };
   function includeChecked(r) {
-    const l = r ? doc.querySelector('[data-lq-sp-opt][data-lq-sp-for="' + r.root + '"]') : null, c = l && l.querySelector("input");
+    const l = r ? /** @type {HTMLElement|null} */ (doc.querySelector('[data-lq-sp-opt][data-lq-sp-for="' + r.root + '"]')) : null, c = l && l.querySelector("input");
     return !!(c && c.checked && !l.hidden && vis(l));
   }
   function resetOpts() { for (const c of doc.querySelectorAll("[data-lq-sp-opt] input")) /** @type {HTMLInputElement} */ (c).checked = false; }
@@ -386,30 +463,35 @@
     const list = P.results.filter(r => (!sel || r.root === sel) && vis(q(r.root)));
     return list[0] || P.results.find(r => vis(q(r.root))) || null;
   }
-  function gistOf(r) {
+  function gistOf(r, off) {
     if (r.blurb) return r.blurb[lang()]; // a page without a reading: a fixed, reviewed line (passes FortuneAI.safety)
     const el = q(r.root); if (!el) return "";
-    const txt = e => (e && (e.innerText || e.textContent) || "").replace(/\s+/g, " ").trim();
+    // personal details off: the parts the page marks data-lq-typed / data-lq-derived are not read into the card (relock12)
+    const HIDE = '[data-lq-typed]:not([data-lq-typed="numbers"]), [data-lq-derived]';
+    const txt0 = e => (e && (e.innerText || e.textContent) || "").replace(/\s+/g, " ").trim();
+    const txt = e => { if (!off || !e || !e.querySelector || !e.querySelector(HIDE)) return txt0(e); const c = e.cloneNode(true); c.querySelectorAll(HIDE).forEach(x => x.remove()); return (c.textContent || "").replace(/\s+/g, " ").trim(); };
     const pick = [el.querySelector('.fa-section[data-section="overview"] .lq-gist'), el.querySelector(".lq-gist"), el.querySelector(".fa-summary li")];
     for (const e of pick) if (txt(e).length >= 8) return txt(e);
     if (r.gist) { const g = [...doc.querySelectorAll(r.gist)].map(txt).filter(Boolean).join("  "); if (g.length >= 8) return g; }
     for (const e of el.querySelectorAll(".fa-section p, p")) if (txt(e).length >= 20) return txt(e);
     return txt(el).slice(0, 400);
   }
-  function personalOf() {
-    const out = { birth: "", names: [], ages: [], typed: [], partner: [] }, parts = [], pdate = {};
+  /** the fields as they are now; vals: the values the loader kept when the first reading was built (element -> [value, option text]) */
+  function liveOf(/** @type {Map<any, any[]>|null} */ vals) {
+    const out = { birth: "", names: [], ages: [], typed: [], partner: [], free: [] }, parts = [], pdate = {};
     for (const e of /** @type {any[]} */ ([...doc.querySelectorAll("input, textarea, select")])) {
       if (e.closest("#lqShareDlg")) continue;
       const id = e.id || "", type = (e.type || "").toLowerCase();
       if (/^(checkbox|radio|button|submit|range|hidden|file|color)$/.test(type)) continue;
-      const v = e.tagName === "SELECT" ? (e.selectedOptions && e.selectedOptions[0] ? e.selectedOptions[0].textContent.trim() : "") : String(e.value || "").trim();
-      const raw = String(e.value || "").trim();
+      const kept = vals && vals.has(e) ? vals.get(e) : null, val = kept ? String(kept[0] == null ? "" : kept[0]) : e.value;
+      const v = e.tagName === "SELECT" ? String(kept ? kept[1] || "" : e.selectedOptions && e.selectedOptions[0] ? e.selectedOptions[0].textContent : "").trim() : String(val || "").trim();
+      const raw = String(val || "").trim();
       if (!v && !raw) continue;
       // a select left on its empty first option ("เดือน", "วัน") holds nothing the person entered: its label is not personal
       // data (it was taken out of every printed text, so "ดวงเดือนนี้" printed as "ดวง นี้")
       if (e.tagName === "SELECT" && !raw) continue;
       const partner = /^(hsP|rpB)/.test(id);
-      if (/(Name|Nick)$/i.test(id) && !/Lead/.test(id)) { (partner ? out.typed : out.names).push(raw); continue; }
+      if (/(Name|Nick)$/i.test(id) && !/Lead/.test(id)) { (partner ? out.typed : out.names).push(raw); out.free.push(raw); continue; }
       if (/Age$/i.test(id)) { out.ages.push(raw); continue; }
       if (/(Day|Month|Year|BirthYear|Time)$/.test(id) && !/^(plTime|zdYear|zdChongYear|rpYear)$/.test(id)) {
         if (partner) {
@@ -424,10 +506,91 @@
       }
       if (e.tagName === "SELECT") continue; // options the page offers (topic, province), not typed
       if (raw.length >= 2) out.typed.push(raw);
+      // free: every text the person typed outside the date fields, any length (print, include OFF: Fable review of aaa96d61)
+      out.free.push(raw);
     }
     out.birth = parts.join(" ").trim();
     out.partner = Object.values(pdate).map(a => a.join(" ").trim()).filter(Boolean);
     return out;
+  }
+  // the snapshot (relock16-19): the personal data of the reading on screen, memory only (never stored or sent).
+  //  - taken by the page when it builds a reading from the person's data, after its checks pass (LQSnap() from the loader in
+  //    fortune-notice.js / fortune-read.js -> snapshotNow): a new reading replaces it, a partner / pair form adds ({ add }), a
+  //    re-composition from the page's data (a re-word with the nickname as it is now, the report in another language) takes it
+  //    again ({ again }: OFF keeps every value the reading has used, ON shows what the text now uses). A failed submit, a field
+  //    changed or emptied, a tab, a chip, the kiosk switch do not touch it (Fable G1-G4 on 2a72c751).
+  //  - dropped by resetSnapshot(): the page's next-person / idle reset (LQSnapReset), the shared-device consent withdrawal
+  //    (fortune-kit K.dropTick) and no result on screen (relock17 N1). The reading goes with its snapshot: one still on screen a
+  //    moment later (a withdrawal with no page reset) is taken off the screen, and print / share stay off until the next reading.
+  //    A result hidden only for a while (a tab away) parks the snapshot: the same reading shown again gets it back (a page with
+  //    build hooks: no new build in between; any other page: the same text), anything else takes a new one.
+  //  - a page without build hooks (and a reading made before this module loaded with no LQSnap) is taken from its render: once
+  //    when there is none, again after the person's own submit (a form sent arms the next render to replace it).
+  /** @type {any} */ let SNAP = snapAdd(null, {}), ONS = null, parked = null;
+  let taken = false, armed = false, /** @type {string[]} */ ROOTS = []; // the reading's result roots on screen
+  const hooked = () => !!(/** @type {any} */ (root).LQSnapHooked);
+  const uniqS = (/** @type {any[]} */ a) => [...new Set(a.map(v => String(v == null ? "" : v).trim()).filter(Boolean))];
+  /** fresh: a new reading (replace); else added to it (again: ON shows the newest values, add: a partner's are added) */
+  function snapNow(/** @type {Map<any, any[]>|null} */ vals, /** @type {boolean} */ fresh, again = false) {
+    try {
+      const live = liveOf(vals || null), nm = uniqS([].concat(live.names || [])), b = String(live.birth || "").trim();
+      SNAP = snapAdd(fresh ? null : SNAP, live);
+      ONS = fresh || !ONS ? { names: nm, birth: b } : again ? { names: nm, birth: b || ONS.birth } : { names: uniqS(ONS.names.concat(nm)), birth: ONS.birth || b };
+      taken = true; armed = false; parked = null; WITHDRAWN = false; if (fresh) ROOTS = [];
+    } catch (e) { /* keep the last */ }
+  }
+  api.snapshotNow = (/** @type {any} */ o) => snapNow(null, !(o && (o.add || o.again)), !!(o && o.again));
+  const anyResult = () => !!P && P.results.some(r => vis(q(r.root)));
+  function resetSnapshot() {
+    SNAP = snapAdd(null, {}); ONS = null; parked = null; taken = false; armed = false;
+    try { /** @type {any} */ (root).LQShareSnap0 = null; } catch (e) { /* none */ }
+    // a page's reset hides its reading at once; the reading still on screen after it lost its snapshot goes too (shared device)
+    const was = ROOTS; ROOTS = [];
+    setTimeout(() => { if (taken || !P || !was.some(x => vis(q(x)))) return; WITHDRAWN = true;
+      for (const r of P.results) { const e = /** @type {any} */ (q(r.root)); if (e && was.includes(r.root) && /^#[\w-]+$/.test(r.root) && vis(e)) e.hidden = true; } }, 0);
+  }
+  api.resetSnapshot = resetSnapshot;
+  api.withdrawn = () => WITHDRAWN;
+  /* the birth is the reading's own once taken: a birth typed since (also half of one, a failed submit) only goes with OFF's words.
+     ON (shown): the names and birth the reading uses (its snapshot), not every name typed since (relock18 G5, relock19 X3) */
+  const personalOf = () => {
+    const live = liveOf(null), u = personalUnion(live, SNAP), b0 = taken && ONS ? ONS.birth : "";
+    if (b0 && u.birth !== b0) { u.partner = [...new Set([u.birth].concat(u.partner))].filter(b => b && b !== b0); u.birth = b0; }
+    u.shown = taken && ONS ? { name: ONS.names[0] || "", names: ONS.names.slice(), birth: ONS.birth }
+      : { name: uniqS([].concat(live.names || []))[0] || "", names: uniqS([].concat(live.names || [])), birth: String(live.birth || "").trim() };
+    return u;
+  };
+  function watchResults() {
+    if (!P) return;
+    const fp = () => { let h = 7; const t = P.results.map(r => { const e = q(r.root); return e ? e.textContent : ""; }).join("\u0001"); for (let i = 0; i < t.length; i++) h = (h * 31 + t.charCodeAt(i)) | 0; return h; };
+    try {
+      const k0 = /** @type {any} */ (root).LQShareSnap0;
+      // the loader's copy: one part per LQSnap before this module was there ([null, "add" | "again"] starts an added part)
+      if (Array.isArray(k0)) {
+        /** @type {[Map<any, any[]>, string][]} */ const parts = [[new Map(), "new"]];
+        for (const x of k0) { if (x[0] == null) parts.push([new Map(), x[1]]); else parts[parts.length - 1][0].set(x[0], [x[1], x[2]]); }
+        parts.forEach(([m, k], i) => { if (i === 0 || m.size) snapNow(m, i === 0, k === "again"); });
+      }
+      /** @type {any} */ (root).LQShareSnap0 = null;
+    } catch (e) { /* none */ }
+    // a form sent on a page without build hooks: its next render is a new reading (pages with hooks say so themselves)
+    doc.addEventListener("submit", () => { if (!hooked()) armed = true; }, true);
+    let was = false;
+    const check = () => {
+      if (!anyResult()) { if (was && taken && !WITHDRAWN) { const p = { snap: SNAP, ons: ONS, fp: fp(), roots: ROOTS }; resetSnapshot(); parked = p; } was = false; return; }
+      was = true;
+      if (armed && !hooked()) { const fresh = true; snapNow(null, fresh); check(); return; }
+      if (WITHDRAWN) return;
+      if (taken) { if (!ROOTS.length) ROOTS = P.results.filter(r => vis(q(r.root))).map(r => r.root); return; }
+      if (parked && (hooked() || parked.fp === fp())) { SNAP = parked.snap; ONS = parked.ons; ROOTS = parked.roots; taken = true; parked = null; return; }
+      snapNow(null, true); check();
+    };
+    check();
+    try {
+      let due = false;
+      new MutationObserver(() => { if (due) return; due = true; Promise.resolve().then(() => { due = false; check(); }); })
+        .observe(doc.body, { childList: true, subtree: true, characterData: true, attributes: true, attributeFilter: ["hidden"] });
+    } catch (e) { /* old browser */ }
   }
   function linkOf() {
     try { if (/^https?:$/.test(location.protocol)) return location.origin + location.pathname; } catch (e) { /* file: */ }
@@ -439,8 +602,11 @@
     return c && c.width > 8 && c.height > 8 ? c : null;
   }
   api.model = function (r, include) {
-    const FA = root.FortuneAI;
-    return cardModel({ page, lang: lang(), gist: gistOf(r), date: new Date(), link: linkOf(), personal: personalOf(), include, hasPhoto: !!photoOf(),
+    const FA = root.FortuneAI, opts = include;
+    // the dialog passes { birth, photo, art } (fortune-share-card.js): personal details are on only with .birth (relock14, Fable B2;
+    // an object is always truthy)
+    include = opts && typeof opts === "object" ? !!opts.birth : !!opts;
+    return cardModel({ page, lang: lang(), gist: gistOf(r, !include), date: new Date(), link: linkOf(), personal: personalOf(), include: opts, hasPhoto: !!photoOf(),
       safety: FA && FA.safety ? FA.safety : null });
   };
   api.photo = photoOf;
@@ -499,6 +665,7 @@
   };
 
   /* ---------- print ---------- */
+  /** @type {[number[], string, string, string][]} */
   const COLOURS = [
     [[220, 38, 38], "แดง", "red", "红色"], [[234, 88, 12], "ส้ม", "orange", "橙色"], [[234, 179, 8], "เหลือง", "yellow", "黄色"],
     [[212, 175, 55], "ทอง", "gold", "金色"], [[22, 163, 74], "เขียว", "green", "绿色"], [[56, 189, 248], "ฟ้า", "light blue", "浅蓝色"],
@@ -532,6 +699,9 @@
     endPrint();
     const src = (r.printRoot && q(r.printRoot)) || q(r.root); if (!src) return null;
     const lg = lang(), clone = src.cloneNode(true);
+    // include OFF (the default): this screen copy cannot leave out what the person typed or their birth data, so it prints only a
+    // privacy notice; the paper report (fortune-print.js) does that once loaded (coordinator gap 7b). ON: the screen copy as before
+    const off = !includeChecked(r);
     // canvases (charts, wheels) become pictures; the person's photo is never printed
     const oc = [...src.querySelectorAll("canvas")], cc = [...clone.querySelectorAll("canvas")];
     cc.forEach((c, i) => {
@@ -561,7 +731,8 @@
     const head = `<div class="lq-pr-head"><span>LENSIQ · ${escH(pageName(page, lg))}</span><span>${escH(dateText(new Date(), lg))}</span></div><div class="lq-pr-line">${escH(lineOf(page, lg))}</div>`;
     pv.innerHTML = '<table class="lq-pr-t"><thead><tr><td>' + head + '</td></tr></thead><tfoot><tr><td><div class="lq-pr-foot">' + escH(L[lg].made) + " LENSIQ · " + escH(dateText(new Date(), lg)) + // brand and date, no web address (entry 27 item 6)
       '</div></td></tr></tfoot><tbody><tr><td class="lq-pr-body"></td></tr></tbody></table>';
-    pv.querySelector(".lq-pr-body").appendChild(body);
+    if (off) { const n = doc.createElement("p"); n.className = "lq-pr-off"; n.textContent = L[lg].notPrinted; pv.querySelector(".lq-pr-body").appendChild(n); }
+    else pv.querySelector(".lq-pr-body").appendChild(body);
     doc.body.appendChild(pv);
     // black-and-white: every colour swatch gets its colour name next to it
     for (const e of [...pv.querySelectorAll(".lq-pr-body *")]) {
@@ -632,6 +803,7 @@
   let tick = 0, used = !!root.LQShareLoader;
   const later = () => { if (tick) return; tick = root.requestAnimationFrame ? root.requestAnimationFrame(() => { tick = 0; wire(); sync(); }) : setTimeout(() => { tick = 0; wire(); sync(); }, 50); };
   function start() {
+    watchResults();
     ensureStyle(); wire(); sync();
     const watch = { childList: true, subtree: true, attributes: true, attributeFilter: ["hidden", "data-lq-crisis", "data-lq-calm"] };
     try { new MutationObserver(later).observe(doc.body, watch); } catch (e) { /* old browser */ }

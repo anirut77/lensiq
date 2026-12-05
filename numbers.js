@@ -446,6 +446,7 @@
     else if (mode === "account") r = analyzeAccount($("#nmAcct").value);
     else r = analyzeName($("#nmName").value, wdId);
     if (r.error) { err.textContent = T(r.error, r.error); return; }
+    if (window.LQSnap) window.LQSnap(); // the reading's own data for print / share (relock18)
     hideResults(); current = r; renderResult(r); stat(mode);
   });
 
@@ -636,7 +637,9 @@
   $("#nmAgain").addEventListener("click", reset);
 
   function reset() {
+    if (window.LQSnapReset) window.LQSnapReset(); // next person (relock18)
     hideResults();
+    if (F && F.clearSharedTick) F.clearSharedTick(); // kiosk / booth: an unused consent tick does not carry over to the next person (entry 54)
     if (cardUrl) { URL.revokeObjectURL(cardUrl); cardUrl = null; }
     ["#nmPhone", "#nmPlate", "#nmHouse", "#nmAcct", "#nmName"].forEach(s => { $(s).value = ""; });
     document.querySelectorAll(".nm-cmp-in").forEach(i => { i.value = ""; });
@@ -672,7 +675,9 @@
   }
   ["pointerdown", "keydown", "wheel", "touchstart"].forEach(ev => document.addEventListener(ev, () => { if (document.body.classList.contains("nm-kiosk")) touch(); }, { passive: true }));
   function setKiosk(on) {
+    if (F && F.clearSharedTick) F.clearSharedTick(); // one tick = one reading: an unused tick does not carry over (entry 54)
     document.body.classList.toggle("nm-kiosk", on);
+    if (F && F.clearSharedTick) F.clearSharedTick(); // box shows the consent that applies in the new mode
     $("#nmKiosk").setAttribute("aria-pressed", on ? "true" : "false");
     $("#nmKioskExit").hidden = !on;
     if (on) {
@@ -685,6 +690,7 @@
   $("#nmKiosk").addEventListener("click", () => setKiosk(!document.body.classList.contains("nm-kiosk")));
   $("#nmKioskExit").addEventListener("click", () => setKiosk(false));
   document.addEventListener("fullscreenchange", () => { if (!document.fullscreenElement && wasFs) { wasFs = false; setKiosk(false); } });
+  if (/[?&](?:kiosk|booth)(?:[=&#]|$)/.test(String(location.search || ""))) setKiosk(true); // owner decision 2026-12-04 (inbox 63 item 5): ?booth / ?kiosk = kiosk mode, so the idle reset runs
 
   // วันเกิด/แหล่งอ้างอิง/ตารางอักษรจาก KB (เรนเดอร์ใหม่เมื่อสลับภาษา)
   function renderKbText() {

@@ -507,7 +507,13 @@
     // the nickname (#plNick) titles the reading only when it is a plain name and the page is not calm (crisis v3: no echo)
     var nk = /** @type {HTMLInputElement|null} */ (document.getElementById("plNick")), nick = nk ? nk.value.trim() : "", cr0 = CR();
     var calm = cr0 && cr0.calmOn ? cr0.calmOn(document) : document.documentElement.hasAttribute("data-lq-crisis");
-    $("#pv2ResTitle").textContent = nick && !calm && cr0 && cr0.plainName && cr0.plainName(nick) ? T("reading.title") + " · " + nick : T("reading.title");
+    // the nickname goes in its own element marked data-lq-typed: paper and the share card with personal details off leave it out
+    // (fortune-print.js / fortune-share.js; relock12), the screen shows it as before
+    var ttl = $("#pv2ResTitle");
+    ttl.textContent = T("reading.title");
+    if (nick && !calm && cr0 && cr0.plainName && cr0.plainName(nick)) {
+      var nsp = document.createElement("span"); nsp.setAttribute("data-lq-typed", "name"); nsp.textContent = " · " + nick; ttl.appendChild(nsp);
+    }
     out.innerHTML = head + (rd.items.length ? rd.items.map(function (i) {
       var mark = i.status === "added" ? ' <small>(' + esc(T("status.added")) + ")</small>" : "";
       return '<section class="fa-section" data-line="' + i.id + '"><h4>' + esc(i.title) + mark + "</h4><p>" + esc(i.text) + "</p></section>";

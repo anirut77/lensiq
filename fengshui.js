@@ -1,7 +1,5 @@
 /* fengshui.js — ฮวงจุ้ย (LENSIQ)
- * ส่วนที่ 1: FSCore — ฟังก์ชันคำนวณล้วน (ทดสอบด้วย Node ได้): ลี่ชุน/เดือนสุริยคติ, เลขกัว, ดาวเหิน, ทิศจากเข็มทิศ,
- *           ผังบ้าน 3×3, วิเคราะห์ภาพห้อง, สร้าง facts สำหรับ fortune-ai.js
- * ส่วนที่ 2: ส่วนติดต่อผู้ใช้ (เบราว์เซอร์เท่านั้น)
+ * FSCore: ฟังก์ชันคำนวณล้วน (ทดสอบด้วย Node) · ส่วนติดต่อผู้ใช้: เบราว์เซอร์เท่านั้น
  * ไม่ส่งวันเกิดหรือรูปออกจากเครื่อง — ส่งให้ AI เฉพาะผลคำนวณเมื่อผู้ใช้ยินยอม
  */
 (function (root) {
@@ -430,6 +428,7 @@ if (typeof window !== "undefined" && typeof document !== "undefined" && document
     var g = (document.querySelector('input[name="fsGender"]:checked') || {}).value || "n";
     var err = !d || !m ? T("fengshui.err.date", "เลือกวันและเดือนเกิด") : !isFinite(y) ? T("fengshui.err.year", "กรอกปีเกิด") : (y < 1900 || y > new Date().getFullYear() + 1) ? T("fengshui.err.range", "ปีเกิดอยู่นอกช่วงที่รองรับ (ค.ศ. 1900 ขึ้นไป) — ตรวจว่าเลือก พ.ศ./ค.ศ. ถูกต้อง") : !FS.validDate(y, m, d) ? T("fengshui.err.invalid", "วันที่นี้ไม่มีในปฏิทิน") : "";
     if (err) { msg.textContent = err; msg.classList.add("err"); return; }
+    if (window.LQSnap) window.LQSnap({ again: true }); // the birth the next reading uses, kept with the snapshot (relock19)
     var sol = FS.solarYear(y, m, d);
     var forms = g === "m" ? ["yang"] : g === "f" ? ["yin"] : ["yang", "yin"];
     state.kuaSet = { solar: sol, gender: g, active: 0, ce: y, options: forms.map(function (f) { var k = FS.kua(sol.year, f); k.solarYear = sol.year; return k; }) };
@@ -510,8 +509,7 @@ if (typeof window !== "undefined" && typeof document !== "undefined" && document
     startCam();
     if (heading == null) setHeading(+slider.value, false);
   }
-  /* กล้องผ่านโมดูลกลาง LQCam: ลำดับสำรองเมื่อกล้องไม่รองรับ, หยุด/เปิดเองเมื่อสลับแอปหรือออกจากหน้า (visibilitychange/pagehide/pageshow)
-     และปุ่มสลับ/เลือกกล้องบนภาพ AR (ซ่อนเมื่อมีกล้องตัวเดียว) — ไม่มีกล้องก็ยังใช้เข็มทิศได้ */
+  /* กล้องผ่านโมดูลกลาง LQCam (ลำดับสำรอง, หยุด/เปิดเองเมื่อสลับแอป, ปุ่มสลับกล้อง); ไม่มีกล้องก็ใช้เข็มทิศได้ */
   function camNote(msg) { var n = $("#fsCamNote"); n.hidden = !msg; n.textContent = msg || ""; }
   function camErrMsg(e) {
     if (e && e.name === "Insecure") return T("fengshui.cam.insecure", "เปิดกล้องได้เฉพาะ https:// หรือ localhost — เข็มทิศยังใช้ได้โดยไม่มีภาพกล้อง");
@@ -780,6 +778,7 @@ if (typeof window !== "undefined" && typeof document !== "undefined" && document
     var LP = window.LQPeriod && window.LQPeriod.enabled() ? window.LQPeriod : null;
     var btn = $("#fsReadBtn"), out = $("#fsReading"), facts = FS.buildFacts(LP ? Object.assign(collect(), { layer: "base" }) : collect());
     state.lastFacts = facts;
+    if (window.LQSnap) window.LQSnap(again ? { again: true } : undefined); // a new reading's own data; a re-word / language re-read uses the page's data again (relock19)
     btn.disabled = true; $("#fsAgain").disabled = true;
     out.setAttribute("aria-busy", "true");
     var consent = $("#fsConsent").checked, res;
@@ -941,6 +940,7 @@ if (typeof window !== "undefined" && typeof document !== "undefined" && document
   }
   ["pointerdown", "keydown", "touchstart"].forEach(function (ev) { document.addEventListener(ev, function () { if (isKiosk()) touch(); }, { passive: true }); });
   function setKiosk(on) {
+    $("#fsConsent").checked = false; if (AI && AI.clearSharedTick) AI.clearSharedTick(); // one tick = one reading (entry 54)
     document.body.classList.toggle("fs-kiosk", on);
     $("#fsKiosk").setAttribute("aria-pressed", on ? "true" : "false");
     $("#fsKioskExit").hidden = !on;
@@ -951,7 +951,10 @@ if (typeof window !== "undefined" && typeof document !== "undefined" && document
   $("#fsKiosk").addEventListener("click", function () { setKiosk(!isKiosk()); });
   $("#fsKioskExit").addEventListener("click", function () { setKiosk(false); });
   document.addEventListener("fullscreenchange", function () { if (!document.fullscreenElement && wasFs) { wasFs = false; setKiosk(false); } });
+  if (/[?&](?:kiosk|booth)(?:[=&#]|$)/.test(String(location.search || ""))) setKiosk(true); // owner decision 2026-12-04 (inbox 63 item 5): ?booth / ?kiosk = kiosk mode, so the idle reset runs
   function resetAll() {
+    if (window.LQSnapReset) window.LQSnapReset(); // next person / idle (relock18)
+    $("#fsConsent").checked = false; if (AI && AI.clearSharedTick) AI.clearSharedTick(); // next person: no tick carried over, also on the idle timeout (entry 54)
     state.kuaSet = null; state.recorded = {}; state.recordedDeg = {}; state.facing = ""; state.cells = [[], [], [], [], [], [], [], [], []]; state.photos = []; state.counted = false;
     $("#fsKuaForm").reset(); $("#fsKuaOut").hidden = true; $("#fsFacing").value = ""; $("#fsReading").hidden = true;
     if ($("#fsPeriod")) $("#fsPeriod").hidden = true; $("#fsShareRow").hidden = true; $("#fsAgain").hidden = true;

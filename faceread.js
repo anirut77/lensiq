@@ -1151,7 +1151,7 @@ if (typeof window !== "undefined" && typeof document !== "undefined" && document
     var img = cv.getContext("2d", { willReadFrequently: true }).getImageData(0, 0, cv.width, cv.height);
     var ageV = parseInt($("#frAge").value, 10);
     var R = FR.analyze(pts, img, ageV >= 1 && ageV <= 120 ? ageV : null);
-    current = { cv: cv, pts: pts, box: box, R: R, age: ageV >= 1 && ageV <= 120 ? ageV : null, narr: null };
+    current = { cv: cv, pts: pts, box: box, R: R, age: ageV >= 1 && ageV <= 120 ? ageV : null, narr: null }; if (window.LQSnap) window.LQSnap(); // print / share (relock18)
     drawResultImage(resCanvas, cv, pts, R);
     renderReading(R);
     narrate(false);
@@ -1194,7 +1194,7 @@ if (typeof window !== "undefined" && typeof document !== "undefined" && document
   function narrate(again) {
     if (!current) return;
     var my = ++narrToken, box = $("#frNarr"), btn = $("#frRegen"), R = current.R;
-    var facts = current.facts = FR.buildFacts(R, { topic: topic, nickname: $("#frNick").value, age: current.age });
+    var facts = current.facts = FR.buildFacts(R, { topic: topic, nickname: $("#frNick").value, age: current.age }); if (window.LQSnap) window.LQSnap({ again: true }); // the nickname as it is now (relock19)
     var useAI = !!(FA && FA.hasConsent && FA.hasConsent());
     box.setAttribute("aria-busy", "true"); btn.disabled = true;
     if (!box.firstChild || useAI) box.innerHTML = '<p class="fa-loading">' + esc(useAI ? T("faceread.narr.ai", "กำลังให้ผู้ช่วยเขียนคำทำนาย (Claude โดย Anthropic) เรียบเรียง...") : T("faceread.narr.local", "รอสักครู่ คำทำนายกำลังจะขึ้น...")) + "</p>";
@@ -1694,8 +1694,8 @@ if (typeof window !== "undefined" && typeof document !== "undefined" && document
   $("#frAgain").addEventListener("click", reset);
 
 
-  function reset() {
-    resultSec.hidden = true; current = null;
+  function reset() { if (window.LQSnapReset) window.LQSnapReset(); // next person / idle (relock18)
+    resultSec.hidden = true; current = null; if (FA && FA.clearSharedTick) FA.clearSharedTick(); // kiosk / booth: an unused tick does not carry over (entry 54)
     var ctx = resCanvas.getContext("2d"); ctx.clearRect(0, 0, resCanvas.width, resCanvas.height);
     $("#frCardImg").hidden = true; if (cardUrl) { URL.revokeObjectURL(cardUrl); cardUrl = null; }
     if (document.body.classList.contains("fr-kiosk")) $("#frAge").value = "";
@@ -1718,7 +1718,7 @@ if (typeof window !== "undefined" && typeof document !== "undefined" && document
   renderStats();
 
   /* ---------- โหมดบูธ: เต็มจอ ปุ่มใหญ่ กลับหน้าเริ่มอัตโนมัติเมื่อไม่มีการใช้งาน 60 วินาที ---------- */
-  var idleT = null, idleTick = null, wasFs = false;
+  var idleT = null, idleTick = null, wasFs = false; var kioskFromUrl = false; // kioskFromUrl: set only while the address enters kiosk mode
   function touch() {
     clearTimeout(idleT); clearInterval(idleTick);
     var el = $("#frIdle"); el.hidden = true;
@@ -1732,13 +1732,15 @@ if (typeof window !== "undefined" && typeof document !== "undefined" && document
   }
   ["pointerdown", "keydown", "wheel", "touchstart"].forEach(function (ev) { document.addEventListener(ev, function () { if (document.body.classList.contains("fr-kiosk")) touch(); }, { passive: true }); });
   function setKiosk(on) {
+    if (FA && FA.clearSharedTick) FA.clearSharedTick(); // one tick = one reading: an unused tick does not carry over (entry 54)
     document.body.classList.toggle("fr-kiosk", on);
+    if (FA && FA.clearSharedTick) FA.clearSharedTick(); // box shows the consent that applies in the new mode
     $("#frKiosk").setAttribute("aria-pressed", on ? "true" : "false");
     $("#frKioskExit").hidden = !on;
     if (on) {
       var de = document.documentElement;
       if (de.requestFullscreen && !document.fullscreenElement) de.requestFullscreen().then(function () { wasFs = true; }).catch(function () { /* iOS ไม่รองรับ ใช้โหมดบูธได้ปกติ */ });
-      if (!camera.active) btnCam.click();
+      if (!camera.active && !kioskFromUrl) btnCam.click(); // from ?booth / ?kiosk: no camera at page load, the person presses the camera button
       $("#frStage").scrollIntoView({ block: "start" });
     } else if (document.fullscreenElement && document.exitFullscreen) document.exitFullscreen().catch(function () {});
     touch();
@@ -1746,6 +1748,7 @@ if (typeof window !== "undefined" && typeof document !== "undefined" && document
   $("#frKiosk").addEventListener("click", function () { setKiosk(!document.body.classList.contains("fr-kiosk")); });
   $("#frKioskExit").addEventListener("click", function () { setKiosk(false); });
   document.addEventListener("fullscreenchange", function () { if (!document.fullscreenElement && wasFs) { wasFs = false; setKiosk(false); } });
+  if (/[?&](?:kiosk|booth)(?:[=&#]|$)/.test(String(location.search || ""))) { kioskFromUrl = true; setKiosk(true); kioskFromUrl = false; } // owner decision 2026-12-04 (inbox 63 item 5): ?booth / ?kiosk = kiosk mode, so the idle reset runs
 
   // แหล่งอ้างอิงและข้อความจาก KB
   function renderStatic() {

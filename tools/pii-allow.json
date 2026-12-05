@@ -1076,6 +1076,46 @@
    },
    "kind": "synthetic",
    "reason": "synthetic sequential test number typed into the numbers page (numerology input) to prove print / share leave typed text out; not a real number"
+  },
+  {
+   "path": "tests/unit/fortune-print-nousertext.test.js",
+   "types": {
+    "phone": 2
+   },
+   "kind": "synthetic",
+   "reason": "synthetic typed phone number (a made-up digit sequence, with and without dashes) proving a typed phone number is never printed with include off"
+  },
+  {
+   "path": "tests/e2e/fortune-print-nousertext.e2e.mjs",
+   "types": {
+    "phone": 1
+   },
+   "kind": "synthetic",
+   "reason": "synthetic phone number typed into the numbers page to prove it is never printed with include off"
+  },
+  {
+   "path": "tests/e2e/fortune-print-gaps10.e2e.mjs",
+   "types": {
+    "phone": 2
+   },
+   "kind": "synthetic",
+   "reason": "synthetic phone number (made-up digits) typed into the numbers page to prove its pairs / sum are never printed with include off"
+  },
+  {
+   "path": "tests/unit/fortune-print-gaps10.test.js",
+   "types": {
+    "phone": 3
+   },
+   "kind": "synthetic",
+   "reason": "the same synthetic phone number (made-up digits) as the typed value of the numbers share-card check"
+  },
+  {
+   "path": "tools/print-samples.mjs",
+   "types": {
+    "phone": 1
+   },
+   "kind": "synthetic",
+   "reason": "the same synthetic phone number typed into the numbers page for the print samples (include off: never on paper)"
   }
  ]
 }

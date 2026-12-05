@@ -1,7 +1,7 @@
 /* ราศีตะวันตก (Big Three: อาทิตย์ · จันทร์ · ลัคนา) — LENSIQ
    ส่วนบน: ฟังก์ชันล้วน — ทดสอบใน Node
      ดวงอาทิตย์: HSCore.sunLongitude (Meeus บทที่ 25, ~0.01°)
-     ดวงจันทร์: Meeus บทที่ 47 ตัดเหลือพจน์หลัก 34 พจน์ + นิวเทชันอย่างง่าย (ความคลาดเคลื่อน ~0.02° ≈ 2–3 นาทีของเวลา)
+     ดวงจันทร์: Meeus บทที่ 47 (34 พจน์หลัก + นิวเทชันอย่างง่าย ~0.02°)
      ลัคนา: HSCore.ascendant (เวลาดาราคติกรีนิช Meeus บทที่ 12 + สูตรลัคนามาตรฐาน)
    ส่วนล่าง: UI ในเบราว์เซอร์ (ทำงานเมื่อพบ #asApp) — วัน เวลา และสถานที่เกิดคำนวณในเครื่อง ไม่ส่งและไม่บันทึก
    ตามความเชื่อ (โปรดใช้วิจารณญาณ) ไม่ใช่การพยากรณ์ทางวิทยาศาสตร์ */
@@ -260,7 +260,7 @@ if (typeof window !== "undefined" && typeof document !== "undefined" && document
   function bigCard(role, p, sub, alt) {
     if (!p) return '<div class="as-big muted"><p class="as-role">' + esc(role) + '</p><p class="as-gl">?</p><p>' + esc(T("astro.noAsc", "ระบุเวลาและสถานที่เกิดเพื่อคำนวณลัคนา")) + "</p></div>";
     var S = KB.SIGNS[p.sign];
-    return '<div class="as-big" style="--c:' + EL_COL[S.el] + '"><p class="as-role">' + esc(role) + '</p><p class="as-gl" aria-hidden="true">' + g(p.sign) + "</p><h3>" + esc(sName(p.sign)) + ' <small lang="en">' + S.en + "</small></h3><p class=\"fk-small\">" + Math.floor(p.deg) + "° · " + esc(elName(S.el)) + "</p>" + (alt ? '<p class="as-alt">' + esc(alt) + "</p>" : "") + '<p class="as-sub">' + esc(sub) + "</p></div>";
+    return '<div class="as-big" style="--c:' + EL_COL[S.el] + '"><p class="as-role">' + esc(role) + '</p><p class="as-gl" aria-hidden="true">' + g(p.sign) + "</p><h3>" + esc(sName(p.sign)) + ' <small lang="en">' + S.en + "</small></h3><p class=\"fk-small\"><span data-lq-derived>" + Math.floor(p.deg) + "°</span> · " + esc(elName(S.el)) + "</p>" + (alt ? '<p class="as-alt">' + esc(alt) + "</p>" : "") + '<p class="as-sub">' + esc(sub) + "</p></div>";
   }
   function dateErr(y, m, d, th) {
     if (!(y >= 1900 && y <= 2100)) return T("astro.err.year", th);
@@ -281,7 +281,8 @@ if (typeof window !== "undefined" && typeof document !== "undefined" && document
     e.preventDefault();
     var inp = readInput(); $("#asMsg").textContent = inp.err || "";
     if (inp.err) return;
-    showChart(AS.chart(inp));
+    var C0 = AS.chart(inp); if (window.LQSnap) window.LQSnap(); // the reading's own data for print / share (relock18)
+    showChart(C0);
   });
   var topicOf = function (id) { return (FK.readings[id] || {}).topic || "overall"; };
   /** quiet = วาดใหม่ตอนเปลี่ยนภาษา (ไม่นับสถิติ ไม่ย้ายโฟกัส ไม่รีเซ็ตเวลาบูธ) */
@@ -304,7 +305,7 @@ if (typeof window !== "undefined" && typeof document !== "undefined" && document
     $("#asWheel").innerHTML = wheel(C);
     $("#asBig").innerHTML = bigCard(T("astro.roleSun", "☉ ราศีอาทิตย์ · ตัวตน"), C.sun, kwList(C.sun.sign).join(" · "), C.sunAlt ? T("astro.sunAlt", "วันนั้นดวงอาทิตย์ย้ายราศีพอดี ระบุเวลาเกิดเพื่อความแม่นยำ") : "") +
       bigCard(T("astro.roleMoon", "☽ ราศีจันทร์ · อารมณ์"), C.moon, zk("moon." + C.moon.sign, "p", KB.SIGNS[C.moon.sign].moon[0]), alt(C.moonAlt)) +
-      bigCard(T("astro.roleAsc", "ASC ลัคนา · ภาพลักษณ์"), C.asc, C.asc ? zk("asc." + C.asc.sign, "c", KB.SIGNS[C.asc.sign].rise[0]) : "");
+      bigCard(T("astro.roleAsc", "ASC ลัคนา · ภาพลักษณ์"), C.asc, C.asc ? zk("asc." + C.asc.sign, "c", KB.SIGNS[C.asc.sign].rise[0]) : "").replace('<div class="as-big', '<div data-lq-derived class="as-big'); // lagna: not on paper with OFF (entry 73)
     var tot = 0; Object.keys(C.elements).forEach(function (k) { tot += C.elements[k]; });
     $("#asBal").innerHTML = "<h3>" + esc(T("astro.balance", "สมดุลธาตุ")) + "</h3>" + Object.keys(C.elements).map(function (k) { return '<div class="elbar"><span>' + esc(elName(k)) + '</span><i style="--w:' + Math.round(C.elements[k] / tot * 100) + "%;--c:" + EL_COL[k] + '"></i><b>' + C.elements[k] + "</b></div>"; }).join("") +
       '<p class="fk-small">' + esc(T("astro.domLabel", "ธาตุเด่น:")) + " <b>" + esc(elName(C.dominant)) + "</b> · " + esc(modeName(C.dominantMode)) + " " + esc(T("astro.weights", "(น้ำหนัก อาทิตย์ 3 · จันทร์ 2 · ลัคนา 2)")) + "</p>";
@@ -334,8 +335,8 @@ if (typeof window !== "undefined" && typeof document !== "undefined" && document
       '</p><p class="fk-small">' + esc(T("astro.dailyNote", "ดวงจันทร์ย้ายราศีทุก 2–3 วัน คำทำนายรายวันจึงเปลี่ยนตาม")) + "</p></div>" + FK.readingBlock(rid, T("astro.dailyRdTitle", "คำทำนายวันนี้"), true, tp);
     FK.bindReading(rid, "astro", function (topic) { return AS.dailyFacts(sign, D, topic); }, { withTopics: true, topic: tp, period: "d" });
   }
-  function reset() { $("#asResult").hidden = true; $("#asCardImg").hidden = true; $("#asForm").reset(); $("#asTime").disabled = false; $("#asLatLon").hidden = true; st.chart = null; }
-  $("#asAgain").addEventListener("click", function () { reset(); $("#asForm").scrollIntoView({ block: "start" }); });
+  function reset() { if (window.LQSnapReset) window.LQSnapReset(); $("#asResult").hidden = true; $("#asCardImg").hidden = true; $("#asForm").reset(); $("#asTime").disabled = false; $("#asLatLon").hidden = true; st.chart = null; }
+  $("#asAgain").addEventListener("click", function () { FK.dropTick(); reset(); $("#asForm").scrollIntoView({ block: "start" }); });
   // #asShare / #asPrint: the shared share and print of fortune-share.js (owner order 2026-11-16); the Big Three signs are the card's art
   if (window.LQShareArt) window.LQShareArt("#asResult", function (c, x, y, w, h) {
     var C = st.chart; if (!C) return;

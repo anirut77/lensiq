@@ -186,3 +186,27 @@ comment stood in lensiq-config.js (v29, origin/main 502ec313) before the move.
 [line 176] /* LENSIQ_HELP_TOP_STICKY (75 ก): 1323 icon in the sticky bar; false = in the page */
 [line 179] /* LENSIQ_FORTUNE_THEME (decision 92): "a" = fortune theme; "classic" = previous look (docs/FORTUNE-THEME.md "Switch back") */
 ```
+
+## Shared device / fortune booth and the AI consent tick (entry 54, 2026-12-04)
+
+`window.LENSIQ_SHARED_DEVICE` is not set in `lensiq-config.js` (booth.html and photobooth.html do not load `fortune-ai.js`, and
+it must never be true site-wide: personal devices keep the per-device consent). `FortuneAI.sharedDevice()` (fortune-ai.js) is true when any of
+these holds: the page's kiosk button is on (body class `<xx>-kiosk`), `?kiosk` or `?booth` is in the address, or a deployment sets
+`window.LENSIQ_SHARED_DEVICE = true` before fortune-ai.js loads. That is how the fortune booth is switched on.
+
+On a shared device one consent tick covers one reading. `FortuneAI.clearSharedTick()` drops an unused tick and makes every consent box show
+the consent that applies in the mode it is entering. It runs on `reset()` (also the idle timeout) and on entering and leaving kiosk mode in palm,
+faceread, numbers and fengshui (fengshui also unticks its own `#fsConsent`). Test: tests/unit/booth-readiness-1204.test.js.
+
+?booth / ?kiosk enter kiosk mode (owner decision 2026-12-04, inbox 63 item 5; closes the earlier open point). On load, `?booth` or `?kiosk`
+in the address (same pattern as `sharedDevice()`: `[?&](kiosk|booth)` followed by `=`, `&`, `#` or the end) calls the page's own kiosk setter
+(`setKiosk(true)`, fortune-kit `set(true)`), exactly as the kiosk button does, so the existing idle timer (60 s, fengshui 90 s) and the reset
+(consent box unticked, unused tick dropped, reading cleared, back to the start) run. Pages covered: palm, faceread, numbers, fengshui, tarot,
+horoscope, and the fortune-kit pages astro, dream, iching, zodiac. Palm and faceread entered this way do not open the camera by itself (no permission
+prompt, no live camera or auto capture at page load; the person presses the camera button, as before). A personal device (no `?booth` / `?kiosk`) is unchanged: no kiosk, no idle reset,
+the stored consent still applies. `LENSIQ_SHARED_DEVICE` is still per booth config and never site-wide. One tick is still one reading.
+Known limits (owner to decide, code unchanged): (1) an unused tick with no reading on screen is never cleared by the idle timer: touch() returns early
+unless a result is showing (palm, faceread, horoscope, tarot, astro, zodiac need a result or started reading; only fengshui always runs the timer; dream
+also counts typed text); (2) the kiosk exit button turns the idle reset off until the page is reloaded, even while ?booth stays in the address (the tick
+stays single-use); (3) pages with FortuneAI but no kiosk button (bazi, compat, lek7, lifegraph, petread, report, taksa) have no idle reset: under
+?booth the tick is single-use only. fortune-kit again / back buttons drop the unused tick like the idle reset does. Test: tests/unit/booth-idle-1204.test.js.

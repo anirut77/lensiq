@@ -253,7 +253,7 @@
     // TH: "ที่ 15 สิงหาคม พ.ศ. 2533", "15 ส.ค. 2533", "เดือนสิงหาคม 2533", "สิงหาคม พ.ศ. 2533"
     new RegExp("(?:ที่\\s*)?(?:\\d{1,2}\\s*)?(?:เดือน\\s*)?(?:" + TH_MONTHS + ")(?:\\s*(?:ปี\\s*)?(?:" + ERA + "\\s*)?\\d{4})?", "g"),
     // EN: "15 August 1990", "August 15, 1990", "15th Aug 1990"
-    new RegExp("(?:\\b(?:the\\s+)?\\d{1,2}(?:st|nd|rd|th)?\\s+(?:of\\s+)?)?\\b(?:" + EN_MONTHS + ")(?:\\s+\\d{1,2}(?:st|nd|rd|th)?\\b)?(?:,?\\s*(?:" + ERA + "\\s*)?\\d{4}\\b)?", "gi"),
+    new RegExp("(?:\\b(?:the\\s+)?\\d{1,2}(?:st|nd|rd|th)?\\s+(?:of\\s+)?)?\\b(?:" + EN_MONTHS + ")(?![A-Za-z])(?:\\s+\\d{1,2}(?:st|nd|rd|th)?\\b)?(?:,?\\s*(?:" + ERA + "\\s*)?\\d{4}\\b)?", "gi"),
     // ZH: "1990年8月15日", "8月15日", "公元1990年"
     new RegExp("(?:" + ERA + "\\s*)?\\d{4}\\s*年(?:\\s*\\d{1,2}\\s*月)?(?:\\s*\\d{1,2}\\s*[日号])?|\\d{1,2}\\s*月\\s*\\d{1,2}\\s*[日号]", "g"),
     // numeric: "15/8/2533", "1990-08-15", and an era with its year "พ.ศ. 2533"
@@ -284,6 +284,7 @@
   const BIRTH_WORD = /เกิด|born|birth|出生|生日/i;
   const BIRTH_SIGN = /ราศี\s*เกิด|birth\s*sign|出生\s*星座|本命\s*星座/gi;
   const TH_FULL = TH_MONTHS.split("|").slice(0, 12), TH_ABBR = TH_MONTHS.split("|").slice(12).map(s => s.replace(/\\/g, ""));
+  const ZH_NUM = "一二三四五六七八九";
   const EN3 = ["jan", "feb", "mar", "apr", "may", "jun", "jul", "aug", "sep", "oct", "nov", "dec"];
   /** day and month (1-12) of a date text, or null: "15 สิงหาคม", "15 ส.ค.", "Aug 15", "15th August", "8月15日", "15日 8月", "15/8/2533" */
   function dayMonth(s) {
@@ -297,6 +298,10 @@
     if (m && !/[年月日]/.test(s)) { const r = ok(+m[1], +(m[3] || m[5])); if (r) return r; }
     let mon = 0;
     if ((m = /(\d{1,2})\s*月/.exec(s))) mon = +m[1];
+    // the month word as the pages' selects write it (relock14, Fable B3 / B4): EN "Month 5" (bazi / lifegraph / lek7 / taksa), ZH
+    // "五月" / "十二月" (report)
+    if (!mon && (m = /\bMonth\s*(\d{1,2})(?!\d)/i.exec(s))) mon = +m[1];
+    if (!mon && (m = /(十[一二]?|[一二三四五六七八九])\s*月/.exec(s))) mon = m[1][0] === "十" ? 10 + (m[1].length > 1 ? ZH_NUM.indexOf(m[1][1]) + 1 : 0) : ZH_NUM.indexOf(m[1]) + 1;
     if (!mon) { const i = TH_FULL.findIndex(x => s.includes(x)); if (i >= 0) mon = i + 1; }
     if (!mon) { const i = TH_ABBR.findIndex(x => s.includes(x)); if (i >= 0) mon = i + 1; }
     if (!mon) { const w = /\b([A-Za-z]{3})[A-Za-z]*/g; let x; while ((x = w.exec(s))) { const i = EN3.indexOf(x[1].toLowerCase()); if (i >= 0) { mon = i + 1; break; } } }
@@ -304,6 +309,77 @@
     const day = /(\d{1,2})\s*[日号]/.exec(s) || /(?<![\d年.:])(\d{1,2})(?![\d月.:])/.exec(s);
     return day ? { d: +day[1], m: mon } : null;
   }
+  /* ---------- the person's and the partner's day-month in any form (Fable review of 75677701, H1) ----------
+     A single date with an abbreviated month or no year ("Partner born 5 Sep", "Sep 5", "คู่ของคุณเกิด 5 ก.ย.", "9 月 5 号"), a range
+     with one month for both days ("5 - 9 ก.ย.", "Sep 5–9", "9月20日至25日"), a range with "to" / "ถึง" ("5 Sep to 9 Sep") or a numeric
+     "5/9 – 9/9" printed: only "d month – d month" and dates holding the full month word or the year were found, and a 1-digit day
+     never. Each form is found whole here, with every day-month it holds; one that holds the person's or the partner's day-month goes
+     whole (no "คู่ของคุณ: - 25 ก.ย." / "Partner Sep" / "伴侣 日至25日"). A range holding only the person's own day-month with a sign /
+     period label beside it stays (the sign's dates, as in the RANGE rule). */
+  const monthNo = s => {
+    s = String(s || "").replace(/\s+/g, "");
+    let i = TH_FULL.indexOf(s); if (i >= 0) return i + 1;
+    i = TH_ABBR.indexOf(s); if (i >= 0) return i + 1;
+    i = EN3.indexOf(s.slice(0, 3).toLowerCase()); return i >= 0 ? i + 1 : 0;
+  };
+  const DSEP = "\\s*(?:[–—~～-]|至|到|ถึง|\\bto\\b|\\buntil\\b|\\bthrough\\b)\\s*";
+  const DN = "(\\d{1,2})(?:st|nd|rd|th)?(?![\\d])";
+  const EMW = "((?:" + EN_MONTHS + ")(?![A-Za-z]))", THM = "(" + TH_MONTHS + ")";
+  // each: a regex and the day-months its match holds ([day, month-text-or-number] pairs; a missing month is the other end's)
+  /** @type {[RegExp, (x: any) => any[][]][]} */
+  const DAY_MONTH = [
+    // TH "5 ก.ย.", "วันที่ 5 กันยายน 2535", "5 - 9 ก.ย.", "5 ก.ย. ถึง 9 ก.ย."
+    [new RegExp("(?<![\\d.:/])(?:วันที่\\s*|ที่\\s*)?(\\d{1,2})(?:" + DSEP + "(\\d{1,2}))?\\s*(?:เดือน\\s*)?" + THM + YR + "?(?:" + DSEP + "(\\d{1,2})\\s*(?:เดือน\\s*)?" + THM + YR + "?)?", "g"),
+      x => [[x[1], x[3]], [x[2], x[3]], [x[4], x[5] || x[3]]]],
+    // ZH "9 月 5 号", "1992年9月5日", "9月20日至25日", "9月5日至9月9日"
+    [new RegExp("(?<!\\d)(?:(?:" + ERA + "\\s*)?\\d{4}\\s*年\\s*)?(\\d{1,2})\\s*月\\s*(\\d{1,2})\\s*([日号])?(?:" + DSEP + "(?:(\\d{1,2})\\s*月\\s*)?(\\d{1,2})\\s*[日号])?", "g"),
+      x => (x[3] || x[5] ? [[x[2], +x[1]], [x[5], +(x[4] || x[1])]] : [])],
+    // EN "5 Sep", "5th of September 1992", "5–9 Sep", "5 Sep to 9 Sep"
+    [new RegExp("(?<![\\d.:/])(?:\\bthe\\s+)?" + DN + "(?:" + DSEP + DN + ")?\\s+(?:of\\s+)?" + EMW + YR + "?(?:" + DSEP + DN + "\\s+(?:of\\s+)?" + EMW + YR + "?)?", "gi"),
+      x => [[x[1], x[3]], [x[2], x[3]], [x[4], x[5] || x[3]]]],
+    // EN "Sep 5", "Sep 5–9", "Sep 5 – Sep 9", "Sep 5, 1992"
+    [new RegExp("\\b" + EMW + "\\s+" + DN + "(?![A-Za-z])(?:" + DSEP + "(?:" + EMW + "\\s+)?" + DN + "(?![A-Za-z]))?" + YR + "?", "gi"),
+      x => [[x[2], x[1]], [x[4], x[3] || x[1]]]],
+    // numeric "5/9", "5/9 – 9/9" (a year after it is a full date: the date rules take it)
+    [/(?<![\d/.:])(\d{1,2})\s*\/\s*(\d{1,2})(?![\d/])(?:\s*(?:[–—~～-]|至|到|ถึง|\bto\b)\s*(\d{1,2})\s*\/\s*(\d{1,2})(?![\d/]))?/g,
+      x => [[x[1], +x[2]], [x[3], +x[4]]]],
+  ];
+  /** t with every day-month form that holds `mine` (the person's) or one of `theirs` (the partner's) taken out whole; hit() on each */
+  function cutDayMonths(t, mine, theirs, keep, hit) {
+    const eq = (a, b) => !!(a && b && a.d === b.d && a.m === b.m);
+    for (const [re, pairsOf] of DAY_MONTH) {
+      t = t.replace(re, (...a) => {
+        const m = a[0], all = a[a.length - 1], at = a[a.length - 2];
+        const ends = pairsOf(a).filter(p => p[0] && p[1]).map(p => ({ d: +p[0], m: typeof p[1] === "number" ? p[1] : monthNo(p[1]) }));
+        if (theirs.some(q => ends.some(e => eq(e, q)))) { hit(); return " "; }
+        if (!ends.some(e => eq(e, mine))) return m;
+        if (ends.length > 1) {
+          const before0 = all.slice(Math.max(0, at - 40), at), after = all.slice(at + m.length, at + m.length + 40);
+          const bornHere = BIRTH_WORD.test(before0.replace(BIRTH_SIGN, " ").split(/[·•()（）。，,;；|\n]/).pop());
+          if (!bornHere && (LABEL_BEFORE.test(before0) || LABEL_AFTER.test(after))) return keep(m);
+        }
+        hit(); return " ";
+      });
+    }
+    return t;
+  }
+  /* ---------- a month word is a date only as a date (Fable review of 75677701, H2) ----------
+     With the birth or partner month "May" every "may" was taken out ("You may find luck" -> "You find luck": a hedged reading read as
+     certain). "may", "march", "mar" and "august" are also ordinary words: alone (no day or year beside it) such a word is the month
+     only after "in / of / during / since / until / from / born …", or capitalised and, for "May", not a sentence's first word
+     ("May you find peace" is the verb). */
+  const AMBIG_MONTH = /^(?:may|march|mar\.?|august)$/i;
+  function monthMeant(m, at, all) {
+    const w = m.trim();
+    if (/\d/.test(w) || !AMBIG_MONTH.test(w)) return true;
+    const before = all.slice(Math.max(0, at - 30), at);
+    if (/\b(?:in|of|during|since|until|till|from|born|early|late|mid|month)\s*[-:]?\s*$/i.test(before)) return true;
+    if (!/^[A-Z]/.test(w)) return false;
+    if (/^may$/i.test(w)) return !/(?:^|[.!?。！？:;"“(\n])\s*$/.test(before);
+    return true;
+  }
+  const WEEKDAY = /วัน(?:อาทิตย์|จันทร์|อังคาร|พุธ|พฤหัส|ศุกร์|เสาร์)|(?:sun|mon|tues|wednes|thurs|fri|satur)day|周[一二三四五六日天]|星期[一二三四五六日天]/i;
+  const EN_MONTH_WORD = new RegExp("^(?:" + EN_MONTHS + ")$", "i");
   /** every form a birth value can take in a date (a BE year also as CE and back) */
   function birthForms(values) {
     const out = new Set();
@@ -318,7 +394,7 @@
    * Text for paper with "include" off: every date phrase that holds a birth value is taken out whole, then the share card's
    * scrub takes out the rest of what the person entered; a leftover era word or day number with no date is tidied away.
    * include on: the text as it is (the full date). Pure; fromDom uses it for every printed text.
-   * @param {string} text @param {{birth?: string, names?: string[], ages?: string[], typed?: string[]}|null} personal
+   * @param {string} text @param {{birth?: string, names?: string[], ages?: string[], typed?: string[], partner?: string[]}|null} personal
    * @param {{include?: boolean, scrub?: Function}} [o]
    */
   function scrubText(text, personal, o) {
@@ -331,7 +407,9 @@
     // birth date's, and a range with the partner's day-month at an end, or the partner's year, goes whole (privacy wins)
     const partners = [].concat(per.partner || []).map(v => String(v || "").trim()).filter(Boolean);
     const pParts = [].concat(...partners.map(v => v.split(/\s+/))).filter(x => x.length >= 3 || /^\d{4}$/.test(x));
-    const forms = birthForms(parts.filter(x => x.length >= 3 || /^\d{4}$/.test(x)).concat(pParts));
+    // an English month word typed (a partner's month select) is a date word like the birth month: it goes only as a date (H2)
+    const typedMonths = (per.typed || []).map(v => String(v || "").trim()).filter(v => EN_MONTH_WORD.test(v));
+    const forms = birthForms(parts.filter(x => x.length >= 3 || /^\d{4}$/.test(x)).concat(pParts, typedMonths));
     const SP = share(), scrub = o.scrub || (SP && SP.scrub);
     // what the person typed and their names go first, whole, even when they hold a range ("\u0E1C\u0E21\u0E40\u0E01\u0E34\u0E14 15 \u0E2A.\u0E04. - 20 \u0E2A.\u0E04. \u0E08\u0E30\u0E14\u0E35\u0E44\u0E2B\u0E21");
     // a bare number ("15", "8") or a value that is only a piece of a range in the text is a date piece and waits for the date and
@@ -342,13 +420,25 @@
     // goes first, whole, also when a birth-date word sits inside it ("is August good for my secret surgery?", "… may fire me",
     // name "August Smith"): the date rules are case-insensitive and would cut the word and leave the rest of the typed text.
     const own = [].concat(per.typed || [], per.names || [], per.ages || []).map(v => String(v || "").trim()).filter(v => v && !/^\d+$/.test(v));
+    const notMonth = v => !EN_MONTH_WORD.test(String(v || "").trim());
+    const bd = dayMonth(per.birth), pdm = partners.map(dayMonth).filter(Boolean);
     if (scrub && own.length) {
       /** @type {number[][]} */ const spans = [];
       for (const re of DATE_PHRASES.concat([RANGE])) {
         re.lastIndex = 0; let x;
         while ((x = re.exec(t))) {
           if (!x[0]) { re.lastIndex++; continue; }
-          if (re === RANGE || forms.some(f => x[0].toLowerCase().includes(f))) spans.push([x.index, x.index + x[0].length]);
+          if (re === RANGE || (forms.some(f => x[0].toLowerCase().includes(f)) && monthMeant(x[0], x.index, t))) spans.push([x.index, x.index + x[0].length]);
+        }
+        re.lastIndex = 0;
+      }
+      // a day-month form holding the person's or the partner's day-month is a date too ("9月" in "9月5日", H1)
+      for (const [re, pairsOf] of DAY_MONTH) {
+        re.lastIndex = 0; let x;
+        while ((x = re.exec(t))) {
+          if (!x[0]) { re.lastIndex++; continue; }
+          const ends = pairsOf(x).filter(p => p[0] && p[1]).map(p => ({ d: +p[0], m: typeof p[1] === "number" ? p[1] : monthNo(p[1]) }));
+          if ([bd].concat(pdm).some(q => q && ends.some(e => e.d === q.d && e.m === q.m))) spans.push([x.index, x.index + x[0].length]);
         }
         re.lastIndex = 0;
       }
@@ -361,7 +451,7 @@
         }
         return false;
       };
-      const first = own.filter(v => { RANGE.lastIndex = 0; const r = RANGE.test(v); RANGE.lastIndex = 0; return r || !piece(v); });
+      const first = own.filter(notMonth).filter(v => { RANGE.lastIndex = 0; const r = RANGE.test(v); RANGE.lastIndex = 0; return r || !piece(v); });
       if (first.length) t = scrub(t, first, false);
     }
     // own values that mark a range as the person's (F2 / F3), without over-cutting (Fable K1-K4): a value shorter than 2
@@ -372,9 +462,7 @@
     const yNow = new Date().getFullYear(), nearYear = y => [yNow - 1, yNow, yNow + 1, yNow + 542, yNow + 543, yNow + 544].includes(+y);
     const ownLow = own.filter(v => v.length >= 2 && !DATE_PIECE.test(v)).map(v => v.toLowerCase());
     const typedYears = (per.typed || []).map(v => String(v || "").trim()).filter(v => /^\d{4}$/.test(v) && !nearYear(v));
-    const bd = dayMonth(per.birth);
     const isBirth = e => { const x = dayMonth(e); return !!(bd && x && x.d === bd.d && x.m === bd.m); };
-    const pdm = partners.map(dayMonth).filter(Boolean);
     const isPartner = e => { const x = dayMonth(e); return !!(x && pdm.some(q => q.d === x.d && q.m === x.m)); };
     let cut = false;
     // fixed ranges are set aside under a mark with no digit or letter in it (nothing below can match it), and put back at the end;
@@ -412,23 +500,222 @@
       if (labelled || !birthEnd) return keep(m);
       cut = true; return " ";
     });
+    // H1: the person's and the partner's day-month in any other form (single, one month for both days, "to" / "ถึง", d/m)
+    if (bd || pdm.length) t = cutDayMonths(t, bd, pdm, keep, () => { cut = true; });
     const back = s => (kept.length ? s.replace(/\uE000([\uE100-\uE1FF])\uE001/g, (_, c) => kept[c.charCodeAt(0) - 0xE100] || "") : s);
     if (forms.length) {
       for (const re of DATE_PHRASES) {
-        t = t.replace(re, m => (forms.some(f => m.toLowerCase().includes(f)) ? ((cut = true), " ") : m));
+        // a bare month word that is not meant as a month ("you may find") stays (H2); one that goes leaves a mark so its
+        // preposition goes with it ("born in May," -> "born,")
+        t = t.replace(re, (m, at, all) => (!forms.some(f => m.toLowerCase().includes(f)) ? m : !monthMeant(m, at, all) ? m
+          : ((cut = true), /\d/.test(m) ? " " : "\uE002")));
       }
     }
-    const values = [].concat(per.typed || [], per.names || [], per.ages || [], parts.filter(x => x.length >= 3));
+    // month words go only as dates (above), never as a plain word anywhere (H2)
+    const values = [].concat(per.typed || [], per.names || [], per.ages || [], parts.filter(x => x.length >= 3)).filter(v => notMonth(v) || (per.names || []).includes(v));
     if (scrub) t = scrub(t, values, false);
     if (cut || back(t) !== String(text)) {
       // a date shell left behind ("ที่ 15 พ.ศ.", "15 พ.ศ.", "年8月", "Born on Wednesday · 15"): never a broken date on paper
-      t = t.replace(new RegExp("(?:ที่\\s*)?(?:\\d{1,2}\\s*)?" + ERA + "(?!\\s*\\d)", "g"), " ")
+      t = t.replace(/(?:\b(?:in|of|during|since|until|till|from)\s+)?\uE002/gi, " ")
+        // the partner's weekday left alone in the page line's brackets ("(วันเสาร์ · 5 ก.ย. 2535)" -> "(วันเสาร์ ·)"): it goes too
+        .replace(/[(（]\s*((?:[^()（）·]|[(（][^()（）]*[)）]){1,40}?)\s*·\s*[)）]/g, (w, inner) => (WEEKDAY.test(inner) ? " " : w.replace(/\s*·\s*(?=[)）]$)/, "")))
+        .replace(new RegExp("(?:ที่\\s*)?(?:\\d{1,2}\\s*)?" + ERA + "(?!\\s*\\d)", "g"), " ")
         .replace(/(?:^|(?<=[\s·(（]))(?:ที่\s*)?\d{1,2}(?=\s*(?:$|[·(（,，]|เวลา|\(ไม่))/g, " ")
         .replace(/(?<!\d)年\s*\d{1,2}\s*月(?:\s*\d{1,2}\s*[日号])?|(?<!\d)月\s*\d{1,2}\s*[日号]/g, " ")
         .replace(/\s*·\s*(?=$|[·(（])/g, " ").replace(/^\s*·\s*/, "")
         .replace(/\(\s*\)|（\s*）/g, "").replace(/\s{2,}/g, " ").replace(/\s+([,，、.。:：)）])/g, "$1").trim();
     }
     return back(t);
+  }
+  /* ---------- "include" OFF: print, do not clean (owner inbox entry 63 item 2, 2026-12-04) ----------
+     The paper no longer tries to clean free text. With "include personal details" off:
+     (a) the reading prints only what the system built without the person's data: a sentence (Thai: the whole text, it has no
+         sentence mark) that holds the person's or the partner's date (day-month in any form, birth / partner year BE or CE, birth
+         time, an age, or a birth word with the birth month) is not printed at all; nothing is cut out of it;
+     (b) a text that holds anything the person typed (question, names, partner names, notes, a phone number) is not printed; the
+         neutral line NEUTRAL is printed in its place;
+     (c) no month-word filter runs over generated sentences ("You may find luck" stays with a May birth month).
+     scrubText() stays for the share card's rules and as the ON path's second layer; it is no longer the OFF path. Pure. */
+  const NEUTRAL = {
+    th: "(ข้อมูลที่คุณกรอกไม่ถูกพิมพ์เพื่อความเป็นส่วนตัว)",
+    en: "(What you entered is not printed, for your privacy.)",
+    zh: "（为保护隐私，你输入的内容不会打印。）",
+  };
+  const escRe = s => String(s).replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  const EN_FULL = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+  /** a typed value that is only a date piece (day / month select, a year, a time): the date rules below handle it */
+  const datePiece = v => /^\d{1,2}$/.test(v) || /^\d{4}$/.test(v) || /^\d{1,2}\s*[:.]\s*\d{2}(?:\s*(?:น\.|am|pm))?$/i.test(v) ||
+    /^\d{1,2}\s*[日号月]$/.test(v) || EN_MONTH_WORD.test(v) || new RegExp("^(?:" + TH_MONTHS + ")$").test(v);
+  const ZW = /[\u200B-\u200D\u2060\uFEFF\u00AD]/g;
+  /** text for matching: NFKC, zero-width removed, whitespace collapsed, lower case */
+  // and SARA AM as one letter (NFKC splits ำ into ํ + า on both sides; folded back so paper and card match alike): the same as
+  // fortune-share.js normName (relock17)
+  const normT = s => String(s == null ? "" : s).normalize("NFKC").replace(ZW, "").replace(/\u0E4D\u0E32/g, "\u0E33").replace(/\s+/g, " ").trim().toLowerCase();
+  /** Chinese-numeral month / day before 月 / 日 / 号 as digits ("八月十五日" -> "8月15日"), for the date rules */
+  const ZD = { 〇: 0, 零: 0, 一: 1, 二: 2, 两: 2, 三: 3, 四: 4, 五: 5, 六: 6, 七: 7, 八: 8, 九: 9 };
+  const zhNumDate = s => s.replace(/([〇零一二两三四五六七八九十]{1,3})(?=\s*[月日号])/g, w => {
+    const i = w.indexOf("十"); if (i < 0) return w.length === 1 ? String(ZD[w]) : w;
+    const n = (i === 0 ? 1 : ZD[w[i - 1]]) * 10 + (i === w.length - 1 ? 0 : ZD[w[i + 1]]);
+    return isNaN(n) ? w : String(n);
+  });
+  /** a text that states the lagna / ascendant's sign (owner inbox entry 73: lagna is not printed with OFF); a heading or the
+   * "enter your birth time" note names no sign and stays */
+  const SIGNS = "เมษ|พฤษภ|เมถุน|มิถุน|กรกฎ|สิงห์|กันย์|ตุลย์|พิจิก|ธนู|มังกร|กุมภ์|มีน|Aries|Taurus|Gemini|Cancer|Leo|Virgo|Libra|Scorpio|Sagittarius|Capricorn|Aquarius|Pisces|白羊|金牛|双子|巨蟹|狮子|处女|天秤|天蝎|射手|摩羯|水瓶|双鱼";
+  /* relock10 (Fable review of eab2c92d, G3): the BaZi day and hour pillars of the person (and the partner) are worked out here from
+     the birth date and time (day pillar by the Julian day number, 2000-01-01 = 戊午; hour stem by 五鼠遁), with the next / previous
+     day and the next hour branch when the time is near a boundary (true solar time, the late 子 hour); a text holding one of them
+     is not printed with OFF. Three or more pillars in a row ("庚午 辛巳 庚辰 庚辰") are the chart itself and never print with OFF.
+     Today's / this month's pillar and the month / year pillar are other values and stay (unless they happen to equal one). */
+  const STEMS = "甲乙丙丁戊己庚辛壬癸", BRANCHES = "子丑寅卯辰巳午未申酉戌亥";
+  const PILLAR_RUN = new RegExp("(?:[" + STEMS + "][" + BRANCHES + "]\\s*){3,}");
+  const jdn = (y, m, d) => { const a = Math.floor((14 - m) / 12), y2 = y + 4800 - a, m2 = m + 12 * a - 3; return d + Math.floor((153 * m2 + 2) / 5) + 365 * y2 + Math.floor(y2 / 4) - Math.floor(y2 / 100) + Math.floor(y2 / 400) - 32045; };
+  const gz = i => STEMS[((i % 10) + 10) % 10] + BRANCHES[((i % 12) + 12) % 12];
+  /** the day / hour pillars a birth text ("15 พฤษภาคม 2533 07:30") can give, or [] */
+  function ownPillars(birth) {
+    const s = String(birth || ""), dm = dayMonth(s), ym = /(?<!\d)(\d{4})(?!\d)/.exec(s);
+    if (!dm || !ym) return [];
+    const y = +ym[1] > 2300 ? +ym[1] - 543 : +ym[1], tm = /(?<![\d/])(\d{1,2})\s*[:.]\s*(\d{2})(?!\d)/.exec(s);
+    const mins = tm ? +tm[1] * 60 + +tm[2] : -1, out = new Set(), offs = [0];
+    if (mins >= 22 * 60) offs.push(1);
+    if (mins >= 0 && mins < 60) offs.push(-1);
+    for (const o of offs) {
+      const i = (((jdn(y, dm.m, dm.d) + o - 2451545 + 54) % 60) + 60) % 60;
+      out.add(gz(i));
+      if (mins < 0) continue;
+      const r = (mins + 60) % 120, hb = Math.floor(((mins + 60) % 1440) / 120);
+      for (const b of [hb].concat(r < 50 ? [hb - 1] : [], r > 70 ? [hb + 1] : [])) { const bb = ((b % 12) + 12) % 12; out.add(STEMS[((i % 10) % 5 * 2 + bb) % 10] + BRANCHES[bb]); }
+    }
+    return [...out];
+  }
+  // an exact age (owner inbox entry 73: exact ages are not printed with OFF; the life-graph age list counts as exact ages, owner call
+  // still open): "อายุ 43", "ตอน 43 ปี", "43岁", "3.1 岁", "age 43"; only on a page that holds a birth date (palm / face ages stay)
+  const AGE_ANY = /อายุ\s*\d|(?:ตอน|เมื่อ|ราว|ที่|ถึง)\s*\d{1,3}(?:[.,]\d+)?\s*ปี|\d{1,3}(?:[.,]\d+)?\s*(?:岁|歲)|\b(?:ages?|aged)\s+\d/i;
+  const LAGNA_VAL = new RegExp("(?:ลัคนา|\\bascendant\\b|\\brising\\s+sign\\b|上升(?:星座)?)[^。.!?\\n()（）]{0,16}?(?:" + SIGNS + ")", "i");
+  /** what OFF looks for, from fortune-share.js personal(): { free: tests, dateIn(s) } */
+  function offFacts(personal) {
+    const per = personal || {};
+    // free values: what personal() lists as typed in text fields and names (per.free, any length); without it (older callers) the
+    // typed values that are not date pieces. Matched on normalised text (Fable review of aaa96d61): NFKC, zero-width characters
+    // removed, whitespace collapsed, case-insensitive; a number as its digits with any separator; Thai / Chinese / mixed values also
+    // with all spaces removed (the page may reformat "1กข2345" as "1กข 2345"), and a long value by its first 12 characters (a page
+    // may clip it); a 1-character value only as a word
+    const own = Array.isArray(per.free) ? [].concat(per.free, per.names || []) :
+      [].concat(per.typed || [], per.names || []).map(v => String(v || "").trim()).filter(v => v.length >= 2 && (!datePiece(v) || (per.names || []).includes(v)));
+    const free = [];
+    // the pages strip < > { } from a name before writing it into the reading (palm.js, faceread.js, fortune-ai.js; Fable G2): that
+    // form is matched too
+    const forms0 = [];
+    for (const v0 of own) { forms0.push(v0); const x = String(v0 || "").replace(/[<>{}]/g, "").trim(); if (x && x !== String(v0 || "").trim()) forms0.push(x); }
+    for (const v0 of forms0) {
+      const v = normT(v0), sq = v.replace(/\s+/g, ""); if (!sq) continue;
+      if (/^[\d\s.\-/()+]+$/.test(v)) { const d = v.replace(/\D+/g, ""); if (d) { const re = new RegExp("(?<!\\d)" + d.split("").join("[\\s.\\-/]?") + "(?!\\d)"); free.push((nt) => re.test(nt)); } continue; }
+      // a 1-character value: as a word, or written after คุณ / น้อง / พี่ ("คุณ明", "คุณฮมี": fortune-ai.js writes the nickname as
+      // "คุณ" + name; Fable G1), never before a Thai mark ("คุณค่า" with a name "ค")
+      if (sq.length === 1) { const re = new RegExp("(?<![\\p{L}\\p{N}\\p{M}])" + escRe(sq) + "(?![\\p{L}\\p{N}\\p{M}])|(?<=คุณ|น้อง|พี่)" + escRe(sq) + "(?!\\p{M})", "u"); free.push((nt) => re.test(nt)); continue; }
+      if (/^[a-z\s'.-]+$/.test(v)) { const re = new RegExp("(?<![a-z0-9])" + escRe(v).replace(/\s+/g, "\\s*") + "(?![a-z0-9])"); free.push((nt) => re.test(nt)); }
+      else free.push((nt, st) => st.includes(sq));
+      if (sq.length > 12) { const pre = sq.slice(0, 12); free.push((nt, st) => st.includes(pre)); }
+    }
+    const birthParts = String(per.birth || "").split(/\s+/).filter(Boolean);
+    const partners = [].concat(per.partner || []).map(v => String(v || "").trim()).filter(Boolean);
+    const bd = dayMonth(per.birth), pdm = partners.map(dayMonth).filter(Boolean);
+    const yNow = new Date().getFullYear(), near = y => Math.abs(y - yNow) <= 1 || Math.abs(y - 543 - yNow) <= 1;
+    const yrs = new Set();
+    const addYear = (v, always) => { if (!/^\d{4}$/.test(v)) return; const y = +v; if (!always && near(y)) return; for (const z of [y, y + 543, y - 543]) if (z > 1800 && z < 2800) yrs.add(String(z)); };
+    birthParts.forEach(v => addYear(v, true));
+    partners.forEach(p => p.split(/\s+/).forEach(v => addYear(v, true)));
+    (per.typed || []).forEach(v => addYear(String(v || "").trim(), false));
+    const times = birthParts.concat((per.typed || []).map(String)).filter(v => /^\d{1,2}\s*[:.]\s*\d{2}$/.test(v.trim())).map(v => v.trim());
+    const ages = (per.ages || []).map(v => String(v || "").trim()).filter(v => /^\d{1,3}$/.test(v));
+    // an age worked out from the birth / partner year (this year minus it, or one less) is the person's data too (gap 7a)
+    for (const v of birthParts.concat(...partners.map(p => p.split(/\s+/)))) if (/^\d{4}$/.test(v)) {
+      const ce = +v > 2300 ? +v - 543 : +v; for (const a of [yNow - ce, yNow - ce - 1]) if (a >= 0 && a < 130) ages.push(String(a));
+    }
+    const months = [bd].concat(pdm).filter(Boolean).map(x => x.m);
+    const yearRe = yrs.size ? new RegExp("(?<!\\d)(?:" + [...yrs].join("|") + ")(?!\\d)") : null;
+    const timeRe = times.length ? new RegExp("(?<![\\d:.])(?:" + times.map(t => { const m = /^(\d{1,2})\s*[:.]\s*(\d{2})$/.exec(t); return "0?" + (+m[1]) + "\\s*[:.]\\s*" + m[2]; }).join("|") + ")(?![\\d])") : null;
+    const ageRe = ages.length ? new RegExp("(?:อายุ|วัย|周岁|實歲|实岁|\\bage[ds]?|\\baged)\\s*(?:" + ages.join("|") + ")(?!\\d)|(?<!\\d)(?:" + ages.join("|") + ")\\s*(?:ปี|岁|歲|周岁|years?\\s*old|yrs?\\b)", "i") : null;
+    // the day of month of the birth / partner date echoed as a number ("จากวันที่ 15", "day 15", "the 15th", "15日" / "15号"),
+    // and a calculation line holding the date's day or month ("เดือน 8 → · วัน 15 →", "month 8 + day 15"); a day followed by a
+    // month is a date (the day-month rules above decide), and a day after 月 is part of a month-day date (gap 7a)
+    const days = [...new Set([bd].concat(pdm).filter(Boolean).map(x => x.d))];
+    const D = days.join("|"), DM = [...new Set([bd].concat(pdm).filter(Boolean).flatMap(x => [x.d, x.m]))].join("|");
+    const dayRe = days.length ? new RegExp("(?:วันที่|(?<![ก-๛])ที่|วัน|เกิด)\\s*(?:" + D + ")(?!\\d)(?!\\s*(?:" + TH_MONTHS + "))|\\bday\\s*(?:number\\s*)?(?:(?:is|of)\\s+|[:=]\\s*)?(?:" + D + ")\\b|" +
+      "\\b(?:" + D + ")(?:st|nd|rd|th)\\b(?!\\s+(?:of\\s+)?(?:" + EN_MONTHS + "))|(?<![\\d月]\\s*)(?<!\\d)(?:" + D + ")\\s*[日号]", "i") : null;
+    const calcRe = DM ? new RegExp("(?<![\\d.:])(?:" + DM + ")(?![\\d.:%°])") : null; // "15°" is an angle, not the day
+    const monthRe = months.length ? new RegExp([...new Set(months)].map(m => [TH_FULL[m - 1], escRe(TH_ABBR[m - 1]), "(?<![A-Za-z])" + EN_FULL[m - 1] + "(?![A-Za-z])",
+      "(?<![A-Za-z])" + EN_FULL[m - 1].slice(0, 3) + "\\.?(?![A-Za-z])", "(?<!\\d)" + m + "\\s*月"].join("|")).join("|")) : null;
+    // owner inbox entry 73 / Fable on 92d6f2c8, forms rated low: a month/day pair ("9/5" for 5 Sep), a 2-digit year ("'92", "92年"),
+    // Chinese-numeral dates ("九月五日"), "วัย 36" / "虚岁37" / "周岁36", a time with or without its leading zero, "day number is 15"
+    const dms = [bd].concat(pdm).filter(Boolean);
+    const mdRe = /(?<![\d/.:])(\d{1,2})\s*\/\s*(\d{1,2})(?![\d/])/g;
+    const yy = [...new Set([...yrs].filter(v => +v > 1800 && +v < 2200).map(v => v.slice(2)))];
+    const yyRe = yy.length ? new RegExp("[''‘’`]\\s?(?:" + yy.join("|") + ")(?!\\d)|(?<![\\d'‘’])(?:" + yy.join("|") + ")\\s*年") : null;
+    const xu = [...new Set(ages.flatMap(a => [+a + 1, +a + 2]).map(String))];
+    const xuRe = ages.length ? new RegExp("(?:虚岁|虛歲)\\s*(?:" + xu.concat(ages).join("|") + ")(?!\\d)") : null;
+    const pills = [...new Set([per.birth].concat(partners).flatMap(ownPillars))];
+    const pillRe = pills.length ? new RegExp(pills.join("|")) : null;
+    const ageAny = bd || pdm.length || birthParts.some(v => /^\d{4}$/.test(v)) ? AGE_ANY : null;
+    function dateIn(s) {
+      let hit = false;
+      if (PILLAR_RUN.test(s) || (pillRe && pillRe.test(s)) || (ageAny && ageAny.test(s))) return true;
+      s = zhNumDate(String(s));
+      // a range with the person's own day-month and a sign / period label beside it is the sign's dates; it stays unless it also
+      // holds a birth / partner year
+      const r = cutDayMonths(s, bd, pdm, m => (yearRe && yearRe.test(m) ? ((hit = true), " ") : ""), () => { hit = true; });
+      if (hit) return true;
+      if (yearRe && yearRe.test(r)) return true;
+      if (timeRe && timeRe.test(r)) return true;
+      if (ageRe && ageRe.test(r)) return true;
+      if (dayRe && dayRe.test(r)) return true;
+      if (calcRe && /[→=+]/.test(r) && calcRe.test(r)) return true;
+      if (yyRe && yyRe.test(r)) return true;
+      if (xuRe && xuRe.test(r)) return true;
+      if (LAGNA_VAL.test(r)) return true;
+      if (/[(（]\s*\d+[.,]\d+\s*°\s*[)）]/.test(r)) return true; // a synastry orb "(2.3°)": an exact value from both births
+      if (/[(（]\s*(?:\d|10)(?:[.,]\d+)?\s*°\s*[)）]/.test(r)) return true; // and "(2°)" (compat.js rounds it; an aspect angle is 60° or more)
+      mdRe.lastIndex = 0; let q;
+      while ((q = mdRe.exec(r))) { const a = +q[1], b = +q[2]; if (dms.some(x => x.m === a && x.d === b)) { mdRe.lastIndex = 0; return true; } }
+      if (monthRe && BIRTH_WORD.test(r.replace(BIRTH_SIGN, " ")) && monthRe.test(r)) return true;
+      // a full numeric / ISO date holding the birth or partner day-month
+      for (const re of DATE_PHRASES.slice(3, 4)) {
+        re.lastIndex = 0; let x;
+        while ((x = re.exec(r))) { const dm = dayMonth(x[0]); if (dm && [bd].concat(pdm).some(q => q && q.d === dm.d && q.m === dm.m)) { re.lastIndex = 0; return true; } }
+        re.lastIndex = 0;
+      }
+      return false;
+    }
+    return { free, dateIn, any: !!(bd || pdm.length || yearRe || timeRe || ageRe || dayRe || pillRe) };
+  }
+  /** the sentences of a text: EN at a real sentence end (not an abbreviation dot), ZH after 。！？; Thai has no sentence mark (one) */
+  function sentencesOf(s, lang) {
+    if (lang === "th") return [s];
+    const out = []; let from = 0;
+    const re = lang === "zh" ? /[。！？]+/g : /[.!?]+(?=\s)/g;
+    let m;
+    while ((m = re.exec(s))) {
+      if (lang === "en" && !realEnd(s, m.index + m[0].length - 1, lang)) continue;
+      out.push(s.slice(from, m.index + m[0].length)); from = m.index + m[0].length;
+    }
+    if (from < s.length) out.push(s.slice(from));
+    return out.map(x => x.trim()).filter(Boolean);
+  }
+  /**
+   * One printed text. include ON: the text as it is. OFF: NEUTRAL[lang] when it holds anything the person typed; otherwise the
+   * text without the sentences that hold the person's or the partner's date ("" when none is left). Nothing is cut out of a
+   * sentence. @param {string} text @param {any} personal @param {{include?: boolean, lang?: string, facts?: any}} [o]
+   */
+  function paperText(text, personal, o) {
+    o = o || {};
+    const t = String(text == null ? "" : text);
+    if (o.include || !t.trim()) return t;
+    const lang = langOf(o.lang), F = o.facts || offFacts(personal);
+    const nt = normT(t), st = nt.replace(/\s+/g, "");
+    if (F.free.some(f => f(nt, st))) return NEUTRAL[lang];
+    if ((!F.any && !PILLAR_RUN.test(t)) || !F.dateIn(t)) return t;
+    const kept = sentencesOf(t.replace(/\s+/g, " ").trim(), lang).filter(s => !F.dateIn(s));
+    const out = kept.join(lang === "zh" ? "" : " ").trim();
+    return out && !F.dateIn(out) ? out : "";
   }
   /* ---------- the same heading twice (owner inbox 2026-11-21 entry 27 item 7) ----------
      (1) A heading that repeats the heading just above it continues under that heading (its text is kept; only the repeated
@@ -546,18 +833,18 @@
      own cut, locked). No unit fits: the group is left out. */
   const LIMIT_A4 = { th: { sum: 600, main: 380, plan: 220 }, en: { sum: 700, main: 440, plan: 260 }, zh: { sum: 220, main: 140, plan: 90 } };
   const LEADIN_A4 = {
-    th: { end: [/(?:ดังนี้|ต่อไปนี้|ได้แก่|เช่น|[:：])$/, /(?:^|\s)(?:สำหรับ|เกี่ยวกับ|ในเรื่อง)\S*$/, /(?:และ|แต่|หรือ|กับ|ว่า|คือ|โดย|เพราะ|ซึ่ง)$/],
+    th: { end: [/(?:ดังนี้|ต่อไปนี้|ได้แก่|เช่น|ประกอบด้วย|อาทิ)(?:นะ)?(?:ครับ|ค่ะ|คะ|จ้ะ)?[:：]?$/, /[:：]$/, /(?:^|\s)(?:สำหรับ|เกี่ยวกับ|ในเรื่อง)\S*$/, /(?:และ|แต่|หรือ|กับ|ว่า|คือ|โดย|เพราะ|ซึ่ง)$/],
       front: /^.{0,80}?(?:ดังนี้|ต่อไปนี้)[:：]?\s+(?=\S)/ },
-    en: { end: [/(?:as follows|the following|below|including|includes?|such as|for example)[.:,]?$/i, /[:：]$/, /\b(?:and|but|with|or)[.,]?$/i],
+    en: { end: [/(?:as follows|the following|below|including|includes?|such as|for example|namely|e\.g|i\.e)[.:,]?$/i, /[:：]$/, /\b(?:and|but|with|or)[.,]?$/i],
       front: /^.{0,120}?(?:as follows|the following)[:.]?\s+(?=\S)/i },
-    zh: { end: [/(?:如下|以下|包括|例如|比如)[。：:，,]?$/, /[：:]$/, /(?:和|但|与|而|对于|关于)[。，,]?$/], front: /^.{0,60}?(?:如下|以下)[：:，,]\s*(?=\S)/ },
+    zh: { end: [/(?:如下|以下|包括|例如|比如说?|详见下文|分别是|分别为)[。：:，,]?$/, /[：:]$/, /(?:和|但|与|而|对于|关于)[。，,]?$/], front: /^.{0,60}?(?:如下|以下)[：:，,]\s*(?=\S)/ },
   };
   // a sentence mark followed by a space. A dot is not one after an abbreviation or in a number (Fable G2): Thai uses the dot for
   // abbreviations ("พ.ศ.", "ก.ค.", "10.30 น."), so in Thai text a dot ends a sentence only after a Latin word (an English sentence
   // quoted in Thai text); in English a dot after a short abbreviation ("No.", "Dr.", "vs.", "a.m.", "Sep."), a single letter,
   // or before a small letter or a digit is not a sentence end
   const SENT_END = { th: /[.!?](?=\s)/g, en: /[.!?](?=\s)/g, zh: /[。！？]/g };
-  const EN_ABBR = /(?:^|[\s(])(?:[A-Za-z]|no|nos|dr|mr|mrs|ms|st|vs|etc|approx|jr|sr|prof|fig|figs|vol|ca|cf|incl|dept|est|jan|feb|mar|apr|jun|jul|aug|sep|sept|oct|nov|dec|mon|tue|tues|wed|thu|thur|thurs|fri|sat|sun|[a-z]+\.[a-z]+)$/i;
+  const EN_ABBR = /(?:^|[\s(])(?:[A-Za-z]|no|nos|dr|mr|mrs|ms|st|vs|mt|rd|ave|ltd|co|inc|etc|approx|jr|sr|prof|fig|figs|vol|ca|cf|incl|dept|est|jan|feb|mar|apr|jun|jul|aug|sep|sept|oct|nov|dec|mon|tue|tues|wed|thu|thur|thurs|fri|sat|sun|[a-z]+\.[a-z]+)$/i;
   const realEnd = (s, i, lang) => {
     if (s[i] !== ".") return true;
     if (lang === "th" && !/[A-Za-z]$/.test(s.slice(0, i))) return false;
@@ -667,7 +954,7 @@
     return Object.assign({}, model, { sections: out, short: true });
   }
 
-  const api = { W, RW, PAGE_NO, SIZES, FONT, ICON_PATH, LEGEND, LW, legendOf, render, pageCSS, langOf, scrubText, mergeHeads, receipt, shortA4, partsWhole, CSS_FILE: "fortune-print.css" };
+  const api = { W, RW, PAGE_NO, SIZES, FONT, ICON_PATH, LEGEND, LW, legendOf, render, pageCSS, langOf, scrubText, paperText, offFacts, NEUTRAL, mergeHeads, receipt, shortA4, partsWhole, CSS_FILE: "fortune-print.css" };
 
   /* ================================ browser ================================ */
   if (typeof document === "undefined" || (NODE && !root.document)) {
@@ -714,7 +1001,7 @@
         sw.push({ hex: toHex(c), name: "" }); return;
       }
       if (n.tagName === "BR") { out += " "; return; }
-      if (n.tagName === "svg" || n.classList.contains("lq-advice") || skipEl(n, ctx.photo)) return; // advice boxes: read on their own
+      if (n.tagName === "svg" || n.classList.contains("lq-advice") || skipEl(n, ctx.photo) || (ctx.typedEl && ctx.typedEl(n)) || (ctx.derivedEl && ctx.derivedEl(n))) return; // advice boxes: read on their own
       for (const k of n.childNodes) walk(k);
     };
     for (const k of nodes) walk(k);
@@ -751,15 +1038,43 @@
    * order; headings start sections (a tab panel takes its tab's name as its heading). Never taken: controls, forms, menus,
    * banners, help controls, the in-page menu, the camera photo. With include off (the default) the names, birth data and
    * anything the person typed are taken out of every text (fortune-share.js scrub, the share card's rule).
-   * @param {Element|Element[]} rootEl @param {{lang?: string, page?: string, photo?: string, include?: boolean, personal?: any}} [o]
+   * @param {Element|Element[]} rootEl
+   * @param {{lang?: string, page?: string, photo?: string, include?: boolean, personal?: any, figure?: Function|null, link?: string}} [o]
    */
   function fromDom(rootEl, o) {
     o = o || {};
     const SP = share(), lang = langOf(o.lang || String(doc.documentElement.lang || "th").slice(0, 2));
     const per = o.personal || { names: [], birth: "", ages: [], typed: [] };
-    // include off: whole date phrases holding birth data go first, then the share card's scrub (entry 27 item 5)
-    const clean = o.include || !SP || !SP.scrub ? (s => s) : (s => (s ? scrubText(s, per, { include: false, scrub: SP.scrub }) : s));
-    const ctx = { lang, photo: o.photo || "", clean, figure: o.figure || null, figDone: false, capEl: null };
+    // include ON: the text as it is (scrubText's ON path, the second layer). OFF (owner inbox entry 63 item 2): print, do not clean:
+    // a text holding anything typed prints as the neutral line, a sentence holding the person's / partner's date is not printed
+    // (paperText); a heading, label, caption or colour name holding typed text is left out (no neutral line there)
+    const facts = o.include ? null : offFacts(per), NEU = NEUTRAL[lang];
+    // data-lq-typed="numbers" (the numbers page's reading, written from the typed number): its texts holding a digit (a pair with
+    // its positions, a sum) print as the neutral line; texts without a digit and the headings print as they are
+    const scope = { num: 0 };
+    const clean = o.include ? (s => (s ? scrubText(s, per, { include: true }) : s)) : (s => {
+      const x = s ? paperText(s, per, { include: false, lang, facts }) : s;
+      return scope.num > 0 && /\d/.test(x || "") ? NEU : x;
+    });
+    // headings, labels, captions: the numbers-reading digit rule does not apply (a heading "แผนปรับดวง 3 ข้อ" prints)
+    const label = s => { const x = o.include ? clean(s) : s ? paperText(s, per, { include: false, lang, facts }) : s; return x === NEU ? "" : x; };
+    // OFF: an element the page marks data-lq-typed (it shows what the person typed, or values made from it: a name spelled letter
+    // by letter, a number's digits and pairs, the partner block) is left out whole, with the neutral line in its place (Fable
+    // review of aaa96d61: the structural rule; paperText is the second layer)
+    const typedEl = e => !o.include && e.nodeType === 1 && e.matches('[data-lq-typed]:not([data-lq-typed="numbers"])');
+    // a heading read without its data-lq-typed parts with OFF ("คำอ่านตามตำรา · <nickname>", palm v2; relock12)
+    // and without its data-lq-derived parts ("ผังแปดอักษร · เกิด 15/5/2533", lifecal-ui.js; relock16)
+    const TYPED_PART = '[data-lq-typed]:not([data-lq-typed="numbers"]), [data-lq-derived]';
+    const headTxt = e => {
+      if (o.include || !e.querySelector(TYPED_PART)) return txt(e.textContent);
+      const c = e.cloneNode(true); c.querySelectorAll(TYPED_PART).forEach(x => x.remove()); return txt(c.textContent);
+    };
+    // OFF (owner inbox entry 73): an element the page marks data-lq-derived holds a chart value worked out from the birth data that,
+    // with the others, can rebuild the birth date (an exact degree, the BaZi day / hour pillar, the lagna / ascendant, a date of the
+    // birth year); it is left out silently (no neutral line: nothing typed is missing), a DL value with its label, a table cell alone.
+    // The weekday of birth, the sign, the animal year and the element are never marked and print.
+    const derivedEl = e => !o.include && !!e && e.nodeType === 1 && e.matches("[data-lq-derived]");
+    const ctx = { lang, photo: o.photo || "", clean, label, figure: o.figure || null, figDone: false, capEl: null, skip: new Set(), typedEl, derivedEl };
     const line = SP ? txt(SP.lineOf ? SP.lineOf(o.page || SP.page, lang) : SP.LINE[lang]) : "";
     const sections = [];
     let cur = { level: 2, heading: "", blocks: [] }; sections.push(cur);
@@ -776,7 +1091,9 @@
     // a screen paragraph cut into parts for the "read more" fold (fortune-read.js plan(): the overview cut and split() may part a
     // Thai sentence at a space) carries data-lq-para; the short A4 version joins the parts again (entry 47 item 2). Kept as a
     // non-enumerable mark: the model's own fields (and every check that compares them) stay as they were
+    const SENT_END = /[.!?。！？…:;：；"”’')）]\s*$/;
     const para = (e, extra) => {
+      if (ctx.skip.has(e)) return; // a later part of a paragraph printed whole (OFF) or not at all
       const r = inlineOf(e, ctx), b = Object.assign({ t: "p", text: r.text, sw: r.sw }, extra || {}), k = e.getAttribute && e.getAttribute("data-lq-para");
       if (k != null && k !== "") {
         Object.defineProperty(b, "part", { value: k, enumerable: false });
@@ -784,11 +1101,29 @@
         const prevPart = x => { for (let q = x.previousElementSibling; q; q = q.previousElementSibling) { if (q.getAttribute("data-lq-para") != null) return q; if (!q.matches(".lq-advice")) return null; } return null; };
         const pv = prevPart(e);
         if (!pv || pv.getAttribute("data-lq-para") !== k) {
-          const raw = [e.textContent];
+          const raw = [e.textContent], rest = [];
           for (let q = e.nextElementSibling; q; q = q.nextElementSibling) {
-            if (q.getAttribute("data-lq-para") === k) raw.push(q.textContent); else if (!q.matches(".lq-advice")) break;
+            if (q.getAttribute("data-lq-para") === k) { raw.push(q.textContent); rest.push(q); } else if (!q.matches(".lq-advice")) break;
           }
           if (raw.length > 1) Object.defineProperty(b, "whole", { value: partsWhole(raw, lang, ctx.clean), enumerable: false });
+          // the "read more" fold may cut a sentence: the gist part ends mid-sentence and its next part opens the folded body
+          // (another parent). EN / ZH (sentence marks): that part is joined back here, so no sentence is cut across two paper
+          // paragraphs ("a good chance of" | "going smoothly today."; relock14, Fable B5). Thai is cut at a space and stays.
+          if (lang !== "th" && raw.length === 1 && !SENT_END.test(raw[0])) {
+            const sc = e.closest(".fa-section") || e.parentElement, all = sc ? [...sc.querySelectorAll('[data-lq-para="' + k + '"]')] : [];
+            for (let i = all.indexOf(e) + 1; i > 0 && i < all.length && !SENT_END.test(raw[raw.length - 1]); i++) {
+              const q = all[i];
+              if (ctx.skip.has(q) || q.contains(e) || e.contains(q)) break;
+              raw.push(q.textContent); ctx.skip.add(q);
+            }
+            if (raw.length > 1) { const w = partsWhole(raw, lang, ctx.clean); Object.defineProperty(b, "whole", { value: w, enumerable: false }); b.text = w; }
+          }
+          // OFF: the paragraph is judged whole (a date or typed text may sit in any part): when it does not print as it is, it prints
+          // once as paperText gives it (the neutral line, the sentences left, or nothing) and its other parts are not read
+          if (!o.include && raw.length > 1 && b.whole !== partsWhole(raw, lang)) {
+            rest.forEach(q => ctx.skip.add(q));
+            b.text = b.whole;
+          }
         }
       }
       add(b);
@@ -796,18 +1131,25 @@
     const listOf = e => {
       const items = [];
       for (const li of e.children) {
-        if (li.tagName !== "LI" || skipEl(li, ctx.photo)) continue;
-        const first = li.firstElementChild, lead = first && /^(B|STRONG)$/.test(first.tagName) && li.firstChild === first ? ctx.clean(txt(first.textContent)) : "";
+        if (li.tagName !== "LI" || skipEl(li, ctx.photo) || derivedEl(li)) continue;
+        const first = li.firstElementChild;
+        let lead = first && /^(B|STRONG)$/.test(first.tagName) && li.firstChild === first ? ctx.label(txt(first.textContent)) : "";
+        // OFF, the numbers reading: a label holding a digit ("คู่ 11", "ผลรวม 30") is made from the typed number; it is left out (G4)
+        if (scope.num > 0 && /\d/.test(lead)) lead = "";
         const r = inlineOf(li, ctx);
         let text = r.text; if (lead && text.startsWith(lead)) text = text.slice(lead.length).trim();
         const adv = li.querySelector(".lq-advice");
         const sw = r.sw.concat(adv ? swOf(adv) : []);
         const note = adv && adv.querySelector(".lq-belief") ? txt(adv.querySelector(".lq-belief").textContent) : "";
+        // OFF: an item whose text is not printed (it holds the person's date) is left out whole, never its label alone
+        if (!text && !o.include && lead && txt(li.textContent).length > txt(first ? first.textContent : "").length + 1) continue;
+        const prev = items[items.length - 1];
+        if (!lead && !sw.length && text === NEU && prev && !prev.label && prev.text === NEU && !prev.sw.length) continue; // one neutral line
         if (text || lead || sw.length) items.push({ label: lead, text, sw, note });
       }
       return items;
     };
-    const swOf = box => [...box.querySelectorAll(".lq-sw")].map(s => ({ hex: toHex(getComputedStyle(s.querySelector(".lq-sw-chip") || s).backgroundColor) || s.getAttribute("data-hex") || "", name: ctx.clean(txt(s.textContent)) }));
+    const swOf = box => [...box.querySelectorAll(".lq-sw")].map(s => ({ hex: toHex(getComputedStyle(s.querySelector(".lq-sw-chip") || s).backgroundColor) || s.getAttribute("data-hex") || "", name: ctx.label(txt(s.textContent)) }));
     const advice = e => {
       const icons = [...e.querySelectorAll("svg[data-icon]")].map(s => s.getAttribute("data-icon"));
       const b = e.querySelector(".lq-belief");
@@ -817,11 +1159,11 @@
       const rows = [];
       for (const tr of e.querySelectorAll("tr")) {
         if (skipEl(tr, ctx.photo)) continue;
-        const r = [...tr.children].filter(c => /^T[HD]$/.test(c.tagName)).map(c => { const x = inlineOf(c, ctx); return { text: x.text, head: c.tagName === "TH", sw: x.sw }; });
+        const r = [...tr.children].filter(c => /^T[HD]$/.test(c.tagName) && !derivedEl(c)).map(c => { const x = inlineOf(c, ctx); return { text: x.text, head: c.tagName === "TH", sw: x.sw }; });
         if (r.length && r.some(c => c.text || c.sw.length)) rows.push(r);
       }
       const cap = e.querySelector("caption");
-      if (rows.length) add({ t: "table", caption: cap ? ctx.clean(txt(cap.textContent)) : "", rows });
+      if (rows.length) add({ t: "table", caption: cap ? ctx.label(txt(cap.textContent)) : "", rows });
     };
     const figure = e => {
       let src = "";
@@ -830,19 +1172,24 @@
       if (!src) return;
       const r = e.getBoundingClientRect();
       if (r.width && r.width < 40) return; // small decorations
-      add({ t: "figure", src, alt: ctx.clean(txt(e.getAttribute("alt") || e.getAttribute("aria-label") || "")), w: r.width ? Math.min(90, pxToMm(r.width)) : 60 });
+      add({ t: "figure", src, alt: ctx.label(txt(e.getAttribute("alt") || e.getAttribute("aria-label") || "")), w: r.width ? Math.min(90, pxToMm(r.width)) : 60 });
     };
     /** "label · value · note" when e is 2-4 short leaf blocks (no heading, list, table, picture, swatch); otherwise "" */
+    const DROP = "\u0000drop";
     const compact = e => {
       if (e.nodeType !== 1 || e.matches("p, li, h1, h2, h3, h4, h5, h6, .lq-advice, .lq-sw") || e.querySelector("h1, h2, h3, h4, h5, h6, ul, ol, table, canvas, img, .lq-advice, .lq-sw")) return "";
-      const kids = [...e.childNodes].filter(n => n.nodeType === 1 ? !skipEl(n, ctx.photo) : n.nodeType === 3 && txt(n.textContent));
+      if (derivedEl(e)) return DROP;
+      const kids = [...e.childNodes].filter(n => n.nodeType === 1 ? !skipEl(n, ctx.photo) && !derivedEl(n) : n.nodeType === 3 && txt(n.textContent));
+      if (!o.include && kids.some(n => n.nodeType === 1 && n.querySelector("[data-lq-derived]"))) return ""; // walked part by part
       if (kids.length < 2 || kids.length > 4 || kids.some(n => n.nodeType !== 1 || n.tagName === "P" || n.tagName === "BLOCKQUOTE")) return "";
+      if (!o.include && (e.matches("[data-lq-typed]") || e.querySelector("[data-lq-typed]"))) return ""; // walked part by part
       if (!kids.some(n => isBlock(n))) return ""; // plain inline text: an ordinary paragraph
       const parts = [];
       for (const n of kids) {
         if (n.querySelector("*") && [...n.querySelectorAll("*")].some(x => isBlock(x) || isSwatchEl(x))) return "";
-        const t = ctx.clean(txt(n.textContent));
-        if (!t) continue;
+        const raw = txt(n.textContent), t = ctx.clean(raw);
+        // OFF: a fact whose value is not printed (it holds the person's date) is left out whole, never its label alone
+        if (!t) { if (raw && !o.include) return DROP; continue; }
         if (t.length > 48) return "";
         parts.push(t);
       }
@@ -856,14 +1203,21 @@
       const f = e.closest("figure"); ctx.capEl = f ? f.querySelector("figcaption") : null; // its text is in the print figure
     };
     const walk = e => {
+      if (o.include || e.nodeType !== 1 || !e.matches('[data-lq-typed="numbers"]')) { walk0(e); return; }
+      scope.num++;
+      try { walk0(e); } finally { scope.num--; }
+    };
+    const walk0 = e => {
       if (e.nodeType === 3) { const t = ctx.clean(txt(e.textContent)); if (t) add({ t: "p", text: t }); return; }
       if (e.nodeType === 1 && ctx.photo && e.matches(ctx.photo)) { addFigure(e); return; }
       if (e.nodeType === 1 && ctx.capEl && e === ctx.capEl) return;
       if (e.nodeType !== 1 || skipEl(e, ctx.photo)) return;
+      if (typedEl(e)) { if (txt(e.textContent)) add({ t: "p", text: NEU }); return; }
+      if (derivedEl(e)) return;
       const tag = e.tagName;
-      if (/^H[1-6]$/.test(tag)) { const h = ctx.clean(txt(e.textContent)); if (h) start(+tag[1] <= 2 ? 1 : tag === "H3" ? 2 : 3, h); return; }
+      if (/^H[1-6]$/.test(tag)) { const h = ctx.label(headTxt(e)); if (h) start(+tag[1] <= 2 ? 1 : tag === "H3" ? 2 : 3, h); return; }
       if (e.getAttribute("role") === "tabpanel") {
-        const lb = e.getAttribute("aria-labelledby"), t = lb ? doc.getElementById(lb) : null, h = t ? ctx.clean(txt(t.textContent)) : "";
+        const lb = e.getAttribute("aria-labelledby"), t = lb ? doc.getElementById(lb) : null, h = t ? ctx.label(txt(t.textContent)) : "";
         if (h) { start(1, h); cur.tab = true; }
       }
       if (e.classList.contains("lq-advice")) { advice(e); return; }
@@ -871,21 +1225,23 @@
       if (tag === "UL" || tag === "OL") { const items = listOf(e); if (items.length) add({ t: "list", ordered: tag === "OL", items }); return; }
       if (tag === "DL") {
         const items = []; let k = "";
-        for (const c of e.children) { if (c.tagName === "DT") k = ctx.clean(txt(c.textContent)); else if (c.tagName === "DD") { items.push({ label: k, text: ctx.clean(txt(c.textContent)) }); k = ""; } }
+        for (const c of e.children) { if (derivedEl(c)) { if (c.tagName === "DD") k = ""; continue; } if (c.tagName === "DT") k = ctx.label(txt(c.textContent)); else if (c.tagName === "DD") { const raw = txt(c.textContent), t = !o.include && c.querySelector("[data-lq-derived]") ? inlineOf(c, ctx).text : ctx.clean(raw); if (t || !raw || o.include) items.push({ label: k, text: t }); k = ""; } } // OFF: no label left alone
         if (items.length) add({ t: "list", items }); return;
       }
       if (tag === "TABLE") { table(e); return; }
       if (tag === "CANVAS" || tag === "IMG") { figure(e); return; }
       if (tag === "svg") return; // inline icons on screen; the report draws its own
-      if (tag === "SUMMARY") { const h = ctx.clean(txt(e.textContent)); if (h) start(3, h); return; } // a <details> label, printed as a heading
+      if (tag === "SUMMARY") { const h = ctx.label(headTxt(e)); if (h) start(3, h); return; } // a <details> label, printed as a heading
       if (tag === "HR") return;
       const kids = [...e.childNodes].filter(n => n.nodeType === 1 ? !skipEl(n, ctx.figure ? "" : ctx.photo) : n.nodeType === 3 && txt(n.textContent));
       // fact cards (label / value / note in small blocks) read as one line on paper; a row of them becomes a short list
       const els = kids.filter(n => n.nodeType === 1);
       if (els.length >= 3 && els.length === kids.length && els.every(n => compact(n))) {
-        add({ t: "list", items: els.map(n => ({ text: compact(n) })) }); return;
+        const items = els.map(n => compact(n)).filter(x => x !== DROP).map(text => ({ text }));
+        if (items.length) add({ t: "list", items }); return;
       }
       const one = compact(e);
+      if (one === DROP) return;
       if (one) { add({ t: "p", text: one }); return; }
       const hasBlock = kids.some(n => n.nodeType === 1 && (isBlock(n) || /^(CANVAS|IMG)$/.test(n.tagName) || n.querySelector("canvas, img, h1, h2, h3, h4, ul, ol, table, p, div, section")));
       if (!hasBlock) { if (isBlock(e) || tag === "P" || tag === "SPAN") para(e, e.classList.contains("lq-caution") ? { caution: true } : null); return; }
@@ -908,8 +1264,9 @@
       page: o.page || (SP && SP.page) || "", lang,
       title: SP ? SP.pageName(o.page || SP.page, lang) : "LENSIQ",
       date: new Date(), link: o.link || "",
-      name: o.include && per.names && per.names[0] ? per.names[0] : "",
-      birth: o.include && per.birth ? per.birth : "",
+      // ON: the name the reading on screen holds and the reading's own birth (fortune-share.js personal().shown; relock18, Fable G5)
+      name: !o.include ? "" : per.shown ? per.shown.name || "" : per.names && per.names[0] ? per.names[0] : "",
+      birth: !o.include ? "" : per.shown ? per.shown.birth || "" : per.birth || "",
       sections: out,
     };
   }
@@ -919,9 +1276,9 @@
     return new Promise(res => {
       const me = [...doc.scripts].find(s => /fortune-print\.js/.test(s.src)), v = me && /\?v=(\d+)/.exec(me.src);
       const href = "fortune-print.css" + (v ? "?v=" + v[1] : "");
-      let l = doc.getElementById("lqp-css");
+      let l = /** @type {HTMLLinkElement|null} */ (doc.getElementById("lqp-css"));
       if (l) { if (l.sheet) res(true); else { l.addEventListener("load", () => res(true), { once: true }); l.addEventListener("error", () => res(false), { once: true }); } return; }
-      l = doc.createElement("link"); l.id = "lqp-css"; l.rel = "stylesheet"; l.href = href;
+      l = /** @type {HTMLLinkElement} */ (doc.createElement("link")); l.id = "lqp-css"; l.rel = "stylesheet"; l.href = href;
       l.onload = () => res(true); l.onerror = () => res(false);
       doc.head.appendChild(l);
     });
@@ -960,9 +1317,9 @@
       st.textContent = st.textContent.replace(/size:80mm [\d.]+mm/, "size:80mm " + mm + "mm");
     };
     measure();
-    pv.__lqpFit = measure;
+    /** @type {any} */ (pv).__lqpFit = measure;
   }
-  api.fitReceipt = () => { const pv = doc.getElementById("lqPrint"); if (pv && pv.__lqpFit) pv.__lqpFit(); };
+  api.fitReceipt = () => { const pv = /** @type {any} */ (doc.getElementById("lqPrint")); if (pv && pv.__lqpFit) pv.__lqpFit(); };
   /**
    * A page's annotated photo as a print figure. spec = { page, mode, neutral, alt, draw(canvas, {width, photo, print}),
    * head: [ids of the headline result], cap: id of the caption, consent: [box id, line id] }. Made on this device only.

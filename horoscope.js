@@ -267,13 +267,8 @@
   function sunRasi(jdUT) { var s = sidereal(sunLongitude(ttFromUT(jdUT)), jdUT); return { index: Math.floor(s / RASI_BOUND), lon: s, deg: s % 30 }; }
   function lagna(jdUT, lat, lon) { var a = ascendant(jdUT, lat, lon), s = sidereal(a, jdUT); return { index: Math.floor(s / 30), lon: s, deg: s % 30, tropical: a }; }
 
-  /** เดือนจันทรคติไทย (ใช้ร่วมกันทุกหน้า: horoscope, taksa, lek7, lifegraph ผ่าน lifecal.js)
-      ปฏิทินไทยวางอธิกมาสเป็น "เดือน 8 สองหน" เสมอ (ไม่ใช่ตามเดือนอธิกของจีนหรืออินเดีย) — จับหลักด้วยวันอาสาฬหบูชา:
-        เดือน 8 (หรือ 8 หลังในปีอธิกมาส) = เดือนจันทร์ที่จันทร์เพ็ญแรกตกตั้งแต่ 00:00 ของ 5 ก.ค. (เวลาไทย) ของปีนั้นเป็นต้นไป
-        ปีอธิกมาส = ปีที่ช่วงระหว่างเดือน 8 ของปีก่อนกับปีนั้นมี 13 เดือนจันทร์ (เดือนที่เพิ่มคือ 8 แรก)
-      ตรวจกับวันวิสาขบูชา อาสาฬหบูชา ออกพรรษา และลอยกระทงที่ประกาศจริงปี 2012–2030 (tests/unit/lifecal.test.js)
-      เป็นการคำนวณทางดาราศาสตร์ อาจต่างจากปฏิทินหลวง (สุริยยาตร) ได้หนึ่งวันในบางปี แต่เลขเดือนตรงกัน
-      คืน {month 1–12, startJD (UT, จันทร์ดับต้นเดือน), leap (true = เดือน 8 หลังของปีอธิกมาส), firstEight, adhikamas} */
+  /** เดือนจันทรคติไทย (ใช้ร่วมกันทุกหน้า ผ่าน lifecal.js): เดือน 8 = เดือนจันทร์ที่จันทร์เพ็ญแรกตกตั้งแต่ 00:00 ของ 5 ก.ค. (เวลาไทย); ปีอธิกมาสมีเดือน 8 สองหน; ตรวจใน tests/unit/lifecal.test.js
+      คืน {month 1–12, startJD, leap, firstEight, adhikamas} */
   /** จันทร์เพ็ญหลังจันทร์ดับลำดับ k (Meeus บทที่ 49 เฟส 0.5 พจน์หลัก) → JD (UT) */
   function fullMoonOf(k) {
     var kk = k + 0.5, T = kk / 1236.85, T2 = T * T, E = 1 - 0.002516 * T - 0.0000074 * T2;
@@ -888,7 +883,8 @@ if (typeof window !== "undefined" && typeof document !== "undefined" && document
     var t = $("#hsNoTime").checked ? null : parseTime($("#hsTime").value);
     var name = $("#hsName").value.trim();
     var inp = Object.assign({ y: dt.y, m: dt.m, d: dt.d, time: t, name: name }, settings());
-    try { show(HS.analyze(inp)); } catch (ex) { console.error(ex); err.textContent = T("horoscope.x.errCalc", "คำนวณไม่สำเร็จ กรุณาตรวจสอบข้อมูล"); }
+    // the snapshot after show(): the fields it fills (#hsNameNum) are then this reading's (relock19)
+    try { show(HS.analyze(inp)); if (window.LQSnap) window.LQSnap(); } catch (ex) { console.error(ex); err.textContent = T("horoscope.x.errCalc", "คำนวณไม่สำเร็จ กรุณาตรวจสอบข้อมูล"); }
   });
 
   /* ---------- แท็บ ---------- */
@@ -973,11 +969,13 @@ if (typeof window !== "undefined" && typeof document !== "undefined" && document
   }
 
   /* ---------- เนื้อหาแต่ละแท็บ ---------- */
-  function pillarCell(label, p, isDay) {
-    if (!p) return '<div class="pl pl-empty"><span class="pl-k">' + esc(label) + '</span><b class="pl-c">?</b><b class="pl-c">?</b><small>' + esc(T("horoscope.x.noTime", "ไม่ทราบเวลาเกิด")) + "</small></div>";
+  // dv: the day / hour pillar (owner inbox entry 73): left out of the paper with personal details OFF
+  function pillarCell(label, p, isDay, dv) {
+    var D = dv ? " data-lq-derived" : "";
+    if (!p) return '<div class="pl pl-empty"' + D + '><span class="pl-k">' + esc(label) + '</span><b class="pl-c">?</b><b class="pl-c">?</b><small>' + esc(T("horoscope.x.noTime", "ไม่ทราบเวลาเกิด")) + "</small></div>";
     var se = HS.STEM_EL[p.stem], be = HS.BRANCH_EL[p.branch], st = K.stems[p.stem], an = K.animals[p.branch];
     var hid = HS.HIDDEN[p.branch].map(function (s) { var e = HS.STEM_EL[s]; return '<i style="color:' + EL[e].color + '" title="' + esc(EL[e].th) + '">' + HS.STEMS[s] + "</i>"; }).join("");
-    return '<div class="pl' + (isDay ? " pl-day" : "") + '"><span class="pl-k">' + esc(label + (isDay ? T("horoscope.x.plMe", " · ตัวเรา") : "")) + "</span>" +
+    return '<div class="pl' + (isDay ? " pl-day" : "") + '"' + D + '><span class="pl-k">' + esc(label + (isDay ? T("horoscope.x.plMe", " · ตัวเรา") : "")) + "</span>" +
       '<b class="pl-c" style="color:' + EL[se].color + '">' + HS.STEMS[p.stem] + '</b><small>' + esc(isZh() ? elYY(p.stem, se) : st.th + " · " + EL[se].th + st.yy) + "</small>" +
       '<b class="pl-c" style="color:' + EL[be].color + '">' + HS.BRANCHES[p.branch] + '</b><small>' + esc(isZh() ? an.th + " · " + EL[be].th : an.th + " (" + an.an + ")" + " · " + EL[be].th) + "</small>" +
       '<span class="pl-h" aria-label="' + esc(T("horoscope.x.hidden", "ก้านแฝง")) + '">' + esc(T("horoscope.x.hidden", "ก้านแฝง")) + " " + hid + "</span></div>";
@@ -1081,7 +1079,7 @@ if (typeof window !== "undefined" && typeof document !== "undefined" && document
     var html = '<div class="hero" style="--c:' + d.hex + '"><div class="hero-dot" aria-hidden="true">' + esc(d.short) + '</div><div><span class="hero-k">' + esc(T("horoscope.x.heroK", "เกิด{d} · สี{c}", { d: dayTitle(P), c: d.color })) + '</span><h3>' + esc(deity(d)) + "</h3><p>" + esc(d.desc) + "</p></div></div>" + thaiDayNote(P);
     html += '<div class="facts">' +
       factCard(esc(T("horoscope.x.fRasi", "ราศีเกิด (ไทย)")), esc(ra.sym + " " + rasiN(P.sunRasi.index)), esc(K.rasiEl[ra.el] + " · " + ra.trait)) +
-      factCard(esc(T("horoscope.x.fLagna", "ลัคนา")), P.lagna ? esc(rasiN(P.lagna.index)) : "—", esc(P.lagna ? T("horoscope.x.approx", "คำนวณโดยประมาณ") : T("horoscope.x.needTime", "ใส่เวลาเกิดเพื่อคำนวณ"))) +
+      factCard(esc(T("horoscope.x.fLagna", "ลัคนา")), P.lagna ? esc(rasiN(P.lagna.index)) : "—", esc(P.lagna ? T("horoscope.x.approx", "คำนวณโดยประมาณ") : T("horoscope.x.needTime", "ใส่เวลาเกิดเพื่อคำนวณ"))).replace('class="fact"', 'class="fact" data-lq-derived') +
       factCard(esc(T("horoscope.x.fYear", "ปีนักษัตร")), esc(yearN(z.thai.animal)), esc((isZh() ? "" : K.animals[z.thai.animal].an + " · ") + elN(HS.STEM_EL[HS.cyc(z.thai.year - 4).stem]))) +
       factCard(esc(T("horoscope.x.fDm", "ธาตุประจำตัว (ปาจื้อ)")), esc(elLabel(P.dayMaster)), esc(stemLabel(P.bazi.day.stem)), dm.color) +
       factCard(esc(T("horoscope.x.fLp", "เลขชีวิต")), String(P.lifePath.value), esc(lp.k)) +
@@ -1144,15 +1142,15 @@ if (typeof window !== "undefined" && typeof document !== "undefined" && document
     // ราศีและลัคนา
     var lag = P.lagna;
     html += '<div class="hs-grid2"><section class="hs-block"><h3>' + esc(T("horoscope.x.hRasi", "ราศีและลัคนา (แบบไทย นิรายนะ)")) + '</h3><dl class="kv">' +
-      "<dt>" + esc(T("horoscope.x.kSunRasi", "ราศีเกิด (อาทิตย์สถิต)")) + "</dt><dd><b>" + esc(ra.sym + " " + rasiN(P.sunRasi.index)) + "</b> " + P.sunRasi.deg.toFixed(1) + "°<br><small>" + esc(K.rasiEl[ra.el] + T("horoscope.x.rangeApprox", " · ช่วงโดยประมาณ ") + ra.range) + "</small></dd>" +
-      "<dt>" + esc(T("horoscope.x.fLagna", "ลัคนา")) + "</dt><dd>" + (lag ? "<b>" + esc(rasiN(lag.index)) + "</b> " + lag.deg.toFixed(1) + "°<br><small>" + esc(K.rasi[lag.index].trait) + "</small>" : esc(T("horoscope.x.needTimeLagna", "ใส่เวลาเกิดเพื่อคำนวณลัคนา"))) + "</dd>" +
+      "<dt>" + esc(T("horoscope.x.kSunRasi", "ราศีเกิด (อาทิตย์สถิต)")) + "</dt><dd><b>" + esc(ra.sym + " " + rasiN(P.sunRasi.index)) + "</b> <span data-lq-derived>" + P.sunRasi.deg.toFixed(1) + "°</span><br><small>" + esc(K.rasiEl[ra.el] + T("horoscope.x.rangeApprox", " · ช่วงโดยประมาณ ") + ra.range) + "</small></dd>" +
+      "<dt data-lq-derived>" + esc(T("horoscope.x.fLagna", "ลัคนา")) + "</dt><dd data-lq-derived>" + (lag ? "<b>" + esc(rasiN(lag.index)) + "</b> " + lag.deg.toFixed(1) + "°<br><small>" + esc(K.rasi[lag.index].trait) + "</small>" : esc(T("horoscope.x.needTimeLagna", "ใส่เวลาเกิดเพื่อคำนวณลัคนา"))) + "</dd>" +
       "</dl><p class=\"hs-small\">" + esc(T("horoscope.x.rasiHow", "คำนวณจากตำแหน่งดวงอาทิตย์จริงและอายนางศ์ลาหิรี (ใกล้เคียงสุริยยาตรของไทย ต่างกันราว 1°) ")) +
-      (lag ? esc(T("horoscope.x.lagnaHow", "ลัคนาใช้พิกัด {place} ({lat}, {lon}) เวลา UTC{tz} — เป็นค่าโดยประมาณ ถ้าใกล้รอยต่อราศี (ต่ำกว่า 1° หรือเกิน 29°) ตำราไทยอาจได้ราศีข้างเคียง", { place: placeName(inp), lat: inp.lat.toFixed(2), lon: inp.lon.toFixed(2), tz: (inp.tz >= 0 ? "+" : "") + inp.tz })) : "") + "</p></section>";
+      (lag ? "<span data-lq-derived>" + esc(T("horoscope.x.lagnaHow", "ลัคนาใช้พิกัด {place} ({lat}, {lon}) เวลา UTC{tz} — เป็นค่าโดยประมาณ ถ้าใกล้รอยต่อราศี (ต่ำกว่า 1° หรือเกิน 29°) ตำราไทยอาจได้ราศีข้างเคียง", { place: placeName(inp), lat: inp.lat.toFixed(2), lon: inp.lon.toFixed(2), tz: (inp.tz >= 0 ? "+" : "") + inp.tz })) + "</span>" : "") + "</p></section>";
     // ปีนักษัตร
     var c = z.chinese.cny;
     html += '<section class="hs-block"><h3>' + esc(T("horoscope.x.fYear", "ปีนักษัตร")) + '</h3><dl class="kv">' +
-      "<dt>" + esc(T("horoscope.x.kThaiYear", "แบบไทย")) + "</dt><dd><b>" + esc(yearN(z.thai.animal)) + "</b> <small>" + esc(T("horoscope.x.thaiYearNote", "(เปลี่ยนวันขึ้น 1 ค่ำ เดือน 5 ≈ {d})", { d: thDate(z.thai.month5.y, z.thai.month5.m, z.thai.month5.d) })) + "</small></dd>" +
-      "<dt>" + esc(T("horoscope.x.kCnYear", "แบบจีน (ตรุษจีน)")) + "</dt><dd><b>" + esc(yearN(z.chinese.animal)) + "</b> " + esc(elN(HS.STEM_EL[z.chinese.stem])) + " <small>" + esc(T("horoscope.x.cnyNote", "(ตรุษจีน {d})", { d: thDate(c.y, c.m, c.d) })) + "</small></dd>" +
+      "<dt>" + esc(T("horoscope.x.kThaiYear", "แบบไทย")) + "</dt><dd><b>" + esc(yearN(z.thai.animal)) + "</b> <small data-lq-derived>" + esc(T("horoscope.x.thaiYearNote", "(เปลี่ยนวันขึ้น 1 ค่ำ เดือน 5 ≈ {d})", { d: thDate(z.thai.month5.y, z.thai.month5.m, z.thai.month5.d) })) + "</small></dd>" +
+      "<dt>" + esc(T("horoscope.x.kCnYear", "แบบจีน (ตรุษจีน)")) + "</dt><dd><b>" + esc(yearN(z.chinese.animal)) + "</b> " + esc(elN(HS.STEM_EL[z.chinese.stem])) + " <small data-lq-derived>" + esc(T("horoscope.x.cnyNote", "(ตรุษจีน {d})", { d: thDate(c.y, c.m, c.d) })) + "</small></dd>" +
       "<dt>" + esc(T("horoscope.x.kLichun", "ปาจื้อ (ลี่ชุน)")) + "</dt><dd><b>" + esc(yearN(z.lichun.animal)) + "</b> <small>" + esc(T("horoscope.x.lichunNote", "(เปลี่ยนวันลี่ชุน ≈ 4 ก.พ.)")) + "</small></dd></dl>" +
       (z.differ ? '<p class="note">' + esc(T("horoscope.x.differ", "วันเกิดของคุณอยู่ช่วงรอยต่อปีนักษัตร แต่ละระบบจึงให้ปีต่างกัน — ทุกแบบถูกต้องตามหลักของตัวเอง")) + "</p>" : "") +
       '<p class="hs-small">' + esc(T("horoscope.x.yearHow", "ตำราไทยส่วนใหญ่เปลี่ยนนักษัตรวันขึ้น 1 ค่ำ เดือน 5 (บางแหล่งระบุเดือนอ้าย และไม่ใช่วันสงกรานต์) วันจันทรคติที่นี่คำนวณจากดิถีจันทร์ดับ คลาดเคลื่อนได้ ±1 วัน")) + "</p>" +
@@ -1182,11 +1180,11 @@ if (typeof window !== "undefined" && typeof document !== "undefined" && document
   function renderBazi(P) {
     var b = P.bazi, dm = EL[P.dayMaster], f = P.favorable, fe = EL[f.primary], fe2 = EL[f.secondary];
     var yEl = EL[HS.STEM_EL[b.year.stem]];
-    var html = '<section class="hs-block"><h3>' + esc(T("horoscope.x.hPillars", "สี่เสา (四柱八字)")) + '</h3><div class="pillars">' + pillarCell(T("horoscope.x.plYear", "ปี 年"), b.year) + pillarCell(T("horoscope.x.plMonth", "เดือน 月"), b.month) + pillarCell(T("horoscope.x.plDay", "วัน 日"), b.day, true) + pillarCell(T("horoscope.x.plHour", "ยาม 時"), b.hour) + "</div>" +
-      '<p class="reading">' + esc(T("horoscope.x.pillarLine", "ปี{y} ธาตุ{ye} · เดือน{m} · วัน{d}", { y: K.animals[b.year.branch].th, ye: yEl.th, m: K.animals[b.month.branch].th, d: isZh() ? b.day.gz : K.stems[b.day.stem].th + K.animals[b.day.branch].th }) +
+    var html = '<section class="hs-block"><h3>' + esc(T("horoscope.x.hPillars", "สี่เสา (四柱八字)")) + '</h3><div class="pillars">' + pillarCell(T("horoscope.x.plYear", "ปี 年"), b.year) + pillarCell(T("horoscope.x.plMonth", "เดือน 月"), b.month) + pillarCell(T("horoscope.x.plDay", "วัน 日"), b.day, true, true) + pillarCell(T("horoscope.x.plHour", "ยาม 時"), b.hour, false, true) + "</div>" +
+      '<p class="reading" data-lq-derived>' + esc(T("horoscope.x.pillarLine", "ปี{y} ธาตุ{ye} · เดือน{m} · วัน{d}", { y: K.animals[b.year.branch].th, ye: yEl.th, m: K.animals[b.month.branch].th, d: isZh() ? b.day.gz : K.stems[b.day.stem].th + K.animals[b.day.branch].th }) +
         (b.hour ? T("horoscope.x.pillarHour", " · ยาม{h}", { h: K.animals[b.hour.branch].th }) : "")) + "</p>" +
       (b.unsure ? '<p class="note">' + esc(T("horoscope.x.unsure", "วันเกิดตรงกับวันเปลี่ยนเดือนตามสุริยคติจีน ถ้าไม่ทราบเวลา เสาเดือนอาจเป็นเดือนข้างเคียง")) + "</p>" : "") +
-      (P.input.time && P.input.time.h >= 23 ? '<p class="note">' + esc(T("horoscope.x.ziNote", "เกิดยามจื่อดึก (23:00 น. ขึ้นไป) ใช้วิธี: {m} (ปรับได้ในตั้งค่าเพิ่มเติม)", { m: b.ziMode === "23" ? T("horoscope.x.zi23", "เปลี่ยนวันตอน 23:00") : T("horoscope.x.zi00", "เปลี่ยนวันตอนเที่ยงคืน") })) + "</p>" : "") + "</section>";
+      (P.input.time && P.input.time.h >= 23 ? '<p class="note" data-lq-derived>' + esc(T("horoscope.x.ziNote", "เกิดยามจื่อดึก (23:00 น. ขึ้นไป) ใช้วิธี: {m} (ปรับได้ในตั้งค่าเพิ่มเติม)", { m: b.ziMode === "23" ? T("horoscope.x.zi23", "เปลี่ยนวันตอน 23:00") : T("horoscope.x.zi00", "เปลี่ยนวันตอนเที่ยงคืน") })) + "</p>" : "") + "</section>";
     html += '<div class="hs-grid2"><section class="hs-block dm" style="--c:' + dm.color + ";--s:" + dm.soft + '"><span class="fact-k">' + esc(T("horoscope.x.dmK", "ธาตุประจำตัว (Day Master 日主)")) + '</span><h3 class="dm-h">' + esc(isZh() ? HS.STEMS[b.day.stem] + dm.zh + " · " + elYY(b.day.stem, P.dayMaster) : dm.zh + " " + K.stems[b.day.stem].th + " · " + dm.th + K.stems[b.day.stem].yy) + "</h3><p>" + esc(dm.dm) + "</p>" +
       '<p class="hs-small">' + esc(T("horoscope.x.strength", "ความแข็งของธาตุตัวเอง (ธาตุเดียวกัน + ธาตุที่หนุน): {p}% → {s}", { p: Math.round(f.ratio * 100), s: f.strong ? T("horoscope.x.strong", "ค่อนข้างแข็ง") : T("horoscope.x.weak", "ค่อนข้างอ่อน") })) + "</p></section>" +
       '<section class="hs-block"><h3>' + esc(T("horoscope.x.hUseful", "ธาตุเสริม (แบบง่าย)")) + "</h3><p>" + esc(T("horoscope.x.usefulEl", "ธาตุที่ช่วยให้สมดุล: ")) + elChip(f.primary) + " " + elChip(f.secondary) + "</p><dl class=\"kv\"><dt>" + esc(T("horoscope.x.kLuckyColor", "สีนำโชค")) + "</dt><dd>" + esc(fe.colors + " / " + fe2.colors) + "</dd><dt>" + esc(T("horoscope.x.kLuckyDir", "ทิศมงคล")) + "</dt><dd>" + esc(fe.dir) + "</dd><dt>" + esc(T("horoscope.x.kNum", "เลขเสริม")) + "</dt><dd>" + esc(fe.num) + "</dd><dt>" + esc(T("horoscope.x.kTip", "เคล็ดลับ")) + "</dt><dd>" + esc(fe.boost) + "</dd></dl>" +
@@ -1196,8 +1194,8 @@ if (typeof window !== "undefined" && typeof document !== "undefined" && document
       '<p class="hs-small">' + esc(T("horoscope.x.pentaLegend", "ลูกศรทึบ = วงจรให้กำเนิด (ไม้→ไฟ→ดิน→ทอง→น้ำ→ไม้) · เส้นประ = วงจรข่ม · วงขอบเข้ม = ธาตุตัวเรา · ★ = ธาตุเสริม")) + "</p></div></div></section>";
     var lc = HS.localFromJD(b.lichun, 7);
     html += '<details class="hs-how"><summary>' + esc(T("fortune.common.howCalc", "ดูวิธีคำนวณ")) + '</summary><ul class="hs-small">' +
-      "<li>" + esc(T("horoscope.x.how1", "เสาปี: เปลี่ยนที่ลี่ชุน 立春 (อาทิตย์ลองจิจูด 315°) ปีนี้ตรงกับ {d} {t} น. (เวลาไทย)", { d: thDate(lc.y, lc.m, lc.d), t: hm(lc.h, lc.mi) })) + "</li>" +
-      "<li>" + esc(T("horoscope.x.how2", "เสาเดือน: ลองจิจูดดวงอาทิตย์ขณะเกิด {l}° → เดือนที่ {n} นับจากเดือนขาล 寅 (เปลี่ยนทุก 30° ที่ 315°, 345°, 15° …)", { l: b.sunLon.toFixed(2), n: b.monthIndex + 1 })) + "</li>" +
+      "<li data-lq-derived>" + esc(T("horoscope.x.how1", "เสาปี: เปลี่ยนที่ลี่ชุน 立春 (อาทิตย์ลองจิจูด 315°) ปีนี้ตรงกับ {d} {t} น. (เวลาไทย)", { d: thDate(lc.y, lc.m, lc.d), t: hm(lc.h, lc.mi) })) + "</li>" +
+      "<li data-lq-derived>" + esc(T("horoscope.x.how2", "เสาเดือน: ลองจิจูดดวงอาทิตย์ขณะเกิด {l}° → เดือนที่ {n} นับจากเดือนขาล 寅 (เปลี่ยนทุก 30° ที่ 315°, 345°, 15° …)", { l: b.sunLon.toFixed(2), n: b.monthIndex + 1 })) + "</li>" +
       "<li>" + esc(T("horoscope.x.how3", "เสาวัน: จากเลขวันจูเลียน (1 ม.ค. 2000 = 戊午) รอบ 60 วัน")) + "</li>" +
       "<li>" + esc(T("horoscope.x.how4", "เสายาม: ช่วงละ 2 ชั่วโมงตามเวลานาฬิกา (ไม่ปรับเวลาสุริยะจริง) ก้านยามตามสูตร 五鼠遁")) + "</li>" +
       "<li>" + esc(T("horoscope.x.how5", "ตำแหน่งดวงอาทิตย์ตามสูตร VSOP87 แบบย่อ รวมนิวเทชันและความคลาดของแสง เวลาสารทคลาดไม่เกินราว 1 นาที ตรวจสอบกับตารางสารทที่หอดูดาวเผยแพร่ปี 2023–2026")) + "</li></ul></details>";
@@ -1211,7 +1209,7 @@ if (typeof window !== "undefined" && typeof document !== "undefined" && document
       '<section class="hs-block bignum"><span class="fact-k">' + esc(T("horoscope.x.bdK", "เลขวันเกิด (Birthday Number)")) + '</span><b class="big">' + P.birthday + "</b><h3>" + esc(bd.k) + "</h3><p>" + esc(bd.t) + "</p><p class=\"hs-small\">" + esc(T("horoscope.x.bdHow", "จากวันที่ {d} ลดเหลือหลักเดียว (ยกเว้น 11, 22)", { d: inp.d })) + "</p></section></div>";
     html += '<section class="hs-block"><h3>' + esc(T("horoscope.x.hName", "ผลรวมเลขชื่อ (เลขศาสตร์ไทย)")) + "</h3><label>" + esc(T("horoscope.x.nameLabel", "ชื่อที่ต้องการคำนวณ")) +
       '<input id="hsNameNum" type="text" maxlength="60" autocomplete="off" value="' + esc(plainName(inp.name)) + '" placeholder="' + esc(T("horoscope.x.namePh", "พิมพ์ชื่อภาษาไทย")) +
-      '"></label><div id="hsNameOut" aria-live="polite"></div>' +
+      '"></label><div id="hsNameOut" aria-live="polite" data-lq-typed></div>' +
       '<p class="hs-small">' + esc(T("horoscope.x.nameNote", "ค่าพยัญชนะตามตารางที่เผยแพร่ทั่วไป (ก ด ถ ท ภ = 1, ข บ ป ง ช = 2 …) ส่วนสระและวรรณยุกต์ใช้ค่าที่พบบ่อย แต่ละสำนักกำหนดต่างกันเล็กน้อย ชื่อไม่ถูกบันทึก")) + "</p></section>";
     $("#pn-nu").innerHTML = html;
     var upd = function () {
@@ -1258,6 +1256,7 @@ if (typeof window !== "undefined" && typeof document !== "undefined" && document
     if (dt.err) { err.textContent = dt.err; return; }
     var s = settings();
     var P2 = HS.analyze(Object.assign({}, s, { y: dt.y, m: dt.m, d: dt.d, time: parseTime($("#hsPTime").value), name: "", lunarMonthOverride: null }));
+    if (window.LQSnap) window.LQSnap({ add: true });
     lastPartner = { P2: P2, name: plainName($("#hsPName").value.trim()) }; // v3: a crisis partner name is never shown back
     renderCompat(current, P2, lastPartner.name);
   });
@@ -1395,6 +1394,8 @@ if (typeof window !== "undefined" && typeof document !== "undefined" && document
 
 
   function reset() {
+    if (FA && FA.clearSharedTick) FA.clearSharedTick(); // kiosk / booth: an unused consent tick does not carry over to the next person (one tick = one reading)
+    if (window.LQSnapReset) window.LQSnapReset(); // next person / idle: the last reading's personal data goes (relock18)
     resultSec.hidden = true; current = null; lastPartner = null;
     $("#hsCardImg").hidden = true; if (cardUrl) { URL.revokeObjectURL(cardUrl); cardUrl = null; }
     $("#hsForm").reset(); $("#hsPartner").reset(); $("#hsCompat").innerHTML = ""; $("#hsYearHint").textContent = ""; $("#hsErr").textContent = "";
@@ -1434,7 +1435,9 @@ if (typeof window !== "undefined" && typeof document !== "undefined" && document
   }
   ["pointerdown", "keydown", "wheel", "touchstart"].forEach(function (ev) { document.addEventListener(ev, function () { if (document.body.classList.contains("hs-kiosk")) touch(); }, { passive: true }); });
   function setKiosk(on) {
+    if (FA && FA.clearSharedTick) FA.clearSharedTick(); // kiosk / booth: an unused consent tick does not carry over to the next person (one tick = one reading)
     document.body.classList.toggle("hs-kiosk", on);
+    if (FA && FA.clearSharedTick) FA.clearSharedTick(); // box shows the consent that applies in the new mode
     $("#hsKiosk").setAttribute("aria-pressed", on ? "true" : "false");
     $("#hsKioskExit").hidden = !on;
     if (on) {
@@ -1447,6 +1450,7 @@ if (typeof window !== "undefined" && typeof document !== "undefined" && document
   $("#hsKiosk").addEventListener("click", function () { setKiosk(!document.body.classList.contains("hs-kiosk")); });
   $("#hsKioskExit").addEventListener("click", function () { setKiosk(false); });
   document.addEventListener("fullscreenchange", function () { if (!document.fullscreenElement && wasFs) { wasFs = false; setKiosk(false); } });
+  if (/[?&](?:kiosk|booth)(?:[=&#]|$)/.test(String(location.search || ""))) setKiosk(true); // owner decision 2026-12-04 (inbox 63 item 5): ?booth / ?kiosk = kiosk mode, so the idle reset runs
 
   // citation list: back office / docs only (owner order 2026-11-12, tools/fortune-sources.mjs)
 

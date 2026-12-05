@@ -22,7 +22,7 @@
 <link rel="stylesheet" href="styles.css?v=24">
 <link rel="stylesheet" href="store.css?v=6">
 <link rel="stylesheet" href="zones.css?v=1">
-<link rel="stylesheet" href="crowd.css?v=3">
+<link rel="stylesheet" href="crowd.css?v=4">
 <script src="lensiq-demo.js?v=1"></script>
 <script src="lensiq-demo-data.js?v=4"></script>
 <script src="i18n/zh-demo.js?v=4"></script>
@@ -30,9 +30,9 @@
 </head>
 <body>
 <header class="nav" id="siteNav"></header>
-<script src="nav.js?v=42"></script>
+<script src="nav.js?v=45"></script>
 <script src="i18n/zh-zones.js?v=2"></script>
-<script src="i18n/zh-crowd.js?v=5"></script>
+<script src="i18n/zh-crowd.js?v=6"></script>
 <script src="lensiq-i18n-rt.js?v=2"></script>
 <script src="i18n/zh-rt-common.js?v=7"></script>
 
@@ -99,6 +99,7 @@
     <section class="card" aria-labelledby="nowH">
       <h2 id="nowH" data-i18n="cr.nowH">ตอนนี้</h2>
       <div class="tiles" id="tiles"></div>
+      <p class="cr-qual cr-fail" id="crFail" role="alert" hidden></p>
       <p class="cr-qual" id="crQual" role="status" hidden></p>
       <ul class="zc-states" id="zoneState"></ul>
       <p class="lq-recheck hint" data-i18n="common.recheck">โปรดตรวจสอบอีกครั้ง ผลอาจคลาดเคลื่อนได้</p>
@@ -238,11 +239,11 @@
 <script src="vendor/ort/ort.wasm.min.js"></script>
 <script src="lensiq-detect.js?v=7"></script>
 <script src="lensiq-zones.js?v=1"></script>
-<script src="lensiq-zonecam.js?v=3"></script>
+<script src="lensiq-zonecam.js?v=4"></script>
 <script src="lensiq-agg.js?v=1"></script>
-<script src="lensiq-crowd.js?v=2"></script>
+<script src="lensiq-crowd.js?v=3"></script>
 <script src="lensiq-freetier.js?v=1"></script>
-<script src="crowd.js?v=3"></script>
+<script src="crowd.js?v=4"></script>
 <script src="lensiq-config.js?v=31"></script>
 </body>
 </html>

@@ -1,6 +1,5 @@
 /* 12 นักษัตร · ดวงรายปี · ปีชง · คู่มงคล — LENSIQ
-   ส่วนบน: ฟังก์ชันล้วน (ความสัมพันธ์กิ่งดิน, ปีนักษัตรจากวันเกิดตามขอบเขตตรุษจีน/ลี่ชุน/ไทย, คะแนนรายปี, facts)
-           ใช้ HSCore (horoscope.js) คำนวณตรุษจีนและลี่ชุนด้วยสูตรดาราศาสตร์ของ Meeus
+   ส่วนบน: ฟังก์ชันล้วน (กิ่งดิน, ปีนักษัตรตามขอบเขตตรุษจีน/ลี่ชุน/ไทย, คะแนนรายปี, facts) ใช้ HSCore (horoscope.js)
    ส่วนล่าง: UI ในเบราว์เซอร์ (ทำงานเมื่อพบ #zdApp) — วันเกิดคำนวณในเครื่อง ไม่ส่งและไม่บันทึก
    ตามความเชื่อ (โปรดใช้วิจารณญาณ) ไม่ใช่การพยากรณ์ทางวิทยาศาสตร์ */
 (function (root) {
@@ -284,6 +283,7 @@ if (typeof window !== "undefined" && typeof document !== "undefined" && document
       st.note = { animal: z.animal, element: z.element, y: b.y, cny: z.cny, differ: z.differ };
     } else if (picked) { st.animal = +picked.value; st.birthYear = null; st.note = { manual: true }; }
     else { st.msg = "กรุณาเลือกปีนักษัตร หรือกรอกวันเกิด"; showMsg(); return; }
+    if (window.LQSnap) window.LQSnap(); // the reading's own data (print / share; relock18)
     showYear();
   });
   function scoreBars(sc) {
@@ -322,8 +322,8 @@ if (typeof window !== "undefined" && typeof document !== "undefined" && document
     stats.add({ animal: R.animal, rel: R.rel });
     $("#zdResTitle").focus(); kiosk.touch();
   }
-  function resetYear() { $("#zdResult").hidden = true; $("#zdCardImg").hidden = true; $("#zdForm").reset(); st.res = null; st.msg = null; showMsg(); }
-  $("#zdAgain").addEventListener("click", function () { resetYear(); $("#zdForm").scrollIntoView({ block: "start" }); });
+  function resetYear() { if (window.LQSnapReset) window.LQSnapReset(); $("#zdResult").hidden = true; $("#zdCardImg").hidden = true; $("#zdForm").reset(); st.res = null; st.msg = null; showMsg(); }
+  $("#zdAgain").addEventListener("click", function () { FK.dropTick(); resetYear(); $("#zdForm").scrollIntoView({ block: "start" }); });
   function emojiArt(emos) {
     return function (c, x, y, w, h) {
       c.textAlign = "center"; c.textBaseline = "middle";
@@ -362,7 +362,7 @@ if (typeof window !== "undefined" && typeof document !== "undefined" && document
     var a = document.querySelector('input[name="zdA"]:checked'), b = document.querySelector('input[name="zdB"]:checked');
     if (!a || !b) { st.pairMsg = true; showPairMsg(); return; }
     st.pairMsg = false; showPairMsg();
-    st.pair = ZD.compat(+a.value, +b.value);
+    st.pair = ZD.compat(+a.value, +b.value); if (window.LQSnap) window.LQSnap({ add: true });
     $("#zdPairRes").hidden = false;
     renderPair();
     stats.add({ pair: st.pair.rel });
