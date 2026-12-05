@@ -474,3 +474,28 @@ reading", G5 where a re-told face / palm reading does not hold the new nickname 
 Owner choices: (a) relock18's three asserts (and its e2e G4 dropTick / G5) are superseded by a relock19 copy in the relock17
 direction (the working-tree design is then committed with relock19 tests for X1-X5), or (b) relock17 N1's three asserts are
 superseded in the relock18 direction (as committed in c8900489 / df19b9a6), with X1-X5 fixed on that design.
+
+## 2026-12-05: relock19, option (a) (coordinator), branch work only
+
+Not to merge until the owner rules on relock11 TH and on relock17 vs relock18. relock17 is kept intact: the repo
+`tests/unit/fortune-print-gaps17.test.js` is back to a596ee41, made the latest lock of its path again by
+`relock19/fortune-print-gaps17.test.js` (same bytes as relock17's copy, locked with `tools/eval-guard.mjs lock`).
+
+Design (fortune-share.js, fortune-kit.js, the pages): the page takes the snapshot when it builds a reading and again when it
+re-composes one from its data (face / palm re-told, report language, fengshui kua / again / language); ON prints the names / birth
+that reading uses (X3), OFF keeps every value one reading used. K.dropTick (consent withdrawal, relock17 N1) drops the snapshot; the
+reading it belonged to, if still on screen, is taken off and print / share stay off until the next reading (W). The kiosk switch
+clears only the consent tick (G4). A submit arms a replace only on pages without build hooks (G3); no result on screen drops the
+snapshot and parks it for that same reading only (G1). Horoscope snapshots after show() (X5); tarot again / back and planner again
+reset it.
+
+New relock19 tests: gaps19 unit 3 (X3, X1/X2/X5 hooks, W) and e2e 16 (X1 x3, X2 x2, X3 x6, X5 x4, W x1); on df19b9a6 unit 0/3,
+e2e 5/16.
+
+Not done: superseding relock18 (`tests/unit/fortune-print-gaps18.test.js` 73f64aa5, `tests/e2e/fortune-print-gaps18.e2e.mjs`
+2f8e120b). Editing those locked repo files was refused by this session's permission system (twice); it needs the owner. Until then
+they fail where they contradict relock17 / X3: unit S1/S2 (fortune-share asserts), S1/S2 pages (horoscope LQSnap position), S3
+(loader LQSnapHooked); e2e G4 dropTick x2 and G5 palm TH (24 of 26 checks pass... see the run log). Planned relock19 mapping of the
+relock18 output checks (each kept or stricter): G1 x4, G2 x9, G3 x3, G4 kiosk x5 unchanged; G4 dropTick x2 -> W (off screen, no
+paper, not allowed, B = fresh page); G5 x3 -> the re-told nickname on ON and never the old one, OFF neither, a condition wait (X4);
+plus X3 x6 (gaps19).
