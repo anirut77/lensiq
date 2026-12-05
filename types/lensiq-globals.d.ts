@@ -74,7 +74,7 @@ interface Window {
    *  the page's own hooks: LQSnap() when it builds a reading from the person's data, LQSnapReset() on its next-person / idle reset (relock18) */
   LQShareSnap0?: any;
   LQSnapHooked?: boolean;
-  LQSnap?: (o?: { add?: boolean }) => void;
+  LQSnap?: (o?: { add?: boolean, again?: boolean }) => void;
   LQSnapReset?: () => void;
   LQPrint?: any;
   LQPrintFig?: any;
