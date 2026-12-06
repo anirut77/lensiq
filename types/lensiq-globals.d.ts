@@ -110,6 +110,7 @@ interface Window {
   LENSIQ_FORTUNE_PERIOD?: boolean;
   /** fortune-period.js: the period layer frame */
   LQPeriod?: any;
+  LQPeriodBazi?: any;
   /** palm reading upgrade v1 (owner order 2026-11-19): off unless exactly true */
   LENSIQ_PALM_V2?: boolean;
   LENSIQ_FACEREAD_TIER1?: boolean;
