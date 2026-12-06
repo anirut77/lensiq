@@ -18,8 +18,14 @@
   /** the switch (window.LENSIQ_FORTUNE_PERIOD === true only) @param {any} [w] */
   function enabled(w) { var o = w || root; return !!o && o.LENSIQ_FORTUNE_PERIOD === true; }
 
-  /* ---------- apparent solar longitude (Meeus ch. 25, low precision) ---------- */
+  /* ---------- apparent solar longitude ---------- */
+  /* When horoscope.js (HSCore: abridged VSOP87, Meeus ch. 25 high precision, about 1 minute on a solar term) is on the page, its
+     value is used, as lifecal.js does, so the BaZi period block (bazi.html, report.html) and lifecal.js's pillars change at the
+     same minute (entry 86 item 6: the low-precision formula below put 立春 2026 six minutes early). Otherwise Meeus ch. 25 low
+     precision (about 0.01 degree). */
   function sunLon(ms) {
+    var H = root.HSCore;
+    if (H && H.sunLongitude && H.ttFromUT) return H.sunLongitude(H.ttFromUT(ms / DAY + 2440587.5));
     var T = (ms / DAY + 2440587.5 - 2451545) / 36525;
     var L0 = 280.46646 + 36000.76983 * T + 0.0003032 * T * T, M = (357.52911 + 35999.05029 * T - 0.0001537 * T * T) * D2R;
     var C = (1.914602 - 0.004817 * T - 0.000014 * T * T) * Math.sin(M) + (0.019993 - 0.000101 * T) * Math.sin(2 * M) + 0.000289 * Math.sin(3 * M);
@@ -43,6 +49,12 @@
     var lon = norm(15 + 30 * c);
     return { kind: "solar-month", id: "sm-" + ictDate(s).iso, c: c, startMs: s, endMs: e, anchorMs: Math.round((s + e) / 2), termLon: lon,
       branch: (2 + Math.round(norm(lon - 315) / 30)) % 12 }; // 立春 (315) opens the 寅 month (branch 2)
+  }
+  /** the Chinese solar year (流年) that holds the instant ms: from 立春 (Sun at 315 degrees, solar-term index c = 10 mod 12) to the
+   *  next 立春; the year a BaZi year pillar belongs to (entry 86 item 6) */
+  function solarYear(ms) {
+    var c = solarMonth(ms).c, c0 = c - ((((c - 10) % 12) + 12) % 12), s = termMs(c0), e = termMs(c0 + 12);
+    return { kind: "solar-year", id: "sy-" + ictDate(s).iso, c: c0, startMs: s, endMs: e, anchorMs: Math.round((s + e) / 2) };
   }
   /** instant the apparent Sun reaches unwrapped tropical longitude 30 c (sign boundaries; guess depends on c only) */
   function signMs(c) {
@@ -99,6 +111,14 @@
       zh: "这些只是传统说法里的倾向，可以作为参考；真正重要的，始终是你自己选择怎么做、怎么坚持。" },
     secAdvice: { status: "draft", th: "สิ่งที่ทำได้", en: "What you can do", zh: "可以做的事" },
     factStars: { status: "draft", th: "ดาวประจำปี {y} · ดาวประจำเดือน {m}", en: "Year star {y} · month star {m}", zh: "年飞星{y} · 月飞星{m}" },
+    /* BaZi 流年 / 流月 (entry 86 item 6; fortune-period-bazi.js, bazi.html and report.html) */
+    methodBazi: { status: "draft", th: "วิธีดู: เสาปี (流年 ปีเริ่มที่ลี่ชุน) และเสาเดือน (流月) เทียบเจ้าชะตาและปีนักษัตรของคุณ",
+      en: "Method: the year pillar (liu nian, the year begins at lichun) and the month pillar (liu yue) against your Day Master and animal sign.",
+      zh: "方法：流年（以立春为界）、流月对照你的日主和生肖。" },
+    viewBazi: { status: "draft", th: "มุมมองแปดอักษร", en: "BaZi view", zh: "八字视角" },
+    factYearPillar: { status: "draft", th: "เสาปี {gz} (ธาตุ{el})", en: "year pillar {gz} ({el})", zh: "年柱{gz}（{el}）" },
+    secYear: { status: "draft", th: "ปีนี้ตามปฏิทินจีน ({range})", en: "This year in the Chinese calendar ({range})", zh: "今年（按节气，{range}）" },
+    secMonth: { status: "draft", th: "เดือนนี้ ({range})", en: "This month ({range})", zh: "本月（{range}）" },
   };
   var EL = { wood: { th: "ไม้", en: "wood", zh: "木" }, fire: { th: "ไฟ", en: "fire", zh: "火" }, earth: { th: "ดิน", en: "earth", zh: "土" },
     metal: { th: "ทอง", en: "metal", zh: "金" }, water: { th: "น้ำ", en: "water", zh: "水" } };
@@ -320,7 +340,7 @@
   /** luckycolor: the Thai day (UTC+7), its weekday and the day's colours for a goal, all from the same day (L = LQLucky) */
   function luckyParts(L, ms, goal) { var p = dayPeriod(ms); return { period: p, weekday: p.weekday, rec: L.recommend(p.weekday, goal) }; }
 
-  var api = { enabled: enabled, sunLon: sunLon, termMs: termMs, solarMonth: solarMonth, signPeriod: signPeriod, dayPeriod: dayPeriod, luckyParts: luckyParts,
+  var api = { enabled: enabled, sunLon: sunLon, termMs: termMs, solarMonth: solarMonth, solarYear: solarYear, signPeriod: signPeriod, dayPeriod: dayPeriod, luckyParts: luckyParts,
     noMethodLines: noMethodLines,
     ictDate: ictDate, PHRASES: PHRASES, phrase: phrase, elName: elName,
     label: label, range: range, noMethod: noMethod, BASE_EPOCH: BASE_EPOCH, baseSeed: baseSeed, periodSeed: periodSeed, localize: localize, clean: clean,

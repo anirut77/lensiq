@@ -67,7 +67,9 @@ if (typeof window !== "undefined" && typeof document !== "undefined" && document
     e.preventDefault(); st.msg = null; showMsg();
     var b = readForm();
     if (b.err) { st.msg = b.err === "lc.yearRange" ? "lc.yearRange" : b.err; if (b.err === "lc.yearRange") $("#lcMsg").textContent = T("lc.yearRange", "รองรับปีเกิด ค.ศ. 1900–2100"); else showMsg(); return; }
-    st.b = b; compute(); if (window.LQSnap) window.LQSnap(); render(true); // the reading's own data for print / share (relock18)
+    st.b = b; compute(); if (window.LQSnap) window.LQSnap();
+    // bazi with the period switch on: the frame is fetched first, so the base reading binds with the clock-free seed (entry 86 item 6)
+    periodLoad().then(function () { render(true); }); // the reading's own data for print / share (relock18)
   });
   $("#lcAgain").addEventListener("click", function () { if (window.LQSnapReset) window.LQSnapReset(); $("#lcResult").hidden = true; $("#lcForm").reset(); st.b = st.res = null; $("#lcForm").scrollIntoView({ block: "start" }); });
   // #lcPrint: the shared print of fortune-share.js (owner order 2026-11-16), which also adds the share button next to it
@@ -197,9 +199,25 @@ if (typeof window !== "undefined" && typeof document !== "undefined" && document
     ttl.appendChild(born);
     $("#lcChart").innerHTML = tzNote(R) + unsureNotes(R) + (page === "bazi" ? renderBazi(R.bazi) : page === "taksa" ? renderTaksa(R.taksa) : page === "lek7" ? renderLek7(R.lek7) : renderLife(R));
     $("#lcReadWrap").innerHTML = FK.readingBlock("lcRd", T("lc.rdTitle", "คำอ่านตามตำรา"), true);
-    FK.bindReading("lcRd", DOMAIN[page], function (topic) { return factsFor(topic); }, { withTopics: true });
-    if (page === "bazi") mountCaution(R);
+    FK.bindReading("lcRd", DOMAIN[page], function (topic) { return factsFor(topic); }, { withTopics: true, period: page === "bazi" ? "base" : undefined });
+    if (page === "bazi") { mountPeriod(R); mountCaution(R); }
     if (focus) $("#lcResTitle").focus();
+  }
+  /* period layer "ดวงช่วงนี้" on bazi.html (owner inbox 86 item 6, 78 d): BaZi 流年 / 流月 of today's solar month in its own block after
+     the base reading (fortune-period-bazi.js). The two files are fetched only when window.LENSIQ_FORTUNE_PERIOD === true (off for
+     customers), so bazi.html's weight with the switch off does not change; a failed fetch = no block */
+  function periodLoad() {
+    if (page !== "bazi" || window.LENSIQ_FORTUNE_PERIOD !== true || (window.LQPeriod && window.LQPeriodBazi)) return Promise.resolve();
+    var add = function (src) {
+      return new Promise(function (ok) { var s = document.createElement("script"); s.src = src; s.onload = s.onerror = function () { ok(null); }; document.head.appendChild(s); });
+    };
+    return (window.LQPeriod ? Promise.resolve(null) : add("fortune-period.js?v=6")).then(function () { return window.LQPeriodBazi ? null : add("fortune-period-bazi.js?v=1"); });
+  }
+  function mountPeriod(R) {
+    var LP = window.LQPeriod, BPz = window.LQPeriodBazi, wrap = $("#lcReadWrap");
+    if (!LP || !window.LQPeriod.enabled() || !BPz || !wrap) return;
+    var host = document.createElement("div"); host.id = "lcPeriodHost"; wrap.appendChild(host);
+    BPz.mount(host, { id: "lcPeriod", B: R.bazi, now: Date.now(), lang: isZh() ? "zh" : isEn() ? "en" : "th", FA: window.FortuneAI });
   }
   /* item 177: the closed "สิ่งที่ควรระวัง" section after the reading (nothing unless LENSIQ_FORTUNE_CAUTIONS and, for bazi's Chinese rules,
      LENSIQ_FORTUNE_CAUTIONS_CN_WEST are on); its items are built beside the reading, the reading's facts never change */

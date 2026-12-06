@@ -119,7 +119,7 @@
   }
 
   /**
-   * @param {any} b birth @param {{lang?: string, t?: Function, now?: Date, monthName?: (m: number) => string}} [o]
+   * @param {any} b birth @param {{lang?: string, t?: Function, now?: Date, monthName?: (m: number) => string, period?: boolean}} [o]
    * @returns {any} {kind, lang, title, parts:[{id, title, headline, sections}], summary, plan, reminder}
    */
   function buildBasic(b, o) {
@@ -157,6 +157,14 @@
       var ps = [x.text, "→ " + x.tip].concat(x.fav ? [x.fav] : []); // a "caution" month (the month's tone) is shown in full, never folded
       return { id: "m" + x.m, title: x.label + " (" + x.pillar + ") · " + x.title, paragraphs: ps, caution: ps.map(function () { return x.tone === "caution"; }) };
     }) });
+    // period layer (owner inbox 86 item 6; fortune-period-bazi.js): only with o.period (the page passes it when
+    // window.LENSIQ_FORTUNE_PERIOD === true); the BaZi 流年 / 流月 of the solar month that holds o.now, after the base parts
+    var BPm = o.period ? W.LQPeriodBazi || need("./fortune-period-bazi.js") : null, LPm = o.period ? W.LQPeriod || need("./fortune-period.js") : null;
+    if (BPm && LPm) {
+      var pr = BPm.read(FA, B, now.getTime(), lang);
+      if (pr.sections.length) parts.splice(parts.map(function (/** @type {any} */ p) { return p.id; }).indexOf("lek7") + 1, 0, { id: "period",
+        title: LPm.phrase("heading", lang) + " · " + LPm.phrase("viewBazi", lang), headline: "", sections: pr.sections, note: BPm.methodLine(pr, lang) });
+    }
     var plan30 = plan30Of(planPool([rb, rt, rl].concat(deepRs)), ahead[0], t);
     return {
       kind: "report_basic", lang: rb.lang || lang, title: t("rp.basic.title", "รายงานดวงพื้นฐาน"),
@@ -420,6 +428,7 @@
     var CR0 = W.LQFortuneCrisis, calm = document.documentElement.getAttribute("data-lq-crisis") === "1" || !!(CR0 && CR0.calmOn && CR0.calmOn());
     if (calm) rep = Object.assign({}, rep, { plan: null, plan30: null });
     var out = $("rpOut"); out.textContent = ""; out.hidden = false;
+    if (W.LQPeriod && rep.parts.some(function (/** @type {any} */ p) { return p.id === "period"; })) W.LQPeriod.style(doc); // the period block's frame style
     out.setAttribute("lang", rep.lang === "zh" ? "zh-Hans" : rep.lang || "th");
     var head = h("header", { class: "rp-head" }, h("p", { class: "eyebrow", text: "LENSIQ" }), h("h2", { id: "rpOutH", tabindex: "-1", text: rep.title }));
     head.appendChild(h("p", { class: "rp-meta", text: T("rp.meta", "สร้างเมื่อ {d} · คำนวณในเครื่องจากตำรา ไม่ได้ใช้ผู้ช่วยเขียน", { d: new Date().toLocaleString(locale(), { dateStyle: "medium", timeStyle: "short" }) }) }));
@@ -447,10 +456,13 @@
       sm.appendChild(ul); out.appendChild(sm);
     }
     rep.parts.forEach(function (/** @type {any} */ p) {
-      var part = h("section", { class: "rp-part", id: "rp-p-" + p.id, "data-part": p.id }, h("h3", { text: p.title }));
+      // the period part (switch on only) is its own marked block: data-lq-period, the method line under it
+      var part = h("section", p.id === "period" ? { class: "rp-part lq-period", id: "rp-p-" + p.id, "data-part": p.id, "data-lq-period": "" }
+        : { class: "rp-part", id: "rp-p-" + p.id, "data-part": p.id }, h("h3", { text: p.title }));
       // the BaZi part's headline is the four pillars (day / hour included): left out of the paper with personal details OFF (G3)
       if (p.headline) part.appendChild(h("p", { class: "rp-headline", "data-lq-derived": p.id === "bazi" ? "" : false, text: p.headline }));
       part.appendChild(sectionsEl(p.sections));
+      if (p.note) part.appendChild(h("p", { class: "rp-small lq-period-method", text: p.note }));
       out.appendChild(part);
     });
     if (rep.months) {
@@ -534,7 +546,7 @@
   function build() {
     var a = readBirth("rpA");
     if (a.err) return { err: a.err };
-    var o = { lang: lang(), t: T, monthName: monthName };
+    var o = { lang: lang(), t: T, monthName: monthName, period: !!(W.LQPeriod && W.LQPeriod.enabled() && W.LQPeriodBazi) };
     if (st.type === "report_compat") { var b = readBirth("rpB"); if (b.err) return { err: b.err }; return { rep: buildCompat(a, b, o) }; }
     if (st.type === "report_annual") return { rep: buildAnnual(a, +$("rpYear").value || new Date().getFullYear(), o) };    return { rep: buildBasic(a, o) };
   }
@@ -546,12 +558,21 @@
     var DP = W.LQFortuneDepth, go0 = $("rpGo"), bad = readBirth("rpA").err || (st.type === "report_compat" && readBirth("rpB").err);
     // bad birth input is answered at once, before any wait (the input check needs no reading data)
     if (bad) { $("rpMsg").textContent = T(bad, ERR[bad] || ERR["rp.err.date"]); return; }
-    if (!DP || !DP.ready) { submit(); return; }
+    if (!DP || !DP.ready) { periodLoad().then(submit); return; }
     go0.disabled = true; $("rpForm").setAttribute("aria-busy", "true");
-    DP.ready({ domain: "report" }, lang()).then(function () { go0.disabled = false; $("rpForm").removeAttribute("aria-busy"); submit(); }, function () {
+    DP.ready({ domain: "report" }, lang()).then(periodLoad).then(function () { go0.disabled = false; $("rpForm").removeAttribute("aria-busy"); submit(); }, function () {
       go0.disabled = false; $("rpForm").removeAttribute("aria-busy"); $("rpMsg").textContent = DP.loadError(lang());
     });
   });
+  /* period layer (owner inbox 86 item 6): the frame and the BaZi period module are fetched only when the switch is on
+     (window.LENSIQ_FORTUNE_PERIOD === true), so the page weight with the switch off does not change; a failed fetch = no period part */
+  function periodLoad() {
+    if (W.LENSIQ_FORTUNE_PERIOD !== true || (W.LQPeriod && W.LQPeriodBazi)) return Promise.resolve();
+    var add = function (/** @type {string} */ src) {
+      return new Promise(function (ok) { var s = doc.createElement("script"); s.src = src; s.onload = s.onerror = function () { ok(null); }; doc.head.appendChild(s); });
+    };
+    return (W.LQPeriod ? Promise.resolve(null) : add("fortune-period.js?v=6")).then(function () { return W.LQPeriodBazi ? null : add("fortune-period-bazi.js?v=1"); });
+  }
   function submit() {
     var msg = $("rpMsg"); msg.textContent = "";
     var r;
