@@ -34,6 +34,21 @@
     if (d !== "in") a.push({ id: "out", key: "pk.act.out", th: "รถออก: คิดค่าจอด", cls: "primary" });
     return a;
   };
+  // ANPR camera events (Gate path A, docs/GATE-CAMERA.md): behind window.LENSIQ_GATE_CAMERA, OFF by default and not in the
+  // customer config. Off = nothing below loads. On = camera reads from a same-origin LAN receiver fill the confirm panel only.
+  if (W.LENSIQ_GATE_CAMERA === true && !DEMO) kit.loadCamera = loadCamera($("#pkLane"));
+  /** loads the camera scripts in order (same origin), then attaches the camera feed to this lane */
+  function loadCamera(mount) {
+    const files = ["i18n/zh-gate-camera.js?v=1", "i18n/en-gate-camera.js?v=1", "gate-camera.js?v=1", "gate-camera-ui.js?v=1"];
+    return new Promise(res => {
+      files.forEach((src, i) => {
+        const e = document.createElement("script"); e.src = src; e.async = false;
+        if (i === files.length - 1) e.onload = () => res(W.LQGateCameraUI ? W.LQGateCameraUI.attach(kit, { mount }) : null);
+        e.onerror = () => res(null);
+        document.head.appendChild(e);
+      });
+    });
+  }
   const mpassFor = (key, province) => store.list("mpass").find(m => m.key === key && (!m.province || !province || m.province === province) && m.until >= Date.now());
   kit.mountSetup($("#pkSetup"));
   kit.mountLane($("#pkLane"), {

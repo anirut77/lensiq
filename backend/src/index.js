@@ -43,6 +43,9 @@
 //     back office) answers 404 org_accounts_off unless ORG_ACCOUNTS = "on"
 //   Try-On (tryon.js; owner decision 2026-11-14, no R2 and no server deploy): every path under /v1/tryon and
 //     /admin/api/tryon answers 404 tryon_off unless TRYON = "on", before Origin, session, D1 or R2
+//   Gate camera receiver (gate-camera.js; owner inbox 82 path A, TEST deployment only): POST / GET /v1/gate/camera/:site/events
+//     answer 404 gate_camera_off unless GATE_CAMERA = "test", before D1; per-site Bearer token checked against
+//     GATE_CAMERA_SITE_HASHES (sha256 only) before D1; no image or vendor payload stored; never opens anything
 // Test deployment switches (tester.js; all unset by default = no change): PUBLIC_ROUTES (allow-list; other public routes
 //   404 route_off before D1), D1_WRITE_BUDGET (429 d1_budget), ADMIN_UNAUTH_WRITES_HOUR, SERVICE_OFF (every public route except /health
 //   -> 503 {off:true}), DAILY_REQUEST_CAP (429 daily_cap), TESTER_GATE + TESTER_ACCESS_CODE (X-Tester-Code on /v1/ai/*,
@@ -76,6 +79,7 @@ import { medRoute } from "./med.js";
 import * as merit from "./merit.js";
 import * as reviewers from "./reviewers.js";
 import * as tryon from "./tryon.js";
+import { GATE_CAMERA_OFF_BODY, gateCameraEnabled, gateCameraRoute, isGateCameraPath } from "./gate-camera.js";
 import { adminPcLookup, pcRoute, putPcSettings } from "./pc.js";
 import { reconcilePending } from "./billing.js";
 import { turnstileStatus } from "./turnstile.js";
@@ -131,9 +135,14 @@ async function publicRoute(request, env, url, deps) {
   if (orgs.isOrgMemberPath(p) && !orgs.orgsEnabled(env)) return reply(orgs.ORGS_OFF_BODY, 404);
   // Try-On OFF unless TRYON = "on" (owner decision 2026-11-14) — refused before any database or R2 access
   if (tryon.isTryonPublicPath(p) && !tryon.tryonEnabled(env)) return reply(tryon.TRYON_OFF_BODY, 404);
+  // Gate camera receiver (gate-camera.js, owner inbox 82 path A): TEST deployment only, OFF unless GATE_CAMERA = "test" — refused
+  // before any database access
+  if (isGateCameraPath(p) && !gateCameraEnabled(env)) return reply(GATE_CAMERA_OFF_BODY, 404);
   const capped = await countRequest(env);
   if (!capped.ok) return json(capBody(capped.code), capped.code === "config_invalid" ? 503 : 429, { ...cors, "Retry-After": String(capped.retryAfter) });
   // deploy B3: tester access code (TESTER_GATE=required). Checked only on the gated routes below.
+  // camera -> receiver (per-site token, no Origin: cameras send none) and the site's own read-back; never behind the tester code
+  if (isGateCameraPath(p)) return gateCameraRoute(request, env, url, cors);
   const gate = () => testerState(env, request);
   const gateHeaders = st => (st.retryAfter ? { ...cors, "Retry-After": String(st.retryAfter) } : cors);
   if (p === "/v1/tester/check" && m === "POST") {

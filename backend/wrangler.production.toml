@@ -81,6 +81,9 @@ MERIT_INTEREST_DAYS = "90"
 MERIT_INTEREST_GLOBAL_DAY = "100"
 ORG_ACCOUNTS = "off"
 TRYON = "off"
+# Gate camera receiver (owner inbox 82 path A): test deployment only; production stays "off" with no paired site.
+GATE_CAMERA = "off"
+GATE_CAMERA_SITE_HASHES = ""
 SELLER_DOC_LANG = "off"
 # owner decision Q1/214 ก: ON on the test deployment only; production keeps the customer default (SELL-READY item 13)
 LEAD_NOTIFY_HEALTH = "off"
