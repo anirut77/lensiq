@@ -132,3 +132,12 @@ c27e699d5904f6d114dd014bc4749bf4b3aba5da58e52bbd55951332ac6da6fa  tests/e2e/fort
 # relock19 supersedes relock18 (owner inbox entry 76 item 1, option (a), 2026-12-05 20:52): relock18's gaps18 unit S1/S2 / S3 asserts and e2e G4 dropTick / G5 contradict relock17 N1 (gaps17 a596ee41, latest again by relock19) and relock19 X3; no code passes both. relock18's carried checks live in relock20 (gaps20 unit e08a85dc, e2e c27e699d; ~/LENSIQ-field/evals/fortune-print/relock20/NOTE.txt). relock17 and relock18 field folders untouched.
 # retired tests/unit/fortune-print-gaps18.test.js reason: superseded by relock19 (owner inbox entry 76 item 1, option (a)); successor tests/unit/fortune-print-gaps20.test.js (relock20, every non-contradicting assert carried); bytes at removal = 73f64aa5 (line 110), field copy ~/LENSIQ-field/evals/fortune-print/relock18/fortune-print-gaps18.test.js untouched
 # retired tests/e2e/fortune-print-gaps18.e2e.mjs reason: superseded by relock19 (owner inbox entry 76 item 1, option (a)); successor tests/e2e/fortune-print-gaps20.e2e.mjs (relock20: G1-G4 kiosk unchanged, G4 dropTick -> W, G5 re-told); bytes at removal = 2f8e120b (line 111), field copy ~/LENSIQ-field/evals/fortune-print/relock18/fortune-print-gaps18.e2e.mjs untouched
+# locked 2026-12-03T22:42:33Z (tools/eval-guard.mjs lock, 4 files)
+3cf8da7dd9dc66a172c0bf0483cd778ed997aaef5bee8bebf49eda3be5345504  relock5/fortune-print-entry27.test.js
+524aed2d75c23550ec04faa48d7b1045a6c8438c84cfcec0c3907c10e829d02e  relock5/fortune-print-entry27.e2e.mjs
+0cf853fe3893b2ce47b788e77c5d4af134d93aa04fbf6064a43ef9534c4167a8  relock5/fortune-print-report-kit.mjs
+6b72db8a48fee7b0630db5409045b396f9494eb16cf68fd4c8ab505d664e5e51  relock5/NOTE.txt
+3cf8da7dd9dc66a172c0bf0483cd778ed997aaef5bee8bebf49eda3be5345504  tests/unit/fortune-print-entry27.test.js  # repo file (same commit as lock 2026-12-03T22:42:33Z; field: ~/LENSIQ-field/evals/fortune-print/relock5/fortune-print-entry27.test.js)
+524aed2d75c23550ec04faa48d7b1045a6c8438c84cfcec0c3907c10e829d02e  tests/e2e/fortune-print-entry27.e2e.mjs  # repo file (same commit as lock 2026-12-03T22:42:33Z; field: ~/LENSIQ-field/evals/fortune-print/relock5/fortune-print-entry27.e2e.mjs)
+0cf853fe3893b2ce47b788e77c5d4af134d93aa04fbf6064a43ef9534c4167a8  tests/e2e/fortune-print-report-kit.mjs  # repo file (same commit as lock 2026-12-03T22:42:33Z; field: ~/LENSIQ-field/evals/fortune-print/relock5/fortune-print-report-kit.mjs)
+# field only relock5/NOTE.txt (lock 2026-12-03T22:42:33Z: no repo file uses it)

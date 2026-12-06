@@ -43,3 +43,10 @@ a61e32123a05ef83933cb55dd6249415e3adabf62cf4dc3c531bdc81e2503316  tests/e2e/fort
 # late entry 2026-11-21 (owner, item 208 follow-up): the crisis-v3 re-locks of 2026-11-17 (lines 34 and 42) keep their field copies in ~/LENSIQ-field/evals/crisis-v3/relock-unit/ and relock-merge/, not in this phase folder; the two lines below name them.
 e7875b6755e4fcd7126490dbb3bb8d11e38cdaa794f30da546eac30edfe33cb6  tests/unit/fortune-layout.test.js  # repo file (late entry 2026-11-21, owner, item 208 follow-up; same bytes as line 34; field: ~/LENSIQ-field/evals/crisis-v3/relock-unit/fortune-layout.test.js)
 a61e32123a05ef83933cb55dd6249415e3adabf62cf4dc3c531bdc81e2503316  tests/e2e/fortune-layout.e2e.mjs  # repo file (late entry 2026-11-21, owner, item 208 follow-up; same bytes as line 42; field: ~/LENSIQ-field/evals/crisis-v3/relock-merge/fortune-layout.e2e.mjs)
+# locked 2026-12-03T22:42:26Z (tools/eval-guard.mjs lock, 3 files)
+f85a3dfbc1a37aa9a4c71917b126c79b3625f27e68f672700c3fda32ededf26e  relock1/fortune-layout.test.js
+a8eeaa2cd38725385fb7adf982b6a5934b2fd6cd428f8efc44ce859f34db0a2c  relock1/fortune-layout.e2e.mjs
+87be7a5952e2522193af52c9c8a437c9b075b897b2292250cfc016f85db64408  relock1/NOTE.txt
+f85a3dfbc1a37aa9a4c71917b126c79b3625f27e68f672700c3fda32ededf26e  tests/unit/fortune-layout.test.js  # repo file (same commit as lock 2026-12-03T22:42:26Z; field: ~/LENSIQ-field/evals/fortune-layout/relock1/fortune-layout.test.js)
+a8eeaa2cd38725385fb7adf982b6a5934b2fd6cd428f8efc44ce859f34db0a2c  tests/e2e/fortune-layout.e2e.mjs  # repo file (same commit as lock 2026-12-03T22:42:26Z; field: ~/LENSIQ-field/evals/fortune-layout/relock1/fortune-layout.e2e.mjs)
+# field only relock1/NOTE.txt (lock 2026-12-03T22:42:26Z: no repo file uses it)

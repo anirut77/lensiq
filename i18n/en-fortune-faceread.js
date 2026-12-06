@@ -31,7 +31,9 @@
     "faceread.nick.ph": "e.g. Alex",
     "faceread.topicL": "What would you most like to know about",
     "faceread.privacy": "Everything is processed in your browser; photos are not uploaded or stored",
-    "faceread.discMini": "Based on astrological principles, which are a matter of personal belief. Please use your own judgement.",
+    "faceread.discMini": "Based on face-reading principles, which are a matter of personal belief. Please use your own judgement.",
+    // the notice names this page's own school (owner inbox entries 47 item 3 / 54); loaded after en-fortune.js, so it wins here
+    "fortune.disc.line": "Based on face-reading principles, which are a matter of personal belief. Please use your own judgement.",
     "faceread.resCanvas": "Face image with the three-zone dividers and key areas marked",
     "faceread.ovlGroup": "Choose a face overlay",
     "faceread.elK": "Face-shape element",
@@ -278,8 +280,8 @@
   /* ---------- English version of faceread-kb.js (only the fields shown on the page); faceread.js overlays it on the KB in
      English mode, same as FR_KB_ZH in zh-fortune-faceread.js (same structure as FR_KB, translated fields only) ---------- */
   root.FR_KB_EN = {
-    disclaimer: "Based on astrological principles, which are a matter of personal belief. Please use your own judgement. Not for hiring, financial or relationship decisions, or for judging others",
-    disclaimerShort: "Based on astrological principles, which are a matter of personal belief. Please use your own judgement.",
+    disclaimer: "Based on face-reading principles, which are a matter of personal belief. Please use your own judgement. Not for hiring, financial or relationship decisions, or for judging others",
+    disclaimerShort: "Based on face-reading principles, which are a matter of personal belief. Please use your own judgement.",
     sources: [
       { label: "Wikipedia — Mien Shiang" },
       { label: "Chinese Wikipedia — 面相 (twelve palaces, five mountains, four rivers, three zones)" },

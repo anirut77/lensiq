@@ -29,6 +29,17 @@ const LINE = {
   en: "Based on astrological principles, which are a matter of personal belief. Please use your own judgement.",
   zh: "基于命理学原则，属个人信仰，请自行判断。",
 };
+// RE-LOCK (owner inbox entry 54, item 3 of entry 47): the palm and face-reading pages name their own school instead of astrology.
+// On those two pages only this exact line counts, and the astrology line must not be shown there; every other page is unchanged.
+const SCHOOL = {
+  palm: { th: "เป็นหลักตำราลายมือ ซึ่งเป็นความเชื่อส่วนบุคคล โปรดใช้วิจารณญาณ",
+    en: "Based on palm-reading principles, which are a matter of personal belief. Please use your own judgement.",
+    zh: "基于手相学原则，属个人信仰，请自行判断。" },
+  faceread: { th: "เป็นหลักตำราโหงวเฮ้ง ซึ่งเป็นความเชื่อส่วนบุคคล โปรดใช้วิจารณญาณ",
+    en: "Based on face-reading principles, which are a matter of personal belief. Please use your own judgement.",
+    zh: "基于面相学原则，属个人信仰，请自行判断。" },
+};
+const lineOf = (p, lang) => (SCHOOL[p] || LINE)[lang];
 const MORE = { th: "ฉบับเต็มพิมพ์ได้บนกระดาษ A4", en: "the full report prints on A4 paper", zh: "完整报告可用 A4 纸打印" };
 const MONTH = { th: ["สิงหาคม", "ส.ค."], en: ["August"], zh: ["8月"] };
 // relock4: EN also the short month (case-sensitive, so "August" is caught by both) and an EN era word without its year
@@ -277,7 +288,8 @@ export default async function ({ base, launch, check, fakeCams }) {
           if (r.pages.length !== 1) bad.push("pages " + r.pages.length);
           if (!(r.mm > 0 && r.mm <= 600)) bad.push("receipt length " + Math.round(r.mm) + " mm > 600 mm");
           if (Math.abs(r.pages[0].w - 226.77) > 2) bad.push("width " + r.pages[0].w);
-          if (!fold(t).includes(fold(LINE.th))) bad.push("disclaimer missing");
+          if (!fold(t).includes(fold(lineOf(p, "th")))) bad.push("disclaimer missing");
+          if (SCHOOL[p] && fold(t).includes(fold(LINE.th))) bad.push("astrology line on the " + p + " receipt");
           if (!fold(t).includes(fold(MORE.th))) bad.push("full-report line missing");
           if (URLISH.test(t)) bad.push("address on the receipt");
           if (ACCURACY.test(t)) bad.push("accuracy wording on the receipt");

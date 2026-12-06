@@ -28,6 +28,17 @@ const LINE = {
   en: "Based on astrological principles, which are a matter of personal belief. Please use your own judgement.",
   zh: "基于命理学原则，属个人信仰，请自行判断。",
 };
+// RE-LOCK (owner inbox entry 54, item 3 of entry 47): the palm and face-reading pages name their own school instead of astrology.
+// On those two pages only this exact line counts, and the astrology line must not be shown there; every other page is unchanged.
+const SCHOOL = {
+  palm: { th: "เป็นหลักตำราลายมือ ซึ่งเป็นความเชื่อส่วนบุคคล โปรดใช้วิจารณญาณ",
+    en: "Based on palm-reading principles, which are a matter of personal belief. Please use your own judgement.",
+    zh: "基于手相学原则，属个人信仰，请自行判断。" },
+  faceread: { th: "เป็นหลักตำราโหงวเฮ้ง ซึ่งเป็นความเชื่อส่วนบุคคล โปรดใช้วิจารณญาณ",
+    en: "Based on face-reading principles, which are a matter of personal belief. Please use your own judgement.",
+    zh: "基于面相学原则，属个人信仰，请自行判断。" },
+};
+const lineOf = (p, lang) => (SCHOOL[p] || LINE)[lang];
 const NAME3 = "Somjaiqx", TYPED3 = "Manaqxtest", PNAME3 = "Tonkhaoqx";
 const URLISH = /https?:|:\/\/|localhost|127\.0\.0\.1|github\.io|\.html\b|www\./i;
 const NETWORK = /^(?:https?|wss?):/i;
@@ -151,7 +162,8 @@ export default async function ({ base, launch, check, fakeCams }) {
           short = await printPdf(page, "print-short");
           const all = short.pages.join(" "), f = fold(all), bad = [];
           if (!(short.pages.length >= 1 && short.pages.length <= 3)) bad.push("H2 pages " + short.pages.length);
-          if (!f.includes(fold(LINE[lang]))) bad.push("H2 belief notice missing");
+          if (!f.includes(fold(lineOf(p, lang)))) bad.push("H2 belief notice missing");
+          if (SCHOOL[p] && f.includes(fold(LINE[lang]))) bad.push("H2 astrology line on the " + p + " paper");
           const more = { th: "ฉบับเต็ม", en: "full", zh: "完整" }[lang];
           if (!f.toLowerCase().includes(fold(more).toLowerCase())) bad.push("H2 full-version line missing");
           const onPaper = screen.filter(h => f.includes(fold(h)));

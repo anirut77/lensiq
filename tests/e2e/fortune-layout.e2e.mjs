@@ -30,6 +30,18 @@ const LINE = {
   th: "เป็นหลักโหราศาสตร์ ซึ่งเป็นความเชื่อส่วนบุคคล โปรดใช้วิจารณญาณ",
   en: "Based on astrological principles, which are a matter of personal belief\\. Please use your own judgement\\.", zh: "基于命理学原则，属个人信仰，请自行判断。",
 };
+// RE-LOCK (owner inbox entry 54, item 3 of entry 47): the palm and face-reading pages name their own school instead of astrology.
+// On those two pages only this exact line counts, and the astrology line must not be shown there; every other page is unchanged.
+const SCHOOL = {
+  palm: { th: "เป็นหลักตำราลายมือ ซึ่งเป็นความเชื่อส่วนบุคคล โปรดใช้วิจารณญาณ",
+    en: "Based on palm-reading principles, which are a matter of personal belief. Please use your own judgement.",
+    zh: "基于手相学原则，属个人信仰，请自行判断。" },
+  faceread: { th: "เป็นหลักตำราโหงวเฮ้ง ซึ่งเป็นความเชื่อส่วนบุคคล โปรดใช้วิจารณญาณ",
+    en: "Based on face-reading principles, which are a matter of personal belief. Please use your own judgement.",
+    zh: "基于面相学原则，属个人信仰，请自行判断。" },
+};
+// LINE holds patterns (EN dots escaped); the school lines are exact strings, escaped the same way
+const lineRe = (p, lang) => SCHOOL[p] ? SCHOOL[p][lang].replace(/[.*+?^${}()|[\]\\]/g, "\\$&") : LINE[lang];
 const MORE = { th: "อ่านเพิ่มเติม", en: "Read more", zh: "阅读更多" };
 const NOTE_MAX = { th: 140, en: 210, zh: 80 };
 const BELIEF_TH = "ตามความเชื่อ โปรดใช้วิจารณญาณ";
@@ -281,7 +293,8 @@ export default async function ({ base, launch, check, fakeCams }) {
           try {
             if (readIt) await readIt(page);
             await sleep(500);
-            const w = await page.evaluate(`${WORDING}(${S(OLD[lang] + "|" + OLD.th)}, ${S(LINE[lang])})`);
+            // on the palm / face pages the astrology line counts as old wording (it must be gone there)
+            const w = await page.evaluate(`${WORDING}(${S(OLD[lang] + "|" + OLD.th + (SCHOOL[p] ? "|" + LINE[lang] : ""))}, ${S(lineRe(p, lang))})`);
             if (w.old) bad.push(`${p}: old wording "${w.old}"`);
             if (!w.lineShown) bad.push(`${p}: new line not shown (${S(w.lineTexts)})`);
             const n = await page.evaluate(`${NOTICES}(${NOTE_MAX[lang]})`);
