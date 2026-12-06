@@ -1116,6 +1116,14 @@
    },
    "kind": "synthetic",
    "reason": "the same synthetic phone number typed into the numbers page for the print samples (include off: never on paper)"
+  },
+  {
+   "path": "tests/fixtures/gate-camera/axis-lpv-http-post.json",
+   "types": {
+    "phone": 1
+   },
+   "kind": "synthetic",
+   "reason": "synthetic camera timestamp (Axis LPV \"datetime\" field, format YYYYMMDD HHMMSSFFF = the fixture's own made-up time) in lock commit c3876a2d; no person's data. Empty in the tree since 879e1257; this covers the history line seen by --range"
   }
  ]
 }
