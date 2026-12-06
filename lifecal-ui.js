@@ -67,9 +67,7 @@ if (typeof window !== "undefined" && typeof document !== "undefined" && document
     e.preventDefault(); st.msg = null; showMsg();
     var b = readForm();
     if (b.err) { st.msg = b.err === "lc.yearRange" ? "lc.yearRange" : b.err; if (b.err === "lc.yearRange") $("#lcMsg").textContent = T("lc.yearRange", "รองรับปีเกิด ค.ศ. 1900–2100"); else showMsg(); return; }
-    st.b = b; compute(); if (window.LQSnap) window.LQSnap();
-    // bazi with the period switch on: the frame is fetched first, so the base reading binds with the clock-free seed (entry 86 item 6)
-    periodLoad().then(function () { render(true); }); // the reading's own data for print / share (relock18)
+    st.b = b; compute(); if (window.LQSnap) window.LQSnap(); render(true); // the reading's own data for print / share (relock18)
   });
   $("#lcAgain").addEventListener("click", function () { if (window.LQSnapReset) window.LQSnapReset(); $("#lcResult").hidden = true; $("#lcForm").reset(); st.b = st.res = null; $("#lcForm").scrollIntoView({ block: "start" }); });
   // #lcPrint: the shared print of fortune-share.js (owner order 2026-11-16), which also adds the share button next to it
@@ -201,6 +199,9 @@ if (typeof window !== "undefined" && typeof document !== "undefined" && document
     $("#lcReadWrap").innerHTML = FK.readingBlock("lcRd", T("lc.rdTitle", "คำอ่านตามตำรา"), true);
     FK.bindReading("lcRd", DOMAIN[page], function (topic) { return factsFor(topic); }, { withTopics: true, period: page === "bazi" ? "base" : undefined });
     if (page === "bazi") { mountPeriod(R); mountCaution(R); }
+    // bazi, switch on, period files not loaded yet (fetched at page load): render again once they are, so the base reading binds
+    // with the clock-free seed and the block mounts (entry 86 item 6)
+    if (page === "bazi" && window.LENSIQ_FORTUNE_PERIOD === true && !(window.LQPeriod && window.LQPeriodBazi)) periodLoad().then(function () { if (st.res && window.LQPeriodBazi) render(false); });
     if (focus) $("#lcResTitle").focus();
   }
   /* period layer "ดวงช่วงนี้" on bazi.html (owner inbox 86 item 6, 78 d): BaZi 流年 / 流月 of today's solar month in its own block after
@@ -230,6 +231,7 @@ if (typeof window !== "undefined" && typeof document !== "undefined" && document
     wrap.appendChild(host);
     if (!LQC.mount(host, { domain: "bazi", facts: { items: c.items }, period: c.period })) wrap.removeChild(host);
   }
+  periodLoad(); // switch on only: fetch the period frame at page load, before any reading (nothing happens with the switch off)
   window.addEventListener("lq-lang", function () { renderOptions(); showMsg(); if (st.res && !$("#lcResult").hidden) render(false); });
   if (/[?&](?:kiosk|booth)(?:[=&#]|$)/.test(String(location.search || ""))) { var lqBi = document.createElement("script"); lqBi.src = "lensiq-booth-idle.js?v=1"; document.head.appendChild(lqBi); } // booth idle reset (owner inbox 78 b): ?booth / ?kiosk only, so a personal device never loads it
   window.__lc = { state: st, compute: compute, render: render, page: page };
