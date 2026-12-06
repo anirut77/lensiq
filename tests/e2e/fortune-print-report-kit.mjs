@@ -142,7 +142,17 @@ const SCREEN = `((typed) => { ${VIS}
   for (const b of document.querySelectorAll("button")) if (vis(b) && b.getAttribute("role") !== "tab") bad.add(t(b));
   for (const a of document.querySelectorAll("#siteNav a, header.nav a, nav a")) bad.add(t(a));
   for (const e of document.querySelectorAll(".lq-helpline, .lq-camhelp, .lq-helpbar, .lq-demo-banner, [role=banner]")) bad.add(t(e));
-  const out = [...bad].filter(s => s && s.length >= 4 && s.length <= 160 && !reading.includes(s));
+  // RE-LOCK 2026-12-06 (phase fortune-print relock21, owner inbox entry 83 item 2): BEFORE, reading text was read only from
+  // p / li / td / th / h2-h4 / caption, so a reading's own word shown in another element was not reading text: tarot's keyword
+  // chips (div.kws > span, flex items the report prints one per line) hold "Home" on Four of Wands and Ten of Cups (EN), equal
+  // to the site menu link "Home", and R3 failed on correct output whenever the unseeded draw held one of those cards (3 cards of
+  // 78: 7.6% per attempt, 0.58% per CI run with its one retry). NOW a menu / control / help text is also left out when it EQUALS
+  // (whole text, not a substring) the text of a visible element of the reading that has no child element and sits in no
+  // button, link, menu, form, label, select, summary, tab, banner or help element. Nothing else changed.
+  const CTRL = "button, a, nav, form, label, select, summary, [role=button], [role=link], [role=tab], [role=menu], [role=menuitem], [role=banner], " +
+    ".lq-helpline, .lq-camhelp, .lq-helpbar, .lq-demo-banner";
+  const leaves = new Set(roots.flatMap(r => [...r.querySelectorAll("*")]).filter(e => !e.children.length && vis(e) && !e.closest(CTRL)).map(t).filter(Boolean));
+  const out = [...bad].filter(s => s && s.length >= 4 && s.length <= 160 && !reading.includes(s) && !leaves.has(s));
   return { heads: [...new Set(heads)], bad: out };
 })`;
 
