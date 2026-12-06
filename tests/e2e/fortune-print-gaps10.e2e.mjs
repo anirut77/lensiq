@@ -5,9 +5,10 @@
 //   E1  horoscope TH, a 1-character name (明 / ฮ / Q): "คุณ" + name is on no paper and not on the card
 //   E2  palm TH, a 1-character name 明 and a name typed "<มานี>": "คุณ明" / "มานี" are on no paper and not on the card
 //   E3  faceread TH, a 1-character name ฮ and a name typed "<มานี>": the same
-//   E4  bazi TH / ZH, born 15 May 2533 07:30 (day and hour pillar 庚辰): OFF papers hold neither 庚辰 nor an exact age ("อายุ 3", "43岁",
-//       "3.1 岁"); the Day Master ("เจ้าชะตา" / "日主") and the animal year stay (relock11: the year pillar 庚午 on the full OFF
-//       paper, ZH "马" too, and any animal-year word the ON paper holds); ON prints 庚辰 as before
+//   E4  bazi TH / EN / ZH, born 15 May 2533 07:30 (day and hour pillar 庚辰): OFF papers hold neither 庚辰 nor an exact age ("อายุ 3",
+//       "43岁", "3.1 岁", "age 36"); the Day Master ("เจ้าชะตา" / "Day Master" / "日主") and the animal year stay (relock11: the year
+//       pillar 庚午 on the full OFF paper and any animal-year word the ON paper holds; relock21: EN added, the ON paper must print
+//       庚午, and ZH "马" is kept only as "on the full OFF paper whenever ON prints it", see below); ON prints 庚辰 as before
 //   E5  report TH: OFF papers hold no run of three pillars and no exact age; a name typed, the report made, then the field cleared:
 //       the name is on no paper
 //   E6  lifegraph TH: OFF papers hold no exact age ("อายุ 45", "ตอน 43 ปี")
@@ -31,6 +32,7 @@ const setSel = (id, v) => `(() => { const e = document.getElementById(${S(id)});
 const PILLARS3 = /(?:[甲乙丙丁戊己庚辛壬癸][子丑寅卯辰巳午未申酉戌亥]\s*){3,}/;
 const AGE_TH = /อายุ\s*\d|(?:ตอน|เมื่อ|ราว|ที่|ถึง)\s*\d{1,3}(?:[.,]\d)?\s*ปี/;
 const AGE_ZH = /\d\s*岁/;
+const AGE_EN = /\bage[sd]?\s*\d|\d{1,3}(?:[.,]\d)?\s*(?:years?|yrs?)\s*old/i; // relock21: as fortune-print-bazi-year.e2e.mjs (relock20)
 
 // every paper (OFF: full A4, short A4, 80 mm; ON: full A4) and the card, as text; the screen's reading headings (R2's selector)
 const COLLECT = `(async () => {
@@ -151,17 +153,22 @@ export default async function ({ base, launch, check, fakeCams }) {
         assert(!bad.length, bad.join("; "));
       });
     }
-    for (const lang of ["th", "zh"]) {
+    for (const lang of ["th", "en", "zh"]) {
       await check(`E4 [bazi/${lang}] OFF: no day / hour pillar 庚辰, no run of pillars, no exact age; Day Master and animal year kept; ON prints 庚辰`, async () => {
         const o = await run("bazi", lang, lc);
-        const bad = found(o, ["庚辰", PILLARS3, lang === "zh" ? AGE_ZH : AGE_TH], OFFK);
-        if (!o.a4.includes(lang === "zh" ? "日主" : "เจ้าชะตา")) bad.push("a4: Day Master missing");
+        const bad = found(o, ["庚辰", PILLARS3, { th: AGE_TH, en: AGE_EN, zh: AGE_ZH }[lang]], OFFK);
+        if (!o.a4.includes({ th: "เจ้าชะตา", en: "Day Master", zh: "日主" }[lang])) bad.push("a4: Day Master missing");
         // relock11: bazi TH prints no "มะเมีย" even with ON (the page shows the animal year as the year pillar), and ZH "马" was met by
-        // "马上"; now the year pillar 庚午 (午 = the Horse) must be on the full OFF paper (as N10; the short / 80 mm papers carry no chart), ZH keeps the "马" check, and an animal-year word
+        // "马上"; now the year pillar 庚午 (午 = the Horse) must be on the full OFF paper (as N10; the short / 80 mm papers carry no chart), and an animal-year word
         // the ON paper holds must also be on the full OFF paper
+        // relock21 (owner inbox entry 83 item 1): relock11's unconditional ZH "马" on the full OFF paper was met only by text unrelated to
+        // the person ("马上" in a seeded sentence, the current year's Horse lines) and fails on correct output on a clock with none of it
+        // (before 立春 2026; from 2027-02, a Goat year). The page prints the person's animal year as the year pillar 庚午: the ON paper
+        // must now print it (the chart was computed, not vacuous), the full OFF paper keeps it (above), and every animal-year word the ON
+        // paper prints ("马" / "馬" / "Horse" included) must be on the full OFF paper too
+        if (!o.on.includes("庚午")) bad.push("ON: the year pillar 庚午 is not printed (the page's animal year)");
         if (!o.a4.includes("庚午")) bad.push("a4: year pillar 庚午 missing");
-        if (lang === "zh" && !/[马馬]/.test(o.a4)) bad.push("a4: 马 missing");
-        for (const w of ["มะเมีย", "ปีม้า", "午马", "午馬", "马年", "馬年"]) if (o.on.includes(w) && !o.a4.includes(w)) bad.push("a4: animal year " + w + " missing");
+        for (const w of ["มะเมีย", "ปีม้า", "Horse", "午马", "午馬", "马年", "馬年", "马", "馬"]) if (o.on.includes(w) && !o.a4.includes(w)) bad.push("a4: animal year " + w + " missing");
         if (!o.on.includes("庚辰")) bad.push("ON: 庚辰 not printed");
         assert(!bad.length, bad.join("; "));
       });
