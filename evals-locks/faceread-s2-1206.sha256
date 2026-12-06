@@ -1,0 +1,7 @@
+# locked 2026-12-06T16:12:44Z (tools/eval-guard.mjs lock, 3 files)
+7f070c0e2bb112b3c415835050968cea7dd4c087b575ca710cd2c9fc6aea6c92  tools/faceread-s2.mjs
+bccc0f2594c27555d370988cc186c8706f65c15e2b95e2bf7ace01df3702e709  london-001_03.jpg
+79b4bef51976c2a42891558a4f09fd1e7cb1c087607dd4b00fa93bcdbfefd2a2  NOTE.txt
+7f070c0e2bb112b3c415835050968cea7dd4c087b575ca710cd2c9fc6aea6c92  tools/faceread-s2.mjs  # repo file (same commit as lock 2026-12-06T16:12:44Z; field: ~/LENSIQ-field/evals/faceread-s2-1206/tools/faceread-s2.mjs)
+# field only london-001_03.jpg (lock 2026-12-06T16:12:44Z: no repo file uses it)
+# field only NOTE.txt (lock 2026-12-06T16:12:44Z: no repo file uses it)
