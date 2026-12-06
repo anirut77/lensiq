@@ -319,4 +319,5 @@
   W.addEventListener("lq-lang", () => { renderPeople(true); if (st.last) draw(); });
   W.addEventListener("lq-crisis", () => { if (st.last) draw(); }); // v3: the same reading, free tier, closing line
   renderPeople(false);
+  if (/[?&](?:kiosk|booth)(?:[=&#]|$)/.test(String(location.search || ""))) { var lqBi = document.createElement("script"); lqBi.src = "lensiq-booth-idle.js?v=1"; document.head.appendChild(lqBi); } // booth idle reset (owner inbox 78 b): ?booth / ?kiosk only, so a personal device never loads it
 })();
