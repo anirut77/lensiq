@@ -1,0 +1,10 @@
+# evals-locks/gate-reader-b.sha256 — committed copy of the locks of ~/LENSIQ-field/evals/gate-reader-b/ (owner rule 2026-11-13, locked sets persist). Append-only.
+# Gate path B (owner inbox entry 82, 2026-12-06): harness tools/gate-reader-b.mjs, its test and a copy of the public plate set's labels v3 (owner-confirmed 2026-11-12),
+# locked BEFORE any measurement (no model downloaded, no browser or ONNX run: free disk under the 5 GB guard). Rule gate-reader-b-v1 lives in the harness.
+# locked 2026-12-06T07:00:54Z (tools/eval-guard.mjs lock, 3 files)
+cadb9982080d4c5a53323138c9a66fcd795773cc3674a7dc7454b45d056d2aee  gate-reader-b.test.js
+73e5210882146d787fcc746244c1baa103a8aff04420aa1fb2e23a4caf2da06c  gate-reader-b.mjs
+66027fad66015b987a0aae801a181edb26c60166f3ebe72c2f70b1ccff0a6acc  plates-photo-labels.v3.csv
+cadb9982080d4c5a53323138c9a66fcd795773cc3674a7dc7454b45d056d2aee  tests/unit/gate-reader-b.test.js  # repo file (same commit as lock 2026-12-06T07:00:54Z; field: ~/LENSIQ-field/evals/gate-reader-b/gate-reader-b.test.js)
+73e5210882146d787fcc746244c1baa103a8aff04420aa1fb2e23a4caf2da06c  tools/gate-reader-b.mjs  # repo file (same commit as lock 2026-12-06T07:00:54Z; field: ~/LENSIQ-field/evals/gate-reader-b/gate-reader-b.mjs)
+# field only plates-photo-labels.v3.csv (lock 2026-12-06T07:00:54Z: no repo file uses it)
