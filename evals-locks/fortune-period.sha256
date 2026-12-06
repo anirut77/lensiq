@@ -23,3 +23,6 @@ a78720a09c9668198f168720acad8df33b263f54832d91116113fee7e279bb48  tests/e2e/fort
 # locked 2026-12-06T16:12:37Z (tools/eval-guard.mjs lock, 1 file)
 40896b9946621cabd799d20f15bd2e03b04713c23f91e9f2d37853c3b53fa11e  p5/fortune-period-5.test.js
 40896b9946621cabd799d20f15bd2e03b04713c23f91e9f2d37853c3b53fa11e  tests/unit/fortune-period-5.test.js  # repo file (same commit as lock 2026-12-06T16:12:37Z; field: ~/LENSIQ-field/evals/fortune-period/p5/fortune-period-5.test.js)
+# locked 2026-12-06T16:18:07Z (tools/eval-guard.mjs lock, 1 file)
+6cc9bf3e3fde7a1810fdfddeb2b644a3c337ab424f8318d2da283a7dc38d5c57  p5/fortune-period-5.e2e.mjs
+6cc9bf3e3fde7a1810fdfddeb2b644a3c337ab424f8318d2da283a7dc38d5c57  tests/e2e/fortune-period-5.e2e.mjs  # repo file (same commit as lock 2026-12-06T16:18:07Z; field: ~/LENSIQ-field/evals/fortune-period/p5/fortune-period-5.e2e.mjs)
