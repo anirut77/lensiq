@@ -19,6 +19,9 @@
 //   W8 migration 0022_gate_camera.sql listed in health.js with a schema probe
 //   W9 tools: the route tool adds exactly "/v1/gate/camera/*" to [env.test.vars] PUBLIC_ROUTES only (dry run by default);
 //      the token tool writes the token to a 0600 file and prints only "site:sha256"
+// RE-LOCK 1 2026-12-06 (test bug found on the first run, before any product fix for it): W1 cut backend/wrangler.toml at the
+// first TEXT "[env.test]", which is in the file's header comment, so the [vars] check read only comments. Now cut at the table
+// header lines and assert both tables were found. Stricter only; no other case or assertion changed.
 const test = require("node:test");
 const assert = require("node:assert/strict");
 const { readFileSync, existsSync, mkdtempSync, statSync } = require("node:fs");
@@ -78,8 +81,10 @@ test("W1 switch off (unset, 'off', 'on', 'true') -> 404 gate_camera_off before D
 test("W1 committed config: customer and production off, test env 'test', test PUBLIC_ROUTES unchanged", () => {
   const toml = readFileSync(join(ROOT, "backend", "wrangler.toml"), "utf8");
   const prod = readFileSync(join(ROOT, "backend", "wrangler.production.toml"), "utf8");
-  const top = toml.slice(0, toml.indexOf("[env.test]"));
-  const testVars = toml.slice(toml.indexOf("[env.test.vars]"));
+  // relock1 (test bug): cut at the table header LINES; the file's header comment mentions "[env.test]" before the [vars] table
+  const top = toml.slice(0, toml.search(/^\[env\.test\]$/m));
+  const testVars = toml.slice(toml.search(/^\[env\.test\.vars\]$/m));
+  assert.ok(top.includes("\n[vars]\n") && testVars.startsWith("[env.test.vars]"), "both tables found");
   assert.match(top, /^GATE_CAMERA = "off"$/m);
   assert.match(top, /^GATE_CAMERA_SITE_HASHES = ""$/m);
   assert.match(testVars, /^GATE_CAMERA = "test"$/m);
