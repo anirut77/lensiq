@@ -43,7 +43,7 @@ P 6/10, L 8, S 3.5/7, E 6.4/8, X 7, G 10. Branch `crowd-warning-1204` (on main) 
 - S2 timing on the docs/SPEED.md profile (part of S 3.5/7): measurable by code under the load guard.
 **(b) capped:** A1-A3 22 (two people count the locked clips), A5 2 (1-2 event sites), S real mid-range phone
 >= 2 counts / s, P5 2 (owner phone run). **Code alone cannot reach 85:** 58 + about 9 = about 67 (E), the
-2026-11-21 ceiling of 70 stands. This pass does the two small items (E no-frames, P4) only.
+2026-11-21 ceiling of 70 stands. Not started in this pass (stop point: after the OMR G test); next: E no-frames, then P4.
 
 ## OMR (`docs/acceptance/omr.md`), pass mark 85, stays OFF for customers (`nav.js` VISIBILITY omr:false)
 
