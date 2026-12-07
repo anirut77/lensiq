@@ -897,7 +897,7 @@ if (typeof window !== "undefined" && typeof document !== "undefined" && document
     if (FA && FA.consentControl) FA.consentControl($("#frConsent"), { onChange: function () { if (current) narrate(false); } }).catch(function () { /* ไม่มีเซิร์ฟเวอร์ AI — ใช้ในเครื่อง */ });
     if (FA && FA.clearSharedTick && document.body.classList.contains("fr-kiosk")) FA.clearSharedTick(); // booth: as setKiosk() at load
     if (!EX) EX = window.FRLeads({ $: $, T: T, esc: esc, isZh: isZh, lsGet: lsGet, lsSet: lsSet, prefs: prefs, FR: FR, touch: touch, kb: function () { return KB; }, current: function () { return current; } });
-    renderStatic(); renderLeadTexts(); renderLeadForm(); renderStats();
+    renderStatic(); renderLeadTexts(); renderLeadForm(); renderStats(); if (!MP && !FAKE) lazyLoad(/(^|\/)vendor\/face-api\.js(\?|$)/, function () { return !!window.faceapi; }).catch(function () { /* loadModels() tries again */ }); // warm the detector runtime for a photo
   }
   var HTTPS_MSG = "บนมือถือต้องเปิดผ่าน https:// — ดูวิธีในหน้า ระบบทั้งหมด";
   var STATS_KEY = "fr-stats", PREF_KEY = "fr-prefs", FRAMES = 10, IDLE_MS = 60000;
