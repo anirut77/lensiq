@@ -250,7 +250,8 @@ if (typeof window !== "undefined" && typeof document !== "undefined" && document
     show(ids, moodEl ? moodEl.value : "", timeEl ? timeEl.value : "");
   });
   var FA = window.FortuneAI || null;
-  if (!FA && window.LQFortuneAIReady) window.LQFortuneAIReady(function () { FA = window.FortuneAI || null; }); // S2: fortune-ai.js may arrive after DOMContentLoaded (fortune-read.js gate)
+  var faReady = /** @type {any} */ (window).LQFortuneAIReady;
+  if (!FA && faReady) faReady(function () { FA = window.FortuneAI || null; }); // S2: fortune-ai.js may arrive after DOMContentLoaded (fortune-read.js gate)
   /** text มีสัญญาณวิกฤต → แสดงการ์ดช่วยเหลือ ซ่อนคำทำนาย และคืน true (ไม่เก็บข้อความ ไม่นับสถิติ)
       typing = เรียกระหว่างพิมพ์: แสดงการ์ดโดยไม่ย้ายโฟกัสออกจากช่องพิมพ์ */
   function supportFor(text, typing) {
