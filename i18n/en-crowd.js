@@ -144,6 +144,8 @@
   "cr.buy.h": "Next step",
   "cr.buy.p": "Request a quote or a demo meeting and the team will contact you. The demo page uses sample data, not real data.",
   "cr.fail.tile": "Cannot count right now",
+  "cr.dense.warn": "Scene too crowded: the number may be lower than the real count. People block each other or there are more people than the detector can count, so the figure shown is a minimum (≥). Have staff check on site or count by hand",
+  "cr.dense.tile": "Scene too crowded: the number may be lower than the real count",
   "cr.fail.error": "The detector could not count people, so there is no usable number (it is not 0). Try reloading this page; if it keeps happening, count by hand and tell the administrator",
   "cr.fail.noframe": "No picture is coming from the camera, so people cannot be counted right now and the figures shown are not the real number (not 0). Check that the camera is on and not used by another app, then press \"Start camera\" again",
   "cr.q.tile": "Density estimate, not an exact count",

@@ -51,6 +51,19 @@
  *     LIMIT (measured): a very dense crowd makes the count drop towards 0-2, NOT rise, so without the expected-crowd setting
  *     no automatic label appears for it.
  *
+ * DENSE SCENE (Crowd F6/A4, owner entry 93): the scene is too dense for the detector to count reliably -> the page warns
+ *   "ภาพหนาแน่นเกินไป ตัวเลขอาจต่ำกว่าจริง" and shows the count as a lower bound ("≥ N"), never a plain number.
+ *   DENSE = {cap: 40, nearCap: 30, minN: 6, iom: 0.3, overlapShare: 0.55, lowScore: 0.6, lowShare: 0.35, onOf: 3, onNeed: 2, offAfter: 10}
+ *   denseFrame(dets, cfg) -> {n, overlap, low, nearCap, crowded, unsure, dense}   one detector frame (person boxes):
+ *     nearCap: n >= nearCap (75 % of the detector's 40-box cap); crowded: n >= minN and >= overlapShare of the boxes overlap
+ *     another box by >= iom of the smaller one; unsure: n >= minN and >= lowShare of the boxes score < lowScore.
+ *   createDenseWatch(cfg) -> {push(dets) -> {on, nearCap, crowded, unsure}, reset(), state()}   on after onNeed of the last onOf
+ *     frames were dense; off after offAfter frames in a row that were not (5 Hz: on in ~0.4 s, off after 2 s).
+ *   Thresholds fixed from the REAL detector's boxes on the crowd-ladder images (synthetic renders) before the locked synthetic
+ *   set crowd-dense-1207 was measured: no warning on the levels it counts within ±15 % (near 5-10, far 5-20 people).
+ *   LIMIT: a collapsed count with fewer than minN boxes (e.g. 5 boxes for 160 people) does not warn by itself; the
+ *   expected-crowd setting (countQuality collapse) still covers it.
+ *
  * DETECTION HEALTH: createHealth({failAt}) -> {ok(), fail("error"|"noframe"), reset(), state() -> {failed, kind, n}}; the page
  *   shows a warning (and "—" instead of a number) once failAt frames in a row failed (HEALTH.failAt = 5, about 1 s).
  *
@@ -298,6 +311,44 @@
       small: count >= 2 && medH != null && medH > 0 && medH < QUALITY.smallH, collapse };
   }
 
+  // ---------- dense scene: the count is only a lower bound (Crowd F6/A4) ----------
+  const DENSE = Object.freeze({ cap: 40, nearCap: 30, minN: 6, iom: 0.3, overlapShare: 0.55, lowScore: 0.6, lowShare: 0.35, onOf: 3, onNeed: 2, offAfter: 10 });
+  function denseFrame(dets, cfg = DENSE) {
+    const b = (Array.isArray(dets) ? dets : []).filter(d => d && d.w > 0 && d.h > 0 && (d.label == null || d.label === "person"));
+    const n = b.length;
+    let over = 0, low = 0;
+    for (let i = 0; i < n; i++) {
+      const a = b[i];
+      if (Number(a.score) < cfg.lowScore) low++;
+      for (let j = 0; j < n; j++) {
+        if (j === i) continue;
+        const o = b[j];
+        const iw = Math.min(a.x + a.w, o.x + o.w) - Math.max(a.x, o.x), ih = Math.min(a.y + a.h, o.y + o.h) - Math.max(a.y, o.y);
+        if (iw > 0 && ih > 0 && iw * ih >= cfg.iom * Math.min(a.w * a.h, o.w * o.h)) { over++; break; }
+      }
+    }
+    const overlap = n ? over / n : 0, lowS = n ? low / n : 0;
+    const nearCap = n >= cfg.nearCap, crowded = n >= cfg.minN && overlap >= cfg.overlapShare, unsure = n >= cfg.minN && lowS >= cfg.lowShare;
+    return { n, overlap, low: lowS, nearCap, crowded, unsure, dense: nearCap || crowded || unsure };
+  }
+  function createDenseWatch(cfg = DENSE) {
+    let hist = [], quiet = 0, on = false, last = { nearCap: false, crowded: false, unsure: false };
+    const state = () => ({ on, nearCap: on && last.nearCap, crowded: on && last.crowded, unsure: on && last.unsure });
+    return {
+      push(dets) {
+        const f = denseFrame(dets, cfg);
+        hist.push(f.dense); if (hist.length > cfg.onOf) hist.shift();
+        quiet = f.dense ? 0 : quiet + 1;
+        if (f.dense) last = { nearCap: f.nearCap, crowded: f.crowded, unsure: f.unsure };
+        if (!on && hist.filter(Boolean).length >= cfg.onNeed) on = true;
+        else if (on && quiet >= cfg.offAfter) on = false;
+        return state();
+      },
+      reset() { hist = []; quiet = 0; on = false; last = { nearCap: false, crowded: false, unsure: false }; },
+      state
+    };
+  }
+
   // ---------- detection health (the count itself failed) ----------
   // The detector can throw (model / backend error) or the camera can give no picture. Without this the page froze on the last
   // number or recorded zeros as if nobody was there. failAt consecutive failed frames (5 Hz -> ~1 s) turn the warning on.
@@ -337,7 +388,7 @@
   const api = { CROSS, lineSide, segmentsIntersect, crossStep, foot, createLineCounter, newGrid, gridAdd, gridMax, gridNorm, heatColor,
     newDay, ensureDay, addMinute, hourAvg, peakHours, series, zoneStat, avgDwellSec, density, rate, funnelRates, densityLevel, aggDay,
     DAY_KEEP, compactDay, planPrune, HEAT_H, heatHour, heatHours, addCross, quarterTable, zoneSummary, hotShare, peakReport, marketingTables,
-    QUALITY, countQuality, HEALTH, createHealth };
+    QUALITY, countQuality, DENSE, denseFrame, createDenseWatch, HEALTH, createHealth };
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   if (typeof window !== "undefined") root.LQCrowd = api;
 })(typeof window !== "undefined" ? window : globalThis);
