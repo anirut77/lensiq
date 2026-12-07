@@ -20,3 +20,4 @@ d4819001db731c9e8e9d74ee09aee8069f7dc38d39de9f78a860982c07a78fd6  relock-226/NOT
 5d3f628ac51243fbef342792821758fb8ef45d097b9b3bc7e3797141bddfa135  relock-226b/NOTE.txt
 858a50dc984b72efcd50407993a947e5a564b834bfed352b4e459c10876f9218  tests/e2e/cdp.mjs  # repo file (same commit as lock 2026-11-22T08:23:19Z; field: ~/LENSIQ-field/evals/cdp-goto-errpage/relock-226b/cdp.mjs)
 # field only relock-226b/NOTE.txt (lock 2026-11-22T08:23:19Z: no repo file uses it)
+b06df8af0ef87cef3f89a151e539eeb9986d71e605321924f5f6ea2b6c37317e  tests/e2e/cdp.mjs  # repo file (re-locked in evals-locks/cdp-load-timeout-1207.sha256 at 2026-12-07T15:02:48Z, replaces 858a50dc984b72efcd50407993a947e5a564b834bfed352b4e459c10876f9218 of line 21; field: ~/LENSIQ-field/evals/cdp-load-timeout-1207/relock3/cdp.mjs)

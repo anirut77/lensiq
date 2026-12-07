@@ -199,6 +199,7 @@ export async function launch({ headless = true, extraArgs = [] } = {}) {
         loadWaiters.push(done);
         cancel = () => { clearTimeout(t); loadWaiters = loadWaiters.filter(f => f !== done); };
       });
+      markHandled(w);
       return Object.assign(w, { cancel });
     };
 
@@ -226,13 +227,17 @@ export async function launch({ headless = true, extraArgs = [] } = {}) {
     }
     // G2 (follow-up of decision 203 ค): Chrome's own error page also fires a load event (and carries the browser language), so goto()
     // rejects when the navigation failed or the error page is shown; a normal page resolves as before (tests/unit/cdp-goto-errpage.test.js)
+    // parked item 24: a throw from Page.navigate (e.g. goto(undefined)) or later stops the waiter's timer, so it cannot fire 20 s
+    // later in another file
     async function goto(u) {
       const w = waitLoad();
-      const nav = await s("Page.navigate", { url: u });
-      if (nav && nav.errorText) { w.cancel(); throw new Error(await navigationProblem(s, evaluate, u, nav)); }
-      await w;
-      const bad = await navigationProblem(s, evaluate, u, nav);
-      if (bad) throw new Error(bad);
+      try {
+        const nav = await s("Page.navigate", { url: u });
+        if (nav && nav.errorText) { w.cancel(); throw new Error(await navigationProblem(s, evaluate, u, nav)); }
+        await w;
+        const bad = await navigationProblem(s, evaluate, u, nav);
+        if (bad) throw new Error(bad);
+      } catch (e) { w.cancel(); throw e; }
     }
     async function reload() { const w = waitLoad(); await s("Page.reload", { ignoreCache: true }); await w; }
     async function close() {
@@ -260,6 +265,15 @@ export async function launch({ headless = true, extraArgs = [] } = {}) {
   const on = fn => { listeners.add(fn); return () => listeners.delete(fn); };
   return { newPage, close, send, proc, on, dir };
 }
+
+// ---------- abandoned load waiters (parked item 24, CI run 47730318841 shard Chrome 5/5) ----------
+/**
+ * Marks a load waiter handled when it is made. A waiter nobody awaits any more (the navigate / reload call threw, or took longer than
+ * the page timeout) used to reject unhandled 20 s later and Node's unhandled-rejection exit killed the whole run in another file.
+ * An awaiting caller still gets the rejection, so the check fails as before. Tests: tests/unit/cdp-load-timeout.test.js.
+ * @template T @param {Promise<T>} p @returns {Promise<T>}
+ */
+export function markHandled(p) { p.catch(() => {}); return p; }
 
 // ---------- navigation check (G2, follow-up of decision 203 ค) ----------
 /** document probe: Chrome's neterror page (chrome-error:// location, #main-frame-error, body.neterror) */
