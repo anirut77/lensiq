@@ -365,3 +365,22 @@ with the same server and a backlog of 128 (a PATH wrapper for the measurement on
 
 FCP: 2,640-2,704 ms before, 2,316-2,428 ms after (target 3,000). Requests unchanged. Budgets unchanged. Result files:
 ~/LENSIQ-field/evals/fortune-90/results/s2-2026-12-07T03-*.json; logs ~/LENSIQ-field/work/fortune-s2-1206/log2-{before,preload,gate}.txt.
+
+## S1 headroom for gate-notice / admin / tryon / petread (branch health-1207, 2026-12-07; owner entry 93 item 1)
+
+Budgets in `tests/e2e/speed-budget.e2e.mjs` unchanged. Measured with the S1 harness (`tools/perf-measure.mjs` measureOnce, cold,
+unthrottled, cache disabled; synthetic, local headless Chrome, 2026-12-07):
+
+| Page | Before (main 25a45bb9) | After | Budget | Headroom after |
+|---|---|---|---|---|
+| gate-notice.html | 318 KB, 18 req | 308 KB, 18 req | 320 KB, 18 req | 3.8 % |
+| admin.html | 690 KB, 17 req | 594 KB, 17 req | 700 KB, 17 req | 15.1 % |
+| tryon.html | 619 KB, 21 req | 521 KB, 21 req | 630 KB, 21 req | 17.3 % |
+| petread.html | 1,084 KB, 31 req | 1,026 KB, 29 req | 1,250 KB, 31 req | 2 requests |
+
+How: the comments of `studio-core.js`, `lensiq-busy.js`, `lensiq-i18n.js`, `i18n/zh-common.js` and `lensiq-tryon-core.js` moved
+word for word to `docs/STUDIO-CORE-NOTES.md`, `docs/BUSY-NOTES.md`, `docs/I18N-JS-NOTES.md`, `docs/ZH-COMMON-NOTES.md` and
+`docs/TRYON-CORE-NOTES.md` (JSDoc type comments and tool directives stay; same syntax tree as main, locked test
+`tests/unit/headroom-1207.test.js`). petread.html: the preloads of the two files nav.js injects moved above the nav.js tag, so they
+are no longer fetched twice (locked guard 1 of `tests/unit/petread-s2-load.test.js`, relock1). Write new notes for those five
+files in their notes file, not in the script.
