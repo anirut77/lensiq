@@ -207,7 +207,8 @@
     const line = (y, label) => o.push(`<text x="22" y="${y}" font-size="3.4" fill="#000">${esc(label)}</text>` +
       `<line x1="${22 + Math.max(14, String(label || "").length * 1.9)}" y1="${y + 0.8}" x2="${f(lineEnd)}" y2="${y + 0.8}" stroke="#555" stroke-width="0.25"/>`);
     line(40, t.name); line(48, t.cls); line(56, t.date);
-    o.push(`<text x="22" y="64" font-size="2.9" fill="#000">${esc(t.fill)}</text>`);
+    // the instruction wraps at " · " into two lines so it never runs into the student-number grid
+    String(t.fill || "").split(" · ").slice(0, 2).forEach((part, i) => o.push(`<text x="22" y="${i ? 67.6 : 64}" font-size="2.9" fill="#000">${esc(part)}</text>`));
     // legend: what counts as an answer (X, tick, circle) and, when the teacher uses it, a blacked-out box = cancelled
     const lg = [[24, "x", ex.x], [46, "tick", ex.tick], [68, "circle", ex.circle]];
     if (t.cancel) lg.push([90, "cancel", ex.cancel]);
