@@ -848,7 +848,7 @@ if (typeof window !== "undefined" && typeof document !== "undefined" && document
     if (isEnL() && window.FR_KB_EN) return kbEn || (kbEn = overlay(KB0, window.FR_KB_EN));
     if (!isZh() || !window.FR_KB_ZH) return KB0; return kbZh || (kbZh = overlay(KB0, window.FR_KB_ZH));
   }
-  var $ = function (s) { return document.querySelector(s); };
+  var $ = function (s) { return document.querySelector(s); }; KB = kbFor(); // S2: the language may have switched (its "lq-lang") before this code ran
   var esc = function (s) { return String(s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); };
   var sleep = function (ms) { return new Promise(function (r) { setTimeout(r, ms); }); };
   var HTTPS_MSG = "บนมือถือต้องเปิดผ่าน https:// — ดูวิธีในหน้า ระบบทั้งหมด";
