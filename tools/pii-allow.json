@@ -1054,6 +1054,14 @@
    "reason": "synthetic sequential test number typed into the numbers page (numerology input) to prove print / share leave typed text out; not a real number"
   },
   {
+   "path": "tests/e2e/fortune-print-paper-kit.mjs",
+   "types": {
+    "phone": 4
+   },
+   "kind": "synthetic",
+   "reason": "history only: commits 87f504c5 / 7c298998 (relock22/23, already on origin integ-print2) hold the synthetic sequential test number of the numbers recipe copied from fortune-share-print-kit.mjs; relock24 removed it from the file (0 hits now), but pii-scan --range scans every pushed commit; not a real number"
+  },
+  {
    "path": "tests/e2e/fortune-share-print-kit.mjs",
    "types": {
     "phone": 4
