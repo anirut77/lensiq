@@ -39,6 +39,19 @@
   const exam = () => S.exams.find(e => e.id === S.cur) || null;
   const lay = e => O.layout({ kind: e.kind, n: e.n, choices: e.choices, idDigits: e.idDigits, labels: e.labels, examCode: e.examCode });
   const isBox = e => !!e && e.kind === "box";
+  // X-sheet reader + its wording load only when the teacher uses an X-sheet (S1: the bubble-sheet page does not carry them)
+  const xReady = () => !!W.LQOMRX && O.boxReady();
+  let xLoad = null;
+  function loadX() {
+    if (xLoad) return xLoad;
+    const I = W.LQI18N, add = src => I && I.lazyScript ? I.lazyScript(src).catch(() => null) : new Promise(res => {
+      const sc = document.createElement("script"); sc.src = src; sc.async = false; sc.onload = sc.onerror = () => res(null); document.head.appendChild(sc);
+    });
+    xLoad = Promise.all([add("lensiq-omr-box.js?v=1"), add("omr-x.js?v=1"), add("i18n/zh-omr-x.js?v=1")])
+      .then(() => I && I.loadSiblings && I.lang === "en" ? I.loadSiblings("en") : null)
+      .then(() => { if (!xReady()) xLoad = null; renderExams(); });
+    return xLoad;
+  }
   const letters = e => O.LABELS[e.labels] ? O.LABELS[e.labels].slice(0, e.choices) : "ABCDE".slice(0, e.choices);
 
   // ---------------------------------------------------------------- exams
@@ -59,18 +72,11 @@
     /** @type {HTMLDetailsElement} */ ($("newWrap")).open = !S.exams.length;
     $("examMeta").textContent = e ? T("om.exam.meta", "{n} ข้อ · {c} ตัวเลือก · รหัสนักเรียน {d} หลัก · สแกนแล้ว {s} แผ่น · เฉลย {k}/{n} ข้อ",
       { n: e.n, c: e.choices, d: e.idDigits, s: e.sheets.length, k: e.key.filter(k => k && k.length).length }) : "";
-    if (e) { renderPreview(); renderKey(); renderResults(); }
+    if (e && isBox(e) && !xReady()) loadX();
+    else if (e) { renderPreview(); renderKey(); renderResults(); }
   }
   function sheetText(e) {
-    if (isBox(e)) return {
-      title: e.title, name: T("om.sheet.name", "ชื่อ-สกุล"), cls: T("om.sheet.cls", "ชั้น / ห้อง / เลขที่"), date: T("om.sheet.date", "วันที่"),
-      id: T("om.sheet.id", "รหัสนักเรียน"), codeL: T("om.sheet.code", "รหัสชุดข้อสอบ {c}", { c: String(e.examCode).padStart(4, "0") }),
-      fill: e.cancel === "none" ? T("om.sheet.fillXNone", "ทำเครื่องหมาย X หรือ ✓ ในช่อง หรือวงกลมรอบช่อง ข้อละหนึ่งช่อง ด้วยปากกาหรือดินสอเข้ม")
-        : T("om.sheet.fillX", "ทำเครื่องหมาย X หรือ ✓ ในช่อง หรือวงกลมรอบช่อง ด้วยปากกาหรือดินสอเข้ม · เปลี่ยนคำตอบ: ระบายช่องเดิมให้ดำทึบ"),
-      ex: { x: T("om.sheet.exX", "ตอบ"), tick: T("om.sheet.exTick", "ตอบ"), circle: T("om.sheet.exCircle", "ตอบ"), cancel: T("om.sheet.exCancel", "ยกเลิก") },
-      cancel: e.cancel !== "none",
-      footer: T("om.sheet.footerX", "LENSIQ · {n} ข้อ · {c} ตัวเลือก · รหัสชุด {k} · อย่าเขียนทับสี่เหลี่ยมดำ", { n: e.n, c: e.choices, k: String(e.examCode).padStart(4, "0") })
-    };
+    if (isBox(e)) return W.LQOMRX.sheetText(e, T);
     return {
       title: e.title, name: T("om.sheet.name", "ชื่อ-สกุล"), cls: T("om.sheet.cls", "ชั้น / ห้อง / เลขที่"), date: T("om.sheet.date", "วันที่"),
       id: T("om.sheet.id", "รหัสนักเรียน"), idHint: T("om.sheet.idHint", "เขียนตัวเลขในช่อง แล้วระบายให้ตรงกัน"),
@@ -103,6 +109,7 @@
   });
   $("printBtn").addEventListener("click", () => {
     const e = exam(); if (!e) return;
+    if (isBox(e) && !xReady()) { loadX(); msg("examMsg", WHY().loading); return; }
     const area = $("printArea"); area.textContent = ""; area.appendChild(svgEl(e));
     document.body.classList.add("om-printing");
     const done = () => { document.body.classList.remove("om-printing"); area.textContent = ""; window.removeEventListener("afterprint", done); };
@@ -179,13 +186,14 @@
     markers: T("om.why.markers", "ไม่เห็นสี่เหลี่ยมดำครบทั้งสี่มุม ถอยกล้องให้เห็นทั้งแผ่น และเพิ่มแสง"),
     orientation: T("om.why.orient", "หาด้านบนของกระดาษไม่ได้ (แถบดำด้านบน) ตรวจว่าเป็นกระดาษคำตอบของ LENSIQ"),
     code: T("om.why.code", "อ่านรหัสกระดาษ (แถวสี่เหลี่ยมเล็กด้านล่าง) ไม่ได้ ถ่ายใหม่ให้ตรงและเห็นทั้งแผ่น ไม่ตรวจจากภาพที่ไม่แน่ใจ"),
-    dark: T("om.why.dark", "ภาพมืดหรือมีเม็ดรบกวนมากเกินไป อ่านรอยดินสอจางไม่ได้ เพิ่มแสงแล้วถ่ายใหม่"),
-    small: T("om.why.small", "กระดาษในภาพเล็กหรือเอียงเกินไป อ่านรอยดินสอจางไม่ได้ ถ่ายใกล้และตรงขึ้น")
+    loading: T("om.why.loadingX", "กำลังเตรียมตัวอ่านกระดาษแบบกากบาท รอสักครู่แล้วถ่ายใหม่"),
+    ...(W.LQOMRX ? W.LQOMRX.why(T) : {})
   });
   /** returns the saved sheet, "key" when the sheet became the answer key, or null (status message says why) */
   function processGray(gray, w, h, source) {
     const e = exam();
     if (!e) { status(T("om.why.exam", "เลือกหรือสร้างชุดข้อสอบก่อน"), true); return null; }
+    if (isBox(e) && !xReady()) { loadX(); status(WHY().loading, true); return null; }
     const L = lay(e), r = O.read(gray, w, h, L, { cancel: e.cancel });
     if (!r.ok) { status(WHY()[r.why] || WHY().markers, true); return null; }
     if (r.code.ok && !r.code.match) {
@@ -194,8 +202,7 @@
       return null;
     }
     if (isBox(e) && r.code.examMatch === false) {
-      status(T("om.why.examCode", "กระดาษนี้เป็นของชุดข้อสอบรหัส {k} ไม่ใช่ชุดที่เลือก ({ek}) เลือกชุดให้ตรงก่อน",
-        { k: String(r.code.exam).padStart(4, "0"), ek: String(e.examCode).padStart(4, "0") }), true);
+      status(W.LQOMRX.examCode(T, r.code.exam, e.examCode), true);
       return null;
     }
     if (keyScan) {
@@ -295,28 +302,30 @@
   $("photoFile").addEventListener("change", async ev => {
     const inp = /** @type {HTMLInputElement} */ (ev.target), files = Array.from(inp.files || []);
     let ok = 0;
+    const why = []; // multi-file upload: every refused photo keeps its own reason on screen (file name: why)
     for (const f of files) {
       try {
         const bmp = await createImageBitmap(f);
         const gi = grayOf(bmp, bmp.width, bmp.height, isBox(exam()) ? 2400 : 1600);
         if (bmp.close) bmp.close();
         if (processGray(gi.gray, gi.w, gi.h, "photo")) ok++;
-      } catch { status(T("om.scan.badFile", "เปิดรูปนี้ไม่ได้"), true); }
+        else why.push(f.name + ": " + $("scanStatus").textContent);
+      } catch { status(T("om.scan.badFile", "เปิดรูปนี้ไม่ได้"), true); why.push(f.name + ": " + T("om.scan.badFile", "เปิดรูปนี้ไม่ได้")); }
     }
     if (files.length > 1) status(T("om.scan.files", "อ่านได้ {ok} จาก {n} รูป", { ok, n: files.length }), ok < files.length);
+    const ul = $("scanWhy");
+    if (ul) { ul.textContent = ""; if (files.length > 1) for (const t of why) { const li = document.createElement("li"); li.textContent = t; ul.appendChild(li); } ul.hidden = !ul.childElementCount; }
     inp.value = "";
   });
 
   // ---------------------------------------------------------------- review + manual correction
   const FLAG_L = () => ({ multi: T("om.flag.multi", "ระบายหลายวง"), unsure: T("om.flag.unsure", "รอยจาง / ไม่แน่ใจ"), blank: T("om.flag.blank", "ไม่ได้ระบาย") });
-  const FLAG_X = () => ({ multi: T("om.flagX.multi", "ทำเครื่องหมายหลายช่อง"), light: T("om.flagX.light", "รอยจางเกินไป"),
-    unclear: T("om.flagX.unclear", "เครื่องหมายไม่ชัด"), "cancel-only": T("om.flagX.cancelOnly", "มีแต่ช่องที่ระบายดำ (ยกเลิกหรือตอบ?)"), blank: T("om.flagX.blank", "ไม่ได้ทำเครื่องหมาย") });
   const flagText = (s, q) => {
     const f = s.flags[q];
     if (!f) return "";
     if (!s.reasons) return FLAG_L()[f] || f;
-    const X = FLAG_X();
-    return f === "unsure" ? X[s.reasons[q]] || X.unclear : X[f] || f;
+    const X = W.LQOMRX ? W.LQOMRX.flags(T) : {};
+    return f === "unsure" ? X[s.reasons[q]] || X.unclear || FLAG_L().unsure : X[f] || FLAG_L()[f] || f;
   };
   const dupSid = (e, s) => !!s.sid && e.sheets.some(x => x !== s && x.sid === s.sid);
   /** sheet needs the teacher's look: multiple / faint marks, unreadable or duplicate student number, unknown format */
@@ -527,6 +536,7 @@
   window.addEventListener("lq-lang", () => renderExams());
   /** draws the page's own printed sheet with the given answers filled in, slightly rotated on a table, as a canvas */
   async function demoPhoto(e, answers, id, deg) {
+    if (isBox(e)) await loadX();
     const L = lay(e), k = 4;
     const img = new Image(), url = URL.createObjectURL(new Blob([O.sheetSvg(L, sheetText(e))], { type: "image/svg+xml" }));
     try { await new Promise((res, rej) => { img.onload = res; img.onerror = rej; img.src = url; }); } finally { URL.revokeObjectURL(url); }
