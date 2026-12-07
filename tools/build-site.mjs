@@ -51,7 +51,8 @@ export const ALLOW = [
 export const isDevOnly = rel => /^dev-updates\//.test(rel);
 /** files of a customer bundle: the published list without the dev-only files */
 export const customerFiles = files => files.filter(f => !isDevOnly(f));
-/** the build-time manifest of the dots (tools/dev-updates.mjs), written next to the site; not committed */
+/** the manifest of the dots: written into the built site by the Pages workflow (node tools/dev-updates.mjs --out
+ *  _site/dev-updates/updates.json, after this tool), never by this tool (its output stays a pure copy) and never committed */
 export const DEV_MANIFEST = "dev-updates/updates.json";
 
 /** Never allowed in the published site, whatever the allowlist says (defence in depth; checked after copying). */
@@ -387,15 +388,6 @@ if (isMain) {
     try { await applyCustomerLock(out); }
     catch (e) { console.error("build-site: FAILED — " + e.message); process.exit(1); }
     console.log("build-site: customer bundle — lensiq-config.js locked (research demo off, age/gender off); go-live config.profile and config.age_gender OK");
-  }
-  if (!customer && files.some(isDevOnly)) {
-    // the dots' manifest from this checkout (versions always; dates and subjects when git history is there)
-    try {
-      const { buildManifest } = await import("./dev-updates.mjs");
-      const m = buildManifest({ root: repo });
-      writeFileSync(join(out, DEV_MANIFEST), JSON.stringify(m) + "\n");
-      console.log("build-site: " + DEV_MANIFEST + " — " + Object.keys(m.pages).length + " page(s), history " + m.history);
-    } catch (e) { console.warn("build-site: WARNING — " + DEV_MANIFEST + " not written (" + e.message + "); the dev dots stay off"); }
   }
   const pages = files.filter(f => /^[^/]+\.html$/.test(f)).length;
   console.log(`build-site: ${files.length} file(s), ${pages} page(s), ${(bytes / 1048576).toFixed(1)} MB -> ${relative(repo, out) || out}`);
