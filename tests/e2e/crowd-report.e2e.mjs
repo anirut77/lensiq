@@ -153,7 +153,8 @@ export default async function ({ base, launch, check, fakeCams }) {
         const want = lang === "en" ? ["Visitors per hour", "Visitors (approx., people)", "In/out per 15 minutes (counting line)", "Peak density (people/m²)",
           "Please check again. The result may not be accurate."] : ["每小时访客", "每 15 分钟进出（计数线）"];
         for (const h of want) assert(csv.text.includes(h), "CSV has " + h);
-        assert(/\n11:00,55,9\.00,14,41,25,16\n/.test(csv.text), "hourly row 11:00 " + csv.text.slice(0, 900));
+        // Crowd F6/A4b: the lower-bound flag is appended as the last column (0 = no dense time in that hour); older columns keep their place
+        assert(/\n11:00,55,9\.00,14,41,25,16,0\n/.test(csv.text), "hourly row 11:00 " + csv.text.slice(0, 900));
         await mobileCheck(page);
         noErrors(page);
         await page.close();
