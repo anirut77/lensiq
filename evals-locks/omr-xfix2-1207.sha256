@@ -1,0 +1,4 @@
+# locked 2026-12-07T11:54:26Z (tools/eval-guard.mjs lock, 2 files)
+63ed3c0039325a412c7ae1d0496032653344f63b8f97e7b2e839b3f40650f5a8  heldout.json
+18b6e7f554273bc4107fa8648db4ec1a1019bc471385642ec9c6fe210342069f  omr-x-heldout2.mjs
+18b6e7f554273bc4107fa8648db4ec1a1019bc471385642ec9c6fe210342069f  tools/omr-x-heldout2.mjs  # repo file (same commit as lock 2026-12-07T11:54:26Z; field: ~/LENSIQ-field/evals/omr-xfix2-1207/omr-x-heldout2.mjs)
