@@ -1,0 +1,15 @@
+# locked 2026-12-07T15:41:22Z (tools/eval-guard.mjs lock, 7 files)
+57bc488b363890a92f785c62c5d913f396934f383ac369f1ed223dae6cc04495  faceread-s2b-load.test.js
+dddf022f900275e37f1f8b51988956b64b91ec1253df02df9aa11b8a882a1bd3  faceread-s2b-equal.test.js
+7cb6bf999e1e6a521a7cb640cb787c7254e15c1447d2b43f0c38088bc26c4a3f  faceread-s2b-lib.cjs
+dac3ab91df7c21db39e1c43e535dfc40bb6d798dd6439e2be8c90e4e9ab11db9  faceread-s2b-golden.json
+abe5ebc3288a0a1bfeed1f05504e9119c9170df6900b1b2faefd7cca0d8edb5e  faceread-s2b.e2e.mjs
+77fadc67ea37ababe4ee2de3ea9875cfc63ae940d6907b82cb8c5d7e8239b8c3  faceread-s2b-check.mjs
+169683fc96166e2a3580d99f04328d25e37bde1129dbfff64f0a28712c40a681  NOTE.txt
+57bc488b363890a92f785c62c5d913f396934f383ac369f1ed223dae6cc04495  tests/unit/faceread-s2b-load.test.js  # repo file (same commit as lock 2026-12-07T15:41:22Z; field: ~/LENSIQ-field/evals/faceread-s2b-1207/faceread-s2b-load.test.js)
+dddf022f900275e37f1f8b51988956b64b91ec1253df02df9aa11b8a882a1bd3  tests/unit/faceread-s2b-equal.test.js  # repo file (same commit as lock 2026-12-07T15:41:22Z; field: ~/LENSIQ-field/evals/faceread-s2b-1207/faceread-s2b-equal.test.js)
+7cb6bf999e1e6a521a7cb640cb787c7254e15c1447d2b43f0c38088bc26c4a3f  tests/unit/faceread-s2b-lib.cjs  # repo file (same commit as lock 2026-12-07T15:41:22Z; field: ~/LENSIQ-field/evals/faceread-s2b-1207/faceread-s2b-lib.cjs)
+dac3ab91df7c21db39e1c43e535dfc40bb6d798dd6439e2be8c90e4e9ab11db9  tests/unit/faceread-s2b-golden.json  # repo file (same commit as lock 2026-12-07T15:41:22Z; field: ~/LENSIQ-field/evals/faceread-s2b-1207/faceread-s2b-golden.json)
+abe5ebc3288a0a1bfeed1f05504e9119c9170df6900b1b2faefd7cca0d8edb5e  tests/e2e/faceread-s2b.e2e.mjs  # repo file (same commit as lock 2026-12-07T15:41:22Z; field: ~/LENSIQ-field/evals/faceread-s2b-1207/faceread-s2b.e2e.mjs)
+77fadc67ea37ababe4ee2de3ea9875cfc63ae940d6907b82cb8c5d7e8239b8c3  tools/faceread-s2b-check.mjs  # repo file (same commit as lock 2026-12-07T15:41:22Z; field: ~/LENSIQ-field/evals/faceread-s2b-1207/faceread-s2b-check.mjs)
+# field only NOTE.txt (lock 2026-12-07T15:41:22Z: no repo file uses it)
