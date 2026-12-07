@@ -8,7 +8,7 @@
    48–59 ริมฝีปากนอก (48/54 = มุมปาก, 51 = ขอบบนกลาง, 57 = ขอบล่างกลาง), 60–67 ริมฝีปากใน (62 = บนใน, 66 = ล่างใน) */
 (function (root) {
   "use strict";
-  var KB = root.FR_KB || (typeof require === "function" ? require("./faceread-kb.js") : null);
+  var KB = root.FR_KB || (typeof require === "function" ? require("./faceread-kb.js") : null), kb = function () { return KB || (KB = root.FR_KB || null); }; // kb(): faceread-kb.js may arrive after this file (S2, faceread-deps.js)
   var LQT = root.LQTrack || (typeof require === "function" ? require("./lensiq-track.js") : null);
 
   /* ================= เรขาคณิตพื้นฐาน ================= */
@@ -475,14 +475,14 @@
   }
 
   function ageArea(age) {
-    if (!KB || !(age >= 1)) return null;
+    if (!kb() || !(age >= 1)) return null;
     for (var i = 0; i < KB.ageMap.length; i++) if (age >= KB.ageMap[i].from && age <= KB.ageMap[i].to) return KB.ageMap[i];
     return null;
   }
 
   /** ประกอบคำทำนาย (เชิงบวกทั้งหมด) จากผลจัดหมวด — ext = { palaces, mountains, rivers } (ไม่บังคับ) */
   function buildReading(m, cls, el, age, ext) {
-    var E = KB.elements[el.top.id], E2 = KB.elements[el.second.id], f = KB.features, p = KB.points, z_ = KB.zones;
+    var E = kb().elements[el.top.id], E2 = KB.elements[el.second.id], f = KB.features, p = KB.points, z_ = KB.zones;
     var c = function (feat, k) { return f[feat].cats[cls[feat].cat][k]; };
     var pc = function (pt, k) { return p[pt].cats[cls[pt].cat][k]; };
     var zoneText = cls.zones.dominant ? z_[cls.zones.dominant].dominant : z_.balanced;
@@ -666,7 +666,7 @@
     var light = regionLight(img, A.F, reg);
     var pals = palaceScores(m, light);
     var mt = mountains(m), rv = rivers(m);
-    var reading = KB ? buildReading(m, cls, el, age, { palaces: pals, mountains: mt, rivers: rv }) : null;
+    var reading = kb() ? buildReading(m, cls, el, age, { palaces: pals, mountains: mt, rivers: rv }) : null;
     return { hair: hair, m: m, cls: cls, el: el, palaces: pals, mountains: mt, rivers: rv, regions: reg, light: light, reading: reading };
   }
 
@@ -730,7 +730,7 @@
   var MT_PART = { south: "หน้าผาก", center: "จมูก", east: "โหนกแก้มซ้ายภาพ", west: "โหนกแก้มขวาภาพ", north: "คาง" };
   function buildFacts(R, opt) {
     opt = opt || {};
-    var I = (KB && KB.interp) || {}, EV = (KB && KB.evidence) || {}, m = R.m, cls = R.cls, items = [];
+    var I = (kb() && KB.interp) || {}, EV = (KB && KB.evidence) || {}, m = R.m, cls = R.cls, items = [];
     var topic = TOPIC_IDS.indexOf(opt.topic) >= 0 ? opt.topic : "overall";
     var add = function (id, group, label, evidence, strength, only) {
       var src = I[id]; if (!src) return;
@@ -826,7 +826,7 @@
 /* ===================================================================================== */
 /* ================================== ส่วนติดต่อผู้ใช้ ================================== */
 /* ===================================================================================== */
-if (typeof window !== "undefined" && typeof document !== "undefined" && document.getElementById("frApp")) (function () {
+if (typeof window !== "undefined" && typeof document !== "undefined" && document.getElementById("frApp")) (window.FRDeps ? window.FRDeps.after : function (f) { f(); })(function () { // S2: runs once its files are here (faceread-deps.js)
   "use strict";
   // MP: the tier-1 face model (lensiq-face-mesh68.js) when window.LENSIQ_FACEREAD_TIER1 is on (lensiq-config.js; off), else face-api.js
   var FR = window.FRCore, KB0 = window.FR_KB, KB = KB0, MP = window.LENSIQ_FACEREAD_TIER1 === true, meshLm = null;
@@ -943,7 +943,7 @@ if (typeof window !== "undefined" && typeof document !== "undefined" && document
   // tier 1 (MP): lensiq-face-mesh68.js + the vendored MediaPipe model; create(null, FR) also switches FR to that model's calibration
   function loadModels() {
     if (FAKE) { ready = true; engineT("faceread.eng.fake", "พร้อมใช้งาน (ตัวตรวจจับจำลองสำหรับทดสอบ)", null, "ok"); return Promise.resolve("fake"); }
-    if (!modelsP) modelsP = withTimeout(MP ? (window.LQFaceMesh68 ? Promise.resolve() : addScript("lensiq-face-mesh68.js?v=1")).then(function () { return window.LQFaceMesh68.create(null, FR); }).then(function (lm) { meshLm = lm; return "mp"; }) : LQDetect.tfBackend().then(function (b) { return loadNets().then(function () { return b; }); }), MODEL_MS, "ModelTimeout").then(function (b) {
+    if (!modelsP) modelsP = (MP || !window.FRDeps ? Promise.resolve() : window.FRDeps.faceApi()).then(function () { return withTimeout(MP ? (window.LQFaceMesh68 ? Promise.resolve() : addScript("lensiq-face-mesh68.js?v=1")).then(function () { return window.LQFaceMesh68.create(null, FR); }).then(function (lm) { meshLm = lm; return "mp"; }) : LQDetect.tfBackend().then(function (b) { return loadNets().then(function () { return b; }); }), MODEL_MS, "ModelTimeout"); }).then(function (b) { // S2: face-api.js first (FRDeps.faceApi), then the timed model load as before
       ready = true; backendNow = b; watchGl(); if (b === "webgl" || MP) engineT("faceread.eng.ready", "พร้อมใช้งาน", { b: b.toUpperCase() }, "ok");
       else engineT("faceread.eng.readySlow", "พร้อมใช้งาน (เครื่องนี้อาจอ่านผลช้ากว่าปกติเล็กน้อย)", { b: b.toUpperCase() }, "ok"); return b;
     }).catch(function (e) { console.error(e); modelsP = null; var x = /** @type {any} */ (e instanceof Error ? e : new Error(String(e))); x.lqModel = true; throw x; });
@@ -1778,4 +1778,4 @@ if (typeof window !== "undefined" && typeof document !== "undefined" && document
   if (FAKE) loadModels().catch(function () {});
   else engine("", "ok"); // owner order 2026-11-15 item 1: no idle technical status; the status line speaks only while loading or on a failure
   window.__fr = { get current() { return current; }, makeCard: makeCard, reset: reset, narrate: narrate, keySentences: keySentences }; // ใช้ทดสอบ
-})();
+});
