@@ -23,9 +23,9 @@ window.__xPhoto = async (answers) => {
   const x = b => { const d = b.s * 0.75 * k; g.beginPath(); g.moveTo(b.x * k - d, b.y * k - d); g.lineTo(b.x * k + d, b.y * k + d);
     g.moveTo(b.x * k + d, b.y * k - d); g.lineTo(b.x * k - d, b.y * k + d); g.stroke(); };
   answers.forEach((a, q) => { if (a != null) x(L.q[q][a]); });
-  const pc = document.createElement("canvas"); pc.width = 1000; pc.height = 1300;
+  const pc = document.createElement("canvas"); pc.width = 1200; pc.height = 1600; // ~4.9 px/mm: a blank row can be confirmed
   const p = pc.getContext("2d"); p.fillStyle = "#3a3a3a"; p.fillRect(0, 0, pc.width, pc.height);
-  p.save(); p.translate(500, 650); p.rotate(3 * Math.PI / 180); const s = Math.min(1000 / sc.width, 1300 / sc.height) * 0.9; p.scale(s, s);
+  p.save(); p.translate(600, 800); p.rotate(3 * Math.PI / 180); const s = Math.min(1200 / sc.width, 1600 / sc.height) * 0.9; p.scale(s, s);
   p.drawImage(sc, -sc.width / 2, -sc.height / 2); p.restore();
   return pc;
 };
