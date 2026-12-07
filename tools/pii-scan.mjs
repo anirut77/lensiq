@@ -2,7 +2,7 @@
 // tools/pii-scan.mjs — owner decision 111 (2026-11-19): block personal data from being committed. Commit 8e44c420
 // (2026-11-18) carried .wrangler/cache/cf.json, Miniflare's cached request metadata with the owner's device location.
 //   node tools/pii-scan.mjs --tracked            every tracked text file (CI, every push)
-//   node tools/pii-scan.mjs --range A..B         added lines of EVERY commit in A..B, so data added and removed again in one
+//   node tools/pii-scan.mjs --range A..B         added lines of EVERY commit in A..B (merges: their own lines), so data added and removed again in one
 //                                                push is still caught (CI: the pushed commits); --range HEAD = full history
 //   node tools/pii-scan.mjs --staged             added lines of the staged change (tools/git-hooks/pre-commit)
 //   options: --repo DIR (default: the git top level of the current folder), --allow FILE (default: <repo>/tools/pii-allow.json),
@@ -413,7 +413,9 @@ export function main(argv) {
       findings = [...forbiddenStaged(repo), ...scanPatch(git(repo, ["diff", "--cached", ...DIFF_OPTS]).toString("utf8"), allow)];
     } else {
       findings = [...forbiddenInRange(repo, opt.range),
-        ...scanPatch(git(repo, ["log", "-p", ...DIFF_OPTS, "--format=@@@COMMIT %H", opt.range, "--"]).toString("utf8"), allow)];
+        // --cc: a merge commit shows the lines it brought in itself (a conflict resolved by typing, an edit made while
+        // merging); plain `log -p` shows no diff for merges at all (parked item 41, tests/unit/pii-merge-range.test.js)
+        ...scanPatch(git(repo, ["log", "-p", "--cc", ...DIFF_OPTS, "--format=@@@COMMIT %H", opt.range, "--"]).toString("utf8"), allow)];
     }
   } catch (e) { console.error(`pii-scan: git failed: ${/** @type {Error} */ (e).message.split("\n")[0]}`); return 2; }
 
