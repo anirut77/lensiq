@@ -71,6 +71,7 @@
   "pet.cam.off": "Camera closed.",
   "pet.cam.snapped": "Photo taken; the camera is closed.",
   "pet.err.species": "First pick whether your pet is a cat or a dog.",
+  "pet.err.load": "The reading data did not load. Please check your internet connection and try again.",
   "pet.card.noimg": "No photo of your pet yet, so the card uses a drawing.",
   "pet.card.refused": "A person is right next to your pet in this photo, so the card uses a drawing instead of the photo. Try a photo with only your pet.",
   "pet.card.blur": "A person is in the photo; that part is blurred on the card. If you can still see a face, leave the photo off the card.",
