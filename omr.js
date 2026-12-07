@@ -37,7 +37,8 @@
   }
   function msg(id, text, bad) { const el = $(id); if (el) { el.textContent = text || ""; el.classList.toggle("bad", !!bad); } }
   const exam = () => S.exams.find(e => e.id === S.cur) || null;
-  const lay = e => O.layout({ n: e.n, choices: e.choices, idDigits: e.idDigits, labels: e.labels });
+  const lay = e => O.layout({ kind: e.kind, n: e.n, choices: e.choices, idDigits: e.idDigits, labels: e.labels, examCode: e.examCode });
+  const isBox = e => !!e && e.kind === "box";
   const letters = e => O.LABELS[e.labels] ? O.LABELS[e.labels].slice(0, e.choices) : "ABCDE".slice(0, e.choices);
 
   // ---------------------------------------------------------------- exams
@@ -61,6 +62,15 @@
     if (e) { renderPreview(); renderKey(); renderResults(); }
   }
   function sheetText(e) {
+    if (isBox(e)) return {
+      title: e.title, name: T("om.sheet.name", "ชื่อ-สกุล"), cls: T("om.sheet.cls", "ชั้น / ห้อง / เลขที่"), date: T("om.sheet.date", "วันที่"),
+      id: T("om.sheet.id", "รหัสนักเรียน"), codeL: T("om.sheet.code", "รหัสชุดข้อสอบ {c}", { c: String(e.examCode).padStart(4, "0") }),
+      fill: e.cancel === "none" ? T("om.sheet.fillXNone", "ทำเครื่องหมาย X หรือ ✓ ในช่อง หรือวงกลมรอบช่อง ข้อละหนึ่งช่อง ด้วยปากกาหรือดินสอเข้ม")
+        : T("om.sheet.fillX", "ทำเครื่องหมาย X หรือ ✓ ในช่อง หรือวงกลมรอบช่อง ด้วยปากกาหรือดินสอเข้ม · เปลี่ยนคำตอบ: ระบายช่องเดิมให้ดำทึบ"),
+      ex: { x: T("om.sheet.exX", "ตอบ"), tick: T("om.sheet.exTick", "ตอบ"), circle: T("om.sheet.exCircle", "ตอบ"), cancel: T("om.sheet.exCancel", "ยกเลิก") },
+      cancel: e.cancel !== "none",
+      footer: T("om.sheet.footerX", "LENSIQ · {n} ข้อ · {c} ตัวเลือก · รหัสชุด {k} · อย่าเขียนทับสี่เหลี่ยมดำ", { n: e.n, c: e.choices, k: String(e.examCode).padStart(4, "0") })
+    };
     return {
       title: e.title, name: T("om.sheet.name", "ชื่อ-สกุล"), cls: T("om.sheet.cls", "ชั้น / ห้อง / เลขที่"), date: T("om.sheet.date", "วันที่"),
       id: T("om.sheet.id", "รหัสนักเรียน"), idHint: T("om.sheet.idHint", "เขียนตัวเลขในช่อง แล้วระบายให้ตรงกัน"),
@@ -82,8 +92,10 @@
     ev.preventDefault();
     const f = /** @type {HTMLFormElement} */ (ev.target), el = f.elements;
     const v = name => /** @type {HTMLInputElement} */ (el.namedItem(name)).value;
-    const L = O.layout({ n: +v("n"), choices: +v("choices"), idDigits: +v("idDigits"), labels: v("labels") });
+    const kind = v("kind") === "box" ? "box" : "bubble", examCode = 1 + Math.floor(Math.random() * 4095);
+    const L = O.layout({ kind, n: +v("n"), choices: +v("choices"), idDigits: +v("idDigits"), labels: v("labels"), examCode });
     const e = { id: uid("x"), title: v("title").trim().slice(0, 80), n: L.n, choices: L.choices, labels: L.labels, idDigits: L.idDigits,
+      kind, examCode: kind === "box" ? examCode : undefined, cancel: kind === "box" ? (v("cancel") === "none" ? "none" : "blackout") : undefined,
       key: Array.from({ length: L.n }, () => []), sheets: [], created: Date.now() };
     S.exams.push(e); S.cur = e.id;
     if (save()) msg("examMsg", T("om.exam.made", "สร้างชุดข้อสอบแล้ว พิมพ์กระดาษคำตอบและใส่เฉลยด้านล่าง"));
@@ -165,17 +177,24 @@
   }
   const WHY = () => ({
     markers: T("om.why.markers", "ไม่เห็นสี่เหลี่ยมดำครบทั้งสี่มุม ถอยกล้องให้เห็นทั้งแผ่น และเพิ่มแสง"),
-    orientation: T("om.why.orient", "หาด้านบนของกระดาษไม่ได้ (แถบดำด้านบน) ตรวจว่าเป็นกระดาษคำตอบของ LENSIQ")
+    orientation: T("om.why.orient", "หาด้านบนของกระดาษไม่ได้ (แถบดำด้านบน) ตรวจว่าเป็นกระดาษคำตอบของ LENSIQ"),
+    code: T("om.why.code", "อ่านรหัสกระดาษ (แถวสี่เหลี่ยมเล็กด้านล่าง) ไม่ได้ ถ่ายใหม่ให้ตรงและเห็นทั้งแผ่น ไม่ตรวจจากภาพที่ไม่แน่ใจ"),
+    small: T("om.why.small", "กระดาษในภาพเล็กหรือเอียงเกินไป อ่านรอยดินสอจางไม่ได้ ถ่ายใกล้และตรงขึ้น")
   });
   /** returns the saved sheet, "key" when the sheet became the answer key, or null (status message says why) */
   function processGray(gray, w, h, source) {
     const e = exam();
     if (!e) { status(T("om.why.exam", "เลือกหรือสร้างชุดข้อสอบก่อน"), true); return null; }
-    const L = lay(e), r = O.read(gray, w, h, L);
+    const L = lay(e), r = O.read(gray, w, h, L, { cancel: e.cancel });
     if (!r.ok) { status(WHY()[r.why] || WHY().markers, true); return null; }
     if (r.code.ok && !r.code.match) {
       status(T("om.why.format", "กระดาษนี้พิมพ์สำหรับ {n} ข้อ {c} ตัวเลือก แต่ชุดที่เลือกคือ {en} ข้อ {ec} ตัวเลือก เลือกชุดให้ตรงก่อน",
         { n: r.code.n, c: r.code.choices, en: e.n, ec: e.choices }), true);
+      return null;
+    }
+    if (isBox(e) && r.code.examMatch === false) {
+      status(T("om.why.examCode", "กระดาษนี้เป็นของชุดข้อสอบรหัส {k} ไม่ใช่ชุดที่เลือก ({ek}) เลือกชุดให้ตรงก่อน",
+        { k: String(r.code.exam).padStart(4, "0"), ek: String(e.examCode).padStart(4, "0") }), true);
       return null;
     }
     if (keyScan) {
@@ -189,7 +208,7 @@
       return "key";
     }
     const s = { id: uid("s"), at: Date.now(), source, sid: r.id, name: "", marks: r.marks, auto: r.marks.map(m => m.slice()),
-      flags: r.flags, idFlags: r.idFlags, manual: [], confirmed: false, codeOk: !!r.code.ok, quality: r.quality };
+      flags: r.flags, reasons: r.reasons || null, idFlags: r.idFlags, manual: [], confirmed: false, codeOk: !!r.code.ok, quality: r.quality };
     e.sheets.push(s);
     pics.set(s.id, O.warp(gray, w, h, r.H, 2));
     save();
@@ -278,7 +297,7 @@
     for (const f of files) {
       try {
         const bmp = await createImageBitmap(f);
-        const gi = grayOf(bmp, bmp.width, bmp.height, 1600);
+        const gi = grayOf(bmp, bmp.width, bmp.height, isBox(exam()) ? 2400 : 1600);
         if (bmp.close) bmp.close();
         if (processGray(gi.gray, gi.w, gi.h, "photo")) ok++;
       } catch { status(T("om.scan.badFile", "เปิดรูปนี้ไม่ได้"), true); }
@@ -289,6 +308,15 @@
 
   // ---------------------------------------------------------------- review + manual correction
   const FLAG_L = () => ({ multi: T("om.flag.multi", "ระบายหลายวง"), unsure: T("om.flag.unsure", "รอยจาง / ไม่แน่ใจ"), blank: T("om.flag.blank", "ไม่ได้ระบาย") });
+  const FLAG_X = () => ({ multi: T("om.flagX.multi", "ทำเครื่องหมายหลายช่อง"), light: T("om.flagX.light", "รอยจางเกินไป"),
+    unclear: T("om.flagX.unclear", "เครื่องหมายไม่ชัด"), "cancel-only": T("om.flagX.cancelOnly", "มีแต่ช่องที่ระบายดำ (ยกเลิกหรือตอบ?)"), blank: T("om.flagX.blank", "ไม่ได้ทำเครื่องหมาย") });
+  const flagText = (s, q) => {
+    const f = s.flags[q];
+    if (!f) return "";
+    if (!s.reasons) return FLAG_L()[f] || f;
+    const X = FLAG_X();
+    return f === "unsure" ? X[s.reasons[q]] || X.unclear : X[f] || f;
+  };
   const dupSid = (e, s) => !!s.sid && e.sheets.some(x => x !== s && x.sid === s.sid);
   /** sheet needs the teacher's look: multiple / faint marks, unreadable or duplicate student number, unknown format */
   function needs(e, s) {
@@ -327,7 +355,7 @@
     if (document.activeElement !== sid) sid.value = s.sid || "";
     if (document.activeElement !== nm) nm.value = s.name || "";
     // grid
-    const all = /** @type {HTMLInputElement} */ ($("revAll")).checked, grid = $("revGrid"), FL = FLAG_L();
+    const all = /** @type {HTMLInputElement} */ ($("revAll")).checked, grid = $("revGrid");
     grid.textContent = "";
     s.marks.forEach((m, q) => {
       const f = s.flags[q], r = g.res[q];
@@ -338,7 +366,7 @@
         T("om.rev.aria", "ข้อ {q} ตัวเลือก {c}", { q: q + 1, c: Ls[c] }), e));
       const t = document.createElement("span"); t.className = "om-qf";
       const parts = [];
-      if (f) parts.push(FL[f] || f);
+      if (f) parts.push(flagText(s, q));
       if (s.manual.includes(q)) parts.push(T("om.rev.manual", "แก้ด้วยมือ"));
       t.textContent = parts.join(" · ");
       if (e.key[q] && e.key[q].length) {
