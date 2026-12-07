@@ -1,37 +1,4 @@
-/* lensiq-i18n.js — LENSIQ shared i18n (Thai default, English, Simplified Chinese). No third-party requests, no dependencies.
- *
- *   LQI18N.add({ zh: { "home.hero.title": "…" }, th: { … } })   // or LQI18N.add("zh", {...})
- *   LQI18N.t("key", { n: 3 })   -> text in the current language; "{n}" placeholders filled from vars
- *                                  lookup: current lang -> th -> the key itself (so a Thai sentence can be its own key)
- *   LQI18N.lang                 -> "th" | "en" | "zh" ; LQI18N.lang = "en" or LQI18N.setLang("en") switches and persists
- *   LQI18N.apply(root?)         -> re-translates [data-i18n] / [data-i18n-attr] under root (default: document)
- *   window "lq-lang" event       -> CustomEvent detail {lang, prev, init} after every switch (and once at start-up
- *                                  when the stored language is not Thai) — pages re-render their dynamic text on it
- *
- * Markup:
- *   <h2 data-i18n="home.how.title">เริ่มใช้งานได้ใน 3 ขั้นตอน</h2>    the Thai in the markup is the default; it is
- *       remembered and restored when switching back to Thai. Elements with child elements: only the first non-empty
- *       direct text node is replaced (icons such as <svg> are kept).
- *   <h2 data-i18n>เริ่มใช้งานได้ใน 3 ขั้นตอน</h2>                     empty value = the Thai text itself is the key
- *   <input data-i18n-attr="placeholder:home.form.msg.ph;aria-label:home.form.msg">
- *   Text is always set as text (never HTML).
- * Persistence: localStorage "lq-lang" (ignored if storage is blocked). ?lang=th|en|zh in the URL overrides and persists.
- * <html lang> becomes "th", "en" or "zh-Hans".
- * English dictionaries are loaded on demand (same origin): when English is chosen, every <script src="i18n/zh-X.js">
- * on the page gets its sibling i18n/en-X.js injected (zh-kb-* → en-kb-*: the English reading data for fortune-ai.js); the language is applied
- * (and "lq-lang" fired) once they have loaded, so page code re-renders with English already available.
- * Dictionaries: i18n/zh-common.js (nav, footer, shared components) is loaded by nav.js; page dictionaries
- * i18n/zh-<page>.js may load before this file — they push into window.LQI18N_Q, drained here. See docs/I18N.md.
- *
- * Coverage (for translators / CI):
- *   LQI18N.coverage(root?, {top, all, lang}) -> {thai, cjk, latin, kept, pct, nodes, mixed, attrs, top:[{text, path, thai, mixed}]}
- *                                  visible text + text attributes (placeholder/title/aria-label/alt) + <title>;
- *                                  pct = Thai letters / (Thai + Chinese letters) * 100 (English: Thai + Latin letters). Content that is meant to stay
- *                                  Thai (sample data, Thai names) is excluded when marked lang="th" or translate="no".
- *   ?i18n=debug (or localStorage "lq-i18n-debug" = "1") -> dev overlay in 中文 mode: Thai leftovers outlined in red,
- *                                  a badge with the live Thai % (click it to log the list). tools/zh-coverage.mjs
- *                                  runs the same measurement headless on every page.
- */
+// lensiq-i18n.js: comments are in docs/I18N-JS-NOTES.md (moved word for word for page weight, S1; JSDoc types kept; no code changed)
 /** @typedef {"th"|"en"|"zh"} LQLang */
 /** @typedef {{text: string, path: string, thai: number, mixed: boolean}} LQCoverageItem */
 /** @typedef {{thai: number, cjk: number, latin: number, kept: number, pct: number, nodes: number, mixed: number, attrs: number, top: LQCoverageItem[]}} LQCoverage */
@@ -45,7 +12,7 @@
   var dicts = { th: {}, en: {}, zh: {} };
   /** @type {LQLang} */
   var cur = "th";
-  var orig = typeof WeakMap !== "undefined" ? new WeakMap() : null; // element -> {text, attrs:{}} Thai originals
+  var orig = typeof WeakMap !== "undefined" ? new WeakMap() : null;
   var doc = root.document;
 
   /** @param {*} l @returns {LQLang|null} */
@@ -57,7 +24,7 @@
     return null;
   }
   function storeGet() { try { return root.localStorage ? root.localStorage.getItem(KEY) : null; } catch (e) { return null; } }
-  function storeSet(v) { try { if (root.localStorage) root.localStorage.setItem(KEY, v); } catch (e) { /* blocked storage */ } }
+  function storeSet(v) { try { if (root.localStorage) root.localStorage.setItem(KEY, v); } catch (e) {   } }
 
   function add(a, b) {
     if (typeof a === "string") { var l = norm(a); if (l && b && typeof b === "object") merge(l, b); }
@@ -85,7 +52,6 @@
     return fill(s, vars);
   }
 
-  // ---------- DOM ----------
   function firstText(el) {
     for (var n = el.firstChild; n; n = n.nextSibling) if (n.nodeType === 3 && n.nodeValue.trim()) return n;
     return null;
@@ -95,14 +61,11 @@
     if (!m) { m = { text: null, attrs: {} }; if (orig) orig.set(el, m); }
     return m;
   }
-  // Thai = the markup's own text (source of truth, so renames in HTML/JS need no dictionary change);
-  // other languages = dictionary entry, else the Thai text. Thai dictionary is used only when the markup is empty.
   function pick(k, thai, l) {
     if (l !== "th" && has(k, l)) return dicts[l][k];
     return thai || (has(k, "th") ? dicts.th[k] : "");
   }
   function setText(el, key, l) {
-    // nav.js .lq-run / <lq-t> wrappers: back to plain text first (re-applied)
     var w = el.querySelectorAll ? el.querySelectorAll(":scope > span.lq-run") : [], q;
     for (var i = 0; i < w.length; i++) w[i].replaceWith(doc.createTextNode(w[i].textContent));
     while (el.querySelector && (q = el.querySelector(":scope > .lq-t"))) q.replaceWith.apply(q, Array.prototype.slice.call(q.childNodes));
@@ -122,7 +85,7 @@
     spec.split(";").forEach(function (pair) {
       var i = pair.indexOf(":"); if (i < 0) return;
       var attr = pair.slice(0, i).trim(), key = pair.slice(i + 1).trim();
-      if (!attr || /^on/i.test(attr) || attr === "href" || attr === "src") return; // text attributes only
+      if (!attr || /^on/i.test(attr) || attr === "href" || attr === "src") return;
       if (!(attr in m.attrs)) m.attrs[attr] = el.getAttribute(attr) || "";
       var thai = m.attrs[attr], out = pick(key || thai, thai, l);
       if (el.getAttribute(attr) !== out) el.setAttribute(attr, out);
@@ -156,7 +119,7 @@
 
   function emit(prev, init) {
     if (typeof root.dispatchEvent !== "function" || typeof root.CustomEvent !== "function") return;
-    try { root.dispatchEvent(new root.CustomEvent("lq-lang", { detail: { lang: cur, prev: prev, init: !!init } })); } catch (e) { /* ignore */ }
+    try { root.dispatchEvent(new root.CustomEvent("lq-lang", { detail: { lang: cur, prev: prev, init: !!init } })); } catch (e) {   }
   }
   /**
    * @param {*} l "th" | "zh" (also "zh-Hans", "cn", "中文")
@@ -170,13 +133,8 @@
     if (!(opts && opts.persist === false)) storeSet(l);
     if (l === prev && !(opts && opts.force)) return cur;
     if ((l === "en" || l === "zh" && lazyKb().length) && !(opts && opts.loaded)) {
-      // load the English dictionaries first, then switch (page code re-renders on "lq-lang" with English available)
-      // init = false: page code renders before the English dictionaries arrive, so it must re-render now even at start-up
-      // (pages skip start-up events "when nothing changed from Thai")
       var o = {}; for (var k in opts || {}) o[k] = opts[k]; o.loaded = true; o.persist = false; o.prevLang = opts && opts.prevLang || prev; o.init = false;
-      // a page's Chinese reading data (i18n/zh-kb-*, <script type="text/lq-lazy">) loads on demand too, before the switch; a file
-      // that fails does not stop the switch (fortune-depth.js ready() then shows a plain error instead of the reading)
-      var kb = lazyKb().map(function (u) { return lazyScript(u).catch(function () { /* reported by ready() */ }); });
+      var kb = lazyKb().map(function (u) { return lazyScript(u).catch(function () {   }); });
       Promise.all(kb.concat(l === "en" ? [loadSiblings("en")] : [])).then(function () { if (want2 === l) setLang(l, o); });
       want2 = l;
       return cur;
@@ -190,7 +148,6 @@
   }
   var want2 = null;
 
-  // ---------- on-demand dictionaries: i18n/zh-X.js -> i18n/<lang>-X.js ----------
   var loading = {};
   /** @param {string} l @returns {Promise<void>} */
   function loadSiblings(l) {
@@ -198,12 +155,11 @@
     var tags = doc.querySelectorAll('script[src*="i18n/zh-"]'), jobs = [];
     for (var i = 0; i < tags.length; i++) {
       var src = tags[i].getAttribute("src") || "", m = /^(.*?i18n\/)zh-([\w-]+\.js)(\?.*)?$/.exec(src);
-      // zh-kb-* is Chinese reading data: its English sibling (en-kb-*) is the English reading data, other languages skip it
       if (!m || (/^kb-/.test(m[2]) && l !== "en")) continue;
       var url = m[1] + l + "-" + m[2] + (m[3] || "");
-      jobs.push(lazyScript(url).catch(function () { /* a missing dictionary leaves the Thai text */ }));
+      jobs.push(lazyScript(url).catch(function () {   }));
     }
-    return Promise.all(jobs).then(function () { /* done */ });
+    return Promise.all(jobs).then(function () {   });
   }
   /** one script added once (same promise for every caller); rejects when it fails to load (and may be tried again)
    *  @param {string} url @returns {Promise<void>} */
@@ -224,8 +180,6 @@
     return out.filter(Boolean);
   }
 
-  // ---------- coverage measurement + dev overlay ----------
-  // Thai letters (not the ฿ sign U+0E3F, which English and Chinese text keep for prices)
   var TH1 = /[\u0E01-\u0E3A\u0E40-\u0E5B]/, TH_RE = /[\u0E01-\u0E3A\u0E40-\u0E5B]/g, ZH_RE = /[\u3400-\u9FFF\uF900-\uFAFF]/g, LA_RE = /[A-Za-z]/g;
   var SKIP_TAGS = { SCRIPT: 1, STYLE: 1, NOSCRIPT: 1, TEMPLATE: 1, TEXTAREA: 1 };
   var KEEP_SEL = "[lang^=th],[translate=no],#lq-i18n-debug";
@@ -271,7 +225,7 @@
     while ((n = walker.nextNode())) {
       var el = n.parentElement, v = n.nodeValue;
       if (!el || !v || !v.trim() || SKIP_TAGS[el.tagName] || !vis(el)) continue;
-      if (el.closest(KEEP_SEL)) { res.kept += count(v, TH_RE); continue; } // Thai on purpose (lang="th" content, names)
+      if (el.closest(KEEP_SEL)) { res.kept += count(v, TH_RE); continue; }
       note(el, v, count(v, TH_RE), count(v, ZH_RE));
     }
     var other = function () { return en ? res.latin : res.cjk; };
@@ -342,7 +296,6 @@
     add: add, t: t, has: has, apply: apply, setLang: setLang,
     get lang() { return cur; },
     set lang(v) { setLang(v); },
-    /** a small helper for page code: text for the current language, with a Thai fallback when the key is unknown */
     tf: function (key, thai, vars) { return has(key) || has(key, "th") ? t(key, vars) : fill(thai, vars); },
     coverage: coverage, debugOverlay: debugOverlay,
     _dicts: dicts,
@@ -352,19 +305,15 @@
   };
   root.LQI18N = api;
 
-  // dictionaries queued before this file loaded (i18n/zh-<page>.js pattern)
   var q = root.LQI18N_Q;
   if (q && q.length) for (var i = 0; i < q.length; i++) add(q[i]);
   root.LQI18N_Q = { push: function (d) { add(d); return 0; }, length: 0 };
 
-  // start-up language: ?lang= > localStorage > Thai
   var want = null;
   try { want = norm(new URLSearchParams(root.location && root.location.search || "").get("lang")); } catch (e) { want = null; }
   if (want) storeSet(want);
   else want = norm(storeGet());
   if (want && want !== "th") {
-    // English: LQI18N.lang reads "en" while its dictionaries load (page code renders in English from the start);
-    // the "lq-lang" event still reports prev = "th"
     var start = function () { setLang(want, { init: true, force: true, prevLang: "th" }); };
     if (doc && doc.readyState === "loading") { cur = want; doc.addEventListener("DOMContentLoaded", function () { if (want !== "en") cur = "th"; start(); }); if (doc.documentElement) doc.documentElement.lang = HTML_LANG[want]; }
     else { if (want === "en") { cur = want; if (doc && doc.documentElement) doc.documentElement.lang = "en"; } start(); }

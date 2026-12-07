@@ -1,9 +1,5 @@
-/* i18n/zh-common.js — Simplified Chinese for shared UI: site nav (nav.js), footer, landing page (index.html/home.js),
- * common buttons, model-download notice, face-data vault states and PDPA/consent notices used across pages.
- * Thai is the default and lives in the markup/JS; only Chinese is listed here. Keys: see docs/I18N.md.
- * Loaded automatically by nav.js. Works before or after lensiq-i18n.js (queue pattern). */
+// i18n/zh-common.js: comments are in docs/ZH-COMMON-NOTES.md (moved word for word for page weight, S1; JSDoc types kept; no code changed)
 (window.LQI18N_Q = window.LQI18N_Q || []).push({ zh: {
-  // ---------- nav.js ----------
   "nav.skip": "跳到正文",
   "nav.converter.desc": "在浏览器中转换，不上传文件",
   "nav.cameras.desc": "全部系统与用途目录",
@@ -46,7 +42,6 @@
   "nav.interview.desc": "STAR 问题 + BARS 标准，独立评分，一致性汇总，练习模式",
   "nav.teamface.title": "团队面相",
   "nav.teamface.desc": "破冰活动：团队角色卡，并非评估",
-  // product landing pages (Round 10 product split)
   "nav.retail.title": "LENSIQ Retail 概览",
   "nav.retail.desc": "面向中小企业的门店摄像头：客流、成交率、多门店",
   "nav.creative-suite.title": "LENSIQ Creative 概览",
@@ -100,7 +95,6 @@
   "nav.qc.title": "产品质检",
   "nav.driver.title": "驾驶员疲劳监测",
   "nav.converter.title": "PDF 转 Word",
-  // round 13: new product lines (Exam, Gate) + sector catalogue and quick wins
   "nav.group.edu": "教育与考试",
   "nav.groupd.edu": "帮助监考员知道该去查看哪个座位。系统从不判定作弊，始终由人来决定。图像在本机处理。",
   "nav.group.gate": "安全与出入",
@@ -129,7 +123,6 @@
   "nav.afterhours.desc": "禁区或非营业时间有人时，交由工作人员核查",
   "nav.solutions.title": "按行业的解决方案",
   "nav.solutions.desc": "按您的业务选择系统",
-  // round 14: new pages + compact desktop-bar group names
   "nav.groups.ana": "零售",
   "nav.groups.photo": "影棚",
   "nav.groups.work": "人力",
@@ -154,7 +147,6 @@
   "nav.nutrition.title": "营养标签读取",
   "nav.nutrition.desc": "按标签显示的数值、实际食用分量与过敏原信息，在本设备上读取",
 
-  // round 16 (item 1): 7 work categories, category landing pages, platform group "About"
   "nav.group.health": "健康、安全与质量",
   "nav.groups.health": "健康",
   "nav.groupd.health": "药品信息供药剂师确认，驾驶员长时间闭眼时提醒，以及产线上的产品质检。",
@@ -194,11 +186,9 @@
   "nav.cat-fortune.desc": "本类别的全部工具",
   "nav.cat-studio.title": "类别概览",
   "nav.cat-studio.desc": "本类别的全部工具",
-  // ---------- about.html ----------
   "about.oss.notices": "许可证全文与版权声明（文本文件）",
   "foot.about": "关于与许可证",
 
-  // ---------- footer (shared) ----------
   "foot.tagline": "面向营销与分析的计算机视觉",
   "foot.neuro": "情绪分析",
   "foot.fortune": "占卜（依据传统信仰）",
@@ -210,7 +200,6 @@
   "foot.tools": "工具",
   "foot.converter": "PDF 转 Word",
   "foot.legal": "演示网站，表单数据仅保存在您的浏览器中",
-  // ---------- legal footer (nav.js) + reading problem reports (lensiq-report.js) ----------
   "foot.terms": "服务条款",
   "foot.privacy": "隐私",
   "foot.help": "帮助",
@@ -239,7 +228,6 @@
   "rp.thanks": "感谢您的反馈",
   "rp.noemail": "尚未设置接收邮箱，请在收件人一栏填写帮助页面上的支持邮箱",
 
-  // ---------- common buttons / words (Thai text as key: usable with an empty data-i18n="") ----------
   "เริ่ม": "开始", "เริ่มต้น": "开始", "หยุด": "停止", "หยุดชั่วคราว": "暂停", "ต่อ": "继续", "ถัดไป": "下一步", "ย้อนกลับ": "返回",
   "ปิด": "关闭", "เปิดกล้อง": "打开摄像头", "ปิดกล้อง": "关闭摄像头", "สลับกล้อง": "切换摄像头", "ถ่ายรูป": "拍照", "ถ่ายใหม่": "重拍",
   "อัปโหลดรูป": "上传照片", "เลือกไฟล์": "选择文件", "บันทึก": "保存", "ยกเลิก": "取消", "ตกลง": "确定", "ลบ": "删除",
@@ -249,17 +237,14 @@
   "ลองอีกครั้ง": "重试", "ยินยอม": "同意", "ไม่ยินยอม": "不同意", "อ่านเพิ่มเติม": "了解更多", "ดูผล": "查看结果", "ทำนายใหม่": "重新占卜",
   "เพื่อความบันเทิงเท่านั้น": "仅供娱乐",
 
-  // ---------- model download notice (nav.js window.LQModels) ----------
   "models.loading": "正在加载模型{label}{mb}（仅首次，之后可离线使用）",
   "models.fail": "模型加载失败，请检查网络后重试",
   "models.confirm": "需要下载模型{label}，约 {mb} MB。现在下载吗？",
 
-  // ---------- face-data vault (lensiq-facevault.js STATE_TH equivalents) ----------
   "vault.enc": "人脸特征数据已加密（AES-GCM），密钥仅存于本浏览器",
   "vault.insecure": "无法保存人脸数据：此浏览器无法加密。请通过 https:// 或 localhost 打开，且不要使用禁用 IndexedDB 的隐私模式",
   "vault.locked": "原有人脸数据无法解密（本浏览器中的密钥已丢失）—— 请点击“删除全部人脸数据”重新开始",
 
-  // ---------- PDPA / consent notices (shared components) ----------
   "pdpa.camera.notice": "本区域使用摄像头进行匿名统计分析。画面在本设备上处理，不会上传，也不保存人脸图像。",
   "pdpa.biometric.consent": "我同意本系统保存我的人脸特征数据（加密存储于本设备），用于识别我的身份。我可以随时撤回同意并要求删除。",
   "pdpa.photo.consent": "我同意拍摄并在本设备上处理我的照片。照片不会上传，除非我主动下载或分享。",
@@ -268,7 +253,6 @@
   "pdpa.https": "在手机上使用摄像头需通过 https:// 打开",
   "pdpa.entertainment": "占卜结果仅供娱乐，不构成任何专业建议。",
 
-  // ---------- index.html ----------
   "home.form.demo.b": "演示模式：",
   "home.form.demo": "此表单不会把数据发送到任何地方，数据只保存在本机浏览器中",
   "home.form.name": "姓名",
@@ -323,9 +307,7 @@
   "home.err.send": "尚未发送：系统或网络出现问题。您填写的内容仍在表单中。请点击“再次发送”，或通过 LINE {id} 联系我们",
   "home.err.offline": "尚未发送：此设备未连接互联网。您填写的内容仍在表单中。恢复联网后我们会再次尝试发送，您也可以点击“再次发送”，或通过 LINE {id} 联系我们",
   "home.ok.notSent": "谢谢 {name}。此申请尚未发送：在线申请系统和服务提供方的联系方式将在开售前公布（仅保存在本浏览器中）",
-  // ---------- help line on every fortune page (fortune-crisis.js HELP; numbers verified in docs/CRISIS-RESOURCES.md) ----------
   "help.line.label": "求助热线",
-  // tap-to-call help lines (lensiq-helpline.js LINES; tools/helpline.mjs --check keeps them equal)
   "call.1323.btn": "想找人倾听？拨打 1323",
   "call.1323.label": "想找人倾听？",
   "call.1323.go": "拨打 1323",
@@ -356,7 +338,6 @@
   "help.line.note": "目前没有经核实的泰国中文热线；不在泰国时请拨打当地紧急电话。",
   "help.line.close": "如果心里有事，可以和身边的人聊聊，或拨打 1323，有人愿意倾听。",
   "ft.notice": "免费方案的限制尚未执行。我们会至少提前 30 天公布开始日期，限制在公告 30 天后开始生效。你随时可以导出自己的数据。",
-  // ---------- owner decision 223: the result line and the two plain lines per product (TH in each page's markup) ----------,
   "common.recheck": "请再次核对，结果可能有误。",
   "ln.crowd.1": "在您划定的区域内统计人数并显示拥挤程度，适用于活动和场馆。在设备上处理，不识别身份。",
   "ln.crowd.2": "适用于人少到中等的场合，尚不适用于密集人群。",

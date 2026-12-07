@@ -218,7 +218,7 @@ export function pageHtml(cat, nav = navEntries()) {
     '<link rel="stylesheet" href="solutions.css?v=5">',
     '<link rel="stylesheet" href="cat.css?v=3">',
     cat.slug === "fortune" ? '<link rel="stylesheet" href="fortune-theme.css?v=3">' : "",
-    '<script src="lensiq-busy.js?v=3"></script>',
+    '<script src="lensiq-busy.js?v=4"></script>',
     cat.slug === "fortune" ? '<script src="fortune-entry.js?v=5"></script>' : "",
     "</head>",
     "<body>",

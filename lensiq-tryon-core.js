@@ -1,34 +1,4 @@
-/* lensiq-tryon-core.js — Try-On MVP, pure geometry + drawing helpers for tryon.html (docs/TRYON-DESIGN.md T4 subset).
- * Browser: window.LQTryOn · Node: module.exports (tests/unit/tryon-core.test.js).
- *
- * Everything runs on the device. Face-anchored items (glasses, hats, earrings, necklaces) attach to the MediaPipe Face
- * Landmarker 478-point mesh (Face Mesh V2, Apache-2.0, vendored without the facial-movement model:
- * vendor/models/face-landmarker/README.txt). Only these points are read: 33 / 263 (outer eye corners), 127 / 356 (temples),
- * 234 / 454 (face sides, at the ears), 10 (forehead), 152 (chin). No expression, identity or emotion is computed.
- * Pose-anchored garments (owner decision 2026-11-18; front view, one person): MediaPipe Pose Landmarker lite (BlazePose
- * GHUM 3D, Apache-2.0, vendor/models/pose-landmarker/README.txt) gives 33 joint points; bodyAnchors turns the shoulders,
- * hips, knees and ankles into the body OUTLINE points a garment hangs on (neck base, shoulder tips, waist, hip outline,
- * crotch, knee and ankle outline), garmentTargets maps a garment's own anchor points onto them per category (tops /
- * outerwear: hem on the hip line; dresses / skirts: hem on the knee line; trousers: waist, crotch, ankles), and
- * studio-core templateWarpTo + warpRGBA warps the cut-out. Only positions are read: no identity, no size in centimetres,
- * no depth. When the pose engine cannot run, tops fall back to the selfie-mask fit of the studio (item 24).
- * Measured on a synthetic set only (tests/unit/fixtures/tryon-pose-set.js, docs/TRYON-POSE-RESULTS.md).
- *
- *   CATEGORIES               [{id, anchor}] — the same list as backend/src/tryon.js (no underwear / swimwear values)
- *   faceAnchors(pts, W, H)   -> {eyeL, eyeR, mid, roll, templeW, faceW, faceH, forehead, chin, earL, earR, down} | null
- *   place(cat, A, {aspect})  -> {cat, x, y, w, h, rot} (glasses: centre; hats: bottom centre; necklaces: top centre)
- *                               earrings -> [left, right] (top centre of each)
- *   faceForStudio(A)         -> {cx, chinX, chinY, fw, eyeY} for studio-core
- *   MARK / stamp(ctx, W, H)  the preview mark burned into every snapshot
- *   DEMO + drawDemo(kind, colour) built-in drawn demo items (no photo of anything or anyone)
- *   poseFor(poses)           the ONE person's 33 pose points, or null with no person or more than one
- *   bodyAnchors(lms, W, H)   -> {ok, B, across, down, has, neck, shoulderL/R, waistL/R, hipL/R, crotch, knee*, ankle*}
- *                               or {ok: false, reason: "shoulders" | "hips" | "side"}; L / R = image left / right
- *   missingFor(cat, body)    first body part the category needs that is not in the picture (POSE_NEEDS), or null
- *   garmentTargets(cat, body, anchors) -> {ok, targets: [{k, x, y}] in the order of anchors} | {ok: false, reason}
- *   garmentAnchorsFromAlpha(cat, alpha, w, h, SC) anchor points of a cut-out (tops etc.: SC.templateAnchors)
- *   demoGarment(kind) / rasterGarment(g) drawn demo garments as polygons (browser and Node) and their RGBA pixels
- */
+// lensiq-tryon-core.js: comments are in docs/TRYON-CORE-NOTES.md (moved word for word for page weight, S1; JSDoc types kept; no code changed)
 (function (root) {
   "use strict";
   const CATEGORIES = [
@@ -51,7 +21,6 @@
     };
   }
 
-  /** Placement of one item on the face; aspect = item height / width (the item's own image or drawing). */
   function place(cat, A, { aspect = null } = {}) {
     if (!A) return null;
     const d = A.down, at = (p, k) => ({ x: p.x + d.x * k * A.faceH, y: p.y + d.y * k * A.faceH });
@@ -65,11 +34,9 @@
     return null;
   }
 
-  /** face object for studio-core (measureShoulders / personTargets) */
   const faceForStudio = A => ({ cx: A.mid.x, chinX: A.chin.x, chinY: A.chin.y, fw: A.faceW, eyeY: A.mid.y, detected: true });
 
   const MARK = "ภาพจำลอง · Virtual try-on preview · 虚拟试穿预览";
-  /** Burns the preview mark into a snapshot: a dark band along the bottom edge with the mark in three languages. */
   function stamp(ctx, W, H) {
     const fs = Math.max(12, Math.round(Math.min(W, H) / 28)), pad = Math.round(fs * .5);
     ctx.save && ctx.save();
@@ -81,7 +48,6 @@
     ctx.restore && ctx.restore();
   }
 
-  /* ---------- built-in demo items: simple drawings (no photo), used when no shop catalogue is reachable ---------- */
   const DEMO = [
     { id: "demo-glasses", category: "glasses", draw: "glasses", colour: "#1f2937", name: { th: "แว่นกรอบดำ (ตัวอย่าง)", en: "Black frames (sample)", zh: "黑框眼镜（示例）" } },
     { id: "demo-sun", category: "glasses", draw: "sunglasses", colour: "#7c2d12", name: { th: "แว่นกันแดด (ตัวอย่าง)", en: "Sunglasses (sample)", zh: "太阳镜（示例）" } },
@@ -94,7 +60,6 @@
     { id: "demo-trousers", category: "trousers", draw: "trousers", colour: "#1e3a8a", name: { th: "กางเกงขายาว (ตัวอย่าง)", en: "Trousers (sample)", zh: "长裤（示例）" } }
   ];
   const SIZE = { glasses: [400, 144], sunglasses: [400, 144], hat: [400, 280], earring: [60, 108] };
-  /** Draws a demo item on a new canvas (browser only). Returns the canvas; anchors for tops come from SC.templateAnchors. */
   function drawDemo(kind, colour) {
     const [w, h] = SIZE[kind] || [200, 200], c = document.createElement("canvas"); c.width = w; c.height = h;
     const x = c.getContext("2d"); x.fillStyle = colour; x.strokeStyle = colour; x.lineJoin = "round"; x.lineCap = "round";
@@ -117,7 +82,6 @@
       c.width = g.w; c.height = g.h;
       x.fillStyle = colour;
       for (const poly of g.polys) { x.beginPath(); poly.forEach(([px, py], i) => (i ? x.lineTo(px, py) : x.moveTo(px, py))); x.closePath(); x.fill(); }
-      // a little shading so the drape direction reads (inside the shape only)
       x.globalCompositeOperation = "source-atop"; x.fillStyle = "rgba(0,0,0,.12)";
       for (const [x0, y0, ww, hh] of g.shade || []) x.fillRect(x0, y0, ww, hh);
       x.globalCompositeOperation = "source-over";
@@ -125,8 +89,6 @@
     return c;
   }
 
-  /* ---------- pose-anchored garments (front view, one person) ---------- */
-  /** demo garment shapes: polygons in the garment's own pixels; skirts / trousers carry their anchors by construction */
   const GARMENTS = {
     tee: { category: "tops", w: 400, h: 420, polys: [[[150, 30], [175, 44], [200, 50], [225, 44], [250, 30], [330, 52], [396, 150], [340, 178], [320, 150],
       [320, 412], [80, 412], [80, 150], [60, 178], [4, 150], [70, 52]]], shade: [[190, 60, 20, 352]] },
@@ -136,13 +98,11 @@
       [322, 120], [318, 250], [395, 630], [25, 630], [102, 250], [98, 120], [82, 146], [48, 130], [85, 50]]], shade: [[98, 240, 224, 12]] },
     skirt: { category: "skirts", w: 400, h: 310, polys: [[[100, 10], [300, 10], [360, 300], [40, 300]]], shade: [[100, 10, 200, 14]],
       anchors: [{ k: "wl", x: 100, y: 10 }, { k: "wr", x: 300, y: 10 }, { k: "hl", x: 40, y: 300 }, { k: "hr", x: 360, y: 300 }] },
-    // trousers: the inseams open from the crotch in a short curve, then run almost straight down to the hems
     trousers: { category: "trousers", w: 320, h: 610, polys: [[[60, 10], [260, 10], [280, 600], [185, 600], [175, 200], [166, 168], [160, 152],
       [154, 168], [145, 200], [135, 600], [40, 600]]], shade: [[60, 10, 200, 14]],
       anchors: [{ k: "wl", x: 60, y: 10 }, { k: "wr", x: 260, y: 10 }, { k: "c", x: 160, y: 152 }, { k: "hlo", x: 40, y: 600 }, { k: "hli", x: 135, y: 600 },
         { k: "hri", x: 185, y: 600 }, { k: "hro", x: 280, y: 600 }] }
   };
-  /** {kind, category, w, h, polys, shade, anchors?} of a demo garment, or null */
   function demoGarment(kind) {
     const g = GARMENTS[kind];
     return g ? { kind, category: g.category, w: g.w, h: g.h, polys: g.polys, shade: g.shade, anchors: g.anchors ? g.anchors.map(a => ({ ...a })) : null } : null;
@@ -155,7 +115,6 @@
     }
     return inside;
   };
-  /** RGBA pixels (Uint8ClampedArray) of a demo garment, 2 x 2 samples per pixel; colour "#rrggbb" (default mid grey) */
   function rasterGarment(g, colour = "#808080") {
     const out = new Uint8ClampedArray(g.w * g.h * 4), n = parseInt(colour.slice(1), 16), rgb = [n >> 16 & 255, n >> 8 & 255, n & 255];
     for (let y = 0; y < g.h; y++) for (let x = 0; x < g.w; x++) {
@@ -170,17 +129,7 @@
   const POSE_NEEDS = { tops: ["shoulders", "hips"], outerwear: ["shoulders", "hips"], dresses: ["shoulders", "hips", "knees"],
     skirts: ["shoulders", "hips", "knees"], trousers: ["shoulders", "hips", "knees", "ankles"] };
   const POSE_CATS = Object.keys(POSE_NEEDS);
-  /** the ONE person's points; nothing with no person or with more than one (the model card: single person only) */
   const poseFor = poses => (Array.isArray(poses) && poses.length === 1 && Array.isArray(poses[0]) ? poses[0] : null);
-  /**
-   * Body outline points from the 33 pose joints (front view). Offsets in units of the shoulder-joint distance s and the
-   * torso length T (shoulder centre to hip centre), fixed before measuring (mid-points of adult front-view proportions):
-   * neck base 0.06 s above the shoulder line; shoulder tips 0.16 s out and 0.04 s up from each joint; hip outline half-width
-   * 1.55 x half the hip-joint distance; natural waist at 0.64 T, half-width 0.82 x the hip outline; crotch 0.35 s below the
-   * hip centre; knee outline 0.11 s out / 0.09 s in, ankle outline 0.06 s out / 0.05 s in from the joint.
-   * A point counts when its visibility is at least 0.5 and it lies in the picture. Left / right = image left / right
-   * (sorted across the body), so a mirrored selfie works the same. Side view (s / T < 0.45): refused.
-   */
   function bodyAnchors(lms, W, H) {
     if (!Array.isArray(lms) || lms.length < 29) return null;
     const P = i => {
@@ -217,17 +166,7 @@
     }
     return A;
   }
-  /** first body part a category needs that the picture does not show, or null */
   const missingFor = (cat, body) => ((POSE_NEEDS[cat] || []).find(n => !(body && body.has && body.has[n])) || null);
-  /**
-   * Garment anchor points (in the garment picture) -> target points on the body, same order as anchors.
-   *  tops / outerwear: neck, collar (cl / cr, from their canon u / v), shoulder tips l / r, hem hl / hr on the hip line,
-   *    hem half-width = max(hip outline, B / 2 x the garment's hem / shoulder width)  (a boxy top keeps its width)
-   *  dresses: as tops, hem on the knee line, half-width = max(knee outline, hip outline, B / 2 x hem / shoulder width)
-   *  skirts: wl / wr on the waist outline; hem on the knee line, half-width = max(knee, hip, waist half x hem / waist width)
-   *  trousers: wl / wr waist, c crotch, hlo / hli / hri / hro the ankle outline points
-   * The length shown is the category's line (hip, knee, ankle), not the item's real length.
-   */
   function garmentTargets(cat, body, anchors) {
     if (!body || !body.ok) return { ok: false, reason: (body && body.reason) || "none" };
     if (!POSE_NEEDS[cat]) return { ok: false, reason: "category" };
@@ -263,12 +202,6 @@
     for (const a of anchors) { const t = map[a.k]; if (!t) return { ok: false, reason: "anchors" }; targets.push({ k: a.k, x: t.x, y: t.y }); }
     return { ok: true, targets };
   }
-  /**
-   * Anchor points of a garment cut-out from its alpha (0..1, w x h). tops / outerwear / dresses: SC.templateAnchors.
-   * skirts: waistband ends (top row) and hem ends (bottom row). trousers: waistband ends, the four hem edges of the two legs
-   * (bottom row) and the crotch (where the inner edges of the legs, followed upwards as straight lines, meet). null when the
-   * cut-out has no such shape.
-   */
   function garmentAnchorsFromAlpha(cat, alpha, w, h, SC) {
     if (cat === "tops" || cat === "outerwear" || cat === "dresses") return SC && SC.templateAnchors ? SC.templateAnchors(alpha, w, h) : null;
     const on = (x, y) => alpha[y * w + x] > .5;
@@ -284,9 +217,6 @@
     let yg = -1;
     for (let y = y0; y <= y1; y++) if (runs(y).length >= 2) { yg = y; break; }
     if (yg < 0 || y1 - yg < 8) return null;
-    // inner edges of the two legs, sub-pixel (from the alpha next to the edge), in every row of the legs; a straight line
-    // through each (least squares) and the crotch where the two lines meet (the legs meet at a small angle, so single rows
-    // would be too coarse)
     const A = (x, y) => (x < 0 || x >= w ? 0 : alpha[y * w + x]);
     const sumA = (x0, x1, y) => { let t = 0; for (let x = x0; x <= x1; x++) t += A(x, y); return t; };
     const fit = pts => {
@@ -302,8 +232,6 @@
       le.push([y + .5, b - 2 + sumA(b - 2, b + 3, y)]); re.push([y + .5, a + 3 - sumA(a - 3, a + 2, y)]);
     }
     const fl = fit(le), fr = fit(re);
-    // default: the top of the gap (a crotch that opens in a curve); the meeting point of the two lines only when it lies just
-    // above that row (a sharp, narrow V, where the first open row is too coarse)
     const g0 = legs(runs(yg));
     let c = { k: "c", x: g0.length >= 2 ? (g0[0][1] + g0[1][0] + 1) / 2 : (wl.x + wr.x) / 2, y: yg };
     if (fl && fr && Math.abs(fr.m - fl.m) > 1e-6) {
@@ -314,13 +242,9 @@
     return [wl, wr, c, { k: "hlo", x: L[0][0], y: y1 }, { k: "hli", x: L[0][1], y: y1 }, { k: "hri", x: L[1][0], y: y1 }, { k: "hro", x: L[1][1], y: y1 }];
   }
 
-  /** categories this page can draw (skirts / trousers since 2026-11-18: lower-body anchors from the pose) */
   const DRAWABLE = ["glasses", "hats", "earrings", "necklaces", "tops", "outerwear", "dresses", "skirts", "trousers"];
-  /** anchors of the ONE face in the picture; with no face or more than one face nothing is drawn (null) */
   const anchorsFor = (faces, W, H) => (Array.isArray(faces) && faces.length === 1 ? faceAnchors(faces[0], W, H) : null);
-  /** back-office form: the status to send — the chosen one, or undefined when empty or unchanged (never "") */
   const formStatus = (selected, current) => (selected && selected !== current ? String(selected) : undefined);
-  /** "1,200.50" baht -> 120050 satang; "" -> null; anything else (letters, minus, 3 decimals, symbols) -> NaN */
   function parseBaht(v) {
     const t = String(v == null ? "" : v).trim().replace(/,/g, "");
     if (!t) return null;
