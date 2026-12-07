@@ -45,10 +45,10 @@
   var baht = function (/** @type {number|null} */ s) { return s == null ? "—" : (s / 100).toLocaleString("th-TH", { minimumFractionDigits: 2, maximumFractionDigits: 2 }); };
   var when = function (/** @type {number|null} */ t) { return t ? new Date(t * 1000).toLocaleString("th-TH") : "—"; };
 
-  var meWait = /** @type {Promise<void>|null} */ (null); // GET /me in flight: it rotates the CSRF token, so writes wait (else 403)
+  var meWait = /** @type {Promise<void>|null} */ (null), meSeq = 0, meNew = 0; // GET /me rotates the CSRF token: writes wait (8 s max)
   /** @param {string} path @param {{method?: string, body?: any, raw?: boolean, noReauth?: boolean}} [o] */
   function call(path, o) {
-    var opt = o || {};
+    var opt = o || {}, seq = path === "/me" ? ++meSeq : 0;
     if (!API || !API.enabled()) return Promise.reject(new Error("API not configured"));
     if (meWait && path !== "/me" && opt.method && opt.method !== "GET") { var go = function () { return call(path, o); }; return meWait.then(go, go); }
     /** @type {Record<string, string>} */
@@ -84,11 +84,11 @@
           }
           throw e;
         }
+        if (seq && j && j.csrf) { if (seq > meNew) { meNew = seq; state.csrf = j.csrf; } else j.csrf = state.csrf; } // older reply: newest wins
         return j;
       });
     });
-    if (path === "/me" && state.mode === "cookie") var w = meWait = p.then(function (/** @type {any} */ j) { if (j && j.csrf) state.csrf = j.csrf; },
-      function () { /* the caller handles it */ }).then(function () { if (meWait === w) meWait = null; });
+    if (seq && state.mode === "cookie") var w = meWait = Promise.race([p.catch(function () { /* caller handles it */ }), new Promise(function (r) { setTimeout(r, 8000); })]).then(function () { if (meWait === w) meWait = null; });
     return p;
   }
 
