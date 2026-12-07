@@ -22,7 +22,7 @@
     // cK = share darker than BOX.solid over the whole box, edges = how many of the 4 edge-middle patches are dark (an X or a
     // tick leaves them light; a blacked-out box does not). Ring outside the box (up to ringMax mm): 12 sectors; a circle
     // drawn round the box inks sectors on at least 3 of its 4 sides (a neighbour's circle reaches one side only).
-    const BOX = { relInk: 1.05, relAmb: 0.95, lineMin: 0.03, lineK: 1.6, narrowMax: 99, shadeEdge: 0.1, fitKeep: 0.75, brightClamp: 0, grainMax: 0.048, absFaint: 0.09, mark: 0.04, solid: 0.3, cancel: 0.8, ringInk: 0.28, ringFaint: 0.13, ring: 8, ringAmb: 5 };
+    const BOX = { relInk: 1.05, relAmb: 0.95, lineMin: 0.03, lineK: 1.6, narrowMax: 99, shadeEdge: 0.1, fitKeep: 0.75, brightClamp: 0, grainMax: 0.048, absFaint: 0.09, mark: 0.04, solid: 0.3, cancel: 0.8, ringInk: 0.28, ringFaint: 0.13, ring: 8, ringAmb: 5, noisyGrain: 0.04, noisyRL: 0.175, noisyLine: 0.25 };
     const PPM_MIN = 3.2;
     function boxFeatures(gray, w, h, H, b, ringMax) {
       const s = b.s, at = (u, v) => { const [x, y] = apply(H, b.x + u, b.y + v); return sample(gray, w, h, x, y); };
@@ -206,7 +206,19 @@
         for (let k = Math.max(0, q - 2); k <= Math.min(L.n - 1, q + 2); k++) if (L.qcol[k].col === col) for (const f of fq[k]) near.push(f.line);
         return Math.max(BOX.lineMin, BOX.lineK * med(near));
       };
-      const kinds = fq.map((row, q) => { const t = faintAt(q); return row.map(f => boxKind(f, t)); });
+      // never silent on a grainy photo (grain >= noisyGrain, just under the "dark" refusal): the paper noise lifts the
+      // faint-stroke threshold, so a light pencil stroke can sit under it. A box with a stroke-like run above noisyRL of
+      // the printed border is "too light" (teacher check) instead of empty, and a stroke counted as a mark whose lines are
+      // weaker than any pen / dark pencil X or tick (line < noisyLine, not a circle, not filled) is "unclear".
+      const noisy = grain >= BOX.noisyGrain;
+      const kindOf = (f, t) => {
+        const k = boxKind(f, t);
+        if (!noisy) return k;
+        if (k === "E" && f.relLine >= BOX.noisyRL) return "L";
+        if (k === "M" && f.line < BOX.noisyLine && f.cK < BOX.solid && !(f.ring >= BOX.ring && f.dirs >= 3)) return "A";
+        return k;
+      };
+      const kinds = fq.map((row, q) => { const t = faintAt(q); return row.map(f => kindOf(f, t)); });
       const marks = [], flags = [], reasons = [];
       let unsure = 0;
       for (const row of kinds) {
@@ -217,7 +229,7 @@
       let id = "";
       const idF = L.id.map(col => col.map(b => boxFeatures(gray, w, h, H, b, L.ring.id)));
       const idT = Math.max(BOX.lineMin, BOX.lineK * med([].concat(...idF).map(f => f.line)));
-      const idKinds = idF.map(col => col.map(f => boxKind(f, idT)));
+      const idKinds = idF.map(col => col.map(f => kindOf(f, idT)));
       const idFlags = idKinds.map(col => {
         const r = boxRow(col, cancel);
         if (r.m.length === 1) { id += String(r.m[0]); return r.flag; }
