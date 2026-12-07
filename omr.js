@@ -209,8 +209,7 @@
       return null;
     }
     if (keyScan) {
-      // a faint / unclear row on the teacher's key sheet is never turned into "no key" or a guessed key: the sheet is not
-      // used, and the questions to fix are named (mark them clearly and scan again, or type that key by hand)
+      // a faint / unclear key row blocks the key scan (never "no key" or a guess); the questions are named
       const unsure = r.flags.map((f, q) => f === "unsure" ? q + 1 : 0).filter(Boolean);
       if (unsure.length) {
         status(T("om.key.unsure", "ยังไม่ใช้แผ่นนี้เป็นเฉลย: ข้อ {q} รอยจางหรือไม่ชัด ทำเครื่องหมายให้ชัดแล้วถ่ายใหม่ หรือพิมพ์เฉลยข้อนั้นเองในช่องเฉลย",
