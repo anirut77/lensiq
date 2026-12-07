@@ -1,0 +1,24 @@
+/* dev/updates.css — /dev/updates.html (owner inbox 91/92): the owner's dev index of the "updated" dots. Not a customer page. */
+*{box-sizing:border-box}
+body{margin:0;font:15px/1.5 system-ui,-apple-system,"Segoe UI","Noto Sans Thai","Noto Sans SC",sans-serif;color:#0e1430;background:#f6f7fb}
+main{max-width:1100px;margin:0 auto;padding:16px}
+.dv-top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px}
+h1{font-size:22px;margin:8px 0}
+.dv-lang button{min-height:44px;min-width:44px;margin-left:4px;border:1px solid #c8cde0;background:#fff;border-radius:8px;font:inherit;cursor:pointer}
+.dv-lang button[aria-pressed="true"]{background:#0e1430;color:#fff;border-color:#0e1430}
+.dv-note{color:#4a5170;font-size:14px}
+.dv-bar{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.dv-bar button,td button{min-height:44px;padding:0 14px;border:1px solid #c8cde0;background:#fff;border-radius:8px;font:inherit;cursor:pointer}
+.dv-bar .dv-primary{background:#2563eb;border-color:#2563eb;color:#fff}
+td button:disabled{opacity:.45;cursor:default}
+.dv-sum{font-weight:600}
+.dv-wrap{overflow-x:auto;background:#fff;border:1px solid #e1e4ef;border-radius:10px}
+table{border-collapse:collapse;width:100%;min-width:640px}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid #eceef5;vertical-align:top}
+th{font-size:13px;color:#4a5170;background:#fafbfe}
+td a{color:#1d4ed8;word-break:break-all}
+.dv-st{white-space:nowrap;font-weight:600}
+.dv-new .dv-st,.dv-updated .dv-st{color:#1d4ed8}
+.dv-new .dv-st::before,.dv-updated .dv-st::before{content:"";display:inline-block;width:9px;height:9px;border-radius:50%;background:#2563eb;margin-right:6px}
+.dv-seen .dv-st{color:#6b7280}
+@media print{.dv-bar,.dv-lang,td button{display:none}}
