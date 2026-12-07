@@ -522,7 +522,7 @@
   // cK = share darker than BOX.solid over the whole box, edges = how many of the 4 edge-middle patches are dark (an X or a
   // tick leaves them light; a blacked-out box does not). Ring outside the box (up to ringMax mm): 12 sectors; a circle
   // drawn round the box inks sectors on at least 3 of its 4 sides (a neighbour's circle reaches one side only).
-  const BOX = { relInk: 1.05, relAmb: 0.95, lineMin: 0.03, lineK: 1.6, absFaint: 0.09, mark: 0.04, solid: 0.3, cancel: 0.8, ringInk: 0.28, ringFaint: 0.13, ring: 8, ringAmb: 5 };
+  const BOX = { relInk: 1.05, relAmb: 0.95, lineMin: 0.03, lineK: 1.6, narrowMax: 99, shadeEdge: 0.1, fitKeep: 0.75, brightClamp: 0, grainMax: 0.048, absFaint: 0.09, mark: 0.04, solid: 0.3, cancel: 0.8, ringInk: 0.28, ringFaint: 0.13, ring: 8, ringAmb: 5 };
   const PPM_MIN = 3.2;
   function boxFeatures(gray, w, h, H, b, ringMax) {
     const s = b.s, at = (u, v) => { const [x, y] = apply(H, b.x + u, b.y + v); return sample(gray, w, h, x, y); };
@@ -547,17 +547,18 @@
     const W8 = [[-s - 0.6, 0, wl], [s + 0.6, 0, wr], [0, -s - 0.6, wt], [0, s + 0.6, wb],
       [-s - 0.5, -s - 0.5, corner(-1, -1)], [s + 0.5, -s - 0.5, corner(1, -1)], [s + 0.5, s + 0.5, corner(1, 1)], [-s - 0.5, s + 0.5, corner(-1, 1)]];
     const sideMax = Math.max(wl, wr, wt, wb);
+    const shade = 1 - Math.min(wl, wr, wt, wb) / Math.max(1, sideMax); // light falling off across the box (shadow edge)
     for (const p of W8) p[2] = Math.max(p[2], sideMax * 0.4); // a corner covered by ink must not drag the paper level down
     const white = (u, v) => {
       let sw = 0, sv = 0;
       for (const [x, y, val] of W8) { const k = 1 / ((u - x) ** 2 + (v - y) ** 2 + 0.25); sw += k; sv += k * val; }
-      return Math.max(1, bright, sv / sw);
+      return Math.max(1, BOX.brightClamp ? Math.max(bright, sv / sw) : sv / sw);
     };
     const ds = Array.from(vIn, (v, k) => 1 - v / white(uv[k][0], uv[k][1]));
     const sorted = ds.slice().sort((x, y) => x - y), base = Math.max(-0.1, Math.min(0.08, sorted[N * N >> 1]));
     // strokes are measured against a plane fitted to the paper inside the box (the lightest 75 % of the samples), so a
     // shadow edge or a light gradient across the box is not taken for a faint mark
-    const cut = sorted[Math.floor(N * N * 0.75)];
+    const cut = sorted[Math.floor(N * N * BOX.fitKeep)];
     // quadratic surface (6 terms) through the lightest 75 % of the samples: follows a light gradient or a soft shadow edge
     const AtA = Array.from({ length: 6 }, () => new Array(6).fill(0)), Atb = new Array(6).fill(0);
     const terms = (u, v) => [1, u, v, u * u, u * v, v * v];
@@ -583,30 +584,43 @@
     };
     // ridge, not edge: the run must be darker than BOTH parallel runs 0.55 mm either side (a shadow edge is darker on one
     // side only)
-    const g2mm = (N - 1) / (2 * mIn), stepMm = 0.2, win = 6, sideOff = 0.55;
+    const g2mm = (N - 1) / (2 * mIn), stepMm = 0.2, win = 6;
     const inside = (u, v) => Math.abs(u) <= mIn && Math.abs(v) <= mIn;
-    let line = 0;
-    for (let ai = 0; ai < 12; ai++) {
-      const a = ai * Math.PI / 12, dx = Math.cos(a), dy = Math.sin(a);
-      for (let off = -mIn + 0.2; off <= mIn - 0.2 + 1e-9; off += 0.2) {
-        const c0 = [], cl = [], cr = [];
-        for (let t = -mIn * 1.5; t <= mIn * 1.5; t += stepMm) {
-          const u = -dy * off + dx * t, v = dx * off + dy * t;
-          if (!inside(u, v)) continue;
-          const ul = u + dy * sideOff, vl = v - dx * sideOff, ur = u - dy * sideOff, vr = v + dx * sideOff;
-          c0.push(R((u + mIn) * g2mm, (v + mIn) * g2mm));
-          cl.push(inside(ul, vl) ? R((ul + mIn) * g2mm, (vl + mIn) * g2mm) : null);
-          cr.push(inside(ur, vr) ? R((ur + mIn) * g2mm, (vr + mIn) * g2mm) : null);
-        }
-        for (let i = 0; i + win <= c0.length; i++) {
-          let s0 = 0, sl = 0, sr = 0, nl = 0, nr = 0;
-          for (let k = i; k < i + win; k++) { s0 += c0[k]; if (cl[k] != null) { sl += cl[k]; nl++; } if (cr[k] != null) { sr += cr[k]; nr++; } }
-          if (nl < 3 && nr < 3) continue;
-          const side = Math.max(nl >= 3 ? sl / nl : -1, nr >= 3 ? sr / nr : -1), ridge = s0 / win - Math.max(0, side);
-          if (ridge > line) line = ridge;
+    const ridgeMax = (sideOff, skip) => {
+      let best = 0;
+      for (let ai = 0; ai < 12; ai++) {
+        if (skip && skip(ai)) continue;
+        const a = ai * Math.PI / 12, dx = Math.cos(a), dy = Math.sin(a);
+        for (let off = -mIn + 0.2; off <= mIn - 0.2 + 1e-9; off += 0.2) {
+          const c0 = [], cl = [], cr = [];
+          for (let t = -mIn * 1.5; t <= mIn * 1.5; t += stepMm) {
+            const u = -dy * off + dx * t, v = dx * off + dy * t;
+            if (!inside(u, v)) continue;
+            const ul = u + dy * sideOff, vl = v - dx * sideOff, ur = u - dy * sideOff, vr = v + dx * sideOff;
+            c0.push(R((u + mIn) * g2mm, (v + mIn) * g2mm));
+            cl.push(inside(ul, vl) ? R((ul + mIn) * g2mm, (vl + mIn) * g2mm) : null);
+            cr.push(inside(ur, vr) ? R((ur + mIn) * g2mm, (vr + mIn) * g2mm) : null);
+          }
+          for (let i = 0; i + win <= c0.length; i++) {
+            let s0 = 0, sl = 0, sr = 0, nl = 0, nr = 0;
+            for (let k = i; k < i + win; k++) { s0 += c0[k]; if (cl[k] != null) { sl += cl[k]; nl++; } if (cr[k] != null) { sr += cr[k]; nr++; } }
+            if (nl < 3 && nr < 3) continue;
+            const side = Math.max(nl >= 3 ? sl / nl : -1, nr >= 3 ? sr / nr : -1), ridge = s0 / win - Math.max(0, side);
+            if (ridge > best) best = ridge;
+          }
         }
       }
-    }
+      return best;
+    };
+    // ridge, not edge: the run must be darker than BOTH parallel runs either side (a shadow edge is darker on one side
+    // only); lineN uses runs only 0.35 mm away: a pencil line is narrow, a shadow's soft shoulder is broad
+    // a shadow edge crossing the box is a straight line along the light's isophote: when the paper around the box is
+    // clearly lighter on one side (shade > BOX.shadeEdge), runs within 30 degrees of that direction are not counted
+    const iso = Math.atan2(wb - wt, wr - wl) + Math.PI / 2;
+    const nearIso = ai => { let d = Math.abs(((ai * Math.PI / 12 - iso) % Math.PI + Math.PI) % Math.PI); d = Math.min(d, Math.PI - d); return d < Math.PI / 6 + 1e-9; };
+    const shade0 = 1 - Math.min(wl, wr, wt, wb) / Math.max(1, Math.max(wl, wr, wt, wb));
+    const skip = shade0 > BOX.shadeEdge ? nearIso : null;
+    const line = ridgeMax(0.55, skip), lineN = ridgeMax(0.35, skip);
     let cK = 0, nK = 0;
     for (let i = 0; i < 9; i++) for (let j = 0; j < 9; j++) {
       const u = -mK + 2 * mK * i / 8, v = -mK + 2 * mK * j / 8;
@@ -641,7 +655,7 @@
     let ring = 0, ringF = 0;
     for (let i = 0; i < 12; i++) { ring += sect[i]; ringF += sf[i]; }
     const mad = (() => { const a = res.map(Math.abs).sort((x, y) => x - y); return a[a.length >> 1]; })();
-    return { c: c / (N * N), cK: cK / nK, edges, peak, rel: peak / border, line, relLine: line / border, noise: 1.4826 * mad, z: line / Math.max(0.004, 1.4826 * mad), border, ring, ringF, dirs: dirs(sect), dirsF: dirs(sf), ppm };
+    return { c: c / (N * N), cK: cK / nK, edges, peak, rel: peak / border, line, lineN, relLine: line / border, shade, noise: 1.4826 * mad, z: line / Math.max(0.004, 1.4826 * mad), border, ring, ringF, dirs: dirs(sect), dirsF: dirs(sf), ppm };
   }
   /** kind of one box: E empty, M mark (X / tick / circle / partial fill), K blacked out, L too light, A ambiguous */
   function boxKind(ft, faint) {
@@ -652,7 +666,7 @@
     if (ft.rel >= BOX.relInk) return ft.c >= BOX.mark || circle ? "M" : "A";
     if (ft.rel >= BOX.relAmb) return "A";
     if (circle) return "M";
-    if (ft.line >= lineThr) return "L";
+    if (ft.line >= lineThr && ft.lineN <= BOX.narrowMax * ft.line) return "L";
     if (ft.ring >= BOX.ringAmb && ft.dirs >= 3) return "A";
     return "E";
   }
@@ -679,6 +693,11 @@
     // the paper grain, so the sheet is refused with "take it closer / straighter" instead of being read
     const ppm = Math.min(...[].concat(...fq).map(f => f.ppm));
     if (ppm < PPM_MIN) return { ok: false, why: "small", pts, ppm: +ppm.toFixed(2) };
+    // never silent, same reason: a dark / grainy photo whose paper noise (median faint-run score of all boxes, scaled for
+    // the blur of a small sheet) reaches the level of a light pencil stroke is refused with "add light"
+    const allF = [].concat(...fq), medOf = a => { const t = a.slice().sort((x, y) => x - y); return t[t.length >> 1]; };
+    const grain = medOf(allF.map(f => f.line)) / Math.min(1, medOf(allF.map(f => f.ppm)) / 5);
+    if (grain > BOX.grainMax) return { ok: false, why: "dark", pts, grain: +grain.toFixed(3) };
     // faint-stroke threshold from the paper noise around each row (rows q-2..q+2 of the same column): a dim or shadowed
     // part of the photo is noisier, so it needs a stronger run before a box is called "light"
     const med = a => { const t = a.slice().sort((x, y) => x - y); return t.length ? t[t.length >> 1] : 0; };
@@ -704,7 +723,7 @@
       if (r.m.length === 1) { id += String(r.m[0]); return r.flag; }
       id += "?"; return r.m.length ? "multi" : r.flag === "unsure" ? "unsure" : "blank";
     });
-    const quality = { contrast: +(loc.white - loc.black).toFixed(1), gap: 0, orient: +loc.score.toFixed(3), unsure };
+    const quality = { contrast: +(loc.white - loc.black).toFixed(1), gap: 0, orient: +loc.score.toFixed(3), unsure, grain: +grain.toFixed(3), ppm: +ppm.toFixed(2) };
     return { ok: true, H, rot: loc.rot, pts, code: loc.code, kind: "box", cancel, dark: fq.map(r => r.map(f => +f.cK.toFixed(3))), kinds, marks,
       flags, reasons, id, idFlags, thr: BOX.peakInk, quality };
   }
