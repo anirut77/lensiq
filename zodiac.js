@@ -205,7 +205,8 @@ if (typeof window !== "undefined" && typeof document !== "undefined" && document
   var one = function (v) { return Array.isArray(v) ? v[0] : v; };
   var GZ_S = "甲乙丙丁戊己庚辛壬癸", GZ_B = "子丑寅卯辰巳午未申酉戌亥";
   function anName(i) { return T("zodiac.an." + i, KB.ANIMALS[i].th); }                 // ไทย: ชวด · จีน: 鼠
-  function anSub(i) { return isZh() ? KB.ANIMALS[i].zh : KB.ANIMALS[i].an; }             // ไทย: หนู · จีน: 子
+  // EN showed the animal word again ("Rat / Rat": the Thai word, translated by the EN layer); every non-Thai language shows the branch
+  function anSub(i) { return isZh() || (window.LQI18N && window.LQI18N.lang === "en") ? KB.ANIMALS[i].zh : KB.ANIMALS[i].an; } // ไทย: หนู · จีน / EN: 子
   function elName(e) { return isZh() ? KB.ELEMENTS[e].zh : KB.ELEMENTS[e].th; }
   function colors(e) { return T("zodiac.color." + e, KB.ELEMENTS[e].colors.join("|")).split("|"); }
   function dirName(i) { return T("zodiac.dir." + i, KB.ANIMALS[i].dir); }
