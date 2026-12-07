@@ -169,6 +169,7 @@
     const STALL_MS = 1500;
     let lastFrameAt = 0, lastVT = -1, rvfc = 0;
     const watchFrames = () => {
+      if (!o.onDetectFail) return; // only pages that own a "no picture" warning (crowd); the others run exactly as before
       lastFrameAt = performance.now();
       if (video.requestVideoFrameCallback && !rvfc) {
         const onFrame = () => { lastFrameAt = performance.now(); rvfc = running && !demo ? video.requestVideoFrameCallback(onFrame) : 0; };
