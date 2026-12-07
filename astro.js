@@ -380,6 +380,9 @@ if (typeof window !== "undefined" && typeof document !== "undefined" && document
     if (st.chart && !$("#asResult").hidden) showChart(st.chart, true);
     if (st.sign != null && !$("#asSignRes").hidden) showSign(st.sign, true);
   });
-  if (location.hash === "#signs") selectTab("tabSigns");
+  // S2: fortune-ai.js may arrive after DOMContentLoaded (fortune-read.js gate): a tab opened from the address waits for it
+  (window.LQFortuneAIReady || function (f) { f(); })(function () {
+    if (location.hash === "#signs") selectTab("tabSigns");
+  });
   window.__as = { state: st, showChart: showChart };
 })();

@@ -361,6 +361,7 @@
 if (typeof window !== "undefined" && typeof document !== "undefined" && document.getElementById("fsApp")) (function () {
   "use strict";
   var FS = window.FSCore, KB = window.FS_KB, AI = window.FortuneAI;
+  if (!AI && window.LQFortuneAIReady) window.LQFortuneAIReady(function () { AI = AI || window.FortuneAI; }); // S2: fortune-ai.js may arrive after DOMContentLoaded (fortune-read.js gate)
   var $ = function (s) { return document.querySelector(s); };
   var esc = function (s) { return String(s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); };
   var STATS_KEY = "fs-stats", PREF_KEY = "fs-prefs", IDLE_MS = 90000;
@@ -846,12 +847,12 @@ if (typeof window !== "undefined" && typeof document !== "undefined" && document
   }
   $("#fsReadBtn").addEventListener("click", function () { state.press = 0; readFortune(false); });
   $("#fsAgain").addEventListener("click", function () { state.press = state.press || 0; state.press += 1; readFortune(true); });
-  (function aiStatus() {
+  (window.LQFortuneAIReady || function (f) { f(); })(function aiStatus() {
     var lab = $("#fsConsentWrap");
     $("#fsConsent").checked = false; // a fresh page load starts unticked (no tick restored by the browser; answer 246 ก)
     if (!AI || typeof AI.status !== "function") { lab.hidden = true; return; }
     AI.status().then(function (s) { lab.hidden = !(s && s.enabled); }).catch(function () { lab.hidden = true; });
-  })();
+  });
 
   /* ---------- การ์ดแชร์ 1080×1350 ---------- */
   function wrapTh(c, text, maxW) {

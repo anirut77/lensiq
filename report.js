@@ -31,6 +31,7 @@
   var KB = W.LIFECAL_KB || need("./lifecal-kb.js");
   var ZD = W.Zodiac || need("./zodiac.js");
   var FA = W.FortuneAI || need("./fortune-ai.js");
+  if (!FA && W.LQFortuneAIReady) W.LQFortuneAIReady(function () { FA = W.FortuneAI || null; }); // S2: fortune-ai.js may arrive after DOMContentLoaded (fortune-read.js gate)
 
   var TYPES = ["report_basic", "report_compat", "report_annual"];
   /** saved_readings.domain used for each report (backend FORTUNE_DOMAINS) */

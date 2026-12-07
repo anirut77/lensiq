@@ -1297,3 +1297,67 @@
   });
 })(typeof window !== "undefined" ? window : null);
 /* END lensiq-crashguard.js */
+/* fortune-ai.js gate (S2, docs/acceptance/fortune-pages.md row S; owner inbox 86, branch fortune-s2-1206). On a page whose
+ * fortune-ai.js is <script type="text/lq-lazy" data-lq-fa-gate src="fortune-ai.js?v=N"> (the 439 KB composer is then not on the
+ * way to the first control) this fetches it right after DOMContentLoaded (the window load event still waits for it) and HOLDS every
+ * reading action taken before it has arrived: a form submit, or a click on a button / tab / radio / checkbox / label / in-page link
+ * inside <main>. Held actions are replayed in order once it has run, so no page code reads, checks or draws without FortuneAI (its
+ * crisis checks run as before). If it fails, the held actions go on, as on a page where fortune-ai.js failed to load (the parser-run
+ * crisis net fortune-crisis.js is not touched). window.LQFortuneAIReady(fn): fn runs once fortune-ai.js has run or failed (at once on
+ * other pages); pages use it for work they do at start-up with FortuneAI (a reading tab opened from the address). Tests:
+ * tests/e2e/fortune-s2-fa-gate-1206.e2e.mjs, tests/unit/fortune-s2-text-preload-1206.test.js. */
+(function (root) {
+  "use strict";
+  const d = root && root.document;
+  if (!d || root.LQFortuneAIReady) return;
+  const SEL = 'script[type="text/lq-lazy"][data-lq-fa-gate]';
+  const ACT = 'button, input[type="submit"], input[type="button"], input[type="radio"], input[type="checkbox"], input[type="image"], label, summary, ' +
+    '[role="tab"], [role="button"], a[href^="#"]';
+  let state = "idle"; // idle -> loading -> done (FortuneAI ran, or the file failed)
+  const waiters = [], held = [];
+  const gated = () => !root.FortuneAI && state !== "done" && !!d.querySelector(SEL);
+  const settle = () => {
+    state = "done";
+    for (const f of waiters.splice(0)) { try { f(); } catch (e) { setTimeout(() => { throw e; }); } }
+    for (const a of held.splice(0)) {
+      a.el.removeAttribute("data-lq-fa-wait"); a.el.removeAttribute("aria-busy");
+      try { a.run(); } catch (e) { setTimeout(() => { throw e; }); }
+    }
+  };
+  function load() {
+    const tag = d.querySelector(SEL);
+    if (root.FortuneAI || !tag) { settle(); return; }
+    if (state !== "idle") return;
+    state = "loading";
+    const sc = d.createElement("script");
+    sc.src = String(tag.getAttribute("src")); sc.async = true; // not ordered: never queued behind other late scripts
+    sc.onload = settle; sc.onerror = settle;
+    (d.head || d.documentElement).appendChild(sc);
+  }
+  root.LQFortuneAIReady = fn => { if (!gated()) fn(); else { waiters.push(fn); load(); } };
+  /** @param {Event} e */
+  function hold(e) {
+    if (!gated()) return;
+    const t = /** @type {any} */ (e.target);
+    if (!t || !t.closest || !t.closest("main")) return;
+    let run, el;
+    if (e.type === "submit") {
+      const sub = /** @type {any} */ (e).submitter;
+      el = t; run = () => { if (t.isConnected) { if (sub && sub.form === t) t.requestSubmit(sub); else t.requestSubmit(); } };
+    } else {
+      el = t.closest(ACT);
+      if (!el || el.disabled) return;
+      if (e.type === "keydown") { // a tab's arrow / Home / End / Enter / Space key (other keys, e.g. Tab, are never held)
+        const k = /** @type {KeyboardEvent} */ (e);
+        if (!el.matches('[role="tab"]') || !/^(Arrow|Home$|End$|Enter$| $)/.test(k.key)) return;
+        run = () => el.dispatchEvent(new root.KeyboardEvent("keydown", { key: k.key, bubbles: true, cancelable: true }));
+      } else run = () => { if (el.isConnected) el.click(); };
+    }
+    e.preventDefault(); e.stopImmediatePropagation();
+    el.setAttribute("data-lq-fa-wait", ""); el.setAttribute("aria-busy", "true");
+    held.push({ el, run });
+    load();
+  }
+  for (const type of ["submit", "click", "keydown"]) root.addEventListener(type, hold, true);
+  if (d.readyState === "loading") d.addEventListener("DOMContentLoaded", load, { once: true }); else load();
+})(typeof window !== "undefined" ? window : null);

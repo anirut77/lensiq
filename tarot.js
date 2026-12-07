@@ -506,6 +506,7 @@ if (typeof window !== "undefined" && typeof document !== "undefined" && document
 
   /* ---------- คำทำนายโดยละเอียด (ผ่าน fortune-ai.js; ถ้าไม่มีจะแสดงแบบย่อ) ---------- */
   var FA = window.FortuneAI || null, readings = {};
+  if (!FA && window.LQFortuneAIReady) window.LQFortuneAIReady(function () { FA = window.FortuneAI || null; }); // S2: fortune-ai.js may arrive after DOMContentLoaded (fortune-read.js gate)
   function readingBlock(id, title) {
     return '<section class="tr-reading" id="' + id + '" aria-labelledby="' + id + '-h"><div class="rd-head"><h3 id="' + id + '-h">' + esc(title) + '</h3><span class="rd-src" id="' + id + '-src"></span></div>' +
       '<div class="rd-consent" id="' + id + '-consent"></div><div class="rd-body" id="' + id + '-body" aria-live="polite"><p class="muted">' +
@@ -932,6 +933,9 @@ if (typeof window !== "undefined" && typeof document !== "undefined" && document
     if (modalArgs && modal.open) renderModal();
   });
 
-  if (location.hash === "#siamsee") selectTab("tabSiamsee"); else if (location.hash === "#daily") selectTab("tabDaily");
+  // S2: fortune-ai.js may arrive after DOMContentLoaded (fortune-read.js gate): a tab opened from the address waits for it
+  (window.LQFortuneAIReady || function (f) { f(); })(function () {
+    if (location.hash === "#siamsee") selectTab("tabSiamsee"); else if (location.hash === "#daily") selectTab("tabDaily");
+  });
   window.__tr = { state: st, readings: readings, get current() { return current; }, makeCard: makeCard, resetAll: resetAll, drawSiamsee: drawSiamsee }; // ใช้ทดสอบ
 })();

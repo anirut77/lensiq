@@ -380,6 +380,9 @@ if (typeof window !== "undefined" && typeof document !== "undefined" && document
     if (st.pair && !$("#zdPairRes").hidden) renderPair();
   });
 
-  if (location.hash === "#chong") selectTab("tabChong"); else if (location.hash === "#pair") selectTab("tabPair");
+  // S2: fortune-ai.js may arrive after DOMContentLoaded (fortune-read.js gate): a tab opened from the address waits for it
+  (window.LQFortuneAIReady || function (f) { f(); })(function () {
+    if (location.hash === "#chong") selectTab("tabChong"); else if (location.hash === "#pair") selectTab("tabPair");
+  });
   window.__zd = { state: st, showYear: showYear };
 })();
