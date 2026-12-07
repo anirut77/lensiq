@@ -98,6 +98,7 @@
     "astro-kb.js",
     "dream-kb.js",
     "faceread-kb.js",
+    "faceread-leads.js",
     "fengshui-kb.js",
     "horoscope-kb.js",
     "iching-kb.js",

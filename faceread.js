@@ -9,6 +9,8 @@
 (function (root) {
   "use strict";
   var KB = root.FR_KB || (typeof require === "function" ? require("./faceread-kb.js") : null);
+  // S2 (faceread-s2-1207): in the browser faceread-kb.js loads after this file (text/lq-lazy); the tables are taken at call time
+  function kb() { if (!KB) KB = root.FR_KB || null; return KB; }
   var LQT = root.LQTrack || (typeof require === "function" ? require("./lensiq-track.js") : null);
 
   /* ================= เรขาคณิตพื้นฐาน ================= */
@@ -475,6 +477,7 @@
   }
 
   function ageArea(age) {
+    kb();
     if (!KB || !(age >= 1)) return null;
     for (var i = 0; i < KB.ageMap.length; i++) if (age >= KB.ageMap[i].from && age <= KB.ageMap[i].to) return KB.ageMap[i];
     return null;
@@ -482,6 +485,7 @@
 
   /** ประกอบคำทำนาย (เชิงบวกทั้งหมด) จากผลจัดหมวด — ext = { palaces, mountains, rivers } (ไม่บังคับ) */
   function buildReading(m, cls, el, age, ext) {
+    kb();
     var E = KB.elements[el.top.id], E2 = KB.elements[el.second.id], f = KB.features, p = KB.points, z_ = KB.zones;
     var c = function (feat, k) { return f[feat].cats[cls[feat].cat][k]; };
     var pc = function (pt, k) { return p[pt].cats[cls[pt].cat][k]; };
@@ -652,6 +656,7 @@
 
   /** วิเคราะห์ครบชุด: pts (68 จุดในพิกัดภาพ), img (ImageData-like สำหรับหาแนวผมและความสว่างแต่ละวัง) */
   function analyze(pts, img, age) {
+    kb();
     // จุดบนใบหน้าเสีย (เช่น เฟรมที่ตัวตรวจจับคืนจุดซ้อนกันหมด) → แจ้งให้ถ่ายใหม่ แทนที่จะได้ค่า NaN ในคำทำนาย
     if (!Array.isArray(pts) || pts.length < 68) throw new Error("ต้องมีจุดบนใบหน้า 68 จุด");
     for (var q = 0; q < 68; q++) if (!pts[q] || !isFinite(pts[q][0]) || !isFinite(pts[q][1])) throw new Error("ตำแหน่งจุดบนใบหน้าไม่สมบูรณ์ ลองถ่ายใหม่");
@@ -729,6 +734,7 @@
   }
   var MT_PART = { south: "หน้าผาก", center: "จมูก", east: "โหนกแก้มซ้ายภาพ", west: "โหนกแก้มขวาภาพ", north: "คาง" };
   function buildFacts(R, opt) {
+    kb();
     opt = opt || {};
     var I = (KB && KB.interp) || {}, EV = (KB && KB.evidence) || {}, m = R.m, cls = R.cls, items = [];
     var topic = TOPIC_IDS.indexOf(opt.topic) >= 0 ? opt.topic : "overall";
@@ -845,12 +851,54 @@ if (typeof window !== "undefined" && typeof document !== "undefined" && document
   var isEnL = function () { return !!(window.LQI18N && LQI18N.lang === "en"); };
   // English: FR_KB_EN from i18n/en-fortune-faceread.js (same shape as FR_KB_ZH), so page extras are not left in Thai
   function kbFor() {
+    if (!KB0) return KB0; // tables not loaded yet (S2: faceread-kb.js is lazy)
     if (isEnL() && window.FR_KB_EN) return kbEn || (kbEn = overlay(KB0, window.FR_KB_EN));
     if (!isZh() || !window.FR_KB_ZH) return KB0; return kbZh || (kbZh = overlay(KB0, window.FR_KB_ZH));
   }
   var $ = function (s) { return document.querySelector(s); };
   var esc = function (s) { return String(s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); };
   var sleep = function (ms) { return new Promise(function (r) { setTimeout(r, ms); }); };
+  /* S2 (docs/acceptance/faceread.md row S, owner inbox 86 item 2 / 87 T2, the palm way): faceread-kb.js (reading tables),
+     fortune-ai.js (composer) and vendor/face-api.js (detector runtime) are <script type="text/lq-lazy"> tags after this file in
+     faceread.html, so "open camera" works before their 2.4 MB arrive. deps() loads the first two right after DOMContentLoaded
+     (and again on the next action after a failure); loadModels(), the gate before any reading, waits for deps() and loads
+     face-api.js on the face-api path only. The crisis net (fortune-crisis.js) is still parser-run before this file. */
+  var lazyP = {}, depsP = null;
+  function lazyLoad(re, ok) {
+    if (ok()) return Promise.resolve();
+    var tag = Array.prototype.slice.call(document.querySelectorAll('script[type="text/lq-lazy"]')).filter(function (t) { return re.test(t.getAttribute("src") || ""); })[0];
+    if (!tag) return Promise.reject(new Error("load"));
+    var src = String(tag.getAttribute("src"));
+    if (!lazyP[src]) lazyP[src] = new Promise(function (res, rej) {
+      var sc = document.createElement("script"); sc.src = src; sc.async = true;
+      var fail = function () { delete lazyP[src]; sc.remove(); rej(new Error("load")); };
+      sc.onload = function () { if (ok()) res(); else fail(); };
+      sc.onerror = fail;
+      document.body.appendChild(sc);
+    });
+    return lazyP[src];
+  }
+  var domReady = new Promise(function (r) { if (document.readyState !== "loading") r(); else document.addEventListener("DOMContentLoaded", function () { r(); }, { once: true }); });
+  function deps() { // the lazy tags come after this file in faceread.html: wait until the parser has reached them
+    if (!depsP) depsP = domReady.then(function () { return Promise.all([
+      lazyLoad(/(^|\/)faceread-kb\.js(\?|$)/, function () { return !!window.FR_KB; }),
+      lazyLoad(/(^|\/)fortune-ai\.js(\?|$)/, function () { return !!window.FortuneAI; }),
+      lazyLoad(/(^|\/)faceread-leads\.js(\?|$)/, function () { return !!window.FRLeads; })
+    ]); }).then(function () { onDeps(); }, function (e) { depsP = null; throw e; });
+    return depsP;
+  }
+  /** the tables and the composer are here: take them up and draw what waited for them */
+  function onDeps() {
+    FA = window.FortuneAI || null; KB0 = window.FR_KB; kbZh = null; kbEn = null; KB = kbFor();
+    var stored = lsGet(PREF_KEY, {}) || {};
+    if (!("reco" in stored)) prefs.reco = !!(KB && KB.recommend && KB.recommend.enabled);
+    if (!("leads" in stored)) prefs.leads = !!(KB && KB.leads && KB.leads.enabled);
+    $("#frSetReco").checked = !!prefs.reco; $("#frSetLeads").checked = !!prefs.leads;
+    if (FA && FA.consentControl) FA.consentControl($("#frConsent"), { onChange: function () { if (current) narrate(false); } }).catch(function () { /* ไม่มีเซิร์ฟเวอร์ AI — ใช้ในเครื่อง */ });
+    if (FA && FA.clearSharedTick && document.body.classList.contains("fr-kiosk")) FA.clearSharedTick(); // booth: as setKiosk() at load
+    if (!EX) EX = window.FRLeads({ $: $, T: T, esc: esc, isZh: isZh, lsGet: lsGet, lsSet: lsSet, prefs: prefs, FR: FR, touch: touch, kb: function () { return KB; }, current: function () { return current; } });
+    renderStatic(); renderLeadTexts(); renderLeadForm(); renderStats();
+  }
   var HTTPS_MSG = "บนมือถือต้องเปิดผ่าน https:// — ดูวิธีในหน้า ระบบทั้งหมด";
   var STATS_KEY = "fr-stats", PREF_KEY = "fr-prefs", FRAMES = 10, IDLE_MS = 60000;
   var lsGet = function (k, d) { try { var v = JSON.parse(localStorage.getItem(k)); return v == null ? d : v; } catch (e) { return d; } };
@@ -860,7 +908,7 @@ if (typeof window !== "undefined" && typeof document !== "undefined" && document
   var btnCam = $("#frStartCam"), btnRead = $("#frRead"), fileIn = $("#frFile"), qcList = $("#frQc"), countEl = $("#frCount");
   var resultSec = $("#frResult"), resCanvas = $("#frResCanvas");
   var ready = false, busy = false, looping = false, lastQ = null, lockPrev = null, current = null, forceRead = null;
-  var prefs = Object.assign({ stats: true, photoOnCard: false, reco: !!(KB.recommend && KB.recommend.enabled), leads: !!(KB.leads && KB.leads.enabled) },
+  var prefs = Object.assign({ stats: true, photoOnCard: false, reco: !!(KB && KB.recommend && KB.recommend.enabled), leads: !!(KB && KB.leads && KB.leads.enabled) },
     lsGet(PREF_KEY, {}), { photoOnCard: false }); // the photo switch is in the share dialog now (fortune-share.js), off each time
 
   function engine(msg, cls) { engState = null; var e = $("#frEngine"); e.textContent = msg; e.className = "fr-engine " + (cls || ""); }
@@ -942,8 +990,11 @@ if (typeof window !== "undefined" && typeof document !== "undefined" && document
   function watchGl() { glLost = false; if (backendNow === "webgl") LQDetect.watchContextLost(function () { console.warn("faceread: WebGL context lost"); glLost = true; }); }
   // tier 1 (MP): lensiq-face-mesh68.js + the vendored MediaPipe model; create(null, FR) also switches FR to that model's calibration
   function loadModels() {
+    return deps().then(loadModelsNow, function (e) { var x = /** @type {any} */ (e instanceof Error ? e : new Error(String(e))); x.lqModel = true; throw x; });
+  }
+  function loadModelsNow() {
     if (FAKE) { ready = true; engineT("faceread.eng.fake", "พร้อมใช้งาน (ตัวตรวจจับจำลองสำหรับทดสอบ)", null, "ok"); return Promise.resolve("fake"); }
-    if (!modelsP) modelsP = withTimeout(MP ? (window.LQFaceMesh68 ? Promise.resolve() : addScript("lensiq-face-mesh68.js?v=1")).then(function () { return window.LQFaceMesh68.create(null, FR); }).then(function (lm) { meshLm = lm; return "mp"; }) : LQDetect.tfBackend().then(function (b) { return loadNets().then(function () { return b; }); }), MODEL_MS, "ModelTimeout").then(function (b) {
+    if (!modelsP) modelsP = withTimeout(MP ? (window.LQFaceMesh68 ? Promise.resolve() : addScript("lensiq-face-mesh68.js?v=1")).then(function () { return window.LQFaceMesh68.create(null, FR); }).then(function (lm) { meshLm = lm; return "mp"; }) : lazyLoad(/(^|\/)vendor\/face-api\.js(\?|$)/, function () { return !!window.faceapi; }).then(function () { return LQDetect.tfBackend(); }).then(function (b) { return loadNets().then(function () { return b; }); }), MODEL_MS, "ModelTimeout").then(function (b) {
       ready = true; backendNow = b; watchGl(); if (b === "webgl" || MP) engineT("faceread.eng.ready", "พร้อมใช้งาน", { b: b.toUpperCase() }, "ok");
       else engineT("faceread.eng.readySlow", "พร้อมใช้งาน (เครื่องนี้อาจอ่านผลช้ากว่าปกติเล็กน้อย)", { b: b.toUpperCase() }, "ok"); return b;
     }).catch(function (e) { console.error(e); modelsP = null; var x = /** @type {any} */ (e instanceof Error ? e : new Error(String(e))); x.lqModel = true; throw x; });
@@ -1213,7 +1264,7 @@ if (typeof window !== "undefined" && typeof document !== "undefined" && document
   }
   $("#frRegen").addEventListener("click", function () { touch(); narrate(true); });
   $("#frNick").addEventListener("change", function () { if (current) narrate(false); });
-  if (FA && FA.consentControl) FA.consentControl($("#frConsent"), { onChange: function () { if (current) narrate(false); } }).catch(function () { /* ไม่มีเซิร์ฟเวอร์ AI — ใช้ในเครื่อง */ });
+  // the AI consent control is set up by onDeps(), once fortune-ai.js is here (S2)
 
   /** ดึง 2–3 ประโยคสั้น (≤ max ตัวอักษร) จากคำทำนายที่เรียบเรียงแล้ว สำหรับการ์ดแชร์
       หาสำนวนจาก KB ที่ปรากฏจริงในภาพรวม/หัวข้อแรก ๆ ตามลำดับที่อ่าน แล้วตัดที่ช่องว่างระหว่างวลีให้สั้นลง */
@@ -1530,62 +1581,11 @@ if (typeof window !== "undefined" && typeof document !== "undefined" && document
     ].map(function (t) { return "<li>" + esc(t) + "</li>"; }).join("");
   }
 
-  /* ---------- ของแนะนำตามธาตุ (ตั้งค่าได้ใน KB.recommend และแผงตั้งค่า) ---------- */
-  function renderReco(R) {
-    var RC = KB.recommend, box = $("#frReco");
-    if (!RC || !prefs.reco || !R) { box.hidden = true; return; }
-    var E = KB.elements[R.el.top.id], items = (RC.items && RC.items[R.el.top.id]) || [];
-    box.hidden = !items.length;
-    box.style.setProperty("--el", E.color);
-    $("#frRecoTitle").textContent = T("faceread.reco.title", "{title} · ธาตุ{el}{brand}", { title: RC.title, el: E.th, brand: RC.brand ? " — " + RC.brand : "" });
-    $("#frRecoList").innerHTML = items.map(function (it) {
-      return '<li><span class="reco-tag">' + esc(it.tag || "") + "</span><b>" + esc(it.name) + "</b><small>" + esc(it.desc || "") + "</small></li>";
-    }).join("");
-    $("#frRecoPromo").textContent = RC.promo || "";
-    $("#frRecoPromo").hidden = !RC.promo;
-    $("#frRecoNote").textContent = RC.note || "";
-  }
-
-  /* ---------- ฟอร์มรับข้อมูล (ปิดเป็นค่าเริ่มต้น ต้องติ๊กยินยอม) ---------- */
-  var LEADS_KEY = "fr-leads", LD = KB.leads || {};
-  function renderLeadTexts() {
-    LD = KB.leads || {};
-    $("#frLeadTitle").textContent = LD.title || "";
-    $("#frLeadLead").textContent = LD.lead || "";
-    $("#frLeadNickL").textContent = LD.nick || "ชื่อเล่น";
-    $("#frLeadContactL").textContent = LD.contact || "ช่องทางติดต่อ";
-    $("#frLeadConsentT").textContent = LD.consent || "";
-  }
-  renderLeadTexts();
-  var LEAD_ERR = { "กรอกชื่อเล่นและช่องทางติดต่อ": "faceread.lead.err.empty", "กรุณาติ๊กยินยอมก่อนส่ง": "faceread.lead.err.consent" };
-  function renderLeadForm() {
-    $("#frLead").hidden = !prefs.leads || !current;
-    $("#frLeadMsg").textContent = ""; $("#frLeadMsg").className = "fr-lead-msg";
-  }
-  $("#frLeadForm").addEventListener("submit", function (e) {
-    e.preventDefault(); touch();
-    var r = FR.addLead(lsGet(LEADS_KEY, []), { nick: $("#frLeadNick").value, contact: $("#frLeadContact").value, consent: $("#frLeadConsent").checked, consentText: LD.consent, element: current ? KB.elements[current.R.el.top.id].th : "" });
-    var msg = $("#frLeadMsg");
-    if (!r.ok) { msg.textContent = LEAD_ERR[r.error] ? T(LEAD_ERR[r.error], r.error) : r.error; msg.className = "fr-lead-msg err"; return; }
-    lsSet(LEADS_KEY, r.list);
-    this.reset(); msg.textContent = LD.thanks || T("faceread.lead.saved", "บันทึกแล้ว"); msg.className = "fr-lead-msg ok";
-    renderLeadCount();
-  });
-  function renderLeadCount() { var n = lsGet(LEADS_KEY, []).length; $("#frLeadCount").textContent = T("faceread.lead.count", "ข้อมูลลูกค้าในเครื่องนี้: {n} รายการ", { n: n }); $("#frLeadsCsv").disabled = !n; }
-  $("#frSetReco").checked = !!prefs.reco;
-  $("#frSetLeads").checked = !!prefs.leads;
+  /* ---------- ของแนะนำตามธาตุ + ฟอร์มรับข้อมูล: faceread-leads.js (S2 split, loaded by deps()); the two switches stay here ---------- */
+  var EX = null, exCall = function (k) { return function (a) { if (EX) EX[k](a); }; }, renderReco = exCall("renderReco"), renderLeadTexts = exCall("renderLeadTexts"), renderLeadForm = exCall("renderLeadForm"), renderLeadCount = exCall("renderLeadCount");
+  $("#frSetReco").checked = !!prefs.reco; $("#frSetLeads").checked = !!prefs.leads;
   $("#frSetReco").addEventListener("change", function () { prefs.reco = this.checked; lsSet(PREF_KEY, prefs); if (current) renderReco(current.R); });
   $("#frSetLeads").addEventListener("change", function () { prefs.leads = this.checked; lsSet(PREF_KEY, prefs); renderLeadForm(); });
-  $("#frLeadsCsv").addEventListener("click", function () {
-    var csv = FR.leadsToCsv(lsGet(LEADS_KEY, []));
-    if (isZh()) { var nl = csv.indexOf("\r\n"), head = T("faceread.csv.head", "").split(","); // หัวตารางภาษาจีน (ข้อมูลแต่ละแถวไม่เปลี่ยน)
-      if (head.length === 5) csv = "\ufeff" + head.map(function (h) { return '"' + h + '"'; }).join(",") + (nl >= 0 ? csv.slice(nl) : ""); }
-    var blob = new Blob([csv], { type: "text/csv;charset=utf-8" }), u = URL.createObjectURL(blob);
-    var a = document.createElement("a"); a.href = u; a.download = "lensiq-faceread-leads.csv"; document.body.append(a); a.click(); a.remove();
-    setTimeout(function () { URL.revokeObjectURL(u); }, 1000);
-  });
-  $("#frLeadsClear").addEventListener("click", function () { if (confirm(T("faceread.lead.clearQ", "ลบข้อมูลลูกค้าทั้งหมดในเครื่องนี้?"))) { try { localStorage.removeItem(LEADS_KEY); } catch (e) { /* ไม่เป็นไร */ } renderLeadCount(); } });
-  renderLeadCount();
 
   /* ---------- การ์ดแชร์ 1080×1350 ---------- */
   function wrapTh(c, text, maxW) {
@@ -1707,6 +1707,7 @@ if (typeof window !== "undefined" && typeof document !== "undefined" && document
   /* ---------- สถิติบูธ (ไม่ระบุตัวตน) ---------- */
   function renderStats() {
     var st = lsGet(STATS_KEY, null), box = $("#frStats");
+    if (!KB && st && st.total) return; // drawn again by onDeps() once the tables are here
     if (!st || !st.total) { box.innerHTML = '<p class="muted">' + esc(T("faceread.stats.empty", "ยังไม่มีการอ่านในเครื่องนี้")) + "</p>"; return; }
     var today = (function () { var d = new Date(); return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"); })();
     box.innerHTML = '<p class="stat-n">' + T("faceread.stats.total", "<b>{n}</b> ครั้ง <small>(วันนี้ {d})</small>", { n: st.total, d: st.days[today] || 0 }) + "</p>" +
@@ -1752,7 +1753,7 @@ if (typeof window !== "undefined" && typeof document !== "undefined" && document
 
   // แหล่งอ้างอิงและข้อความจาก KB
   function renderStatic() {
-    $("#frElNote").textContent = KB.elementsNote;
+    $("#frElNote").textContent = KB ? KB.elementsNote : "";
     $("#frOvlCap").textContent = OVL_CAP(ovlMode);
   }
   renderStatic();
@@ -1778,4 +1779,5 @@ if (typeof window !== "undefined" && typeof document !== "undefined" && document
   if (FAKE) loadModels().catch(function () {});
   else engine("", "ok"); // owner order 2026-11-15 item 1: no idle technical status; the status line speaks only while loading or on a failure
   window.__fr = { get current() { return current; }, makeCard: makeCard, reset: reset, narrate: narrate, keySentences: keySentences }; // ใช้ทดสอบ
+  deps().catch(function () { /* loadModels() tries again and shows the plain failure line */ });
 })();
