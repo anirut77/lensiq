@@ -155,8 +155,7 @@
   // ---------------------------------------------------------------- image helpers
   function toGray(rgba, w, h) {
     const g = new Uint8Array(w * h);
-    // half luma, half the darkest channel: blue / coloured ballpoint reads as dark as it looks on paper (entry 89), neutral
-    // pencil and black ink are unchanged
+    // half luma + half darkest channel: blue ballpoint reads as dark as it looks (entry 89)
     for (let i = 0, j = 0; i < g.length; i++, j += 4) {
       const r = rgba[j], gg = rgba[j + 1], b = rgba[j + 2], mn = r < gg ? (r < b ? r : b) : (gg < b ? gg : b);
       g[i] = (((r * 77 + gg * 150 + b * 29) >> 8) + mn) >> 1;
@@ -367,10 +366,7 @@
     const o = opts || {}, minGap = o.minGap == null ? 0.12 : o.minGap;
     const fm = o.pts ? { ok: true, pts: o.pts, alts: [o.pts] } : findMarkers(gray, w, h);
     if (!fm.ok) return { ok: false, why: fm.why || "markers" };
-    // never silent: a quad is used only when the orientation bar AND the format code (parity) check out; a sheet whose code
-    // cannot be read is refused ("code"), never graded on a guessed geometry
-    // (a 9-bit code with one parity bit passes by chance on half of the wrong quads: a quad whose code MATCHES the selected
-    // exam's format wins over one that merely has valid parity)
+    // never silent: a quad needs the bar AND a valid format code (else refused "code"); a code MATCHING the exam wins
     let best = null, firstOriented = null;
     for (const pts of fm.alts || [fm.pts]) {
       const loc = locate(gray, w, h, L, pts);
@@ -400,8 +396,7 @@
     dark.forEach(row => {
       const m = [];
       row.forEach((d, k) => { if (d >= thr) m.push(k); });
-      // a row read as blank that still holds a bubble clearly darker than the sheet's empty level is a faint mark: flagged,
-      // never listed as a quiet blank (omr-baseline "light": 8 faint marks were listed blank with no flag)
+      // a "blank" row with a bubble clearly darker than the empty level is a faint mark: flagged, not a quiet blank
       const near = row.some(isNear) || (m.length === 0 && row.some(d => d >= lo + FAINT_ROW));
       marks.push(m);
       const f = m.length > 1 ? "multi" : near ? "unsure" : m.length === 0 ? "blank" : "";
@@ -419,8 +414,7 @@
   }
 
   // ---------------------------------------------------------------- X-sheet boxes (lensiq-omr-box.js)
-  // The X-sheet reader is loaded only when a teacher uses an X-sheet (omr.js loadX(): the bubble-sheet page does not carry
-  // it). Node (tests, tools) requires it at once, so LQOMR.BOX / boxFeatures / boxKind / boxRow / PPM_MIN exist as before.
+  // browser: loaded on demand (omr.js loadX()); Node: required at once (LQOMR.BOX / boxRow / ... as before)
   const NODE = typeof module === "object" && !!module.exports;
   let BX = null;
   const boxReady = () => !!BX || NODE || !!root.LQOMRBOX;
