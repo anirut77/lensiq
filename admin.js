@@ -45,17 +45,19 @@
   var baht = function (/** @type {number|null} */ s) { return s == null ? "—" : (s / 100).toLocaleString("th-TH", { minimumFractionDigits: 2, maximumFractionDigits: 2 }); };
   var when = function (/** @type {number|null} */ t) { return t ? new Date(t * 1000).toLocaleString("th-TH") : "—"; };
 
+  var meWait = /** @type {Promise<void>|null} */ (null); // GET /me in flight: it rotates the CSRF token, so writes wait (else 403)
   /** @param {string} path @param {{method?: string, body?: any, raw?: boolean, noReauth?: boolean}} [o] */
   function call(path, o) {
     var opt = o || {};
     if (!API || !API.enabled()) return Promise.reject(new Error("API not configured"));
+    if (meWait && path !== "/me" && opt.method && opt.method !== "GET") { var go = function () { return call(path, o); }; return meWait.then(go, go); }
     /** @type {Record<string, string>} */
     var headers = {};
     if (opt.body !== undefined) headers["Content-Type"] = "application/json";
     if (state.mode === "bearer" && state.token) headers.Authorization = "Bearer " + state.token;
     if (state.mode === "cookie" && state.csrf && opt.method && opt.method !== "GET") headers["X-CSRF-Token"] = state.csrf;
     if (path === "/login" && device.get()) headers["X-LQ-Device"] = device.get();
-    return fetch(API.url("/admin/api" + path), {
+    var p = fetch(API.url("/admin/api" + path), {
       method: opt.method || "GET", headers: headers, credentials: state.mode === "cookie" ? "include" : "omit",
       body: opt.body !== undefined ? JSON.stringify(opt.body) : undefined, cache: "no-store", referrerPolicy: "no-referrer"
     }).then(function (r) {
@@ -85,6 +87,9 @@
         return j;
       });
     });
+    if (path === "/me" && state.mode === "cookie") var w = meWait = p.then(function (/** @type {any} */ j) { if (j && j.csrf) state.csrf = j.csrf; },
+      function () { /* the caller handles it */ }).then(function () { if (meWait === w) meWait = null; });
+    return p;
   }
 
   /** Password (+ TOTP when on) dialog for re-auth; resolves null when cancelled. Built in JS (no inline handlers). */
