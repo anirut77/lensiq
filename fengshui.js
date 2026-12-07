@@ -374,7 +374,7 @@ if (typeof window !== "undefined" && typeof document !== "undefined" && document
   var isZh = function () { return !!(window.LQI18N && LQI18N.lang === "zh"); };
   var isEn = function () { return !!(window.LQI18N && LQI18N.lang === "en"); };
   var dirTh = function (d) { return T("fengshui.dir." + d, KB.dirs[d].th); };
-  var zoneTh = function (d) { return isZh() ? T("fengshui.zone." + d, KB.dirs[d].th) : KB.dirs[d].th; };
+  var zoneTh = function (d) { return isZh() || isEn() ? T("fengshui.zone." + d, KB.dirs[d].th) : KB.dirs[d].th; }; // every non-Thai language (L3, T1 re-score 2026-12-07)
   var abbrL = function (d) { return T("fengshui.abbr." + d, KB.dirs[d].abbr); };
   var monL = function (m) { return T("fengshui.mon." + m, TH_MONTHS[m - 1]); };
   var s8L = function (s, f) { return T("fengshui.s8." + s + "." + f, KB.stars8[s][f]); };
@@ -698,7 +698,7 @@ if (typeof window !== "undefined" && typeof document !== "undefined" && document
   }
   function renderAdvice(secs, chart) {
     var r = adviceList(secs, chart), k = activeKua();
-    var zh = isZh();
+    var zh = isZh() || isEn(); // translated zone cards for every non-Thai language: EN fell into the Thai branch (L3, T1 re-score 2026-12-07)
     $("#fsAdvice").innerHTML = '<h3 class="fs-sub">' + esc(r.marked ? T("fengshui.adv.marked", "ลำดับสิ่งที่ควรดูแลในห้องที่ทำเครื่องหมาย") : T("fengshui.adv.all", "ภาพรวมทุกโซน (แตะช่องเพื่อทำเครื่องหมายห้อง)")) + "</h3><ol class=\"fs-adv\">" + r.list.map(function (a) {
       var S = a.starInfo, E = KB.elements[a.cureElement];
       var per = a.personal ? KB.stars8[a.personal] : null;
