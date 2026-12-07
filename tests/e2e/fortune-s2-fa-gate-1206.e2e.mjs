@@ -21,6 +21,9 @@
 //   G4 iching.html#daily: the daily tab's reading is not drawn while fortune-ai.js is held (2 s); after release it is drawn by FortuneAI
 //      (>= 1 section in #icDaily).
 //   G5 numbers and dream (they pass 8 s with the preloads alone) keep fortune-ai.js parser-run: FortuneAI is there at DOMContentLoaded.
+// RE-LOCK 2 (2026-12-07, field relock2/, after the first run on 8c467540): open() put "?lang=th" AFTER the #fragment
+// ("iching.html#daily?lang=th"), so G4's page never saw the address "#daily" and could not pass on any product. The query now
+// goes before the fragment. No check, wait or threshold changed.
 import { assert } from "./cdp.mjs";
 import { FLOWS, PHRASE } from "./crisis-escape-guard-kit.mjs";
 
@@ -47,7 +50,8 @@ async function open(browser, base, url, { fail = false } = {}) {
   });
   await page.send("Fetch.enable", { patterns: [{ urlPattern: "*fortune-ai.js*", requestStage: "Request" }] });
   await page.send("Emulation.setDeviceMetricsOverride", { width: 375, height: 812, deviceScaleFactor: 2, mobile: true });
-  page.send("Page.navigate", { url: `${base}/${url}${url.includes("?") ? "&" : "?"}lang=th` }).catch(() => {});
+  const [path, hash = ""] = url.split("#"); // relock2: the query goes before the #fragment
+  page.send("Page.navigate", { url: `${base}/${path}${path.includes("?") ? "&" : "?"}lang=th${hash ? "#" + hash : ""}` }).catch(() => {});
   page.release = async () => { for (const id of held.splice(0)) await page.send("Fetch.continueRequest", { requestId: id }).catch(() => {}); };
   page.held = held;
   const close = page.close;
