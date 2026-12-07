@@ -61,7 +61,7 @@
 <link rel="preload" as="script" href="lensiq-pet-kb.js?v=4">
 <link rel="preload" as="script" href="lensiq-pet.js?v=6">
 <link rel="preload" as="script" href="lensiq-pet-card.js?v=4">
-<link rel="preload" as="script" href="petread.js?v=9">
+<link rel="preload" as="script" href="petread.js?v=10">
 
 <style id="lqFtopCss">.lq-helpnav{grid-area:help;display:flex;justify-self:end;width:auto;margin:0;padding:0;border:0;background:none}
 .lq-helpnav a.lq-call-btn[href]{gap:4px;padding:0 6px;border-radius:8px;background:none;color:#0b5d8f;font-size:.88rem}
@@ -109,8 +109,8 @@ background:none;color:#4b36c9;font:inherit;text-decoration:underline}:is(.ft-her
       <label class="btn primary pet-file"><input type="file" id="petFile" accept="image/*"
         data-i18n-attr="aria-label:pet.fileAria" aria-label="เลือกรูปน้อง"><span data-i18n="pet.file">เลือกรูป</span></label>
       <button class="btn ghost" id="petCamOn" type="button" data-i18n="pet.camOn">เปิดกล้อง</button>
-      <button class="btn ghost" id="petSnap" type="button" disabled data-i18n="pet.snap">ถ่ายรูป</button>
-      <button class="btn ghost" id="petCamOff" type="button" disabled data-i18n="pet.camOff">ปิดกล้อง</button>
+      <button class="btn ghost" id="petSnap" type="button" disabled hidden data-i18n="pet.snap">ถ่ายรูป</button>
+      <button class="btn ghost" id="petCamOff" type="button" disabled hidden data-i18n="pet.camOff">ปิดกล้อง</button>
     </div>
     <p class="fk-small" data-i18n="pet.photoHint">เลือกรูปที่เห็นหน้าน้องชัด ๆ ระบบในเครื่องจะช่วยดูว่าเป็นหมาหรือแมวและสีขน คุณตรวจและแก้เองได้ทุกข้อ</p>
     <p class="pet-honest" id="petHonest" data-i18n="pet.honest">คำอ่านนี้ดัดแปลงจากความเชื่อเรื่องการดูลักษณะ ไม่ใช่ตำราดั้งเดิม</p>
@@ -217,7 +217,7 @@ background:none;color:#4b36c9;font:inherit;text-decoration:underline}:is(.ft-her
 <script src="lensiq-pet-kb.js?v=4"></script>
 <script src="lensiq-pet.js?v=6"></script>
 <script src="lensiq-pet-card.js?v=4"></script>
-<script src="petread.js?v=9"></script>
+<script src="petread.js?v=10"></script>
 <script type="text/lq-lazy" src="fortune-ai.js?v=49"></script>
 </body>
 </html>
