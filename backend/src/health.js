@@ -14,7 +14,7 @@ export const MIGRATIONS = [
   "0009_round12_backend.sql", "0010_ai_gateway.sql", "0011_admin_recovery.sql", "0012_ai_keys.sql", "0013_recovery_slow_hash.sql",
   "0014_leads_viewed.sql",
   "0015_merit.sql", "0016_merit_review.sql", "0017_tryon.sql", "0018_accounts.sql",
-  "0019_merit_batches.sql", "0020_lead_notify.sql", "0021_seller.sql"
+  "0019_merit_batches.sql", "0020_lead_notify.sql", "0021_seller.sql", "0022_gate_camera.sql"
 ];
 /** Columns / tables added by migrations 0008 and later, with the migration that adds each (schema probe): a failing
  *  probe names exactly the migration that is missing. */
@@ -56,7 +56,8 @@ const PROBES = [
   ["0021_seller.sql", "SELECT number, seller_json FROM seller_docs LIMIT 0"],
   ["0021_seller.sql", "SELECT doc_type, last FROM seller_doc_seq LIMIT 0"],
   ["0021_seller.sql", "SELECT hash, mime, data FROM seller_logos LIMIT 0"],
-  ["0021_seller.sql", "SELECT lines_frozen_json, logo_hash FROM seller_docs LIMIT 0"]
+  ["0021_seller.sql", "SELECT lines_frozen_json, logo_hash FROM seller_docs LIMIT 0"],
+  ["0022_gate_camera.sql", "SELECT site, plate, crop, received_at FROM gate_camera_events LIMIT 0"]
 ];
 
 /** @param {Env} env */

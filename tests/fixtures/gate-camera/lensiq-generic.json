@@ -1,0 +1,12 @@
+{
+  "id": "edge-1:0001",
+  "cameraId": "edge-1",
+  "laneId": "in-1",
+  "at": 1765000000000,
+  "plate": "1กข 1234",
+  "region": "กรุงเทพมหานคร",
+  "direction": "in",
+  "conf": 0.9,
+  "state": "new",
+  "crop": false
+}
