@@ -78,6 +78,10 @@ jobs:
           node-version: 22
       - name: assemble _site from the allowlist (fails on server.py / tests / tools / docs / package.json / *.py)
         run: node tools/build-site.mjs
+      # dev-only "updated" dots (owner inbox 91/92): their manifest next to the site, from this checkout's history (fetch-depth 0
+      # above). Only dev-updates/ pages read it, and only on a device that turned dev mode on; customer pages never load it.
+      - name: dev dots manifest (_site/dev-updates/updates.json)
+        run: node tools/dev-updates.mjs --out _site/dev-updates/updates.json
       - name: legal guard (no raw [placeholders]; refuses to deploy with billing on and seller details missing)
         run: node tools/check-legal.mjs --dir _site
       - id: chrome
