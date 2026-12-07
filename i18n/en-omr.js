@@ -88,6 +88,7 @@
   "om.sheet.exCancel": "cancelled",
   "om.sheet.footerX": "LENSIQ · {n} questions · {c} choices · exam code {k} · do not write over the black squares",
   "om.why.code": "Cannot read the sheet code (row of small squares at the bottom). Take the photo again, straight and showing the whole sheet; an uncertain photo is not graded.",
+  "om.why.dark": "The photo is too dark or grainy to see light pencil marks. Add light and take it again.",
   "om.why.small": "The sheet is too small or too tilted in the photo to see light pencil marks. Move closer and hold the phone straighter.",
   "om.why.examCode": "This sheet belongs to exam code {k}, not the selected exam ({ek}). Choose the matching exam first.",
   "om.flagX.multi": "Several boxes marked",
