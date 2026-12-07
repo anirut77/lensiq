@@ -80,6 +80,7 @@
   "om.new.cancelBlack": "Black out the old box = cancelled",
   "om.new.cancelNone": "No cancelling (every mark counts as an answer)",
   "om.why.loadingX": "Preparing the X-sheet reader. Wait a moment, then take the photo again.",
+  "om.key.unsure": "Not used as the key yet: question {q} is faint or unclear. Mark it clearly and scan again, or type that answer in the key box.",
   "om.why.code": "Cannot read the sheet code (row of small squares at the bottom). Take the photo again, straight and showing the whole sheet; an uncertain photo is not graded.",
   "om.sheet.name": "Name",
   "om.sheet.cls": "Class / room / no.",

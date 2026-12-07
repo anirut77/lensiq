@@ -113,7 +113,7 @@
     // cK = share darker than BOX.solid over the whole box, edges = how many of the 4 edge-middle patches are dark (an X or a
     // tick leaves them light; a blacked-out box does not). Ring outside the box (up to ringMax mm): 12 sectors; a circle
     // drawn round the box inks sectors on at least 3 of its 4 sides (a neighbour's circle reaches one side only).
-    const BOX = { relInk: 1.05, relAmb: 0.95, lineMin: 0.03, lineK: 1.6, narrowMax: 99, shadeEdge: 0.1, fitKeep: 0.75, brightClamp: 0, grainMax: 0.048, absFaint: 0.09, mark: 0.04, solid: 0.3, cancel: 0.8, ringInk: 0.28, ringFaint: 0.13, ring: 8, ringAmb: 5, noisyGrain: 0.04, noisyRL: 0.175, noisyLine: 0.25 };
+    const BOX = { relInk: 1.05, relAmb: 0.95, lineMin: 0.03, lineK: 1.6, narrowMax: 99, shadeEdge: 0.1, fitKeep: 0.75, brightClamp: 0, grainMax: 0.048, absFaint: 0.09, mark: 0.04, solid: 0.3, cancel: 0.8, ringInk: 0.28, ringFaint: 0.13, ring: 8, ringAmb: 5, noisyGrain: 0.04, noisyLine: 0.25, weakRel: 1.5, lightRL: 2 / 3 };
     const PPM_MIN = 3.2;
     function boxFeatures(gray, w, h, H, b, ringMax) {
       const s = b.s, at = (u, v) => { const [x, y] = apply(H, b.x + u, b.y + v); return sample(gray, w, h, x, y); };
@@ -298,22 +298,26 @@
         return Math.max(BOX.lineMin, BOX.lineK * med(near));
       };
       // never silent on a grainy photo (grain >= noisyGrain, just under the "dark" refusal): the paper noise lifts the
-      // faint-stroke threshold, so a light pencil stroke can sit under it. A box with a stroke-like run above noisyRL of
-      // the printed border is "too light" (teacher check) instead of empty, and a stroke counted as a mark whose lines are
-      // weaker than any pen / dark pencil X or tick (line < noisyLine, not a circle, not filled) is "unclear".
+      // faint-stroke threshold, so a light pencil stroke can sit under it. No cut-off is fitted for this: on such a photo
+      // a row read as blank whose strongest box shows any stroke run at all (line >= lineMin, the reader's own floor) is
+      // "too light" (teacher check), never a confident blank; and a stroke counted as a mark whose lines are weaker than
+      // any pen / dark pencil X or tick (line < noisyLine, not a circle, not filled) is "unclear".
       const noisy = grain >= BOX.noisyGrain;
       const kindOf = (f, t) => {
         const k = boxKind(f, t);
+        // any photo: a mark only just past the ink yardstick (rel < weakRel) whose strokes are under two thirds as dark
+        // as the printed border (relLine < lightRL) is a light pencil stroke, not a pen / dark pencil answer: "too light"
+        if (k === "M" && f.rel < BOX.weakRel && f.relLine < BOX.lightRL && f.cK < BOX.solid && !(f.ring >= BOX.ring && f.dirs >= 3)) return "L";
         if (!noisy) return k;
-        if (k === "E" && f.relLine >= BOX.noisyRL) return "L";
         if (k === "M" && f.line < BOX.noisyLine && f.cK < BOX.solid && !(f.ring >= BOX.ring && f.dirs >= 3)) return "A";
         return k;
       };
       const kinds = fq.map((row, q) => { const t = faintAt(q); return row.map(f => kindOf(f, t)); });
       const marks = [], flags = [], reasons = [];
       let unsure = 0;
-      for (const row of kinds) {
-        const r = boxRow(row, cancel);
+      for (let q = 0; q < kinds.length; q++) {
+        const r = boxRow(kinds[q], cancel);
+        if (noisy && r.flag === "blank" && Math.max(...fq[q].map(f => f.line)) >= BOX.lineMin) { r.flag = "unsure"; r.reason = "light"; }
         marks.push(r.m); flags.push(r.flag); reasons.push(r.reason);
         if (r.flag === "unsure") unsure++;
       }
@@ -328,7 +332,7 @@
       });
       const quality = { contrast: +(loc.white - loc.black).toFixed(1), gap: 0, orient: +loc.score.toFixed(3), unsure, grain: +grain.toFixed(3), ppm: +ppm.toFixed(2) };
       return { ok: true, H, rot: loc.rot, pts, code: loc.code, kind: "box", cancel, dark: fq.map(r => r.map(f => +f.cK.toFixed(3))), kinds, marks,
-        flags, reasons, id, idFlags, thr: BOX.peakInk, quality };
+        flags, reasons, id, idFlags, thr: BOX.relInk, quality };
     }
     return { BOX, PPM_MIN, boxFeatures, boxKind, boxRow, readBoxes, boxLayout, boxSvg };
   }
