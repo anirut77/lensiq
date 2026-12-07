@@ -7,3 +7,8 @@
 78cfb56beb66f645ff806cf283dfee9a6a02df1ab185fb013f477fc278496d09  relock1/petread-s2-load.test.js
 8fa951adfe4b1daa4e1b66b3ced9ad6c85adb241580e7136ce9c17bd4d33106f  relock1/NOTE.txt
 78cfb56beb66f645ff806cf283dfee9a6a02df1ab185fb013f477fc278496d09  tests/unit/petread-s2-load.test.js  # repo file (same commit as lock 2026-12-07T15:10:19Z; field: ~/LENSIQ-field/evals/petread-s2-1207/relock1/petread-s2-load.test.js)
+# locked 2026-12-07T22:34:52Z (tools/eval-guard.mjs lock, 2 files)
+ad2b87d991e313deec0b4703857de83846abe137d4ec9180174fd8ca52f65025  relock3/petread-s2-load.test.js
+220ed5e4dab7fcc7bc5d89a1386fb22d8d8609acdcd2785d0d916b4abea326f9  relock3/NOTE.txt
+ad2b87d991e313deec0b4703857de83846abe137d4ec9180174fd8ca52f65025  tests/unit/petread-s2-load.test.js  # repo file (same commit as lock 2026-12-07T22:34:52Z; field: ~/LENSIQ-field/evals/petread-s2-1207/relock3/petread-s2-load.test.js)
+# field only relock3/NOTE.txt (lock 2026-12-07T22:34:52Z: no repo file uses it)

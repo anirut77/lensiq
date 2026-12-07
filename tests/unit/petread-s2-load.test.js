@@ -27,6 +27,12 @@
 //      window.FortuneAI is missing, read() calls deps() and returns BEFORE the crisis check, the compose step or any rendering, then
 //      runs again; a failed load ends in the plain message, never in a reading without FortuneAI;
 //   5. that message (key pet.err.load) is plain words in TH / EN / ZH, never a file name, the same wording as palm.eng.loadErr.
+// RE-LOCK (field petread-s2-1207/relock2/, team T2 2026-12-07, from main 25a45bb9; relock1/ of the same phase is branch
+// health-1207's stricter guard 1, not on main yet: the integration keeps both changes, written and locked BEFORE the product change; PARKED-FOR-OWNER 30,
+// T1 re-score handoff item 8): guard 4 fixed the order wait -> crisisFirst(), so a Read with crisis words set no crisis flag while
+// fortune-ai.js was still on its way (or after it failed). The crisis net (LQFortuneCrisis, fortune-crisis.js) is parser-run and
+// needs no fortune-ai.js, so guard 4 now asks for crisisFirst() BEFORE the wait (as palm does); P.compose( and renderSections stay
+// after it, so nothing renders without FortuneAI. Behaviour: tests/e2e/pet-crisis-first-1207.e2e.mjs. Guards 1-3 and 5 unchanged.
 const test = require("node:test");
 const assert = require("node:assert/strict");
 const fs = require("node:fs");
@@ -96,7 +102,7 @@ test("petread.html: 3. parser-run order from main ade16a4f (crisis net before th
   for (const t of tags.filter(x => x.type)) assert.equal(base(t.src), "fortune-ai.js", "no other typed script tag: " + t.src);
 });
 
-test("petread.js: 4. loads fortune-ai.js itself after DOMContentLoaded; read() waits for it and never renders without it", () => {
+test("petread.js: 4. loads fortune-ai.js itself after DOMContentLoaded; read() runs the crisis check first, then waits for it and never renders without it", () => {
   const c = code(read("petread.js"));
   assert.match(c, /text\/lq-lazy/, "petread.js reads the text/lq-lazy tag");
   assert.match(c, /function deps\(/, "deps()");
@@ -108,7 +114,10 @@ test("petread.js: 4. loads fortune-ai.js itself after DOMContentLoaded; read() w
   const body = r.slice(0, r.indexOf("\n  }\n"));
   const wait = body.search(/if \(!W\.FortuneAI\) \{[^}]*deps\(\)\.then\(\(\) => read\(quiet\), loadErr\);\s*return;/);
   assert.ok(wait >= 0, "read() waits for deps() when FortuneAI is missing, then reads again; a failure ends in loadErr");
-  for (const step of ["crisisFirst()", "P.compose(", "renderSections"]) {
+  // relock 2: the crisis check runs first, before the wait (the net needs no fortune-ai.js); nothing is composed or drawn before it
+  const cf = body.indexOf("crisisFirst()");
+  assert.ok(cf >= 0 && cf < wait, "crisisFirst() runs before the FortuneAI wait");
+  for (const step of ["P.compose(", "renderSections"]) {
     const at = body.indexOf(step);
     assert.ok(at > wait, step + " only after the FortuneAI wait");
   }
