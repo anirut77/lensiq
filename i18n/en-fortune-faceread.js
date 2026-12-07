@@ -58,6 +58,7 @@
     /* ---------- status / engine ---------- */
     "faceread.eng.prep": "One moment...",
     "faceread.eng.loading": "Getting ready to read your face, one moment...",
+    "faceread.frStartCamPrep": "Start camera · preparing…",
     "faceread.eng.idle": "Ready — open the camera or choose a photo",
     "faceread.eng.fake": "Ready (mock detector for testing)",
     "faceread.eng.ready": "Ready",
