@@ -232,9 +232,9 @@
       owner: $("#petOwnerBirth").value ? { birth: $("#petOwnerBirth").value } : null, humanSeen: !!st.humanSeen };
   }
   function read(quiet) {
+    crisisFirst(); // the net before any format check, and before the wait below: it needs no fortune-ai.js (PARKED 30)
     if (!W.FortuneAI) { deps().then(() => read(quiet), loadErr); return; } // S2: fortune-ai.js arrives after DOMContentLoaded
     const FA = window.FortuneAI, box = $("#petReading");
-    crisisFirst(); // the net before any format check
     if (!checked("petSpecies")) { $("#petMsg").textContent = T("pet.err.species", "เลือกก่อนว่าน้องเป็นแมวหรือหมา"); return; }
     $("#petMsg").textContent = "";
     const gentle = calm(), inp = input();
