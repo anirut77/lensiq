@@ -19,6 +19,9 @@
 // not preloaded (check 1 already fails a preload without a parser-run script). Added check 4: the gated tag comes after
 // fortune-read.js and fortune-crisis.js and before the page's own code (the old place); numbers and dream keep it parser-run.
 // Checks 1-3 are otherwise unchanged; the crisis net's place and every other parser-run tag keep the order of ade16a4f.
+// RE-LOCK 3 (2026-12-07, team T2, before the product change; field copy relock3/): dream missed 8 s on main 25a45bb9 (8,305 and
+// 8,405 ms first usable control, tools/fortune-s2.mjs, T1 re-score). dream.html joins GATED: fortune-ai.js leaves dream's parser-run
+// order (ORDER) and is the same gated lazy tag (check 4). numbers keeps it parser-run. No other page, check or order changed.
 const test = require("node:test");
 const assert = require("node:assert/strict");
 const fs = require("node:fs");
@@ -41,7 +44,7 @@ const ORDER = {
   "lek7.html": [...H, "i18n/zh-fortune.js", "i18n/zh-fortune-lifecal.js", "lensiq-config.js", "fortune-period.js", "lensiq-thai-canon.js", "fortune-read.js",
     ...CR, ...LIFE],
   "dream.html": [...H, "i18n/zh-fortune.js", "i18n/zh-fortune-dream.js", "lensiq-config.js", "fortune-period.js", "lensiq-thai-canon.js", "fortune-read.js",
-    ...CR, "fortune-straight.js", "fortune-ai.js", "fortune-kit.js", "dream-kb.js", "dream.js"],
+    ...CR, "fortune-straight.js", "fortune-kit.js", "dream-kb.js", "dream.js"],
   "report.html": [...H, "i18n/zh-report.js", ...LC, "fortune-straight.js", "fortune-kit.js", "horoscope.js", "lifecal.js", "lifecal-kb.js",
     "zodiac-kb.js", "zodiac.js", "report.js"],
   "iching.html": [...H, "i18n/zh-fortune.js", "i18n/zh-fortune-iching.js", "i18n/zh-kb-iching.js", "lensiq-config.js", "fortune-period.js",
@@ -66,7 +69,8 @@ const LAZY0 = {
   "tarot.html": ["i18n/zh-kb-tarot.js", "i18n/zh-kb-siamsee.js", "tarot-depth.js"],
 };
 /** relock1: the 11 pages whose fortune-ai.js is a gated lazy tag */
-const GATED = ["horoscope", "tarot", "iching", "fengshui", "zodiac", "astro", "bazi", "taksa", "lek7", "lifegraph", "report"].map(p => p + ".html");
+/** relock3: + dream */
+const GATED = ["horoscope", "tarot", "iching", "fengshui", "zodiac", "astro", "bazi", "taksa", "lek7", "lifegraph", "report", "dream"].map(p => p + ".html");
 const LAZY = Object.fromEntries(Object.keys(ORDER).map(p => [p, [...(LAZY0[p] || []), ...(GATED.includes(p) ? ["fortune-ai.js"] : [])]]));
 
 for (const page of Object.keys(ORDER)) {
@@ -111,7 +115,7 @@ for (const page of Object.keys(ORDER)) {
     assert.ok(hi >= 0 && ci === hi + 1, "helpline then crisis net");
   });
 
-  test(page + ": 4. fortune-ai.js: gated lazy tag (data-lq-fa-gate) after fortune-read.js and fortune-crisis.js, before the page code; parser-run on numbers / dream", () => {
+  test(page + ": 4. fortune-ai.js: gated lazy tag (data-lq-fa-gate) after fortune-read.js and fortune-crisis.js, before the page code; parser-run on numbers", () => {
     const fa = all.filter(t => base(t.src) === "fortune-ai.js");
     assert.equal(fa.length, 1, "one fortune-ai.js tag");
     const at = all.indexOf(fa[0]), idx = f => all.findIndex(t => base(t.src) === f);
