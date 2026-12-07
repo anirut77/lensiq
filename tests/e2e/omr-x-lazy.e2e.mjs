@@ -1,7 +1,7 @@
 // tests/e2e/omr-x-lazy.e2e.mjs — omr.html X-sheet (plain paper, square boxes) loads its reader (lensiq-omr-box.js), wording
 // (omr-x.js) and dictionaries (i18n/*-omr-x.js) only when the teacher picks an X-sheet: a bubble-sheet visit never
 // requests them (S1 budget of omr.html). Then, in the real page: the X-sheet exam is created, its printed A4 preview has
-// the boxes, a "photo" of the page's own sheet with pen X marks is read right (one row left empty = flagged blank), a
+// the boxes, a "photo" of the page's own sheet with pen X marks is read right (one row left empty = sent to the teacher), a
 // reload with the X-sheet exam selected loads the files again on demand, and no console error appears.
 import { assert } from "./cdp.mjs";
 import { noErrors } from "./zones-lib.mjs";
@@ -61,7 +61,7 @@ export default async function (ctx) {
         return { s: s && s.id ? { marks: s.marks, flags: s.flags } : s, status: document.getElementById("scanStatus").textContent }; }, ans);
       assert(r.s && r.s.marks, "X sheet read: " + JSON.stringify(r));
       for (let q = 0; q < 20; q++) {
-        if (q === 6) { assert(!r.s.marks[q].length && r.s.flags[q] === "blank", "q7 blank " + JSON.stringify([r.s.marks[q], r.s.flags[q]])); continue; }
+        if (q === 6) { assert(!r.s.marks[q].length && r.s.flags[q] === "unsure", "q7 blank goes to the teacher " + JSON.stringify([r.s.marks[q], r.s.flags[q]])); continue; }
         assert(r.s.marks[q].length === 1 && r.s.marks[q][0] === ans[q] && !r.s.flags[q], `q${q + 1} ${JSON.stringify([r.s.marks[q], r.s.flags[q]])}`);
       }
     });

@@ -16,5 +16,5 @@
   "om.flagX.light": "标记太浅",
   "om.flagX.unclear": "标记不清楚",
   "om.flagX.cancelOnly": "只有一个涂黑的方框（作废还是作答？）",
-  "om.flagX.blank": "没有标记任何方框"
+  "om.flagX.blank": "未看到标记：请确认本题确实未作答（很浅的痕迹或画到方框边缘外的勾可能看不到）"
 } });
