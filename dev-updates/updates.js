@@ -1,6 +1,6 @@
-/* dev/updates.js — /dev/updates.html, the owner's dev index of the "updated" dots (owner inbox entries 91 + 92, 2026-12-07).
+/* dev-updates/updates.js — /dev-updates/, the owner's dev index of the "updated" dots (owner inbox entries 91 + 92, 2026-12-07).
  * Opening this page turns dev mode on for this device (localStorage lq-dev = "1"; the off button removes it). Lists every page
- * of dev/updates.json (tools/dev-updates.mjs) with its status on THIS device (ใหม่ never opened / อัปเดต an older version was
+ * of dev-updates/updates.json (tools/dev-updates.mjs) with its status on THIS device (ใหม่ never opened / อัปเดต an older version was
  * opened / เปิดแล้ว this version was opened), date, what changed and a link; not-yet-seen first, newest first. "ล้างทั้งหมด"
  * marks every page seen (all dots go); "ยังไม่ได้ทดสอบ" on a row brings that page's dot back. TH / EN / ZH (own strings:
  * this page loads no site script). Node: module.exports (tests/unit/dev-updates.test.js). */
@@ -14,7 +14,7 @@
       off: "ปิดโหมดทดสอบ", offDone: "ปิดโหมดทดสอบแล้วในเครื่องนี้ เปิดหน้านี้อีกครั้งเพื่อเปิดใหม่",
       colStatus: "สถานะ", colPage: "หน้า", colDate: "วันที่", colWhat: "เปลี่ยนอะไร", colAct: "ทำเครื่องหมาย",
       new: "ใหม่", updated: "อัปเดต", seen: "เปิดแล้ว", summary: "ยังไม่ได้เปิด {n} จาก {t} หน้า", noDate: "-",
-      noManifest: "ยังไม่มีไฟล์ dev/updates.json (สร้างตอน build เว็บ; ในเครื่อง: node tools/dev-updates.mjs --out dev/updates.json)",
+      noManifest: "ยังไม่มีไฟล์ dev-updates/updates.json (สร้างตอน build เว็บ; ในเครื่อง: node tools/dev-updates.mjs --out dev-updates/updates.json)",
       noHistory: "ไฟล์นี้สร้างจากสำเนาที่ไม่มีประวัติ commit จึงไม่มีวันที่และคำอธิบาย (สถานะยังใช้ได้)"
     },
     en: {
@@ -24,7 +24,7 @@
       off: "Turn test mode off", offDone: "Test mode is off on this device. Open this page again to turn it on.",
       colStatus: "Status", colPage: "Page", colDate: "Date", colWhat: "What changed", colAct: "Mark",
       new: "New", updated: "Updated", seen: "Opened", summary: "{n} of {t} pages not opened yet", noDate: "-",
-      noManifest: "No dev/updates.json yet (made by the site build; locally: node tools/dev-updates.mjs --out dev/updates.json)",
+      noManifest: "No dev-updates/updates.json yet (made by the site build; locally: node tools/dev-updates.mjs --out dev-updates/updates.json)",
       noHistory: "This file was made from a copy without commit history, so dates and descriptions are empty (status still works)."
     },
     zh: {
@@ -34,7 +34,7 @@
       off: "关闭测试模式", offDone: "本设备已关闭测试模式。再次打开此页即可重新开启。",
       colStatus: "状态", colPage: "页面", colDate: "日期", colWhat: "变更内容", colAct: "标记",
       new: "新", updated: "已更新", seen: "已打开", summary: "{t} 个页面中有 {n} 个尚未打开", noDate: "-",
-      noManifest: "尚无 dev/updates.json（网站构建时生成；本地：node tools/dev-updates.mjs --out dev/updates.json）",
+      noManifest: "尚无 dev-updates/updates.json（网站构建时生成；本地：node tools/dev-updates.mjs --out dev-updates/updates.json）",
       noHistory: "此文件由没有提交历史的副本生成，因此没有日期和说明（状态仍然有效）。"
     }
   };

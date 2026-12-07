@@ -1,11 +1,11 @@
-/* dev/badge.js — dev-only "updated" dots (owner inbox entries 91 + 92, 2026-12-07). Loaded ONLY by nav.js devHook when this
- * device turned dev mode on (?dev=1 once, or opening /dev/updates.html: localStorage lq-dev = "1"); never with ?kiosk / ?booth,
- * never in a customer bundle (tools/build-site.mjs leaves dev/ out). Customer pages load none of this.
- * Reads dev/updates.json (tools/dev-updates.mjs, written at build time) and puts a small round blue dot (9 px, no text,
+/* dev-updates/badge.js — dev-only "updated" dots (owner inbox entries 91 + 92, 2026-12-07). Loaded ONLY by nav.js devHook when this
+ * device turned dev mode on (?dev=1 once, or opening /dev-updates/: localStorage lq-dev = "1"); never with ?kiosk / ?booth,
+ * never in a customer bundle (tools/build-site.mjs leaves dev-updates/ out). Customer pages load none of this.
+ * Reads dev-updates/updates.json (tools/dev-updates.mjs, written at build time) and puts a small round blue dot (9 px, no text,
  * absolutely positioned: nothing on the page moves) at the top-right corner of each hub / menu card whose page, or one of whose
  * pages, this device has not opened in its current version, and next to the page title on the first visit of a new version.
  * Opening a page records its version as seen (localStorage lq-dev-seen, this device and browser only); a newer version brings
- * the dot back. Date + what changed: the dot's hover title, and /dev/updates.html. Hidden in print and from screen readers.
+ * the dot back. Date + what changed: the dot's hover title, and /dev-updates/. Hidden in print and from screen readers.
  * Node: module.exports (pure helpers, tests/unit/dev-updates.test.js). */
 (function (root) {
   "use strict";

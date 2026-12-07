@@ -58,7 +58,7 @@ jobs:
           # the exact commit CI tested (workflow_run), not whatever main points at now
           ref: ${{ github.event.workflow_run.head_sha || github.sha }}
           # full commit history WITHOUT old file contents (trees and commits only, cheap): tools/dev-updates.mjs reads the last
-          # commit of each page's files for the dev-only manifest dev/updates.json (owner inbox 91/92). The site files are the same.
+          # commit of each page's files for the dev-only manifest dev-updates/updates.json (owner inbox 91/92). The site files are the same.
           fetch-depth: 0
           filter: blob:none
       # Git LFS: cache keyed by the LFS object list (empty before the migration -> every step below is a no-op)
