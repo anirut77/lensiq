@@ -6,3 +6,6 @@ c85be9ea120e6014a33c823ccc9f13b8c3be85b880894ac3d0956e3a5dbdb618  NOTE.txt
 # locked 2026-12-07T16:57:24Z (tools/eval-guard.mjs lock, 1 file)
 99bf8dfead00fa8b6a576f9e49b2b3f9090e107243225bbb83df3925536397ad  fortune-en-tiles-1207.e2e.mjs
 99bf8dfead00fa8b6a576f9e49b2b3f9090e107243225bbb83df3925536397ad  tests/e2e/fortune-en-tiles-1207.e2e.mjs  # repo file (same commit as lock 2026-12-07T16:57:24Z; field: ~/LENSIQ-field/evals/fortune-pet-1207/fortune-en-tiles-1207.e2e.mjs)
+# locked 2026-12-07T16:58:00Z (tools/eval-guard.mjs lock, 1 file)
+850472503be7737a84e6afea35f67ec1edabfbedd714a442c99699c41b354848  pet-crisis-first-1207.e2e.mjs
+850472503be7737a84e6afea35f67ec1edabfbedd714a442c99699c41b354848  tests/e2e/pet-crisis-first-1207.e2e.mjs  # repo file (same commit as lock 2026-12-07T16:58:00Z; field: ~/LENSIQ-field/evals/fortune-pet-1207/pet-crisis-first-1207.e2e.mjs)
