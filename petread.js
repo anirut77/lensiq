@@ -201,6 +201,30 @@
     if (hit && !crisisOn()) { if (c && c.setActive) c.setActive(document); else document.documentElement.setAttribute("data-lq-crisis", "1"); }
   }
 
+  /* ---------- S2 (docs/acceptance/petread.md row S, owner inbox 86 item 2 / 87 T2) ----------
+   * fortune-ai.js (FortuneAI.renderSections, the closing line and the shared safety check) is a <script type="text/lq-lazy"> tag
+   * after this file in petread.html, so the page's buttons work before its 0.58 MB arrive. deps() fetches it right after
+   * DOMContentLoaded (and again on the next Read after a failure); read() waits for it and never renders a reading without it.
+   * The crisis net (fortune-crisis.js) is still parser-run before this file. */
+  const domReady = new Promise(r => { if (document.readyState !== "loading") r(); else document.addEventListener("DOMContentLoaded", () => r(), { once: true }); });
+  let depsP = null;
+  function deps() {
+    if (W.FortuneAI) return Promise.resolve();
+    if (!depsP) depsP = domReady.then(() => new Promise((res, rej) => {
+      const tag = [...document.querySelectorAll('script[type="text/lq-lazy"]')].find(t => /(^|\/)fortune-ai\.js(\?|$)/.test(t.getAttribute("src") || ""));
+      if (!tag) { rej(new Error("load")); return; }
+      const sc = document.createElement("script"); sc.src = String(tag.getAttribute("src")); sc.async = true;
+      const fail = () => { sc.remove(); rej(new Error("load")); };
+      sc.onload = () => (W.FortuneAI ? res() : fail());
+      sc.onerror = fail;
+      document.body.appendChild(sc);
+    })).catch(e => { depsP = null; throw e; });
+    return depsP;
+  }
+  function loadErr() { $("#petMsg").textContent = T("pet.err.load", "โหลดข้อมูลคำอ่านไม่สำเร็จ กรุณาตรวจการเชื่อมต่ออินเทอร์เน็ตแล้วลองอีกครั้ง"); }
+  api.deps = deps;
+  deps().catch(() => { /* the next Read tries again and shows loadErr() */ });
+
   /* ---------- reading ---------- */
   function input() {
     const v = values();
@@ -208,6 +232,7 @@
       owner: $("#petOwnerBirth").value ? { birth: $("#petOwnerBirth").value } : null, humanSeen: !!st.humanSeen };
   }
   function read(quiet) {
+    if (!W.FortuneAI) { deps().then(() => read(quiet), loadErr); return; } // S2: fortune-ai.js arrives after DOMContentLoaded
     const FA = window.FortuneAI, box = $("#petReading");
     crisisFirst(); // the net before any format check
     if (!checked("petSpecies")) { $("#petMsg").textContent = T("pet.err.species", "เลือกก่อนว่าน้องเป็นแมวหรือหมา"); return; }
