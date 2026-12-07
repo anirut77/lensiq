@@ -10,10 +10,15 @@
 // DOMContentLoaded, as palm.html does since palm-90. What is NOT loosened: every guard of lock 1206 still holds for the parser-run
 // scripts (preload of each, one ?v= per file, their order from main ade16a4f with the crisis net before the pet code, nothing async
 // or deferred); new guards make the reading wait for fortune-ai.js and never render without it.
+// RE-LOCK 2 (relock1/ of phase petread-s2-1207, 2026-12-07, branch health-1207, owner entry 93 item 1 / parked item 34): STRICTER placement
+// of the two preloads of the files nav.js injects (lensiq-i18n.js, i18n/zh-common.js with nav.js's ?v=): they must come right BEFORE the
+// nav.js tag. After it, nav.js has already inserted both scripts when the parser reaches the preloads, and the cache-disabled S1 measure
+// fetched each file twice (31 / 31 requests). Every other guard and every other preload rule is unchanged.
 // Guards (structure only; the timing is measured by the locked harness tools/petread-s2.mjs):
 //   1. every parser-run script of the <body> (except nav.js itself) and the two files nav.js adds (lensiq-i18n.js and
-//      i18n/zh-common.js with nav.js's ?v=) is listed once as <link rel="preload" as="script" href="SAME URL"> in the <body>, after
-//      the nav.js tag and before <main; no preload without its parser-run script; no model; fortune-ai.js is not preloaded;
+//      i18n/zh-common.js with nav.js's ?v=) is listed once as <link rel="preload" as="script" href="SAME URL"> in the <body>, before
+//      <main; the body scripts' preloads after the nav.js tag, the two nav.js files' preloads right before it (nothing but other
+//      preload links between them and the tag); no preload without its parser-run script; no model; fortune-ai.js is not preloaded;
 //   2. one ?v= per file across script and preload tags;
 //   3. the parser-run tags keep their order from main ade16a4f with fortune-ai.js taken out (crisis net lensiq-helpline.js and
 //      fortune-crisis.js before the pet code), none async / defer / typed; fortune-ai.js is named exactly once, as a
@@ -47,7 +52,7 @@ const tags = [...html.matchAll(/<script\b([^>]*)><\/script>/g)].map(m => {
 const run = tags.filter(t => !t.type);
 const pre = [...html.matchAll(/<link rel="preload" as="script" href="([^"]+)">/g)].map(m => ({ href: m[1], at: m.index }));
 
-test("petread.html: 1. every parser-run body script and nav.js's two files are preloaded once, in <body> after nav.js and before <main", () => {
+test("petread.html: 1. every parser-run body script and nav.js's two files are preloaded once, in <body> before <main (nav.js's two files right before nav.js)", () => {
   const nav = run.find(t => base(t.src) === "nav.js");
   assert.ok(nav && nav.at > bodyAt && nav.src.includes("?"), "nav.js tag with ?v= in <body>");
   const q = nav.src.slice(nav.src.indexOf("?"));
@@ -60,7 +65,10 @@ test("petread.html: 1. every parser-run body script and nav.js's two files are p
   const main = html.indexOf("<main");
   for (const p of pre) {
     assert.ok(body.includes(p.href) || injected.includes(p.href), "preload without a matching parser-run script: " + p.href);
-    assert.ok(p.at > nav.at, "preload before the nav.js tag: " + p.href);
+    if (injected.includes(p.href)) {
+      assert.ok(p.at > bodyAt && p.at < nav.at, "nav.js file preloaded after the nav.js tag (fetched twice): " + p.href);
+      assert.match(html.slice(p.at, nav.at), /^(<link rel="preload" as="script" href="[^"]+">\s*)+$/, "only preload links between it and the nav.js tag: " + p.href);
+    } else assert.ok(p.at > nav.at, "preload before the nav.js tag: " + p.href);
     assert.ok(main > 0 && p.at < main, "preload after <main: " + p.href);
     assert.ok(!MODEL_RE.test(p.href) && base(p.href) !== "fortune-ai.js", "model or lazy fortune-ai.js preloaded: " + p.href);
   }
