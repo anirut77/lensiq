@@ -272,8 +272,21 @@ counting. None of these variants addresses dense crowds (Shibuya ≈ 300 people)
   it does not rise. 0–2 people looks the same as a quiet scene, so no frame-only rule can tell them apart. Fed the
   stored dense samples, `countQuality` returns no label (unit test `tests/unit/crowd-report.test.js`). The only trigger
   is the operator's setting **"Expected crowd at peak (events)"** (0 = off): when it is ≥ 15 and the page sees fewer
-  than half of it, the tile shows ≈ and the status line says the detector has collapsed. Without that setting, a
-  dense crowd shows a small number with **no warning**.
+  than half of it, the tile shows ≈ and the status line says the detector has collapsed. Without that setting, the ≈
+  label stays off for a collapsed count; the dense-scene warning below covers part of that case, not all of it.
+- **Dense-scene warning** (Crowd F6/A4, owner entry 93; `LQCrowd.createDenseWatch`): "ภาพหนาแน่นเกินไป ตัวเลขอาจต่ำกว่าจริง"
+  (TH / EN / ZH, `#crDense`, role=alert) and the count shown as a **lower bound "≥ N"** on the live tile, the zone lines,
+  the zone labels on the picture and the day's peak if it was reached while dense; "—" still wins when the count failed.
+  A frame is dense when it has **≥ 30 boxes** (75 % of the detector's 40-box cap), or **≥ 6 boxes of which ≥ 55 %
+  overlap** another box by ≥ 30 % of the smaller one, or **≥ 6 boxes of which ≥ 35 % score below 0.6**; the warning turns
+  on after 2 of the last 3 frames and off after 10 frames (2 s) in a row that are not dense. Thresholds were fixed from the
+  real detector's boxes on the crowd-ladder images before the locked synthetic set `crowd-dense-1207` was measured.
+  Results (**source: synthetic**, simulated detector output, `tools/crowd-dense-eval.mjs`): dense + crowded scenes warned
+  16 / 16, sparse + medium 0 / 16. Cross-check (**synthetic rendered images, real detector**): no warning on the ladder
+  levels counted within ±15 % (near 5-10, far 5-20 people); warning on near 40 / 80 people 5 / 5 each, near 160 4 / 5,
+  far 80 / 160 5 / 5 each, far 40 3 / 5, far 320 3 / 5, near 20 1 / 5. **Limit:** a collapse to fewer than 6 boxes
+  (one near-160 image: 5 boxes for 160 people) and a sparse-looking far crowd of 20-25 confident boxes do not warn on
+  their own; the "expected crowd" setting above remains the guard for those.
 - **"People look small" hint** when at least 2 people are in view and the median box height over the last ~5 s is below
   **10 % of the frame height** (the measured 37–59 % undercount zone), with the fix: move the camera closer or draw the
   zone over the near part only.

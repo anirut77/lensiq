@@ -44,6 +44,10 @@
   // count quality: median person-box height over the last ~5 s (25 frames at 5 Hz) + the busiest zone's people per m²
   const medSmooth = Z.createSmoother(25);
   const health = C.createHealth(); // the count itself failed (detector error / no camera picture): warn, never show a silent 0
+  // Crowd F6/A4: too dense for the detector (overlapping people, count near its cap, confidence dropping) -> warn and show
+  // the count as a lower bound "≥ N", never a plain number (LQCrowd.createDenseWatch; locked set crowd-dense-1207)
+  const dense = C.createDenseWatch();
+  let denseOn = false;
   let qual = { estimate: false, small: false, collapse: false }, heatSel = -1; // heatSel: -1 = whole day, 0..23 = that hour's grid
   // per-zone runtime state is keyed by zone id; a zone whose shape changed (or an id reused after a delete) gets a new
   // generation so only that zone's dwell starts over — people inside the other zones keep their time and are not re-counted
@@ -53,6 +57,7 @@
   const mkRule = s => Z.createThresholdAlert({ holdMs: s.holdSec * 1000, clearMs: s.clearSec * 1000, cooldownMs: s.cooldownMin * 60000 });
   function resetRuntime() {
     smooth.clear(); live.clear(); counted.clear(); dwell.reset(); counter.reset(); totalSmooth.reset(); medSmooth.reset(); health.reset();
+    dense.reset(); denseOn = false;
     qual = { estimate: false, small: false, collapse: false };
     hourSeen = new Set(); passSeen = new Set(); stopSeen = new Set(); hourKey = -1; lastNow = 0;
   }
@@ -67,8 +72,9 @@
     if (dayRef !== P.day) { if (dayRef && !P.day.demo) pruneDays(); C.ensureDay(P.day); dayRef = P.day; passSeen = new Set(); stopSeen = new Set(); hourSeen = new Set(); counted.clear(); }
     const day = P.day, d = new Date(), h = d.getHours();
     const people = dets.filter(x => x.label === "person");
+    denseOn = dense.push(people).on;
     total = Math.round(totalSmooth.push(people.length));
-    if (total > day.peak) { day.peak = total; day.peakAt = Date.now(); }
+    if (total > day.peak) { day.peak = total; day.peakAt = Date.now(); if (denseOn) day.peakLow = true; else delete day.peakLow; } // peakLow: a lower bound
     day.hourly.occSum[h] += total * dt; day.hourly.occMs[h] += dt;
     day.hourly.peak[h] = Math.max(day.hourly.peak[h], total);
     C.addMinute(day, h * 60 + d.getMinutes(), total, dt);
@@ -166,13 +172,20 @@
       fe.hidden = !failed;
       if (fe.textContent !== msg) fe.textContent = msg;
     }
+    const dn = denseOn && !failed, de = $("crDense");
+    if (de) {
+      const msg = dn ? T("cr.dense.warn", "ภาพหนาแน่นเกินไป ตัวเลขอาจต่ำกว่าจริง: คนยืนบังกันหรือมีคนในภาพมากเกินกว่าที่ตัวตรวจจับนับได้ ตัวเลขที่เห็นเป็นค่าต่ำสุด (≥) ให้เจ้าหน้าที่ดูหน้างานหรือนับด้วยมือ") : "";
+      de.hidden = !dn;
+      if (de.textContent !== msg) de.textContent = msg;
+    }
     const day = P.day, h = new Date().getHours(), top = C.peakHours(day, 1)[0];
     const anyOn = P.zones.some(z => live.get(z.id) && live.get(z.id).on);
     tiles.textContent = "";
     tiles.append(
-      tile(T("cr.t.now", "คนในภาพตอนนี้"), failed ? "—" : qual.estimate ? "≈ " + total : String(total),
-        failed ? T("cr.fail.tile", "นับไม่ได้ในตอนนี้") : qual.estimate ? T("cr.q.tile", "ค่าประมาณความหนาแน่น ไม่ใช่ยอดนับที่แน่นอน") : T("cr.t.zones", "{n} โซน", { n: P.zones.length }), anyOn),
-      tile(T("cr.t.peak", "มากสุดวันนี้"), String(day.peak), day.peakAt ? ZC.fmtClock(day.peakAt) : "—"),
+      tile(T("cr.t.now", "คนในภาพตอนนี้"), failed ? "—" : dn ? "≥ " + total : qual.estimate ? "≈ " + total : String(total),
+        failed ? T("cr.fail.tile", "นับไม่ได้ในตอนนี้") : dn ? T("cr.dense.tile", "ภาพหนาแน่นเกินไป ตัวเลขอาจต่ำกว่าจริง")
+          : qual.estimate ? T("cr.q.tile", "ค่าประมาณความหนาแน่น ไม่ใช่ยอดนับที่แน่นอน") : T("cr.t.zones", "{n} โซน", { n: P.zones.length }), anyOn),
+      tile(T("cr.t.peak", "มากสุดวันนี้"), (day.peakLow ? "≥ " : "") + day.peak, day.peakAt ? ZC.fmtClock(day.peakAt) : "—"),
       tile(T("cr.t.inout", "เข้า / ออก (เส้นนับ)"), line ? `${day.in} / ${day.out}` : "—",
         line ? T("cr.t.inside", "คงอยู่ข้างในราว {n} คน", { n: Math.max(0, day.in - day.out) }) : T("cr.t.noLine", "ยังไม่มีเส้นนับ")),
       tile(T("cr.t.net", "สุทธิ 15 นาทีล่าสุด (เข้า − ออก)"), line ? fmtNet(lastQuarter(day)) : "—", line ? T("cr.t.netS", "นับจากเส้นนับ ไม่ระบุตัวตน") : T("cr.t.noLine", "ยังไม่มีเส้นนับ")),
@@ -198,7 +211,7 @@
         const li = el("li", "zc-state" + (v.on ? " hot" : ""));
         const lv = C.densityLevel(v.dens);
         li.textContent = T("cr.zoneLine", "{zone} ({role}): {n} คน{dens} · เข้าโซน {v} ครั้ง · อยู่เฉลี่ย {d}", {
-          zone: z.name, role: roleName(z.role), n: v.count,
+          zone: z.name, role: roleName(z.role), n: dn ? "≥ " + v.count : v.count,
           dens: v.dens == null ? "" : T("cr.densPart", " · {d} คน/ตร.ม. ({lv})", { d: v.dens.toFixed(2), lv: levelName(lv) }),
           v: zs ? zs.visits : 0, d: zs && zs.dwellN ? ZC.fmtMS(C.avgDwellSec(zs) * 1000) : "—"
         });
@@ -602,7 +615,7 @@
     dayRef = null;
   }
   function leaveDemo(P) {
-    health.reset(); // Start / Stop clear any count-failed warning ("—" and the alert)
+    health.reset(); dense.reset(); denseOn = false; // Start / Stop clear any count-failed or dense-scene warning ("—" / "≥" and the alert)
     if (!demoSave) { if (P.render) P.render(); return; }
     for (const k of [...P.active.keys()]) P.clear(k); // demo banners; no log entry
     P.day = demoSave.day; P.log = demoSave.log; demoSave = null;
@@ -645,7 +658,7 @@
     onDetectFail: kind => health.fail(kind), onDetectOk: () => health.ok(),
     demoZones: DEMO_ZONES.map(d => d.poly),
     zoneColor: z => live.get(z.id) && live.get(z.id).on ? "#f87171" : null,
-    zoneLabel: z => { const v = live.get(z.id); return v ? T("cr.label", "{zone}: {n} คน", { zone: z.name, n: v.count }) : z.name; },
+    zoneLabel: z => { const v = live.get(z.id); return v ? T("cr.label", "{zone}: {n} คน", { zone: z.name, n: denseOn && !health.state().failed ? "≥ " + v.count : v.count }) : z.name; },
     zoneExtra: (li, z, P) => {
       const sel = /** @type {HTMLSelectElement} */ (el("select"));
       sel.setAttribute("aria-label", T("cr.zone.roleA", "บทบาทของโซน {name}", { name: z.name }));
@@ -789,7 +802,7 @@
 
   W.addEventListener("lq-lang", () => { convSig = ""; hoursSig = ""; P._force = true; P.render(); });
   P._force = true; P.render();
-  W.__LQZ.cr = { live, get line() { return line; }, counter, get qual() { return qual; }, csvMarketing: () => csvMarketing(P), get heatSel() { return heatSel; } };
+  W.__LQZ.cr = { live, get line() { return line; }, counter, get qual() { return qual; }, get dense() { return denseOn; }, csvMarketing: () => csvMarketing(P), get heatSel() { return heatSel; } };
   // the sales demo starts at once, without a camera; in English / Chinese it waits for the dictionary (start-up "lq-lang")
   // so the demo zones get translated names
   if (SAMPLE && !$("demoCam").disabled) {
