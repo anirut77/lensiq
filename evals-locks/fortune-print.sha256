@@ -167,3 +167,9 @@ d9f915ab9522ee045c10d4f3c0ed308bcc5f7707cae1c427c65bb9a8773a3d41  relock21/tarot
 5378d664d50b92ca72af2024d687a8dc1ae70c99b1308ba05f7a04a7b1dd02aa  tests/e2e/fortune-print-paper-zh.e2e.mjs  # repo file (same commit as lock 2026-12-07T22:11:44Z; field: ~/LENSIQ-field/evals/fortune-print/relock22/fortune-print-paper-zh.e2e.mjs)
 # field only relock22/NOTE.txt (lock 2026-12-07T22:11:44Z: no repo file uses it)
 # relock22 (owner inbox entry 94, 2026-12-08): NEW tests/e2e/fortune-print-paper-{kit,th,en,zh} = report-kit R1-R6 (relock21 63293fff, rules copied word for word) on A5 + 80 mm for fortune (hub), luckycolor, taksa, lek7, lifegraph, report, iching, zodiac, astro, fengshui, dream; recipes from fortune-share-print-kit. Locked before any run and before any product change. No earlier line or file changed. Field note: ~/LENSIQ-field/evals/fortune-print/relock22/NOTE.txt.
+# locked 2026-12-07T23:23:03Z (tools/eval-guard.mjs lock, 2 files)
+ac16042559eb9a01eac73e1c7f269ba9a98a981b3239ec4209fe4753f495af4e  relock23/fortune-print-paper-kit.mjs
+c3b089885fa3a707717bcbdf0d98679032ffde01f03e3485b0dad12c4358bb94  relock23/NOTE.txt
+ac16042559eb9a01eac73e1c7f269ba9a98a981b3239ec4209fe4753f495af4e  tests/e2e/fortune-print-paper-kit.mjs  # repo file (same commit as lock 2026-12-07T23:23:03Z; field: ~/LENSIQ-field/evals/fortune-print/relock23/fortune-print-paper-kit.mjs)
+# field only relock23/NOTE.txt (lock 2026-12-07T23:23:03Z: no repo file uses it)
+# relock23 (owner inbox entry 94, 2026-12-08): tests/e2e/fortune-print-paper-kit.mjs re-locked after the first local run, before any product change: fold() reads U+02BC as U+2019 and drops U+FE0E/U+FE0F (hub EN / astro ZH A5 heading checks were read-back artefacts, text on the same page); NEW R6 check on A5 (swatch / icon labels), run-wide swatch count = A5 + 80 mm (EN 80 mm has no swatch). See relock23/NOTE.txt.

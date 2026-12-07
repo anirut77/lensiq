@@ -14,9 +14,16 @@
 //   R4  page breaks: no page's last body line is (the end of) a heading; every list item and table row is whole on one PDF page
 //   R5  80 mm receipt: LQPrint.print({ size: "80mm" }) lays out at the roll's printable width (74 mm) with no element wider than it
 //       and no horizontal scroll; the PDF page is 80 mm wide; the disclaimer is on it
-//   R6  black and white: every colour swatch and icon in the 80 mm report has a text label
+//   R6  black and white: every colour swatch and icon in the 80 mm report has a text label (relock23: and in the A5 report)
 // Page recipes: copied from tests/e2e/fortune-share-print-kit.mjs (locked), so each page shows the same reading the share / print
 // tests already use. Crisis refusal (report-kit R7, share-print S8) is not repeated here.
+// RE-LOCK relock23 (2026-12-08, first local run, before any product change; ~/LENSIQ-field/evals/fortune-print/relock23/NOTE.txt):
+//   1. read-back equivalents in fold() / norm(): U+02BC (modifier letter apostrophe) counts as U+2019 (the Mac system font maps
+//      the ’ glyph to U+02BC when pdf.js reads it back: hub EN "today’s") and the text variation selectors U+FE0E / U+FE0F are
+//      left out (the PDF has no code point for them: astro ZH "射手座 ♐︎"). In both failures the heading and its text were on the
+//      same PDF page; nothing else in any check changes.
+//   2. R6 is also checked on the A5 report (new check "R6 <page> A5"), and the run-wide "at least one swatch" check counts A5 and
+//      80 mm swatches: no EN page's 80 mm short version holds a swatch, so the 80 mm count alone left R6 unexercised in EN.
 import { assert } from "./cdp.mjs";
 import { readFileSync } from "node:fs";
 
@@ -160,7 +167,9 @@ const TWINS = (() => {
   return new Map(Object.entries(j.map).map(([a, b]) => [String.fromCodePoint(parseInt(a, 16)), String.fromCodePoint(parseInt(b, 16))]));
 })();
 const untwin = s => [...String(s)].map(c => TWINS.get(c) || c).join("");
-const unrad = s => untwin(String(s).replace(/[\u2E80-\u2FDF]/g, c => RADICALS.get(c) || c));
+// RE-LOCK relock23 item 1: U+02BC read back as U+2019; variation selectors U+FE0E / U+FE0F dropped (comparison only)
+const unvs = s => String(s).replace(/[\uFE0E\uFE0F]/g, "").replace(/\u02BC/g, "\u2019");
+const unrad = s => unvs(untwin(String(s).replace(/[\u2E80-\u2FDF]/g, c => RADICALS.get(c) || c)));
 const fold = s => unrad(s).normalize("NFKC").replace(/[\sัิ-ฺ็-๎]+/g, "");
 // RE-LOCK 2026-11-17 (coordinator decision 1): control / menu texts are matched as whole text units: on a word or text
 // boundary (start / end, white space or punctuation on both sides), not across folded spaces (no false match of a short nav
@@ -329,6 +338,23 @@ export async function run({ base, launch, check, fakeCams }, lang) {
               }
             }
             assert(!bad.length, `${n} page(s)\n` + bad.slice(0, 12).join("\n"));
+          });
+          // RE-LOCK relock23 item 2: R6 (same label rule as the 80 mm check below) on the A5 report as printed
+          await check(`R6 ${tag} ${sz}: every swatch and icon labelled`, async () => {
+            need();
+            await buildA();
+            const r = await page.evaluate(() => {
+              const pv = document.getElementById("lqPrint"), bad = [];
+              if (!pv) return { bad: ["no print report"], sw: 0 };
+              const lab = e => { const p = e.parentElement; return !!p && (p.textContent || "").replace(/\s+/g, " ").trim().length > 0; };
+              let sw = 0;
+              for (const e of pv.querySelectorAll("[style*=background], .lqp-chip")) { sw++; if (!lab(e)) bad.push("swatch without a label: " + e.outerHTML.slice(0, 80)); }
+              for (const s of pv.querySelectorAll("svg")) { if (s.closest(".lqp-mark")) continue; if (!lab(s)) bad.push("icon without a label: " + s.outerHTML.slice(0, 80)); }
+              return { bad, sw };
+            });
+            await endPrint();
+            swatches += r.sw;
+            assert(!r.bad.length, r.bad.join("\n"));
           });
         }
 
