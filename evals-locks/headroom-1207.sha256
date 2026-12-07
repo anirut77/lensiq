@@ -1,0 +1,4 @@
+# locked 2026-12-07T15:31:03Z (tools/eval-guard.mjs lock, 2 files)
+f1d3ac72ddfdcd9e165ac78ea22e33ce8ce15a9849fdbe19cfe9ae504c7b2a40  headroom-1207.test.js
+6ec076fd46d6b36a2d909fe96f3865e1ec9ea7aae89eaadfe86f8c39facf67c6  NOTE.txt
+f1d3ac72ddfdcd9e165ac78ea22e33ce8ce15a9849fdbe19cfe9ae504c7b2a40  tests/unit/headroom-1207.test.js  # repo file (same commit as lock 2026-12-07T15:31:03Z; field: ~/LENSIQ-field/evals/headroom-1207/headroom-1207.test.js)
