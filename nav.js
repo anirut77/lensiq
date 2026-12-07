@@ -212,7 +212,7 @@
   })();
 
   var header = /** @type {HTMLElement} */ (document.getElementById("siteNav") || document.querySelector("header.nav"));
-  if (!header) { thaiBreaks(); models(); registerSW(); legalFoot(); reportHook(); meritHook(); return; }
+  if (!header) { thaiBreaks(); models(); registerSW(); legalFoot(); reportHook(); meritHook(); devHook(); return; }
   if (!header.classList.contains("nav")) header.classList.add("nav");
 
   var page = (location.pathname.split("/").pop() || "index.html").toLowerCase();
@@ -474,6 +474,7 @@
   legalFoot();
   reportHook();
   meritHook();
+  devHook();
   selFull();
 
   function thaiBreaks() {
@@ -852,6 +853,18 @@
     }, go = function () { r = r || requestAnimationFrame(fit); setTimeout(fit, 300); };
     ["resize", "load", "lq-lang"].forEach(function (e) { addEventListener(e, go); });
     D.addEventListener("change", go, true); D.addEventListener("click", go, true); go();
+  }
+  // dev-only "updated" dots (owner inbox 91/92, tools/dev-updates.mjs): ?dev=1 on for this device, ?dev=0 off
+  function devHook() {
+    var q = location.search, m = /[?&]dev=([01])\b/.exec(q), k = "lq-dev";
+    try {
+      if (m) localStorage[+m[1] ? "setItem" : "removeItem"](k, "1");
+      if (localStorage.getItem(k) !== "1" || /[?&](kiosk|booth)\b/.test(q)) return;
+    } catch (e) { return; }
+    var go = function () {
+      if (window.LENSIQ_RESEARCH_DEMO !== false) document.head.appendChild(Object.assign(document.createElement("script"), { src: "dev/badge.js", async: true }));
+    };
+    if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", go); else go();
   }
   function registerSW() {
     if (!("serviceWorker" in navigator) || !window.isSecureContext || /[?&]nosw\b/.test(location.search)) return;

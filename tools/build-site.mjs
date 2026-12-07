@@ -43,8 +43,16 @@ export const ALLOW = [
   /^\.nojekyll$/,
   /^(404\.html|sitemap\.xml|robots\.txt)$/, // promotion basics (tools/promo-meta.mjs)
   /^share\/og-[a-z]+\.png$/,     // share preview images, one per category (tools/share-src/)
-  /^LICENSE$/, /^LICENSES\/[^/]+$/ // attribution notices for the bundled third-party models/libraries
+  /^LICENSE$/, /^LICENSES\/[^/]+$/, // attribution notices for the bundled third-party models/libraries
+  /^dev\/[\w-]+\.(html|js|css|json)$/ // dev-only "updated" dots (owner inbox 91/92): public test site only, never a customer bundle
 ];
+
+/** The dev-only files (dev/updates.html, its scripts, the generated manifest): left out of every customer bundle. */
+export const isDevOnly = rel => /^dev\//.test(rel);
+/** files of a customer bundle: the published list without the dev-only files */
+export const customerFiles = files => files.filter(f => !isDevOnly(f));
+/** the build-time manifest of the dots (tools/dev-updates.mjs), written next to the site; not committed */
+export const DEV_MANIFEST = "dev/updates.json";
 
 /** Never allowed in the published site, whatever the allowlist says (defence in depth; checked after copying). */
 export const FORBIDDEN = [
@@ -359,6 +367,7 @@ if (isMain) {
     for (const p of tg.problems) console.warn("build-site: WARNING — " + p);
   }
   catch (e) { console.error("build-site: FAILED — " + e.message); process.exit(1); }
+  if (customer) files = customerFiles(files);
   rmSync(out, { recursive: true, force: true });
   let bytes = 0;
   for (const f of files) {
@@ -378,6 +387,15 @@ if (isMain) {
     try { await applyCustomerLock(out); }
     catch (e) { console.error("build-site: FAILED — " + e.message); process.exit(1); }
     console.log("build-site: customer bundle — lensiq-config.js locked (research demo off, age/gender off); go-live config.profile and config.age_gender OK");
+  }
+  if (!customer && files.some(isDevOnly)) {
+    // the dots' manifest from this checkout (versions always; dates and subjects when git history is there)
+    try {
+      const { buildManifest } = await import("./dev-updates.mjs");
+      const m = buildManifest({ root: repo });
+      writeFileSync(join(out, DEV_MANIFEST), JSON.stringify(m) + "\n");
+      console.log("build-site: " + DEV_MANIFEST + " — " + Object.keys(m.pages).length + " page(s), history " + m.history);
+    } catch (e) { console.warn("build-site: WARNING — " + DEV_MANIFEST + " not written (" + e.message + "); the dev dots stay off"); }
   }
   const pages = files.filter(f => /^[^/]+\.html$/.test(f)).length;
   console.log(`build-site: ${files.length} file(s), ${pages} page(s), ${(bytes / 1048576).toFixed(1)} MB -> ${relative(repo, out) || out}`);
