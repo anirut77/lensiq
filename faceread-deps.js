@@ -1,8 +1,9 @@
 /* faceread-deps.js — FRDeps: the face page's first control is usable at once; its reading files load in the background (S2, README S2
  * "first usable control <= 8 s", docs/acceptance/faceread.md row S; owner inbox entry 93: "do not choose between speed and accuracy").
  * Parser-run on faceread.html, after the crisis net and before faceread.js. The reading files are <script type="text/lq-lazy"> tags
- * (the browser neither fetches nor runs them): faceread-kb.js (reading tables), fortune-ai.js (composer), the look modules and
- * vendor/face-api.js (detector runtime). Nothing else about the reading changes: the same files, the same model, the same settings.
+ * (the browser neither fetches nor runs them): the camera / detector helpers (lensiq-camera.js, lensiq-detect.js,
+ * lensiq-capture-hint.js), faceread-kb.js (reading tables), fortune-ai.js (composer), the look modules and vendor/face-api.js
+ * (detector runtime). Nothing else about the reading changes: the same files, the same model, the same settings.
  *
  *   After DOMContentLoaded the page files (all but face-api.js) are fetched in the page's order; when they have run, the page code of
  *   faceread.js runs (FRDeps.after(fn)) with every global it had on main, then face-api.js is fetched (not on the tier-1 path, not
@@ -22,8 +23,9 @@
   if (!app || !btn) return;
   // page files in faceread.html order, run in that order as on main (look-lint reads LQMeritLint when it runs); face-api.js comes after
   // the page code; i18n/zh-kb-face.js is a lazy tag of the language switch (lensiq-i18n.js) and of the reading (fortune-depth ready())
-  var PAGE = [/(^|\/)fortune-ai\.js(\?|$)/, /(^|\/)lensiq-merit-lint\.js(\?|$)/, /(^|\/)lensiq-look-lint\.js(\?|$)/, /(^|\/)lensiq-look-art\.js(\?|$)/,
-    /(^|\/)lensiq-look-preview\.js(\?|$)/, /(^|\/)lensiq-look\.js(\?|$)/, /(^|\/)faceread-kb\.js(\?|$)/];
+  var PAGE = [/(^|\/)lensiq-camera\.js(\?|$)/, /(^|\/)lensiq-detect\.js(\?|$)/, /(^|\/)fortune-ai\.js(\?|$)/, /(^|\/)lensiq-merit-lint\.js(\?|$)/,
+    /(^|\/)lensiq-look-lint\.js(\?|$)/, /(^|\/)lensiq-look-art\.js(\?|$)/, /(^|\/)lensiq-look-preview\.js(\?|$)/, /(^|\/)lensiq-look\.js(\?|$)/,
+    /(^|\/)faceread-kb\.js(\?|$)/, /(^|\/)lensiq-capture-hint\.js(\?|$)/];
   var FACEAPI = /(^|\/)vendor\/face-api\.js(\?|$)/;
   var HOLD = "button, [role=button]:not(label), [role=tab]";
   var FAIL_TH = "เตรียมการอ่านใบหน้าไม่สำเร็จ — ตรวจอินเทอร์เน็ตแล้วกด เปิดกล้อง อีกครั้ง หรือใช้ปุ่ม อัปโหลดรูป แทน";
