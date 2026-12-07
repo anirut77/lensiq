@@ -54,6 +54,14 @@ export const customerFiles = files => files.filter(f => !isDevOnly(f));
 /** the manifest of the dots: written into the built site by the Pages workflow (node tools/dev-updates.mjs --out
  *  _site/dev-updates/updates.json, after this tool), never by this tool (its output stays a pure copy) and never committed */
 export const DEV_MANIFEST = "dev-updates/updates.json";
+/** nav.js text -> the customer-bundle text: the dev-only devHook block (and a comment line right above it) and every devHook();
+ *  call removed, so the customer nav.js is byte-identical to nav.js without the hook (owner inbox 91: zero extra bytes for customers) */
+export function stripDevHook(src) {
+  return String(src)
+    .replace(/\n(?: {2}\/\/[^\n]*\n| {2}\/\*[^\n]*\*\/\n)? {2}function devHook\(\) \{\n[\s\S]*?\n {2}\}(?=\n)/, "")
+    .replace(/^ {2}devHook\(\);\n/gm, "")
+    .replace(/ devHook\(\);/g, "");
+}
 
 /** Never allowed in the published site, whatever the allowlist says (defence in depth; checked after copying). */
 export const FORBIDDEN = [
@@ -385,6 +393,14 @@ if (isMain) {
   }
   catch (e) { console.error("build-site: FAILED — " + e.message); process.exit(1); }
   if (customer) {
+    try {
+      const nf = join(out, "nav.js");
+      if (existsSync(nf)) {
+        const n = stripDevHook(readFileSync(nf, "utf8"));
+        if (/devHook|dev-updates|lq-dev/.test(n)) throw new Error("--customer: nav.js still names the dev-only hook after stripping");
+        writeFileSync(nf, n);
+      }
+    } catch (e) { console.error("build-site: FAILED — " + e.message); process.exit(1); }
     try { await applyCustomerLock(out); }
     catch (e) { console.error("build-site: FAILED — " + e.message); process.exit(1); }
     console.log("build-site: customer bundle — lensiq-config.js locked (research demo off, age/gender off); go-live config.profile and config.age_gender OK");
