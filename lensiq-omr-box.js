@@ -113,7 +113,7 @@
     // cK = share darker than BOX.solid over the whole box, edges = how many of the 4 edge-middle patches are dark (an X or a
     // tick leaves them light; a blacked-out box does not). Ring outside the box (up to ringMax mm): 12 sectors; a circle
     // drawn round the box inks sectors on all 4 of its sides (a neighbour's circle reaches one side only).
-    const BOX = { relInk: 1.05, relAmb: 0.95, lineMin: 0.03, lineK: 1.6, narrowMax: 99, shadeEdge: 0.1, fitKeep: 0.75, brightClamp: 0, grainMax: 0.048, absFaint: 0.09, mark: 0.04, solid: 0.3, cancel: 0.8, ringInk: 0.28, ringFaint: 0.13, ring: 8, ringAmb: 5, noisyGrain: 0.04, noisyLine: 0.25, weakRel: 1.5, lightRL: 2 / 3 };
+    const BOX = { relInk: 1.05, relAmb: 0.95, lineMin: 0.03, lineK: 1.6, narrowMax: 99, shadeEdge: 0.1, fitKeep: 0.75, brightClamp: 0, grainMax: 0.048, absFaint: 0.09, mark: 0.04, solid: 0.3, cancel: 0.8, ringInk: 0.28, ringFaint: 0.13, ring: 8, ringAmb: 5, noisyGrain: 0.04, noisyLine: 0.25, weakRel: 1.5, lightRL: 2 / 3, minMark: 0.05, printInk: 0.87, pencilFill: 0.775 };
     const PPM_MIN = 3.2;
     function boxFeatures(gray, w, h, H, b, ringMax) {
       const s = b.s, at = (u, v) => { const [x, y] = apply(H, b.x + u, b.y + v); return sample(gray, w, h, x, y); };
@@ -231,7 +231,7 @@
         bp.push(mx);
       }
       bp.sort((x, y) => x - y);
-      const border = Math.max(0.15, (bp[5] + bp[6]) / 2);
+      const borderRaw = (bp[5] + bp[6]) / 2, border = Math.max(0.15, borderRaw);
       const wOut = Math.max(bright, (wl + wr + wt + wb) / 4);
       const sect = new Uint8Array(12), sectF = new Uint8Array(12);
       for (let r = s + 0.9; r <= ringMax + 1e-6; r += 0.3) for (let k = 0; k < 36; k++) {
@@ -246,7 +246,7 @@
       let ring = 0, ringF = 0;
       for (let i = 0; i < 12; i++) { ring += sect[i]; ringF += sf[i]; }
       const mad = (() => { const a = res.map(Math.abs).sort((x, y) => x - y); return a[a.length >> 1]; })();
-      return { c: c / (N * N), cK: cK / nK, edges, peak, rel: peak / border, line, lineN, relLine: line / border, shade, noise: 1.4826 * mad, z: line / Math.max(0.004, 1.4826 * mad), border, ring, ringF, dirs: dirs(sect), dirsF: dirs(sf), ppm };
+      return { c: c / (N * N), cK: cK / nK, edges, peak, rel: peak / border, line, lineN, relLine: line / border, shade, noise: 1.4826 * mad, z: line / Math.max(0.004, 1.4826 * mad), border, ring, ringF, dirs: dirs(sect), dirsF: dirs(sf), borderRaw, ppm };
     }
     /** kind of one box: E empty, M mark (X / tick / circle / partial fill), K blacked out, L too light, A ambiguous */
     function boxKind(ft, faint) {
@@ -314,11 +314,22 @@
         if (k === "M" && f.line < BOX.noisyLine && f.cK < BOX.solid && !(f.ring >= BOX.ring && f.dirs >= 4)) return "A";
         return k;
       };
-      const kinds = fq.map((row, q) => { const t = faintAt(q); return row.map(f => kindOf(f, t)); });
+      const thr = fq.map((row, q) => faintAt(q)), kinds = fq.map((row, q) => row.map(f => kindOf(f, thr[q])));
+      // can this photo show the lightest mark the reader must catch? Physics, no fitted number: the printed box line and
+      // the lightest pencil stroke are both ~0.3 mm wide, so blur and pixel size weaken them alike; the printed line is
+      // printInk (13 % grey ink -> 0.87) darker than paper and its measured darkness here is borderRaw, so a pencil stroke
+      // minMark (5 %) darker than paper, with pencilFill of its pixels inked (grain 0.45 lightens a random share: mean
+      // 1 - 0.45 / 2), shows at about borderRaw * minMark / printInk * pencilFill. Unless that clears the reader's own
+      // floors (the row's stroke threshold, the faint circle floor ringFaint), a second light mark would be invisible, so
+      // a single answer in that row is not confirmed: it goes to the teacher ("blind"). The sheet itself is still read
+      // (the locked omr-x test pins that ordinary phone photos are read, not refused), so a photo that cannot show a light
+      // mark anywhere comes back with every row for the teacher.
+      const seeMin = q => medOf(fq[q].map(f => f.borderRaw)) * BOX.minMark / BOX.printInk * BOX.pencilFill >= Math.max(thr[q], BOX.ringFaint);
       const marks = [], flags = [], reasons = [];
-      let unsure = 0;
+      let unsure = 0, blind = 0;
       for (let q = 0; q < kinds.length; q++) {
         const r = boxRow(kinds[q], cancel);
+        if (r.flag === "" && !seeMin(q)) { r.flag = "unsure"; r.reason = "blind"; blind++; }
         // a blank is never confirmed by the reader: a pencil stroke a little darker than the paper, or a tick hanging over
         // the box edge, can look exactly like an empty box on any photo, so every row read as blank goes to the teacher
         // (no grain or resolution switch to slip under)
@@ -335,7 +346,7 @@
         if (r.m.length === 1) { id += String(r.m[0]); return r.flag; }
         id += "?"; return r.m.length ? "multi" : r.flag === "unsure" ? "unsure" : "blank";
       });
-      const quality = { contrast: +(loc.white - loc.black).toFixed(1), gap: 0, orient: +loc.score.toFixed(3), unsure, grain: +grain.toFixed(3), ppm: +ppm.toFixed(2) };
+      const quality = { contrast: +(loc.white - loc.black).toFixed(1), gap: 0, orient: +loc.score.toFixed(3), unsure, blind, grain: +grain.toFixed(3), ppm: +ppm.toFixed(2) };
       return { ok: true, H, rot: loc.rot, pts, code: loc.code, kind: "box", cancel, dark: fq.map(r => r.map(f => +f.cK.toFixed(3))), kinds, marks,
         flags, reasons, id, idFlags, thr: BOX.relInk, quality };
     }

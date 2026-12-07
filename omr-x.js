@@ -26,6 +26,6 @@
       { k: pad(got), ek: pad(want) }),
     /** teacher-check reason of one row (s.reasons[q]) */
     flags: T => ({ multi: T("om.flagX.multi", "ทำเครื่องหมายหลายช่อง"), light: T("om.flagX.light", "รอยจางเกินไป"),
-      unclear: T("om.flagX.unclear", "เครื่องหมายไม่ชัด"), "cancel-only": T("om.flagX.cancelOnly", "มีแต่ช่องที่ระบายดำ (ยกเลิกหรือตอบ?)"), blank: T("om.flagX.blank", "ไม่เห็นเครื่องหมาย ตรวจว่าว่างจริง (รอยจางหรือขีดเลยขอบช่องอาจมองไม่เห็น)") })
+      unclear: T("om.flagX.unclear", "เครื่องหมายไม่ชัด"), "cancel-only": T("om.flagX.cancelOnly", "มีแต่ช่องที่ระบายดำ (ยกเลิกหรือตอบ?)"), blind: T("om.flagX.blind", "ภาพไม่ชัดพอจะเห็นรอยดินสอจางในช่องอื่น ตรวจว่ามีช่องอื่นถูกเลือกด้วยหรือไม่"), blank: T("om.flagX.blank", "ไม่เห็นเครื่องหมาย ตรวจว่าว่างจริง (รอยจางหรือขีดเลยขอบช่องอาจมองไม่เห็น)") })
   };
 })(/** @type {any} */ (window));
