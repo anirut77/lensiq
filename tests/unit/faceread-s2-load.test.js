@@ -4,6 +4,11 @@
 // after the photo"), load order of faceread.html. Owner inbox entries 86 item 2 / 87 T2 ("face S2 the palm way"), branch
 // pet-face-exam-1206. Written and LOCKED (evals-locks/faceread-s2-1207.sha256, field ~/LENSIQ-field/evals/faceread-s2-1207/) BEFORE
 // the product change; it fails on 070f4897.
+// RE-LOCK 1 (phase faceread-s2-1207-r1, before any measurement and before the product commit): faceread.js is at its eslint size cap
+// (SIZE_CAPS 1540 code lines, never raised), so the loader could only be added by moving the suggestions box and the customer form
+// (unchanged) into faceread-leads.js. That file is a fourth text/lq-lazy tag, so the crisis escape guard's page-script walk still reads
+// it, and deps() loads it with the other two. The only change to the guards: LAZY gains faceread-leads.js (guards 1, 3 apply to it
+// as to the others) and guard 4 also asks deps() to load it. Nothing else is loosened.
 // Cause (the same as palm-90): the CSP <meta> turns off Chrome's preload scanner, so the 24 page scripts were fetched one round trip
 // at a time, and the parser waited for vendor/face-api.js (1.33 MB, used only by the detector), fortune-ai.js (0.58 MB, used only to
 // compose a reading) and faceread-kb.js (0.50 MB, the reading tables) before "open camera" worked: about 3.3 MB of script first.
@@ -28,7 +33,7 @@ const ROOT = path.join(__dirname, "..", "..");
 const read = f => fs.readFileSync(path.join(ROOT, f), "utf8");
 const html = read("faceread.html");
 const MODEL_RE = /(\.(onnx|ort|tflite|task|wasm|pb|traineddata)(\?|#|$))|(weights_manifest\.json)|(vendor\/models\/)|(-shard\d+)|(model\.json)|(vendor\/tfjs\/)|(face-api)/i;
-const LAZY = ["vendor/face-api.js", "fortune-ai.js", "faceread-kb.js"];
+const LAZY = ["vendor/face-api.js", "fortune-ai.js", "faceread-kb.js", "faceread-leads.js"];
 const base = s => s.split("?")[0];
 const code = src => src.replace(/\/\*[\s\S]*?\*\//g, "").replace(/(^|[^:"'`\\])\/\/.*$/gm, "$1");
 
@@ -76,7 +81,7 @@ test("faceread.html: 2. one ?v= per file across script and preload tags", () => 
   for (const [b, set] of by) assert.equal(set.size, 1, b + " named with more than one URL: " + [...set].join(", "));
 });
 
-test("faceread.html: 3. parser-run order from main (crisis net before faceread.js); face-api.js, fortune-ai.js, faceread-kb.js only as text/lq-lazy after faceread.js", () => {
+test("faceread.html: 3. parser-run order from main (crisis net before faceread.js); face-api.js, fortune-ai.js, faceread-kb.js, faceread-leads.js only as text/lq-lazy after faceread.js", () => {
   assert.deepEqual(run.map(t => base(t.src)), ORDER);
   for (const t of run) assert.ok(!/\s(async|defer)\b/.test(t.attrs), "parser-run tag expected: " + t.src);
   const fr = run.find(t => base(t.src) === "faceread.js");
@@ -97,6 +102,7 @@ test("faceread.js: 4. deps() after DOMContentLoaded; loadModels() waits for deps
   assert.match(d, /domReady/, "deps() waits for DOMContentLoaded");
   assert.match(d, /faceread-kb/, "deps() loads faceread-kb.js");
   assert.match(d, /fortune-ai/, "deps() loads fortune-ai.js");
+  assert.match(d, /faceread-leads/, "deps() loads faceread-leads.js");
   assert.match(c, /var domReady = new Promise\([\s\S]{0,200}DOMContentLoaded/, "domReady resolves on DOMContentLoaded");
   assert.match(c, /\n\s*deps\(\)\.catch\(/, "deps() is started at once");
   const lm = c.slice(c.indexOf("function loadModels()"), c.indexOf("function loadModels()") + 2500);

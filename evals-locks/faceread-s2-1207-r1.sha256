@@ -1,0 +1,5 @@
+# locked 2026-12-07T02:18:22Z (tools/eval-guard.mjs lock, 2 files)
+feb7bf03cacc52b2f73e4fbff1ddf7fbe6be122392bb66f437015fc4a490095a  faceread-s2-load.test.js
+58382c37b8663a8364b8202df99ff20ad909a84f3fd54c62b973d39b20271c65  NOTE.txt
+feb7bf03cacc52b2f73e4fbff1ddf7fbe6be122392bb66f437015fc4a490095a  tests/unit/faceread-s2-load.test.js  # repo file (same commit as lock 2026-12-07T02:18:22Z; field: ~/LENSIQ-field/evals/faceread-s2-1207-r1/faceread-s2-load.test.js)
+# field only NOTE.txt (lock 2026-12-07T02:18:22Z: no repo file uses it)
