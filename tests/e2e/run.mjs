@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// tests/e2e/run.mjs — serves the repo with `python3 -m http.server` on 127.0.0.1:<random>, then runs every
+// tests/e2e/run.mjs — serves the repo with tests/e2e/serve.py (python http.server, threaded, backlog 128) on 127.0.0.1:<random>, then runs every
 // tests/e2e/*.e2e.mjs against headless Chrome (no WebGL). Exits non-zero on any failure.
 //   node tests/e2e/run.mjs [filter ...]  files whose name contains any filter word; LQ_BASE=http://127.0.0.1:8000 reuses a server
 //   --retry=N / LQ_RETRY=N   re-run a failing file up to N times (CI uses 1); only the last attempt counts
@@ -63,7 +63,9 @@ function freePort() {
 let server = null, base = process.env.LQ_BASE ? process.env.LQ_BASE.replace(/\/$/, "") : null;
 if (!base) {
   const port = await freePort();
-  server = spawn("python3", ["-m", "http.server", String(port), "--bind", "127.0.0.1", "--directory", repo], { stdio: ["ignore", "ignore", "pipe"] });
+  // tests/e2e/serve.py = python's http.server handler, threaded, listen backlog 128 (the stock server's 5 resets
+  // connections when several runs share a loaded machine)
+  server = spawn("python3", [join(repo, "tests", "e2e", "serve.py"), String(port), "127.0.0.1", repo], { stdio: ["ignore", "ignore", "pipe"] });
   server.stderr.on("data", () => {}); // access log
   base = `http://127.0.0.1:${port}`;
   let ok = false;
