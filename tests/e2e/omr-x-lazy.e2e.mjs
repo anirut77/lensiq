@@ -58,11 +58,14 @@ export default async function (ctx) {
       await page.waitFor(`window.__LQOMRP.state.exams.some(e => e.kind === "box") && document.querySelectorAll("#sheetPreview svg rect").length >= 80`, 8000);
       const ans = Array.from({ length: 20 }, (_, i) => (i * 3 + 1) % 4); ans[6] = null;
       const r = await page.evaluate(async a => { const c = await window.__xPhoto(a), s = window.__LQOMRP.processCanvas(c);
-        return { s: s && s.id ? { marks: s.marks, flags: s.flags } : s, status: document.getElementById("scanStatus").textContent }; }, ans);
+        return { s: s && s.id ? { marks: s.marks, flags: s.flags, reasons: s.reasons } : s, status: document.getElementById("scanStatus").textContent }; }, ans);
       assert(r.s && r.s.marks, "X sheet read: " + JSON.stringify(r));
       for (let q = 0; q < 20; q++) {
         if (q === 6) { assert(!r.s.marks[q].length && r.s.flags[q] === "unsure", "q7 blank goes to the teacher " + JSON.stringify([r.s.marks[q], r.s.flags[q]])); continue; }
-        assert(r.s.marks[q].length === 1 && r.s.marks[q][0] === ans[q] && !r.s.flags[q], `q${q + 1} ${JSON.stringify([r.s.marks[q], r.s.flags[q]])}`);
+        // the answer is read; it is confirmed, or (a photo that cannot show a 5 % pencil mark in the other boxes) sent to
+        // the teacher as "blind" with that answer pre-filled
+        const okFlag = !r.s.flags[q] || (r.s.flags[q] === "unsure" && r.s.reasons[q] === "blind");
+        assert(r.s.marks[q].length === 1 && r.s.marks[q][0] === ans[q] && okFlag, `q${q + 1} ${JSON.stringify([r.s.marks[q], r.s.flags[q], r.s.reasons[q]])}`);
       }
     });
 
