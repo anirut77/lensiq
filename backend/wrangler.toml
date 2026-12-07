@@ -98,6 +98,11 @@ ORG_ACCOUNTS = "off"
 # case) enables it. Off = every path under /v1/tryon and /admin/api/tryon answers 404 tryon_off before any sign-in, D1 or
 # R2 access; /v1/config and /admin/api/me report tryon: false and the back office hides the Try-On tab.
 TRYON = "off"
+# Gate camera receiver (src/gate-camera.js, owner inbox 82 path A): plate events from an external ANPR camera. Only "test"
+# opens it, on the TEST deployment; this customer template and production keep "off". GATE_CAMERA_SITE_HASHES = "site:sha256hex"
+# per paired site (made by tools/gate-camera-token.mjs, which keeps the token in a local 0600 file): hashes only, never a token.
+GATE_CAMERA = "off"
+GATE_CAMERA_SITE_HASHES = ""
 # Seller document language (owner decision 199 ข, src/seller.js): OFF. Only "on" (trimmed, any case) enables the seller's
 # default document language (Thai + English unless the owner picks Thai only or Thai + English + Chinese in the admin
 # seller tab). Off = quotations / invoices / receipts in Thai + English + Chinese exactly as before and no control shown.
@@ -221,6 +226,10 @@ MERIT_INTEREST_DAYS = "90"
 MERIT_INTEREST_GLOBAL_DAY = "100"
 ORG_ACCOUNTS = "off"
 TRYON = "off"
+# Gate camera receiver ON for the test deployment only (owner inbox 82). Still closed until the owner adds a site hash here and
+# "/v1/gate/camera/*" to PUBLIC_ROUTES above (tools/gate-camera-enable-route.mjs): empty hashes = 503 gate_camera_not_paired.
+GATE_CAMERA = "test"
+GATE_CAMERA_SITE_HASHES = ""
 # SELLER_DOC_LANG stays off on the test deployment until the owner switches it on (see [vars] above). LEAD_NOTIFY_HEALTH is
 # ON on the test deployment only (owner decision Q1/214 ก, 2026-11-21); [vars] (customer build) keeps it "off".
 SELLER_DOC_LANG = "off"

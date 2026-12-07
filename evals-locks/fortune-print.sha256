@@ -141,3 +141,17 @@ c27e699d5904f6d114dd014bc4749bf4b3aba5da58e52bbd55951332ac6da6fa  tests/e2e/fort
 524aed2d75c23550ec04faa48d7b1045a6c8438c84cfcec0c3907c10e829d02e  tests/e2e/fortune-print-entry27.e2e.mjs  # repo file (same commit as lock 2026-12-03T22:42:33Z; field: ~/LENSIQ-field/evals/fortune-print/relock5/fortune-print-entry27.e2e.mjs)
 0cf853fe3893b2ce47b788e77c5d4af134d93aa04fbf6064a43ef9534c4167a8  tests/e2e/fortune-print-report-kit.mjs  # repo file (same commit as lock 2026-12-03T22:42:33Z; field: ~/LENSIQ-field/evals/fortune-print/relock5/fortune-print-report-kit.mjs)
 # field only relock5/NOTE.txt (lock 2026-12-03T22:42:33Z: no repo file uses it)
+# locked 2026-12-06T07:36:43Z (tools/eval-guard.mjs lock, 6 files)
+72c84657390302cb66bfec2231f22ba67e14d4dd73509dfecde81d7ee21448d7  relock21/fortune-print-gaps10.e2e.mjs
+63293fff23c4989203733affe00804ecbb042babc2d1a8108986f32e007e89a2  relock21/fortune-print-report-kit.mjs
+7a73239d2715b5cc4c62b6c4f8ae1afbf4e2e39c0328c5e198e7491772723bcb  relock21/NOTE.txt
+7e942802e0aeb4d799a801f1f321ea2f7cb67bee90d31309e630c5b8e8f23408  relock21/e4-months.mjs
+d9f915ab9522ee045c10d4f3c0ed308bcc5f7707cae1c427c65bb9a8773a3d41  relock21/tarot-seeds.mjs
+3e107c4fc776fb2f508bdd65005ff7ab4d83ae64e4a13592bb64e51da45ae15c  relock21/kw-nav.mjs
+72c84657390302cb66bfec2231f22ba67e14d4dd73509dfecde81d7ee21448d7  tests/e2e/fortune-print-gaps10.e2e.mjs  # repo file (same commit as lock 2026-12-06T07:36:43Z; field: ~/LENSIQ-field/evals/fortune-print/relock21/fortune-print-gaps10.e2e.mjs)
+63293fff23c4989203733affe00804ecbb042babc2d1a8108986f32e007e89a2  tests/e2e/fortune-print-report-kit.mjs  # repo file (same commit as lock 2026-12-06T07:36:43Z; field: ~/LENSIQ-field/evals/fortune-print/relock21/fortune-print-report-kit.mjs)
+# field only relock21/NOTE.txt (lock 2026-12-06T07:36:43Z: no repo file uses it)
+# field only relock21/e4-months.mjs (lock 2026-12-06T07:36:43Z: no repo file uses it)
+# field only relock21/tarot-seeds.mjs (lock 2026-12-06T07:36:43Z: no repo file uses it)
+# field only relock21/kw-nav.mjs (lock 2026-12-06T07:36:43Z: no repo file uses it)
+# relock21 (owner inbox entry 83 items 1 and 2, 2026-12-06 13:48): (1) relock21 supersedes relock11's E4 ZH unconditional "马" in tests/e2e/fortune-print-gaps10.e2e.mjs (b6b2834e -> 72c84657): met only by "马上" / current-year text and false on correct output on 6 of 12 clocks incl. 2027-02; now ON must print the year pillar 庚午, OFF keeps 庚午, and 马 / 馬 / Horse on OFF whenever ON prints them; EN added. Fails 0/36 on pre-fix eab2c92d (庚辰 leak), passes 36/36 2026-03..2027-02 x TH/EN/ZH. (2) tests/e2e/fortune-print-report-kit.mjs (0cf853fe -> 63293fff): R3 also exempts a menu text EQUAL to a visible leaf of the reading outside every control / menu / help element (tarot EN keyword chip "Home" = menu "Home"; unseeded draw, 7.6% per attempt, 0.58% per CI run with --retry=1). Replay: old 18/90 fail = exactly the Four of Wands / Ten of Cups seeds; new 90/90; menu-leak control still fails. Same file path, so no "# retired" line (the file stays; the later hash supersedes). Proof runs used these exact bytes and were made just before this lock line. relock11 field folder and NOTE.txt untouched. Field note: ~/LENSIQ-field/evals/fortune-print/relock21/NOTE.txt.

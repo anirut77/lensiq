@@ -1,0 +1,12 @@
+# locked 2026-12-06T06:58:30Z (tools/eval-guard.mjs lock, 3 files)
+a31ea7f65a6b394b9de7eae6a5f982fb073429e2396b9a21a97a2f37ecc8ba17  gate-camera.test.js
+c8c61d42d4ff15229423e90a2a80a8d7bf7a2b01e8dfc246a05c8c35395b31c2  backend-gate-camera.test.js
+57a2b6197337c0eaf0906e9d89c3f455a7a2998d513450f33711a629cf692f12  NOTE.txt
+a31ea7f65a6b394b9de7eae6a5f982fb073429e2396b9a21a97a2f37ecc8ba17  tests/unit/gate-camera.test.js  # repo file (same commit as lock 2026-12-06T06:58:30Z; field: ~/LENSIQ-field/evals/gate-camera-1206/gate-camera.test.js)
+c8c61d42d4ff15229423e90a2a80a8d7bf7a2b01e8dfc246a05c8c35395b31c2  tests/unit/backend-gate-camera.test.js  # repo file (same commit as lock 2026-12-06T06:58:30Z; field: ~/LENSIQ-field/evals/gate-camera-1206/backend-gate-camera.test.js)
+# field only NOTE.txt (lock 2026-12-06T06:58:30Z: no repo file uses it)
+# locked 2026-12-06T07:03:57Z (tools/eval-guard.mjs lock, 2 files)
+5c6a6084f21ca54b9e1fa6414a85eeec2640ed1a470c97d076d4a53f7577c27c  relock1/backend-gate-camera.test.js
+840d958b8ced87875f94ade035294bd155ae3c0d86c1e5d765b67fc0ec66b883  relock1/NOTE.txt
+5c6a6084f21ca54b9e1fa6414a85eeec2640ed1a470c97d076d4a53f7577c27c  tests/unit/backend-gate-camera.test.js  # repo file (same commit as lock 2026-12-06T07:03:57Z; field: ~/LENSIQ-field/evals/gate-camera-1206/relock1/backend-gate-camera.test.js)
+# field only relock1/NOTE.txt (lock 2026-12-06T07:03:57Z: no repo file uses it)

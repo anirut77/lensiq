@@ -99,6 +99,7 @@
         { residents: residents(), deny: deny(), passes: passes(), autoOpen: autoCfg() });
       // auto-open only for the system's own unedited read (a typed / edited plate always needs the guard)
       if (d.auto && !(read && !read.done && read.key === cur.key && $("#vgDir").value === "in")) d.auto = false;
+      if (read && read.source === "camera") d.auto = false; // ANPR camera reads never auto-open (docs/GATE-CAMERA.md): the guard confirms
       state.decision = d;
       x.innerHTML = banner(d, cur);
       alertUnknown(d, cur);
@@ -113,6 +114,21 @@
       return logEvent(fin, d, { opened: id === "open", how: id === "open" ? "guard" : id === "refuse" ? "refused" : "logged", relay });
     }
   });
+  // ANPR camera events (Gate path A, docs/GATE-CAMERA.md): behind window.LENSIQ_GATE_CAMERA, OFF by default and not in the
+  // customer config. Off = nothing below loads. On = camera reads from a same-origin LAN receiver fill the confirm panel only.
+  if (W.LENSIQ_GATE_CAMERA === true && !DEMO) kit.loadCamera = loadCamera($("#vgLane"));
+  /** loads the camera scripts in order (same origin), then attaches the camera feed to this lane */
+  function loadCamera(mount) {
+    const files = ["i18n/zh-gate-camera.js?v=1", "i18n/en-gate-camera.js?v=1", "gate-camera.js?v=1", "gate-camera-ui.js?v=1"];
+    return new Promise(res => {
+      files.forEach((src, i) => {
+        const e = document.createElement("script"); e.src = src; e.async = false;
+        if (i === files.length - 1) e.onload = () => res(W.LQGateCameraUI ? W.LQGateCameraUI.attach(kit, { mount }) : null);
+        e.onerror = () => res(null);
+        document.head.appendChild(e);
+      });
+    });
+  }
   async function autoOpen(cur, read, d) {
     if (DEMO) return;
     const relay = await openRelay("auto");
