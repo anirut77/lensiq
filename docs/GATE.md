@@ -257,7 +257,7 @@ credits in `docs/CREDITS-MEDIA.md`. Plate boxes were drafted with a research-onl
 separate licence stated for the weights; the architecture is YOLOv9, whose reference code is GPL-3.0). It ran only
 offline in the scratch folder to propose box coordinates for the labeller; **nothing from it — model, code or weights —
 is in the repo or the product** (checked: `git ls-files` has no YOLOv9 / open-image-models file; the shipped plate
-detector is LPD-YuNet, MIT). Because of the GPL lineage it must not be shipped; plate text typed by hand; 6 plates are marked "unsure" (4 with unclear letters such as ณ / ฌ, 2 unreadable) and
+detector is LPD-YuNet, Apache-2.0 per `vendor/models/plate-det/`). Because of the GPL lineage it must not be shipped; plate text typed by hand; 6 plates are marked "unsure" (4 with unclear letters such as ณ / ฌ, 2 unreadable) and
 left out of exact reads, as are numbers-only and legacy plates (the reader does not support them).
 Split stratified by category into **dev (28 photos)**, used to tune the guard, and **held-out (23)**, run after the guard
 was frozen (labels v3, 2026-11-12: w30 moved to dev because it is the same scene as w29 → dev 29 / held-out 22; see below). Manifest, labels and photos stay in the scratch folder.

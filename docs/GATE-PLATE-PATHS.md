@@ -1,28 +1,31 @@
 # Gate plate reading: two paths (design only)
 
 Status: design and research, 2026-12-06, branch `plate-paths-1206`. Source: owner inbox entry 81 and gate S2 notes
-(`docs/SPEED.md`, branch `gate-s2-1205`). Thai summary for the owner: `gate/PLATE-PATHS-TH.md`. **Nothing here changes code,
+(`docs/SPEED.md` as changed by commit c2dc30ba on branch `gate-s2-1205`; that section is **not on main**, so S2
+figures below cite that commit, not main's `docs/SPEED.md`). Thai summary for the owner: `gate/PLATE-PATHS-TH.md`. **Nothing here changes code,
 vendored models or licence files. No hardware was bought, no model was downloaded, nothing was run.**
 
 Hard rules for this document: no reverse engineering of any vendor software, firmware or models (Hikvision included); only
 public documentation is cited; where a fact was not read at a primary source it says **UNVERIFIED**; prices are
 **ESTIMATES**, not quotes; no personal data.
 
-Source labels: **[READ: url]** = read on 2026-12-06 at that page. **[REPO: file]** = read in this repo. **[UNVERIFIED]** =
-forum, secondary page or memory.
+Source labels: **[READ: url]** = read on 2026-12-06 at that page. **[READ via search result: url]** = only the search engine's
+snippet / summary of that page was read, not the page itself (weaker than READ; treat the detail as UNVERIFIED until the page is
+opened). **[REPO: file]** = read in this repo. **[UNVERIFIED]** = forum, secondary page or memory.
 
 ## 0. Starting point
 
 - Gate today runs fully in the browser; no frame, crop or log leaves the device (`docs/GATE.md` header) [REPO].
 - Read time (S2): about 3 s at load under 4, 6 to 11 s at higher load; 87 % of main-thread time is ONNX Runtime WASM:
   LPD-YuNet 5 runs (whole frame + 4 tiles, about 55 %), then 2 OCR reads of 2 runs each (about 40 %). Live camera reads take
-  5 frames, slower than the sample [REPO: `docs/SPEED.md` on `gate-s2-1205`, "Gate S2 read time"].
+  5 frames, slower than the sample [REPO: `docs/SPEED.md` "Gate S2 read time", commit c2dc30ba on branch `gate-s2-1205`, not on main].
 - Accuracy is not measured on a real site. First-box hit on public photos: 14 / 32 (44 %) [REPO: `docs/PLATE-TRAINING.md` section 1].
 - Tier status of the shipped models [REPO: `LICENSES/TIERS.md`]: LPD-YuNet (M15) and PP-OCRv5 Thai (M13) are **tier 2-U**
   (code licence Apache-2.0, training data undocumented). Customer builds are tier 1 only (owner order 2026-11-18), so today's
   shipped Gate models are not tier 1 either; this matters for path B and C.
-- Doc inconsistency found: `docs/GATE.md` calls LPD-YuNet "Apache-2.0" in section 1 and "MIT" in one later line; the vendored
-  `vendor/models/plate-det/README.txt` and LICENSE say Apache-2.0. Recommend fixing the later line (not done here).
+- Doc inconsistency found: `docs/GATE.md` called LPD-YuNet "Apache-2.0" in section 1 and "MIT" in one later line; the vendored
+  `vendor/models/plate-det/README.txt` and LICENSE say Apache-2.0. Fixed 2026-12-07 (branch `health-1207`): the later line now says
+  Apache-2.0.
 
 ## A. Camera integration path (camera reads, we decide)
 
@@ -35,7 +38,7 @@ is a different division of work.
 | Vendor | Event push | What public docs say | Status |
 |---|---|---|---|
 | Axis (License Plate Verifier ACAP, camera + app) | HTTP POST (JSON, multipart with JPG or Base64), TCP, FTP; VAPIX events `ALPV.*` | Fields `plateText`, `plateConfidence`, `carState` (new / update / lost), `carMoveDirection`, `plateCoordinates`, `imageArray`; list modes allow / block / custom; event buffer resends when the server is offline; credentials or Auth-Header supported [READ: https://developer.axis.com/vapix/applications/license-plate-verifier-api/ ; https://help.axis.com/en/axis-p1465-le-3]. VAPIX event-streaming over WebSocket exists [READ via search result: https://developer.axis.com/vapix/network-video/event-streaming-over-websocket/]. | Best documented. Thai plate support **UNVERIFIED** (not stated on the pages read). |
-| Hikvision | "HTTP Listening" (camera posts to a URL; ISAPI `/ISAPI/Event/notification/httpHosts`) | A Hikvision-hosted guide gives the menu path Configuration > Network > Advanced Settings > HTTP Listening, host, port (default 80), picture type [READ via search result: https://www.hikvision.com/content/dam/hikvision/uk/products/ip-/deepinview/anpr/ZatPark-Configuration-FAQ.pdf]. The full ISAPI developer guide is behind the Technology Partner Program portal: register, sign a Materials License Agreement, then download [READ via search result: https://tpp.hikvision.com/tpp/GettingStartedCenter]. | **Payload format is NOT public to us.** Forum reports disagree (XML, URL parameters, multipart); some models lack the menu or reject firmware. Everything about the payload is UNVERIFIED until we hold the official guide for the exact model. If we sign the partner agreement we must read its terms before using the guide. |
+| Hikvision | "HTTP Listening" (camera posts to a URL; the ISAPI path `/ISAPI/Event/notification/httpHosts` is from forum posts, **UNVERIFIED**) | A Hikvision-hosted guide gives the menu path Configuration > Network > Advanced Settings > HTTP Listening, host, port (default 80), picture type [READ via search result: https://www.hikvision.com/content/dam/hikvision/uk/products/ip-/deepinview/anpr/ZatPark-Configuration-FAQ.pdf]. The full ISAPI developer guide is behind the Technology Partner Program portal: register, sign a Materials License Agreement, then download [READ via search result: https://tpp.hikvision.com/tpp/GettingStartedCenter]. | **Payload format is NOT public to us.** Forum reports disagree (XML, URL parameters, multipart); some models lack the menu or reject firmware. Everything about the payload is UNVERIFIED until we hold the official guide for the exact model. If we sign the partner agreement we must read its terms before using the guide. |
 | Dahua | HTTP API with event subscription (`snapManager.cgi` / traffic events), newer ISAPI-style ANPR API | No official public page found by search; only third-party uploads and forum threads; forum reports of subscriptions failing on one model and firmware [UNVERIFIED]. | Treat as "needs the vendor manual for the exact model" (ask distributor). |
 | Others (Uniview, TP-Link VIGI, Vaxtor, Plate Recognizer / Open ALPR on edge boxes) | HTTP webhook, MQTT, ONVIF events | TP-Link publishes an "alarm server" FAQ for VIGI cameras [READ via search result: https://www.tp-link.com/en/support/faq/4911/]; ONVIF is a public standard but plate text is vendor-specific metadata [UNVERIFIED]. | Not evaluated. |
 
@@ -115,7 +118,7 @@ The goal is one camera per documented pattern, tested on a real Thai plate at a 
 | Class | Example models (from vendor pages) | Why | Rough price, THB (ESTIMATE, UNVERIFIED) |
 |---|---|---|---|
 | Axis ANPR kit (camera + License Plate Verifier licence) | AXIS P1465-LE-3 / P1485-LE / P3285-LVE LPV kits (https://help.axis.com/en/axis-p1465-le-3) | Best public documentation; push to our URL; allow-list built in | 40,000 to 90,000 |
-| Hikvision ANPR entrance unit | DS-TCG405-E (https://www.hikvision.com/en/products/parking-management/vehicle-access-control-management/anpr-cameras/ds-tcg405-e); iDS-TCM403 family | Common in Thai car parks; many customers already own one; needs ISAPI guide via partner programme | 15,000 to 45,000 |
+| Hikvision ANPR entrance unit | DS-TCG405-E (https://www.hikvision.com/en/products/parking-management/vehicle-access-control-management/anpr-cameras/ds-tcg405-e); iDS-TCM403 family | Often seen in Thai car parks (**UNVERIFIED** impression, no market data read); prospects may already own one; needs ISAPI guide via partner programme | 15,000 to 45,000 |
 | Dahua ITC ANPR | ITC413 / ITC431 family (https://www.dahuasecurity.com/au/products/intelligent-traffic/intelligent-traffic-products/itc/4mp/itc431-rw1f-l) | Second common brand; vendor manual needed | 15,000 to 45,000 |
 | Also needed | PoE switch or injector, mini-PC or the existing kiosk, lens / mount, IR if not built in | | 3,000 to 12,000 |
 
@@ -140,10 +143,12 @@ models and data.
 |---|---|---|---|
 | YOLOX (Megvii) | Apache-2.0 [READ: https://github.com/Megvii-BaseDetection/YOLOX]; Nano 0.91 M params, 1.08 GFLOPs at 416 | Official weights are COCO-trained (COCO images have non-commercial Flickr licences, `LICENSES/TIERS.md` M1). Tier 1 only if trained from scratch on our own data. | Candidate (primary) |
 | NanoDet (RangiLyu) | Apache-2.0 [READ: https://github.com/RangiLyu/nanodet]; model 1.8 MB FP16; 10.23 ms on a phone-class ARM CPU with ncnn (their number, not ours) | Same COCO caveat | Candidate (alternate) |
-| RT-DETR (lyuwenyu) | Apache-2.0 [READ: https://github.com/lyuwenyu/RT-DETR]; smallest R18 / v2-S: 20 M params, 60 GFLOPs; a community Android port ran about 615 ms per frame | COCO / Objects365 weights | Too heavy for browser WASM; skip |
+| RT-DETR (lyuwenyu) | Apache-2.0 [READ: https://github.com/lyuwenyu/RT-DETR]; smallest R18 / v2-S: 20 M params, 60 GFLOPs; a community Android port reportedly ran about 615 ms per frame (**UNVERIFIED**, not read at a primary source) | COCO / Objects365 weights | Too heavy for browser WASM; skip |
 | Ultralytics YOLOv8 and later | AGPL-3.0 | | **Not allowed** (owner rule) |
 | open-image-models YOLOv9 plate | MIT repo, GPL lineage, undocumented data | | **Not allowed** (`docs/PLATE-DATASETS.md`) |
-| fast-plate-ocr (ankandrew) | MIT [READ: https://github.com/ankandrew/fast-plate-ocr] | Pretrained "global" models (CCT-XS / CCT-S) cover 65+ countries per release notes [READ: .../releases]; **no statement of weight licence or training data, Thailand and Thai characters not mentioned.** | Code usable; pretrained weights are not tier 1 (data undocumented). Use the architecture and train our own. |
+| fast-plate-ocr (ankandrew) | MIT [READ: https://github.com/ankandrew/fast-plate-ocr] | Pretrained "global" models (CCT-XS / CCT-S) cover 65+ countries per release notes [READ: .../releases]; **no statement of weight licence or training data.** Thailand is one of the 66 plate regions of the v2 config, but the alphabet is
+Latin only (`0-9A-Z_`), so it cannot output a Thai consonant (details: `LICENSES/TIERS.md` C34, which supersedes the first read of
+this row). | Code usable; pretrained weights are not tier 1 (data undocumented). Use the architecture and train our own. |
 | PP-OCRv5 Thai rec (shipped) | Apache-2.0 | Training text sources not published (tier 2-U) | Already shipped; stays tier 2-U |
 | LPD-YuNet (shipped) | Apache-2.0 (vendored files) | Chinese plates; dataset not named (tier 2-U) | Already shipped; stays tier 2-U |
 
@@ -213,7 +218,7 @@ detection recall on Thai plates, and plate-level accuracy. Under load the time s
    170 photos, measure recall and per-run ms), not the full build.
 4. **Owner decisions needed:** (a) approve a test-camera plan (borrow first, then at most one Axis kit); (b) whether to sign the
    Hikvision partner agreement for the ISAPI guide (read its terms first); (c) whether to ask counsel about a clearly licensed
-   pretrained checkpoint; (d) fix the LPD-YuNet "MIT" vs "Apache-2.0" line in `docs/GATE.md`.
+   pretrained checkpoint; (d) done: the LPD-YuNet line in `docs/GATE.md` now says Apache-2.0 (2026-12-07).
 5. **Not doing:** no reverse engineering of Hikvision software or firmware, no extraction or reuse of any vendor model (licence,
    trade-secret exposure, and their speed comes from the camera's own NPU which a browser cannot use).
 
