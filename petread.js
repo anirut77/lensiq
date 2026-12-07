@@ -157,6 +157,14 @@
     const v = !!on && zMode();
     $("#petGuide").toggleAttribute("hidden", !v); $("#petGuideHint").hidden = !v; // an <svg> has no .hidden property
   }
+  /** "Take photo" / "Close camera" only while the camera is on, "Open camera" only while it is off: one row of two at phone width
+   *  (T1 re-score 2026-12-07: four buttons, two of them disabled, took ~300 px at 393 px and "Close camera" wrapped) */
+  function camBtns(on) {
+    const had = document.activeElement, mine = ["petCamOn", "petSnap", "petCamOff"].includes(had && had.id);
+    for (const id of ["#petSnap", "#petCamOff"]) { $(id).disabled = !on; $(id).hidden = !on; }
+    $("#petCamOn").hidden = !!on;
+    if (mine) $(on ? "#petSnap" : "#petCamOn").focus({ preventScroll: true }); // keyboard focus is not lost with the hidden button
+  }
   async function camOn() {
     const m = $("#petCamMsg");
     try {
@@ -166,7 +174,7 @@
       st.stream = s; api.lastStream = s;
       const v = $("#petVideo"); v.srcObject = s; v.hidden = false; $("#petView").hidden = true; $("#petEmpty").hidden = true;
       try { await v.play(); } catch (e) { /* autoplay muted */ }
-      $("#petSnap").disabled = false; $("#petCamOff").disabled = false; showGuide(true);
+      camBtns(true); showGuide(true);
       m.textContent = T("pet.cam.on", "กล้องเปิดอยู่ จัดหน้าน้องให้อยู่กลางภาพ แล้วกด ถ่ายรูป");
     } catch (e) { m.textContent = camMsg(e); }
   }
@@ -174,7 +182,7 @@
     const v = $("#petVideo");
     if (st.stream) for (const t of st.stream.getTracks()) t.stop();
     st.stream = null; v.srcObject = null; v.hidden = true; showGuide(false);
-    $("#petSnap").disabled = true; $("#petCamOff").disabled = true;
+    camBtns(false);
     if (st.img) $("#petView").hidden = false; else $("#petEmpty").hidden = false;
     if (!quiet) $("#petCamMsg").textContent = T("pet.cam.off", "ปิดกล้องแล้ว");
   }
