@@ -13,3 +13,4 @@ dac3ab91df7c21db39e1c43e535dfc40bb6d798dd6439e2be8c90e4e9ab11db9  tests/unit/fac
 abe5ebc3288a0a1bfeed1f05504e9119c9170df6900b1b2faefd7cca0d8edb5e  tests/e2e/faceread-s2b.e2e.mjs  # repo file (same commit as lock 2026-12-07T15:41:22Z; field: ~/LENSIQ-field/evals/faceread-s2b-1207/faceread-s2b.e2e.mjs)
 77fadc67ea37ababe4ee2de3ea9875cfc63ae940d6907b82cb8c5d7e8239b8c3  tools/faceread-s2b-check.mjs  # repo file (same commit as lock 2026-12-07T15:41:22Z; field: ~/LENSIQ-field/evals/faceread-s2b-1207/faceread-s2b-check.mjs)
 # field only NOTE.txt (lock 2026-12-07T15:41:22Z: no repo file uses it)
+f0f883bc3e17df97ebce29d79160d42447e27a0fa66148cc115cc6a28a1f0289  tools/faceread-s2b-check.mjs  # repo file (re-locked in evals-locks/faceread-s2b-1207__relock1.sha256 at 2026-12-07T17:08:15Z, replaces 77fadc67ea37ababe4ee2de3ea9875cfc63ae940d6907b82cb8c5d7e8239b8c3 of line 14; field: ~/LENSIQ-field/evals/faceread-s2b-1207/relock1/faceread-s2b-check.mjs)

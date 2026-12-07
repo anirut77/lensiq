@@ -8,15 +8,19 @@
 // Printed, not judged here (reported to the owner with the numbers): the FCP (head CSS + nav.js, not touched by this change; main
 // 25a45bb9 measured 3,200 ms on 2026-12-07 before any change) and the time to the reading after the photo (on the harness the photo is
 // given the moment the control is usable, so it now includes the background download).
+// RE-LOCK 1 (phase faceread-s2b-1207__relock1, after the first harness run on 9af216a7): the repo rule of tests/unit/eval-guard.test.js
+// (a tool that reads ~/LENSIQ-field/evals imports eval-guard.mjs and calls assertLocked) was not met; main() now asserts the locked
+// harness set first. No check, target or threshold changed.
 //   node tools/faceread-s2b-check.mjs [--file=<result json>]     exit 0 = pass, 1 = fail, 2 = no result for this commit
 import { execFileSync } from "node:child_process";
 import { readFileSync, readdirSync } from "node:fs";
 import { homedir } from "node:os";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
+import { assertLocked } from "./eval-guard.mjs";
 
 const repo = resolve(dirname(fileURLToPath(import.meta.url)), "..");
-const DIR = join(homedir(), "LENSIQ-field", "evals", "faceread-s2-1206", "results");
+const FIELD = join(homedir(), "LENSIQ-field", "evals", "faceread-s2-1206"), DIR = join(FIELD, "results");
 const T = { control: 8000, camera: 15000 };
 
 /** @param {any} out the harness JSON @returns {{pass: boolean, misses: string[], row: any}} */
@@ -32,6 +36,8 @@ export function judge(out) {
 }
 
 function main() {
+  // the results judged come from the locked harness set (phase faceread-s2-1206: the harness copy and the photo, unchanged)
+  assertLocked("faceread-s2-1206", [join(FIELD, "tools", "faceread-s2.mjs"), join(FIELD, "london-001_03.jpg")]);
   const fileArg = process.argv.slice(2).find(a => a.startsWith("--file="));
   const head = execFileSync("git", ["rev-parse", "--short", "HEAD"], { cwd: repo }).toString().trim();
   let file = fileArg ? fileArg.slice(7) : null;
