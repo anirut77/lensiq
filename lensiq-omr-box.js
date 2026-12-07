@@ -113,7 +113,7 @@
     // cK = share darker than BOX.solid over the whole box, edges = how many of the 4 edge-middle patches are dark (an X or a
     // tick leaves them light; a blacked-out box does not). Ring outside the box (up to ringMax mm): 12 sectors; a circle
     // drawn round the box inks sectors on all 4 of its sides (a neighbour's circle reaches one side only).
-    const BOX = { relInk: 1.05, relAmb: 0.95, lineMin: 0.03, lineK: 1.6, narrowMax: 99, shadeEdge: 0.1, fitKeep: 0.75, brightClamp: 0, grainMax: 0.048, absFaint: 0.09, mark: 0.04, solid: 0.3, cancel: 0.8, ringInk: 0.28, ringFaint: 0.13, ring: 8, ringAmb: 5, noisyGrain: 0.04, noisyLine: 0.25, weakRel: 1.5, lightRL: 2 / 3, blankPpm: 4 };
+    const BOX = { relInk: 1.05, relAmb: 0.95, lineMin: 0.03, lineK: 1.6, narrowMax: 99, shadeEdge: 0.1, fitKeep: 0.75, brightClamp: 0, grainMax: 0.048, absFaint: 0.09, mark: 0.04, solid: 0.3, cancel: 0.8, ringInk: 0.28, ringFaint: 0.13, ring: 8, ringAmb: 5, noisyGrain: 0.04, noisyLine: 0.25, weakRel: 1.5, lightRL: 2 / 3 };
     const PPM_MIN = 3.2;
     function boxFeatures(gray, w, h, H, b, ringMax) {
       const s = b.s, at = (u, v) => { const [x, y] = apply(H, b.x + u, b.y + v); return sample(gray, w, h, x, y); };
@@ -296,15 +296,15 @@
       const faintAt = q => {
         const col = L.qcol[q].col, near = [];
         for (let k = Math.max(0, q - 2); k <= Math.min(L.n - 1, q + 2); k++) if (L.qcol[k].col === col) for (const f of fq[k]) near.push(f.line);
-        return Math.max(BOX.lineMin, BOX.lineK * med(near));
+        // paper noise = the lightest quarter of those boxes, not their median: on a sheet with many marks the median box
+        // is itself inked and would lift the threshold over a light second mark
+        const t = near.sort((x, y) => x - y);
+        return Math.max(BOX.lineMin, BOX.lineK * (t.length ? t[t.length >> 2] : 0));
       };
       // never silent on a grainy photo (grain >= noisyGrain, just under the "dark" refusal): the paper noise lifts the
       // faint-stroke threshold, so a light pencil stroke can sit under it; a stroke counted as a mark whose lines are
       // weaker than any pen / dark pencil X or tick (line < noisyLine, not a circle, not filled) is "unclear".
       const noisy = grain >= BOX.noisyGrain;
-      // a blank is only confirmed where a light pencil stroke would show: on a grainy photo, or below blankPpm pixels per
-      // mm (a 0.3 mm pencil line is about one pixel wide and can vanish), every row read as blank goes to the teacher
-      const blankUnsure = noisy || ppm < BOX.blankPpm;
       const kindOf = (f, t) => {
         const k = boxKind(f, t);
         // any photo: a mark only just past the ink yardstick (rel < weakRel) whose strokes are under two thirds as dark
@@ -319,7 +319,10 @@
       let unsure = 0;
       for (let q = 0; q < kinds.length; q++) {
         const r = boxRow(kinds[q], cancel);
-        if (blankUnsure && r.flag === "blank") { r.flag = "unsure"; r.reason = "light"; }
+        // a blank is never confirmed by the reader: a pencil stroke a little darker than the paper, or a tick hanging over
+        // the box edge, can look exactly like an empty box on any photo, so every row read as blank goes to the teacher
+        // (no grain or resolution switch to slip under)
+        if (r.flag === "blank") { r.flag = "unsure"; r.reason = "blank"; }
         marks.push(r.m); flags.push(r.flag); reasons.push(r.reason);
         if (r.flag === "unsure") unsure++;
       }
