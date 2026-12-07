@@ -84,6 +84,8 @@
   "crisis-v3-c.e2e.mjs": 99,
   "crisis-v3-d.e2e.mjs": 172,
   "crisis-v3-r2.e2e.mjs": 176,
+  "crowd-noframes.e2e.mjs": 12,
+  "crowd-p4.e2e.mjs": 8,
   "crowd-report.e2e.mjs": 20,
   "crowd.e2e.mjs": 25,
   "csp.e2e.mjs": 137,
