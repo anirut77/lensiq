@@ -1,0 +1,44 @@
+# locked 2026-12-07T00:43:23Z (tools/eval-guard.mjs lock, 40 files)
+3c9a0461b550576db7e5309ba93ad2e7005dac173ab1c1530ba28eb3ab2e59dd  manifest.json
+2b7bdc3bf462de700356056c54f44f2a0b4cd2738c62db7c9e1c9d4212623c02  phone-dim/phone-dim-01.png
+a2ef0c2bdcf9ac23874afff9d45aea87cc7af442f4adfde66766ec30fee7f5f4  phone-dim/phone-dim-02.png
+cf358da5428a5910fd7567b05d4289d50c29d1c48d8dabe698a353223d7d2bca  phone-dim/phone-dim-03.png
+d4089806fbc0104607ee499f3bfb519825dc03bb33226e3d3237dca5ae85bc38  phone-even/phone-even-01.png
+d740a6e3bc48087a775a9f43765c7245f059fdb94e726f4208c0ca260f35618e  phone-even/phone-even-02.png
+4940600e016fa28002d15c84ece7cb9299d195aa7919914b2ba219e88200d697  phone-even/phone-even-03.png
+984da1c6e095d4ae48b2fe55060913b061338450b41d672fe3a0f889c004630e  phone-uneven/phone-uneven-01.png
+aafa79348ed74d498866eff13a2be83381c2087575f49c55079a570e13cba45e  phone-uneven/phone-uneven-02.png
+83951ff22f6a244fe213895209b5f54673874dac18f5ddd5f2803e28c5f2a660  phone-uneven/phone-uneven-03.png
+a10d052908cab6ed8d374d2f5ebdf58b014c4b91e74cf776228ce92bdcb936e4  scan-dim/scan-dim-01.png
+64cf45ed4e0b3533f85d8a6f58eb04381a4cd5de46bb4023a4dcec1adeeb3fda  scan-dim/scan-dim-02.png
+a6aa6294348e7d9db45a0e34b28b9b93b7bb5540588f2a1ace182a6ebc9e1f8a  scan-dim/scan-dim-03.png
+0e128f003f6951ad1baea0441be7d03c6d598377662617ede29325ec3066ad16  scan-even/scan-even-01.png
+d2c44152d327ebab389bfde85ed2d3cfc985bdab289808a24d2f403cf88491ef  scan-even/scan-even-02.png
+af73ee4e1f83c1f3975c2a26f8922c89ddc96b7bfaa98a60e291c5541f3a09a9  scan-even/scan-even-03.png
+1c5495478066cc004b4ea97e4ca58092706c3c3971121a85668e98ae844299fc  scan-uneven/scan-uneven-01.png
+ec67d8871ad555e4e9f5d6be086088f00baf66ce8c4e7e9d368ba81905ca0f93  scan-uneven/scan-uneven-02.png
+c21ef91f25f42109cf140d0e265149c567165032e6ca08f6b657502d9259f2bf  scan-uneven/scan-uneven-03.png
+efb6c3b9c775f4aea94392d3bac059eb2baa489879ca1c738b71ad96ce1133d1  side-dim/side-dim-01.png
+adfe6db2690a48ec6c1c33008f0724282ad9de21b69269a26c4630feaf3c53ff  side-dim/side-dim-02.png
+c99b814889ebc8ff6efca31ea557dad73b7622924b925844a308a0a790b80a6d  side-dim/side-dim-03.png
+7bf33c349e93e84873611a94672046994da269139be4f5192f2222a0e2db32fe  side-even/side-even-01.png
+66759572623e0547b73e6af285192e57423fa33a8b51e4f3aee187b02ab021d8  side-even/side-even-02.png
+11fe9aa303b2e2a2119ac6db13ead1c00f9a220e677007a678bdd7633452ce15  side-even/side-even-03.png
+71dd7ba33c63d187c42cb81d76baa07000468a4e1887ce2808cb732fb5ed41c9  side-uneven/side-uneven-01.png
+eabd14da53ba8f26a117f4fbc8de5e2c752edd13c84c08a96487c55cdc486f80  side-uneven/side-uneven-02.png
+0eec79e0f91dac6ec3780ec0fb2d4afb75e964feb2ca061804836f7f834eac22  side-uneven/side-uneven-03.png
+33c84a9c55315a79d45f92bf03578f5f28bc9f6dfe243167b0d8f5062ee5a65b  tilt-dim/tilt-dim-01.png
+874a84be4f686129ac2cb44290fca9a59fb35c6e3a5f80dbafb3d944f98cf7aa  tilt-dim/tilt-dim-02.png
+898e59925d251c8935a29dff6a4bd756c2f5d35e7b01246d6514f73eece82bc4  tilt-dim/tilt-dim-03.png
+757af5b82622507114c73952d1deab101e58875f849511aaffce6b98f8fd880b  tilt-even/tilt-even-01.png
+81a04e65028a9db1c6d16e61ed8dc74e23f5010762fb4823e2697f2c324c00d5  tilt-even/tilt-even-02.png
+d41b84e4abb50324319fd6371fbe66c029ef7619c82c00f24721ef253c7c85fd  tilt-even/tilt-even-03.png
+7ae82ab39e95d78a4ddeb99684906d77e6877ea081efd48685a8ea46bc8738d1  tilt-uneven/tilt-uneven-01.png
+85c3f9c8497e2f0fc8da8611beeebc23404bad68b8d1e9ec70ab9207ae9a3ffd  tilt-uneven/tilt-uneven-02.png
+cc15265b3f7d55b73ce041f7f66b92084e5d2e6121c40fc4b65b2bdbdf0355ae  tilt-uneven/tilt-uneven-03.png
+c4f0764d2856d94bf5638aece48f63a97215213e4d91316fe3a2e4157f5152bf  omr-x-eval-gen.mjs
+1d63e8ebbe2f07cf50da4c368248e88377a5c11280cae00b499dd1a2d1e5a22e  omr-x-eval.mjs
+ed011cb6a52219d9319af503ea8cd5d3c97819c29442a5617512a0007d17c05c  omr-x.test.js
+c4f0764d2856d94bf5638aece48f63a97215213e4d91316fe3a2e4157f5152bf  tools/omr-x-eval-gen.mjs  # repo file (same commit as lock 2026-12-07T00:43:23Z; field: ~/LENSIQ-field/evals/omr-x/omr-x-eval-gen.mjs)
+1d63e8ebbe2f07cf50da4c368248e88377a5c11280cae00b499dd1a2d1e5a22e  tools/omr-x-eval.mjs  # repo file (same commit as lock 2026-12-07T00:43:23Z; field: ~/LENSIQ-field/evals/omr-x/omr-x-eval.mjs)
+ed011cb6a52219d9319af503ea8cd5d3c97819c29442a5617512a0007d17c05c  tests/unit/omr-x.test.js  # repo file (same commit as lock 2026-12-07T00:43:23Z; field: ~/LENSIQ-field/evals/omr-x/omr-x.test.js)
