@@ -162,10 +162,29 @@
     const ctx = canvas.getContext("2d");
     const TEST = !!(W0.LQDetect && LQDetect.isTest());
     let running = false, demo = false, timer = 0, model = null, kind = "test", demoT0 = 0, busy = false;
+    // Crowd sheet E: a camera that stops delivering pictures while counting (track ended / unplugged, or frozen: track
+    // live, no new frame) must not leave the last number frozen. Frames are watched with requestVideoFrameCallback
+    // (fallback: video.currentTime); with o.onDetectFail set, every tick without a fresh frame for STALL_MS is a
+    // "noframe" failure (the page warns after a few in a row and shows a dash, never 0) and nothing reaches onFrame.
+    const STALL_MS = 1500;
+    let lastFrameAt = 0, lastVT = -1, rvfc = 0;
+    const watchFrames = () => {
+      lastFrameAt = performance.now();
+      if (video.requestVideoFrameCallback && !rvfc) {
+        const onFrame = () => { lastFrameAt = performance.now(); rvfc = running && !demo ? video.requestVideoFrameCallback(onFrame) : 0; };
+        rvfc = video.requestVideoFrameCallback(onFrame);
+      }
+    };
+    const frameStalled = now => {
+      if (demo || !o.onDetectFail) return false;
+      if (!camera.active) return true;
+      if (!video.requestVideoFrameCallback) { const t = video.currentTime; if (t !== lastVT) { lastVT = t; lastFrameAt = now; } }
+      return now - lastFrameAt > STALL_MS;
+    };
     const tracker = LQTrack.newTracker(/** @type {any} */ (Object.assign({}, LQTrack.PRESET.object || LQTrack.DEFAULTS, { MIN_HITS: 2 })));
     const camera = LQCam.create(video, {
       facing: "environment", persistKey: "lqz-cam-" + o.key,
-      onChange: (c, ev) => { if (ev.type === "started" || ev.type === "resumed") layout(); },
+      onChange: (c, ev) => { if (ev.type === "started" || ev.type === "resumed") { layout(); if (running && !demo) watchFrames(); } },
       onError: (c, e) => { if (e && e.name !== "AbortError") engine(LQCam.errorText ? LQCam.errorText(e) : String(e), "err"); }
     });
     const sw = rootEl.parentElement && rootEl.parentElement.querySelector(".zc-switch");
@@ -256,7 +275,9 @@
     async function tick() {
       if (!running) return;
       const t0 = performance.now();
-      if (!busy && (demo || TEST || (camera.active && !camera.paused))) {
+      if (!busy && !demo && !camera.paused && frameStalled(t0)) {
+        o.onDetectFail("noframe", Object.assign(new Error("no camera frame"), { lqNoFrame: true }));
+      } else if (!busy && (demo || TEST || (camera.active && !camera.paused))) {
         busy = true;
         try {
           layout();
@@ -292,7 +313,7 @@
       try {
         if (!W0.isSecureContext || !navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) throw Object.assign(new Error("insecure"), { name: "Insecure" });
         const [, name] = await Promise.all([camera.start(), loadModel()]);
-        running = true; layout();
+        running = true; layout(); watchFrames();
         engine(() => name === "test"
           ? T("zc.readyTest", "พร้อม (โหมดทดสอบ: ตัวตรวจจับจำลอง)")
           : T("zc.ready", "พร้อมใช้งาน · ตัวตรวจจับ {d} · ประมวลผลในเครื่องนี้ ไม่บันทึกภาพ", { d: name }), "ok");
@@ -313,6 +334,8 @@
     }
     function stop() {
       running = false; clearTimeout(timer);
+      if (rvfc && video.cancelVideoFrameCallback) try { video.cancelVideoFrameCallback(rvfc); } catch { /* ignore */ }
+      rvfc = 0;
       if (!demo) try { camera.stop(); } catch { /* ignore */ }
       tracker.tracks = []; tracker.lost = [];
       engine(() => T("zc.stopped", "หยุดแล้ว"));
