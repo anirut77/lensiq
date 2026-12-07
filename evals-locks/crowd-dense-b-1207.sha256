@@ -1,0 +1,7 @@
+# locked 2026-12-07T16:06:19Z (tools/eval-guard.mjs lock, 3 files)
+4875e9b44590ac54ac60946e8da9d1aa0148bab515b8cde8e9ce068e9776b9ea  crowd-dense-hold.test.js
+552724b82fa7f9626733231f073e9aaede7b4344a6af1ea0081203c775788f93  crowd-dense-b.e2e.mjs
+81eb2e630b82b5f9ff4f93264bfa2be98eaeb554179f3f413b51793ba5938e13  PROTOCOL.md
+4875e9b44590ac54ac60946e8da9d1aa0148bab515b8cde8e9ce068e9776b9ea  tests/unit/crowd-dense-hold.test.js  # repo file (same commit as lock 2026-12-07T16:06:19Z; field: ~/LENSIQ-field/evals/crowd-dense-b-1207/crowd-dense-hold.test.js)
+552724b82fa7f9626733231f073e9aaede7b4344a6af1ea0081203c775788f93  tests/e2e/crowd-dense-b.e2e.mjs  # repo file (same commit as lock 2026-12-07T16:06:19Z; field: ~/LENSIQ-field/evals/crowd-dense-b-1207/crowd-dense-b.e2e.mjs)
+# field only PROTOCOL.md (lock 2026-12-07T16:06:19Z: no repo file uses it)
