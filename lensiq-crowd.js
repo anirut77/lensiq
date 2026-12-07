@@ -57,8 +57,10 @@
  *   denseFrame(dets, cfg) -> {n, overlap, low, nearCap, crowded, unsure, dense}   one detector frame (person boxes):
  *     nearCap: n >= nearCap (75 % of the detector's 40-box cap); crowded: n >= minN and >= overlapShare of the boxes overlap
  *     another box by >= iom of the smaller one; unsure: n >= minN and >= lowShare of the boxes score < lowScore.
- *   createDenseWatch(cfg) -> {push(dets) -> {on, nearCap, crowded, unsure}, reset(), state()}   on after onNeed of the last onOf
- *     frames were dense; off after offAfter frames in a row that were not (5 Hz: on in ~0.4 s, off after 2 s).
+ *   createDenseWatch(cfg) -> {push(dets, now?) -> {on, nearCap, crowded, unsure}, reset(), state()}   on after onNeed of the last
+ *     onOf frames were dense; held holdMs (30 s) after the last dense frame, or off earlier once the last offAfter frames are
+ *     clear with >= confBoxes boxes scoring >= confScore on average (a collapse to few unsure boxes keeps it on).
+ *   addLow(day, h, minute, dtMs), isLowHour(day, h), isLowMinute(day, m): dense time in optional day.lowH / day.lowM.
  *   Thresholds fixed from the REAL detector's boxes on the crowd-ladder images (synthetic renders) before the locked synthetic
  *   set crowd-dense-1207 was measured: no warning on the levels it counts within ±15 % (near 5-10, far 5-20 people).
  *   LIMIT: a collapsed count with fewer than minN boxes (e.g. 5 boxes for 160 people) does not warn by itself; the
@@ -196,6 +198,11 @@
     }
     if (!isObj(d.funnel)) d.funnel = base.funnel;
     for (const k of ["pass", "stop"]) d.funnel[k] = num(d.funnel[k]);
+    if ("lowH" in d) { if (Array.isArray(d.lowH) && d.lowH.length === 24) d.lowH = d.lowH.map(num); else delete d.lowH; }
+    if ("lowM" in d) {
+      if (!isObj(d.lowM)) delete d.lowM;
+      else for (const k of Object.keys(d.lowM)) { const v = num(d.lowM[k]); if (!/^\d{1,4}$/.test(k) || +k >= 1440 || !(v > 0)) delete d.lowM[k]; else d.lowM[k] = v; }
+    }
     return d;
   }
   function addMinute(day, m, count, dtMs) {
@@ -312,14 +319,20 @@
   }
 
   // ---------- dense scene: the count is only a lower bound (Crowd F6/A4) ----------
-  const DENSE = Object.freeze({ cap: 40, nearCap: 30, minN: 6, iom: 0.3, overlapShare: 0.55, lowScore: 0.6, lowShare: 0.35, onOf: 3, onNeed: 2, offAfter: 10 });
+  // holdMs / confScore / confBoxes (follow-up, Fable review): fixed by reasoning, not tuned on the locked set. A count that
+  // collapses (few, unsure boxes or none) is the dense failure itself, so the warning is held 30 s after the last dense
+  // frame; it ends earlier only when the last offAfter frames are all clear, hold >= confBoxes boxes (2 per frame) and score
+  // >= confScore on average (real detector, crowd-ladder: collapsed dense images 0.54-0.67, reliable ones 0.73-0.84).
+  const DENSE = Object.freeze({ cap: 40, nearCap: 30, minN: 6, iom: 0.3, overlapShare: 0.55, lowScore: 0.6, lowShare: 0.35, onOf: 3, onNeed: 2, offAfter: 10,
+    holdMs: 30000, confScore: 0.7, confBoxes: 20 });
   function denseFrame(dets, cfg = DENSE) {
     const b = (Array.isArray(dets) ? dets : []).filter(d => d && d.w > 0 && d.h > 0 && (d.label == null || d.label === "person"));
     const n = b.length;
-    let over = 0, low = 0;
+    let over = 0, low = 0, scoreSum = 0;
     for (let i = 0; i < n; i++) {
       const a = b[i];
       if (Number(a.score) < cfg.lowScore) low++;
+      scoreSum += Number(a.score) || 0;
       for (let j = 0; j < n; j++) {
         if (j === i) continue;
         const o = b[j];
@@ -329,25 +342,45 @@
     }
     const overlap = n ? over / n : 0, lowS = n ? low / n : 0;
     const nearCap = n >= cfg.nearCap, crowded = n >= cfg.minN && overlap >= cfg.overlapShare, unsure = n >= cfg.minN && lowS >= cfg.lowShare;
-    return { n, overlap, low: lowS, nearCap, crowded, unsure, dense: nearCap || crowded || unsure };
+    return { n, overlap, low: lowS, scoreSum, nearCap, crowded, unsure, dense: nearCap || crowded || unsure };
   }
+  // push(dets, now?): now in ms; without it every frame counts as 200 ms (5 Hz)
   function createDenseWatch(cfg = DENSE) {
-    let hist = [], quiet = 0, on = false, last = { nearCap: false, crowded: false, unsure: false };
+    const FRAME_MS = 200;
+    let hist = [], recent = [], on = false, clock = -FRAME_MS, lastDense = -Infinity, last = { nearCap: false, crowded: false, unsure: false };
     const state = () => ({ on, nearCap: on && last.nearCap, crowded: on && last.crowded, unsure: on && last.unsure });
     return {
-      push(dets) {
+      push(dets, now) {
+        const t = clock = Number.isFinite(now) ? Number(now) : clock + FRAME_MS;
         const f = denseFrame(dets, cfg);
         hist.push(f.dense); if (hist.length > cfg.onOf) hist.shift();
-        quiet = f.dense ? 0 : quiet + 1;
-        if (f.dense) last = { nearCap: f.nearCap, crowded: f.crowded, unsure: f.unsure };
+        recent.push(f); if (recent.length > cfg.offAfter) recent.shift();
+        if (f.dense) { lastDense = t; last = { nearCap: f.nearCap, crowded: f.crowded, unsure: f.unsure }; }
         if (!on && hist.filter(Boolean).length >= cfg.onNeed) on = true;
-        else if (on && quiet >= cfg.offAfter) on = false;
+        else if (on) {
+          if (t - lastDense >= cfg.holdMs) on = false;
+          else if (recent.length >= cfg.offAfter && recent.every(r => !r.dense)) {
+            const n = recent.reduce((a, r) => a + r.n, 0), sc = recent.reduce((a, r) => a + r.scoreSum, 0);
+            if (n >= cfg.confBoxes && sc / n >= cfg.confScore) on = false; // clearly sparse and confident: the crowd has gone
+          }
+        }
         return state();
       },
-      reset() { hist = []; quiet = 0; on = false; last = { nearCap: false, crowded: false, unsure: false }; },
+      reset() { hist = []; recent = []; on = false; clock = -FRAME_MS; lastDense = -Infinity; last = { nearCap: false, crowded: false, unsure: false }; },
       state
     };
   }
+  // dense time in the day record (optional fields: records written before keep their shape)
+  //   lowH: ms per hour while the dense warning was on (24 numbers); lowM: {minute of day: ms}
+  function addLow(day, h, m, dtMs) {
+    if (!(dtMs > 0) || !(h >= 0 && h < 24) || !(m >= 0 && m < 1440)) return;
+    if (!Array.isArray(day.lowH) || day.lowH.length !== 24) day.lowH = z24();
+    if (!isObj(day.lowM)) day.lowM = {};
+    day.lowH[h | 0] += dtMs;
+    const k = String(m | 0); day.lowM[k] = (day.lowM[k] || 0) + dtMs;
+  }
+  const isLowHour = (day, h) => !!day && Array.isArray(day.lowH) && day.lowH[h] > 0;
+  const isLowMinute = (day, m) => !!day && isObj(day.lowM) && day.lowM[String(m)] > 0;
 
   // ---------- detection health (the count itself failed) ----------
   // The detector can throw (model / backend error) or the camera can give no picture. Without this the page froze on the last
@@ -369,7 +402,8 @@
   const r2 = v => Math.round(v * 100) / 100;
   function compactDay(day) {
     const d = ensureDay(day);
-    d.minutes = {};
+    d.minutes = {}; delete d.lowM;
+    if (d.lowH) d.lowH = d.lowH.map(Math.round);
     for (const k of Object.keys(d.hourly)) d.hourly[k] = d.hourly[k].map(Math.round);
     d.heat.d = d.heat.d.map(r2);
     for (const g of Object.values(d.heatH)) g.d = g.d.map(Math.round); // whole person-seconds: ~2-3 KB for a 10-hour day
@@ -388,7 +422,7 @@
   const api = { CROSS, lineSide, segmentsIntersect, crossStep, foot, createLineCounter, newGrid, gridAdd, gridMax, gridNorm, heatColor,
     newDay, ensureDay, addMinute, hourAvg, peakHours, series, zoneStat, avgDwellSec, density, rate, funnelRates, densityLevel, aggDay,
     DAY_KEEP, compactDay, planPrune, HEAT_H, heatHour, heatHours, addCross, quarterTable, zoneSummary, hotShare, peakReport, marketingTables,
-    QUALITY, countQuality, DENSE, denseFrame, createDenseWatch, HEALTH, createHealth };
+    QUALITY, countQuality, DENSE, denseFrame, createDenseWatch, addLow, isLowHour, isLowMinute, HEALTH, createHealth };
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   if (typeof window !== "undefined") root.LQCrowd = api;
 })(typeof window !== "undefined" ? window : globalThis);

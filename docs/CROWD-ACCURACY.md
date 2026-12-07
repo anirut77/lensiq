@@ -279,14 +279,30 @@ counting. None of these variants addresses dense crowds (Shibuya ≈ 300 people)
   the zone labels on the picture and the day's peak if it was reached while dense; "—" still wins when the count failed.
   A frame is dense when it has **≥ 30 boxes** (75 % of the detector's 40-box cap), or **≥ 6 boxes of which ≥ 55 %
   overlap** another box by ≥ 30 % of the smaller one, or **≥ 6 boxes of which ≥ 35 % score below 0.6**; the warning turns
-  on after 2 of the last 3 frames and off after 10 frames (2 s) in a row that are not dense. Thresholds were fixed from the
+  on after 2 of the last 3 frames. **Hold (follow-up after the Fable review, fixed by reasoning, not tuned on the set):**
+  once on it stays on for **30 s after the last dense frame**, because a count that collapses to a few unsure boxes or to
+  none is the dense failure itself. It ends earlier only when the last 10 frames are all clear, hold ≥ 20 boxes (2 per
+  frame) and score ≥ 0.7 on average (real detector on the crowd-ladder images: collapsed dense images averaged 0.54-0.67,
+  images counted within ±15 % averaged 0.73-0.84). So after a real crowd leaves, the warning can stay on up to 30 s.
+  While it is on, a raised capacity alert shows "≥ N" and is **held** (no "back to normal" message on a collapsing
+  count), and the warning says that zone capacity alerts may not fire because the number is a minimum.
+  **Records:** dense time is kept per hour and per minute (`day.lowH`, `day.lowM`, optional; older records keep their
+  shape), per zone (`lowMs`) and for the day peak (`peakLow`, also set when the peak came in the 3 s before the warning
+  turned on). The summary shows "≥" on the peak and zone peaks plus the dense minutes and hours; the busiest-hour tile,
+  hourly chart tips and the 2-hour series caption are marked. Both CSV exports get a **"ค่าต่ำสุด (ภาพหนาแน่น)" / "Lower
+  bound (scene too crowded)" column appended at the end** of the hourly, minute and zone tables (and the peak row /
+  marketing summary), 1 = the row includes dense time; every older column keeps its position (no header version bump).
+  Not marked yet: the printable peak report and the LQAgg summary pack. Thresholds were fixed from the
   real detector's boxes on the crowd-ladder images before the locked synthetic set `crowd-dense-1207` was measured.
   Results (**source: synthetic**, simulated detector output, `tools/crowd-dense-eval.mjs`): dense + crowded scenes warned
   16 / 16, sparse + medium 0 / 16. Cross-check (**synthetic rendered images, real detector**): no warning on the ladder
   levels counted within ±15 % (near 5-10, far 5-20 people); warning on near 40 / 80 people 5 / 5 each, near 160 4 / 5,
   far 80 / 160 5 / 5 each, far 40 3 / 5, far 320 3 / 5, near 20 1 / 5. **Limit:** a collapse to fewer than 6 boxes
   (one near-160 image: 5 boxes for 160 people) and a sparse-looking far crowd of 20-25 confident boxes do not warn on
-  their own; the "expected crowd" setting above remains the guard for those.
+  their own; the "expected crowd" setting above remains the guard for those. **Possible false warning:** a near queue of
+  6 or more confident people standing in a row overlaps in the picture (≥ 55 % of the boxes) and warns although it may be
+  counted correctly; not measured (the synthetic set has no such scene). The English dictionary is fetched with the same
+  `?v=` as `i18n/zh-crowd.js` (lensiq-i18n.js copies the zh tag's query), so one version per file.
 - **"People look small" hint** when at least 2 people are in view and the median box height over the last ~5 s is below
   **10 % of the frame height** (the measured 37–59 % undercount zone), with the fix: move the camera closer or draw the
   zone over the near part only.
