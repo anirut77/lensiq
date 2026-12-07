@@ -36,14 +36,23 @@
     for (var i = 0; i < tags.length; i++) if (re.test(tags[i].getAttribute("src") || "")) return String(tags[i].getAttribute("src"));
     return "";
   };
-  /** one script, once; ordered with the other page files; rejects (and may be tried again) when it fails */
+  /** one script, once; ordered with the other page files. A dropped connection (a phone network, a busy server) is tried again twice,
+   *  0.5 s and 1 s later; then it rejects (and the next action may try again). A retried file runs after the others: only
+   *  lensiq-look-lint.js reads another file when it runs (LQMeritLint), which nav.js also loads, earlier, at DOMContentLoaded. */
   function load(src) {
     if (!src) return Promise.reject(new Error("faceread: lazy tag missing"));
     if (!loads[src]) loads[src] = new Promise(function (res, rej) {
-      var sc = d.createElement("script"); sc.src = src; sc.async = false;
-      sc.onload = function () { res(); };
-      sc.onerror = function () { delete loads[src]; sc.remove(); rej(new Error("faceread: not loaded: " + src)); };
-      (d.head || d.documentElement).appendChild(sc);
+      var tries = 0;
+      (function go() {
+        var sc = d.createElement("script"); sc.src = src; sc.async = false;
+        sc.onload = function () { res(); };
+        sc.onerror = function () {
+          sc.remove();
+          if (++tries < 3) { setTimeout(go, 500 * tries); return; }
+          delete loads[src]; rej(new Error("faceread: not loaded: " + src));
+        };
+        (d.head || d.documentElement).appendChild(sc);
+      })();
     });
     return loads[src];
   }
