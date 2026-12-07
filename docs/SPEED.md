@@ -333,3 +333,35 @@ synthetic, emulated mid-range phone. Guard: `tests/unit/palm-s2-split.test.js` (
 - Result a35f5661: first usable control 7,729 / 7,653 / 7,666 ms, median **7,666 ms** (target 8,000; before: 7,980-8,028);
   FCP median 2,748 ms (target 3,000); camera ready 128 ms. Load 6.9-9.0. File: s2-2026-12-04T13-10-03-061Z.json.
 - S1 (unthrottled, 3 runs): palm.html 1,933 KB / 39 requests against 3,390 KB / 41 (≥ 2 % headroom kept). Budgets unchanged.
+
+## Fortune text pages S2 + S1 headroom (branch fortune-s2-1206, 2026-12-07; owner inbox 86 item 1)
+
+Harness `tools/fortune-s2.mjs` (locked, `fortune-90`), median of 3 cold runs per page, load average 1.7-5.8, behind
+`tools/load-guard.mjs`; S1 = the `speed-budget.e2e.mjs` call (`measureOnce`, unthrottled), 3 runs. Source: synthetic, emulated
+mid-range phone (headless Chrome). Local server note: macOS resets connections past `python3 -m http.server`'s listen backlog of 5
+when ~20 preloaded scripts start at once (the preload commits did this locally; CI on Linux did not); the numbers below were taken
+with the same server and a backlog of 128 (a PATH wrapper for the measurement only; no repo file changed).
+
+1. `fortune-ai.js` comments moved word for word to docs/FORTUNE-AI-NOTES.md (581,169 -> 439,122 bytes; same syntax tree).
+2. Preloads in `<head>` on the 13 text pages (same method as the hub, 2bdd1f4a).
+3. On 11 pages `fortune-ai.js` becomes a gated lazy tag: fetched after DOMContentLoaded; reading actions taken before it ran are
+   held and replayed (fortune-read.js gate). numbers and dream keep it parser-run (they pass with 1 + 2).
+
+| Page | S2 control ms: ade16a4f | preloads b50c0976 | gate d72d6ad3 | S1 KB ade16a4f -> d72d6ad3 (budget, headroom) |
+|---|---|---|---|---|
+| horoscope | 18,406 | 9,108 | 6,757 | 1,545 -> 1,411 (1,570, 10.1 %) |
+| bazi | 18,137 | 8,260 | 5,894 | 1,392 -> 1,258 (1,420, 11.4 %) |
+| taksa | 17,529 | 8,214 | 5,783 | 1,383 -> 1,249 (1,420, 12.0 %) |
+| lek7 | 18,272 | 8,610 | 6,174 | 1,414 -> 1,280 (1,420, 9.9 %) |
+| lifegraph | 17,625 | 8,196 | 5,828 | 1,384 -> 1,250 (1,420, 12.0 %) |
+| report | 18,749 | 8,747 | 6,301 | 1,412 -> 1,279 (1,470, 13.0 %) |
+| iching | 17,199 | 7,918 | 5,582 | 1,336 -> 1,202 (1,340, 10.3 %) |
+| fengshui | 17,913 | 8,175 | 5,747 | 1,360 -> 1,226 (1,380, 11.2 %) |
+| zodiac | 18,301 | 8,406 | 5,991 | 1,427 -> 1,294 (1,430, 9.5 %) |
+| astro | 20,364 | 9,359 | 6,926 | 1,593 -> 1,460 (1,600, 8.8 %) |
+| tarot | 16,891 | 8,877 | 6,425 | 1,491 -> 1,357 (1,620, 16.2 %) |
+| numbers | 15,615 | 7,602 | 7,626 | 1,272 -> 1,138 (1,310, 13.1 %) |
+| dream | 16,531 | 7,772 | 7,752 | 1,299 -> 1,165 (1,390, 16.2 %) |
+
+FCP: 2,640-2,704 ms before, 2,316-2,428 ms after (target 3,000). Requests unchanged. Budgets unchanged. Result files:
+~/LENSIQ-field/evals/fortune-90/results/s2-2026-12-07T03-*.json; logs ~/LENSIQ-field/work/fortune-s2-1206/log2-{before,preload,gate}.txt.
