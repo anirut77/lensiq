@@ -1,0 +1,3 @@
+# locked 2026-12-07T22:31:46Z (tools/eval-guard.mjs lock, 1 file)
+a76a74dc30b136626b4b167c643ddc363225aad89bfb253cc9b96a1960dfd500  pii-merge-range.test.js
+a76a74dc30b136626b4b167c643ddc363225aad89bfb253cc9b96a1960dfd500  tests/unit/pii-merge-range.test.js  # repo file (same commit as lock 2026-12-07T22:31:46Z; field: ~/LENSIQ-field/evals/pii-merge-1207/pii-merge-range.test.js)
