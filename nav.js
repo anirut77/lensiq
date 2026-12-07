@@ -211,8 +211,9 @@
     });
   })();
 
+  devHook();
   var header = /** @type {HTMLElement} */ (document.getElementById("siteNav") || document.querySelector("header.nav"));
-  if (!header) { thaiBreaks(); models(); registerSW(); legalFoot(); reportHook(); meritHook(); devHook(); return; }
+  if (!header) { thaiBreaks(); models(); registerSW(); legalFoot(); reportHook(); meritHook(); return; }
   if (!header.classList.contains("nav")) header.classList.add("nav");
 
   var page = (location.pathname.split("/").pop() || "index.html").toLowerCase();
@@ -474,7 +475,6 @@
   legalFoot();
   reportHook();
   meritHook();
-  devHook();
   selFull();
 
   function thaiBreaks() {
@@ -854,7 +854,6 @@
     ["resize", "load", "lq-lang"].forEach(function (e) { addEventListener(e, go); });
     D.addEventListener("change", go, true); D.addEventListener("click", go, true); go();
   }
-  // dev-only dots (inbox 91/92): ?dev=1 on, ?dev=0 off
   function devHook() {
     var q = location.search, m = /[?&]dev=([01])\b/.exec(q), k = "lq-dev";
     try {
