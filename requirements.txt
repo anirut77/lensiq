@@ -27,7 +27,7 @@ pdfminer.six==20251107
 pypdfium2==5.15.0
 Pillow==11.3.0
 charset-normalizer==3.5.2
-cryptography==50.0.2
+cryptography==51.0.1
 cffi==2.0.0
 pycparser==2.23
 
