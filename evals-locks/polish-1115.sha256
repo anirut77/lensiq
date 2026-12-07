@@ -6,3 +6,11 @@
 bb07669eac33bcd7b9cedc8f4a2b4c0bdd66a4563deeabae07dd2fdf4a968a57  relock1/polish-1115.e2e.mjs
 5c334fd430843a493fd4b2ea4c98a314605de4f434506df7706cd9f7ff727987  relock1/NOTE.txt
 bb07669eac33bcd7b9cedc8f4a2b4c0bdd66a4563deeabae07dd2fdf4a968a57  tests/e2e/polish-1115.e2e.mjs  # repo file (same commit as lock 2026-12-07T15:03:47Z; field: ~/LENSIQ-field/evals/polish-1115/relock1/polish-1115.e2e.mjs)
+# locked 2026-12-07T16:34:14Z (tools/eval-guard.mjs lock, 2 files)
+bb07669eac33bcd7b9cedc8f4a2b4c0bdd66a4563deeabae07dd2fdf4a968a57  relock2/polish-1115.e2e.mjs
+13e039d88de4255aa7b86821a4efe735bf09658caddede07682372b4ad62d857  relock2/NOTE.txt
+bb07669eac33bcd7b9cedc8f4a2b4c0bdd66a4563deeabae07dd2fdf4a968a57  tests/e2e/polish-1115.e2e.mjs  # repo file (same commit as lock 2026-12-07T16:34:14Z; field: ~/LENSIQ-field/evals/polish-1115/relock2/polish-1115.e2e.mjs)
+# locked 2026-12-07T16:34:25Z (tools/eval-guard.mjs lock, 2 files)
+e2d9a4606d2880c9cbdf537476db29be29ff33d2aef9448fae657f0da00a43bc  relock3/polish-1115.e2e.mjs
+3141146ea9ea42cedb9a287470ff52f08299f54ffd34e2875b9532888329c27c  relock3/NOTE.txt
+e2d9a4606d2880c9cbdf537476db29be29ff33d2aef9448fae657f0da00a43bc  tests/e2e/polish-1115.e2e.mjs  # repo file (same commit as lock 2026-12-07T16:34:25Z; field: ~/LENSIQ-field/evals/polish-1115/relock3/polish-1115.e2e.mjs)

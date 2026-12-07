@@ -31,7 +31,9 @@ async function feedback(page, formSel, { scope = null, onScreen = false } = {}) 
   return page.evaluate(async ([formSel, scope, onScreen]) => {
     const f = /** @type {HTMLFormElement} */ (document.querySelector(formSel));
     const b = f.querySelector("[type=submit]") || f;
-    b.scrollIntoView({ block: "center" });
+    // instant: the site sets html{scroll-behavior:smooth}, so a plain scrollIntoView() is an animation that a busy headless Chrome may not
+    // even start within the 300 ms below (seen: scrollY still 0 after 900 ms); the message then sat below the screen edge (p-010 TH / EN)
+    b.scrollIntoView({ block: "center", behavior: "instant" });
     await new Promise(r => setTimeout(r, 300));
     const root = scope ? document.querySelector(scope) : document;
     const live = () => [...root.querySelectorAll("[role=status],[role=alert],[aria-live],.toast,.form-msg")];
