@@ -17,3 +17,7 @@ c01adc193aa520b558da37104a59e303278f7325ad53e840c5a0dd7e0caa2b53  relock2/dev-up
 385e74aa5533022b6672518486e6f2acd6da10eecb0d5d47819bbfe5043f098a  relock2/NOTE.txt
 c01adc193aa520b558da37104a59e303278f7325ad53e840c5a0dd7e0caa2b53  tests/unit/dev-updates-customer.test.js  # repo file (same commit as lock 2026-12-07T07:47:41Z; field: ~/LENSIQ-field/evals/dev-updates-1207/relock2/dev-updates-customer.test.js)
 # field only relock2/NOTE.txt (lock 2026-12-07T07:47:41Z: no repo file uses it)
+# locked 2026-12-07T14:41:29Z (tools/eval-guard.mjs lock, 2 files)
+6c07fc85ca31342fd74c18efe591586659d0cd2b67a0278f83709f97ddb466bc  relock3/dev-updates-customer-pin.test.js
+9624394cf05207cdf484fac9f4193237a8a6687157fed69ee025cd75a8315e8c  relock3/NOTE.txt
+6c07fc85ca31342fd74c18efe591586659d0cd2b67a0278f83709f97ddb466bc  tests/unit/dev-updates-customer-pin.test.js  # repo file (same commit as lock 2026-12-07T14:41:29Z; field: ~/LENSIQ-field/evals/dev-updates-1207/relock3/dev-updates-customer-pin.test.js)
