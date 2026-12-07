@@ -3,3 +3,6 @@
 c85be9ea120e6014a33c823ccc9f13b8c3be85b880894ac3d0956e3a5dbdb618  NOTE.txt
 3dd7b695a787c4833d2f7ef67d74306d893dee3ca445f448d07924b4e76a1413  tests/e2e/fengshui-lang-1207.e2e.mjs  # repo file (same commit as lock 2026-12-07T16:56:53Z; field: ~/LENSIQ-field/evals/fortune-pet-1207/fengshui-lang-1207.e2e.mjs)
 # field only NOTE.txt (lock 2026-12-07T16:56:53Z: no repo file uses it)
+# locked 2026-12-07T16:57:24Z (tools/eval-guard.mjs lock, 1 file)
+99bf8dfead00fa8b6a576f9e49b2b3f9090e107243225bbb83df3925536397ad  fortune-en-tiles-1207.e2e.mjs
+99bf8dfead00fa8b6a576f9e49b2b3f9090e107243225bbb83df3925536397ad  tests/e2e/fortune-en-tiles-1207.e2e.mjs  # repo file (same commit as lock 2026-12-07T16:57:24Z; field: ~/LENSIQ-field/evals/fortune-pet-1207/fortune-en-tiles-1207.e2e.mjs)
