@@ -45,7 +45,7 @@
   function clampInt(v, lo, hi, d) { v = Math.round(Number(v)); return isFinite(v) ? Math.min(hi, Math.max(lo, v)) : d; }
   function layout(o) {
     o = o || {};
-    if (o.kind === "box") return boxLayout(o);
+    if (o.kind === "box") return boxApi().boxLayout(o);
     const n = clampInt(o.n, 1, 100, 20), choices = clampInt(o.choices, 4, 5, 4) === 5 ? 5 : 4;
     const idDigits = clampInt(o.idDigits == null ? 5 : o.idDigits, 0, 10, 5);
     const labels = LABELS[o.labels] ? o.labels : "en";
@@ -72,42 +72,6 @@
     const code = bits.map((b, i) => ({ x: CODE.x + i * CODE.step, y: CODE.y, s: CODE.s, on: b }));
     return { kind: "bubble", w: A4W, h: A4H, n, choices, idDigits, labels, rows, cols, letters: LABELS[labels].slice(0, choices),
       markers: MC.map(([x, y]) => ({ x, y, s: MARK })), bar: Object.assign({}, BAR), code, q, qcol, id };
-  }
-  /** X-sheet (plain paper, entry 89): square choice boxes the student marks with X, a tick or a circle around the box; a box
-   * fully blacked out = cancelled (teacher setting). Same markers / bar / format-code row as the bubble sheet, but the
-   * parity bit is inverted (a box sheet read as a bubble sheet, or the other way round, is refused as "wrong format"),
-   * plus a second code row: the 12-bit exam code (1..4095) + even parity, so a sheet printed for another exam is refused.
-   * b = {x, y, r, s}: s = half the box side (mm), r = s (tap / highlight radius); L.ring[q|id] = the outer radius (mm) the
-   * reader may look at for a circle drawn around a box without touching the next box. */
-  function boxLayout(o) {
-    const n = clampInt(o.n, 1, 100, 20), choices = clampInt(o.choices, 4, 5, 4) === 5 ? 5 : 4;
-    const idDigits = clampInt(o.idDigits == null ? 5 : o.idDigits, 0, 10, 5);
-    const labels = LABELS[o.labels] ? o.labels : "en";
-    const examCode = clampInt(o.examCode, 0, 4095, 0);
-    const rows = n <= 20 ? 10 : n <= 60 ? 20 : 25, cols = Math.ceil(n / rows);
-    const pitchX = 6.8, pitchY = 6.2, s = 2, numW = 10;
-    const colW = numW + s + (choices - 1) * pitchX + s, span = 166, slot = span / cols;
-    const q = [], qcol = [];
-    for (let i = 0; i < n; i++) {
-      const c = Math.floor(i / rows), rr = i % rows;
-      const x0 = 22 + c * slot + (slot - colW) / 2;
-      const y = 102 + rr * pitchY + Math.floor(rr / 5) * 2;
-      const row = [];
-      for (let k = 0; k < choices; k++) row.push({ x: +(x0 + numW + s + k * pitchX).toFixed(2), y: +y.toFixed(2), r: s, s });
-      q.push(row); qcol.push({ col: c, x0: +x0.toFixed(2) });
-    }
-    const id = [], idS = 1.9, idPX = 6.4, idPY = 5.8;
-    const idX0 = 188 - idS - (idDigits - 1) * idPX;
-    for (let d = 0; d < idDigits; d++) {
-      const col = [];
-      for (let v = 0; v < 10; v++) col.push({ x: +(idX0 + d * idPX).toFixed(2), y: +(37 + v * idPY).toFixed(2), r: idS, s: idS });
-      id.push(col);
-    }
-    const code = codeBits(n, choices, "box").map((b, i) => ({ x: CODE.x + i * CODE.step, y: CODE.y, s: CODE.s, on: b }));
-    const code2 = examBits(examCode).map((b, i) => ({ x: CODE2.x + i * CODE.step, y: CODE.y, s: CODE.s, on: b }));
-    return { kind: "box", w: A4W, h: A4H, n, choices, idDigits, labels, rows, cols, letters: LABELS[labels].slice(0, choices),
-      markers: MC.map(([x, y]) => ({ x, y, s: MARK })), bar: Object.assign({}, BAR), code, code2, examCode, q, qcol, id,
-      ring: { q: +(Math.min(pitchX, pitchY) - s - 0.45).toFixed(2), id: +(Math.min(idPX, idPY) - idS - 0.45).toFixed(2) } };
   }
   function examBits(v) {
     const b = [];
@@ -139,7 +103,7 @@
   const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, ch => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", "\"": "&quot;", "'": "&#39;" })[ch]);
   /** text: {title, name, cls, no, date, id, idHint, fill, footer} — every value is escaped */
   function sheetSvg(L, text) {
-    if (L.kind === "box") return boxSvg(L, text);
+    if (L.kind === "box") return boxApi().boxSvg(L, text);
     const t = text || {}, o = [];
     const f = (n, d) => (+n).toFixed(d == null ? 2 : d);
     o.push(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${A4W} ${A4H}" width="${A4W}mm" height="${A4H}mm" class="om-svg" font-family="Prompt, 'Noto Sans Thai', sans-serif">`);
@@ -188,61 +152,6 @@
   /** X-sheet SVG. text: {title, name, cls, date, id, fill, ex: {x, tick, circle, cancel}, cancel (bool: the legend shows
    * the blacked-out box), codeL, footer} — every value is escaped. Nothing is printed inside a choice box (the reader
    * measures ink there); letters head each column, digits stand left of the student-number grid. */
-  function boxSvg(L, text) {
-    const t = text || {}, o = [], ex = t.ex || {};
-    const f = (n, d) => (+n).toFixed(d == null ? 2 : d);
-    const th = L.labels === "th" ? " lang=\"th\"" : "";
-    const sq = (x, y, s, w) => `<rect x="${f(x - s)}" y="${f(y - s)}" width="${f(2 * s)}" height="${f(2 * s)}" fill="none" stroke="#222" stroke-width="${w || 0.3}"/>`;
-    o.push(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${A4W} ${A4H}" width="${A4W}mm" height="${A4H}mm" class="om-svg om-box" font-family="Prompt, 'Noto Sans Thai', sans-serif">`);
-    o.push(`<rect x="0" y="0" width="${A4W}" height="${A4H}" fill="#fff"/>`);
-    for (const m of L.markers) o.push(`<rect x="${f(m.x - m.s / 2)}" y="${f(m.y - m.s / 2)}" width="${m.s}" height="${m.s}" fill="#000"/>`);
-    o.push(`<rect x="${L.bar.x}" y="${L.bar.y}" width="${L.bar.w}" height="${L.bar.h}" fill="#000"/>`);
-    for (const c of L.code.concat(L.code2 || [])) {
-      if (c.on) o.push(`<rect x="${f(c.x - c.s / 2)}" y="${f(c.y - c.s / 2)}" width="${c.s}" height="${c.s}" fill="#000"/>`);
-      else o.push(`<rect x="${f(c.x - 0.4)}" y="${f(c.y - 0.4)}" width="0.8" height="0.8" fill="#bbb"/>`);
-    }
-    o.push(`<text x="22" y="27" font-size="5" font-weight="600" fill="#000">${esc(t.title)}</text>`);
-    o.push(`<text x="22" y="32.6" font-size="3" fill="#000">${esc(t.codeL)}</text>`);
-    const lineEnd = L.idDigits ? L.id[0][0].x - 7 : 188;
-    const line = (y, label) => o.push(`<text x="22" y="${y}" font-size="3.4" fill="#000">${esc(label)}</text>` +
-      `<line x1="${22 + Math.max(14, String(label || "").length * 1.9)}" y1="${y + 0.8}" x2="${f(lineEnd)}" y2="${y + 0.8}" stroke="#555" stroke-width="0.25"/>`);
-    line(40, t.name); line(48, t.cls); line(56, t.date);
-    // the instruction wraps at " · " into two lines so it never runs into the student-number grid
-    String(t.fill || "").split(" · ").slice(0, 2).forEach((part, i) => o.push(`<text x="22" y="${i ? 67.6 : 64}" font-size="2.9" fill="#000">${esc(part)}</text>`));
-    // legend: what counts as an answer (X, tick, circle) and, when the teacher uses it, a blacked-out box = cancelled
-    const lg = [[24, "x", ex.x], [46, "tick", ex.tick], [68, "circle", ex.circle]];
-    if (t.cancel) lg.push([90, "cancel", ex.cancel]);
-    for (const [x, kind, label] of lg) {
-      const y = 71;
-      o.push(sq(x, y, 2));
-      if (kind === "x") o.push(`<path d="M${x - 1.6} ${y - 1.6}l3.2 3.2M${x + 1.6} ${y - 1.6}l-3.2 3.2" stroke="#000" stroke-width="0.5" stroke-linecap="round"/>`);
-      if (kind === "tick") o.push(`<path d="M${x - 1.6} ${y}l1.2 1.5l2.4 -3.4" fill="none" stroke="#000" stroke-width="0.5" stroke-linecap="round" stroke-linejoin="round"/>`);
-      if (kind === "circle") o.push(`<ellipse cx="${x}" cy="${y}" rx="3.3" ry="3.1" fill="none" stroke="#000" stroke-width="0.45"/>`);
-      if (kind === "cancel") o.push(`<rect x="${x - 2}" y="${y - 2}" width="4" height="4" fill="#000"/>`);
-      o.push(`<text x="${x + 4.4}" y="${y + 1.1}" font-size="2.8" fill="#000">${esc(label)}</text>`);
-    }
-    if (L.idDigits) {
-      const x0 = L.id[0][0].x - 3.2;
-      o.push(`<text x="${f(x0)}" y="24.6" font-size="3" fill="#000">${esc(t.id)}</text>`);
-      for (const col of L.id) o.push(`<rect x="${f(col[0].x - 2.8)}" y="26.2" width="5.6" height="6.4" fill="none" stroke="#555" stroke-width="0.25"/>`);
-      for (let v = 0; v < 10; v++) o.push(`<text x="${f(L.id[0][v].x - 4.4)}" y="${f(L.id[0][v].y + 1)}" font-size="2.6" text-anchor="end" fill="#333">${v}</text>`);
-      for (const col of L.id) for (const b of col) o.push(sq(b.x, b.y, b.s, 0.25));
-    }
-    const done = new Set();
-    L.q.forEach((row, i) => {
-      const col = L.qcol[i];
-      if (!done.has(col.col)) {
-        done.add(col.col);
-        row.forEach((b, k) => o.push(`<text x="${b.x}" y="${f(b.y - 4.6)}" font-size="3" font-weight="600" text-anchor="middle" fill="#000"${th}>${esc(L.letters[k])}</text>`));
-      }
-      o.push(`<text x="${f(row[0].x - row[0].s - 4.2)}" y="${f(row[0].y + 1.1)}" font-size="3" text-anchor="end" fill="#000">${i + 1}</text>`);
-      for (const b of row) o.push(sq(b.x, b.y, b.s));
-    });
-    o.push(`<text x="22" y="277.4" font-size="2.6" fill="#555">${esc(t.footer)}</text>`);
-    o.push("</svg>");
-    return o.join("");
-  }
-
   // ---------------------------------------------------------------- image helpers
   function toGray(rgba, w, h) {
     const g = new Uint8Array(w * h);
@@ -515,7 +424,7 @@
   const NODE = typeof module === "object" && !!module.exports;
   let BX = null;
   const boxReady = () => !!BX || NODE || !!root.LQOMRBOX;
-  const boxApi = () => BX || (BX = (NODE ? require("./lensiq-omr-box.js") : root.LQOMRBOX)({ apply, sample, solve }));
+  const boxApi = () => BX || (BX = (NODE ? require("./lensiq-omr-box.js") : root.LQOMRBOX)({ apply, sample, solve, clampInt, LABELS, CODE, CODE2, codeBits, examBits, A4W, A4H, MC, MARK, BAR, esc }));
   function warp(gray, w, h, H, ppm) {
     const k = ppm || 2, W = Math.round(A4W * k), Hh = Math.round(A4H * k), out = new Uint8ClampedArray(W * Hh);
     for (let y = 0; y < Hh; y++) for (let x = 0; x < W; x++) {
