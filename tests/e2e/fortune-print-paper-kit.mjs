@@ -24,6 +24,9 @@
 //      same PDF page; nothing else in any check changes.
 //   2. R6 is also checked on the A5 report (new check "R6 <page> A5"), and the run-wide "at least one swatch" check counts A5 and
 //      80 mm swatches: no EN page's 80 mm short version holds a swatch, so the 80 mm count alone left R6 unexercised in EN.
+// RE-LOCK relock24 (2026-12-08, before any product change; ~/LENSIQ-field/evals/fortune-print/relock24/NOTE.txt): the numbers recipe
+//   (copied with the others from fortune-share-print-kit.mjs) is removed. This kit never ran it (numbers is not in PAGES) and its
+//   synthetic phone-shaped input made tools/pii-scan.mjs report the file. No check, page or rule changes.
 import { assert } from "./cdp.mjs";
 import { readFileSync } from "node:fs";
 
@@ -109,10 +112,6 @@ const ALL = {
       await ev(p, () => document.getElementById("hsGo").click()); await p.waitFor(sections(3), 20000);
     },
     typed: [NAME, "1990", "2533"],
-  },
-  numbers: {
-    read: async p => { await ev(p, setSel("nmPhone", "0812345678")); await ev(p, () => document.getElementById("nmGo").click()); await p.waitFor(sections(2), 15000); },
-    typed: ["0812345678", "081-234-5678", "081 234 5678"],
   },
   fengshui: {
     read: async p => {

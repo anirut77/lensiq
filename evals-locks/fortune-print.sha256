@@ -173,3 +173,9 @@ c3b089885fa3a707717bcbdf0d98679032ffde01f03e3485b0dad12c4358bb94  relock23/NOTE.
 ac16042559eb9a01eac73e1c7f269ba9a98a981b3239ec4209fe4753f495af4e  tests/e2e/fortune-print-paper-kit.mjs  # repo file (same commit as lock 2026-12-07T23:23:03Z; field: ~/LENSIQ-field/evals/fortune-print/relock23/fortune-print-paper-kit.mjs)
 # field only relock23/NOTE.txt (lock 2026-12-07T23:23:03Z: no repo file uses it)
 # relock23 (owner inbox entry 94, 2026-12-08): tests/e2e/fortune-print-paper-kit.mjs re-locked after the first local run, before any product change: fold() reads U+02BC as U+2019 and drops U+FE0E/U+FE0F (hub EN / astro ZH A5 heading checks were read-back artefacts, text on the same page); NEW R6 check on A5 (swatch / icon labels), run-wide swatch count = A5 + 80 mm (EN 80 mm has no swatch). See relock23/NOTE.txt.
+# locked 2026-12-07T23:42:04Z (tools/eval-guard.mjs lock, 2 files)
+8528fb8f1102e63330652b916424fbef0c45093df6c3cb91fa511513adf1c92d  relock24/fortune-print-paper-kit.mjs
+0220a4f3d49caf4bef600dcc18b6497e6c38f8cdcb70e74cf6ceda89ffc18d38  relock24/NOTE.txt
+8528fb8f1102e63330652b916424fbef0c45093df6c3cb91fa511513adf1c92d  tests/e2e/fortune-print-paper-kit.mjs  # repo file (same commit as lock 2026-12-07T23:42:04Z; field: ~/LENSIQ-field/evals/fortune-print/relock24/fortune-print-paper-kit.mjs)
+# field only relock24/NOTE.txt (lock 2026-12-07T23:42:04Z: no repo file uses it)
+# relock24 (owner inbox entry 94, 2026-12-08): tests/e2e/fortune-print-paper-kit.mjs re-locked before any product change: the unused numbers recipe (synthetic phone-shaped input, pii-scan finding) is removed; no check changes. See relock24/NOTE.txt.
