@@ -1,0 +1,4 @@
+# locked 2026-12-07T14:59:56Z (tools/eval-guard.mjs lock, 2 files)
+6855bb4cbcea628e6f8af9951c28486177a58fde712db30a84e271f55f456da0  cdp-load-timeout.test.js
+5c5c47c0b4980bf8e3651548981b586dbefb00f1b347d2248370fbb46bf24857  NOTE.txt
+6855bb4cbcea628e6f8af9951c28486177a58fde712db30a84e271f55f456da0  tests/unit/cdp-load-timeout.test.js  # repo file (same commit as lock 2026-12-07T14:59:56Z; field: ~/LENSIQ-field/evals/cdp-load-timeout-1207/cdp-load-timeout.test.js)
