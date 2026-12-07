@@ -251,13 +251,18 @@ if (typeof window !== "undefined" && typeof document !== "undefined" && document
   });
   var FA = window.FortuneAI || null;
   var faReady = /** @type {any} */ (window).LQFortuneAIReady;
-  if (!FA && faReady) faReady(function () { FA = window.FortuneAI || null; }); // S2: fortune-ai.js may arrive after DOMContentLoaded (fortune-read.js gate)
+  // S2: fortune-ai.js may arrive after DOMContentLoaded (fortune-read.js gate); once it ran, the check runs again on what is typed
+  if (!FA && faReady) faReady(function () { FA = window.FortuneAI || null; var t = /** @type {HTMLTextAreaElement|null} */ (document.getElementById("drText")); if (t && t.value) supportFor(t.value, true); });
   /** text มีสัญญาณวิกฤต → แสดงการ์ดช่วยเหลือ ซ่อนคำทำนาย และคืน true (ไม่เก็บข้อความ ไม่นับสถิติ)
       typing = เรียกระหว่างพิมพ์: แสดงการ์ดโดยไม่ย้ายโฟกัสออกจากช่องพิมพ์ */
   function supportFor(text, typing) {
     var box = document.getElementById("drSupport");
     var hit = !!(FA && FA.crisis && (FA.crisis.check(text) || FA.crisis.check(FA.crisis.fields()) || (FA.crisis.active && FA.crisis.active()))); // every field (hotfix 2026-11-16)
     if (hit) FA.crisis.setActive(); // crisis v3 (owner decision 2026-11-17): the flag is set and the reading goes on (gentle; closing line with 1323 at its end)
+    else if (!FA) { // fortune-ai.js not there yet (or failed): the parser-run crisis net (fortune-crisis.js) checks the same fields (Fable, integ-fp2)
+      var C = /** @type {any} */ (window).LQFortuneCrisis;
+      if (C && C.check && (C.check(text) || (C.fields && C.check(C.fields(document))) || (C.active && C.active(document)))) { if (C.setActive) C.setActive(document); else document.documentElement.setAttribute("data-lq-crisis", "1"); }
+    }
     st.support = false; if (box) { box.hidden = true; box.textContent = ""; } return false;
   }
   /** quiet = วาดใหม่ตอนเปลี่ยนภาษา (ไม่นับสถิติ ไม่ย้ายโฟกัส) */
