@@ -101,6 +101,10 @@ jobs:
         run: node tools/self-host-fonts.mjs --check
       - name: published site contains no server code / tests / tools / docs / package.json / *.py (allowlist build)
         run: node tools/build-site.mjs && node tools/check-site.mjs --static
+      # the deploy (pages-lfs.yml) also writes the dev dots manifest into _site; run it here too so a throw shows on the push,
+      # not first at production deploy (parked item 31). Depth-2 checkout: shorter history, the same code path.
+      - name: dev dots manifest builds (as in pages-lfs.yml) and the site still passes the static checks
+        run: node tools/dev-updates.mjs --out _site/dev-updates/updates.json && node tools/check-site.mjs --static
       # Production bundle (A3, prepared only; never deployed from CI): customer lock, old address rewritten, canonical, _headers,
       # 25 MiB per-file limit, no absolute /lensiq/ path. Built with a placeholder domain (.example is reserved) into its own folder.
       - name: production site bundle builds and passes the static checks (placeholder domain)
