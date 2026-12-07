@@ -4,14 +4,15 @@
 // rejected with nobody listening: Node's unhandled rejection ("Error: page load timeout at cdp.mjs:197") killed the whole shard
 // process in the middle of admin-seller.e2e.mjs, instead of failing one check. The same happens when Page.navigate / Page.reload
 // takes longer than the page timeout (the waiter rejects before goto() awaits it).
-// LOCKED (evals-locks/cdp-load-timeout-1207.sha256) BEFORE the fix in tests/e2e/cdp.mjs; on main 25a45bb9 L1-L3 fail (L4 passes there: it guards what must not change).
-//   L1 cdp.mjs exports makeLoadWait(add, remove, timeoutMs, url): a waiter nobody awaits rejects WITHOUT an unhandled rejection
-//      event; awaiting it later still rejects, with a message that starts "page load timeout" (tests/e2e/load-diag.mjs classifies on
-//      it), names the URL and the time limit, and says the file can be retried
-//   L2 cancel() stops the timer and removes the waiter: it never rejects; the load event resolves it and removes it
-//   L3 goto() and reload() build their waiter with makeLoadWait and cancel it when Page.navigate / Page.reload throws (the error
-//      still propagates: a failed navigation is still a failure)
-//   L4 nothing is loosened: the page timeout default stays 20000 ms, goto() still rejects on errorText and on Chrome's error page
+// LOCKED (evals-locks/cdp-load-timeout-1207.sha256) BEFORE the fix in tests/e2e/cdp.mjs. RE-LOCK 1 (relock1/, before any cdp.mjs change
+// was committed): the first version asked for a new makeLoadWait() and a reworded message, which the locked E7 check of
+// tests/unit/cdp-goto-errpage.test.js forbids (it pins the waitLoad / reload source and the "page load timeout" message); this version
+// asks for the smallest fix that E7 allows and covers the same failure. On main 25a45bb9 C1-C3 fail, C4 passes.
+//   C1 cdp.mjs exports markHandled(p): a promise passed through it that rejects while nobody awaits it causes NO unhandled rejection
+//      (control: the same promise without it does), and awaiting it later still rejects with the same error
+//   C2 waitLoad() marks its waiter handled before returning it; the "page load timeout" message, the timeout and cancel() are unchanged
+//   C3 goto(): when Page.navigate (or anything after it) throws, the waiter is cancelled (its timer stopped) and the error is rethrown
+//   C4 nothing is loosened: 20000 ms default, goto() still rejects on errorText and on Chrome's error page, after the load event
 const { test, before } = require("node:test");
 const assert = require("node:assert/strict");
 const { readFileSync } = require("node:fs");
@@ -23,9 +24,8 @@ const SRC = readFileSync(join(ROOT, "tests", "e2e", "cdp.mjs"), "utf8");
 let C;
 before(async () => { C = await import(pathToFileURL(join(ROOT, "tests", "e2e", "cdp.mjs")).href); });
 const sleep = ms => new Promise(r => setTimeout(r, ms));
-const URL_ = "http://127.0.0.1:8123/admin.html";
 
-/** runs fn while counting process 'unhandledRejection' events (the test runner's own handler is kept) */
+/** runs fn while counting process 'unhandledRejection' events */
 async function countUnhandled(fn) {
   let n = 0;
   const on = () => { n++; };
@@ -33,64 +33,43 @@ async function countUnhandled(fn) {
   try { await fn(); await sleep(30); } finally { process.off("unhandledRejection", on); }
   return n;
 }
+const later = (ms, err) => new Promise((_, rej) => setTimeout(() => rej(err), ms));
 
-test("L1 an abandoned load waiter rejects without an unhandled rejection; awaiting it later still fails with a retry-able message", async () => {
-  assert.equal(typeof C.makeLoadWait, "function", "cdp.mjs exports makeLoadWait");
-  const list = new Set();
-  let w;
-  const n = await countUnhandled(async () => {
-    w = C.makeLoadWait(f => list.add(f), f => list.delete(f), 25, URL_);
-    assert.equal(list.size, 1, "waiter registered");
-    await sleep(60); // the timer fires while nobody awaits the waiter (the CI crash)
-  });
+test("C1 markHandled: an abandoned rejecting waiter causes no unhandled rejection; awaiting it still rejects", async () => {
+  assert.equal(typeof C.markHandled, "function", "cdp.mjs exports markHandled");
+  const control = await countUnhandled(async () => { later(10, new Error("page load timeout")); await sleep(40); });
+  assert.equal(control, 1, "control: an unmarked abandoned waiter is an unhandled rejection (what killed the shard)");
+  const err = new Error("page load timeout");
+  let p;
+  const n = await countUnhandled(async () => { p = C.markHandled(later(10, err)); await sleep(40); });
   assert.equal(n, 0, "no unhandled rejection");
-  assert.equal(list.size, 0, "a timed-out waiter is removed");
-  await assert.rejects(w, e => {
-    assert.match(e.message, /^page load timeout/);
-    assert.ok(e.message.includes(URL_), "names the URL: " + e.message);
-    assert.match(e.message, /25 ms/);
-    assert.match(e.message, /retr(y|ied)/i);
-    return true;
-  });
+  await assert.rejects(p, e => e === err);
 });
 
-test("L2 cancel() never rejects and removes the waiter; the load event resolves it", async () => {
-  const list = new Set();
-  const w = C.makeLoadWait(f => list.add(f), f => list.delete(f), 20, URL_);
-  let settled = null;
-  w.then(() => { settled = "resolved"; }, () => { settled = "rejected"; });
-  w.cancel();
-  assert.equal(list.size, 0);
-  await sleep(50);
-  assert.equal(settled, null, "a cancelled waiter neither resolves nor rejects");
-  const w2 = C.makeLoadWait(f => list.add(f), f => list.delete(f), 1000, URL_);
-  for (const f of [...list]) f();
-  await w2;
-  assert.equal(list.size, 0, "resolved waiter removed");
+test("C2 waitLoad() marks its waiter handled; message, timeout and cancel() unchanged", () => {
+  const at = SRC.indexOf("const waitLoad = () => {");
+  assert.ok(at > 0, "waitLoad found");
+  const w = SRC.slice(at, SRC.indexOf("\n    };", at));
+  assert.match(w, /const t = setTimeout\(\(\) => rej\(new Error\("page load timeout"\)\), timeout\);/);
+  assert.match(w, /cancel = \(\) => \{ clearTimeout\(t\); loadWaiters = loadWaiters\.filter\(f => f !== done\); \}/);
+  assert.match(w, /markHandled\(w\);\s*return Object\.assign\(w, \{ cancel \}\);/, "marked before it is returned");
 });
 
-/** body of a function in cdp.mjs, from its header to the next line that closes it at the same indent */
-function body(head) {
-  const at = SRC.indexOf(head);
-  assert.ok(at >= 0, "found: " + head);
-  const indent = SRC.slice(SRC.lastIndexOf("\n", at) + 1, at);
-  const end = SRC.indexOf("\n" + indent + "}", at);
-  return SRC.slice(at, end > 0 ? end : at + 1200);
-}
-
-test("L3 goto() and reload() use makeLoadWait and cancel the waiter when the navigate / reload call throws", () => {
-  const g = body("async function goto(");
-  assert.match(g, /makeLoadWait\(|waitLoad\(/);
-  assert.match(SRC, /const waitLoad = [^\n]*makeLoadWait\(/, "waitLoad builds on makeLoadWait");
-  assert.match(g, /try \{ [^\n]*Page\.navigate[^\n]*\} catch \(e\) \{ w\.cancel\(\); throw e; \}/, "goto: navigate throws -> cancel, rethrow");
-  const r = body("async function reload(");
-  assert.match(r, /try \{ [^\n]*Page\.reload[^\n]*\} catch \(e\) \{ w\.cancel\(\); throw e; \}/, "reload: reload throws -> cancel, rethrow");
+test("C3 goto(): a throw from Page.navigate or later cancels the waiter and is rethrown", () => {
+  const g = SRC.slice(SRC.indexOf("async function goto("), SRC.indexOf("async function reload("));
+  assert.ok(g.length > 0, "goto() found before reload()");
+  const tryAt = g.indexOf("try {"), navAt = g.indexOf('await s("Page.navigate"'), catchAt = g.indexOf("} catch (e) { w.cancel(); throw e; }");
+  assert.ok(g.indexOf("const w = waitLoad();") >= 0 && g.indexOf("const w = waitLoad();") < tryAt, "waiter armed before the try");
+  assert.ok(tryAt > 0 && tryAt < navAt && navAt < catchAt, "Page.navigate inside try, catch cancels and rethrows");
+  assert.ok(g.indexOf("if (bad) throw new Error(bad);") < catchAt, "the error-page check is inside the same try");
 });
 
-test("L4 nothing loosened: 20000 ms default, errorText and Chrome's error page still reject", () => {
+test("C4 nothing loosened: 20000 ms default, errorText and Chrome's error page still reject after the load event", () => {
   assert.match(SRC, /timeout = 20000, isolated = false/);
-  const g = body("async function goto(");
-  assert.match(g, /if \(nav && nav\.errorText\) \{ w\.cancel\(\); throw new Error\(await navigationProblem\(/);
+  const g = SRC.slice(SRC.indexOf("async function goto("), SRC.indexOf("async function reload("));
+  assert.match(g, /const nav = await s\("Page\.navigate", \{ url: u \}\);/);
+  assert.match(g, /if \(nav && nav\.errorText\) \{ w\.cancel\(\); throw new Error\(await navigationProblem\(s, evaluate, u, nav\)\); \}/);
   assert.match(g, /await w;/);
   assert.match(g, /const bad = await navigationProblem\(s, evaluate, u, nav\);\s*if \(bad\) throw new Error\(bad\);/);
+  assert.ok(g.indexOf("await w;") < g.indexOf("const bad ="));
 });
