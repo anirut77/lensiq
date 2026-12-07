@@ -1,0 +1,5 @@
+# locked 2026-12-07T23:38:47Z (tools/eval-guard.mjs lock, 2 files)
+68df38847495540c77c3dc7c2f30cb01de6990c3fac7c834f32da017a6719348  dream-crisis-lazy-1208.e2e.mjs
+f7e7cd42916eb865ceca9d77c18bbf5c9eb6a58cd8a9476a8610faf72e418bde  NOTE.txt
+68df38847495540c77c3dc7c2f30cb01de6990c3fac7c834f32da017a6719348  tests/e2e/dream-crisis-lazy-1208.e2e.mjs  # repo file (same commit as lock 2026-12-07T23:38:47Z; field: ~/LENSIQ-field/evals/dream-crisis-1208/dream-crisis-lazy-1208.e2e.mjs)
+# field only NOTE.txt (lock 2026-12-07T23:38:47Z: no repo file uses it)
