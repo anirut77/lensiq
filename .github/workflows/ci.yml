@@ -67,9 +67,11 @@ jobs:
       #             pulled in by signage.js's literal import() (photobooth.js imports it through a variable path).
       #   round 17: 627 (measured 627; lensiq-pc.js / -run.js / -ui.js now gated in tsconfig.typecheck.json)
       #   batch-5: 607 (measured 607; Window types for the item-177 caution packs and the horoscope / astro / lifecal globals)
+      #   health-1207: 597 (measured 589: Window / MediaDevices types for driver, fortune-read S2 gate and camhelp globals;
+      #             +8 for the parallel teams' work in flight, as in round 12 — lower it to the measured total next round)
       - name: typecheck ratchet — total errors in the full report must not rise
         env:
-          TYPECHECK_MAX: "607"
+          TYPECHECK_MAX: "597"
         run: |
           npm run --silent typecheck:report | tee typecheck-report.txt
           total=$(sed -nE 's/^([0-9]+) error\(s\) in .*/\1/p' typecheck-report.txt | tail -1)

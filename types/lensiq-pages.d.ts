@@ -30,6 +30,11 @@ interface Window {
   __QC?: any;
   /** booth.js test hook */
   __booth?: any;
+  /** driver.js: drowsiness score hook and test hook (?fakedet on localhost) */
+  __DR_SC?: any;
+  __LQ_DR?: any;
+  /** fortune-read.js S2 gate: fn runs once fortune-ai.js has run or failed (astro / fengshui / horoscope / iching wait on it) */
+  LQFortuneAIReady?: (fn: () => void) => void;
   /** fortune pages (palm.js …): knowledge bases, composer and EN/ZH KB dictionaries (i18n/*-kb-*.js) */
   PalmCore?: any;
   PALM_KB?: any;
@@ -51,4 +56,9 @@ interface Window {
   __hs?: any;
   __as?: any;
   __lc?: any;
+}
+
+/** lensiq-camhelp.js marks the getUserMedia stub it installs (so it is installed once) */
+interface MediaDevices {
+  __lqHelpStub?: any;
 }
