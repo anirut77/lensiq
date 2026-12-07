@@ -1,0 +1,7 @@
+# locked 2026-12-07T01:47:37Z (tools/eval-guard.mjs lock, 3 files)
+797c64742fbe5ab4baf42448bbafda3a8885811c041b867801aabb3b3d821504  dev-updates.test.js
+1ae47bdfed3db2ab49ef5f5cc1b3ea3209b025095df40130383b9da88e6bad9e  dev-updates.e2e.mjs
+448fc55646156910d1c2c8d58d2f6712ec149421ef4e06ef64f12cefe4a0305c  NOTE.txt
+797c64742fbe5ab4baf42448bbafda3a8885811c041b867801aabb3b3d821504  tests/unit/dev-updates.test.js  # repo file (same commit as lock 2026-12-07T01:47:37Z; field: ~/LENSIQ-field/evals/dev-updates-1207/dev-updates.test.js)
+1ae47bdfed3db2ab49ef5f5cc1b3ea3209b025095df40130383b9da88e6bad9e  tests/e2e/dev-updates.e2e.mjs  # repo file (same commit as lock 2026-12-07T01:47:37Z; field: ~/LENSIQ-field/evals/dev-updates-1207/dev-updates.e2e.mjs)
+# field only NOTE.txt (lock 2026-12-07T01:47:37Z: no repo file uses it)
