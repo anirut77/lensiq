@@ -1,13 +1,16 @@
 "use strict";
 // tests/unit/dev-updates.test.js — owner inbox entries 91 + 92 (2026-12-07): dev-only "updated" dots for the owner's testing.
 // LOCKED (evals-locks/dev-updates-1207.sha256, field copy ~/LENSIQ-field/evals/dev-updates-1207/) BEFORE any product code.
+// RE-LOCK 1 (2026-12-07, before any counted run): paths only, dev/ -> dev-updates/ and dev/updates.html -> dev-updates/index.html.
+// A repo folder named dev/ makes tools/eval-guard.mjs repo read the older "dev/..." FIELD paths of other phases' locks
+// (thai-sara-am, pc-f) as repo files and fail. No assertion loosened; C3 also asserts dev/x.js is not dev-only (stricter).
 // Rules under test:
-//   C1  customer mode adds ZERO bytes to the pages: no root page names anything under dev/; only nav.js names dev/badge.js
-//   C2  nav.js devHook (the only customer-side code): tiny (<= 600 bytes), loads dev/badge.js only when this device turned dev
+//   C1  customer mode adds ZERO bytes to the pages: no root page names anything under dev-updates/; only nav.js names dev-updates/badge.js
+//   C2  nav.js devHook (the only customer-side code): tiny (<= 600 bytes), loads dev-updates/badge.js only when this device turned dev
 //       mode on (?dev=1 once, stored as localStorage lq-dev = "1"), never with ?kiosk / ?booth, never in a customer bundle
 //       (LENSIQ_RESEARCH_DEMO === false), never before the page is parsed, ?dev=0 turns it off; blocked storage = nothing
-//   C3  build: dev/ files are published on the public (owner test) site, never in a customer bundle; the manifest
-//       dev/updates.json is generated at build time (not committed: .gitignore), next to the site
+//   C3  build: dev-updates/ files are published on the public (owner test) site, never in a customer bundle; the manifest
+//       dev-updates/updates.json is generated at build time (not committed: .gitignore), next to the site
 //   M1  manifest tool (tools/dev-updates.mjs) on a fixture without git: one entry per page; own files = page HTML + the JS / CSS /
 //       i18n it names that at most sharedMin-1 pages share + its stem files + the en sibling of each zh dictionary; a content
 //       version (12 hex) that changes only when the page's own files change; hub cards -> children; deterministic
@@ -15,9 +18,9 @@
 //       Thai "what changed" (the commit's "Updates-TH:" trailer, else a Thai lead + the subject); a shallow clone gives
 //       history "shallow", no commit data and the SAME versions (works in a shallow CI checkout, no git at runtime)
 //   M3  real repo: every root page has an entry; palm.html's own files; shared files excluded; hubs; JSON under 80 KB
-//   B1  dev/badge.js pure logic (status new / updated / seen, hub "hot" from its children), print hidden, kiosk regex,
+//   B1  dev-updates/badge.js pure logic (status new / updated / seen, hub "hot" from its children), print hidden, kiosk regex,
 //       one network call (the manifest), storage keys lq-dev / lq-dev-seen only, small
-//   P1  dev/updates.html: noindex, CSP meta, standalone (no site scripts), TH / EN / ZH strings complete (EN / ZH no Thai),
+//   P1  dev-updates/index.html: noindex, CSP meta, standalone (no site scripts), TH / EN / ZH strings complete (EN / ZH no Thai),
 //       the owner's words "ล้างทั้งหมด" and "ยังไม่ได้ทดสอบ", the per-device note; rows sorted new first
 //   P2  the Pages build checks out full history (dates and subjects in the deployed manifest)
 const test = require("node:test");
@@ -35,18 +38,18 @@ const tool = () => import(path.join(ROOT, "tools", "dev-updates.mjs"));
 const site = () => import(path.join(ROOT, "tools", "build-site.mjs"));
 
 // ---------------------------------------------------------------- C1
-test("C1 no root page names anything under dev/ (customer pages load zero extra bytes: HTML and script lists unchanged)", () => {
+test("C1 no root page names anything under dev-updates/ (customer pages load zero extra bytes: HTML and script lists unchanged)", () => {
   const bad = [];
   for (const p of rootPages()) {
     const html = read(p);
-    for (const m of html.matchAll(/\s(?:src|href)\s*=\s*["']([^"']+)["']/gi)) if (/(^|\/)dev\//.test(m[1])) bad.push(p + ": " + m[1]);
+    for (const m of html.matchAll(/\s(?:src|href)\s*=\s*["']([^"']+)["']/gi)) if (/(^|\/)dev-updates\//.test(m[1])) bad.push(p + ": " + m[1]);
     if (/badge\.js|updates\.json|lq-dev/.test(html)) bad.push(p + ": names the dev loader / manifest / flag");
   }
   assert.deepEqual(bad, []);
 });
 
-test("C1 only nav.js names dev/badge.js among the root scripts", () => {
-  const hits = fs.readdirSync(ROOT).filter(f => f.endsWith(".js") && read(f).includes("dev/badge.js"));
+test("C1 only nav.js names dev-updates/badge.js among the root scripts", () => {
+  const hits = fs.readdirSync(ROOT).filter(f => f.endsWith(".js") && read(f).includes("dev-updates/badge.js"));
   assert.deepEqual(hits, ["nav.js"]);
 });
 
@@ -85,7 +88,7 @@ test("C2 devHook is tiny and called from nav.js", () => {
   const { src, nav } = hookSource();
   assert.ok(Buffer.byteLength(src, "utf8") <= 600, "devHook is " + Buffer.byteLength(src, "utf8") + " bytes (cap 600)");
   assert.ok((nav.match(/\bdevHook\(\);/g) || []).length >= 1, "devHook() is called");
-  assert.equal((nav.match(/dev\/badge\.js/g) || []).length, 1, "one place names dev/badge.js");
+  assert.equal((nav.match(/dev-updates\/badge\.js/g) || []).length, 1, "one place names dev-updates/badge.js");
 });
 
 test("C2 dev mode off (no flag): nothing is loaded and nothing is written", () => {
@@ -96,12 +99,12 @@ test("C2 dev mode off (no flag): nothing is loaded and nothing is written", () =
   }
 });
 
-test("C2 ?dev=1 turns dev mode on for this device and loads dev/badge.js once, async, after parsing", () => {
+test("C2 ?dev=1 turns dev mode on for this device and loads dev-updates/badge.js once, async, after parsing", () => {
   for (const search of ["?dev=1", "?lang=zh&dev=1", "?dev=1#x"]) {
     const r = runHook({ search });
     assert.equal(r.data.get("lq-dev"), "1", search);
     assert.equal(r.appended.length, 1, search);
-    assert.match(r.appended[0].src, /^dev\/badge\.js(\?|$)/, search);
+    assert.match(r.appended[0].src, /^dev-updates\/badge\.js(\?|$)/, search);
     assert.equal(r.appended[0].async, true, search);
   }
   const later = runHook({ store: { "lq-dev": "1" } });
@@ -127,18 +130,18 @@ test("C2 never in kiosk / booth mode, never in a customer bundle, ?dev=0 turns i
 });
 
 // ---------------------------------------------------------------- C3
-test("C3 dev/ files are published on the public site, never in a customer bundle; the manifest is generated, not committed", async () => {
+test("C3 dev-updates/ files are published on the public site, never in a customer bundle; the manifest is generated, not committed", async () => {
   const s = await site();
-  for (const f of ["dev/updates.html", "dev/updates.js", "dev/updates.css", "dev/badge.js", "dev/updates.json"]) {
+  for (const f of ["dev-updates/index.html", "dev-updates/updates.js", "dev-updates/updates.css", "dev-updates/badge.js", "dev-updates/updates.json"]) {
     assert.ok(s.ALLOW.some(re => re.test(f)), f + " is allowed");
     assert.equal(s.isDevOnly(f), true, f);
     assert.equal(s.forbiddenReason(f), null, f);
   }
-  for (const f of ["nav.js", "index.html", "i18n/zh-common.js", "vendor/dev/x.js"]) assert.equal(s.isDevOnly(f), false, f);
-  assert.deepEqual(s.customerFiles(["a.html", "dev/updates.html", "dev/badge.js", "nav.js", "dev/updates.json"]), ["a.html", "nav.js"]);
-  assert.equal(s.DEV_MANIFEST, "dev/updates.json");
-  assert.match(read(".gitignore"), /^\/dev\/updates\.json$/m);
-  for (const f of ["dev/updates.html", "dev/updates.js", "dev/updates.css", "dev/badge.js"]) assert.ok(fs.existsSync(path.join(ROOT, f)), f);
+  for (const f of ["nav.js", "index.html", "i18n/zh-common.js", "vendor/dev-updates/x.js", "dev/x.js"]) assert.equal(s.isDevOnly(f), false, f);
+  assert.deepEqual(s.customerFiles(["a.html", "dev-updates/index.html", "dev-updates/badge.js", "nav.js", "dev-updates/updates.json"]), ["a.html", "nav.js"]);
+  assert.equal(s.DEV_MANIFEST, "dev-updates/updates.json");
+  assert.match(read(".gitignore"), /^\/dev-updates\/updates\.json$/m);
+  for (const f of ["dev-updates/index.html", "dev-updates/updates.js", "dev-updates/updates.css", "dev-updates/badge.js"]) assert.ok(fs.existsSync(path.join(ROOT, f)), f);
 });
 
 // ---------------------------------------------------------------- M1 / M2 fixture
@@ -255,8 +258,8 @@ test("M3 real repo: every page has an entry; palm.html own files; shared files e
 });
 
 // ---------------------------------------------------------------- B1 badge
-test("B1 dev/badge.js: status, hub hot, print hidden, kiosk, one network call, two storage keys, small", () => {
-  const B = require(path.join(ROOT, "dev", "badge.js"));
+test("B1 dev-updates/badge.js: status, hub hot, print hidden, kiosk, one network call, two storage keys, small", () => {
+  const B = require(path.join(ROOT, "dev-updates", "badge.js"));
   const M = { schema: 1, pages: { "p.html": { v: "a" }, "q.html": { v: "b" }, "hub.html": { v: "h", children: ["p.html", "q.html"] } } };
   assert.equal(B.status(M.pages["p.html"], {}, "p.html"), "new");
   assert.equal(B.status(M.pages["p.html"], { "p.html": "old" }, "p.html"), "updated");
@@ -267,7 +270,7 @@ test("B1 dev/badge.js: status, hub hot, print hidden, kiosk, one network call, t
   assert.ok(B.KIOSK.test("?kiosk") && B.KIOSK.test("?x=1&booth=1") && !B.KIOSK.test("?boothy"));
   assert.equal(B.FLAG, "lq-dev");
   assert.equal(B.SEEN, "lq-dev-seen");
-  const src = read("dev/badge.js");
+  const src = read("dev-updates/badge.js");
   assert.match(src, /@media print/);
   assert.doesNotMatch(src, /sendBeacon|XMLHttpRequest|WebSocket|\beval\(|import\(/);
   assert.equal((src.match(/\bfetch\(/g) || []).length, 1);
@@ -277,14 +280,14 @@ test("B1 dev/badge.js: status, hub hot, print hidden, kiosk, one network call, t
 });
 
 // ---------------------------------------------------------------- P1 dev index
-test("P1 dev/updates.html: noindex, CSP, standalone, TH/EN/ZH complete, owner's words, per-device note, new first", () => {
-  const html = read("dev/updates.html");
+test("P1 dev-updates/index.html: noindex, CSP, standalone, TH/EN/ZH complete, owner's words, per-device note, new first", () => {
+  const html = read("dev-updates/index.html");
   assert.match(html, /<meta name="robots" content="noindex, nofollow">/);
   assert.match(html, /http-equiv="Content-Security-Policy"/);
   const scripts = [...html.matchAll(/<script[^>]*src="([^"]+)"/g)].map(x => x[1].split("?")[0]).sort();
   assert.deepEqual(scripts, ["badge.js", "updates.js"]);
   assert.doesNotMatch(html, /nav\.js|lensiq-|data-i18n/);
-  const I = require(path.join(ROOT, "dev", "updates.js"));
+  const I = require(path.join(ROOT, "dev-updates", "updates.js"));
   const keys = Object.keys(I.STR.th).sort();
   for (const l of ["en", "zh"]) {
     assert.deepEqual(Object.keys(I.STR[l]).sort(), keys, l + " has every key");
