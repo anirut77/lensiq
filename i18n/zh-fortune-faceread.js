@@ -61,6 +61,7 @@
     /* ---------- 状态 / 引擎 ---------- */
     "faceread.eng.prep": "请稍候...",
     "faceread.eng.loading": "正在准备读取面相，请稍候...",
+    "faceread.frStartCamPrep": "打开相机 · 准备中…",
     "faceread.eng.idle": "就绪 — 打开摄像头或选择照片",
     "faceread.eng.fake": "已就绪（测试用模拟检测器）",
     "faceread.eng.ready": "已就绪",
