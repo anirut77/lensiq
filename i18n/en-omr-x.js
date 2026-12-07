@@ -16,5 +16,5 @@
   "om.flagX.light": "Mark too light",
   "om.flagX.unclear": "Unclear mark",
   "om.flagX.cancelOnly": "Only a blacked-out box (cancelled or the answer?)",
-  "om.flagX.blank": "No box marked"
+  "om.flagX.blank": "No mark seen: check the row really is blank (a faint mark or a tick over the box edge can be missed)"
 } });
