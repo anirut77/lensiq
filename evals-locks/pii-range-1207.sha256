@@ -1,0 +1,4 @@
+# locked 2026-12-07T14:43:33Z (tools/eval-guard.mjs lock, 2 files)
+080f4f853a2db5e09bc8ef648f2d1954e7d46f1a641adc092ae24721ba500b44  pii-range.test.js
+c48e5c8a4e4442fa13e9b62ecaca4cdd0947d4cfcfc2b05273b7648d57d2fff5  NOTE.txt
+080f4f853a2db5e09bc8ef648f2d1954e7d46f1a641adc092ae24721ba500b44  tests/unit/pii-range.test.js  # repo file (same commit as lock 2026-12-07T14:43:33Z; field: ~/LENSIQ-field/evals/pii-range-1207/pii-range.test.js)
