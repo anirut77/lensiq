@@ -20,6 +20,9 @@ const HOOKS = `
   HTMLAnchorElement.prototype.click = function () { window.__lastDownload = this.download; };
 `;
 const FACE = (x, who) => ({ x, y: 0.3, w: 0.2, h: 0.3, who });
+// The employee PIN is 8 digits (validPin allows 4-8): the "PIN stored only as a salted hash" check looks for the PIN anywhere in
+// the stored record, which also holds a 64-hex salted hash and a Date.now() timestamp; a 4-digit PIN ("4321") turned up inside
+// one of those by chance about 1 run in 500 (CI run 47792462460, passed on retry). 8 digits make a chance match ~1 in 10^8.
 
 export default async function ({ base, launch, check, fakeCams }) {
   const browser = await launch();
@@ -55,12 +58,12 @@ export default async function ({ base, launch, check, fakeCams }) {
 
     await check("employees: add with department, PIN and face opt-out; opt-out blocks face enrolment", async () => {
       await addEmp("A01", "สมชาย ทดสอบ", "ผลิต");
-      await addEmp("B02", "สมศรี ไม่ใช้ใบหน้า", "บัญชี", "4321", true);
+      await addEmp("B02", "สมศรี ไม่ใช้ใบหน้า", "บัญชี", "43218765", true);
       await addEmp("C03", "สมปอง บัตร", "ผลิต", "", false);
       const s = await st();
       assert(s.emps.length === 3 && s.emps.every(e => e.qr && e.qr.length === 20), "3 employees with badge tokens");
       const b = s.emps.find(e => e.code === "B02");
-      assert(b.noFace && b.pinHash && b.pinHash.length === 64 && !JSON.stringify(b).includes("4321"), "PIN stored only as a salted hash");
+      assert(b.noFace && b.pinHash && b.pinHash.length === 64 && !JSON.stringify(b).includes("43218765"), "PIN stored only as a salted hash");
       assert(s.audit.filter(a => a.action === "emp_add").length === 3, "employee adds are in the audit log");
       await fill("#hrDeptE", "ผลิต");
       const n = await page.evaluate(() => document.querySelectorAll("#hrEmpBody tr").length);
@@ -91,7 +94,7 @@ export default async function ({ base, launch, check, fakeCams }) {
       await fill("#hrCode", "B02"); await fill("#hrPin", "1111");
       await page.evaluate(() => document.querySelector("#hrPinForm").requestSubmit());
       assert(/ไม่ถูกต้อง/.test(await page.evaluate(() => document.querySelector("#hrPunchMsg").textContent)), "wrong PIN refused");
-      await fill("#hrCode", "B02"); await fill("#hrPin", "4321");
+      await fill("#hrCode", "B02"); await fill("#hrPin", "43218765");
       await page.evaluate(() => document.querySelector("#hrPinForm").requestSubmit());
       const m = await page.evaluate(() => document.querySelector("#hrPunchMsg").textContent);
       assert(/สมศรี/.test(m) && /เข้างาน/.test(m), "PIN punch: " + m);
