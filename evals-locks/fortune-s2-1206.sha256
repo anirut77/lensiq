@@ -10,3 +10,10 @@
 8a2c2cd5bf50245bd08a3de5e3c1a924c713d70eaa658694ba7f14b11bbbc52a  s2-preload/NOTE.txt
 5de5ff643b7b396d729ddbf5747c4a048bcefa4c106d13a65167552af4940483  tests/unit/fortune-s2-text-preload-1206.test.js  # repo file (same commit as lock 2026-12-06T16:13:57Z; field: ~/LENSIQ-field/evals/fortune-s2-1206/s2-preload/fortune-s2-text-preload-1206.test.js)
 # field only s2-preload/NOTE.txt (lock 2026-12-06T16:13:57Z: no repo file uses it)
+# locked 2026-12-07T02:07:56Z (tools/eval-guard.mjs lock, 3 files)
+f031a10d092a3d0ea059aa8399636504a7f5770761fc1b2a40feea6723e9d681  relock1/fortune-s2-text-preload-1206.test.js
+2e92bf271798fa89fb03cfc4a8bf7d9c6022cb7826dfa19f4de20862ae8bd8f9  fa-gate/fortune-s2-fa-gate-1206.e2e.mjs
+57f84fbe14515332e88f976ad01db40cfdb4810cc06b12dd030c7fec78e70fac  fa-gate/NOTE.txt
+f031a10d092a3d0ea059aa8399636504a7f5770761fc1b2a40feea6723e9d681  tests/unit/fortune-s2-text-preload-1206.test.js  # repo file (same commit as lock 2026-12-07T02:07:56Z; field: ~/LENSIQ-field/evals/fortune-s2-1206/relock1/fortune-s2-text-preload-1206.test.js)
+2e92bf271798fa89fb03cfc4a8bf7d9c6022cb7826dfa19f4de20862ae8bd8f9  tests/e2e/fortune-s2-fa-gate-1206.e2e.mjs  # repo file (same commit as lock 2026-12-07T02:07:56Z; field: ~/LENSIQ-field/evals/fortune-s2-1206/fa-gate/fortune-s2-fa-gate-1206.e2e.mjs)
+# field only fa-gate/NOTE.txt (lock 2026-12-07T02:07:56Z: no repo file uses it)

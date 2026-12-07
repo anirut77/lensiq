@@ -13,6 +13,12 @@
 //   3. the parser-run script tags keep their order from main ade16a4f exactly (the crisis net, lensiq-helpline.js and
 //      fortune-crisis.js, keeps its place before the page code; nothing becomes async or defer), and the lazy tags stay lazy, so
 //      preloading changes only when a file is fetched, never when or whether it runs.
+// RE-LOCK 1 (2026-12-07, before the product change; field copy relock1/): after the preloads 11 pages still missed 8 s (8.0-9.6 s;
+// numbers 7.6 s and dream 7.8 s pass). On those 11 (GATED) fortune-ai.js leaves the parser-run order and becomes a lazy tag with
+// data-lq-fa-gate (fetched after DOMContentLoaded; reading actions wait for it: tests/e2e/fortune-s2-fa-gate-1206.e2e.mjs), so it is
+// not preloaded (check 1 already fails a preload without a parser-run script). Added check 4: the gated tag comes after
+// fortune-read.js and fortune-crisis.js and before the page's own code (the old place); numbers and dream keep it parser-run.
+// Checks 1-3 are otherwise unchanged; the crisis net's place and every other parser-run tag keep the order of ade16a4f.
 const test = require("node:test");
 const assert = require("node:assert/strict");
 const fs = require("node:fs");
@@ -24,11 +30,11 @@ const base = s => s.split("?")[0];
 
 const H = ["lensiq-busy.js", "nav.js"], CR = ["lensiq-helpline.js", "fortune-crisis.js"];
 const LC = ["lensiq-config.js", "lensiq-thai-canon.js", "fortune-read.js", ...CR];
-const LIFE = ["fortune-straight.js", "fortune-ai.js", "fortune-kit.js", "horoscope.js", "lifecal.js", "lifecal-kb.js", "lifecal-ui.js"];
+const LIFE = ["fortune-straight.js", "fortune-kit.js", "horoscope.js", "lifecal.js", "lifecal-kb.js", "lifecal-ui.js"];
 /** parser-run script order on main ade16a4f (file names; the ?v= may change with a file, the order may not) */
 const ORDER = {
   "horoscope.html": [...H, "i18n/zh-fortune.js", "i18n/zh-fortune-horoscope.js", "i18n/zh-kb-horoscope.js", "lensiq-config.js", "fortune-straight.js",
-    "lensiq-thai-canon.js", "fortune-read.js", ...CR, "fortune-caution.js", "fortune-ai.js", "horoscope-kb.js", "fortune-period.js", "horoscope.js"],
+    "lensiq-thai-canon.js", "fortune-read.js", ...CR, "fortune-caution.js", "horoscope-kb.js", "fortune-period.js", "horoscope.js"],
   "bazi.html": [...H, "i18n/zh-fortune.js", "i18n/zh-fortune-lifecal.js", ...LC, "fortune-caution.js", ...LIFE],
   "taksa.html": [...H, "i18n/zh-fortune.js", "i18n/zh-fortune-lifecal.js", ...LC, ...LIFE],
   "lifegraph.html": [...H, "i18n/zh-fortune.js", "i18n/zh-fortune-lifecal.js", ...LC, ...LIFE],
@@ -36,29 +42,32 @@ const ORDER = {
     ...CR, ...LIFE],
   "dream.html": [...H, "i18n/zh-fortune.js", "i18n/zh-fortune-dream.js", "lensiq-config.js", "fortune-period.js", "lensiq-thai-canon.js", "fortune-read.js",
     ...CR, "fortune-straight.js", "fortune-ai.js", "fortune-kit.js", "dream-kb.js", "dream.js"],
-  "report.html": [...H, "i18n/zh-report.js", ...LC, "fortune-straight.js", "fortune-ai.js", "fortune-kit.js", "horoscope.js", "lifecal.js", "lifecal-kb.js",
+  "report.html": [...H, "i18n/zh-report.js", ...LC, "fortune-straight.js", "fortune-kit.js", "horoscope.js", "lifecal.js", "lifecal-kb.js",
     "zodiac-kb.js", "zodiac.js", "report.js"],
   "iching.html": [...H, "i18n/zh-fortune.js", "i18n/zh-fortune-iching.js", "i18n/zh-kb-iching.js", "lensiq-config.js", "fortune-period.js",
-    "lensiq-thai-canon.js", "fortune-read.js", ...CR, "fortune-straight.js", "fortune-ai.js", "fortune-kit.js", "iching-kb.js", "iching.js"],
+    "lensiq-thai-canon.js", "fortune-read.js", ...CR, "fortune-straight.js", "fortune-kit.js", "iching-kb.js", "iching.js"],
   "fengshui.html": [...H, "i18n/zh-fortune.js", "i18n/zh-fortune-fengshui.js", "i18n/zh-kb-fengshui.js", "lensiq-config.js", "fortune-straight.js",
-    "lensiq-thai-canon.js", "fortune-read.js", ...CR, "fortune-ai.js", "fengshui-kb.js", "lensiq-crashguard.js", "lensiq-camera.js", "fortune-period.js",
+    "lensiq-thai-canon.js", "fortune-read.js", ...CR, "fengshui-kb.js", "lensiq-crashguard.js", "lensiq-camera.js", "fortune-period.js",
     "fengshui.js"],
-  "zodiac.html": [...H, "i18n/zh-fortune.js", "i18n/zh-fortune-zodiac.js", "i18n/zh-kb-zodiac.js", ...LC, "fortune-straight.js", "fortune-ai.js",
+  "zodiac.html": [...H, "i18n/zh-fortune.js", "i18n/zh-fortune-zodiac.js", "i18n/zh-kb-zodiac.js", ...LC, "fortune-straight.js",
     "fortune-kit.js", "horoscope.js", "zodiac-kb.js", "fortune-period.js", "zodiac.js"],
   "astro.html": [...H, "i18n/zh-fortune.js", "i18n/zh-fortune-astro.js", "i18n/zh-kb-astro.js", ...LC, "fortune-caution.js", "fortune-straight.js",
-    "fortune-ai.js", "fortune-kit.js", "horoscope-kb.js", "horoscope.js", "astro-kb.js", "fortune-period.js", "astro.js"],
+    "fortune-kit.js", "horoscope-kb.js", "horoscope.js", "astro-kb.js", "fortune-period.js", "astro.js"],
   "numbers.html": [...H, "i18n/zh-fortune.js", "i18n/zh-fortune-numbers.js", "i18n/zh-kb-numbers.js", "lensiq-config.js", "fortune-straight.js",
     "lensiq-thai-canon.js", "fortune-read.js", ...CR, "fortune-ai.js", "numbers-kb.js", "numbers.js"],
   "tarot.html": [...H, "i18n/zh-fortune.js", "i18n/zh-fortune-tarot.js", "lensiq-config.js", "fortune-period.js", "fortune-straight.js",
-    "lensiq-thai-canon.js", "fortune-read.js", ...CR, "fortune-ai.js", "tarot-kb.js", "tarot.js"],
+    "lensiq-thai-canon.js", "fortune-read.js", ...CR, "tarot-kb.js", "tarot.js"],
 };
 /** lazy tags on main ade16a4f (fetched by page code; they stay lazy and are not preloaded) */
-const LAZY = {
+const LAZY0 = {
   "bazi.html": ["i18n/zh-kb-lifecal.js", "lifecal-depth.js"], "taksa.html": ["i18n/zh-kb-lifecal.js", "lifecal-depth.js"],
   "lifegraph.html": ["i18n/zh-kb-lifecal.js", "lifecal-depth.js"], "lek7.html": ["i18n/zh-kb-lifecal.js", "lifecal-depth.js"],
   "dream.html": ["i18n/zh-kb-dream.js", "dream-depth.js"], "report.html": ["i18n/zh-kb-lifecal.js", "i18n/zh-kb-zodiac.js", "lifecal-depth.js"],
   "tarot.html": ["i18n/zh-kb-tarot.js", "i18n/zh-kb-siamsee.js", "tarot-depth.js"],
 };
+/** relock1: the 11 pages whose fortune-ai.js is a gated lazy tag */
+const GATED = ["horoscope", "tarot", "iching", "fengshui", "zodiac", "astro", "bazi", "taksa", "lek7", "lifegraph", "report"].map(p => p + ".html");
+const LAZY = Object.fromEntries(Object.keys(ORDER).map(p => [p, [...(LAZY0[p] || []), ...(GATED.includes(p) ? ["fortune-ai.js"] : [])]]));
 
 for (const page of Object.keys(ORDER)) {
   const html = read(page);
@@ -100,5 +109,19 @@ for (const page of Object.keys(ORDER)) {
     assert.deepEqual(lazy.map(t => base(t.src)).sort(), (LAZY[page] || []).slice().sort());
     const ci = ORDER[page].indexOf("fortune-crisis.js"), hi = ORDER[page].indexOf("lensiq-helpline.js");
     assert.ok(hi >= 0 && ci === hi + 1, "helpline then crisis net");
+  });
+
+  test(page + ": 4. fortune-ai.js: gated lazy tag (data-lq-fa-gate) after fortune-read.js and fortune-crisis.js, before the page code; parser-run on numbers / dream", () => {
+    const fa = all.filter(t => base(t.src) === "fortune-ai.js");
+    assert.equal(fa.length, 1, "one fortune-ai.js tag");
+    const at = all.indexOf(fa[0]), idx = f => all.findIndex(t => base(t.src) === f);
+    if (GATED.includes(page)) {
+      assert.match(fa[0].attrs, /\stype="text\/lq-lazy"/); assert.match(fa[0].attrs, /\sdata-lq-fa-gate\b/);
+      assert.ok(idx("fortune-read.js") < at && idx("fortune-crisis.js") < at, "after fortune-read.js and fortune-crisis.js");
+      const pageCode = ORDER[page][ORDER[page].length - 1];
+      assert.ok(at < idx(pageCode), "before the page code " + pageCode);
+    } else {
+      assert.ok(!/\stype=/.test(fa[0].attrs), "parser-run on " + page);
+    }
   });
 }
