@@ -44,15 +44,15 @@ export const ALLOW = [
   /^(404\.html|sitemap\.xml|robots\.txt)$/, // promotion basics (tools/promo-meta.mjs)
   /^share\/og-[a-z]+\.png$/,     // share preview images, one per category (tools/share-src/)
   /^LICENSE$/, /^LICENSES\/[^/]+$/, // attribution notices for the bundled third-party models/libraries
-  /^dev\/[\w-]+\.(html|js|css|json)$/ // dev-only "updated" dots (owner inbox 91/92): public test site only, never a customer bundle
+  /^dev-updates\/[\w-]+\.(html|js|css|json)$/ // dev-only "updated" dots (owner inbox 91/92): public test site only, never a customer bundle
 ];
 
-/** The dev-only files (dev/updates.html, its scripts, the generated manifest): left out of every customer bundle. */
-export const isDevOnly = rel => /^dev\//.test(rel);
+/** The dev-only files (dev-updates/index.html, its scripts, the generated manifest): left out of every customer bundle. */
+export const isDevOnly = rel => /^dev-updates\//.test(rel);
 /** files of a customer bundle: the published list without the dev-only files */
 export const customerFiles = files => files.filter(f => !isDevOnly(f));
 /** the build-time manifest of the dots (tools/dev-updates.mjs), written next to the site; not committed */
-export const DEV_MANIFEST = "dev/updates.json";
+export const DEV_MANIFEST = "dev-updates/updates.json";
 
 /** Never allowed in the published site, whatever the allowlist says (defence in depth; checked after copying). */
 export const FORBIDDEN = [

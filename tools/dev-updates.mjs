@@ -8,8 +8,8 @@
 // Deterministic and cheap (one `git log --name-only` pass). No git at runtime: the browser only reads the JSON.
 // In a shallow checkout (CI) or without git the versions are the same and the commit fields are null (history "shallow" /
 // "none"); the Pages deploy checks out full history (pages-lfs.yml fetch-depth 0) so the deployed file has dates.
-// Written by tools/build-site.mjs as _site/dev/updates.json (public test site only, never in a customer bundle); not committed.
-//   node tools/dev-updates.mjs [--out file]   print (or write) the manifest of this checkout (local: --out dev/updates.json)
+// Written by tools/build-site.mjs as _site/dev-updates/updates.json (public test site only, never in a customer bundle); not committed.
+//   node tools/dev-updates.mjs [--out file]   print (or write) the manifest of this checkout (local: --out dev-updates/updates.json)
 import { execFileSync } from "node:child_process";
 import { createHash } from "node:crypto";
 import { readFileSync, readdirSync, realpathSync, statSync, writeFileSync } from "node:fs";
