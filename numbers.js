@@ -330,7 +330,8 @@
   const lsSet = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { /* โหมดส่วนตัว */ } };
   const STATS_KEY = "nm-stats", PREF_KEY = "nm-prefs", IDLE_MS = 60000;
   const prefs = Object.assign({ stats: true, ai: false }, lsGet(PREF_KEY, {}));
-  const F = root.FortuneAI || null;
+  let F = root.FortuneAI || null;
+  if (!F && root.LQFortuneAIReady) root.LQFortuneAIReady(() => { F = root.FortuneAI || null; }); // S2: fortune-ai.js may arrive after DOMContentLoaded (fortune-read.js gate)
   let mode = "phone", current = null, currentFacts = null, aiEnabled = false, narrSeq = 0, narrPress = 0;
 
   /* ---------- i18n (ไทยเป็นค่าเริ่มต้น จีนมาจาก i18n/zh-fortune-numbers.js และ i18n/zh-kb-numbers.js) ---------- */
@@ -718,6 +719,6 @@
     if (lastDaily && !$("#nmDaily").hidden) renderDaily(lastDaily, true);
     if (lastCompare && !$("#nmCompare").hidden) renderCompare(lastCompare, true);
   });
-  setupConsent();
+  (root.LQFortuneAIReady || (f => f()))(setupConsent); // S2: the consent box needs FortuneAI.status (fortune-read.js gate)
   root.__nm = { get current() { return current; }, get facts() { return currentFacts; }, makeCard, reset, setTab };
 })(typeof window !== "undefined" ? window : globalThis);
