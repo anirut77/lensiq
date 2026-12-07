@@ -1,0 +1,20 @@
+/* i18n/zh-omr-x.js — Simplified Chinese for the X-sheet (plain-paper answer sheet) part of omr.html: omr-x.js, loaded with it only
+   when the teacher uses an X-sheet (omr.js loadX()). Thai lives in omr-x.js. */
+(window.LQI18N_Q = window.LQI18N_Q || []).push({ zh: {
+  "om.sheet.code": "试卷代码 {c}",
+  "om.sheet.fillXNone": "每题在一个方框内画 X 或 ✓，或圈出方框，请用钢笔或深色铅笔",
+  "om.sheet.fillX": "在方框内画 X 或 ✓，或圈出方框，请用钢笔或深色铅笔 · 更改答案：把原方框完全涂黑",
+  "om.sheet.exX": "作答",
+  "om.sheet.exTick": "作答",
+  "om.sheet.exCircle": "作答",
+  "om.sheet.exCancel": "作废",
+  "om.sheet.footerX": "LENSIQ · {n} 题 · {c} 个选项 · 试卷代码 {k} · 请勿在黑色方块上书写",
+  "om.why.dark": "照片太暗或噪点太多，看不清浅色铅笔痕迹。请增加光线后重新拍摄。",
+  "om.why.small": "照片中的答题卡太小或太倾斜，看不清浅色铅笔痕迹。请靠近一些并把手机拿正。",
+  "om.why.examCode": "这张答题卡属于试卷代码 {k}，不是所选试卷（{ek}）。请先选择对应的试卷。",
+  "om.flagX.multi": "标记了多个方框",
+  "om.flagX.light": "标记太浅",
+  "om.flagX.unclear": "标记不清楚",
+  "om.flagX.cancelOnly": "只有一个涂黑的方框（作废还是作答？）",
+  "om.flagX.blank": "没有标记任何方框"
+} });
