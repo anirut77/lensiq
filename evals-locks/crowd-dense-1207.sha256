@@ -1,0 +1,17 @@
+# locked 2026-12-07T14:49:34Z (tools/eval-guard.mjs lock, 8 files)
+e7018bcbbbd6f202bfb3ddae057a8122dc6206b3d363ad09f15fa1bd736d35e0  frames.json
+c4d03e69280ca5797bb9326433daddfa0739c2ffc7a66d670f12b8d07dc0253a  manifest.json
+0fd452d7707e13cb158c0c0a7e198c66f04298dbc537f188b53589971845711a  crowd-dense-gen.mjs
+b5ac31944047e1d8923aed799d45c8eae1c0659620c65442f0994fcf272c5f72  crowd-dense-eval.mjs
+a9bb4d4fb897072bad8be48faffafcb149b83fdb55639907075a4704f286fd11  crowd-dense.test.js
+0e7b3f6e90644b134f2f6dbd653bc5788fab70d9fdbae966c41af3283ab1fc05  crowd-dense.e2e.mjs
+08c0090c0572471f4e40bacc6cc4a95aceada80671831c02192369af20128255  PROTOCOL.md
+e832567066e7ea7c2e9a0d3ab570fd7ae0f97800a074871ab8b9c1f9d6224fb9  ladder-shipped.json
+e7018bcbbbd6f202bfb3ddae057a8122dc6206b3d363ad09f15fa1bd736d35e0  tests/fixtures/crowd-dense/frames.json  # repo file (same commit as lock 2026-12-07T14:49:34Z; field: ~/LENSIQ-field/evals/crowd-dense-1207/frames.json)
+c4d03e69280ca5797bb9326433daddfa0739c2ffc7a66d670f12b8d07dc0253a  tests/fixtures/crowd-dense/manifest.json  # repo file (same commit as lock 2026-12-07T14:49:34Z; field: ~/LENSIQ-field/evals/crowd-dense-1207/manifest.json)
+0fd452d7707e13cb158c0c0a7e198c66f04298dbc537f188b53589971845711a  tools/crowd-dense-gen.mjs  # repo file (same commit as lock 2026-12-07T14:49:34Z; field: ~/LENSIQ-field/evals/crowd-dense-1207/crowd-dense-gen.mjs)
+b5ac31944047e1d8923aed799d45c8eae1c0659620c65442f0994fcf272c5f72  tools/crowd-dense-eval.mjs  # repo file (same commit as lock 2026-12-07T14:49:34Z; field: ~/LENSIQ-field/evals/crowd-dense-1207/crowd-dense-eval.mjs)
+a9bb4d4fb897072bad8be48faffafcb149b83fdb55639907075a4704f286fd11  tests/unit/crowd-dense.test.js  # repo file (same commit as lock 2026-12-07T14:49:34Z; field: ~/LENSIQ-field/evals/crowd-dense-1207/crowd-dense.test.js)
+0e7b3f6e90644b134f2f6dbd653bc5788fab70d9fdbae966c41af3283ab1fc05  tests/e2e/crowd-dense.e2e.mjs  # repo file (same commit as lock 2026-12-07T14:49:34Z; field: ~/LENSIQ-field/evals/crowd-dense-1207/crowd-dense.e2e.mjs)
+# field only PROTOCOL.md (lock 2026-12-07T14:49:34Z: no repo file uses it)
+# field only ladder-shipped.json (lock 2026-12-07T14:49:34Z: no repo file uses it)
