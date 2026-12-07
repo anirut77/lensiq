@@ -1,0 +1,20 @@
+/* i18n/en-omr-x.js — English for the X-sheet (plain-paper answer sheet) part of omr.html: omr-x.js, loaded with it only
+   when the teacher uses an X-sheet (omr.js loadX()). Thai lives in omr-x.js. */
+(window.LQI18N_Q = window.LQI18N_Q || []).push({ en: {
+  "om.sheet.code": "Exam code {c}",
+  "om.sheet.fillXNone": "Mark one box per question with X or ✓, or circle the box, using a pen or dark pencil",
+  "om.sheet.fillX": "Mark X or ✓ in the box, or circle the box, with a pen or dark pencil · To change: black out the old box completely",
+  "om.sheet.exX": "answer",
+  "om.sheet.exTick": "answer",
+  "om.sheet.exCircle": "answer",
+  "om.sheet.exCancel": "cancelled",
+  "om.sheet.footerX": "LENSIQ · {n} questions · {c} choices · exam code {k} · do not write over the black squares",
+  "om.why.dark": "The photo is too dark or grainy to see light pencil marks. Add light and take it again.",
+  "om.why.small": "The sheet is too small or too tilted in the photo to see light pencil marks. Move closer and hold the phone straighter.",
+  "om.why.examCode": "This sheet belongs to exam code {k}, not the selected exam ({ek}). Choose the matching exam first.",
+  "om.flagX.multi": "Several boxes marked",
+  "om.flagX.light": "Mark too light",
+  "om.flagX.unclear": "Unclear mark",
+  "om.flagX.cancelOnly": "Only a blacked-out box (cancelled or the answer?)",
+  "om.flagX.blank": "No box marked"
+} });
