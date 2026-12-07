@@ -1,0 +1,123 @@
+/* faceread-deps.js — FRDeps: the face page's first control is usable at once; its reading files load in the background (S2, README S2
+ * "first usable control <= 8 s", docs/acceptance/faceread.md row S; owner inbox entry 93: "do not choose between speed and accuracy").
+ * Parser-run on faceread.html, after the crisis net and before faceread.js. The reading files are <script type="text/lq-lazy"> tags
+ * (the browser neither fetches nor runs them): faceread-kb.js (reading tables), fortune-ai.js (composer), the look modules and
+ * vendor/face-api.js (detector runtime). Nothing else about the reading changes: the same files, the same model, the same settings.
+ *
+ *   After DOMContentLoaded the page files (all but face-api.js) are fetched in the page's order; when they have run, the page code of
+ *   faceread.js runs (FRDeps.after(fn)) with every global it had on main, then face-api.js is fetched (not on the tier-1 path, not
+ *   with the ?fakedet test detector). The model weights still load only when the camera opens or a photo is chosen (docs/SPEED.md).
+ *   Until then "Open camera" (#frStartCam) is usable (shown, enabled) and says it is preparing (TH / EN / ZH, key
+ *   faceread.frStartCamPrep). A press on a page button meanwhile is HELD and replayed once the page code runs; a chosen photo too.
+ *   The weights wait for face-api.js (FRDeps.faceApi(), used by faceread.js loadModels()).
+ *   A file that fails: no page code runs without its files, held actions are dropped, and the plain line "could not get ready ...
+ *   check the connection and tap Open camera again, or use Upload photo" (faceread.eng.modelFail2) is shown; the next press or photo
+ *   tries again. Never a reading without its files.
+ * Tests: tests/unit/faceread-s2b-load.test.js, tests/unit/faceread-s2b-equal.test.js, tests/e2e/faceread-s2b.e2e.mjs. */
+(function (root) {
+  "use strict";
+  var d = root && root.document;
+  if (!d || root.FRDeps) return;
+  var app = d.getElementById("frApp"), btn = d.getElementById("frStartCam"), eng = d.getElementById("frEngine");
+  if (!app || !btn) return;
+  // page files in faceread.html order, run in that order as on main (look-lint reads LQMeritLint when it runs); face-api.js comes after
+  // the page code; i18n/zh-kb-face.js is a lazy tag of the language switch (lensiq-i18n.js) and of the reading (fortune-depth ready())
+  var PAGE = [/(^|\/)fortune-ai\.js(\?|$)/, /(^|\/)lensiq-merit-lint\.js(\?|$)/, /(^|\/)lensiq-look-lint\.js(\?|$)/, /(^|\/)lensiq-look-art\.js(\?|$)/,
+    /(^|\/)lensiq-look-preview\.js(\?|$)/, /(^|\/)lensiq-look\.js(\?|$)/, /(^|\/)faceread-kb\.js(\?|$)/];
+  var FACEAPI = /(^|\/)vendor\/face-api\.js(\?|$)/;
+  var HOLD = "button, [role=button]:not(label), [role=tab]";
+  var FAIL_TH = "เตรียมการอ่านใบหน้าไม่สำเร็จ — ตรวจอินเทอร์เน็ตแล้วกด เปิดกล้อง อีกครั้ง หรือใช้ปุ่ม อัปโหลดรูป แทน";
+  var state = "idle", pageFn = null, ran = false, held = [], loads = {}, faP = null, failShown = "";
+  var T = function (k, th) { return root.LQI18N && root.LQI18N.tf ? root.LQI18N.tf(k, th) : th; };
+  var lazySrc = function (re) {
+    var tags = d.querySelectorAll('script[type="text/lq-lazy"]');
+    for (var i = 0; i < tags.length; i++) if (re.test(tags[i].getAttribute("src") || "")) return String(tags[i].getAttribute("src"));
+    return "";
+  };
+  /** one script, once; ordered with the other page files; rejects (and may be tried again) when it fails */
+  function load(src) {
+    if (!src) return Promise.reject(new Error("faceread: lazy tag missing"));
+    if (!loads[src]) loads[src] = new Promise(function (res, rej) {
+      var sc = d.createElement("script"); sc.src = src; sc.async = false;
+      sc.onload = function () { res(); };
+      sc.onerror = function () { delete loads[src]; sc.remove(); rej(new Error("faceread: not loaded: " + src)); };
+      (d.head || d.documentElement).appendChild(sc);
+    });
+    return loads[src];
+  }
+  var noFaceApi = function () { return root.LENSIQ_FACEREAD_TIER1 === true || !!(root.LQDetect && root.LQDetect.isTest && root.LQDetect.isTest()); };
+  /** the button's preparing label (TH / EN / ZH through its data-i18n key, so a language switch keeps it) */
+  function prep(on) {
+    if (on === btn.hasAttribute("data-lq-prep")) return;
+    btn.toggleAttribute("data-lq-prep", on);
+    btn.setAttribute("data-i18n", on ? "faceread.frStartCamPrep" : "faceread.frStartCam");
+    btn.textContent = on ? T("faceread.frStartCamPrep", "เปิดกล้อง · กำลังเตรียม…") : T("faceread.frStartCam", "เปิดกล้อง");
+  }
+  function failLine() {
+    if (!eng) return;
+    failShown = T("faceread.eng.modelFail2", FAIL_TH); eng.textContent = failShown; eng.className = "fr-engine err";
+  }
+  function clearFail() { if (eng && failShown && eng.textContent === failShown) { eng.textContent = ""; eng.className = "fr-engine ok"; } failShown = ""; }
+  function release() {
+    for (var a = held.splice(0), i = 0; i < a.length; i++) {
+      a[i].el.removeAttribute("data-lq-fr-wait");
+      try { a[i].run(); } catch (e) { setTimeout(function () { throw e; }); }
+    }
+  }
+  function runPage() {
+    if (ran || !pageFn || state !== "page") return;
+    ran = true; var fn = pageFn; pageFn = null;
+    try { fn(); } finally {
+      if (noFaceApi()) prep(false); else api.faceApi().then(function () { prep(false); }, function () { prep(false); failLine(); });
+      release();
+    }
+  }
+  function start() {
+    if (state === "loading" || state === "page") return;
+    state = "loading"; clearFail(); if (!ran) prep(true);
+    var srcs = PAGE.map(lazySrc), jobs = [];
+    for (var i = 0; i < srcs.length; i++) jobs.push(load(srcs[i]));
+    Promise.all(jobs).then(function () { state = "page"; runPage(); }, function (e) {
+      console.error(e); state = "failed";
+      for (var a = held.splice(0), j = 0; j < a.length; j++) a[j].el.removeAttribute("data-lq-fr-wait");
+      prep(false); failLine();
+    });
+  }
+  var api = {
+    /** faceread.js page code: runs once the page files have run (at once when they already have) */
+    after: function (fn) { pageFn = fn; runPage(); },
+    /** the detector runtime (vendor/face-api.js); resolved at once when it is there or not used (tier-1 / test detector) */
+    faceApi: function () {
+      if (root.faceapi || noFaceApi()) return Promise.resolve();
+      if (!faP) faP = load(lazySrc(FACEAPI)).then(function () { if (!root.faceapi) throw new Error("faceread: face-api.js did not define faceapi"); },
+        function (e) { faP = null; throw e; });
+      return faP;
+    },
+    get state() { return state; }
+  };
+  root.FRDeps = api;
+  /** a press on a page button, or a chosen photo, before the page code runs: held, replayed once it has run; a failed load is tried again */
+  d.addEventListener("click", function (e) {
+    if (ran) return;
+    var t = /** @type {any} */ (e.target), el = t && t.closest ? t.closest(HOLD) : null;
+    if (!el || !app.contains(el) || el.disabled) return;
+    e.preventDefault(); e.stopImmediatePropagation();
+    if (!el.hasAttribute("data-lq-fr-wait")) { el.setAttribute("data-lq-fr-wait", ""); held.push({ el: el, run: function () { if (el.isConnected) el.click(); } }); }
+    if (state === "failed") start();
+  }, true);
+  d.addEventListener("change", function (e) {
+    var inp = /** @type {any} */ (e.target);
+    if (ran || !inp || inp.id !== "frFile") return;
+    e.stopImmediatePropagation();
+    var f = inp.files && inp.files[0];
+    if (!f) return;
+    held = held.filter(function (a) { return a.el !== inp; });
+    held.push({ el: inp, run: function () {
+      var dt = new DataTransfer(); dt.items.add(f); inp.files = dt.files; inp.dispatchEvent(new Event("change", { bubbles: true }));
+    } });
+    if (state === "failed") start();
+  }, true);
+  root.addEventListener("lq-lang", function () { if (failShown && eng && eng.textContent === failShown) failLine(); });
+  prep(true);
+  if (d.readyState === "loading") d.addEventListener("DOMContentLoaded", start, { once: true }); else start();
+})(typeof window !== "undefined" ? window : null);
