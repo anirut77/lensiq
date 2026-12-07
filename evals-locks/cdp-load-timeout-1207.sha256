@@ -6,3 +6,7 @@
 bce7c0958e801b06f7dd8fd02fa3cb10adceeb42b1223075a0e8dd29edd6e09f  relock1/cdp-load-timeout.test.js
 88fb06f8a8424a46f554c968d4c5ab2d42cf699e755aa9881516597a7b360b46  relock1/NOTE.txt
 bce7c0958e801b06f7dd8fd02fa3cb10adceeb42b1223075a0e8dd29edd6e09f  tests/unit/cdp-load-timeout.test.js  # repo file (same commit as lock 2026-12-07T15:01:27Z; field: ~/LENSIQ-field/evals/cdp-load-timeout-1207/relock1/cdp-load-timeout.test.js)
+# locked 2026-12-07T15:02:41Z (tools/eval-guard.mjs lock, 2 files)
+fc11d98f96dfec6e672a07195635d2afd4f31850c104f7795340afb067f2db56  relock2/cdp-load-timeout.test.js
+72ddeaac1896357881608b102a34be8b311e6ab8eac6e45f0b83f1e84988b931  relock2/NOTE.txt
+fc11d98f96dfec6e672a07195635d2afd4f31850c104f7795340afb067f2db56  tests/unit/cdp-load-timeout.test.js  # repo file (same commit as lock 2026-12-07T15:02:41Z; field: ~/LENSIQ-field/evals/cdp-load-timeout-1207/relock2/cdp-load-timeout.test.js)

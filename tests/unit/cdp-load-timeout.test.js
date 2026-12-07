@@ -8,42 +8,44 @@
 // was committed): the first version asked for a new makeLoadWait() and a reworded message, which the locked E7 check of
 // tests/unit/cdp-goto-errpage.test.js forbids (it pins the waitLoad / reload source and the "page load timeout" message); this version
 // asks for the smallest fix that E7 allows and covers the same failure. On main 25a45bb9 C1-C3 fail, C4 passes.
-//   C1 cdp.mjs exports markHandled(p): a promise passed through it that rejects while nobody awaits it causes NO unhandled rejection
-//      (control: the same promise without it does), and awaiting it later still rejects with the same error
+//   C1 cdp.mjs exports markHandled(p): in a child Node process, a promise passed through it that rejects while nobody awaits it does
+//      NOT end the process (control: the same promise without it does, as the CI shard died), and awaiting it later still rejects with
+//      the same error. RE-LOCK 2: relock1 counted 'unhandledRejection' events inside node:test, whose own handler fails the test on the
+//      control case whatever cdp.mjs does (test defect); the child process is also closer to the real crash.
 //   C2 waitLoad() marks its waiter handled before returning it; the "page load timeout" message, the timeout and cancel() are unchanged
 //   C3 goto(): when Page.navigate (or anything after it) throws, the waiter is cancelled (its timer stopped) and the error is rethrown
 //   C4 nothing is loosened: 20000 ms default, goto() still rejects on errorText and on Chrome's error page, after the load event
-const { test, before } = require("node:test");
+const { test } = require("node:test");
 const assert = require("node:assert/strict");
 const { readFileSync } = require("node:fs");
+const { spawnSync } = require("node:child_process");
 const { join } = require("node:path");
 const { pathToFileURL } = require("node:url");
 
 const ROOT = join(__dirname, "..", "..");
 const SRC = readFileSync(join(ROOT, "tests", "e2e", "cdp.mjs"), "utf8");
-let C;
-before(async () => { C = await import(pathToFileURL(join(ROOT, "tests", "e2e", "cdp.mjs")).href); });
-const sleep = ms => new Promise(r => setTimeout(r, ms));
 
-/** runs fn while counting process 'unhandledRejection' events */
-async function countUnhandled(fn) {
-  let n = 0;
-  const on = () => { n++; };
-  process.on("unhandledRejection", on);
-  try { await fn(); await sleep(30); } finally { process.off("unhandledRejection", on); }
-  return n;
+/** runs a small ES module in a child Node (default unhandled-rejection mode, as in CI) -> {status, out} */
+const CDP_URL = pathToFileURL(join(ROOT, "tests", "e2e", "cdp.mjs")).href;
+function child(code) {
+  const r = spawnSync(process.execPath, ["--input-type=module", "-e", code], { encoding: "utf8", timeout: 20000 });
+  return { status: r.status, out: (r.stdout || "") + (r.stderr || "") };
 }
-const later = (ms, err) => new Promise((_, rej) => setTimeout(() => rej(err), ms));
+const LATER = "const later = (ms, e) => new Promise((_, rej) => setTimeout(() => rej(e), ms));" +
+  "const sleep = ms => new Promise(r => setTimeout(r, ms));";
 
-test("C1 markHandled: an abandoned rejecting waiter causes no unhandled rejection; awaiting it still rejects", async () => {
-  assert.equal(typeof C.markHandled, "function", "cdp.mjs exports markHandled");
-  const control = await countUnhandled(async () => { later(10, new Error("page load timeout")); await sleep(40); });
-  assert.equal(control, 1, "control: an unmarked abandoned waiter is an unhandled rejection (what killed the shard)");
-  const err = new Error("page load timeout");
-  let p;
-  const n = await countUnhandled(async () => { p = C.markHandled(later(10, err)); await sleep(40); });
-  assert.equal(n, 0, "no unhandled rejection");
-  await assert.rejects(p, e => e === err);
+test("C1 markHandled: an abandoned rejecting waiter no longer kills the process; awaiting it still rejects", () => {
+  // control: what killed the shard (an armed waiter nobody awaits rejects 'page load timeout')
+  const c = child(LATER + "later(10, new Error('page load timeout')); await sleep(60); console.log('AL' + 'IVE');");
+  assert.notEqual(c.status, 0, "control: the process dies: " + c.out);
+  assert.doesNotMatch(c.out, /^ALIVE$/m, "the process did not go on");
+  assert.match(c.out, /page load timeout/);
+  // with markHandled: the process lives on, and a later await still sees the same rejection
+  const m = child(`import { markHandled } from ${JSON.stringify(CDP_URL)};` + LATER +
+    "const err = new Error('page load timeout'); const p = markHandled(later(10, err)); await sleep(60); console.log('AL' + 'IVE');" +
+    "try { await p; console.log('RESOLVED'); } catch (e) { console.log(e === err ? 'SAME-' + 'REJECTION' : 'OTHER'); }");
+  assert.equal(m.status, 0, m.out);
+  assert.match(m.out, /^ALIVE\nSAME-REJECTION$/m);
 });
 
 test("C2 waitLoad() marks its waiter handled; message, timeout and cancel() unchanged", () => {
