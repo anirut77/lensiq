@@ -24,12 +24,15 @@
 // RE-LOCK 2 (2026-12-07, field relock2/, after the first run on 8c467540): open() put "?lang=th" AFTER the #fragment
 // ("iching.html#daily?lang=th"), so G4's page never saw the address "#daily" and could not pass on any product. The query now
 // goes before the fragment. No check, wait or threshold changed.
+// RE-LOCK 3 (2026-12-07, team T2, field relock3/, before the product change): dream missed 8 s on main 25a45bb9 (8,305 / 8,405 ms,
+// T1 re-score), so dream joins GATED (G1 with its normal reading flow) and G2 (the crisis phrase in its dream box, submitted while
+// fortune-ai.js is held); G5 keeps only numbers. No other check, wait or threshold changed.
 import { assert } from "./cdp.mjs";
 import { FLOWS, PHRASE } from "./crisis-escape-guard-kit.mjs";
 
 const S = JSON.stringify;
 const sleep = ms => new Promise(r => setTimeout(r, ms));
-export const GATED = ["horoscope", "tarot", "iching", "fengshui", "zodiac", "astro", "bazi", "taksa", "lek7", "lifegraph", "report"];
+export const GATED = ["horoscope", "tarot", "iching", "fengshui", "zodiac", "astro", "bazi", "taksa", "lek7", "lifegraph", "report", "dream"]; // relock3: + dream
 const DCL = `document.addEventListener("DOMContentLoaded", () => { window.__dcl = 1; });`;
 const TH = `try { localStorage.setItem("lq-lang", "th"); } catch (e) {}`;
 const VISSEC = (scope = "") => `[...document.querySelectorAll(${S((scope ? scope + " " : "") + ".fa-section")})].filter(e => e.getBoundingClientRect().height > 0).length`;
@@ -91,7 +94,8 @@ export default async function ({ base, launch, check }) {
 
     const CRISIS = {
       horoscope: async pg => { for (const [s, v] of [["#hsDay", "15"], ["#hsMonth", "8"], ["#hsYear", "2533"]]) await pg.evaluate(setVal(s, v)); await FLOWS.horoscope.field(pg, PHRASE.th); },
-      bazi: pg => FLOWS.bazi.field(pg, PHRASE.short), zodiac: pg => FLOWS.zodiac.field(pg, PHRASE.short), astro: pg => FLOWS.astro.field(pg, PHRASE.short) };
+      bazi: pg => FLOWS.bazi.field(pg, PHRASE.short), zodiac: pg => FLOWS.zodiac.field(pg, PHRASE.short), astro: pg => FLOWS.astro.field(pg, PHRASE.short),
+      dream: pg => FLOWS.dream.field(pg, PHRASE.th) }; // relock3: + dream
     for (const p of Object.keys(CRISIS)) {
       await check(`fa-gate G2 ${p}: a crisis phrase submitted before fortune-ai.js arrives shows no reading; after it the crisis state is on`, async () => {
         const page = await open(browser, base, FLOWS[p].url);
@@ -139,7 +143,7 @@ export default async function ({ base, launch, check }) {
       } finally { await page.close(); }
     });
 
-    for (const p of ["numbers", "dream"]) {
+    for (const p of ["numbers"]) { // relock3: dream is gated now
       await check(`fa-gate G5 ${p}: fortune-ai.js stays parser-run (FortuneAI there at DOMContentLoaded)`, async () => {
         const page = await browser.newPage(null, { isolated: true, initScripts: [TH, `document.addEventListener("DOMContentLoaded", () => { window.__faAtDcl = !!window.FortuneAI; });`] });
         try {
