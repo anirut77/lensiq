@@ -371,7 +371,6 @@ if (typeof window !== "undefined" && typeof document !== "undefined" && document
     if (st.detail && !$("#icDetail").hidden) renderDetail(st.detail);
   });
 
-  // S2: fortune-ai.js may arrive after DOMContentLoaded (fortune-read.js gate): a tab opened from the address waits for it
   (window.LQFortuneAIReady || function (f) { f(); })(function () {
     if (location.hash === "#daily") selectTab("tabDaily"); else if (location.hash === "#all") selectTab("tabAll");
   });

@@ -308,7 +308,7 @@
   }
 
   /* ---------------- hooks on FortuneAI (outside the fortune team's file) ---------------- */
-  var tries = 0;
+  var tries = 0, waitedFA = false;
   /** @param {any} FA @param {string} name @param {(o: Function) => Function} make */
   function wrapFn(FA, name, make) {
     var orig = FA[name];
@@ -324,6 +324,8 @@
     if (!FA || typeof FA.renderSections !== "function") {
       // nav.js may run this file before fortune-ai.js: every classic script has run by DOMContentLoaded (before any reading)
       if (doc.readyState === "loading" && !tries++) doc.addEventListener("DOMContentLoaded", wrap);
+      // S2 (fortune-s2-1206): fortune-ai.js arrives after DOMContentLoaded on the gated pages; wrap the moment it has run
+      else if (W.LQFortuneAIReady && !waitedFA) { waitedFA = true; W.LQFortuneAIReady(wrap); }
       else if (tries++ < 60) setTimeout(wrap, 250);
       return;
     }
