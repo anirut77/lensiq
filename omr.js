@@ -94,12 +94,15 @@
     if (e) box.appendChild(svgEl(e));
   }
   $("examPick").addEventListener("change", ev => { S.cur = /** @type {HTMLSelectElement} */ (ev.target).value || null; save(); closeReview(); renderExams(); });
+  // picking "X-sheet" starts loading its reader and wording, so it is there when the exam is created
+  $("newExam").addEventListener("change", ev => { const t = /** @type {HTMLSelectElement} */ (ev.target); if (t.name === "kind" && t.value === "box") loadX(); });
   $("newExam").addEventListener("submit", ev => {
     ev.preventDefault();
     const f = /** @type {HTMLFormElement} */ (ev.target), el = f.elements;
     const v = name => /** @type {HTMLInputElement} */ (el.namedItem(name)).value;
     const kind = v("kind") === "box" ? "box" : "bubble", examCode = 1 + Math.floor(Math.random() * 4095);
-    const L = O.layout({ kind, n: +v("n"), choices: +v("choices"), idDigits: +v("idDigits"), labels: v("labels"), examCode });
+    // n / choices / ID digits / labels are clamped the same way for both kinds (the X-sheet layout itself may not be loaded yet)
+    const L = O.layout({ n: +v("n"), choices: +v("choices"), idDigits: +v("idDigits"), labels: v("labels") });
     const e = { id: uid("x"), title: v("title").trim().slice(0, 80), n: L.n, choices: L.choices, labels: L.labels, idDigits: L.idDigits,
       kind, examCode: kind === "box" ? examCode : undefined, cancel: kind === "box" ? (v("cancel") === "none" ? "none" : "blackout") : undefined,
       key: Array.from({ length: L.n }, () => []), sheets: [], created: Date.now() };
