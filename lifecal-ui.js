@@ -197,9 +197,28 @@ if (typeof window !== "undefined" && typeof document !== "undefined" && document
     ttl.appendChild(born);
     $("#lcChart").innerHTML = tzNote(R) + unsureNotes(R) + (page === "bazi" ? renderBazi(R.bazi) : page === "taksa" ? renderTaksa(R.taksa) : page === "lek7" ? renderLek7(R.lek7) : renderLife(R));
     $("#lcReadWrap").innerHTML = FK.readingBlock("lcRd", T("lc.rdTitle", "คำอ่านตามตำรา"), true);
-    FK.bindReading("lcRd", DOMAIN[page], function (topic) { return factsFor(topic); }, { withTopics: true });
-    if (page === "bazi") mountCaution(R);
+    FK.bindReading("lcRd", DOMAIN[page], function (topic) { return factsFor(topic); }, { withTopics: true, period: page === "bazi" ? "base" : undefined });
+    if (page === "bazi") { mountPeriod(R); mountCaution(R); }
+    // bazi, switch on, period files not loaded yet (fetched at page load): render again once they are, so the base reading binds
+    // with the clock-free seed and the block mounts (entry 86 item 6)
+    if (page === "bazi" && window.LENSIQ_FORTUNE_PERIOD === true && !(window.LQPeriod && window.LQPeriodBazi)) periodLoad().then(function () { if (st.res && window.LQPeriodBazi) render(false); });
     if (focus) $("#lcResTitle").focus();
+  }
+  /* period layer "ดวงช่วงนี้" on bazi.html (owner inbox 86 item 6, 78 d): BaZi 流年 / 流月 of today's solar month in its own block after
+     the base reading (fortune-period-bazi.js). The two files are fetched only when window.LENSIQ_FORTUNE_PERIOD === true (off for
+     customers), so bazi.html's weight with the switch off does not change; a failed fetch = no block */
+  function periodLoad() {
+    if (page !== "bazi" || window.LENSIQ_FORTUNE_PERIOD !== true || (window.LQPeriod && window.LQPeriodBazi)) return Promise.resolve();
+    var add = function (src) {
+      return new Promise(function (ok) { var s = document.createElement("script"); s.src = src; s.onload = s.onerror = function () { ok(null); }; document.head.appendChild(s); });
+    };
+    return (window.LQPeriod ? Promise.resolve(null) : add("fortune-period.js?v=6")).then(function () { return window.LQPeriodBazi ? null : add("fortune-period-bazi.js?v=1"); });
+  }
+  function mountPeriod(R) {
+    var LP = window.LQPeriod, BPz = window.LQPeriodBazi, wrap = $("#lcReadWrap");
+    if (!LP || !window.LQPeriod.enabled() || !BPz || !wrap) return;
+    var host = document.createElement("div"); host.id = "lcPeriodHost"; wrap.appendChild(host);
+    BPz.mount(host, { id: "lcPeriod", B: R.bazi, now: Date.now(), lang: isZh() ? "zh" : isEn() ? "en" : "th", FA: window.FortuneAI });
   }
   /* item 177: the closed "สิ่งที่ควรระวัง" section after the reading (nothing unless LENSIQ_FORTUNE_CAUTIONS and, for bazi's Chinese rules,
      LENSIQ_FORTUNE_CAUTIONS_CN_WEST are on); its items are built beside the reading, the reading's facts never change */
@@ -212,6 +231,7 @@ if (typeof window !== "undefined" && typeof document !== "undefined" && document
     wrap.appendChild(host);
     if (!LQC.mount(host, { domain: "bazi", facts: { items: c.items }, period: c.period })) wrap.removeChild(host);
   }
+  periodLoad(); // switch on only: fetch the period frame at page load, before any reading (nothing happens with the switch off)
   window.addEventListener("lq-lang", function () { renderOptions(); showMsg(); if (st.res && !$("#lcResult").hidden) render(false); });
   if (/[?&](?:kiosk|booth)(?:[=&#]|$)/.test(String(location.search || ""))) { var lqBi = document.createElement("script"); lqBi.src = "lensiq-booth-idle.js?v=1"; document.head.appendChild(lqBi); } // booth idle reset (owner inbox 78 b): ?booth / ?kiosk only, so a personal device never loads it
   window.__lc = { state: st, compute: compute, render: render, page: page };
