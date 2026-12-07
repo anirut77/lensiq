@@ -1,0 +1,4 @@
+# locked 2026-12-07T12:59:20Z (tools/eval-guard.mjs lock, 2 files)
+fe30818e9e81516ba04b7f9eb176fbc8754ddd418ce91b6ba7043bc53a39c1b1  bases.json
+f25edd0b1b0e462d86d18ed2ae22cf55d0b2c9ec2d81f6187bf48d3cce07efe9  omr-x-break.mjs
+f25edd0b1b0e462d86d18ed2ae22cf55d0b2c9ec2d81f6187bf48d3cce07efe9  tools/omr-x-break.mjs  # repo file (same commit as lock 2026-12-07T12:59:20Z; field: ~/LENSIQ-field/evals/omr-xfix3-1207/omr-x-break.mjs)
