@@ -91,6 +91,10 @@ export default async function (ctx) {
         const page = await browser.newPage(`${base}/checkout.html`, { initScripts: [LANG(l)] });
         try {
           await ready(page, l, "#bcForm");
+          // checkout.js binds the search handler and runs after vendor/face-api.js (1.3 MB) at the end of <body>; the form is in the
+          // HTML long before. On a busy runner the TH run (ready() does not wait for i18n in TH) submitted before the handler existed:
+          // the native submit reloaded the page and no message could appear (CI run 47792408736). Wait for the handler itself.
+          await page.waitFor(() => typeof document.getElementById("bcForm").onsubmit === "function", 15000);
           await page.evaluate(() => { const c = document.getElementById("bcForm").closest(".card"); if (c) c.setAttribute("data-p010", "1"); });
           const seen = await feedback(page, "#bcForm", { scope: "[data-p010]", onScreen: true });
           assert(seen.length, `checkout ${l}: nothing shown next to the search box`);
