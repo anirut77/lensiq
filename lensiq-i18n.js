@@ -68,9 +68,9 @@
   function setText(el, key, l) {
     var w = el.querySelectorAll ? el.querySelectorAll(":scope > span.lq-run") : [], q;
     for (var i = 0; i < w.length; i++) w[i].replaceWith(doc.createTextNode(w[i].textContent));
-    while (el.querySelector && (q = el.querySelector(":scope > .lq-t"))) q.replaceWith.apply(q, Array.prototype.slice.call(q.childNodes));
+    while (el.querySelector && (q = el.querySelector(":scope > .lq-t"))) q.replaceWith.apply(q, Array.prototype.map.call(q.childNodes, function (c) { return c.nodeType === 3 ? doc.createTextNode(c.nodeValue) : c; }));
     el.normalize();
-    if (el.removeAttribute) el.removeAttribute("data-lqwb");
+    for (var a = el; a && a.removeAttribute; a = a.parentElement) a.removeAttribute("data-lqwb");
     var m = memo(el), onlyText = !el.firstElementChild, node = onlyText ? null : firstText(el);
     if (m.text == null) m.text = onlyText ? el.textContent : node ? node.nodeValue : "";
     var thai = m.text.trim(), k = key || thai;
