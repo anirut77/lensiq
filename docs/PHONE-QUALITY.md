@@ -131,6 +131,22 @@ file (`*webkit*.e2e.mjs`: the phone flows and the quote-form files) runs in shar
 The "every test file ran exactly once" job checks all 4 manifests. Same `--retry=1`, no skips. The Linux shards no
 longer install WebKit. macOS is also the closer WebKit port to iOS Safari.
 
+**CI e2e shards since 2026-12-08 (owner inbox 99 S3): 7 Linux Chrome shards + the macOS WebKit shard (8/8), every Linux
+shard job at 50 min or less.** The split is made by `tools/e2e-shards.mjs` from `tests/e2e/shard-weights.json` (seconds
+per file from CI logs; `base` = the site checks that run after the tests in shards 1-3). The 50-min rule is enforced in the
+"Lint + unit" job by `tests/unit/e2e-shard-budget.test.js`: it reads the shard count from `.github/workflows/ci.yml` (the
+Linux matrix, the `--shard=i/N` call and the WebKit job `N/N` must agree) and fails when a Linux e2e file has no measured
+weight or a Linux shard is planned over 50 min. When it fails (new files, slower files):
+1. take the e2e shard job logs of a recent green CI run: `gh run view <run id> --job <job id> --log > shard-<i>.log`, one
+   file per e2e job (all Chrome shards and the WebKit shard);
+2. `node tools/e2e-shards.mjs --weights-from shard-*.log > tests/e2e/shard-weights.json` (the longest value wins when a file
+   is in several logs; files in no log keep their old value), and update the file's `note` with the run ids;
+3. `node tools/e2e-shards.mjs --plan 8 --mac-last` and `--budget 8 --mac-last --max-min=50` (use the N from ci.yml);
+4. if a shard is still over 50 min with fresh weights, the total test time no longer fits: add a Linux shard (ci.yml matrix,
+   `--shard=i/N`, WebKit `N/N` and its manifest name, `base` in shard-weights.json, and a re-lock of
+   `tests/unit/e2e-shards.test.js` / `e2e-shards-base.test.js` before the change). Never raise the 75-min job timeout or skip a
+   file; the "every test file ran exactly once" job must keep seeing every shard.
+
 ## 5. Real-device results (field, owner-run)
 
 Source for everything in this section: **field (real phones, run by the owner)**. These are pass / fail records from the
