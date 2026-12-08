@@ -292,7 +292,7 @@ counting. None of these variants addresses dense crowds (Shibuya ≈ 300 people)
   hourly chart tips and the 2-hour series caption are marked. Both CSV exports get a **"ค่าต่ำสุด (ภาพหนาแน่น)" / "Lower
   bound (scene too crowded)" column appended at the end** of the hourly, minute and zone tables (and the peak row /
   marketing summary), 1 = the row includes dense time; every older column keeps its position (no header version bump).
-  Not marked yet: the printable peak report and the LQAgg summary pack. Thresholds were fixed from the
+  The printable peak-hour report now marks dense hours and the busiest zone with "≥" and lists the dense hours (`peakReport` carries `low` / `peakLow` only when true). Not marked yet: the LQAgg summary pack (schema v1 is shared with `server.py clean_agg`, so a new field is a contract change for the owner to approve). Thresholds were fixed from the
   real detector's boxes on the crowd-ladder images before the locked synthetic set `crowd-dense-1207` was measured.
   Results (**source: synthetic**, simulated detector output, `tools/crowd-dense-eval.mjs`): dense + crowded scenes warned
   16 / 16, sparse + medium 0 / 16. Cross-check (**synthetic rendered images, real detector**): no warning on the ladder

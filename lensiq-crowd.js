@@ -290,11 +290,12 @@
   }
   function peakReport(day, zones, n = 3) {
     const d = ensureDay(day);
-    const hours = peakHours(d, n).map(p => ({ h: p.h, avg: p.avg, peak: p.peak, in: d.hourly.in[p.h], out: d.hourly.out[p.h], uniq: d.hourly.uniq[p.h] }));
+    const hours = peakHours(d, n).map(p => ({ h: p.h, avg: p.avg, peak: p.peak, in: d.hourly.in[p.h], out: d.hourly.out[p.h], uniq: d.hourly.uniq[p.h], ...(isLowHour(d, p.h) ? { low: true } : {}) }));
     const zs = (zones || []).map(z => zoneSummary(d, z)).filter(z => z.avg > 0 || z.peak > 0 || z.visits > 0)
       .sort((a, b) => b.avg - a.avg || b.peak - a.peak || b.visits - a.visits);
     const qt = quarterTable(d).filter(r => r.in + r.out > 0).sort((a, b) => (b.in + b.out) - (a.in + a.out) || a.slot - b.slot);
-    return { hours, zone: zs[0] || null, quarter: qt[0] || null, hot: hotShare(d.heat), visitors: d.hourly.uniq.reduce((a, b) => a + b, 0),
+    const zone = zs[0] ? (num(((d.zones || {})[zs[0].id] || {}).lowMs) > 0 ? { ...zs[0], low: true } : zs[0]) : null;
+    return { hours, zone, ...(d.peakLow ? { peakLow: true } : {}), quarter: qt[0] || null, hot: hotShare(d.heat), visitors: d.hourly.uniq.reduce((a, b) => a + b, 0),
       in: d.in, out: d.out, peak: d.peak, peakAt: d.peakAt };
   }
   function marketingTables(day, zones) {
