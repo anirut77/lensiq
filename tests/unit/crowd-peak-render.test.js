@@ -6,6 +6,7 @@
 //   3. note lists ALL dense hours of the day in time order (not only the top 3 shown), and total visitors gets ">=" when
 //      the day has any dense hour.
 //   4. ZH note uses the full-width colon; other languages keep ": ".
+//   (relock5: the 0.70 people/m2 level is LOW, not BUSY; no code was run green against relock4)
 //   Cases: no dense (identical to main's text), dense top hour, zone only, dense outside top 3, three hours + zone.
 const test = require("node:test");
 const assert = require("node:assert/strict");
@@ -46,7 +47,7 @@ const NOTE = "ช่วงที่ภาพหนาแน่นเกินไ
 test("no dense anywhere: no sign, no note", () => {
   const { text } = render(mkDay(H5, [], false), Z, "th");
   assert.ok(!hasGE(text)); assert.ok(!text.includes(NOTE));
-  assert.ok(text.includes("สูงสุด 0.70 คน/ตร.ม. (BUSY)") || text.includes("0.70"), "plain density kept");
+  assert.ok(text.includes("สูงสุด 0.70 คน/ตร.ม. (LOW)") || text.includes("0.70"), "plain density kept");
 });
 test("dense top hour: row marked, note lists it, visitors marked", () => {
   const { text } = render(mkDay(H5, [10], false), Z, "th");
@@ -58,7 +59,7 @@ test("dense top hour: row marked, note lists it, visitors marked", () => {
 test("zone only: density and level are lower bounds and the note still appears", () => {
   const { text } = render(mkDay(H5, [], true), Z, "th");
   assert.ok(text.includes("≥ 0.70"), "density marked");
-  assert.ok(text.includes("(≥ BUSY)"), "level marked");
+  assert.ok(text.includes("(≥ LOW)"), "level marked");
   assert.ok(text.includes(NOTE), "note present for zone-only");
   assert.ok(!/ผู้เข้าชมรวม[^\u0001]*\u0001[^\u0001]*≥/.test(text), "visitors not marked: no dense hour");
 });
@@ -71,7 +72,7 @@ test("dense hour outside the top 3: note lists it, rows unmarked, visitors marke
 test("three hours + zone: all dense hours in TIME order, not rank order", () => {
   const { text } = render(mkDay(H5, [13, 11, 10], true), Z, "th");
   assert.ok(text.includes(NOTE + ": 10:00, 11:00, 13:00"), text);
-  assert.ok(text.includes("≥ 0.70") && text.includes("(≥ BUSY)"));
+  assert.ok(text.includes("≥ 0.70") && text.includes("(≥ LOW)"));
 });
 test("note colon: full-width in ZH only", () => {
   const zh = render(mkDay(H5, [10], false), Z, "zh").text;
