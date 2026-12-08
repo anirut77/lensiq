@@ -16,8 +16,9 @@
  *   tries again. Never a reading without its files.
  *   The files that add to every reading by wrapping FortuneAI (lensiq-merit.js: the "what believers do" block; lensiq-report.js,
  *   lensiq-member.js, lensiq-fortune-hook.js) are in place before the page code runs, as on main: window.LQFortuneAIReady(fn) (from
- *   fortune-read.js; lensiq-merit.js waits with it) runs fn once fortune-ai.js has run on this page, and the page code (and any held
- *   press or photo) runs WRAP_MS later, so the files that look for FortuneAI every 250 ms have wrapped it first.
+ *   fortune-read.js; lensiq-merit.js waits with it) runs fn once fortune-ai.js has run on this page, before the page code; a held
+ *   press or photo (which may draw a reading at once) is replayed WRAP_MS after the page code, so the files that look for FortuneAI
+ *   every 250 ms have wrapped it first. The page code itself runs at once (before the window load event, as on main).
  * Tests: tests/unit/faceread-s2b-load.test.js, tests/unit/faceread-s2b-equal.test.js, tests/e2e/faceread-s2b.e2e.mjs,
  *   tests/e2e/faceread-s2b-lang.e2e.mjs, tests/e2e/faceread-s2b-merit.e2e.mjs. */
 (function (root) {
@@ -93,7 +94,8 @@
     ran = true; var fn = pageFn; pageFn = null;
     try { fn(); } finally {
       if (noFaceApi()) prep(false); else api.faceApi().then(function () { prep(false); }, function () { prep(false); failLine(); });
-      release();
+      // a held press / photo waits WRAP_MS more (it may draw a reading at once); with nothing held the page is live at once
+      if (held.length) setTimeout(release, WRAP_MS);
     }
   }
   function start() {
@@ -101,7 +103,7 @@
     state = "loading"; clearFail(); if (!ran) prep(true);
     var srcs = PAGE.map(lazySrc), jobs = [];
     for (var i = 0; i < srcs.length; i++) jobs.push(load(srcs[i]));
-    Promise.all(jobs).then(function () { faSettle(); setTimeout(function () { state = "page"; runPage(); }, WRAP_MS); }, function (e) {
+    Promise.all(jobs).then(function () { faSettle(); state = "page"; runPage(); }, function (e) {
       console.error(e); state = "failed";
       for (var a = held.splice(0), j = 0; j < a.length; j++) a[j].el.removeAttribute("data-lq-fr-wait");
       prep(false); failLine();
