@@ -22,13 +22,13 @@
   content="พิมพ์กระดาษคำตอบ A4 สแกนด้วยกล้องมือถือ ตรวจคะแนนตามเฉลย วิเคราะห์ข้อสอบรายข้อ และส่งออก CSV ประมวลผลในเครื่อง ไม่ใช้ AI ไม่ถ่ายใบหน้า ไม่เก็บภาพ">
 <link rel="stylesheet" href="styles.css?v=24">
 <link rel="stylesheet" href="store.css?v=6">
-<link rel="stylesheet" href="omr.css?v=2">
+<link rel="stylesheet" href="omr.css?v=3">
 <script src="lensiq-busy.js?v=4"></script>
 </head>
 <body>
 <header class="nav" id="siteNav"></header>
 <script src="nav.js?v=46"></script>
-<script src="i18n/zh-omr.js?v=3"></script>
+<script src="i18n/zh-omr.js?v=4"></script>
 
 <main class="st om" id="main">
   <p class="om-crumb"><a href="solutions.html" data-i18n="om.back">← โซลูชันตามอุตสาหกรรม</a></p>
@@ -123,6 +123,7 @@
 
     <section class="card" aria-labelledby="revH" id="review" hidden>
       <div class="report-head"><h2 id="revH" data-i18n="om.rev.h">ตรวจทานแผ่นนี้</h2><span class="pill" id="revScore"></span></div>
+      <p class="om-sum" id="revSum" role="status"></p>
       <p class="hint" id="revMeta"></p>
       <div class="om-rev">
         <div class="om-warp-box"><canvas id="warp" class="om-warp" role="img" aria-label="ภาพกระดาษที่ปรับให้ตรงแล้ว แตะวงกลมเพื่อแก้คำตอบ" data-i18n-attr="aria-label:om.rev.warpAria"></canvas>
@@ -193,7 +194,7 @@
 <script src="lensiq-crashguard.js?v=3"></script>
 <script src="lensiq-camera.js?v=8"></script>
 <script src="lensiq-omr.js?v=3"></script>
-<script src="omr.js?v=4"></script>
+<script src="omr.js?v=5"></script>
 <script src="lensiq-config.js?v=31"></script>
 </body>
 </html>
