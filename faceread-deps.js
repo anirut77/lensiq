@@ -14,7 +14,12 @@
  *   A file that fails: no page code runs without its files, held actions are dropped, and the plain line "could not get ready ...
  *   check the connection and tap Open camera again, or use Upload photo" (faceread.eng.modelFail2) is shown; the next press or photo
  *   tries again. Never a reading without its files.
- * Tests: tests/unit/faceread-s2b-load.test.js, tests/unit/faceread-s2b-equal.test.js, tests/e2e/faceread-s2b.e2e.mjs. */
+ *   The files that add to every reading by wrapping FortuneAI (lensiq-merit.js: the "what believers do" block; lensiq-report.js,
+ *   lensiq-member.js, lensiq-fortune-hook.js) are in place before the page code runs, as on main: window.LQFortuneAIReady(fn) (from
+ *   fortune-read.js; lensiq-merit.js waits with it) runs fn once fortune-ai.js has run on this page, and the page code (and any held
+ *   press or photo) runs WRAP_MS later, so the files that look for FortuneAI every 250 ms have wrapped it first.
+ * Tests: tests/unit/faceread-s2b-load.test.js, tests/unit/faceread-s2b-equal.test.js, tests/e2e/faceread-s2b.e2e.mjs,
+ *   tests/e2e/faceread-s2b-lang.e2e.mjs, tests/e2e/faceread-s2b-merit.e2e.mjs. */
 (function (root) {
   "use strict";
   var d = root && root.document;
@@ -30,6 +35,14 @@
   var HOLD = "button, [role=button]:not(label), [role=tab]";
   var FAIL_TH = "เตรียมการอ่านใบหน้าไม่สำเร็จ — ตรวจอินเทอร์เน็ตแล้วกด เปิดกล้อง อีกครั้ง หรือใช้ปุ่ม อัปโหลดรูป แทน";
   var state = "idle", pageFn = null, ran = false, held = [], loads = {}, faP = null, failShown = "";
+  // FortuneAI wrappers: LQFortuneAIReady waiters (until fortune-ai.js has run here), and how to see that a loaded wrapper has wrapped
+  // (the polling wrappers look every 250 ms: WRAP_MS later each one still looking has wrapped; timers run in due order)
+  var WRAP_MS = 300, faWait = /** @type {Function[]|null} */ ([]), faReady0 = root.LQFortuneAIReady;
+  root.LQFortuneAIReady = function (/** @type {Function} */ fn) { if (faWait && !root.FortuneAI) faWait.push(fn); else (faReady0 || function (/** @type {Function} */ f) { f(); })(fn); };
+  function faSettle() {
+    if (!faWait || !root.FortuneAI) return;
+    for (var a = faWait, i = (faWait = null, 0); i < a.length; i++) { try { a[i](); } catch (e) { setTimeout(function () { throw e; }); } }
+  }
   var T = function (k, th) { return root.LQI18N && root.LQI18N.tf ? root.LQI18N.tf(k, th) : th; };
   var lazySrc = function (re) {
     var tags = d.querySelectorAll('script[type="text/lq-lazy"]');
@@ -88,7 +101,7 @@
     state = "loading"; clearFail(); if (!ran) prep(true);
     var srcs = PAGE.map(lazySrc), jobs = [];
     for (var i = 0; i < srcs.length; i++) jobs.push(load(srcs[i]));
-    Promise.all(jobs).then(function () { state = "page"; runPage(); }, function (e) {
+    Promise.all(jobs).then(function () { faSettle(); setTimeout(function () { state = "page"; runPage(); }, WRAP_MS); }, function (e) {
       console.error(e); state = "failed";
       for (var a = held.splice(0), j = 0; j < a.length; j++) a[j].el.removeAttribute("data-lq-fr-wait");
       prep(false); failLine();
