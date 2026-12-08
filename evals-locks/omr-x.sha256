@@ -56,3 +56,8 @@ c766800f68a919761ea48cd2b1e08cbe45c29d5b238c54a16dc3ca0c45624dd3  relock2/NOTE-i
 8f65face4e861ac37668f36d70515d650a7c2193f14db54c2ac690fde452bbce  relock2/omr-x-flag2.mjs
 8f65face4e861ac37668f36d70515d650a7c2193f14db54c2ac690fde452bbce  tools/omr-x-flag2.mjs  # repo file (same commit as lock 2026-12-08T15:05:35Z; field: ~/LENSIQ-field/evals/omr-x/relock2/omr-x-flag2.mjs)
 # field only relock2/NOTE-inbox99.md (lock 2026-12-08T15:05:35Z: no repo file uses it)
+# locked 2026-12-08T16:47:57Z (tools/eval-guard.mjs lock, 2 files)
+e3a011a79a21ee93b9f778bae79404ea08cfd6716dbbca0b8c1feff72000a76d  relock3/NOTE-option-c.md
+2ef82f232c611f9b2acab8551d001f9117287f1a2cc89f20637a8939da74f697  relock3/omr-blank-group-1208.e2e.mjs
+2ef82f232c611f9b2acab8551d001f9117287f1a2cc89f20637a8939da74f697  tests/e2e/omr-blank-group-1208.e2e.mjs  # repo file (same commit as lock 2026-12-08T16:47:57Z; field: ~/LENSIQ-field/evals/omr-x/relock3/omr-blank-group-1208.e2e.mjs)
+# field only relock3/NOTE-option-c.md (lock 2026-12-08T16:47:57Z: no repo file uses it)
