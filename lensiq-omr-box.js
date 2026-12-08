@@ -33,6 +33,10 @@
         for (let k = 0; k < choices; k++) row.push({ x: +(x0 + numW + s + k * pitchX).toFixed(2), y: +y.toFixed(2), r: s, s });
         q.push(row); qcol.push({ col: c, x0: +x0.toFixed(2) });
       }
+      // option (b) prototype (owner order inbox 99): one "no answer" box per row, 8.3 mm right of the last choice (one pitch
+      // + 1.5 mm gap), same size; only when the sheet has <= 3 answer columns (no room on a 4-column A4 sheet)
+      const noAns = !!o.noAns && cols <= 3;
+      const na = noAns ? q.map(row => { const b = row[row.length - 1]; return { x: +(b.x + pitchX + 1.5).toFixed(2), y: b.y, r: s, s }; }) : undefined;
       const id = [], idS = 1.9, idPX = 6.4, idPY = 5.8;
       const idX0 = 188 - idS - (idDigits - 1) * idPX;
       for (let d = 0; d < idDigits; d++) {
@@ -43,7 +47,7 @@
       const code = codeBits(n, choices, "box").map((b, i) => ({ x: CODE.x + i * CODE.step, y: CODE.y, s: CODE.s, on: b }));
       const code2 = examBits(examCode).map((b, i) => ({ x: CODE2.x + i * CODE.step, y: CODE.y, s: CODE.s, on: b }));
       return { kind: "box", w: A4W, h: A4H, n, choices, idDigits, labels, rows, cols, letters: LABELS[labels].slice(0, choices),
-        markers: MC.map(([x, y]) => ({ x, y, s: MARK })), bar: Object.assign({}, BAR), code, code2, examCode, q, qcol, id,
+        markers: MC.map(([x, y]) => ({ x, y, s: MARK })), bar: Object.assign({}, BAR), code, code2, examCode, q, qcol, id, noAns, na,
         ring: { q: +(Math.min(pitchX, pitchY) - s - 0.45).toFixed(2), id: +(Math.min(idPX, idPY) - idS - 0.45).toFixed(2) } };
     }
     function boxSvg(L, text) {
@@ -70,6 +74,7 @@
       // legend: what counts as an answer (X, tick, circle) and, when the teacher uses it, a blacked-out box = cancelled
       const lg = [[24, "x", ex.x], [46, "tick", ex.tick], [68, "circle", ex.circle]];
       if (t.cancel) lg.push([90, "cancel", ex.cancel]);
+      if (L.na) lg.push([t.cancel ? 116 : 90, "na", t.naLegend]);
       for (const [x, kind, label] of lg) {
         const y = 71;
         o.push(sq(x, y, 2));
@@ -77,6 +82,7 @@
         if (kind === "tick") o.push(`<path d="M${x - 1.6} ${y}l1.2 1.5l2.4 -3.4" fill="none" stroke="#000" stroke-width="0.5" stroke-linecap="round" stroke-linejoin="round"/>`);
         if (kind === "circle") o.push(`<ellipse cx="${x}" cy="${y}" rx="3.3" ry="3.1" fill="none" stroke="#000" stroke-width="0.45"/>`);
         if (kind === "cancel") o.push(`<rect x="${x - 2}" y="${y - 2}" width="4" height="4" fill="#000"/>`);
+        if (kind === "na") o.push(`<path d="M${x - 1.6} ${y - 1.6}l3.2 3.2M${x + 1.6} ${y - 1.6}l-3.2 3.2" stroke="#000" stroke-width="0.5" stroke-linecap="round"/>`);
         o.push(`<text x="${x + 4.4}" y="${y + 1.1}" font-size="2.8" fill="#000">${esc(label)}</text>`);
       }
       if (L.idDigits) {
@@ -95,6 +101,11 @@
         }
         o.push(`<text x="${f(row[0].x - row[0].s - 4.2)}" y="${f(row[0].y + 1.1)}" font-size="3" text-anchor="end" fill="#000">${i + 1}</text>`);
         for (const b of row) o.push(sq(b.x, b.y, b.s));
+        if (L.na) {
+          const b = L.na[i];
+          if (L.qcol.findIndex(c => c.col === col.col) === i) o.push(`<text x="${b.x}" y="${f(b.y - 4.6)}" font-size="2.4" text-anchor="middle" fill="#000">${esc(t.naHead)}</text>`);
+          o.push(sq(b.x, b.y, b.s, 0.3).replace('stroke="#222"', 'stroke="#222" stroke-dasharray="0.9 0.5"'));
+        }
       });
       o.push(`<text x="22" y="277.4" font-size="2.6" fill="#555">${esc(t.footer)}</text>`);
       o.push("</svg>");
@@ -316,6 +327,9 @@
       };
       const kinds = fq.map((row, q) => { const t = faintAt(q); return row.map(f => kindOf(f, t)); });
       const rows = kinds.map(k => boxRow(k, cancel));
+      // option (b) prototype: the no-answer box of each row, read like a choice box
+      const fna = L.na ? L.na.map(b => boxFeatures(gray, w, h, H, b, L.ring.q)) : null;
+      const naKind = fna ? fna.map((f, q) => kindOf(f, faintAt(q))) : null;
       // a light second mark under the stroke threshold beside one clean answer: the empty paper of THIS sheet = the unmarked
       // boxes of the rows read as one clean answer (median / MAD of peak, the 3 darkest samples after the paper fit, >= nullMin
       // boxes; spread never under sdMin, about one 8-bit grey step: a noise-free picture must not make every pen spill a
@@ -328,8 +342,18 @@
       let unsure = 0;
       for (let q = 0; q < kinds.length; q++) {
         const r = rows[q];
-        if (paperSd > 0 && r.flag === "" && r.m.length === 1 && fq[q].some((f, c) => kinds[q][c] === "E" && f.peak >= paperMed + BOX.secondZ * paperSd)) {
+        if (paperSd > 0 && r.flag === "" && r.m.length === 1 && (fq[q].some((f, c) => kinds[q][c] === "E" && f.peak >= paperMed + BOX.secondZ * paperSd) ||
+          (naKind && naKind[q] === "E" && fna[q].peak >= paperMed + BOX.secondZ * paperSd))) {
           r.flag = "unsure"; r.reason = "light";
+        }
+        if (naKind) {
+          // no-answer box marked: with an answer -> both (teacher); alone on an otherwise empty row -> an explicit blank (not
+          // flagged); a light / unclear no-answer mark -> teacher. Not marked: as before (an empty row is still flagged).
+          const k = naKind[q];
+          if (k === "M" || k === "K") {
+            if (r.m.length) { r.flag = "unsure"; r.reason = "both"; }
+            else if (r.flag === "blank") { r.flag = ""; r.reason = "na"; }
+          } else if (k === "L" || k === "A") { r.flag = r.m.length > 1 ? "multi" : "unsure"; r.reason = r.m.length > 1 ? "" : k === "L" ? "light" : "unclear"; }
         }
         // a blank is never confirmed by the reader: a pencil stroke a little darker than the paper, or a tick hanging over
         // the box edge, can look exactly like an empty box on any photo, so every row read as blank goes to the teacher

@@ -37,7 +37,7 @@
   }
   function msg(id, text, bad) { const el = $(id); if (el) { el.textContent = text || ""; el.classList.toggle("bad", !!bad); } }
   const exam = () => S.exams.find(e => e.id === S.cur) || null;
-  const lay = e => O.layout({ kind: e.kind, n: e.n, choices: e.choices, idDigits: e.idDigits, labels: e.labels, examCode: e.examCode });
+  const lay = e => O.layout({ kind: e.kind, n: e.n, choices: e.choices, idDigits: e.idDigits, labels: e.labels, examCode: e.examCode, noAns: !!e.noAns });
   const isBox = e => !!e && e.kind === "box";
   // X-sheet reader + its wording load only when the teacher uses an X-sheet (S1: the bubble-sheet page does not carry them)
   const xReady = () => !!W.LQOMRX && O.boxReady();
@@ -47,7 +47,7 @@
     const I = W.LQI18N, add = src => I && I.lazyScript ? I.lazyScript(src).catch(() => null) : new Promise(res => {
       const sc = document.createElement("script"); sc.src = src; sc.async = false; sc.onload = sc.onerror = () => res(null); document.head.appendChild(sc);
     });
-    xLoad = Promise.all([add("lensiq-omr-box.js?v=1"), add("omr-x.js?v=1"), add("i18n/zh-omr-x.js?v=1")])
+    xLoad = Promise.all([add("lensiq-omr-box.js?v=2"), add("omr-x.js?v=2"), add("i18n/zh-omr-x.js?v=2")])
       .then(() => I && I.loadSiblings && I.lang === "en" ? I.loadSiblings("en") : null)
       .then(() => { if (!xReady()) xLoad = null; renderExams(); });
     return xLoad;
@@ -105,6 +105,7 @@
     const L = O.layout({ n: +v("n"), choices: +v("choices"), idDigits: +v("idDigits"), labels: v("labels") });
     const e = { id: uid("x"), title: v("title").trim().slice(0, 80), n: L.n, choices: L.choices, labels: L.labels, idDigits: L.idDigits,
       kind, examCode: kind === "box" ? examCode : undefined, cancel: kind === "box" ? (v("cancel") === "none" ? "none" : "blackout") : undefined,
+      noAns: kind === "box" && L.n <= 75 && /** @type {HTMLInputElement} */ (el.namedItem("noAns")).checked ? true : undefined,
       key: Array.from({ length: L.n }, () => []), sheets: [], created: Date.now() };
     S.exams.push(e); S.cur = e.id;
     if (save()) msg("examMsg", T("om.exam.made", "สร้างชุดข้อสอบแล้ว พิมพ์กระดาษคำตอบและใส่เฉลยด้านล่าง"));

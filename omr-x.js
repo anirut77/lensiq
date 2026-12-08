@@ -15,6 +15,7 @@
         : T("om.sheet.fillX", "ทำเครื่องหมาย X หรือ ✓ ในช่อง หรือวงกลมรอบช่อง ด้วยปากกาหรือดินสอเข้ม · เปลี่ยนคำตอบ: ระบายช่องเดิมให้ดำทึบ"),
       ex: { x: T("om.sheet.exX", "ตอบ"), tick: T("om.sheet.exTick", "ตอบ"), circle: T("om.sheet.exCircle", "ตอบ"), cancel: T("om.sheet.exCancel", "ยกเลิก") },
       cancel: e.cancel !== "none",
+      naHead: T("om.sheet.naHead", "ไม่ตอบ"), naLegend: T("om.sheet.naLegend", "ไม่ตอบข้อนี้"),
       footer: T("om.sheet.footerX", "LENSIQ · {n} ข้อ · {c} ตัวเลือก · รหัสชุด {k} · อย่าเขียนทับสี่เหลี่ยมดำ", { n: e.n, c: e.choices, k: pad(e.examCode) })
     }),
     /** refusals only the X-sheet reader gives (lensiq-omr-box.js readBoxes) */
@@ -26,6 +27,6 @@
       { k: pad(got), ek: pad(want) }),
     /** teacher-check reason of one row (s.reasons[q]) */
     flags: T => ({ multi: T("om.flagX.multi", "ทำเครื่องหมายหลายช่อง"), light: T("om.flagX.light", "รอยจางเกินไป"),
-      unclear: T("om.flagX.unclear", "เครื่องหมายไม่ชัด"), "cancel-only": T("om.flagX.cancelOnly", "มีแต่ช่องที่ระบายดำ (ยกเลิกหรือตอบ?)"), blank: T("om.flagX.blank", "ไม่เห็นเครื่องหมาย ตรวจว่าว่างจริง (รอยจางหรือขีดเลยขอบช่องอาจมองไม่เห็น)") })
+      unclear: T("om.flagX.unclear", "เครื่องหมายไม่ชัด"), both: T("om.flagX.both", "ตอบแล้วแต่กาช่องไม่ตอบด้วย"), "cancel-only": T("om.flagX.cancelOnly", "มีแต่ช่องที่ระบายดำ (ยกเลิกหรือตอบ?)"), blank: T("om.flagX.blank", "ไม่เห็นเครื่องหมาย ตรวจว่าว่างจริง (รอยจางหรือขีดเลยขอบช่องอาจมองไม่เห็น)") })
   };
 })(/** @type {any} */ (window));

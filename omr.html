@@ -28,7 +28,7 @@
 <body>
 <header class="nav" id="siteNav"></header>
 <script src="nav.js?v=46"></script>
-<script src="i18n/zh-omr.js?v=5"></script>
+<script src="i18n/zh-omr.js?v=6"></script>
 
 <main class="st om" id="main">
   <p class="om-crumb"><a href="solutions.html" data-i18n="om.back">← โซลูชันตามอุตสาหกรรม</a></p>
@@ -70,6 +70,7 @@
             <select name="kind"><option value="bubble" data-i18n="om.new.kindBubble">ระบายวงกลม (OMR)</option><option value="box" data-i18n="om.new.kindBox">กากบาทในช่อง (กระดาษธรรมดา)</option></select></label>
           <label class="om-field"><span data-i18n="om.new.cancel">เปลี่ยนคำตอบ (กระดาษแบบกากบาท)</span>
             <select name="cancel"><option value="blackout" data-i18n="om.new.cancelBlack">ระบายช่องเดิมให้ดำทึบ = ยกเลิก</option><option value="none" data-i18n="om.new.cancelNone">ไม่ใช้การยกเลิก (ทุกเครื่องหมายนับเป็นคำตอบ)</option></select></label>
+          <label class="chk"><input name="noAns" type="checkbox"><span data-i18n="om.new.noAns">ช่อง "ไม่ตอบ" ท้ายทุกข้อ (กระดาษแบบกากบาท ไม่เกิน 75 ข้อ · ต้นแบบ)</span></label>
         </div>
         <button class="btn primary" type="submit" data-i18n="om.new.ok">สร้างชุดข้อสอบ</button>
       </form>
@@ -195,7 +196,7 @@
 <script src="lensiq-crashguard.js?v=3"></script>
 <script src="lensiq-camera.js?v=8"></script>
 <script src="lensiq-omr.js?v=3"></script>
-<script src="omr.js?v=6"></script>
+<script src="omr.js?v=7"></script>
 <script src="lensiq-config.js?v=31"></script>
 </body>
 </html>
