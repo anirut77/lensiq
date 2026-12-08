@@ -137,7 +137,7 @@ export default async function (ctx) {
         const afterTap = s.marks[7].slice();
         // q5 blank: show every question, then press the key answer button for q5
         const all = document.getElementById("revAll"); all.checked = true; all.dispatchEvent(new Event("change"));
-        const row = document.querySelectorAll("#revGrid .om-q")[4];
+        const row = document.querySelector('#revGrid .om-q[data-q="5"]'); // rows to check come first (entry 98): pick q5 by number
         row.querySelectorAll(".om-ch")[key[4][0]].click();
         return { afterTap, key7: key[7], m4: s.marks[4], manual: s.manual.slice().sort((a, b) => a - b), score: document.getElementById("revScore").textContent,
           note: document.getElementById("revMeta").textContent };

@@ -348,7 +348,33 @@
     return n;
   }
   function openReview(id) {
-    openSheet = id; $("review").hidden = false; renderReview();
+    openSheet = id; revOrder = null; $("review").hidden = false; renderReview();
+  }
+  /** a row the reader is not sure about and the teacher has not looked at yet (entry 98: highlighted, on top) */
+  const toCheck = (s, q) => (s.flags[q] === "multi" || s.flags[q] === "unsure") && !s.manual.includes(q);
+  /** row order of the open review: rows to check first, then the rest, both in question order. Fixed when the sheet is
+   * opened, so a row the teacher settles stays where it is (no jump under the finger / keyboard focus). */
+  let revOrder = null;
+  const rowOrder = s => {
+    if (!revOrder || revOrder.id !== s.id || revOrder.q.length !== s.marks.length) {
+      const qs = s.marks.map((m, q) => q);
+      revOrder = { id: s.id, q: qs.filter(q => toCheck(s, q)).concat(qs.filter(q => !toCheck(s, q))) };
+    }
+    return revOrder.q;
+  };
+  /** one tap: the teacher looked at row q and keeps what was read; focus goes to the next row still to check */
+  function confirmRow(s, q) {
+    if (!s.manual.includes(q)) s.manual.push(q);
+    save(); renderReview(); renderResults();
+    const order = rowOrder(s), i = order.indexOf(q), next = order.slice(i + 1).concat(order.slice(0, i)).find(x => toCheck(s, x));
+    const el = next != null ? $("revGrid").querySelector(`.om-q[data-q="${next + 1}"] .om-ok`) : $("revDone");
+    if (el) /** @type {HTMLElement} */ (el).focus();
+  }
+  /** one tap on a choice in the review list: that choice becomes the row's only answer (tap it again: no answer) */
+  function setMark(s, q, c) {
+    s.marks[q] = s.marks[q].length === 1 && s.marks[q][0] === c ? [] : [c];
+    if (!s.manual.includes(q)) s.manual.push(q);
+    save(); renderReview(); renderResults();
   }
   function closeReview() { openSheet = null; $("review").hidden = true; }
   const curSheet = () => { const e = exam(); return e && e.sheets.find(s => s.id === openSheet) || null; };
@@ -363,11 +389,12 @@
     if (!e || !s) { closeReview(); return; }
     const Ls = letters(e), g = O.grade(s.marks, e.key), L = lay(e);
     $("revScore").textContent = T("om.rev.score", "{s}/{m} คะแนน", { s: g.score, m: g.max });
+    $("revSum").textContent = T("om.rev.sum", "ตรวจแล้ว {n} ข้อ · ให้ครูดู {m} ข้อ", { n: s.marks.length, m: s.marks.filter((x, q) => toCheck(s, q)).length });
     const issues = [];
     if (e.idDigits && (!s.sid || s.sid.includes("?"))) issues.push(T("om.iss.sid", "อ่านรหัสนักเรียนไม่ครบ พิมพ์แก้ในช่องรหัส"));
     if (dupSid(e, s)) issues.push(T("om.iss.dup", "รหัสนี้ซ้ำกับแผ่นอื่น"));
     if (!s.codeOk) issues.push(T("om.iss.code", "อ่านรหัสรูปแบบกระดาษไม่ได้ ตรวจว่าใช้กระดาษของชุดนี้"));
-    const nf = s.flags.filter((f, q) => (f === "multi" || f === "unsure") && !s.manual.includes(q)).length;
+    const nf = s.flags.filter((f, q) => toCheck(s, q)).length;
     if (nf) issues.push(T("om.iss.flags", "{n} ข้อควรตรวจ (ระบายหลายวงหรือรอยจาง)", { n: nf }));
     $("revFlags").textContent = issues.length ? issues.join(" · ") : s.confirmed ? T("om.iss.confirmed", "ครูยืนยันแผ่นนี้แล้ว") : T("om.iss.none", "ไม่มีข้อที่ต้องตรวจ");
     $("revMeta").textContent = T("om.rev.meta", "สแกนเมื่อ {t} · แก้ด้วยมือ {m} ข้อ", { t: new Date(s.at).toLocaleString(locale()), m: s.manual.length });
@@ -377,13 +404,21 @@
     // grid
     const all = /** @type {HTMLInputElement} */ ($("revAll")).checked, grid = $("revGrid");
     grid.textContent = "";
-    s.marks.forEach((m, q) => {
-      const f = s.flags[q], r = g.res[q];
-      if (!all && !f && !s.manual.includes(q)) return;
-      const row = document.createElement("div"); row.className = "om-q r-" + r;
+    for (const q of rowOrder(s)) {
+      const m = s.marks[q], f = s.flags[q], r = g.res[q], chk = toCheck(s, q);
+      if (!all && !f && !s.manual.includes(q)) continue;
+      const row = document.createElement("div"); row.className = "om-q r-" + r + (chk ? " om-flag" : "");
+      row.dataset.q = String(q + 1); row.setAttribute("role", "group");
+      row.setAttribute("aria-label", T("om.rev.rowAria", "ข้อ {q}", { q: q + 1 }) + (chk ? " · " + T("om.rev.toCheck", "ให้ครูดู") : ""));
       const n = document.createElement("span"); n.className = "om-qn"; n.textContent = String(q + 1); row.appendChild(n);
-      for (let c = 0; c < e.choices; c++) row.appendChild(choiceBtn(Ls[c], m.includes(c), () => toggleMark(s, q, c),
+      for (let c = 0; c < e.choices; c++) row.appendChild(choiceBtn(Ls[c], m.includes(c), () => setMark(s, q, c),
         T("om.rev.aria", "ข้อ {q} ตัวเลือก {c}", { q: q + 1, c: Ls[c] }), e));
+      if (chk) {
+        const ok = document.createElement("button"); ok.type = "button"; ok.className = "om-ok"; ok.textContent = T("om.rev.ok", "ถูกแล้ว");
+        ok.setAttribute("aria-label", T("om.rev.okAria", "ข้อ {q}: ยืนยันคำตอบที่อ่านได้", { q: q + 1 }));
+        ok.addEventListener("click", () => confirmRow(s, q));
+        row.appendChild(ok);
+      }
       const t = document.createElement("span"); t.className = "om-qf";
       const parts = [];
       if (f) parts.push(flagText(s, q));
@@ -398,7 +433,7 @@
       }
       row.appendChild(t);
       grid.appendChild(row);
-    });
+    }
     if (!grid.childNodes.length) { const p = document.createElement("p"); p.className = "hint"; p.textContent = T("om.rev.noFlags", "ไม่มีข้อที่ต้องตรวจ เลือก \"แสดงทุกข้อ\" เพื่อดูหรือแก้ทุกข้อ"); grid.appendChild(p); }
     drawWarp(e, s, L, g);
   }
