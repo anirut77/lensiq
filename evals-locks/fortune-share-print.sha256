@@ -44,3 +44,9 @@ a9061d6403f741a9468016c8a29912c9593fa773da8acce8257fe4c076845bb8  relock1/NOTE.t
 dc68624e5ca47913bdb76bcfd5d00698626daadadf5ad0cfa2e3699d02392d8c  relock2/NOTE.txt
 3567d0d3beba5e0267d659b2b28fe091aaf020d8430a99845e54124b629e5561  tests/e2e/fortune-share-print-kit.mjs  # repo file (same commit as lock 2026-12-03T23:55:40Z; field: ~/LENSIQ-field/evals/fortune-share-print/relock2/fortune-share-print-kit.mjs)
 # field only relock2/NOTE.txt (lock 2026-12-03T23:55:40Z: no repo file uses it)
+# locked 2026-12-08T21:26:58Z (tools/eval-guard.mjs lock, 2 files)
+65bffb8caf2e84254d8cd38c58dca288ae7e2e02c94cb22aacc2ecb3eaceebde  relock3/share-card-fonts.test.js
+63178dea5104c0bb9f317a515821325482adf1bf3e0287158aabd75f78bf1180  relock3/NOTE.txt
+65bffb8caf2e84254d8cd38c58dca288ae7e2e02c94cb22aacc2ecb3eaceebde  tests/unit/share-card-fonts.test.js  # repo file (same commit as lock 2026-12-08T21:26:58Z; field: ~/LENSIQ-field/evals/fortune-share-print/relock3/share-card-fonts.test.js)
+# field only relock3/NOTE.txt (lock 2026-12-08T21:26:58Z: no repo file uses it)
+# relock3 (2026-12-09, owner inbox S3c, branch flaky-1208): NEW tests/unit/share-card-fonts.test.js, the regression for the iching share font flake (card fonts preloaded only for the first 200 characters), locked before the fix in fortune-share-card.js. See relock3/NOTE.txt.
