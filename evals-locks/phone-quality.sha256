@@ -59,3 +59,9 @@ a704e1be73fbb28357645dbe684b84c832d3d46ae38d119ef8bb4b628cf2719d  tests/unit/e2e
 cc12a3e6fdbc228c40c5457fa9cc158ca19b88d9825bdfc6f4e3c59bb5e28795  tests/unit/e2e-shards-base.test.js  # repo file (same commit as lock 2026-12-08T14:39:54Z; field: ~/LENSIQ-field/evals/phone-quality/relock4/e2e-shards-base.test.js)
 # field only relock4/NOTE.txt (lock 2026-12-08T14:39:54Z: no repo file uses it)
 # relock4 (2026-12-08, owner inbox 99 S3, branch ci-shards-1208): tests/unit/e2e-shards.test.js CI wiring numbers only for 7 Linux e2e shards + the macOS shard (8/8), EQUAL in strength; tests/unit/e2e-shards-base.test.js first locked here (base for the 8-shard split). Locked before the ci.yml / shard-weights change. See relock4/NOTE.txt.
+# locked 2026-12-08T19:20:30Z (tools/eval-guard.mjs lock, 2 files)
+eaca624de97493df73e5e00949a693debaba8f075ac8d9c8cab5288b58c5fd97  relock5/e2e-shard-budget.test.js
+11e1355e76f11f271d7fb8b2831f3a656045067c4db9cb683dd221864050c5ec  relock5/NOTE.txt
+eaca624de97493df73e5e00949a693debaba8f075ac8d9c8cab5288b58c5fd97  tests/unit/e2e-shard-budget.test.js  # repo file (same commit as lock 2026-12-08T19:20:30Z; field: ~/LENSIQ-field/evals/phone-quality/relock5/e2e-shard-budget.test.js)
+# field only relock5/NOTE.txt (lock 2026-12-08T19:20:30Z: no repo file uses it)
+# relock5 (phone-quality, 2026-12-09, owner inbox 99 S3b, branch ci-budget-1208): tests/unit/e2e-shard-budget.test.js re-locked, stricter, every assertion kept: the repo check reads the real CI split from ci.yml and holds every Linux shard to 50 min (was a stale 5-shard split with no limit); new CLI --budget test at 50 min. See ~/LENSIQ-field/evals/phone-quality/relock5/NOTE.txt.

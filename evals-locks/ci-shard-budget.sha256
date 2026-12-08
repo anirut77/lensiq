@@ -1,3 +1,5 @@
 # locked 2026-11-23T19:28:57Z (tools/eval-guard.mjs lock, 1 file)
 2c1d0df31c05cde3b6c1091950c9c931c47ba27fdf2642786d226af6e8617ef5  e2e-shard-budget.test.js
 2c1d0df31c05cde3b6c1091950c9c931c47ba27fdf2642786d226af6e8617ef5  tests/unit/e2e-shard-budget.test.js  # repo file (same commit as lock 2026-11-23T19:28:57Z; field: ~/LENSIQ-field/evals/ci-shard-budget/e2e-shard-budget.test.js)
+eaca624de97493df73e5e00949a693debaba8f075ac8d9c8cab5288b58c5fd97  tests/unit/e2e-shard-budget.test.js  # repo file (re-locked in evals-locks/phone-quality.sha256 at 2026-12-08T19:20:30Z, replaces 2c1d0df31c05cde3b6c1091950c9c931c47ba27fdf2642786d226af6e8617ef5 of line 3; field: ~/LENSIQ-field/evals/phone-quality/relock5/e2e-shard-budget.test.js)
+# relock5 (phone-quality, 2026-12-09, owner inbox 99 S3b, branch ci-budget-1208): tests/unit/e2e-shard-budget.test.js re-locked, stricter, every assertion kept: the repo check reads the real CI split from ci.yml and holds every Linux shard to 50 min (was a stale 5-shard split with no limit); new CLI --budget test at 50 min. See ~/LENSIQ-field/evals/phone-quality/relock5/NOTE.txt.
