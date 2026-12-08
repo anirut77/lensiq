@@ -30,3 +30,8 @@ ffe516760d99c93e9acb1de224db47a0670e8b08971655631ba439430812d9e4  relock-pet90/N
 # field only relock-pet90/bytes-petread.json (lock 2026-11-23T19:09:24Z: no repo file uses it)
 # field only relock-pet90/NOTE.txt (lock 2026-11-23T19:09:24Z: no repo file uses it)
 # re-lock relock-pet90 2026-11-24 (branch petread-90, acceptance petread.md S1): ADDS petread.html { kb: 1250, req: 31 } from its measured weight x 1.10 by the locked rule; nothing else changed. Field: relock-pet90/ with NOTE.txt and bytes-petread.json. Append-only.
+# locked 2026-12-08T18:42:05Z (tools/eval-guard.mjs lock, 2 files)
+2dc807520a8c049c215ed87789c4bc9bd173406bf80fb1fc6816fec56f8b68e4  relock-tools-serve-1208/perf-measure.mjs
+0c359af8847a2d462aaebacb63bb41fc14669cdeebed20bb182dbfe953186cf6  relock-tools-serve-1208/NOTE.txt
+2dc807520a8c049c215ed87789c4bc9bd173406bf80fb1fc6816fec56f8b68e4  tools/perf-measure.mjs  # repo file (same commit as lock 2026-12-08T18:42:05Z; field: ~/LENSIQ-field/evals/speed/relock-tools-serve-1208/perf-measure.mjs)
+# field only relock-tools-serve-1208/NOTE.txt (lock 2026-12-08T18:42:05Z: no repo file uses it)

@@ -15,14 +15,13 @@
 // the repo — node tools/eval-guard.mjs lock palm__owner-photos <files>; git add evals-locks/palm__owner-photos.sha256; git commit.
 // The guard (assertLocked) refuses to run otherwise. Photos are read from the field folder and passed to a headless page on
 // 127.0.0.1 in memory; nothing is uploaded, nothing is written next to the photos, nothing is committed. One headless browser.
-import { spawn } from "node:child_process";
 import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
-import { createServer } from "node:net";
 import { homedir } from "node:os";
 import { basename, dirname, isAbsolute, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { assertLocked, phaseDir } from "./eval-guard.mjs";
 import { assertFreeSpace } from "./disk-guard.mjs";
+import { servePy } from "./serve-py.mjs";
 
 const repo = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const PHASE = "palm__owner-photos";
@@ -41,11 +40,8 @@ assertLocked(PHASE, inputs); // refuses unless every input is under the field fo
 assertFreeSpace({ label: "tools/palm-trial.mjs" });
 mkdirSync(OUT, { recursive: true });
 
-const freePort = () => new Promise((res, rej) => { const s = createServer(); s.unref(); s.on("error", rej); s.listen(0, "127.0.0.1", () => { const { port } = s.address();
-  s.close(() => res(port)); }); });
-const port = await freePort();
-const server = spawn("python3", ["-m", "http.server", String(port), "--bind", "127.0.0.1", "--directory", repo], { stdio: "ignore" });
-await new Promise(r => setTimeout(r, 700));
+const server = await servePy(repo); // tests/e2e/serve.py (backlog 128), tools/serve-py.mjs
+const port = server.port;
 const { launch } = await import(join(repo, "tests", "e2e", "cdp.mjs"));
 const browser = await launch();
 const report = { at: new Date().toISOString(), note: "TRIAL on the owner's photos: a smoke look, not an accuracy number", landmarks: useLm, photos: [] };
@@ -109,7 +105,7 @@ try {
     for (const l of r.out.schools.thai) console.log(`  ${l.id.padEnd(9)} ${l.status.padEnd(16)} conf ${String(l.conf).padEnd(6)} ${l.auto ? "" : "(guide-only in v1)"}`);
   }
   await page.close();
-} finally { await browser.close(); server.kill(); }
+} finally { await browser.close(); await server.stop(); }
 writeFileSync(join(OUT, "trial.json"), JSON.stringify(report, null, 2));
 const md = ["# Palm v2 trial on the owner's photos", "",
   `Run ${report.at}. ${report.note}. Hand points: ${useLm ? "MediaPipe (tier 2-U, trial only) unless a .taps.json exists" : "7 taps (.taps.json)"}.`, ""];

@@ -17,13 +17,12 @@
 //   node tools/perf-measure.mjs [--dir=path] [--runs=3] [--out=file.json] [--only=a,b] [--cap=90] [--fast]
 //   --dir   folder served (default: the repo); --cap   seconds per run before the run is cut (marked "capped")
 import { assertFreeSpace } from "./disk-guard.mjs";
-import { spawn } from "node:child_process";
 import { readdirSync, writeFileSync } from "node:fs";
-import { createServer } from "node:net";
 import { loadavg } from "node:os";
 import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { launch } from "../tests/e2e/cdp.mjs";
+import { servePy } from "./serve-py.mjs";
 
 const repo = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 export const PROFILE = {
@@ -41,20 +40,10 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
 const INIT = `(() => { try { window.__LQ_LT = []; new PerformanceObserver(l => { for (const e of l.getEntries()) window.__LQ_LT.push([e.startTime, e.duration]); })
   .observe({ type: "longtask", buffered: true }); } catch (e) {} })();`;
 
-function freePort() {
-  return new Promise((res, rej) => {
-    const s = createServer(); s.unref(); s.on("error", rej);
-    s.listen(0, "127.0.0.1", () => { const { port } = s.address(); s.close(() => res(port)); });
-  });
-}
-
+// the static server: tests/e2e/serve.py through tools/serve-py.mjs (backlog 128; the stock http.server's 5 reset bursts, lucky-1208)
 export async function serve(dir) {
-  const port = await freePort();
-  const proc = spawn("python3", ["-m", "http.server", String(port), "--bind", "127.0.0.1", "--directory", dir], { stdio: ["ignore", "ignore", "pipe"] });
-  proc.stderr.on("data", () => {});
-  const base = `http://127.0.0.1:${port}`;
-  for (let i = 0; i < 100; i++) { try { if ((await fetch(base + "/index.html")).ok) return { base, stop: () => proc.kill() }; } catch { await sleep(100); } }
-  proc.kill(); throw new Error("http.server did not start");
+  const s = await servePy(dir);
+  return { base: s.base, stop: s.stop };
 }
 
 /** one cold load of `path` under PROFILE; browser = launch() result */
