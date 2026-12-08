@@ -124,6 +124,7 @@
   "face-capture.e2e.mjs": 33,
   "face-insecure.e2e.mjs": 3,
   "face-scan-fault.e2e.mjs": 54,
+  "faceread-s2b-lang.e2e.mjs": 25,
   "faceread-s2b.e2e.mjs": 20,
   "faceread-share.e2e.mjs": 20,
   "faceread-tier1.e2e.mjs": 3,
