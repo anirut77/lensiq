@@ -70,3 +70,8 @@ ec864321200ae0ede6dcca5c3c5ac6b143b0431b953f78204de7270c5500a4ca  relock2/walkfi
 6e05f2c82b619a47a24f54ab0fcfd514674e5fb6a7a06bdb47580ada4e196a41  relock2/NOTE.txt
 ec864321200ae0ede6dcca5c3c5ac6b143b0431b953f78204de7270c5500a4ca  tests/unit/walkfix-cp.test.js  # repo file (same commit as lock 2026-12-08T14:24:36Z; field: ~/LENSIQ-field/evals/walk-fix/relock2/walkfix-cp.test.js)
 # field only relock2/NOTE.txt (lock 2026-12-08T14:24:36Z: no repo file uses it)
+# locked 2026-12-08T14:38:34Z (tools/eval-guard.mjs lock, 2 files)
+e4e978b291c34aa437429a27ffbce0c73205ba4132585e762b7a1489cf8e993c  relock3/walkfix-cp.test.js
+fddb22d673390e6acdd0fc1159fcfdbb5ca400606f17ed638def9105d5029739  relock3/NOTE.txt
+e4e978b291c34aa437429a27ffbce0c73205ba4132585e762b7a1489cf8e993c  tests/unit/walkfix-cp.test.js  # repo file (same commit as lock 2026-12-08T14:38:34Z; field: ~/LENSIQ-field/evals/walk-fix/relock3/walkfix-cp.test.js)
+# field only relock3/NOTE.txt (lock 2026-12-08T14:38:34Z: no repo file uses it)
