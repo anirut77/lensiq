@@ -1,8 +1,11 @@
 // tests/e2e/fortune-en-tiles-1207.e2e.mjs — Fortune acceptance sheet (docs/acceptance/fortune-pages.md) L: English / Chinese text,
 // from the T1 re-score of main 25a45bb9 (handoff items 6 and 7). Team T2 2026-12-07; written and locked
 // (evals-locks/fortune-pet-1207.sha256) BEFORE the product change.
+// Re-lock 1 (2026-12-08, relock1/ in the field folder), before the code change: the first version asked the EN tiles for the
+// branch character (子 丑 寅 ...); that put Chinese text on the English page, which the locked consistency gate (consistency-5,
+// tools/consistency-probe.mjs "ZH-in-en") rejects (CI run 47959079232 on integ-fp3). The EN small line is now the branch's pinyin.
 //   Z1 zodiac.html?lang=en: each of the 12 animal tiles shows the animal's name once: the small line under the name is not the same
-//      word again ("Rat / Rat" on main) and has no Thai; it is the earthly-branch character (子 丑 寅 ...), as the Chinese page shows.
+//      word again ("Rat / Rat" on main), has no Thai and no Chinese characters; it is the earthly branch in pinyin (Zǐ, Chǒu, Yín ...).
 //   Z2 zodiac.html?lang=zh: unchanged (name + branch character, no Thai). Z3 Thai page: unchanged (Thai name + Thai animal word).
 //   N1 numbers.html, EN and ZH (guard; the code already translates these on main, handoff item 6 asked to check): the name tab with
 //      a Thai name and a birth weekday (the "kala letters" block, numbers.js renderResult) and the daily tab (numbers.js renderDaily
@@ -13,6 +16,8 @@ const S = JSON.stringify;
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 const THAI = /[฀-๿]/;
 const BRANCH = "子丑寅卯辰巳午未申酉戌亥";
+const PINYIN = ["Zǐ", "Chǒu", "Yín", "Mǎo", "Chén", "Sì", "Wǔ", "Wèi", "Shēn", "Yǒu", "Xū", "Hài"];
+const HAN = /[\u3400-\u9FFF\uF900-\uFAFF]/;
 
 async function open(browser, base, url, lang) {
   const page = await browser.newPage(null, { isolated: true, initScripts: [`try { localStorage.setItem("lq-lang", ${S(lang)}); } catch (e) {}`] });
@@ -32,7 +37,7 @@ const shownText = sel => `(() => { const e = document.querySelector(${S(sel)}); 
 export default async function ({ base, launch, check }) {
   const browser = await launch();
   try {
-    await check("en-tiles Z1 zodiac EN: each animal tile names the animal once; the small line is the branch character", async () => {
+    await check("en-tiles Z1 zodiac EN: each animal tile names the animal once; the small line is the branch in pinyin (no Chinese characters)", async () => {
       const page = await open(browser, base, "zodiac.html", "en");
       try {
         const t = await page.evaluate(TILES);
@@ -40,7 +45,8 @@ export default async function ({ base, launch, check }) {
         t.forEach((x, i) => {
           assert(!THAI.test(x.b + x.s), `tile ${i}: Thai text ${S(x)}`);
           assert(x.s.toLowerCase() !== x.b.toLowerCase(), `tile ${i}: name twice ${S(x)}`);
-          assert(x.s === BRANCH[i], `tile ${i}: small line ${S(x.s)}, expected the branch ${BRANCH[i]}`);
+          assert(!HAN.test(x.b + x.s), `tile ${i}: Chinese characters on the English page ${S(x)}`);
+          assert(x.s === PINYIN[i], `tile ${i}: small line ${S(x.s)}, expected the branch in pinyin ${PINYIN[i]}`);
         });
       } finally { await page.close(); }
     });
