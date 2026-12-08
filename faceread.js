@@ -1146,8 +1146,8 @@ if (typeof window !== "undefined" && typeof document !== "undefined" && document
   $("#frForce").addEventListener("click", function () { $("#frForce").hidden = true; if (forceRead) forceRead(); forceRead = null; });
 
   /* ---------- แสดงผล ---------- */
-  function showResult(cv, pts, box) {
-    $("#frForce").hidden = true;
+  function showResult(cv, pts, box) { // S1b: every reading (read button, automatic capture, photo, read anyway) waits here for phase 2 (faceread-deps.js)
+    if (window.FRDeps && !window.FRDeps.full) return window.FRDeps.afterFull(function () { showResult(cv, pts, box); }); $("#frForce").hidden = true;
     var img = cv.getContext("2d", { willReadFrequently: true }).getImageData(0, 0, cv.width, cv.height);
     var ageV = parseInt($("#frAge").value, 10);
     var R = FR.analyze(pts, img, ageV >= 1 && ageV <= 120 ? ageV : null);
@@ -1164,6 +1164,7 @@ if (typeof window !== "undefined" && typeof document !== "undefined" && document
   }
 
   /* ---------- คำทำนายโดยละเอียด (FortuneAI: เรียบเรียงในเครื่อง หรือ Claude AI เมื่อเซิร์ฟเวอร์เปิดและผู้ใช้ยินยอม) ---------- */
+  // S1b: fortune-ai.js is phase 2 (faceread-deps.js): FA is set again, with the AI consent control, once it is in and before any reading
   var FA = window.FortuneAI || null;
   var TOPICS = [["overall", "ภาพรวม"], ["love", "ความรัก"], ["work", "การงาน"], ["money", "การเงิน"]];
   var topic = "overall", narrToken = 0, narrPress = 0;
@@ -1213,7 +1214,7 @@ if (typeof window !== "undefined" && typeof document !== "undefined" && document
   }
   $("#frRegen").addEventListener("click", function () { touch(); narrate(true); });
   $("#frNick").addEventListener("change", function () { if (current) narrate(false); });
-  if (FA && FA.consentControl) FA.consentControl($("#frConsent"), { onChange: function () { if (current) narrate(false); } }).catch(function () { /* ไม่มีเซิร์ฟเวอร์ AI — ใช้ในเครื่อง */ });
+  (window.FRDeps ? window.FRDeps.afterFull : function (/** @type {() => void} */ f) { f(); })(function () { FA = window.FortuneAI || null; if (FA && FA.consentControl) FA.consentControl($("#frConsent"), { onChange: function () { if (current) narrate(false); } }).catch(function () { /* ไม่มีเซิร์ฟเวอร์ AI — ใช้ในเครื่อง */ }); });
 
   /** ดึง 2–3 ประโยคสั้น (≤ max ตัวอักษร) จากคำทำนายที่เรียบเรียงแล้ว สำหรับการ์ดแชร์
       หาสำนวนจาก KB ที่ปรากฏจริงในภาพรวม/หัวข้อแรก ๆ ตามลำดับที่อ่าน แล้วตัดที่ช่องว่างระหว่างวลีให้สั้นลง */
