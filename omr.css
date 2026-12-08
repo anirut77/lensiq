@@ -45,6 +45,8 @@
 .om-q.om-flag{background:#fff7e6;box-shadow:inset 4px 0 0 #d97706}
 .om-ok{min-height:44px;min-width:44px;padding:0 14px;border-radius:22px;border:1.5px solid #b45309;background:#fff;color:#7c2d12;font:inherit;font-weight:600;cursor:pointer}
 .om-ok:focus-visible{outline:3px solid var(--aqua);outline-offset:2px}
+.om-blank{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin:4px 0;padding:6px 10px;border-radius:10px;background:#fff7e6}
+.om-blank[hidden]{display:none}
 .om-sum{font-weight:700;color:var(--navy);margin:4px 0}
 .om-qf{font-size:.8rem;color:var(--muted);flex:1 1 120px;min-width:0;overflow-wrap:anywhere}
 

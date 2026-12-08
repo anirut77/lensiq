@@ -370,6 +370,16 @@
     const el = next != null ? $("revGrid").querySelector(`.om-q[data-q="${next + 1}"] .om-ok`) : $("revDone");
     if (el) /** @type {HTMLElement} */ (el).focus();
   }
+  /** rows flagged only because they are empty (reader reason "blank") and not yet looked at */
+  const blankRows = s => s.marks.map((m, q) => q).filter(q => toCheck(s, q) && s.reasons && s.reasons[q] === "blank");
+  /** one tap: the teacher confirms every empty row as empty (each stays listed and can still be changed) */
+  function confirmBlanks(s) {
+    for (const q of blankRows(s)) if (!s.manual.includes(q)) s.manual.push(q);
+    save(); renderReview(); renderResults();
+    const next = rowOrder(s).find(x => toCheck(s, x));
+    const el = next != null ? $("revGrid").querySelector(`.om-q[data-q="${next + 1}"] .om-ok`) : $("revDone");
+    if (el) /** @type {HTMLElement} */ (el).focus();
+  }
   /** one tap on a choice in the review list: that choice becomes the row's only answer (tap it again: no answer) */
   function setMark(s, q, c) {
     s.marks[q] = s.marks[q].length === 1 && s.marks[q][0] === c ? [] : [c];
@@ -389,6 +399,10 @@
     if (!e || !s) { closeReview(); return; }
     const Ls = letters(e), g = O.grade(s.marks, e.key), L = lay(e);
     $("revScore").textContent = T("om.rev.score", "{s}/{m} คะแนน", { s: g.score, m: g.max });
+    const nb = blankRows(s).length;
+    $("revBlank").hidden = !nb;
+    $("revBlankT").textContent = nb ? T("om.rev.blank", "{n} ข้อว่าง — ตรวจรวมครั้งเดียว", { n: nb }) : "";
+    $("revBlankOk").setAttribute("aria-label", T("om.rev.blankAria", "ยืนยันว่า {n} ข้อนี้ว่างจริง", { n: nb }));
     $("revSum").textContent = T("om.rev.sum", "ตรวจแล้ว {n} ข้อ · ให้ครูดู {m} ข้อ", { n: s.marks.length, m: s.marks.filter((x, q) => toCheck(s, q)).length });
     const issues = [];
     if (e.idDigits && (!s.sid || s.sid.includes("?"))) issues.push(T("om.iss.sid", "อ่านรหัสนักเรียนไม่ครบ พิมพ์แก้ในช่องรหัส"));
@@ -468,6 +482,7 @@
     if (best && bd <= 4) toggleMark(s, best[0], best[1]);
   });
   $("revAll").addEventListener("change", renderReview);
+  $("revBlankOk").addEventListener("click", () => { const s = curSheet(); if (s) confirmBlanks(s); });
   $("revSid").addEventListener("input", ev => { const s = curSheet(); if (!s) return; s.sid = /** @type {HTMLInputElement} */ (ev.target).value.replace(/[^\w?-]/g, "").slice(0, 12); save(); renderResults(); });
   $("revSid").addEventListener("change", renderReview);
   $("revName").addEventListener("input", ev => { const s = curSheet(); if (!s) return; s.name = /** @type {HTMLInputElement} */ (ev.target).value.slice(0, 60); save(); renderResults(); });
