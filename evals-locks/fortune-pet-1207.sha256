@@ -12,3 +12,8 @@ c85be9ea120e6014a33c823ccc9f13b8c3be85b880894ac3d0956e3a5dbdb618  NOTE.txt
 # locked 2026-12-07T17:04:21Z (tools/eval-guard.mjs lock, 1 file)
 b76d72654ffb599dc366667c5e70981ae8a71a234ccba6ade0a0fd85c4700685  pet-cam-buttons-1207.e2e.mjs
 b76d72654ffb599dc366667c5e70981ae8a71a234ccba6ade0a0fd85c4700685  tests/e2e/pet-cam-buttons-1207.e2e.mjs  # repo file (same commit as lock 2026-12-07T17:04:21Z; field: ~/LENSIQ-field/evals/fortune-pet-1207/pet-cam-buttons-1207.e2e.mjs)
+# locked 2026-12-08T10:12:27Z (tools/eval-guard.mjs lock, 2 files)
+2d442b91201669f5b92a40e5503bfad5da3c2f5addc640eb72f928b9414915ee  relock1/fortune-en-tiles-1207.e2e.mjs
+f7f86070560e3f09d2f6eb0afefd80acab9ded45326507c3ef337e1297b41ba6  relock1/NOTE.txt
+2d442b91201669f5b92a40e5503bfad5da3c2f5addc640eb72f928b9414915ee  tests/e2e/fortune-en-tiles-1207.e2e.mjs  # repo file (same commit as lock 2026-12-08T10:12:27Z; field: ~/LENSIQ-field/evals/fortune-pet-1207/relock1/fortune-en-tiles-1207.e2e.mjs)
+# field only relock1/NOTE.txt (lock 2026-12-08T10:12:27Z: no repo file uses it)
