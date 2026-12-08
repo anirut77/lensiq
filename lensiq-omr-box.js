@@ -113,7 +113,7 @@
     // cK = share darker than BOX.solid over the whole box, edges = how many of the 4 edge-middle patches are dark (an X or a
     // tick leaves them light; a blacked-out box does not). Ring outside the box (up to ringMax mm): 12 sectors; a circle
     // drawn round the box inks sectors on all 4 of its sides (a neighbour's circle reaches one side only).
-    const BOX = { relInk: 1.05, relAmb: 0.95, lineMin: 0.03, lineK: 1.6, narrowMax: 99, shadeEdge: 0.1, fitKeep: 0.75, brightClamp: 0, grainMax: 0.048, absFaint: 0.09, mark: 0.04, solid: 0.3, cancel: 0.8, ringInk: 0.28, ringFaint: 0.13, ring: 8, ringAmb: 5, noisyGrain: 0.04, noisyLine: 0.25, weakRel: 1.5, lightRL: 2 / 3, minMark: 0.05, printInk: 0.87, pencilFill: 0.775, blankSnr: 5, blankZ: 1.5, nullMin: 20, secondZ: 7 };
+    const BOX = { relInk: 1.05, relAmb: 0.95, lineMin: 0.03, lineK: 1.6, narrowMax: 99, shadeEdge: 0.1, fitKeep: 0.75, brightClamp: 0, grainMax: 0.048, absFaint: 0.09, mark: 0.04, solid: 0.3, cancel: 0.8, ringInk: 0.28, ringFaint: 0.13, ring: 8, ringAmb: 5, noisyGrain: 0.04, noisyLine: 0.25, weakRel: 1.5, lightRL: 2 / 3 };
     const PPM_MIN = 3.2;
     function boxFeatures(gray, w, h, H, b, ringMax) {
       const s = b.s, at = (u, v) => { const [x, y] = apply(H, b.x + u, b.y + v); return sample(gray, w, h, x, y); };
@@ -315,36 +315,14 @@
         return k;
       };
       const kinds = fq.map((row, q) => { const t = faintAt(q); return row.map(f => kindOf(f, t)); });
-      const rows = kinds.map(k => boxRow(k, cancel));
-      // a row read as blank is confirmed only when THIS photo can show the lightest mark the reader must catch, and none of
-      // its boxes stands out from the empty paper of this sheet. Empty paper = the unmarked boxes of the rows read as one
-      // clean answer (no flag). Darkness yardstick = peak (3 darkest samples after the paper fit). Physics, as the box
-      // border: a pencil stroke minMark (5 %) darker than paper, pencilFill of it inked, shows at about border * minMark /
-      // printInk * pencilFill; the photo can show it when that is >= blankSnr x the paper's spread (MAD) of peak. Then a
-      // blank row is confirmed if every box is under median + blankZ x spread. Otherwise (dim, grainy, shadowed, small,
-      // too few clean rows) every blank row still goes to the teacher, as before.
-      const nul = [];
-      rows.forEach((r, q) => { if (r.flag === "" && r.m.length === 1) kinds[q].forEach((k, c) => { if (k === "E") nul.push(fq[q][c]); }); });
-      let paperMed = 0, paperSd = 0, canSee = false, known = false;
-      if (nul.length >= BOX.nullMin) {
-        known = true;
-        paperMed = med(nul.map(f => f.peak));
-        paperSd = 1.4826 * med(nul.map(f => Math.abs(f.peak - paperMed)));
-        canSee = paperSd > 0 && med(nul.map(f => f.border)) * BOX.minMark / BOX.printInk * BOX.pencilFill >= BOX.blankSnr * paperSd;
-      }
       const marks = [], flags = [], reasons = [];
-      let unsure = 0, blankOk = 0;
+      let unsure = 0;
       for (let q = 0; q < kinds.length; q++) {
-        const r = rows[q];
-        // the other way round, on any photo: one clean answer, but another box of the row clearly darker than the empty
-        // paper of this sheet (peak >= median + secondZ x spread: a light second mark under the stroke threshold) -> "light"
-        if (known && r.flag === "" && r.m.length === 1 && paperSd > 0 && fq[q].some((f, c) => kinds[q][c] === "E" && f.peak >= paperMed + BOX.secondZ * paperSd)) {
-          r.flag = "unsure"; r.reason = "light";
-        }
-        if (r.flag === "blank") {
-          if (canSee && fq[q].every(f => f.peak < paperMed + BOX.blankZ * paperSd)) blankOk++;
-          else { r.flag = "unsure"; r.reason = "blank"; }
-        }
+        const r = boxRow(kinds[q], cancel);
+        // a blank is never confirmed by the reader: a pencil stroke a little darker than the paper, or a tick hanging over
+        // the box edge, can look exactly like an empty box on any photo, so every row read as blank goes to the teacher
+        // (no grain or resolution switch to slip under)
+        if (r.flag === "blank") { r.flag = "unsure"; r.reason = "blank"; }
         marks.push(r.m); flags.push(r.flag); reasons.push(r.reason);
         if (r.flag === "unsure") unsure++;
       }
@@ -357,7 +335,7 @@
         if (r.m.length === 1) { id += String(r.m[0]); return r.flag; }
         id += "?"; return r.m.length ? "multi" : r.flag === "unsure" ? "unsure" : "blank";
       });
-      const quality = { contrast: +(loc.white - loc.black).toFixed(1), gap: 0, orient: +loc.score.toFixed(3), unsure, blankOk, grain: +grain.toFixed(3), ppm: +ppm.toFixed(2) };
+      const quality = { contrast: +(loc.white - loc.black).toFixed(1), gap: 0, orient: +loc.score.toFixed(3), unsure, grain: +grain.toFixed(3), ppm: +ppm.toFixed(2) };
       return { ok: true, H, rot: loc.rot, pts, code: loc.code, kind: "box", cancel, dark: fq.map(r => r.map(f => +f.cK.toFixed(3))), kinds, marks,
         flags, reasons, id, idFlags, thr: BOX.relInk, quality };
     }
