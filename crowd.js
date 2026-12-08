@@ -398,14 +398,15 @@
     const kv = (k, v) => { dl.append(el("dt", "", k), el("dd", "", v)); };
     kv(T("cr.rep.zone", "โซนที่คนเยอะสุด"), rp.zone ? T("cr.rep.zoneV", "{zone}: เฉลี่ย {a} คน · สูงสุด {p} คน · เข้าโซน {v} ครั้ง{dens}", {
       zone: rp.zone.name, a: (rp.zone.low ? "≥ " : "") + rp.zone.avg.toFixed(1), p: (rp.zone.low ? "≥ " : "") + rp.zone.peak, v: rp.zone.visits,
-      dens: rp.zone.peakPerM2 == null ? "" : T("cr.rep.dens", " · สูงสุด {d} คน/ตร.ม. ({lv})", { d: rp.zone.peakPerM2.toFixed(2), lv: levelName(rp.zone.level) }) }) : "—");
+      dens: rp.zone.peakPerM2 == null ? "" : T("cr.rep.dens", " · สูงสุด {d} คน/ตร.ม. ({lv})", { d: (rp.zone.low ? "≥ " : "") + rp.zone.peakPerM2.toFixed(2), lv: (rp.zone.low ? "≥ " : "") + levelName(rp.zone.level) }) }) : "—");
     const rq = rp.quarter;
     kv(T("cr.rep.q", "15 นาทีที่คนเข้า–ออกมากสุด"), rq ? T("cr.rep.qV", "{from}–{to}: เข้า {i} · ออก {o}", { from: rq.from, to: rq.to, i: rq.in, o: rq.out }) : "—");
     kv(T("cr.rep.hot", "ความกระจุกตัว"), rp.hot == null ? "—" : T("cr.rep.hotV", "{p} ของเวลาที่มีคนอยู่ รวมอยู่ใน 10% ของพื้นที่ภาพที่คนเยอะสุด", { p: pct(rp.hot) }));
-    kv(T("cr.sum.visitors", "ผู้เข้าชมรวม (ประมาณ)"), String(rp.visitors));
+    // every dense hour of the day (not only the top 3 shown), in time order; any dense hour makes the visitor total a lower bound
+    const lowH = Array.from({ length: 24 }, (_, h) => h).filter(h => C.isLowHour(P.day, h)).map(hh);
+    kv(T("cr.sum.visitors", "ผู้เข้าชมรวม (ประมาณ)"), (lowH.length ? "≥ " : "") + rp.visitors);
     box.appendChild(dl);
-    const lowH = rp.hours.filter(p => p.low).map(p => hh(p.h));
-    if (lowH.length) box.appendChild(el("p", "hint", T("cr.sum.low", "ช่วงที่ภาพหนาแน่นเกินไป (ตัวเลขเป็นค่าต่ำสุด)") + ": " + lowH.join(", ")));
+    if (lowH.length || rp.zone && rp.zone.low) box.appendChild(el("p", "hint", T("cr.sum.low", "ช่วงที่ภาพหนาแน่นเกินไป (ตัวเลขเป็นค่าต่ำสุด)") + (lowH.length ? (W.LQI18N && W.LQI18N.lang === "zh" ? "：" : ": ") + lowH.join(", ") : "")));
     box.appendChild(el("p", "hint", T("cr.rep.note", "ตัวเลขเป็นค่าประมาณจากกล้อง โปรดตรวจสอบอีกครั้ง ผลอาจคลาดเคลื่อนได้ ไม่มีภาพหรือข้อมูลระบุตัวบุคคล")));
   }
   const convLabel = P => P.settings.convKind === "signup" ? T("cr.conv.signupN", "ยอดลงทะเบียน") : P.settings.convKind === "other" ? T("cr.conv.otherN", "ผลลัพธ์") : T("cr.conv.buyN", "ยอดซื้อ");

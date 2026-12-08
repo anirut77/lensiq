@@ -123,7 +123,7 @@ test("crowd.js / crowd.html: hour heatmaps, peak report, 15-min table, marketing
   assert.match(html, /ยังไม่เหมาะกับฝูงชนหนาแน่น/); assert.match(html, /ตั้งกล้องสูงมองเฉียงลง ตัวเลขเป็นค่าประมาณสำหรับวางแผน/);
   assert.match(js, /"cr\.rep\.note", "ตัวเลขเป็นค่าประมาณจากกล้อง โปรดตรวจสอบอีกครั้ง ผลอาจคลาดเคลื่อนได้ ไม่มีภาพหรือข้อมูลระบุตัวบุคคล"/);
   assert.match(js, /"cr\.mk\.acc", "[^"]*โปรดตรวจสอบอีกครั้ง"/); assert.doesNotMatch(js, /ผลเบื้องต้น/);
-  for (const f of ["crowd.js?v=7", "lensiq-crowd.js?v=6", "crowd.css?v=4", "i18n/zh-crowd.js?v=8"]) assert.ok(html.includes(f), "cache-busted " + f);
+  for (const f of ["crowd.js?v=8", "lensiq-crowd.js?v=6", "crowd.css?v=4", "i18n/zh-crowd.js?v=8"]) assert.ok(html.includes(f), "cache-busted " + f);
   assert.match(read("crowd.css"), /html\.cr-print-peak/);
 });
 
