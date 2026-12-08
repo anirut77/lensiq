@@ -2,6 +2,7 @@
 // tests/unit/crowd-peak-low.test.js — Crowd leftover (docs/CROWD-ACCURACY.md "Not marked yet: the printable peak report").
 // Written and locked BEFORE the product change. The printable peak-hour report must mark numbers that include
 // dense-scene time as a lower bound, like the summary and the CSV already do:
+//   (relock2: the flags exist only when true, so the locked deepEqual of crowd-report.test.js on old days keeps its shape)
 //   peakReport(): each hour row has low = true when that hour has dense time (day.lowH[h] > 0); the busiest zone has
 //     low = true when its lowMs > 0; the report has peakLow (day peak reached while dense). Older days: all false.
 //   crowd.js renderPeak(): shows "≥ " before low peak numbers and a note line (reusing key cr.sum.low) when any hour is low.
@@ -15,8 +16,8 @@ const src = fs.readFileSync(path.join(__dirname, "..", "..", "crowd.js"), "utf8"
 test("peakReport: old day without dense records has no low flags", () => {
   const d = C.ensureDay({ date: "2026-12-08" });
   const rp = C.peakReport(d, []);
-  assert.equal(rp.peakLow, false);
-  for (const r of rp.hours) assert.equal(r.low, false);
+  assert.ok(!rp.peakLow);
+  for (const r of rp.hours) assert.ok(!r.low);
   assert.equal(rp.zone, null);
 });
 test("peakReport: hour and zone and day peak carry the dense flag", () => {
@@ -30,10 +31,10 @@ test("peakReport: hour and zone and day peak carry the dense flag", () => {
   const rp = C.peakReport(d, [z]);
   assert.equal(rp.peakLow, true);
   assert.equal(rp.zone.low, true);
-  for (const r of rp.hours) assert.equal(r.low, r.h === 10);
+  for (const r of rp.hours) assert.equal(!!r.low, r.h === 10);
   const d2 = C.ensureDay({ date: "2026-12-08" });
   d2.zones.z1 = { occMs: 60000, occSum: 60000, peak: 2, visits: 1 };
-  assert.equal(C.peakReport(d2, [z]).zone.low, false);
+  assert.ok(!C.peakReport(d2, [z]).zone.low);
 });
 test("crowd.js renderPeak marks low numbers and notes dense hours", () => {
   const m = src.match(/function renderPeak\(P\) \{[\s\S]*?\n  \}\n/);
