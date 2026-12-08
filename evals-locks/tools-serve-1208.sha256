@@ -1,0 +1,5 @@
+# locked 2026-12-08T18:41:12Z (tools/eval-guard.mjs lock, 2 files)
+be1395a19e3bd71c64724e589fa577b083c8cf83bcdab007da09f7554c3d1a9b  tools-serve-1208.test.js
+df0ad6f555a2936a0a32496074baf70b92cb75ccb40642c7ddb0cf92d72b6a00  NOTE.txt
+be1395a19e3bd71c64724e589fa577b083c8cf83bcdab007da09f7554c3d1a9b  tests/unit/tools-serve-1208.test.js  # repo file (same commit as lock 2026-12-08T18:41:12Z; field: ~/LENSIQ-field/evals/tools-serve-1208/tools-serve-1208.test.js)
+# field only NOTE.txt (lock 2026-12-08T18:41:12Z: no repo file uses it)
