@@ -42,6 +42,10 @@
 .om-ch{width:44px;height:44px;border-radius:50%;border:1.5px solid #555;background:#fff;color:var(--text);font:inherit;font-weight:600;cursor:pointer;padding:0}
 .om-ch.on{background:#0e1430;border-color:#0e1430;color:#fff}
 .om-ch:focus-visible{outline:3px solid var(--aqua);outline-offset:2px}
+.om-q.om-flag{background:#fff7e6;box-shadow:inset 4px 0 0 #d97706}
+.om-ok{min-height:44px;min-width:44px;padding:0 14px;border-radius:22px;border:1.5px solid #b45309;background:#fff;color:#7c2d12;font:inherit;font-weight:600;cursor:pointer}
+.om-ok:focus-visible{outline:3px solid var(--aqua);outline-offset:2px}
+.om-sum{font-weight:700;color:var(--navy);margin:4px 0}
 .om-qf{font-size:.8rem;color:var(--muted);flex:1 1 120px;min-width:0;overflow-wrap:anywhere}
 
 /* tables */
