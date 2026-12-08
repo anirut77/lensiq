@@ -14,35 +14,42 @@
  *   A file that fails: no page code runs without its files, held actions are dropped, and the plain line "could not get ready ...
  *   check the connection and tap Open camera again, or use Upload photo" (faceread.eng.modelFail2) is shown; the next press or photo
  *   tries again. Never a reading without its files.
+ *   Two phases (slot S1b; camera ready <= 5 s, owner entry 108): PHASE 1 = the detector helpers and the reading tables (PAGE); when they have run the
+ *   page code runs and the camera can open. PHASE 2 = fortune-ai.js (composer) and the look modules (FULL), fetched after phase 1 so
+ *   phase 1 has the line to itself. Until phase 2 is in, nothing draws a reading: faceread.js's showResult() (the one place every
+ *   reading goes through: the read button, the automatic capture, a photo, "read anyway") waits with FRDeps.afterFull(fn), and its
+ *   FortuneAI-bound start-up work (the AI consent control, FA) is done there too. So the reading is main's, from the same files.
  *   The files that add to every reading by wrapping FortuneAI (lensiq-merit.js: the "what believers do" block; lensiq-report.js,
- *   lensiq-member.js, lensiq-fortune-hook.js) are in place before the page code runs, as on main: window.LQFortuneAIReady(fn) (from
- *   fortune-read.js; lensiq-merit.js waits with it) runs fn once fortune-ai.js has run on this page, before the page code; a held
- *   press or photo (which may draw a reading at once) is replayed WRAP_MS after the page code, so the files that look for FortuneAI
- *   every 250 ms have wrapped it first. The page code itself runs at once (before the window load event, as on main).
+ *   lensiq-member.js, lensiq-fortune-hook.js) are in place first, as on main: window.LQFortuneAIReady(fn) (from fortune-read.js;
+ *   lensiq-merit.js waits with it) runs fn once fortune-ai.js has run on this page, and afterFull waiters run WRAP_MS later, so the
+ *   files that look for FortuneAI every 250 ms have wrapped it too. The page code itself runs at once (before the load event).
+ *   A phase-2 file that fails: the plain line; the waiting reading stays held and the next press or photo tries phase 2 again.
  *   Network order (owner inbox 101, slot S1; the same files, model and settings): with no action face-api.js follows the page files
  *   (the camera needs only those: a press on "Open camera" is not slowed); a chosen photo needs both, so it requests face-api.js at
  *   once and the two downloads overlap (it still runs after the page files: scripts run in the order they are added). With the test
  *   detector (?fakedet on this machine, LQDetect.isTest's rule) or the tier-1 model it is not requested, as before. When the detector will run
  *   on the TF.js WebAssembly engine (no WebGL, or ?cpu / ?nogl: LQDetect.tfBackend's order), a chosen photo preloads the engine file at
- *   once, a press on "Open camera" once the page files are in (the one TF.js picks: SIMD when the browser validates it, never the threaded build outside
+ *   once, a press on "Open camera" once the camera is open (the one TF.js picks: SIMD when the browser validates it, never the threaded build outside
  *   cross-origin isolation); TF.js's own fetch then takes it from the preload. Nothing is fetched for it before a user action.
  * Tests: tests/unit/faceread-s2b-load.test.js, tests/unit/faceread-s2b-equal.test.js, tests/e2e/faceread-s2b.e2e.mjs,
- *   tests/e2e/faceread-s2b-lang.e2e.mjs, tests/e2e/faceread-s2b-merit.e2e.mjs, tests/e2e/faceread-s2b-net.e2e.mjs. */
+ *   tests/e2e/faceread-s2b-lang.e2e.mjs, tests/e2e/faceread-s2b-merit.e2e.mjs, tests/e2e/faceread-s2b-net.e2e.mjs,
+ *   tests/e2e/faceread-s2b-split.e2e.mjs, tests/e2e/speed-models.e2e.mjs. */
 (function (root) {
   "use strict";
   var d = root && root.document;
   if (!d || root.FRDeps) return;
   var app = d.getElementById("frApp"), btn = d.getElementById("frStartCam"), eng = d.getElementById("frEngine");
   if (!app || !btn) return;
-  // page files in faceread.html order, run in that order as on main (look-lint reads LQMeritLint when it runs); face-api.js comes after
-  // the page code; i18n/zh-kb-face.js is a lazy tag of the language switch (lensiq-i18n.js) and of the reading (fortune-depth ready())
-  var PAGE = [/(^|\/)lensiq-detect\.js(\?|$)/, /(^|\/)fortune-ai\.js(\?|$)/, /(^|\/)lensiq-merit-lint\.js(\?|$)/,
-    /(^|\/)lensiq-look-lint\.js(\?|$)/, /(^|\/)lensiq-look-art\.js(\?|$)/, /(^|\/)lensiq-look-preview\.js(\?|$)/, /(^|\/)lensiq-look\.js(\?|$)/,
-    /(^|\/)faceread-kb\.js(\?|$)/, /(^|\/)lensiq-capture-hint\.js(\?|$)/];
+  // phase 1 (PAGE) and phase 2 (FULL) files, each in faceread.html order (look-lint reads LQMeritLint, phase 1, when it runs; no phase-1
+  // file reads a phase-2 one); face-api.js comes after the page code; i18n/zh-kb-face.js is a lazy tag of the language switch
+  var PAGE = [/(^|\/)lensiq-detect\.js(\?|$)/, /(^|\/)lensiq-merit-lint\.js(\?|$)/, /(^|\/)faceread-kb\.js(\?|$)/, /(^|\/)lensiq-capture-hint\.js(\?|$)/];
+  var FULL = [/(^|\/)fortune-ai\.js(\?|$)/, /(^|\/)lensiq-look-lint\.js(\?|$)/, /(^|\/)lensiq-look-art\.js(\?|$)/, /(^|\/)lensiq-look-preview\.js(\?|$)/,
+    /(^|\/)lensiq-look\.js(\?|$)/];
   var FACEAPI = /(^|\/)vendor\/face-api\.js(\?|$)/;
   var HOLD = "button, [role=button]:not(label), [role=tab]";
   var FAIL_TH = "เตรียมการอ่านใบหน้าไม่สำเร็จ — ตรวจอินเทอร์เน็ตแล้วกด เปิดกล้อง อีกครั้ง หรือใช้ปุ่ม อัปโหลดรูป แทน";
   var state = "idle", pageFn = null, ran = false, held = [], loads = {}, faP = null, failShown = "";
+  var full = false, fullState = "idle", fullWait = /** @type {Array<() => void>} */ ([]);
   // FortuneAI wrappers: LQFortuneAIReady waiters (until fortune-ai.js has run here), and how to see that a loaded wrapper has wrapped
   // (the polling wrappers look every 250 ms: WRAP_MS later each one still looking has wrapped; timers run in due order)
   var WRAP_MS = 300, faWait = /** @type {Array<() => void>|null} */ ([]), faReady0 = root.LQFortuneAIReady;
@@ -118,25 +125,38 @@
     if (ran || !pageFn || state !== "page") return;
     ran = true; var fn = pageFn; pageFn = null;
     try { fn(); } finally {
+      loadFull(); // first: the scripts run in the order they are added, so phase 2 is not queued behind face-api.js (unless a photo already asked for it)
       if (noFaceApi()) prep(false); else api.faceApi().then(function () { prep(false); }, function () { prep(false); failLine(); });
-      // a held press / photo waits WRAP_MS more (it may draw a reading at once); with nothing held the page is live at once
-      if (held.length) setTimeout(release, WRAP_MS);
+      release(); // a held press / photo goes on at once: a reading it makes waits for phase 2 (afterFull)
     }
+  }
+  /** phase 2 (after phase 1, so phase 1 is not slowed); then the LQFortuneAIReady waiters, and WRAP_MS later the held readings */
+  function loadFull() {
+    if (fullState === "loading" || fullState === "done") return;
+    fullState = "loading"; clearFail();
+    var jobs = FULL.map(lazySrc).map(load);
+    Promise.all(jobs).then(function () {
+      fullState = "done"; faSettle();
+      setTimeout(function () { full = true; for (var a = fullWait.splice(0), i = 0; i < a.length; i++) { try { a[i](); } catch (e) { setTimeout(function () { throw e; }); } } }, WRAP_MS);
+    }, function (e) { console.error(e); fullState = "failed"; failLine(); });
   }
   function start() {
     if (state === "loading" || state === "page") return;
     state = "loading"; clearFail(); if (!ran) prep(true);
     var srcs = PAGE.map(lazySrc), jobs = [];
     for (var i = 0; i < srcs.length; i++) jobs.push(load(srcs[i]));
-    Promise.all(jobs).then(function () { faSettle(); state = "page"; runPage(); }, function (e) {
+    Promise.all(jobs).then(function () { state = "page"; runPage(); }, function (e) {
       console.error(e); state = "failed";
       for (var a = held.splice(0), j = 0; j < a.length; j++) a[j].el.removeAttribute("data-lq-fr-wait");
       prep(false); failLine();
     });
   }
   var api = {
-    /** faceread.js page code: runs once the page files have run (at once when they already have) */
+    /** faceread.js page code: runs once the phase-1 files have run (at once when they already have) */
     after: function (fn) { pageFn = fn; runPage(); },
+    /** work that needs phase 2 (a reading, FortuneAI): runs once phase 2 is in (at once when it is); a failed phase 2 is tried again */
+    afterFull: function (/** @type {() => void} */ fn) { if (full) fn(); else { fullWait.push(fn); if (fullState === "failed" && ran) loadFull(); } },
+    get full() { return full; },
     /** the detector runtime (vendor/face-api.js); resolved at once when it is there or not used (tier-1 / test detector) */
     faceApi: function () {
       if (root.faceapi || noFaceApi()) return Promise.resolve();
