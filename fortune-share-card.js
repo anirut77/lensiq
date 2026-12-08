@@ -9,10 +9,11 @@
   const doc = document;
   const W = 1080, H = 1350, F = 'Prompt, "PingFang SC", "Noto Sans SC", "Microsoft YaHei", system-ui, sans-serif';
   const WEIGHTS = ["700", "500", "400"];
-  /** load the card's font faces (Thai + Latin subsets of Prompt) for this text, before the tap */
+  /** load the card's font faces (every Prompt subset the text uses) for this text, before the tap: each character of the WHOLE
+   * text once (a pinyin tone mark after character 200 made iPhone fetch the Latin Extended face at the tap, CI 48060957212) */
   function fonts(text) {
     if (!doc.fonts || !doc.fonts.load) return Promise.resolve();
-    const sample = "LENSIQ กขคงจฉ ABCabc 0123456789 ·…:/" + String(text || "").slice(0, 200);
+    const sample = "LENSIQ กขคงจฉ ABCabc 0123456789 ·…:/" + Array.from(new Set(Array.from(String(text || "")))).join("");
     return Promise.all(WEIGHTS.map(w => doc.fonts.load(w + " 40px Prompt", sample).catch(() => null))).then(() => undefined);
   }
   function wrap(c, text, maxW) {
