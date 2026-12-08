@@ -113,7 +113,7 @@
     // cK = share darker than BOX.solid over the whole box, edges = how many of the 4 edge-middle patches are dark (an X or a
     // tick leaves them light; a blacked-out box does not). Ring outside the box (up to ringMax mm): 12 sectors; a circle
     // drawn round the box inks sectors on all 4 of its sides (a neighbour's circle reaches one side only).
-    const BOX = { relInk: 1.05, relAmb: 0.95, lineMin: 0.03, lineK: 1.6, narrowMax: 99, shadeEdge: 0.1, fitKeep: 0.75, brightClamp: 0, grainMax: 0.048, absFaint: 0.09, mark: 0.04, solid: 0.3, cancel: 0.8, ringInk: 0.28, ringFaint: 0.13, ring: 8, ringAmb: 5, noisyGrain: 0.04, noisyLine: 0.25, weakRel: 1.5, lightRL: 2 / 3, nullMin: 20, secondZ: 7 };
+    const BOX = { relInk: 1.05, relAmb: 0.95, lineMin: 0.03, lineK: 1.6, narrowMax: 99, shadeEdge: 0.1, fitKeep: 0.75, brightClamp: 0, grainMax: 0.048, absFaint: 0.09, mark: 0.04, solid: 0.3, cancel: 0.8, ringInk: 0.28, ringFaint: 0.13, ring: 8, ringAmb: 5, noisyGrain: 0.04, noisyLine: 0.25, weakRel: 1.5, lightRL: 2 / 3, nullMin: 20, secondZ: 7, sdMin: 0.004 };
     const PPM_MIN = 3.2;
     function boxFeatures(gray, w, h, H, b, ringMax) {
       const s = b.s, at = (u, v) => { const [x, y] = apply(H, b.x + u, b.y + v); return sample(gray, w, h, x, y); };
@@ -318,11 +318,12 @@
       const rows = kinds.map(k => boxRow(k, cancel));
       // a light second mark under the stroke threshold beside one clean answer: the empty paper of THIS sheet = the unmarked
       // boxes of the rows read as one clean answer (median / MAD of peak, the 3 darkest samples after the paper fit, >= nullMin
-      // boxes); a clean single answer whose other box reaches median + secondZ x spread goes to the teacher as "light"
+      // boxes; spread never under sdMin, about one 8-bit grey step: a noise-free picture must not make every pen spill a
+      // "mark"); a clean single answer whose other box reaches median + secondZ x spread goes to the teacher as "light"
       const nul = [];
       rows.forEach((r, q) => { if (r.flag === "" && r.m.length === 1) kinds[q].forEach((k, c) => { if (k === "E") nul.push(fq[q][c].peak); }); });
       let paperMed = 0, paperSd = 0;
-      if (nul.length >= BOX.nullMin) { paperMed = med(nul); paperSd = 1.4826 * med(nul.map(v => Math.abs(v - paperMed))); }
+      if (nul.length >= BOX.nullMin) { paperMed = med(nul); paperSd = Math.max(BOX.sdMin, 1.4826 * med(nul.map(v => Math.abs(v - paperMed)))); }
       const marks = [], flags = [], reasons = [];
       let unsure = 0;
       for (let q = 0; q < kinds.length; q++) {
