@@ -340,7 +340,8 @@ Harness `tools/fortune-s2.mjs` (locked, `fortune-90`), median of 3 cold runs per
 `tools/load-guard.mjs`; S1 = the `speed-budget.e2e.mjs` call (`measureOnce`, unthrottled), 3 runs. Source: synthetic, emulated
 mid-range phone (headless Chrome). Local server note: macOS resets connections past `python3 -m http.server`'s listen backlog of 5
 when ~20 preloaded scripts start at once (the preload commits did this locally; CI on Linux did not); the numbers below were taken
-with the same server and a backlog of 128 (a PATH wrapper for the measurement only; no repo file changed).
+with the same server and a backlog of 128 (a PATH wrapper for the measurement only; no repo file changed). Since tools-serve-1208 (2026-12-09)
+the harnesses themselves serve with `tests/e2e/serve.py` (backlog 128) through `tools/serve-py.mjs`; no wrapper is needed.
 
 1. `fortune-ai.js` comments moved word for word to docs/FORTUNE-AI-NOTES.md (581,169 -> 439,122 bytes; same syntax tree).
 2. Preloads in `<head>` on the 13 text pages (same method as the hub, 2bdd1f4a).

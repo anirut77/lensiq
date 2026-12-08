@@ -8,14 +8,13 @@
 //   --fortune (owner inbox 2026-11-21 entry 26): A4 and 80 mm, Thai, horoscope (text page), palm and face reading, every switch at
 //   its default (photo OFF, name / birth data OFF): what a person gets when they press print without changing anything; also the
 //   numbers page (synthetic phone number, entry 74)
-import { spawn } from "node:child_process";
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
-import { createServer } from "node:net";
 import { homedir } from "node:os";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { launch } from "../tests/e2e/cdp.mjs";
 import { assertFreeSpace } from "./disk-guard.mjs";
+import { servePy } from "./serve-py.mjs";
 
 assertFreeSpace({ label: "tools/print-samples.mjs" }); // stops with exit 75 when free disk space is under 5 GB, before the server or Chrome
 
@@ -108,10 +107,8 @@ const JOBS = FORTUNE ? FORTUNE_JOBS : PHOTO ? PHOTO_JOBS : COLOUR ? [["horoscope
   ["horoscope", "A5", "4-horoscope-A5-TH.pdf"], ["tarot", "80mm", "5-tarot-80mm-receipt-TH.pdf"],
 ];
 
-const port = await new Promise((res, rej) => { const s = createServer(); s.unref(); s.on("error", rej); s.listen(0, "127.0.0.1", () => { const { port: p } = s.address(); s.close(() => res(p)); }); });
-const server = spawn("python3", ["-m", "http.server", String(port), "--bind", "127.0.0.1", "--directory", REPO], { stdio: "ignore" });
-const base = `http://127.0.0.1:${port}`;
-for (let i = 0; i < 100; i++) { try { if ((await fetch(base + "/index.html")).ok) break; } catch { await sleep(100); } }
+const server = await servePy(REPO); // tests/e2e/serve.py (backlog 128), tools/serve-py.mjs
+const base = server.base;
 mkdirSync(OUT, { recursive: true });
 const browser = await launch();
 const done = [];
@@ -140,5 +137,5 @@ try {
       console.log("wrote", join(OUT, file));
     } finally { await page.close(); }
   }
-} finally { await browser.close(); server.kill(); }
+} finally { await browser.close(); await server.stop(); }
 console.log(done.length + " sample(s) in " + OUT);

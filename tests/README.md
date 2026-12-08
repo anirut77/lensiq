@@ -141,7 +141,7 @@ LQ_CHROME=/path/to/chrome node tests/e2e/run.mjs       # other Chrome binary
 ```
 
 - `run.mjs` serves the repo with `tests/e2e/serve.py` (Python's `http.server` handler, threaded, listen backlog 128 instead of 5, so bursts on a loaded machine are not reset) on 127.0.0.1 (random port) and runs each file.
-  NOTE: only `run.mjs` uses `serve.py`. `tools/perf-measure.mjs`, `tools/palm-trial.mjs` and `tools/print-samples.mjs` still start the stock `python3 -m http.server` (backlog 5), so on a heavily loaded machine they can still see `ERR_CONNECTION_RESET`; run them at low load or switch them to `serve.py`.
+  NOTE: the tools use the same server: `tools/perf-measure.mjs` (`serve()`, used by the S1 budget and the S2 harnesses), `tools/print-samples.mjs` and `tools/palm-trial.mjs` start `serve.py` through `tools/serve-py.mjs` (`servePy(dir)`). Do not start the stock `python3 -m http.server` (backlog 5) for page tests or drivers: on macOS a page with ~30 parallel script requests gets `ERR_CONNECTION_RESET` (luckycolor.html's #recBox stayed empty 21 of 60 loads that way, 0 of 270 on `serve.py`; lucky-1208). `tests/unit/tools-serve-1208.test.js` keeps every tool and test off it.
 - `cdp.mjs` is a tiny DevTools-protocol client. Chrome starts with `--headless=new --disable-gpu --disable-webgl
   --disable-3d-apis` and a throw-away profile in the OS temp dir. No screenshots or files are written to the repo.
 - `fake-cams.js` is injected before page scripts. It fakes up to 4 cameras (`window.__LQ_FAKE_CAMS = {n, mode}`;
