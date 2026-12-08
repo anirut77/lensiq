@@ -12,9 +12,6 @@
 //      (lensiq-i18n.js, i18n/zh-common.js: nav.js's own ?v=) has that same ?v= where a page loads it directly; every
 //      page that loads lensiq-camera.js loads it with a ?v= (none bare), one version site-wide, v8 or later (exam-hall.html
 //      was on v5).
-//      (re-lock 2 2026-12-08, face S2b: faceread.html loads its camera helper in the background through faceread-deps.js, the
-//      same <script type="text/lq-lazy"> mechanism as fortune-ai.js / petread: on a page that loads faceread-deps.js the exact lazy
-//      form <script src="lensiq-camera.js?v=N" type="text/lq-lazy"></script> counts as loading it with a ?v=; nothing else changes)
 const test = require("node:test");
 const assert = require("node:assert/strict");
 const { readFileSync, readdirSync } = require("node:fs");
@@ -75,11 +72,7 @@ test("re-lock A5 2026-11-21: one ?v= per script across pages; nav.js-injected sc
   assert.deepEqual(bad, []);
   const cam = pages.filter(f => /lensiq-camera\.js/.test(read(f)));
   assert.ok(cam.length >= 20, "pages that load lensiq-camera.js: " + cam.length);
-  for (const f of cam) {
-    const html = read(f), lazyOk = /<script src="faceread-deps\.js\?v=\d+"><\/script>/.test(html);
-    assert.ok(/<script src="lensiq-camera\.js\?v=\d+"><\/script>/.test(html) || (lazyOk && /<script src="lensiq-camera\.js\?v=\d+" type="text\/lq-lazy"><\/script>/.test(html)),
-      f + ": lensiq-camera.js loaded with a ?v=");
-  }
+  for (const f of cam) assert.match(read(f), /<script src="lensiq-camera\.js\?v=\d+"><\/script>/, f + ": lensiq-camera.js loaded with a ?v=");
   assert.ok(cam.includes("exam-hall.html"), "exam-hall.html loads lensiq-camera.js");
   assert.equal(Object.keys(seen["lensiq-camera.js"]).length, 1, "one lensiq-camera.js version");
   assert.ok(Number(Object.keys(seen["lensiq-camera.js"])[0]) >= 8, "lensiq-camera.js v");
