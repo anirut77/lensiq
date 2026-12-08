@@ -37,8 +37,8 @@
   var state = "idle", pageFn = null, ran = false, held = [], loads = {}, faP = null, failShown = "";
   // FortuneAI wrappers: LQFortuneAIReady waiters (until fortune-ai.js has run here), and how to see that a loaded wrapper has wrapped
   // (the polling wrappers look every 250 ms: WRAP_MS later each one still looking has wrapped; timers run in due order)
-  var WRAP_MS = 300, faWait = /** @type {Function[]|null} */ ([]), faReady0 = root.LQFortuneAIReady;
-  root.LQFortuneAIReady = function (/** @type {Function} */ fn) { if (faWait && !root.FortuneAI) faWait.push(fn); else (faReady0 || function (/** @type {Function} */ f) { f(); })(fn); };
+  var WRAP_MS = 300, faWait = /** @type {Array<() => void>|null} */ ([]), faReady0 = root.LQFortuneAIReady;
+  root.LQFortuneAIReady = function (/** @type {() => void} */ fn) { if (faWait && !root.FortuneAI) faWait.push(fn); else (faReady0 || function (/** @type {() => void} */ f) { f(); })(fn); };
   function faSettle() {
     if (!faWait || !root.FortuneAI) return;
     for (var a = faWait, i = (faWait = null, 0); i < a.length; i++) { try { a[i](); } catch (e) { setTimeout(function () { throw e; }); } }
