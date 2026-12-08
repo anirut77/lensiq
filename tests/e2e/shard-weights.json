@@ -1,13 +1,15 @@
 {
- "note": "Seconds per e2e file, from the GitHub Actions logs of the e2e shard jobs (refreshed 2026-12-08 from runs 47945994117 integ-health3 and 47959201103 integ-print3, all 5 Chrome shards + the macOS WebKit shard, first attempts; the longer of the two values wins; files in neither run keep their earlier value). Refresh with: node tools/e2e-shards.mjs --weights-from <job logs> > this file, then node tools/e2e-shards.mjs --budget 6 --mac-last. Only used to balance CI shards; tests/unit/e2e-shard-budget.test.js fails when a Linux file has no weight. Any value is safe: tools/e2e-shards.mjs --check proves every file ran exactly once.",
+ "note": "Seconds per e2e file, from the GitHub Actions logs of the e2e shard jobs (refreshed 2026-12-08 from runs 47945994117 integ-health3 and 47959201103 integ-print3, all 5 Chrome shards + the macOS WebKit shard, first attempts; the longer of the two values wins; files in neither run keep their earlier value). Refresh with: node tools/e2e-shards.mjs --weights-from <job logs> > this file, then node tools/e2e-shards.mjs --budget 8 --mac-last. Only used to balance CI shards; tests/unit/e2e-shard-budget.test.js fails when a Linux file has no weight. Any value is safe: tools/e2e-shards.mjs --check proves every file ran exactly once.",
  "base": {
-  "note": "Seconds of the CI steps that run after the tests in one Linux shard only (ci.yml): 1 = built _site check, 2 = no third-party origin, 3 = CSP <meta> check, 4 and 5 = none. Longest measured on the CI runs of 2026-11-23 (45169248494, 45185541444, 45186347419, 45226675553): 601 / 397 / 146 / 0 / 0 s. Used only for the CI split (6 shards: 5 Linux + macOS, --mac-last; owner decision 102, 5th Linux shard owner inbox entry 30 item 3, 2026-12-03).",
-  "shards": 6,
+  "note": "Seconds of the CI steps that run after the tests in one Linux shard only (ci.yml): 1 = built _site check, 2 = no third-party origin, 3 = CSP <meta> check, 4 to 7 = none. Longest measured on the CI runs of 2026-11-23 (45169248494, 45185541444, 45186347419, 45226675553): 601 / 397 / 146 s, 0 on shards 4-7. Used only for the CI split (8 shards: 7 Linux + macOS, --mac-last; owner decision 102, 5th Linux shard owner inbox entry 30 item 3, 2026-12-03, 6th and 7th owner inbox 99 S3, 2026-12-08). Measured again on runs 47945994117 / 47959201103 (2026-12-08): 587-594 / 371-380 / 137-139 s.",
+  "shards": 8,
   "macLast": true,
   "seconds": [
    601,
    397,
    146,
+   0,
+   0,
    0,
    0
   ]
