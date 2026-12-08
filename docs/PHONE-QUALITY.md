@@ -147,6 +147,19 @@ weight or a Linux shard is planned over 50 min. When it fails (new files, slower
    `tests/unit/e2e-shards.test.js` / `e2e-shards-base.test.js` before the change). Never raise the 75-min job timeout or skip a
    file; the "every test file ran exactly once" job must keep seeing every shard.
 
+Limits of the 50-min rule (Fable review of ci-budget-1208, 2026-12-09):
+- It checks the PLAN (file weights + `base` seconds), not measured job time. A real job also has its setup (about 40-70 s)
+  and run-to-run variance: on integ-ci2 the plan was 43.6 min and the slowest job took 44:51. Compare the plan with the real
+  job times after a CI run, and refresh the weights when they drift apart.
+- `tests/e2e/shard-weights.json` (weights and its `base` block) is in no lock file: the rule holds only while those numbers
+  are honest CI measurements. Change them only with the tool from CI logs, and name the run ids in the `note`.
+- A new CI step that runs after the tests in one shard (like the site checks in shards 1-3) must have its measured seconds
+  added to that shard's entry in `base`; otherwise the plan under-counts that shard.
+- How `--weights-from` merges: within one refresh the longest value wins when a file appears in several logs (a slow outlier
+  run raises that file's weight); a file measured in the refresh REPLACES its old weight (it can go down); a file in none of
+  the logs keeps its old weight, and a deleted file's entry stays in the JSON (it no longer counts in the plan but still
+  counts in the median given to an unweighted file). Refresh from all shard logs of a recent green run, not from a few.
+
 ## 5. Real-device results (field, owner-run)
 
 Source for everything in this section: **field (real phones, run by the owner)**. These are pass / fail records from the
