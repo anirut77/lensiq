@@ -36,6 +36,7 @@
 .om-warp{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:8px;cursor:pointer;background:#fff;touch-action:manipulation}
 .om-qgrid{display:grid;gap:6px;margin:8px 0;max-height:520px;overflow:auto;padding:2px}
 .om-q{display:flex;flex-wrap:wrap;align-items:center;gap:4px 6px;padding:4px 6px;border-radius:10px;background:var(--bg);min-width:0}
+.om-q:focus-visible,.om-sum:focus-visible{outline:3px solid var(--aqua);outline-offset:2px}
 .om-q.r-w,.om-q.r-m{box-shadow:inset 3px 0 0 #dc2626}
 .om-q.r-c{box-shadow:inset 3px 0 0 #16a34a}
 .om-qn{min-width:2.2em;font-variant-numeric:tabular-nums;font-weight:600;color:var(--navy);text-align:right}

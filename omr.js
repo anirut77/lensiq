@@ -341,7 +341,7 @@
   /** sheet needs the teacher's look: multiple / faint marks, unreadable or duplicate student number, unknown format */
   function needs(e, s) {
     if (s.confirmed) return 0;
-    let n = s.flags.filter((f, q) => (f === "multi" || f === "unsure") && !s.manual.includes(q)).length;
+    let n = s.flags.filter((f, q) => (f === "multi" || f === "unsure" || f === "blank") && !s.manual.includes(q)).length;
     if (e.idDigits && (!s.sid || s.sid.includes("?"))) n++;
     if (dupSid(e, s)) n++;
     if (!s.codeOk) n++;
@@ -351,7 +351,18 @@
     openSheet = id; revOrder = null; $("review").hidden = false; renderReview();
   }
   /** a row the reader is not sure about and the teacher has not looked at yet (entry 98: highlighted, on top) */
-  const toCheck = (s, q) => (s.flags[q] === "multi" || s.flags[q] === "unsure") && !s.manual.includes(q);
+  /** a row the teacher must look at: two marks, a mark the reader is not sure of, or an EMPTY row (bubble sheets flag it
+   * "blank", X-sheets "unsure"/"blank"): an empty row is never one the reader is sure of */
+  const toCheck = (s, q) => (s.flags[q] === "multi" || s.flags[q] === "unsure" || s.flags[q] === "blank") && !s.manual.includes(q);
+  /** the student number is still unread / incomplete */
+  const sidBad = (e, s) => !!e.idDigits && (!s.sid || s.sid.includes("?"));
+  /** after a confirm, focus goes to the next row to check ITSELF (never onto a confirm button the teacher has not chosen:
+   * a held Enter must not confirm it), or to the summary when none is left; the sheet confirm is never focused for you */
+  function focusNext(s, from) {
+    const order = rowOrder(s), i = from == null ? -1 : order.indexOf(from), next = order.slice(i + 1).concat(order.slice(0, i + 1)).find(x => toCheck(s, x));
+    const el = next != null ? $("revGrid").querySelector(`.om-q[data-q="${next + 1}"]`) : $("revSum");
+    if (el) /** @type {HTMLElement} */ (el).focus();
+  }
   /** row order of the open review: rows to check first, then the rest, both in question order. Fixed when the sheet is
    * opened, so a row the teacher settles stays where it is (no jump under the finger / keyboard focus). */
   let revOrder = null;
@@ -366,19 +377,15 @@
   function confirmRow(s, q) {
     if (!s.manual.includes(q)) s.manual.push(q);
     save(); renderReview(); renderResults();
-    const order = rowOrder(s), i = order.indexOf(q), next = order.slice(i + 1).concat(order.slice(0, i)).find(x => toCheck(s, x));
-    const el = next != null ? $("revGrid").querySelector(`.om-q[data-q="${next + 1}"] .om-ok`) : $("revDone");
-    if (el) /** @type {HTMLElement} */ (el).focus();
+    focusNext(s, q);
   }
   /** rows flagged only because they are empty (reader reason "blank") and not yet looked at */
-  const blankRows = s => s.marks.map((m, q) => q).filter(q => toCheck(s, q) && s.reasons && s.reasons[q] === "blank");
+  const blankRows = s => s.marks.map((m, q) => q).filter(q => toCheck(s, q) && (s.flags[q] === "blank" || !!s.reasons && s.reasons[q] === "blank"));
   /** one tap: the teacher confirms every empty row as empty (each stays listed and can still be changed) */
   function confirmBlanks(s) {
     for (const q of blankRows(s)) if (!s.manual.includes(q)) s.manual.push(q);
     save(); renderReview(); renderResults();
-    const next = rowOrder(s).find(x => toCheck(s, x));
-    const el = next != null ? $("revGrid").querySelector(`.om-q[data-q="${next + 1}"] .om-ok`) : $("revDone");
-    if (el) /** @type {HTMLElement} */ (el).focus();
+    focusNext(s, null);
   }
   /** one tap on a choice in the review list: that choice becomes the row's only answer (tap it again: no answer) */
   function setMark(s, q, c) {
@@ -410,8 +417,9 @@
     sure.textContent = T("om.rev.sure", "ยืนยัน {n} ข้อที่ระบบมั่นใจ", { n: nSure });
     sure.setAttribute("aria-label", T("om.rev.sureAria", "ยืนยัน {n} ข้อที่ระบบมั่นใจ ข้อที่ให้ครูดูยังต้องดูทีละข้อ", { n: nSure }));
     sure.disabled = !!s.sureOk || !nSure; sure.hidden = !nSure;
-    done.disabled = left > 0;
-    $("revDoneWhy").textContent = left ? T("om.rev.doneWhy", "ยังมี {m} ข้อให้ครูดูก่อนยืนยันแผ่น", { m: left }) : "";
+    done.disabled = left > 0 || sidBad(e, s);
+    $("revDoneWhy").textContent = [left ? T("om.rev.doneWhy", "ยังมี {m} ข้อให้ครูดูก่อนยืนยันแผ่น", { m: left }) : "",
+      sidBad(e, s) ? T("om.rev.doneWhySid", "พิมพ์รหัสนักเรียนให้ครบก่อนยืนยันแผ่น") : ""].filter(Boolean).join(" · ");
     $("revSum").textContent = T("om.rev.sum", "ตรวจแล้ว {n} ข้อ · ให้ครูดู {m} ข้อ", { n: s.marks.length, m: s.marks.filter((x, q) => toCheck(s, q)).length });
     const issues = [];
     if (e.idDigits && (!s.sid || s.sid.includes("?"))) issues.push(T("om.iss.sid", "อ่านรหัสนักเรียนไม่ครบ พิมพ์แก้ในช่องรหัส"));
@@ -431,7 +439,7 @@
       const m = s.marks[q], f = s.flags[q], r = g.res[q], chk = toCheck(s, q);
       if (!all && !f && !s.manual.includes(q)) continue;
       const row = document.createElement("div"); row.className = "om-q r-" + r + (chk ? " om-flag" : "");
-      row.dataset.q = String(q + 1); row.setAttribute("role", "group");
+      row.dataset.q = String(q + 1); row.setAttribute("role", "group"); row.tabIndex = -1;
       row.setAttribute("aria-label", T("om.rev.rowAria", "ข้อ {q}", { q: q + 1 }) + (chk ? " · " + T("om.rev.toCheck", "ให้ครูดู") : ""));
       const n = document.createElement("span"); n.className = "om-qn"; n.textContent = String(q + 1); row.appendChild(n);
       for (let c = 0; c < e.choices; c++) row.appendChild(choiceBtn(Ls[c], m.includes(c), () => setMark(s, q, c),
@@ -495,15 +503,16 @@
   $("revSid").addEventListener("input", ev => { const s = curSheet(); if (!s) return; s.sid = /** @type {HTMLInputElement} */ (ev.target).value.replace(/[^\w?-]/g, "").slice(0, 12); save(); renderResults(); });
   $("revSid").addEventListener("change", renderReview);
   $("revName").addEventListener("input", ev => { const s = curSheet(); if (!s) return; s.name = /** @type {HTMLInputElement} */ (ev.target).value.slice(0, 60); save(); renderResults(); });
+  // a held key repeats keydown: only the first press may act on a review button (with focus then moved to a ROW, a second
+  // press lands on no button), so one physical hold confirms at most the one thing the teacher chose
+  $("review").addEventListener("keydown", ev => { if (ev.repeat && (ev.key === "Enter" || ev.key === " ")) { ev.preventDefault(); ev.stopPropagation(); } }, true);
   $("revSureOk").addEventListener("click", () => {
     const s = curSheet(); if (!s) return;
     s.sureOk = true; save(); renderReview(); renderResults();
-    const next = rowOrder(s).find(q => toCheck(s, q));
-    const el = next != null ? $("revGrid").querySelector(`.om-q[data-q="${next + 1}"] .om-ok`) : $("revDone");
-    if (el) /** @type {HTMLElement} */ (el).focus();
+    focusNext(s, null);
   });
   $("revDone").addEventListener("click", () => {
-    const s = curSheet(); if (!s || s.marks.some((x, q) => toCheck(s, q))) return;
+    const e = exam(), s = curSheet(); if (!e || !s || s.marks.some((x, q) => toCheck(s, q)) || sidBad(e, s)) return;
     s.confirmed = true; s.sureOk = true; save(); renderResults(); closeReview();
     msg("resMsg", T("om.rev.confirmed", "ยืนยันแผ่นรหัส {id} แล้ว", { id: s.sid || "—" }));
   });
