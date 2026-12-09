@@ -1,4 +1,4 @@
-// tests/e2e/faceread-s2b-net.e2e.mjs — FIXED TEST "faceread-s2b-1207__net1" (owner inbox 101 / slot S1, 2026-12-09: "reading after the
+// tests/e2e/faceread-s2b-net.e2e.mjs — FIXED TEST "faceread-s2b-1207__net1" (re-lock "faceread-s2b-1207__net2": N3 waits for both files; no check changed) (owner inbox 101 / slot S1, 2026-12-09: "reading after the
 // photo ... same model and byte-identical results"). Locked BEFORE the change. Network order of the face page (no file, model or setting
 // changes; the reading equality stays with faceread-s2b*.e2e.mjs and the unit goldens). Under the S2 network profile (DevTools Fast 3G,
 // tools/perf-measure.mjs PROFILE.net, no CPU throttle), cache disabled:
@@ -74,7 +74,9 @@ export default async function ({ base, launch, check }) {
         assert(!(page.find(/\/vendor\/face-api\.js$/)[0] || {}).t1, "face-api.js already arrived before the photo (the check cannot tell)");
         await page.evaluate(PHOTO);
         const t = Date.now();
-        while (Date.now() - t < 120000 && !page.find(/\.wasm$/).some(r => r.t1)) await sleep(200);
+        // until the engine file and face-api.js have both arrived (re-lock net2: net1 stopped at the engine file alone, so a preloaded
+        // engine file that arrives before face-api.js failed the check below although the order was right)
+        while (Date.now() - t < 120000 && !(page.find(/\.wasm$/).some(r => r.t1) && (page.find(/\/vendor\/face-api\.js$/)[0] || {}).t1)) await sleep(200);
         const w = page.find(/\.wasm$/);
         assert(w.length >= 1, "no .wasm request after the photo");
         const first = Math.min(...w.map(r => r.t0));
