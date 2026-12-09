@@ -124,7 +124,7 @@ export default async function (ctx) {
       const ui = await page.evaluate(() => ({ rev: document.getElementById("review").hidden, score: document.getElementById("revScore").textContent,
         rows: document.querySelectorAll("#resBody tr").length, flags: document.getElementById("revFlags").textContent }));
       assert(!ui.rev && /37\/40/.test(ui.score), "review open, 37/40: " + ui.score);
-      assert(ui.rows === 1 && /1/.test(ui.flags), JSON.stringify(ui));
+      assert(ui.rows === 1 && /2/.test(ui.flags), JSON.stringify(ui)); // q8 two marks + q5 empty (an empty row is a row to check)
     });
 
     await ctx.check("omr: manual correction by tapping the straightened picture and with the question buttons", async () => {

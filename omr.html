@@ -22,13 +22,13 @@
   content="พิมพ์กระดาษคำตอบ A4 สแกนด้วยกล้องมือถือ ตรวจคะแนนตามเฉลย วิเคราะห์ข้อสอบรายข้อ และส่งออก CSV ประมวลผลในเครื่อง ไม่ใช้ AI ไม่ถ่ายใบหน้า ไม่เก็บภาพ">
 <link rel="stylesheet" href="styles.css?v=24">
 <link rel="stylesheet" href="store.css?v=6">
-<link rel="stylesheet" href="omr.css?v=5">
+<link rel="stylesheet" href="omr.css?v=6">
 <script src="lensiq-busy.js?v=4"></script>
 </head>
 <body>
 <header class="nav" id="siteNav"></header>
 <script src="nav.js?v=46"></script>
-<script src="i18n/zh-omr.js?v=6"></script>
+<script src="i18n/zh-omr.js?v=7"></script>
 
 <main class="st om" id="main">
   <p class="om-crumb"><a href="solutions.html" data-i18n="om.back">← โซลูชันตามอุตสาหกรรม</a></p>
@@ -123,7 +123,7 @@
 
     <section class="card" aria-labelledby="revH" id="review" hidden>
       <div class="report-head"><h2 id="revH" data-i18n="om.rev.h">ตรวจทานแผ่นนี้</h2><span class="pill" id="revScore"></span></div>
-      <p class="om-sum" id="revSum" role="status"></p>
+      <p class="om-sum" id="revSum" role="status" tabindex="-1"></p>
       <p class="om-blank" id="revBlank" hidden><span id="revBlankT"></span> <button class="om-ok" id="revBlankOk" type="button" data-i18n="om.rev.blankOk">ยืนยันข้อว่างทั้งหมด</button></p>
       <p class="hint" id="revMeta"></p>
       <div class="om-rev">
@@ -197,7 +197,7 @@
 <script src="lensiq-crashguard.js?v=3"></script>
 <script src="lensiq-camera.js?v=8"></script>
 <script src="lensiq-omr.js?v=3"></script>
-<script src="omr.js?v=7"></script>
+<script src="omr.js?v=8"></script>
 <script src="lensiq-config.js?v=31"></script>
 </body>
 </html>
