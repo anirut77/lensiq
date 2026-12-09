@@ -19,9 +19,10 @@
  *   fortune-read.js; lensiq-merit.js waits with it) runs fn once fortune-ai.js has run on this page, before the page code; a held
  *   press or photo (which may draw a reading at once) is replayed WRAP_MS after the page code, so the files that look for FortuneAI
  *   every 250 ms have wrapped it first. The page code itself runs at once (before the window load event, as on main).
- *   Network order (owner inbox 101, slot S1; the same files, model and settings): face-api.js is requested together with the page
- *   files (it still runs after them: scripts run in the order they are added), so the two downloads overlap; with the test detector
- *   (?fakedet on this machine, LQDetect.isTest's rule) or the tier-1 model it is not requested, as before. When the detector will run
+ *   Network order (owner inbox 101, slot S1; the same files, model and settings): with no action face-api.js follows the page files
+ *   (the camera needs only those: a press on "Open camera" is not slowed); a chosen photo needs both, so it requests face-api.js at
+ *   once and the two downloads overlap (it still runs after the page files: scripts run in the order they are added). With the test
+ *   detector (?fakedet on this machine, LQDetect.isTest's rule) or the tier-1 model it is not requested, as before. When the detector will run
  *   on the TF.js WebAssembly engine (no WebGL, or ?cpu / ?nogl: LQDetect.tfBackend's order), a press on "Open camera" or a chosen photo
  *   preloads the engine file at once (the one TF.js picks: SIMD when the browser validates it, never the threaded build outside
  *   cross-origin isolation); TF.js's own fetch then takes it from the preload. Nothing is fetched for it before a user action.
@@ -127,7 +128,6 @@
     state = "loading"; clearFail(); if (!ran) prep(true);
     var srcs = PAGE.map(lazySrc), jobs = [];
     for (var i = 0; i < srcs.length; i++) jobs.push(load(srcs[i]));
-    if (!noFaceApi()) api.faceApi().catch(function () { /* shown when the page code asks for it (runPage) */ }); // overlaps the page files
     Promise.all(jobs).then(function () { faSettle(); state = "page"; runPage(); }, function (e) {
       console.error(e); state = "failed";
       for (var a = held.splice(0), j = 0; j < a.length; j++) a[j].el.removeAttribute("data-lq-fr-wait");
@@ -149,7 +149,8 @@
   root.FRDeps = api;
   // a press on "Open camera" or a chosen photo: the detector is about to load (any time; added before the hold listeners below, which stop the event)
   d.addEventListener("click", function (e) { var t = /** @type {any} */ (e.target); if (t && t.closest && t.closest("#frStartCam")) warmWasm(); }, true);
-  d.addEventListener("change", function (e) { var t = /** @type {any} */ (e.target); if (t && t.id === "frFile") warmWasm(); }, true);
+  d.addEventListener("change", function (e) { var t = /** @type {any} */ (e.target); if (!t || t.id !== "frFile") return; warmWasm();
+    if (state === "loading" || state === "page") api.faceApi().catch(function () { /* shown when the page code asks for it (runPage) */ }); }, true);
   /** a press on a page button, or a chosen photo, before the page code runs: held, replayed once it has run; a failed load is tried again */
   d.addEventListener("click", function (e) {
     if (ran) return;
