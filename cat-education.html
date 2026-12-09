@@ -25,7 +25,28 @@
   content="ช่วยผู้คุมสอบรู้ว่าควรไปดูที่นั่งไหน ระบบไม่ตัดสินการทุจริต คนตัดสินเสมอ ไม่อ่านอารมณ์">
 <link rel="stylesheet" href="styles.css?v=24">
 <link rel="stylesheet" href="products.css?v=3">
-<link rel="stylesheet" href="solutions.css?v=5">
+<style>
+/* solutions.css — solutions.html ("solutions by sector" catalogue). Builds on products.css (.pd-*) and styles.css tokens. */
+.sl-sectors{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,180px),1fr));gap:8px}
+.sl-sectors a{display:flex;align-items:center;gap:8px;min-height:48px;padding:8px 12px;background:#fff;
+  border:1px solid var(--line);border-radius:12px;color:var(--navy);font-weight:600;font-size:.92rem;min-width:0}
+.sl-sectors a:hover,.sl-sectors a:focus-visible{border-color:var(--gold)}
+.sl-sec{scroll-margin-top:calc(var(--nav-h) + 12px)}
+.sl-sec h2 span[aria-hidden]{margin-right:4px}
+.sl-top{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.sl-ic{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;background:var(--alt);font-size:1.25rem;flex:none}
+.sl-meta{font-size:.84rem!important;color:var(--muted)}
+.sl-meta b{color:var(--navy);margin-right:4px}
+.sl-go{margin-top:auto;display:inline-flex;align-items:center;gap:4px;min-height:44px;color:#4b36d6;font-weight:600;font-size:.92rem;text-decoration:underline;text-underline-offset:2px}
+.sl-no b{color:#a12b20}
+@media print{
+  .sl-sectors,.pd-links,.sl-go{display:none!important}
+  .sl-ic{display:none}
+  .sl-sec{break-inside:auto}
+}
+/* round 16 (item 1): links to the 7 work-category pages above the sector catalogue */
+.sl-cats{margin:0 0 4px}
+</style>
 <link rel="stylesheet" href="cat.css?v=3">
 <script src="lensiq-busy.js?v=4"></script>
 </head>

@@ -215,7 +215,8 @@ export function pageHtml(cat, nav = navEntries()) {
     `<meta name="description" data-i18n-attr="content:cat.${cat.slug}.intro" content="${esc(cat.intro.th)}">`,
     '<link rel="stylesheet" href="styles.css?v=24">',
     '<link rel="stylesheet" href="products.css?v=3">',
-    '<link rel="stylesheet" href="solutions.css?v=5">',
+    // headroom-1208: solutions.css inline and verbatim (one request fewer; tests/unit/headroom-1208.test.js)
+    "<style>\n" + readFileSync(join(repo, "solutions.css"), "utf8") + "</style>",
     '<link rel="stylesheet" href="cat.css?v=3">',
     cat.slug === "fortune" ? '<link rel="stylesheet" href="fortune-theme.css?v=3">' : "",
     '<script src="lensiq-busy.js?v=4"></script>',
