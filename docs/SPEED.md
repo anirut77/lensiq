@@ -400,9 +400,9 @@ How: `gate-notice.html` no longer requests `gate.css` (10 KB, 114 rules for the 
 (the poster, notice and print rules, found by selector against the page) are inline, copied verbatim from `gate.css`, in the same place of
 the head (same method as parking.html / village.html). `gate.css` is unchanged and still the file for the other pages. Locked tests:
 `tests/unit/gate-notice-headroom.test.js` (no gate.css request, every inline rule is a verbatim rule of gate.css, script tags and ?v as on
-main) and `tests/e2e/gate-notice-snapshot.e2e.mjs` (every element keeps its tag, attributes, text and computed style at 390 / 1024 px and in
-both print states; baseline recorded on main 9c85623a; it looks through nav.js's line-break wrappers, skips the breadcrumb bar and size-valued
-properties, which change from load to load on main itself).
+main) and `tests/e2e/gate-notice-snapshot.e2e.mjs` (a runtime A/B in the same browser, relock5: the page as served and the same page with the original
+`<link href=gate.css>` put back render the same text, box and computed style of every element at 390 / 1024 px and in both print states;
+negative control included; the stored-hash baseline of relock2-4 was recorded on one Mac and did not match the Linux CI runner).
 
 gate.html: no spare request is possible without changing a locked test. It loads styles.css, lensiq-busy.js, nav.js, i18n/zh-gate.js,
 lensiq-config.js and lensiq-crashguard.js (all pinned per page by locked tests: every page loads lensiq-busy.js, gate.html loads a
