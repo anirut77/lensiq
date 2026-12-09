@@ -3,3 +3,4 @@
 6cc9a6a27c669cdc402a51e905d1f05ea574f9eb881548050de8e2f21b92b123  NOTE.txt
 17488d6ae3a8dc713f1252cd1666d3bff7870783722622626e3d9f6b03e49e93  tests/e2e/faceread-s2b-net.e2e.mjs  # repo file (same commit as lock 2026-12-09T03:01:24Z; field: ~/LENSIQ-field/evals/faceread-s2b-1207/net1/faceread-s2b-net.e2e.mjs)
 # field only NOTE.txt (lock 2026-12-09T03:01:24Z: no repo file uses it)
+aa8d4c6bbf6e5fc21bc6aee887d6145bb26db73b14d3a2bf6bbe27555954e993  tests/e2e/faceread-s2b-net.e2e.mjs  # repo file (re-locked in evals-locks/faceread-s2b-1207__net2.sha256 at 2026-12-09T03:10:33Z, replaces 17488d6ae3a8dc713f1252cd1666d3bff7870783722622626e3d9f6b03e49e93 of line 4; field: ~/LENSIQ-field/evals/faceread-s2b-1207/net2/faceread-s2b-net.e2e.mjs)
