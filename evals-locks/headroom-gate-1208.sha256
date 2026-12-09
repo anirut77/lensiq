@@ -1,0 +1,7 @@
+# locked 2026-12-09T02:37:34Z (tools/eval-guard.mjs lock, 3 files)
+5470f2b0f0631793fb24ea95bef39cf4062c84b22861ca34c72c260f393c9c16  gate-notice-headroom.test.js
+d018840b5a312d8f59bb36aa57ad67db2c680d34b1d6262ace18d06d7517f629  gate-notice-snapshot.e2e.mjs
+603d9a253cbbbeddc8594df3c2aa935ed606fbcfa212df3ab9d3366c2f7333f2  snapshot.json
+5470f2b0f0631793fb24ea95bef39cf4062c84b22861ca34c72c260f393c9c16  tests/unit/gate-notice-headroom.test.js  # repo file (same commit as lock 2026-12-09T02:37:34Z; field: ~/LENSIQ-field/evals/headroom-gate-1208/gate-notice-headroom.test.js)
+d018840b5a312d8f59bb36aa57ad67db2c680d34b1d6262ace18d06d7517f629  tests/e2e/gate-notice-snapshot.e2e.mjs  # repo file (same commit as lock 2026-12-09T02:37:34Z; field: ~/LENSIQ-field/evals/headroom-gate-1208/gate-notice-snapshot.e2e.mjs)
+603d9a253cbbbeddc8594df3c2aa935ed606fbcfa212df3ab9d3366c2f7333f2  tests/fixtures/gate-notice/snapshot.json  # repo file (same commit as lock 2026-12-09T02:37:34Z; field: ~/LENSIQ-field/evals/headroom-gate-1208/snapshot.json)
