@@ -403,6 +403,15 @@
     $("revBlank").hidden = !nb;
     $("revBlankT").textContent = nb ? T("om.rev.blank", "{n} ข้อว่าง — ตรวจรวมครั้งเดียว", { n: nb }) : "";
     $("revBlankOk").setAttribute("aria-label", T("om.rev.blankAria", "ยืนยันว่า {n} ข้อนี้ว่างจริง", { n: nb }));
+    // the rows the reader is sure of: one tap accepts them all (never a flagged row: those keep one explicit tap each);
+    // the sheet confirm waits until no row is left to check
+    const nSure = s.marks.filter((x, q) => !toCheck(s, q) && !s.manual.includes(q)).length, left = s.marks.filter((x, q) => toCheck(s, q)).length;
+    const sure = /** @type {HTMLButtonElement} */ ($("revSureOk")), done = /** @type {HTMLButtonElement} */ ($("revDone"));
+    sure.textContent = T("om.rev.sure", "ยืนยัน {n} ข้อที่ระบบมั่นใจ", { n: nSure });
+    sure.setAttribute("aria-label", T("om.rev.sureAria", "ยืนยัน {n} ข้อที่ระบบมั่นใจ ข้อที่ให้ครูดูยังต้องดูทีละข้อ", { n: nSure }));
+    sure.disabled = !!s.sureOk || !nSure; sure.hidden = !nSure;
+    done.disabled = left > 0;
+    $("revDoneWhy").textContent = left ? T("om.rev.doneWhy", "ยังมี {m} ข้อให้ครูดูก่อนยืนยันแผ่น", { m: left }) : "";
     $("revSum").textContent = T("om.rev.sum", "ตรวจแล้ว {n} ข้อ · ให้ครูดู {m} ข้อ", { n: s.marks.length, m: s.marks.filter((x, q) => toCheck(s, q)).length });
     const issues = [];
     if (e.idDigits && (!s.sid || s.sid.includes("?"))) issues.push(T("om.iss.sid", "อ่านรหัสนักเรียนไม่ครบ พิมพ์แก้ในช่องรหัส"));
@@ -486,9 +495,16 @@
   $("revSid").addEventListener("input", ev => { const s = curSheet(); if (!s) return; s.sid = /** @type {HTMLInputElement} */ (ev.target).value.replace(/[^\w?-]/g, "").slice(0, 12); save(); renderResults(); });
   $("revSid").addEventListener("change", renderReview);
   $("revName").addEventListener("input", ev => { const s = curSheet(); if (!s) return; s.name = /** @type {HTMLInputElement} */ (ev.target).value.slice(0, 60); save(); renderResults(); });
-  $("revDone").addEventListener("click", () => {
+  $("revSureOk").addEventListener("click", () => {
     const s = curSheet(); if (!s) return;
-    s.confirmed = true; save(); renderResults(); closeReview();
+    s.sureOk = true; save(); renderReview(); renderResults();
+    const next = rowOrder(s).find(q => toCheck(s, q));
+    const el = next != null ? $("revGrid").querySelector(`.om-q[data-q="${next + 1}"] .om-ok`) : $("revDone");
+    if (el) /** @type {HTMLElement} */ (el).focus();
+  });
+  $("revDone").addEventListener("click", () => {
+    const s = curSheet(); if (!s || s.marks.some((x, q) => toCheck(s, q))) return;
+    s.confirmed = true; s.sureOk = true; save(); renderResults(); closeReview();
     msg("resMsg", T("om.rev.confirmed", "ยืนยันแผ่นรหัส {id} แล้ว", { id: s.sid || "—" }));
   });
   $("revDel").addEventListener("click", () => {
