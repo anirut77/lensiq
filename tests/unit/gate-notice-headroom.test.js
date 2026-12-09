@@ -1,0 +1,69 @@
+"use strict";
+// tests/unit/gate-notice-headroom.test.js — S1 headroom for gate-notice.html (slot S4, branch headroom-gate-1208). Written and locked
+// (evals-locks/headroom-gate-1208.sha256) BEFORE the page changes. gate-notice.html was at 308 / 320 KB, 18 / 18 requests (3.8 %, no spare
+// request). The speed-budget numbers stay; the page gets headroom by NOT requesting gate.css: its rules that gate-notice.html can use are
+// inline (the same method parking.html / village.html use, tests/unit/gate-first-paint.test.js). What the page shows is guarded by the
+// locked tests/e2e/gate-notice-snapshot.e2e.mjs (computed style of every element, 390 / 1024 px, print).
+//   H1 no gate.css request on gate-notice.html; one inline <style> in <head> replaces it, at the same place
+//   H2 every rule of the inline style is a rule of gate.css, verbatim (selector and body; inside the same @media for media rules): nothing invented
+//   H3 the inline style is at most 4000 bytes, and keeps the print rules (body.gk-printing ...) and the .gn- rules the page uses
+//   H4 gate.css itself is unchanged (parking.html / village.html carry it whole, inline and verbatim; gate.html a part)
+//   H5 the script tags, their order and their ?v are those of main 9c85623a (no script changed)
+const test = require("node:test");
+const assert = require("node:assert/strict");
+const fs = require("node:fs");
+const path = require("node:path");
+const crypto = require("node:crypto");
+const ROOT = path.join(__dirname, "..", "..");
+const read = f => fs.readFileSync(path.join(ROOT, f), "utf8");
+const html = read("gate-notice.html");
+const css = read("gate.css");
+
+function blocks(s) {
+  const out = []; let i = 0;
+  while (i < s.length) {
+    while (i < s.length && /\s/.test(s[i])) i++;
+    if (i >= s.length) break;
+    const j = s.indexOf("{", i); let d = 1, k = j + 1;
+    while (d) { const c = s[k++]; d += (c === "{") - (c === "}"); }
+    out.push([s.slice(i, j).trim(), s.slice(j + 1, k - 1)]); i = k;
+  }
+  return out;
+}
+const strip = s => s.replace(/\/\*[\s\S]*?\*\//g, "");
+const flat = s => {
+  const m = new Set();
+  for (const [sel, body] of blocks(strip(s))) {
+    if (sel.startsWith("@media")) for (const [a, b] of blocks(body)) m.add(sel + "|" + a + "{" + b + "}");
+    else m.add("|" + sel + "{" + body + "}");
+  }
+  return m;
+};
+const inline = () => { const m = /<style>\n?([\s\S]*?)<\/style>/.exec(html.slice(0, html.indexOf("</head>"))); return m ? m[1] : null; };
+
+test("H1 no gate.css request; an inline style takes its place after styles.css", () => {
+  assert.ok(!/<link[^>]+gate\.css/.test(html), "no gate.css link");
+  assert.ok(!/preload[^>]+gate\.css/.test(html));
+  const st = inline(); assert.ok(st, "inline <style> in <head>");
+  assert.ok(html.indexOf('href="styles.css?v=24"') < html.indexOf("<style>"), "after styles.css");
+  assert.equal((html.match(/<style>/g) || []).length, 1);
+});
+test("H2 every inline rule is a verbatim rule of gate.css", () => {
+  const all = flat(css), mine = flat(inline());
+  assert.ok(mine.size >= 10);
+  for (const r of mine) assert.ok(all.has(r), "not in gate.css: " + r.slice(0, 80));
+});
+test("H3 small, and keeps the print and notice rules", () => {
+  const st = inline();
+  assert.ok(Buffer.byteLength(st) <= 4000, "inline style " + Buffer.byteLength(st) + " bytes");
+  assert.match(st, /body\.gk-printing \*\{visibility:hidden\}/);
+  assert.match(st, /\.gk-print-on/);
+  assert.match(st, /\.gn-/);
+});
+test("H4 gate.css is unchanged", () => {
+  assert.equal(crypto.createHash("sha256").update(css).digest("hex"), "a183a0469f7d5d51ff4b64d0ca6474ef58d5dd7d7d7fa5246eea1bf5274b884f");
+});
+test("H5 script tags and ?v as on main", () => {
+  const tags = [...html.matchAll(/<script src="([^"]+)"><\/script>/g)].map(m => m[1]);
+  assert.deepEqual(tags, ["lensiq-busy.js?v=4", "nav.js?v=46", "i18n/zh-gate.js?v=8", "gate-notice.js?v=2", "lensiq-config.js?v=31"]);
+});
