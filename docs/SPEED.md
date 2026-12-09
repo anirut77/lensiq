@@ -385,3 +385,25 @@ word for word to `docs/STUDIO-CORE-NOTES.md`, `docs/BUSY-NOTES.md`, `docs/I18N-J
 `tests/unit/headroom-1207.test.js`). petread.html: the preloads of the two files nav.js injects moved above the nav.js tag, so they
 are no longer fetched twice (locked guard 1 of `tests/unit/petread-s2-load.test.js`, relock1). Write new notes for those five
 files in their notes file, not in the script.
+
+## S1 headroom for gate-notice.html (branch headroom-gate-1208, 2026-12-09; slot S4)
+
+Budgets in `tests/e2e/speed-budget.e2e.mjs` unchanged. Measured with the S1 harness (`tools/perf-measure.mjs --fast`, cold, cache disabled,
+synthetic, local headless Chrome):
+
+| Page | Before (main 9c85623a) | After | Budget | Headroom after |
+|---|---|---|---|---|
+| gate-notice.html | 308 KB, 18 req | 300 KB, 17 req | 320 KB, 18 req | 6.3 % bytes, 1 spare request |
+| gate.html | 307 KB, 17 req | 307 KB, 17 req (not changed) | 330 KB, 17 req | 7.0 % bytes, no spare request |
+
+How: `gate-notice.html` no longer requests `gate.css` (10 KB, 114 rules for the whole Gate kit); the 29 rules its elements can match
+(the poster, notice and print rules, found by selector against the page) are inline, copied verbatim from `gate.css`, in the same place of
+the head (same method as parking.html / village.html). `gate.css` is unchanged and still the file for the other pages. Locked tests:
+`tests/unit/gate-notice-headroom.test.js` (no gate.css request, every inline rule is a verbatim rule of gate.css, script tags and ?v as on
+main) and `tests/e2e/gate-notice-snapshot.e2e.mjs` (every element keeps its tag, attributes, text and computed style at 390 / 1024 px and in
+both print states; baseline recorded on main 9c85623a; it looks through nav.js's line-break wrappers, skips the breadcrumb bar and size-valued
+properties, which change from load to load on main itself).
+
+gate.html: no spare request is possible without changing a locked test. It loads styles.css, lensiq-busy.js, nav.js, i18n/zh-gate.js,
+lensiq-config.js and lensiq-crashguard.js (all pinned per page by locked tests: every page loads lensiq-busy.js, gate.html loads a
+lensiq-config.js switch (a5-defects) and the crash guard (acceptance sheet E)); its other requests are nav.js's own (i18n files, 7 font files).
