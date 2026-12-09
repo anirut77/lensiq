@@ -19,8 +19,14 @@
  *   fortune-read.js; lensiq-merit.js waits with it) runs fn once fortune-ai.js has run on this page, before the page code; a held
  *   press or photo (which may draw a reading at once) is replayed WRAP_MS after the page code, so the files that look for FortuneAI
  *   every 250 ms have wrapped it first. The page code itself runs at once (before the window load event, as on main).
+ *   Network order (owner inbox 101, slot S1; the same files, model and settings): face-api.js is requested together with the page
+ *   files (it still runs after them: scripts run in the order they are added), so the two downloads overlap; with the test detector
+ *   (?fakedet on this machine, LQDetect.isTest's rule) or the tier-1 model it is not requested, as before. When the detector will run
+ *   on the TF.js WebAssembly engine (no WebGL, or ?cpu / ?nogl: LQDetect.tfBackend's order), a press on "Open camera" or a chosen photo
+ *   preloads the engine file at once (the one TF.js picks: SIMD when the browser validates it, never the threaded build outside
+ *   cross-origin isolation); TF.js's own fetch then takes it from the preload. Nothing is fetched for it before a user action.
  * Tests: tests/unit/faceread-s2b-load.test.js, tests/unit/faceread-s2b-equal.test.js, tests/e2e/faceread-s2b.e2e.mjs,
- *   tests/e2e/faceread-s2b-lang.e2e.mjs, tests/e2e/faceread-s2b-merit.e2e.mjs. */
+ *   tests/e2e/faceread-s2b-lang.e2e.mjs, tests/e2e/faceread-s2b-merit.e2e.mjs, tests/e2e/faceread-s2b-net.e2e.mjs. */
 (function (root) {
   "use strict";
   var d = root && root.document;
@@ -70,7 +76,25 @@
     });
     return loads[src];
   }
-  var noFaceApi = function () { return root.LENSIQ_FACEREAD_TIER1 === true || !!(root.LQDetect && root.LQDetect.isTest && root.LQDetect.isTest()); };
+  var q = function () { try { return new URLSearchParams(root.location.search); } catch (e) { return new URLSearchParams(""); } };
+  // LQDetect.isTest()'s rule, usable before lensiq-detect.js has arrived
+  var testDet = function () { return /^(localhost|127\.0\.0\.1)$/.test(root.location.hostname) && q().has("fakedet"); };
+  var noFaceApi = function () { return root.LENSIQ_FACEREAD_TIER1 === true || testDet(); };
+  /** the TF.js WebAssembly engine file, preloaded once at the first press / photo when the detector will use that engine */
+  var wasmDone = false;
+  function warmWasm() {
+    if (wasmDone || noFaceApi()) return;
+    wasmDone = true;
+    var gl = false;
+    try { var c = d.createElement("canvas"); gl = !!(c.getContext("webgl2") || c.getContext("webgl")); } catch (e) { gl = false; }
+    if (gl && !q().has("cpu") && !q().has("nogl")) return; // WebGL first: the engine file is not used
+    if (root.crossOriginIsolated) return; // the threaded build may be picked there: leave the choice to TF.js
+    var simd = false;
+    try { simd = WebAssembly.validate(new Uint8Array([0, 97, 115, 109, 1, 0, 0, 0, 1, 5, 1, 96, 0, 1, 123, 3, 2, 1, 0, 10, 10, 1, 8, 0, 65, 0, 253, 15, 253, 98, 11])); } catch (e) { simd = false; }
+    var l = d.createElement("link"); l.rel = "preload"; l.as = "fetch"; l.crossOrigin = "anonymous";
+    l.href = "vendor/" + (simd ? "tfjs-backend-wasm-simd.wasm" : "tfjs-backend-wasm.wasm");
+    (d.head || d.documentElement).appendChild(l);
+  }
   /** the button's preparing label (TH / EN / ZH through its data-i18n key, so a language switch keeps it) */
   function prep(on) {
     if (on === btn.hasAttribute("data-lq-prep")) return;
@@ -103,6 +127,7 @@
     state = "loading"; clearFail(); if (!ran) prep(true);
     var srcs = PAGE.map(lazySrc), jobs = [];
     for (var i = 0; i < srcs.length; i++) jobs.push(load(srcs[i]));
+    if (!noFaceApi()) api.faceApi().catch(function () { /* shown when the page code asks for it (runPage) */ }); // overlaps the page files
     Promise.all(jobs).then(function () { faSettle(); state = "page"; runPage(); }, function (e) {
       console.error(e); state = "failed";
       for (var a = held.splice(0), j = 0; j < a.length; j++) a[j].el.removeAttribute("data-lq-fr-wait");
@@ -122,6 +147,9 @@
     get state() { return state; }
   };
   root.FRDeps = api;
+  // a press on "Open camera" or a chosen photo: the detector is about to load (any time; added before the hold listeners below, which stop the event)
+  d.addEventListener("click", function (e) { var t = /** @type {any} */ (e.target); if (t && t.closest && t.closest("#frStartCam")) warmWasm(); }, true);
+  d.addEventListener("change", function (e) { var t = /** @type {any} */ (e.target); if (t && t.id === "frFile") warmWasm(); }, true);
   /** a press on a page button, or a chosen photo, before the page code runs: held, replayed once it has run; a failed load is tried again */
   d.addEventListener("click", function (e) {
     if (ran) return;
