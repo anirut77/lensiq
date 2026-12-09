@@ -1,0 +1,11 @@
+# locked 2026-12-09T03:09:24Z (tools/eval-guard.mjs lock, 5 files)
+81a15e48cd68858224c1b4823e8e6e383c03ab134804805179a875c52d2363ef  headroom-1208-kit.mjs
+a4d42ea5565dba8c64d1aa92c2238c2b5b53dade406b85b877e92387991ab8eb  headroom-1208-a.e2e.mjs
+d5e75cee382c93c6fbf4fa8e12e028a224d66550049f8688932d31c8891d98fb  headroom-1208.lib.js
+b76d48b5634f6aeca069fc14262787fe567a428fc1edc20ef76a51e052822c98  headroom-1208-a.test.js
+53c32518275bfbb5c4ed8147e72931891de97f26293b179fb1ac560552e2d36b  NOTE.txt
+81a15e48cd68858224c1b4823e8e6e383c03ab134804805179a875c52d2363ef  tests/e2e/headroom-1208-kit.mjs  # repo file (same commit as lock 2026-12-09T03:09:24Z; field: ~/LENSIQ-field/evals/headroom-1208/headroom-1208-kit.mjs)
+a4d42ea5565dba8c64d1aa92c2238c2b5b53dade406b85b877e92387991ab8eb  tests/e2e/headroom-1208-a.e2e.mjs  # repo file (same commit as lock 2026-12-09T03:09:24Z; field: ~/LENSIQ-field/evals/headroom-1208/headroom-1208-a.e2e.mjs)
+d5e75cee382c93c6fbf4fa8e12e028a224d66550049f8688932d31c8891d98fb  tests/unit/headroom-1208.lib.js  # repo file (same commit as lock 2026-12-09T03:09:24Z; field: ~/LENSIQ-field/evals/headroom-1208/headroom-1208.lib.js)
+b76d48b5634f6aeca069fc14262787fe567a428fc1edc20ef76a51e052822c98  tests/unit/headroom-1208-a.test.js  # repo file (same commit as lock 2026-12-09T03:09:24Z; field: ~/LENSIQ-field/evals/headroom-1208/headroom-1208-a.test.js)
+# field only NOTE.txt (lock 2026-12-09T03:09:24Z: no repo file uses it)

@@ -220,6 +220,8 @@
   "gate-parking.e2e.mjs": 24,
   "gate-village.e2e.mjs": 18,
   "gate.e2e.mjs": 36,
+  "headroom-1208-a.e2e.mjs": 90,
+  "headroom-1208-b.e2e.mjs": 260,
   "helpline-call.e2e.mjs": 63,
   "hub.e2e.mjs": 6,
   "i18n-camera.e2e.mjs": 48,
