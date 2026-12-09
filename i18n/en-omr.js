@@ -135,6 +135,7 @@
   "om.rev.sure": "Confirm the {n} questions the scanner is sure of",
   "om.rev.sureAria": "Confirm the {n} questions the scanner is sure of; the questions to check still need one tap each",
   "om.rev.doneWhy": "{m} questions still to look at before confirming the sheet",
+  "om.rev.doneWhySid": "Type the full student number before confirming the sheet",
   "om.rev.blank": "{n} empty questions — check them all at once",
   "om.rev.blankOk": "Confirm all empty",
   "om.rev.blankAria": "Confirm that these {n} questions are really empty",
