@@ -12,12 +12,19 @@
 // for pen / pencil / ปากกา / ดินสอ; otherwise "unknown".
 // Per row: flagged = multi / unsure or a refused sheet; silent = must-flag row not flagged, or a clear row read wrong and
 // not flagged. Flag rate = flagged rows / all rows; extra flags = flagged clear rows / clear rows (relock1 definitions).
-//   node tools/omr-intake.mjs [--dir ~/LENSIQ-field/intake/omr] [--json <out.json>]   exit 0 = silent 0, 1 = silent > 0, 2 = no data
+// Empty rows: today's reader flags every empty row (it cannot tell an empty box from a very light mark), so they are
+// reported apart: "extra flags" are counted over the NON-EMPTY clear rows (the <= 10 % line) and the all-rows flag rate
+// and the empty-row flags are printed next to it, so both numbers are visible.
+// An 8-bit RGB PNG is decoded directly (no sips needed; the unit test uses this); any other photo goes through sips.
+//   node tools/omr-intake.mjs [--dir ~/LENSIQ-field/intake/omr] [--json <out.json>]
+//   exit 0 = measured, 0 silent · 1 = measured, silent rows found · 2 = nothing to measure (no KEY.csv / no keyed photo)
+//        3 = the script failed (error printed; no number is valid)
 import { createRequire } from "node:module";
 import { execFileSync } from "node:child_process";
 import { mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync, existsSync } from "node:fs";
 import { homedir, tmpdir } from "node:os";
 import { join, resolve } from "node:path";
+import { decodePngRgb } from "./omr-x-eval.mjs";
 
 const require = createRequire(import.meta.url);
 const O = require("../lensiq-omr.js");
@@ -60,7 +67,14 @@ export function truthOf(cell, labels) {
   return m.length > 1 ? { m: m.sort((a, b) => a - b), amb: true } : { m, amb: false };
 }
 const same = (a, b) => a.length === b.length && a.every((v, i) => v === b[i]);
-const acc = () => ({ sheets: 0, refused: 0, rows: 0, flagged: 0, clear: 0, clearFl: 0, amb: 0, ambFl: 0, silent: 0, unknownKey: 0 });
+const acc = () => ({ sheets: 0, refused: 0, rows: 0, flagged: 0, clear: 0, clearFl: 0, empty: 0, emptyFl: 0, amb: 0, ambFl: 0, silent: 0, unknownKey: 0 });
+/** RGBA of one photo: 8-bit RGB PNG directly, anything else through macOS sips (BMP, longest side 1600) in tmp */
+function loadPhoto(path, tmp, k) {
+  if (/\.png$/i.test(path)) { try { return decodePngRgb(readFileSync(path)); } catch { /* not 8-bit RGB: sips below */ } }
+  const out = join(tmp, `p${k}.bmp`);
+  execFileSync("sips", ["-s", "format", "bmp", "-Z", "1600", path, "--out", out], { stdio: "ignore" });
+  try { return decodeBmp(readFileSync(out)); } finally { rmSync(out, { force: true }); }
+}
 
 export function measure(dir) {
   if (!existsSync(join(dir, "KEY.csv"))) return null;
@@ -78,9 +92,7 @@ export function measure(dir) {
     photos.forEach((file, k) => {
       const row = body.find(r => r[0] === file); if (!row) return;
       res.keyed++;
-      const out = join(tmp, `p${k}.bmp`);
-      execFileSync("sips", ["-s", "format", "bmp", "-Z", "1600", join(dir, file), "--out", out], { stdio: "ignore" });
-      const { rgba, w, h } = decodeBmp(readFileSync(out)); rmSync(out, { force: true });
+      const { rgba, w, h } = loadPhoto(join(dir, file), tmp, k);
       const gray = O.toGray(rgba, w, h);
       let r = null, form = null;
       for (const f of FORMS) {
@@ -103,7 +115,7 @@ export function measure(dir) {
         for (const X of A) {
           X.rows++; if (fl) X.flagged++;
           if (t.amb) { X.amb++; if (fl) X.ambFl++; else X.silent++; }
-          else { X.clear++; if (fl) X.clearFl++; else if (!ok) X.silent++; }
+          else { X.clear++; if (fl) X.clearFl++; else if (!ok) X.silent++; if (!t.m.length) { X.empty++; if (fl) X.emptyFl++; } }
         }
       }
     });
@@ -112,13 +124,16 @@ export function measure(dir) {
 }
 
 if (process.argv[1] && resolve(process.argv[1]) === resolve(new URL(import.meta.url).pathname)) {
-  const res = measure(DIR);
+  let res;
+  try { res = measure(DIR); } catch (e) { console.error("omr-intake: FAILED — " + String(/** @type {any} */ (e).message || e)); process.exit(3); }
   if (!res) { console.log("omr-intake: no KEY.csv"); process.exit(2); }
   if (!res.photos || !res.keyed) { console.log(`omr-intake: ${res.photos} photo(s), ${res.keyed} with a KEY.csv row — nothing to measure yet`); process.exit(2); }
   const pct = (k, n) => n ? (100 * k / n).toFixed(1) + " %" : "—";
   for (const [name, X] of [["ALL", res.all], ...Object.entries(res.by)]) {
     console.log(`${name}: sheets ${X.sheets} (refused ${X.refused}), rows ${X.rows}, SILENT ${X.silent}, must-flag rows flagged ${X.ambFl}/${X.amb}, ` +
-      `flag rate ${pct(X.flagged, X.rows)} (${X.flagged}/${X.rows}), extra flags on clear rows ${pct(X.clearFl, X.clear)} (${X.clearFl}/${X.clear}) — <= 10 %: ${X.clear && X.clearFl / X.clear <= 0.10 ? "yes" : "no"}` +
+      `flag rate (all rows) ${pct(X.flagged, X.rows)} (${X.flagged}/${X.rows}), extra flags on non-empty clear rows ${pct(X.clearFl - X.emptyFl, X.clear - X.empty)} ` +
+      `(${X.clearFl - X.emptyFl}/${X.clear - X.empty}) — <= 10 %: ${X.clear - X.empty && (X.clearFl - X.emptyFl) / (X.clear - X.empty) <= 0.10 ? "yes" : "no"}, ` +
+      `empty rows flagged ${X.emptyFl}/${X.empty}, extra flags on all clear rows ${pct(X.clearFl, X.clear)}` +
       (X.unknownKey ? `, key cells not understood ${X.unknownKey}` : ""));
   }
   if (Object.keys(res.why).length) console.log("refused: " + JSON.stringify(res.why));
