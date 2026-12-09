@@ -22,13 +22,13 @@
   content="พิมพ์กระดาษคำตอบ A4 สแกนด้วยกล้องมือถือ ตรวจคะแนนตามเฉลย วิเคราะห์ข้อสอบรายข้อ และส่งออก CSV ประมวลผลในเครื่อง ไม่ใช้ AI ไม่ถ่ายใบหน้า ไม่เก็บภาพ">
 <link rel="stylesheet" href="styles.css?v=24">
 <link rel="stylesheet" href="store.css?v=6">
-<link rel="stylesheet" href="omr.css?v=4">
+<link rel="stylesheet" href="omr.css?v=5">
 <script src="lensiq-busy.js?v=4"></script>
 </head>
 <body>
 <header class="nav" id="siteNav"></header>
 <script src="nav.js?v=46"></script>
-<script src="i18n/zh-omr.js?v=5"></script>
+<script src="i18n/zh-omr.js?v=6"></script>
 
 <main class="st om" id="main">
   <p class="om-crumb"><a href="solutions.html" data-i18n="om.back">← โซลูชันตามอุตสาหกรรม</a></p>
@@ -137,9 +137,11 @@
           <p class="hint" id="revFlags" role="status"></p>
           <label class="chk"><input id="revAll" type="checkbox"><span data-i18n="om.rev.all">แสดงทุกข้อ (ปกติแสดงเฉพาะข้อที่ควรตรวจ)</span></label>
           <div class="om-qgrid" id="revGrid"></div>
-          <div class="row-actions">
+          <div class="row-actions om-actbar">
+            <button class="btn ghost om-sure" id="revSureOk" type="button"></button>
             <button class="btn primary" id="revDone" type="button" data-i18n="om.rev.done">ยืนยันแผ่นนี้</button>
             <button class="btn ghost danger" id="revDel" type="button" data-i18n="om.rev.del">ลบแผ่นนี้</button>
+            <p class="hint om-why" id="revDoneWhy" role="status"></p>
           </div>
         </div>
       </div>
@@ -195,7 +197,7 @@
 <script src="lensiq-crashguard.js?v=3"></script>
 <script src="lensiq-camera.js?v=8"></script>
 <script src="lensiq-omr.js?v=3"></script>
-<script src="omr.js?v=6"></script>
+<script src="omr.js?v=7"></script>
 <script src="lensiq-config.js?v=31"></script>
 </body>
 </html>
