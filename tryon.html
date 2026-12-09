@@ -24,7 +24,35 @@
 <meta name="description" content="ลองแว่น หมวก ต่างหู และเสื้อผ้าจากแคตตาล็อกร้านค้าบนภาพกล้องหรือรูปของคุณ ประมวลผลบนเครื่องนี้ ไม่ส่งและไม่เก็บภาพ
   เป็นภาพตัวอย่างตำแหน่งและสี ไม่ใช่การลองสวมที่สมจริง">
 <link rel="stylesheet" href="styles.css?v=24">
-<link rel="stylesheet" href="tryon.css?v=2">
+<style>
+/* tryon.css — Try-On MVP customer page (tryon.html). Phone first: one column from 360 px. */
+.to-page { max-width: 980px; margin: 0 auto; padding: 16px; }
+.to-page .card { margin: 16px 0; }
+.to-list { margin: 8px 0 12px; padding-left: 20px; line-height: 1.6; }
+.to-check { display: flex; gap: 8px; align-items: center; margin: 8px 0 12px; }
+.to-consent.done { opacity: .75; }
+.to-stage { position: relative; width: 100%; background: #0e1430; border-radius: 12px; overflow: hidden; aspect-ratio: 4 / 3; }
+.to-stage video { position: absolute; width: 1px; height: 1px; opacity: 0; pointer-events: none; }
+.to-stage canvas { display: block; width: 100%; height: 100%; object-fit: contain; }
+.to-mark { position: absolute; left: 0; right: 0; bottom: 0; padding: 6px 10px; background: rgba(0, 0, 0, .55); color: #fff;
+  font-size: 13px; font-weight: 600; text-align: center; }
+.to-status { margin: 8px 0; min-height: 1.4em; }
+.to-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.to-items { display: flex; flex-wrap: wrap; gap: 8px; }
+.to-item { padding: 8px 12px; border-radius: 999px; border: 1px solid var(--line, #cbd5e1); background: var(--card, #fff); color: inherit; cursor: pointer; }
+.to-item[aria-pressed="true"] { background: #674ff2; border-color: #674ff2; color: #fff; }
+.to-src { color: var(--muted, #64748b); font-size: 14px; }
+#toStageH { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+/* camera or photo (2026-11-18): the photo input is visually hidden; its label is the button */
+.to-src-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.to-file { position: absolute; width: 1px; height: 1px; opacity: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.to-photo-btn { cursor: pointer; }
+.to-photo-btn.is-disabled { opacity: .5; cursor: not-allowed; pointer-events: none; }
+.to-src-row :focus-visible, .to-file:focus-visible + * { outline: 2px solid #674ff2; outline-offset: 2px; }
+.to-note { margin: 8px 0 0; padding: 8px 10px; border-radius: 8px; background: #fff7ed; color: #7c2d12; font-size: 14px; line-height: 1.5;
+  border: 1px solid #fed7aa; overflow-wrap: anywhere; }
+.to-item { max-width: 100%; white-space: normal; }
+</style>
 <script src="lensiq-busy.js?v=4"></script>
 </head>
 <body>
