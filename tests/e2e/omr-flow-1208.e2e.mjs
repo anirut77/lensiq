@@ -12,6 +12,7 @@
 //   4 one thumb: at 360 px width every button of the review (choices, confirm buttons, revSureOk, revDone, revBlankOk)
 //     is >= 44 x 44 px, and #revSureOk / #revDone stay in view (sticky action bar) while the row list scrolls
 //   5 nothing leaves the device; no console error
+// relock6 (owner inbox 101, Fable interim review of omr-flow-1208 @ 81778a4c): focus goes to the row to check, never onto a confirm button the teacher has not chosen; held / repeated Enter or Space (autoRepeat x10) and a fast double Enter confirm at most the one chosen row and never the sheet.
 import { assert, privacyScan } from "./cdp.mjs";
 import { noErrors } from "./zones-lib.mjs";
 
@@ -48,7 +49,7 @@ window.__rev = () => ({
     label: r.getAttribute("aria-label") || "", ok: r.querySelector("button.om-ok") ? r.querySelector("button.om-ok").getAttribute("aria-label") : null,
     pressed: [...r.querySelectorAll("button.om-ch")].map(b => b.getAttribute("aria-pressed")) })),
   focus: document.activeElement ? (document.activeElement.closest(".om-q") || {}).dataset?.q + ":" +
-    (document.activeElement.classList.contains("om-ok") ? "om-ok" : document.activeElement.className) : null,
+    (document.activeElement.classList.contains("om-ok") ? "om-ok" : document.activeElement.classList.contains("om-q") ? "row" : document.activeElement.className) : null,
 });
 `;
 const SURE = { th: n => `ยืนยัน ${n} ข้อที่ระบบมั่นใจ`, en: n => `Confirm the ${n} questions the scanner is sure of`, zh: n => `确认系统有把握的 ${n} 题` };
@@ -84,7 +85,7 @@ export default async function (ctx) {
       assert(a.s.sureOk === true && !a.s.manual.length && !a.s.confirmed, "sure rows accepted, no flagged row confirmed: " + JSON.stringify([a.s.sureOk, a.s.manual, a.s.confirmed]));
       assert(a.rev.sum === "ตรวจแล้ว 20 ข้อ · ให้ครูดู 4 ข้อ" && a.done, "still 4 to check, sheet confirm still disabled: " + a.rev.sum);
       assert(a.rev.rows.slice(0, 4).map(x => x.q).join() === "3,5,8,11" && a.rev.rows.slice(0, 4).every(x => x.flag), "flagged rows first: " + JSON.stringify(a.rev.rows.slice(0, 4)));
-      assert(a.rev.focus === "3:om-ok", "focus on the first row to check: " + a.rev.focus);
+      assert(a.rev.focus === "3:row", "focus on the first row to check (the row, not its confirm button): " + a.rev.focus);
     });
 
     await ctx.check("omr flow: the sure-rows button in EN and ZH", async () => {
@@ -95,13 +96,41 @@ export default async function (ctx) {
       }
     });
 
-    await ctx.check("omr flow: keyboard only — Enter settles each row, focus moves on, then Enter confirms the sheet", async () => {
+    await ctx.check("omr flow: a held or doubled Enter never confirms a row or the sheet the teacher did not choose", async () => {
+      const st0 = () => page.evaluate(() => { const s = window.__LQOMRP.state.exams.find(e => e.kind === "box").sheets[0]; return { manual: s.manual.slice().sort((a, b) => a - b).join(), confirmed: !!s.confirmed, sum: window.__rev().sum, focus: window.__rev().focus }; });
+      const key = async (k, code, vk, repeat) => page.send("Input.dispatchKeyEvent", { type: "keyDown", key: k, code, windowsVirtualKeyCode: vk, autoRepeat: !!repeat, ...(k === "Enter" ? { text: "\r" } : {}) });
+      const up = (k, code, vk) => page.send("Input.dispatchKeyEvent", { type: "keyUp", key: k, code, windowsVirtualKeyCode: vk });
+      // held Enter on the (already used) sure-rows button: 1 press + 10 auto-repeats
+      await page.evaluate(() => { const b = document.getElementById("revSureOk"); b.disabled = false; b.focus(); });
+      await key("Enter", "Enter", 13, false); for (let i = 0; i < 10; i++) await key("Enter", "Enter", 13, true); await up("Enter", "Enter", 13);
+      let st = await st0();
+      assert(st.manual === "" && !st.confirmed && st.sum === "ตรวจแล้ว 20 ข้อ · ให้ครูดู 4 ข้อ", "held Enter after the sure-rows button: no flagged row, no sheet: " + JSON.stringify(st));
+      // held Space on a chosen row confirm: that one row only
       await page.evaluate(() => /** @type {HTMLElement} */ (document.querySelector('#revGrid .om-q[data-q="3"] button.om-ok')).focus());
-      const seen = [];
-      for (let i = 0; i < 4; i++) { await enter(page); seen.push(await page.evaluate(() => window.__rev().focus)); }
-      assert(seen.slice(0, 3).join() === "5:om-ok,8:om-ok,11:om-ok", "focus moves to the next row to check: " + seen.join());
-      const st = await page.evaluate(() => ({ id: document.activeElement && document.activeElement.id, dis: document.getElementById("revDone").disabled, sum: window.__rev().sum }));
-      assert(st.id === "revDone" && !st.dis && st.sum === "ตรวจแล้ว 20 ข้อ · ให้ครูดู 0 ข้อ", "after the last row: focus on the enabled sheet confirm: " + JSON.stringify(st));
+      await key(" ", "Space", 32, false); for (let i = 0; i < 10; i++) await key(" ", "Space", 32, true); await up(" ", "Space", 32);
+      st = await st0();
+      assert(st.manual === "2" && !st.confirmed && st.focus === "5:row", "held Space: only the chosen row 3; focus on row 5: " + JSON.stringify(st));
+      // held Enter on a chosen row confirm: that one row only
+      await page.evaluate(() => /** @type {HTMLElement} */ (document.querySelector('#revGrid .om-q[data-q="5"] button.om-ok')).focus());
+      await key("Enter", "Enter", 13, false); for (let i = 0; i < 10; i++) await key("Enter", "Enter", 13, true); await up("Enter", "Enter", 13);
+      st = await st0();
+      assert(st.manual === "2,4" && !st.confirmed && st.focus === "8:row", "held Enter: only the chosen row 5; focus on row 8: " + JSON.stringify(st));
+      // fast double activation: two separate Enter presses on a chosen confirm
+      await page.evaluate(() => /** @type {HTMLElement} */ (document.querySelector('#revGrid .om-q[data-q="8"] button.om-ok')).focus());
+      await enter(page); await enter(page);
+      st = await st0();
+      assert(st.manual === "2,4,7" && !st.confirmed, "double Enter: only the chosen row 8: " + JSON.stringify(st));
+    });
+
+    await ctx.check("omr flow: keyboard only — Enter on a chosen confirm settles that row; the sheet confirm needs its own press", async () => {
+      await page.evaluate(() => /** @type {HTMLElement} */ (document.querySelector('#revGrid .om-q[data-q="11"] button.om-ok')).focus());
+      await enter(page);
+      const st = await page.evaluate(() => ({ id: document.activeElement && document.activeElement.id, dis: document.getElementById("revDone").disabled, sum: window.__rev().sum,
+        open: !document.getElementById("review").hidden }));
+      assert(st.id !== "revDone" && !st.dis && st.open && st.sum === "ตรวจแล้ว 20 ข้อ · ให้ครูดู 0 ข้อ", "after the last row: sheet confirm enabled but NOT focused: " + JSON.stringify(st));
+      await enter(page);
+      assert(await page.evaluate(() => !document.getElementById("review").hidden), "a further Enter does not close the sheet");
+      await page.evaluate(() => /** @type {HTMLElement} */ (document.getElementById("revDone")).focus());
       await enter(page);
       const end = await page.evaluate(() => ({ hidden: document.getElementById("review").hidden, s: window.__LQOMRP.state.exams.find(e => e.kind === "box").sheets[0] }));
       assert(end.hidden && end.s.confirmed && [2, 4, 7, 10].every(q => end.s.manual.includes(q)), "sheet confirmed by Enter, every flagged row by its own tap: " + JSON.stringify([end.hidden, end.s.confirmed, end.s.manual]));

@@ -14,6 +14,7 @@
 //     (M - 1). The rows stay where they were while the teacher works (no jump).
 //   4 no photo leaves the device: every request during the scan and the review is same-origin GET (page files), no
 //     fetch / XMLHttpRequest / sendBeacon / WebSocket call is made, no image in localStorage; no console error.
+// relock6 (owner inbox 101, Fable interim review of omr-flow-1208 @ 81778a4c): after a confirm, focus goes to the next row to check itself, never onto its confirm button (a held Enter must not confirm it).
 import { assert, privacyScan } from "./cdp.mjs";
 import { noErrors } from "./zones-lib.mjs";
 
@@ -50,7 +51,7 @@ window.__rev = () => ({
     label: r.getAttribute("aria-label") || "", ok: r.querySelector("button.om-ok") ? r.querySelector("button.om-ok").getAttribute("aria-label") : null,
     pressed: [...r.querySelectorAll("button.om-ch")].map(b => b.getAttribute("aria-pressed")) })),
   focus: document.activeElement ? (document.activeElement.closest(".om-q") || {}).dataset?.q + ":" +
-    (document.activeElement.classList.contains("om-ok") ? "om-ok" : document.activeElement.className) : null,
+    (document.activeElement.classList.contains("om-ok") ? "om-ok" : document.activeElement.classList.contains("om-q") ? "row" : document.activeElement.className) : null,
 });
 `;
 const SUM = {
@@ -117,7 +118,7 @@ export default async function (ctx) {
       const b = await page.evaluate(() => ({ rev: window.__rev(), s: window.__LQOMRP.state.exams.find(e => e.kind === "box").sheets[0] }));
       assert(b.rev.rows[0].q === "3" && !b.rev.rows[0].flag, "row 3 confirmed, still in place, no longer highlighted: " + JSON.stringify(b.rev.rows[0]));
       assert(b.s.manual.includes(2) && b.s.marks[2].join() === "0,2", "confirm keeps the marks read and records the teacher's look: " + JSON.stringify([b.s.manual, b.s.marks[2]]));
-      assert(b.rev.focus === "11:om-ok", "focus moves to the next flagged row's confirm button: " + b.rev.focus);
+      assert(b.rev.focus === "11:row", "focus moves to the next flagged ROW, not onto a confirm button the teacher has not chosen: " + b.rev.focus);
       // one tap changes row 11 to choice index 1 (its only answer)
       await page.evaluate(() => /** @type {HTMLElement} */ (document.querySelectorAll('#revGrid .om-q[data-q="11"] button.om-ch')[1]).click());
       const c = await page.evaluate(() => ({ rev: window.__rev(), s: window.__LQOMRP.state.exams.find(e => e.kind === "box").sheets[0] }));
