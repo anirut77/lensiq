@@ -14,6 +14,7 @@
 //     still flagged, the line is hidden; the empty rows are still listed in place; focus goes to the next row to check
 //   4 an empty row can still be changed afterwards: one tap on a choice of row 8 makes it that answer
 //   5 no request other than same-origin GET, no network call, no image stored, no console error
+// relock6 (owner inbox 101, Fable interim review of omr-flow-1208 @ 81778a4c): after the one-tap blank line, focus goes to the next row to check itself, not onto its confirm button.
 import { assert, privacyScan } from "./cdp.mjs";
 import { noErrors } from "./zones-lib.mjs";
 
@@ -50,7 +51,7 @@ window.__rev = () => ({
     label: r.getAttribute("aria-label") || "", ok: r.querySelector("button.om-ok") ? r.querySelector("button.om-ok").getAttribute("aria-label") : null,
     pressed: [...r.querySelectorAll("button.om-ch")].map(b => b.getAttribute("aria-pressed")) })),
   focus: document.activeElement ? (document.activeElement.closest(".om-q") || {}).dataset?.q + ":" +
-    (document.activeElement.classList.contains("om-ok") ? "om-ok" : document.activeElement.className) : null,
+    (document.activeElement.classList.contains("om-ok") ? "om-ok" : document.activeElement.classList.contains("om-q") ? "row" : document.activeElement.className) : null,
 });
 window.__blank = () => { const b = document.getElementById("revBlank"), k = document.getElementById("revBlankOk");
   return { shown: !!b && !b.hidden && !b.closest("[hidden]"), text: b ? b.textContent.replace(/\\s+/g, " ").trim() : null,
@@ -112,7 +113,7 @@ export default async function (ctx) {
       assert(r.rev.rows.map(x => x.q).join() === before, "rows stay in place: " + r.rev.rows.map(x => x.q).join());
       const fl = r.rev.rows.filter(x => x.flag).map(x => x.q).join();
       assert(fl === "3,11", "still highlighted: only rows 3 and 11: " + fl);
-      assert(r.rev.focus === "3:om-ok", "focus goes to the next row to check: " + r.rev.focus);
+      assert(r.rev.focus === "3:row", "focus goes to the next row to check (the row, not its confirm button): " + r.rev.focus);
       await page.evaluate(() => /** @type {HTMLElement} */ (document.querySelectorAll('#revGrid .om-q[data-q="8"] button.om-ch')[2]).click());
       const c = await page.evaluate(() => window.__LQOMRP.state.exams.find(e => e.kind === "box").sheets[0].marks[7]);
       assert(c.join() === "2", "row 8 can still be changed on its own: " + JSON.stringify(c));

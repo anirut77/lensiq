@@ -71,3 +71,14 @@ fe95807ba26b20e8b772ae488f6dd92fec007dffc80fd097f0e8acb6bbf9871b  tests/e2e/omr-
 835e700607bbe43916505872ee70b19d75258811d18eaedb13392da9ec4c9b1d  relock5/omr-flow-1208.e2e.mjs
 835e700607bbe43916505872ee70b19d75258811d18eaedb13392da9ec4c9b1d  tests/e2e/omr-flow-1208.e2e.mjs  # repo file (same commit as lock 2026-12-09T02:46:58Z; field: ~/LENSIQ-field/evals/omr-x/relock5/omr-flow-1208.e2e.mjs)
 # field only relock5/NOTE.md (lock 2026-12-09T02:46:58Z: no repo file uses it)
+# locked 2026-12-09T04:43:35Z (tools/eval-guard.mjs lock, 5 files)
+93cdeebf7d3ec9266eeb10c4ed9ce792589ae1f248615e40217b8bcad60e056a  relock6/NOTE-fable-review.md
+d913b2bd2a67b52509fe97f82437901ae32b4d297537b2114b6183cf4c2a3e2c  relock6/omr-flag-1208.e2e.mjs
+32f8a479020fb248e27c5d8afc7efe5e3a918ecfdfe0d6972fd46903c4b38a57  relock6/omr-blank-group-1208.e2e.mjs
+b969879b28c6572bec9dbc53167e6b8584472831e66d9a3589900f8ae5ea9542  relock6/omr-flow-1208.e2e.mjs
+2261f888ab2b19a99bc2baab56aa2e3e6e51d1b64d6ccea3e51f575e86aea4e0  relock6/omr-honest-1208.e2e.mjs
+d913b2bd2a67b52509fe97f82437901ae32b4d297537b2114b6183cf4c2a3e2c  tests/e2e/omr-flag-1208.e2e.mjs  # repo file (same commit as lock 2026-12-09T04:43:35Z; field: ~/LENSIQ-field/evals/omr-x/relock6/omr-flag-1208.e2e.mjs)
+32f8a479020fb248e27c5d8afc7efe5e3a918ecfdfe0d6972fd46903c4b38a57  tests/e2e/omr-blank-group-1208.e2e.mjs  # repo file (same commit as lock 2026-12-09T04:43:35Z; field: ~/LENSIQ-field/evals/omr-x/relock6/omr-blank-group-1208.e2e.mjs)
+b969879b28c6572bec9dbc53167e6b8584472831e66d9a3589900f8ae5ea9542  tests/e2e/omr-flow-1208.e2e.mjs  # repo file (same commit as lock 2026-12-09T04:43:35Z; field: ~/LENSIQ-field/evals/omr-x/relock6/omr-flow-1208.e2e.mjs)
+2261f888ab2b19a99bc2baab56aa2e3e6e51d1b64d6ccea3e51f575e86aea4e0  tests/e2e/omr-honest-1208.e2e.mjs  # repo file (same commit as lock 2026-12-09T04:43:35Z; field: ~/LENSIQ-field/evals/omr-x/relock6/omr-honest-1208.e2e.mjs)
+# field only relock6/NOTE-fable-review.md (lock 2026-12-09T04:43:35Z: no repo file uses it)
