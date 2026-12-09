@@ -2,7 +2,7 @@
 // 2026-12-09): fast by keyboard and with one thumb on a phone. Locked (evals-locks/omr-x.sha256,
 // ~/LENSIQ-field/evals/omr-x/relock4/) BEFORE the code. Synthetic photo drawn in the browser (no real sheet, nothing from
 // intake/): 20 rows, pen X in 16, two X in rows 3 and 11 (multi), rows 5 and 8 empty (flagged "blank").
-//   1 #revSureOk 'ยืนยัน 16 ข้อที่ระบบมั่นใจ' / EN 'Confirm the 16 questions the scanner is sure of' / ZH '确认系统有把握的 16 题':
+//   1 #revSureOk 'ยืนยัน 16 ข้อที่ไม่ถูกเตือน' / EN 'Confirm the 16 unflagged questions' / ZH '确认 16 道未标记的题':
 //     a native button; one tap records that the teacher accepted the rows the reader is sure of (s.sureOk) and NEVER
 //     confirms a flagged row (s.manual unchanged, summary still 'ให้ครูดู 4 ข้อ'); focus goes to the first row to check
 //   2 #revDone ('ยืนยันแผ่นนี้') is disabled while rows are left to check, with the reason in #revDoneWhy
@@ -13,6 +13,7 @@
 //     is >= 44 x 44 px, and #revSureOk / #revDone stay in view (sticky action bar) while the row list scrolls
 //   5 nothing leaves the device; no console error
 // relock6 (owner inbox 101, Fable interim review of omr-flow-1208 @ 81778a4c): focus goes to the row to check, never onto a confirm button the teacher has not chosen; held / repeated Enter or Space (autoRepeat x10) and a fast double Enter confirm at most the one chosen row and never the sheet.
+// relock7 (Fable verdict on integ-omrflow @ 81778a4c): the sure-rows button says what it does (confirms the rows the scanner did NOT flag), not that the scanner is sure: TH 'ยืนยัน N ข้อที่ไม่ถูกเตือน', EN 'Confirm the N unflagged questions', ZH '确认 N 道未标记的题'; wording only.
 import { assert, privacyScan } from "./cdp.mjs";
 import { noErrors } from "./zones-lib.mjs";
 
@@ -52,7 +53,7 @@ window.__rev = () => ({
     (document.activeElement.classList.contains("om-ok") ? "om-ok" : document.activeElement.classList.contains("om-q") ? "row" : document.activeElement.className) : null,
 });
 `;
-const SURE = { th: n => `ยืนยัน ${n} ข้อที่ระบบมั่นใจ`, en: n => `Confirm the ${n} questions the scanner is sure of`, zh: n => `确认系统有把握的 ${n} 题` };
+const SURE = { th: n => `ยืนยัน ${n} ข้อที่ไม่ถูกเตือน`, en: n => `Confirm the ${n} unflagged questions`, zh: n => `确认 ${n} 道未标记的题` };
 const enter = async page => { for (const type of ["keyDown", "keyUp"]) await page.send("Input.dispatchKeyEvent", { type, key: "Enter", code: "Enter", windowsVirtualKeyCode: 13, ...(type === "keyDown" ? { text: "\r" } : {}) }); };
 
 export default async function (ctx) {

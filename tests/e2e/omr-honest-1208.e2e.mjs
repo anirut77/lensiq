@@ -1,12 +1,13 @@
 // tests/e2e/omr-honest-1208.e2e.mjs — relock6 (owner inbox 101, Fable interim review of omr-flow-1208 @ 81778a4c), locked
 // BEFORE the code. Synthetic sheets drawn in the browser (no real sheet, nothing from intake/).
 //   1 classic BUBBLE sheet, 20 rows, rows 6 and 13 left empty (reader flag "blank"): an empty row is not a row the reader is
-//     sure of — summary 'ตรวจแล้ว 20 ข้อ · ให้ครูดู 2 ข้อ', '#revSureOk' 'ยืนยัน 18 ข้อที่ระบบมั่นใจ', the sheet confirm is
+//     sure of — summary 'ตรวจแล้ว 20 ข้อ · ให้ครูดู 2 ข้อ', '#revSureOk' 'ยืนยัน 18 ข้อที่ไม่ถูกเตือน', the sheet confirm is
 //     disabled; the one-tap empty-rows line '2 ข้อว่าง — ตรวจรวมครั้งเดียว' settles them, then the sheet can be confirmed
 //   2 X-sheet with 5 student-number digits left unmarked (read '?????'), every answer clear: nothing to check in the rows,
 //     but the sheet confirm stays disabled with the reason naming the student number ('รหัสนักเรียน') and the results table
 //     does not say 'ยืนยันแล้ว'; once the teacher types the number, the sheet can be confirmed
 //   3 nothing leaves the device; no console error
+// relock7 (Fable verdict on integ-omrflow @ 81778a4c): the button label is 'ยืนยัน N ข้อที่ไม่ถูกเตือน' (rows the scanner did not flag); wording only.
 import { assert, privacyScan } from "./cdp.mjs";
 import { noErrors } from "./zones-lib.mjs";
 
@@ -86,7 +87,7 @@ export default async function (ctx) {
           blank: b && !b.hidden ? b.textContent.replace(/\s+/g, " ").trim() : null }; }, ans);
       assert(r.flags && r.flags[5] === "blank" && r.flags[12] === "blank", "rows 6, 13 read empty: " + JSON.stringify(r.flags));
       assert(r.sum === "ตรวจแล้ว 20 ข้อ · ให้ครูดู 2 ข้อ", "empty rows counted for the teacher: " + r.sum);
-      assert(r.sure === "ยืนยัน 18 ข้อที่ระบบมั่นใจ", "sure rows exclude the empty ones: " + r.sure);
+      assert(r.sure === "ยืนยัน 18 ข้อที่ไม่ถูกเตือน", "unflagged rows exclude the empty ones: " + r.sure);
       assert(r.done, "sheet confirm waits for the empty rows");
       assert(r.blank && r.blank.includes("2 ข้อว่าง — ตรวจรวมครั้งเดียว"), "one-tap empty-rows line: " + r.blank);
       const after = await page.evaluate(() => { document.getElementById("revBlankOk").click(); return { sum: window.__rev().sum, done: document.getElementById("revDone").disabled }; });
