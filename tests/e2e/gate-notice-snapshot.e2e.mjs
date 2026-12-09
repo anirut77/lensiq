@@ -1,5 +1,5 @@
 // tests/e2e/gate-notice-snapshot.e2e.mjs — S1 headroom for gate-notice.html (slot S4, branch headroom-gate-1208). Written and locked
-// (evals-locks/headroom-gate-1208-relock2.sha256; relock2: waits until the DOM is stable, baseline re-recorded on main 9c85623a) BEFORE the page changes, with the baseline recorded on main 9c85623a. The page must look and
+// (evals-locks/headroom-gate-1208-relock3.sha256; relock3: properties compared in sorted order; relock2: waits until the DOM is stable, baseline re-recorded on main 9c85623a) BEFORE the page changes, with the baseline recorded on main 9c85623a. The page must look and
 // read exactly as before while gate.css stops being a separate request (inlined, with only the rules this page can use):
 //   per viewport (390 and 1024 px, screen) and in print (poster printing and notice printing states, as gate-notice.js sets them):
 //   for every element of <body> (document order): tag, attributes, own text, and a sha256 of ALL its computed style properties.
@@ -24,7 +24,10 @@ const COLLECT = () => {
     // <body>'s own style / height moves with it: body keeps tag, attributes and text only.
     if (el.classList && el.classList.contains("lq-crumbs")) return;
     const cs = getComputedStyle(el);
-    let s = ""; if (el.tagName !== "BODY") for (let i = 0; i < cs.length; i++) { const p = cs[i]; if (LAYOUT.test(p)) continue; s += p + ":" + cs.getPropertyValue(p) + ";"; }
+    // sorted by name: the order in which custom properties (--bg, --glow) are listed follows the cascade order and may differ between two
+    // equal pages (the inline <style> instead of a linked sheet); the declared values are what is compared
+    const ps = []; if (el.tagName !== "BODY") for (let i = 0; i < cs.length; i++) { const p = cs[i]; if (LAYOUT.test(p)) continue; ps.push(p + ":" + cs.getPropertyValue(p) + ";"); }
+    let s = ps.sort().join("");
     let h = 5381; for (let i = 0; i < s.length; i++) h = ((h * 33) ^ s.charCodeAt(i)) >>> 0;
     const ks = kids(el);
     const own = ks.filter(n => n.nodeType === 3).map(n => n.nodeValue).join("").replace(/\s+/g, " ");
