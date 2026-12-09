@@ -352,7 +352,7 @@
   }
   /** a row the reader is not sure about and the teacher has not looked at yet (entry 98: highlighted, on top) */
   /** a row the teacher must look at: two marks, a mark the reader is not sure of, or an EMPTY row (bubble sheets flag it
-   * "blank", X-sheets "unsure"/"blank"): an empty row is never one the reader is sure of */
+   * "blank", X-sheets "unsure"/"blank"): an empty row is never an unflagged row */
   const toCheck = (s, q) => (s.flags[q] === "multi" || s.flags[q] === "unsure" || s.flags[q] === "blank") && !s.manual.includes(q);
   /** the student number is still unread / incomplete */
   const sidBad = (e, s) => !!e.idDigits && (!s.sid || s.sid.includes("?"));
@@ -410,12 +410,12 @@
     $("revBlank").hidden = !nb;
     $("revBlankT").textContent = nb ? T("om.rev.blank", "{n} ข้อว่าง — ตรวจรวมครั้งเดียว", { n: nb }) : "";
     $("revBlankOk").setAttribute("aria-label", T("om.rev.blankAria", "ยืนยันว่า {n} ข้อนี้ว่างจริง", { n: nb }));
-    // the rows the reader is sure of: one tap accepts them all (never a flagged row: those keep one explicit tap each);
+    // the rows the scanner did not flag: one tap accepts them all (never a flagged row: those keep one explicit tap each);
     // the sheet confirm waits until no row is left to check
     const nSure = s.marks.filter((x, q) => !toCheck(s, q) && !s.manual.includes(q)).length, left = s.marks.filter((x, q) => toCheck(s, q)).length;
     const sure = /** @type {HTMLButtonElement} */ ($("revSureOk")), done = /** @type {HTMLButtonElement} */ ($("revDone"));
-    sure.textContent = T("om.rev.sure", "ยืนยัน {n} ข้อที่ระบบมั่นใจ", { n: nSure });
-    sure.setAttribute("aria-label", T("om.rev.sureAria", "ยืนยัน {n} ข้อที่ระบบมั่นใจ ข้อที่ให้ครูดูยังต้องดูทีละข้อ", { n: nSure }));
+    sure.textContent = T("om.rev.sure", "ยืนยัน {n} ข้อที่ไม่ถูกเตือน", { n: nSure });
+    sure.setAttribute("aria-label", T("om.rev.sureAria", "ยืนยัน {n} ข้อที่ระบบไม่ได้เตือน ข้อที่ให้ครูดูยังต้องดูทีละข้อ", { n: nSure }));
     sure.disabled = !!s.sureOk || !nSure; sure.hidden = !nSure;
     done.disabled = left > 0 || sidBad(e, s);
     $("revDoneWhy").textContent = [left ? T("om.rev.doneWhy", "ยังมี {m} ข้อให้ครูดูก่อนยืนยันแผ่น", { m: left }) : "",
