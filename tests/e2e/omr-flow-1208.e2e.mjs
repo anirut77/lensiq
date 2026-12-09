@@ -2,7 +2,7 @@
 // 2026-12-09): fast by keyboard and with one thumb on a phone. Locked (evals-locks/omr-x.sha256,
 // ~/LENSIQ-field/evals/omr-x/relock4/) BEFORE the code. Synthetic photo drawn in the browser (no real sheet, nothing from
 // intake/): 20 rows, pen X in 16, two X in rows 3 and 11 (multi), rows 5 and 8 empty (flagged "blank").
-//   1 #revSureOk 'ยืนยัน 16 ข้อที่ระบบมั่นใจ' / EN 'Confirm the 16 questions the reader is sure of' / ZH '确认系统有把握的 16 题':
+//   1 #revSureOk 'ยืนยัน 16 ข้อที่ระบบมั่นใจ' / EN 'Confirm the 16 questions the scanner is sure of' / ZH '确认系统有把握的 16 题':
 //     a native button; one tap records that the teacher accepted the rows the reader is sure of (s.sureOk) and NEVER
 //     confirms a flagged row (s.manual unchanged, summary still 'ให้ครูดู 4 ข้อ'); focus goes to the first row to check
 //   2 #revDone ('ยืนยันแผ่นนี้') is disabled while rows are left to check, with the reason in #revDoneWhy
@@ -51,7 +51,7 @@ window.__rev = () => ({
     (document.activeElement.classList.contains("om-ok") ? "om-ok" : document.activeElement.className) : null,
 });
 `;
-const SURE = { th: n => `ยืนยัน ${n} ข้อที่ระบบมั่นใจ`, en: n => `Confirm the ${n} questions the reader is sure of`, zh: n => `确认系统有把握的 ${n} 题` };
+const SURE = { th: n => `ยืนยัน ${n} ข้อที่ระบบมั่นใจ`, en: n => `Confirm the ${n} questions the scanner is sure of`, zh: n => `确认系统有把握的 ${n} 题` };
 const enter = async page => { for (const type of ["keyDown", "keyUp"]) await page.send("Input.dispatchKeyEvent", { type, key: "Enter", code: "Enter", windowsVirtualKeyCode: 13, ...(type === "keyDown" ? { text: "\r" } : {}) }); };
 
 export default async function (ctx) {
