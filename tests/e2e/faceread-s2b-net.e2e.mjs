@@ -1,9 +1,13 @@
-// tests/e2e/faceread-s2b-net.e2e.mjs — FIXED TEST "faceread-s2b-1207__net1" (re-lock "faceread-s2b-1207__net2": N3 waits for both files; no check changed) (owner inbox 101 / slot S1, 2026-12-09: "reading after the
+// tests/e2e/faceread-s2b-net.e2e.mjs — FIXED TEST "faceread-s2b-1207__net1" (re-lock "faceread-s2b-1207__net2": N3 waits for both files;
+// re-lock "faceread-s2b-1207__net3": N1 split into N1a / N1b, see below) (owner inbox 101 / slot S1, 2026-12-09: "reading after the
 // photo ... same model and byte-identical results"). Locked BEFORE the change. Network order of the face page (no file, model or setting
 // changes; the reading equality stays with faceread-s2b*.e2e.mjs and the unit goldens). Under the S2 network profile (DevTools Fast 3G,
 // tools/perf-measure.mjs PROFILE.net, no CPU throttle), cache disabled:
-//   N1 the detector runtime vendor/face-api.js is requested while the reading files are still downloading (its request starts before
-//      faceread-kb.js has finished), so the two downloads overlap instead of following each other; it is requested once.
+//   N1a with no user action face-api.js is requested only after the reading files have arrived (its request starts after faceread-kb.js
+//      has finished), so a press on "Open camera" is not slowed by it (net3: net1's N1 made it overlap on every load, which moved the
+//      locked harness's camera ready from 7.5 s to 12.6 s); it is requested once.
+//   N1b a photo chosen as soon as the control is usable requests face-api.js at once, while the reading files are still downloading
+//      (its request starts before faceread-kb.js has finished): the photo needs both; it is requested once.
 //   N2 with the test detector (?fakedet) face-api.js is never requested (as before: the test detector needs no runtime).
 //   N3 headless Chrome has no WebGL, so the detector uses the TF.js WebAssembly engine (vendor/tfjs-backend-wasm*.wasm): no .wasm file is
 //      requested before any user action (3 s after the control is usable; S1 page weight unchanged); once a photo is chosen the engine
@@ -43,10 +47,24 @@ async function open(browser, base, query) {
 export default async function ({ base, launch, check }) {
   const browser = await launch();
   try {
-    await check("faceread s2b net N1: face-api.js is fetched while the reading files are still downloading (overlap), once", async () => {
+    await check("faceread s2b net N1a: no action -> face-api.js only after the reading files (camera first), once", async () => {
       const page = await open(browser, base, "");
       try {
         await page.waitFor(usable, 60000);
+        const t = Date.now();
+        while (Date.now() - t < 90000 && !(page.find(/\/vendor\/face-api\.js$/)[0] || {}).t1) await sleep(250);
+        const fa = page.find(/\/vendor\/face-api\.js$/), kb = page.find(/\/faceread-kb\.js$/);
+        assert(fa.length === 1, "face-api.js requests: " + fa.length);
+        assert(kb.length === 1 && kb[0].t1, "faceread-kb.js loaded once: " + JSON.stringify(kb));
+        assert(fa[0].t0 >= kb[0].t1, `face-api.js requested ${Math.round(kb[0].t1 - fa[0].t0)} ms before faceread-kb.js finished (no action was taken)`);
+      } finally { await page.close(); }
+    });
+
+    await check("faceread s2b net N1b: a photo at once -> face-api.js requested while the reading files are still downloading, once", async () => {
+      const page = await open(browser, base, "");
+      try {
+        await page.waitFor(usable, 60000);
+        await page.evaluate(PHOTO);
         const t = Date.now();
         while (Date.now() - t < 90000 && !(page.find(/\/vendor\/face-api\.js$/)[0] || {}).t1) await sleep(250);
         const fa = page.find(/\/vendor\/face-api\.js$/), kb = page.find(/\/faceread-kb\.js$/);
