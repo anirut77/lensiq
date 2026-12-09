@@ -138,6 +138,7 @@
   "face-scan-fault.e2e.mjs": 54,
   "faceread-s2b-lang.e2e.mjs": 25,
   "faceread-s2b-merit.e2e.mjs": 110,
+  "faceread-s2b-net.e2e.mjs": 90,
   "faceread-s2b.e2e.mjs": 20,
   "faceread-share.e2e.mjs": 20,
   "faceread-tier1.e2e.mjs": 3,
