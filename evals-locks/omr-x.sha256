@@ -82,3 +82,10 @@ d913b2bd2a67b52509fe97f82437901ae32b4d297537b2114b6183cf4c2a3e2c  tests/e2e/omr-
 b969879b28c6572bec9dbc53167e6b8584472831e66d9a3589900f8ae5ea9542  tests/e2e/omr-flow-1208.e2e.mjs  # repo file (same commit as lock 2026-12-09T04:43:35Z; field: ~/LENSIQ-field/evals/omr-x/relock6/omr-flow-1208.e2e.mjs)
 2261f888ab2b19a99bc2baab56aa2e3e6e51d1b64d6ccea3e51f575e86aea4e0  tests/e2e/omr-honest-1208.e2e.mjs  # repo file (same commit as lock 2026-12-09T04:43:35Z; field: ~/LENSIQ-field/evals/omr-x/relock6/omr-honest-1208.e2e.mjs)
 # field only relock6/NOTE-fable-review.md (lock 2026-12-09T04:43:35Z: no repo file uses it)
+# locked 2026-12-09T05:08:33Z (tools/eval-guard.mjs lock, 3 files)
+732f0734e4144ade2af5acb006d932fea0529061b0050d0e298461676027e90f  relock7/NOTE-wording.md
+a75f9a4f046221de8a3e838c7cb09879f1aef4698f1f9bab91d924acada332b3  relock7/omr-flow-1208.e2e.mjs
+c82b04cf40be1b2c22b118a75feb3946b13cfb8c64e509c81749a57980dff8f8  relock7/omr-honest-1208.e2e.mjs
+a75f9a4f046221de8a3e838c7cb09879f1aef4698f1f9bab91d924acada332b3  tests/e2e/omr-flow-1208.e2e.mjs  # repo file (same commit as lock 2026-12-09T05:08:33Z; field: ~/LENSIQ-field/evals/omr-x/relock7/omr-flow-1208.e2e.mjs)
+c82b04cf40be1b2c22b118a75feb3946b13cfb8c64e509c81749a57980dff8f8  tests/e2e/omr-honest-1208.e2e.mjs  # repo file (same commit as lock 2026-12-09T05:08:33Z; field: ~/LENSIQ-field/evals/omr-x/relock7/omr-honest-1208.e2e.mjs)
+# field only relock7/NOTE-wording.md (lock 2026-12-09T05:08:33Z: no repo file uses it)
