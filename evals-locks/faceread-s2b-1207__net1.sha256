@@ -1,0 +1,5 @@
+# locked 2026-12-09T03:01:24Z (tools/eval-guard.mjs lock, 2 files)
+17488d6ae3a8dc713f1252cd1666d3bff7870783722622626e3d9f6b03e49e93  faceread-s2b-net.e2e.mjs
+6cc9a6a27c669cdc402a51e905d1f05ea574f9eb881548050de8e2f21b92b123  NOTE.txt
+17488d6ae3a8dc713f1252cd1666d3bff7870783722622626e3d9f6b03e49e93  tests/e2e/faceread-s2b-net.e2e.mjs  # repo file (same commit as lock 2026-12-09T03:01:24Z; field: ~/LENSIQ-field/evals/faceread-s2b-1207/net1/faceread-s2b-net.e2e.mjs)
+# field only NOTE.txt (lock 2026-12-09T03:01:24Z: no repo file uses it)
