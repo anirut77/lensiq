@@ -1,74 +1,90 @@
 // tests/e2e/gate-notice-snapshot.e2e.mjs — S1 headroom for gate-notice.html (slot S4, branch headroom-gate-1208). Written and locked
-// (evals-locks/headroom-gate-1208-relock3.sha256; relock4: unused variable removed (no output change); relock3: properties compared in sorted order; relock2: waits until the DOM is stable, baseline re-recorded on main 9c85623a) BEFORE the page changes, with the baseline recorded on main 9c85623a. The page must look and
-// read exactly as before while gate.css stops being a separate request (inlined, with only the rules this page can use):
-//   per viewport (390 and 1024 px, screen) and in print (poster printing and notice printing states, as gate-notice.js sets them):
-//   for every element of <body> (document order): tag, attributes, own text, and a sha256 of ALL its computed style properties.
-// Record (once, on main):  LQ_RECORD=1 node tests/e2e/run.mjs gate-notice-snapshot  (writes tests/fixtures/gate-notice/snapshot.json)
-import { readFileSync, writeFileSync } from "node:fs";
-import { dirname, join } from "node:path";
-import { fileURLToPath } from "node:url";
-const FIX = join(dirname(fileURLToPath(import.meta.url)), "..", "fixtures", "gate-notice", "snapshot.json");
+// (evals-locks/headroom-gate-1208-relock5.sha256) BEFORE the replacement. relock5 replaces the stored baseline of relock2-4 (hashes recorded
+// on one Mac: fonts / text metrics differ on the Linux CI runner, so they were not portable) by a RUNTIME A/B in the same browser, as
+// tests/e2e/headroom-1208-kit.mjs does (team T2): the page as served (its inline <style> of the gate.css rules it uses) and the same page
+// with that inline style put back as its original <link rel="stylesheet" href="gate.css?v=4"> (the markup before the change; the document is
+// served from the DevTools Fetch domain) must render the same:
+//   per case (390 px phone, 1024 px desktop, poster printing, notice printing; print media for the two print cases, with the classes
+//   gate-notice.js sets) the same visible text (innerText) and, for every element under <body>, the same tag, id, box (rounded px) and
+//   computed style (display, position, visibility, opacity, colours, fonts, spacing, borders, radius, shadow, grid / flex, overflow, size).
+//   Both loads use nav.js's ?nowb switch (no background word wrapping: its spans differ between two loads of the same markup) and wait until
+//   the DOM has had no change for 1 s. Up to 3 fresh pairs per case as a backstop; a difference caused by the stylesheet change shows in
+//   every pair.
+//   negative control: the same A/B against a variant with one changed value (`.gn-small` colour) must be reported as different.
+const S = JSON.stringify;
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+const PROPS = ["display", "position", "visibility", "opacity", "color", "background-color", "background-image", "font-family", "font-size",
+  "font-weight", "font-style", "line-height", "text-align", "text-transform", "margin", "padding", "border-top", "border-right",
+  "border-bottom", "border-left", "border-radius", "box-shadow", "grid-template-columns", "flex-direction", "flex-wrap", "gap",
+  "justify-content", "align-items", "overflow", "white-space", "z-index", "width", "max-width"];
+const SNAP = `(() => { const P = ${S(PROPS)}, els = [];
+  for (const e of document.body.querySelectorAll("*")) { const r = e.getBoundingClientRect(), cs = getComputedStyle(e);
+    els.push([e.tagName, e.id, Math.round(r.x), Math.round(r.y), Math.round(r.width), Math.round(r.height)].concat(P.map(p => cs.getPropertyValue(p))).join("|")); }
+  return { text: document.body.innerText, els, h: document.documentElement.scrollHeight }; })()`;
+const QUIET = `new Promise(res => { let last = performance.now(); const mo = new MutationObserver(() => { last = performance.now(); });
+  mo.observe(document, { subtree: true, childList: true, attributes: true, characterData: true });
+  const t0 = performance.now(), tick = () => { const n = performance.now(); if (n - last >= 1000 || n - t0 > 15000) { mo.disconnect(); res(n - last >= 1000); } else setTimeout(tick, 100); };
+  tick(); })`;
+const LINK = '<link rel="stylesheet" href="gate.css?v=4">';
+const CASES = [["phone 390", 390, false, ""], ["desktop 1024", 1024, false, ""], ["print poster", 1024, true, "gnPoster"], ["print notice", 1024, true, "gnNotice"]];
 
-const COLLECT = () => {
-  const out = [];
-  // properties whose computed value is the used size (they move with text wrapping: nav.js's line-break helpers and font loading differ
-  // from load to load on main itself). Every declared property (display, margin, padding, border, font, colour, position ...) is compared.
-  const LAYOUT = /^(width|height|block-size|inline-size|perspective-origin|transform-origin|min-width|min-height|max-width|max-height|top|left|right|bottom|inset.*)$/;
-  // nav.js wraps text in <lq-t> / <span.lq-run> line-break helpers at moments that vary from load to load (viewport, fonts): they are looked
-  // through, so each real element sees its text and its real children the same way every time
-  const isW = n => n.nodeType === 1 && (n.tagName === "LQ-T" || /(^|\s)(lq-run|lq-t|lq-w)(\s|$)/.test(n.className && n.className.baseVal === undefined ? n.className : ""));
-  const kids = el => { const r = []; for (const n of el.childNodes) { if (isW(n)) r.push(...kids(n)); else r.push(n); } return r; };
-  const walk = (el, path) => {
-    if (el.tagName === "SCRIPT" || el.tagName === "STYLE") return;
-    // the breadcrumb bar is injected by nav.js and its wrapping varies from load to load on main itself (height 40 vs 72); not this page's CSS.
-    // <body>'s own style / height moves with it: body keeps tag, attributes and text only.
-    if (el.classList && el.classList.contains("lq-crumbs")) return;
-    const cs = getComputedStyle(el);
-    // sorted by name: the order in which custom properties (--bg, --glow) are listed follows the cascade order and may differ between two
-    // equal pages (the inline <style> instead of a linked sheet); the declared values are what is compared
-    const ps = []; if (el.tagName !== "BODY") for (let i = 0; i < cs.length; i++) { const p = cs[i]; if (LAYOUT.test(p)) continue; ps.push(p + ":" + cs.getPropertyValue(p) + ";"); }
-    let s = ps.sort().join("");
-    let h = 5381; for (let i = 0; i < s.length; i++) h = ((h * 33) ^ s.charCodeAt(i)) >>> 0;
-    const ks = kids(el);
-    const own = ks.filter(n => n.nodeType === 3).map(n => n.nodeValue).join("").replace(/\s+/g, " ");
-    const attrs = Array.from(el.attributes).map(a => a.name + "=" + a.value).sort().join("&");
-    const row = [attrs, own, h, s.length, 0, 0].join("\u0001");
-    let g = 5381; for (let i = 0; i < row.length; i++) g = ((g * 33) ^ row.charCodeAt(i)) >>> 0;
-    out.push(path + " " + el.tagName + " " + g.toString(16));
-    ks.filter(n => n.nodeType === 1).forEach((c, i) => walk(c, path + "/" + i));
-  };
-  walk(document.body, "b");
-  return out;
+/** the page's markup with the inline style put back as the gate.css link; `extra` is appended after it (negative control) */
+export function original(html, extra = "") {
+  const m = /<style>\n[\s\S]*?<\/style>\n/.exec(html.slice(0, html.indexOf("</head>")));
+  if (!m) throw new Error("no inline <style> in the head of gate-notice.html");
+  return html.replace(m[0], LINK + "\n" + extra);
+}
+
+async function snap(browser, base, width, print, cls, html) {
+  const p = await browser.newPage(null, { isolated: true });
+  const off = browser.on(m => {
+    if (m.sessionId !== p.sessionId || m.method !== "Fetch.requestPaused") return;
+    p.send("Fetch.fulfillRequest", { requestId: m.params.requestId, responseCode: 200,
+      responseHeaders: [{ name: "Content-Type", value: "text/html; charset=utf-8" }], body: Buffer.from(html, "utf8").toString("base64") }).catch(() => {});
+  });
+  try {
+    await p.send("Network.setCacheDisabled", { cacheDisabled: true });
+    await p.send("Fetch.enable", { patterns: [{ urlPattern: "*/gate-notice.html*", resourceType: "Document", requestStage: "Request" }] });
+    await p.send("Emulation.setDeviceMetricsOverride", { width, height: 900, deviceScaleFactor: 1, mobile: false });
+    await p.send("Emulation.setEmulatedMedia", { media: print ? "print" : "screen" });
+    await p.goto(`${base}/gate-notice.html?nowb`);
+    await p.waitFor(`document.readyState === "complete"`, 30000);
+    await p.evaluate("document.fonts.ready.then(() => true)");
+    if (cls) await p.evaluate(`(() => { document.getElementById(${S(cls)}).classList.add("gk-print-on"); document.body.classList.add("gk-printing"); })()`);
+    await sleep(300);
+    await p.evaluate(QUIET);
+    return await p.evaluate(SNAP);
+  } finally { off(); await p.send("Fetch.disable").catch(() => {}); await p.close(); }
+}
+const diff = (a, b) => {
+  if (a.text !== b.text) return "text differs";
+  if (a.els.length !== b.els.length) return `element count ${a.els.length} -> ${b.els.length}`;
+  const d = []; for (let i = 0; i < a.els.length; i++) if (a.els[i] !== b.els[i]) d.push(`#${i} ${a.els[i].slice(0, 90)} -> ${b.els[i].slice(0, 90)}`);
+  return d.length ? d.length + " elements differ, first: " + d.slice(0, 2).join(" ;; ") : (a.h !== b.h ? `page height ${a.h} -> ${b.h}` : "");
 };
 
 export default async function ({ base, launch, check }) {
   const browser = await launch();
   try {
-    const states = {};
-    const page = await browser.newPage();
-    await page.send("Network.setCacheDisabled", { cacheDisabled: true });
-    for (const [name, w, print, cls] of [["w390", 390, false, ""], ["w1024", 1024, false, ""], ["printPoster", 1024, true, "gnPoster"], ["printNotice", 1024, true, "gnNotice"]]) {
-      await page.send("Emulation.setDeviceMetricsOverride", { width: w, height: 900, deviceScaleFactor: 1, mobile: false });
-      await page.send("Emulation.setEmulatedMedia", { media: print ? "print" : "screen" });
-      await page.goto(`${base}/gate-notice.html`);
-      await page.waitFor(`document.readyState === "complete" && document.fonts.status === "loaded"`, 8000);
-      if (cls) await page.evaluate(`(() => { const el = document.getElementById(${JSON.stringify(cls)}); el.classList.add("gk-print-on"); document.body.classList.add("gk-printing"); })()`);
-      // settle: the DOM (nav.js, i18n and fonts add nodes / classes late) must keep the same element count and class text for 1 s
-      let last = "", same = 0;
-      for (let i = 0; i < 40 && same < 4; i++) { const sig = await page.evaluate(`document.body.querySelectorAll("*").length + "|" + document.body.innerHTML.length + "|" + document.fonts.status`); same = sig === last ? same + 1 : 0; last = sig; await new Promise(r => setTimeout(r, 250)); }
-      states[name] = await page.evaluate(`(${COLLECT.toString()})()`);
-    }
-    await page.close();
-    if (process.env.LQ_RECORD) { writeFileSync(FIX, JSON.stringify(states)); console.log("recorded", FIX, Object.fromEntries(Object.entries(states).map(([k, v]) => [k, v.length]))); return; }
-    const base0 = JSON.parse(readFileSync(FIX, "utf8"));
-    for (const name of Object.keys(base0)) {
-      await check(`gate-notice.html ${name}: every element keeps its tag, attributes, text, computed style and size`, async () => {
-        const a = base0[name], b = states[name];
-        if (a.length !== b.length) throw new Error(`element count ${a.length} -> ${b.length}`);
-        const diffs = [];
-        for (let i = 0; i < a.length; i++) if (a[i] !== b[i]) diffs.push(a[i] + " -> " + b[i]);
-        if (diffs.length) throw new Error(diffs.length + " elements differ, first: " + diffs.slice(0, 3).join(" ;; "));
+    const html = await (await fetch(`${base}/gate-notice.html`)).text();
+    const old = original(html);
+    for (const [name, w, print, cls] of CASES) {
+      await check(`gate-notice.html ${name}: inline gate.css rules render the same as the linked gate.css (text, box, computed style of every element)`, async () => {
+        let last = "";
+        for (let pair = 0; pair < 3; pair++) {
+          last = diff(await snap(browser, base, w, print, cls, html), await snap(browser, base, w, print, cls, old));
+          if (!last) return;
+        }
+        throw new Error(last);
       });
     }
+    await check("negative control: one changed value (.gn-small colour) in the linked variant is reported as a difference", async () => {
+      const bad = original(html, "<style>.gn-poster .gn-small{color:#f00}</style>\n");
+      const a = await snap(browser, base, 1024, false, "", html), b = await snap(browser, base, 1024, false, "", bad);
+      if (!diff(a, b)) throw new Error("a changed colour was not detected");
+    });
+    await check("the original markup used for the A/B has the gate.css link and no inline style (the A/B compares what it says)", async () => {
+      if (!old.includes(LINK) || /<style>/.test(old.slice(0, old.indexOf("</head>")))) throw new Error("variant markup wrong");
+    });
   } finally { await browser.close(); }
 }
