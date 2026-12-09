@@ -217,6 +217,7 @@
   "gate-85-states.e2e.mjs": 53,
   "gate-detect.e2e.mjs": 24,
   "gate-guard.e2e.mjs": 18,
+  "gate-notice-snapshot.e2e.mjs": 14,
   "gate-parking.e2e.mjs": 24,
   "gate-village.e2e.mjs": 18,
   "gate.e2e.mjs": 36,
