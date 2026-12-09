@@ -23,8 +23,8 @@
  *   (the camera needs only those: a press on "Open camera" is not slowed); a chosen photo needs both, so it requests face-api.js at
  *   once and the two downloads overlap (it still runs after the page files: scripts run in the order they are added). With the test
  *   detector (?fakedet on this machine, LQDetect.isTest's rule) or the tier-1 model it is not requested, as before. When the detector will run
- *   on the TF.js WebAssembly engine (no WebGL, or ?cpu / ?nogl: LQDetect.tfBackend's order), a press on "Open camera" or a chosen photo
- *   preloads the engine file at once (the one TF.js picks: SIMD when the browser validates it, never the threaded build outside
+ *   on the TF.js WebAssembly engine (no WebGL, or ?cpu / ?nogl: LQDetect.tfBackend's order), a chosen photo preloads the engine file at
+ *   once, a press on "Open camera" once the page files are in (the one TF.js picks: SIMD when the browser validates it, never the threaded build outside
  *   cross-origin isolation); TF.js's own fetch then takes it from the preload. Nothing is fetched for it before a user action.
  * Tests: tests/unit/faceread-s2b-load.test.js, tests/unit/faceread-s2b-equal.test.js, tests/e2e/faceread-s2b.e2e.mjs,
  *   tests/e2e/faceread-s2b-lang.e2e.mjs, tests/e2e/faceread-s2b-merit.e2e.mjs, tests/e2e/faceread-s2b-net.e2e.mjs. */
@@ -82,7 +82,7 @@
   var testDet = function () { return /^(localhost|127\.0\.0\.1)$/.test(root.location.hostname) && q().has("fakedet"); };
   var noFaceApi = function () { return root.LENSIQ_FACEREAD_TIER1 === true || testDet(); };
   /** the TF.js WebAssembly engine file, preloaded once at the first press / photo when the detector will use that engine */
-  var wasmDone = false;
+  var wasmDone = false, camWasm = false;
   function warmWasm() {
     if (wasmDone || noFaceApi()) return;
     wasmDone = true;
@@ -120,6 +120,7 @@
     try { fn(); } finally {
       if (noFaceApi()) prep(false); else api.faceApi().then(function () { prep(false); }, function () { prep(false); failLine(); });
       // a held press / photo waits WRAP_MS more (it may draw a reading at once); with nothing held the page is live at once
+      if (camWasm) warmWasm();
       if (held.length) setTimeout(release, WRAP_MS);
     }
   }
@@ -148,7 +149,8 @@
   };
   root.FRDeps = api;
   // a press on "Open camera" or a chosen photo: the detector is about to load (any time; added before the hold listeners below, which stop the event)
-  d.addEventListener("click", function (e) { var t = /** @type {any} */ (e.target); if (t && t.closest && t.closest("#frStartCam")) warmWasm(); }, true);
+  // (a camera press before the page files are in waits for them first: the camera itself needs only those)
+  d.addEventListener("click", function (e) { var t = /** @type {any} */ (e.target); if (t && t.closest && t.closest("#frStartCam")) { if (ran) warmWasm(); else camWasm = true; } }, true);
   d.addEventListener("change", function (e) { var t = /** @type {any} */ (e.target); if (!t || t.id !== "frFile") return; warmWasm();
     if (state === "loading" || state === "page") api.faceApi().catch(function () { /* shown when the page code asks for it (runPage) */ }); }, true);
   /** a press on a page button, or a chosen photo, before the page code runs: held, replayed once it has run; a failed load is tried again */
