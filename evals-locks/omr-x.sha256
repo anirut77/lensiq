@@ -66,3 +66,8 @@ e3a011a79a21ee93b9f778bae79404ea08cfd6716dbbca0b8c1feff72000a76d  relock3/NOTE-o
 fe95807ba26b20e8b772ae488f6dd92fec007dffc80fd097f0e8acb6bbf9871b  relock4/omr-flow-1208.e2e.mjs
 fe95807ba26b20e8b772ae488f6dd92fec007dffc80fd097f0e8acb6bbf9871b  tests/e2e/omr-flow-1208.e2e.mjs  # repo file (same commit as lock 2026-12-09T02:20:46Z; field: ~/LENSIQ-field/evals/omr-x/relock4/omr-flow-1208.e2e.mjs)
 # field only relock4/NOTE-flow.md (lock 2026-12-09T02:20:46Z: no repo file uses it)
+# locked 2026-12-09T02:46:58Z (tools/eval-guard.mjs lock, 2 files)
+7dd80144deeaf4e9cfdbabe862340d32490db509487d09412d733a5dc369bbe8  relock5/NOTE.md
+835e700607bbe43916505872ee70b19d75258811d18eaedb13392da9ec4c9b1d  relock5/omr-flow-1208.e2e.mjs
+835e700607bbe43916505872ee70b19d75258811d18eaedb13392da9ec4c9b1d  tests/e2e/omr-flow-1208.e2e.mjs  # repo file (same commit as lock 2026-12-09T02:46:58Z; field: ~/LENSIQ-field/evals/omr-x/relock5/omr-flow-1208.e2e.mjs)
+# field only relock5/NOTE.md (lock 2026-12-09T02:46:58Z: no repo file uses it)
