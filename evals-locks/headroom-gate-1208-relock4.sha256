@@ -1,0 +1,3 @@
+# locked 2026-12-09T03:15:33Z (tools/eval-guard.mjs lock, 1 file)
+d53591d00f4fb988e8cd5d4ec78bd3afa1222cc6300949f855338f23678238d5  gate-notice-snapshot.e2e.mjs
+d53591d00f4fb988e8cd5d4ec78bd3afa1222cc6300949f855338f23678238d5  tests/e2e/gate-notice-snapshot.e2e.mjs  # repo file (same commit as lock 2026-12-09T03:15:33Z; field: ~/LENSIQ-field/evals/headroom-gate-1208-relock4/gate-notice-snapshot.e2e.mjs)
