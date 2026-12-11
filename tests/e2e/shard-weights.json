@@ -115,6 +115,7 @@
   "exam-hall-log.e2e.mjs": 20,
   "exam-hall-placement.e2e.mjs": 13,
   "exam-hall-setup.e2e.mjs": 63,
+  "exam-hall-states.e2e.mjs": 55,
   "exam-hall.e2e.mjs": 36,
   "exam-lab-restart.e2e.mjs": 79,
   "exam-lab.e2e.mjs": 82,
