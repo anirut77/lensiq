@@ -7,7 +7,7 @@
 //   T2  tab A and then tab B each record a decision on a DIFFERENT alert (B saves after A): after both are closed, a fresh tab
 //       shows both decisions
 //   T3  storage full (localStorage.setItem throws QuotaExceededError): recording a decision does not throw, and the page says
-//       in its status line that the board could not be saved on this device (page language; no Thai in English)
+//       in its status line that the board could not be saved on this device (page language TH / EN / ZH; no Thai in EN / ZH)
 import { assert } from "./cdp.mjs";
 import { exceptions, sleep } from "./exam-kit.mjs";
 
@@ -84,7 +84,8 @@ export default async function ({ base, launch, check }) {
       await leave(c);
     });
 
-    for (const l of ["th", "en"]) {
+    // RE-LOCK relock-1211f (Fable follow-up of integ-exam2, STRICTER): T3 also in Chinese (the zh string existed but was untested)
+    for (const l of ["th", "en", "zh"]) {
       await check(`T3 storage full [${l}]: a decision does not throw and the status line says the board could not be saved`, async () => {
         await clearRoom(browser, base);
         const a = await tab(browser, base, l);
@@ -99,6 +100,7 @@ export default async function ({ base, launch, check }) {
         const msg = await a.evaluate(() => document.querySelector("#engine").textContent.trim());
         assert(msg.length > 10, "a message: " + msg);
         if (l === "en") assert(!THAI.test(msg) && /sav|stor/i.test(msg), "English message about saving: " + msg);
+        else if (l === "zh") assert(!THAI.test(msg) && /保存|存储/.test(msg), "Chinese message about saving: " + msg);
         else assert(/บันทึก|เก็บ/.test(msg), "Thai message about saving: " + msg);
         assert((await statusOf(a, "phone")) === "going:A. Nid", "the decision stays on screen");
         assert(!exceptions(a).length, "exceptions: " + JSON.stringify(exceptions(a).slice(0, 2)));
