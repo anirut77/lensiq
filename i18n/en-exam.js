@@ -56,7 +56,7 @@
   "exam.db.needRoom": "Enter the exam room code (English letters or digits)",
   "exam.db.needSeat": "Enter a seat number",
   "exam.db.needWho": "Enter the invigilator’s name first — every check is recorded with who checked",
-  "exam.db.clockIgnored": "A change from another device was ignored (that device’s time is wrong) — check that device’s clock",
+  "exam.db.clockIgnored": "A change from another device was not applied because the two devices’ clocks disagree — check the clocks on both devices",
   "exam.db.profNotSent": "Could not send the seat accommodations to the room’s devices (more than one message can carry) — reduce them or tell the administrator",
   "exam.db.saveFail": "Could not save the events on this device (storage may be full) — export the CSV before you close the page",
   "exam.db.noNodes": "No device connected yet",
