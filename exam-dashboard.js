@@ -35,11 +35,14 @@
     return out.slice(0, 200);
   }
   const seatSort = (a, b) => { const x = +a, y = +b; return Number.isFinite(x) && Number.isFinite(y) ? x - y : String(a).localeCompare(String(b)); };
-  function changed() { ver++; clearTimeout(saveT); saveT = setTimeout(save, 300); render(); }
-  function save() { if (board) U.store.set(K.board(room), board.toJSON()); }
+  // saved at most 300 ms after the first unsaved change (a live node sends often: a timer reset on every message never fired), and on pagehide
+  function changed() { ver++; if (!saveT) saveT = setTimeout(save, 300); render(); }
+  function save() { clearTimeout(saveT); saveT = null; if (board) U.store.set(K.board(room), board.toJSON()); }
+  W.addEventListener("pagehide", save);
 
   /* ---------- join / messages ---------- */
   function join(r) {
+    if (saveT && board && r !== room) save(); // the room being left keeps its last changes
     room = r;
     board = E.createBoard({ room });
     const saved = U.store.get(K.board(room), null);
