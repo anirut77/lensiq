@@ -617,6 +617,7 @@
   const shortText = (v, max) => String(v == null ? "" : v).replace(/[\u0000-\u001f\u007f<>]/g, "").replace(/\s+/g, " ").trim().slice(0, max);
   function cleanMsg(m) {
     const bad = e => ({ ok: false, error: e });
+    let ptIgnored = 0; // prof: change times left out because they do not count (okTime); the receiver says so (exam.db.clockIgnored)
     if (!m || typeof m !== "object" || Array.isArray(m)) return bad("not an object");
     let size = 0; try { size = JSON.stringify(m).length; } catch (e) { return bad("not JSON"); }
     if (size > 8192) return bad("too large");
@@ -663,7 +664,7 @@
       // sync stops, and the dashboard says so (exam.db.profNotSent). A time that does not count (okTime) is left out, not the message.
       if (m.pt != null) {
         if (typeof m.pt !== "object" || Array.isArray(m.pt) || Object.keys(m.pt).length > 400) return bad("pt");
-        const pt = {}; for (const [id, t] of Object.entries(m.pt)) { if (!SEAT_RE.test(id)) return bad("pt"); if (okTime(t)) pt[id] = t; }
+        const pt = {}; for (const [id, t] of Object.entries(m.pt)) { if (!SEAT_RE.test(id)) return bad("pt"); if (okTime(t)) pt[id] = t; else ptIgnored++; }
         out.pt = pt;
       }
     } else if (m.type === "mute") {
@@ -676,7 +677,7 @@
       out.seat = seat; out.st = m.st;
       if (m.days != null) { if (!fin(m.days) || m.days < 1 || m.days > 365) return bad("days"); out.days = Math.round(m.days); }
     }
-    return { ok: true, msg: out };
+    return ptIgnored ? { ok: true, msg: out, ptIgnored } : { ok: true, msg: out };
   }
 
   /* ---------- statistics ---------- */
