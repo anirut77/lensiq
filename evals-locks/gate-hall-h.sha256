@@ -44,3 +44,9 @@ b0473e6f77327823f8608740c9c0470ff2614bf28491a97220c651941b27b965  tests/unit/exa
 39e48c8203d48bc9d438e654607aa407b7c8359f9e3bed18be3efc78347625f8  tests/unit/exam-hall-placement.test.js  # repo file (same commit as lock 2026-11-21T20:17:42Z; field: ~/LENSIQ-field/evals/gate-hall-h/relock-223d/exam-hall-placement.test.js)
 3a69af47a18843f0b214b8b71c18a9447b5fb1eb82dc50fca691940eb1cc80a2  tests/e2e/exam-hall-placement.e2e.mjs  # repo file (same commit as lock 2026-11-21T20:17:42Z; field: ~/LENSIQ-field/evals/gate-hall-h/relock-223d/exam-hall-placement.e2e.mjs)
 # field only relock-223d/NOTE.txt (lock 2026-11-21T20:17:42Z: no repo file uses it)
+# locked 2026-12-11T08:26:04Z (tools/eval-guard.mjs lock, 2 files)
+303dc7aa555edaca46ed24ff3159c18b780c97d2b52ec6554110189a89b43291  relock-1211a/exam-hall-log.e2e.mjs
+72e12829ecadfb9cd34d3623cf504ed2e2a2c00839211e3c196199b60b2bace3  relock-1211a/NOTE.txt
+303dc7aa555edaca46ed24ff3159c18b780c97d2b52ec6554110189a89b43291  tests/e2e/exam-hall-log.e2e.mjs  # repo file (same commit as lock 2026-12-11T08:26:04Z; field: ~/LENSIQ-field/evals/gate-hall-h/relock-1211a/exam-hall-log.e2e.mjs)
+# field only relock-1211a/NOTE.txt (lock 2026-12-11T08:26:04Z: no repo file uses it)
+# relock-1211a (2026-12-11, branch next-1211-a): NEW tests/e2e/exam-hall-log.e2e.mjs, exam hall X (session log CSV + print, node event file) plus the log surviving a dashboard reload; locked before the exam-dashboard.js save fix. See relock-1211a/NOTE.txt.
