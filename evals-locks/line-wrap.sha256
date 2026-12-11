@@ -48,3 +48,9 @@ e7fdc73b02536ef3affb6ee3b82c02d8af51d1e1788ad7eada99fd04bfb3f833  relock-6/tests
 # locked 2026-11-17T20:54:01Z (tools/eval-guard.mjs lock, 1 file)
 5515fb3d1ace49ec5896e0917287d8260eeb5323b2ad0fd6a9ceb43d63e40193  relock-8/tests/e2e/line-wrap-exceptions.json
 5515fb3d1ace49ec5896e0917287d8260eeb5323b2ad0fd6a9ceb43d63e40193  tests/e2e/line-wrap-exceptions.json  # repo file (late entry 2026-11-18, owner decision 110 ก; original re-lock: line-wrap relock-8 locked 2026-11-17T20:54:01Z, evals-locks/line-wrap.sha256:49; commit 9cc74c28; file sha256 5515fb3d1ace49ec5896e0917287d8260eeb5323b2ad0fd6a9ceb43d63e40193; field: ~/LENSIQ-field/evals/line-wrap/relock-8/tests/e2e/line-wrap-exceptions.json, record ~/LENSIQ-field/evals/line-wrap/locked.sha256:27)
+# locked 2026-12-08T21:33:30Z (tools/eval-guard.mjs lock, 2 files)
+99978afaf1f866749e9a7bb4b3d1e02768002a053e1784a448a38ddeb81fa1a4  relock-9/line-wrap-reapply.e2e.mjs
+36245c00e985632bf61140fd562fc7061a0a63cdff20cd0001f1e2eea2c082e5  relock-9/NOTE.txt
+99978afaf1f866749e9a7bb4b3d1e02768002a053e1784a448a38ddeb81fa1a4  tests/e2e/line-wrap-reapply.e2e.mjs  # repo file (same commit as lock 2026-12-08T21:33:30Z; field: ~/LENSIQ-field/evals/line-wrap/relock-9/line-wrap-reapply.e2e.mjs)
+# field only relock-9/NOTE.txt (lock 2026-12-08T21:33:30Z: no repo file uses it)
+# relock-9 (2026-12-09, owner inbox S3c, branch flaky-1208): NEW tests/e2e/line-wrap-reapply.e2e.mjs, the regression for the line-wrap-4 flake (a late i18n apply removed nav.js nowrap pieces for good), locked before the fix in lensiq-i18n.js. See relock-9/NOTE.txt.
