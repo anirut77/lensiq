@@ -19,7 +19,21 @@
   const knownNodes = new Set();
 
   let lastEngine = null; // re-rendered on every language switch (status text is written by JS, not data-i18n)
-  function engine(text, kind) {
+  // a held line (the clock warning) stays at least HOLD_MS: an ordinary "ok" line in that time waits until it ends (only the latest
+  // one is kept); a warning shows at once
+  const HOLD_MS = 8000;
+  let holdUntil = 0, holdT = null, heldLine = null;
+  function engine(text, kind, hold) {
+    const now = performance.now();
+    if (!hold && kind === "ok" && now < holdUntil) {
+      heldLine = [text, kind];
+      if (!holdT) holdT = setTimeout(() => { holdT = null; const h = heldLine; heldLine = null; if (h) engine(h[0], h[1]); }, holdUntil - now);
+      return;
+    }
+    heldLine = null; holdUntil = hold ? now + HOLD_MS : 0; // a line shown over the held one ends the hold
+    paint(text, kind);
+  }
+  function paint(text, kind) {
     lastEngine = [text, kind];
     const el = $("#engine"); el.textContent = typeof text === "function" ? text() : text; el.className = "status" + (kind ? " " + kind : "");
   }
@@ -65,12 +79,12 @@
     dirty = false; ver++; render(); // opening a room changes nothing: no save until something happens here
   }
   // a profile change whose time does not count (negative, or more than 5 min ahead of this device's clock: LQExam okTime) is not
-  // applied; the invigilator is told once per burst (a device keeps resending its times): again only after 30 s without one
+  // applied; either device's clock may be the wrong one, so both are to be checked; the invigilator is told once per burst (a device keeps resending its times): again only after 30 s without one
   let clockIgnoredAt = 0;
-  const clockIgnored = () => T("exam.db.clockIgnored", "ไม่ได้ใช้การเปลี่ยนแปลงจากอีกเครื่องหนึ่ง (เวลาของเครื่องนั้นไม่ตรง) — ตรวจนาฬิกาของเครื่องนั้น");
+  const clockIgnored = () => T("exam.db.clockIgnored", "ไม่ได้ใช้การเปลี่ยนแปลงจากอีกเครื่องหนึ่ง เพราะนาฬิกาของทั้งสองเครื่องไม่ตรงกัน — ตรวจนาฬิกาทั้งสองเครื่อง");
   function onMessage(m, via, ptIgnored) {
     if (!board) return;
-    if (ptIgnored) { const now = Date.now(); if (now - clockIgnoredAt > 30000) engine(clockIgnored, "warn"); clockIgnoredAt = now; }
+    if (ptIgnored) { const now = Date.now(); if (now - clockIgnoredAt > 30000) engine(clockIgnored, "warn", true); clockIgnoredAt = now; }
     const r = board.ingest(m, Date.now());
     if (r.ok && r.kind === "hb" && !knownNodes.has(m.node)) { knownNodes.add(m.node); sendProfiles(); }
     if (r.ok && r.kind !== "hb") changed(); else renderNodes();
@@ -339,7 +353,7 @@
   if (P.get("room")) $("#room").value = U.cleanRoom(P.get("room"));
   if (P.get("room") || (saved && saved.room)) join(U.cleanRoom($("#room").value));
   if (!board) engine(() => T("exam.db.engine0", "ยังไม่ได้เข้าห้องสอบ"));
-  window.addEventListener("lq-lang", () => { rendered = -1; render(); importMsg(); if (lastEngine) engine(lastEngine[0], lastEngine[1]);
+  window.addEventListener("lq-lang", () => { rendered = -1; render(); importMsg(); if (lastEngine) paint(lastEngine[0], lastEngine[1]);
     if (lastAcc) $("#accMsg").textContent = lastAcc[0](); });
 
   /** @type {any} */ (window).__LQ_EXAM_DB = { get board() { return board; }, get room() { return room; }, get link() { return link; }, join, render: () => { rendered = -1; render(); } };
