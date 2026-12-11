@@ -12,7 +12,7 @@
  *      The page CSP connect-src must list the relay origin when it is not same-origin.
  *   3. File: exportFile(msgs) downloads a JSON array; the dashboard imports it (no network at all).
  *
- * API: create({room, onMessage(msg, via), relay?, code?, pollMs=2000}) -> {send(msg) -> boolean, close(), relayOn, sent, recv}
+ * API: create({room, onMessage(msg, via, ptIgnored), relay?, code?, pollMs=2000}) -> {send(msg) -> boolean, close(), relayOn, sent, recv}
  *      newNodeId() -> 12 lowercase letters/digits (random per device, not tied to a person)
  *      exportFile(name, msgs) · parseFile(text) -> {msgs, rejected}
  */
@@ -28,7 +28,7 @@
     if (!v) return "";
     try { const u = new URL(v, root.location && root.location.href); return u.protocol === "https:" || u.hostname === "localhost" || u.hostname === "127.0.0.1" ? u.origin : ""; } catch (e) { return ""; }
   }
-  /** @param {{room?: string, onMessage?: (m: any, via: string) => void, relay?: string, code?: string, pollMs?: number}} [o] */
+  /** @param {{room?: string, onMessage?: (m: any, via: string, ptIgnored: number) => void, relay?: string, code?: string, pollMs?: number}} [o] */
   function create({ room, onMessage, relay, code, pollMs = 2000 } = {}) {
     let bc = null, closed = false, timer = null, since = 0, queue = [];
     const stats = { sent: 0, recv: 0, rejected: 0, relayErr: 0 };
@@ -36,7 +36,7 @@
     const deliver = (m, via) => {
       const c = E().cleanMsg(m);
       if (!c.ok || c.msg.room !== room) { stats.rejected++; return; }
-      stats.recv++; try { onMessage && onMessage(c.msg, via); } catch (e) { console.warn(e); }
+      stats.recv++; try { onMessage && onMessage(c.msg, via, c.ptIgnored || 0); } catch (e) { console.warn(e); }
     };
     try { bc = new BroadcastChannel("lq-exam:" + room); bc.onmessage = e => deliver(e.data, "local"); } catch (e) { bc = null; }
     async function flush() {

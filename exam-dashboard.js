@@ -64,8 +64,13 @@
     sendProfiles();
     dirty = false; ver++; render(); // opening a room changes nothing: no save until something happens here
   }
-  function onMessage(m) {
+  // a profile change whose time does not count (negative, or more than 5 min ahead of this device's clock: LQExam okTime) is not
+  // applied; the invigilator is told once per burst (a device keeps resending its times): again only after 30 s without one
+  let clockIgnoredAt = 0;
+  const clockIgnored = () => T("exam.db.clockIgnored", "ไม่ได้ใช้การเปลี่ยนแปลงจากอีกเครื่องหนึ่ง (เวลาของเครื่องนั้นไม่ตรง) — ตรวจนาฬิกาของเครื่องนั้น");
+  function onMessage(m, via, ptIgnored) {
     if (!board) return;
+    if (ptIgnored) { const now = Date.now(); if (now - clockIgnoredAt > 30000) engine(clockIgnored, "warn"); clockIgnoredAt = now; }
     const r = board.ingest(m, Date.now());
     if (r.ok && r.kind === "hb" && !knownNodes.has(m.node)) { knownNodes.add(m.node); sendProfiles(); }
     if (r.ok && r.kind !== "hb") changed(); else renderNodes();
