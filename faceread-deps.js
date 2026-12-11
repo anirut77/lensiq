@@ -60,12 +60,13 @@
   /** one script, once; ordered with the other page files. A dropped connection (a phone network, a busy server) is tried again twice,
    *  0.5 s and 1 s later; then it rejects (and the next action may try again). A retried file runs after the others: only
    *  lensiq-look-lint.js reads another file when it runs (LQMeritLint), which nav.js also loads, earlier, at DOMContentLoaded. */
-  function load(src) {
+  /** @param {string} src @param {boolean} [low] fetch at low priority (the idle prefetch) */
+  function load(src, low) {
     if (!src) return Promise.reject(new Error("faceread: lazy tag missing"));
     if (!loads[src]) loads[src] = new Promise(function (res, rej) {
       var tries = 0;
       (function go() {
-        var sc = d.createElement("script"); sc.src = src; sc.async = false;
+        var sc = d.createElement("script"); sc.src = src; sc.async = false; if (low) sc.setAttribute("fetchpriority", "low");
         sc.onload = function () { res(); };
         sc.onerror = function () {
           sc.remove();
@@ -129,6 +130,10 @@
     state = "loading"; clearFail(); if (!ran) prep(true);
     var srcs = PAGE.map(lazySrc), jobs = [];
     for (var i = 0; i < srcs.length; i++) jobs.push(load(srcs[i]));
+    // OPTION B (branch face8-1211 only, owner entry 107; not for merge): face-api.js prefetched in the idle time after the first control,
+    // at low priority (it still runs after the page files); a failed prefetch is tried again by the next faceApi() (page code, a photo)
+    if (!ran && !noFaceApi()) (root.requestIdleCallback || function (/** @type {Function} */ f) { return setTimeout(f, 1); })(function () {
+      api.faceApi(true).catch(function () { /* the page code / a photo asks again */ }); }, { timeout: 1000 });
     Promise.all(jobs).then(function () { faSettle(); state = "page"; runPage(); }, function (e) {
       console.error(e); state = "failed";
       for (var a = held.splice(0), j = 0; j < a.length; j++) a[j].el.removeAttribute("data-lq-fr-wait");
@@ -139,9 +144,10 @@
     /** faceread.js page code: runs once the page files have run (at once when they already have) */
     after: function (fn) { pageFn = fn; runPage(); },
     /** the detector runtime (vendor/face-api.js); resolved at once when it is there or not used (tier-1 / test detector) */
-    faceApi: function () {
+    /** @param {boolean} [low] */
+    faceApi: function (low) {
       if (root.faceapi || noFaceApi()) return Promise.resolve();
-      if (!faP) faP = load(lazySrc(FACEAPI)).then(function () { if (!root.faceapi) throw new Error("faceread: face-api.js did not define faceapi"); },
+      if (!faP) faP = load(lazySrc(FACEAPI), low).then(function () { if (!root.faceapi) throw new Error("faceread: face-api.js did not define faceapi"); },
         function (e) { faP = null; throw e; });
       return faP;
     },
