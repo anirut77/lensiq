@@ -13,6 +13,11 @@
 //      use nav.js's ?nowb switch (no background word wrapping: its spans came out differently between two loads of the SAME
 //      markup on main 9c85623a, tryon / solutions / privacy). Up to 3 fresh pairs per case as a backstop; a difference caused by
 //      the stylesheet move shows in every pair.
+//      RE-LOCK groupC (2026-12-11, Fable review of b1d9ec5e): the inline copy was found by its full text, so a copy that had
+//      drifted from its file was not put back and H2 compared the page with itself (passed vacuously; only U1 failed). Now the
+//      block is found by the stylesheet's first line (its header comment) and replaced up to its </style> whatever it holds,
+//      and H2 first checks the markup: the "before" variant names the <link> exactly once and holds no inline copy of the
+//      stylesheet (neither its header line nor its full text). A drifted inline copy now fails H2 itself.
 import { readFileSync } from "node:fs";
 import { assert } from "./cdp.mjs";
 import { BUDGET } from "./speed-budget.e2e.mjs";
@@ -31,12 +36,33 @@ const SNAP = `(() => { const P = ${S(PROPS)}, els = [];
     els.push([e.tagName, e.id, Math.round(r.x), Math.round(r.y), Math.round(r.width), Math.round(r.height)].concat(P.map(p => cs.getPropertyValue(p))).join("|")); }
   return { text: document.body.innerText, els, h: document.documentElement.scrollHeight }; })()`;
 
-/** the page's markup with every inline copy put back as its <link> (the page before the change); unchanged when there is none
+/** the page's markup with every inline copy put back as its <link> (the page before the change). A copy is found by the
+ *  stylesheet's first line (its header comment) and replaced up to its </style>, whatever it holds, so a copy that drifted from
+ *  the file is put back too and H2 compares it with the real file; unchanged when there is no copy
  *  @param {string} html @param {{ css: string, link: string }[]} inl */
 export function linked(html, inl) {
   let out = html;
-  for (const { css, link } of inl) out = out.split("<style>\n" + read(css) + "</style>").join(link);
+  for (const { css, link } of inl) {
+    const open = "<style>\n" + read(css).split("\n")[0] + "\n";
+    for (let at = out.indexOf(open); at >= 0; at = out.indexOf(open)) {
+      const end = out.indexOf("</style>", at);
+      if (end < 0) break;
+      out = out.slice(0, at) + link + out.slice(end + "</style>".length);
+    }
+  }
   return out;
+}
+
+/** markup check of the "before" variant: each <link> exactly once, no inline copy of its stylesheet left (header or full text)
+ *  @param {string} before @param {{ css: string, link: string }[]} inl @returns {string[]} problems */
+export function markupProblems(before, inl) {
+  const bad = [];
+  for (const { css, link } of inl) {
+    const n = before.split(link).length - 1, txt = read(css);
+    if (n !== 1) bad.push(`${css}: the before-variant names ${link} ${n} times (expected 1)`);
+    if (before.includes("<style>\n" + txt.split("\n")[0] + "\n") || before.includes(txt)) bad.push(`${css}: an inline copy is left in the before-variant`);
+  }
+  return bad;
 }
 
 // nav.js splits text into word spans after load (idle time): snapshot once the DOM has had no change for 1 s (at most 15 s)
@@ -93,6 +119,8 @@ export async function run({ base, launch, check }, PAGES) {
     for (const { page, inline } of PAGES) {
       const now = read(page), before = linked(now, inline);
       await check(`H2 ${page}: renders as the markup with its stylesheet <link> (TH / EN / ZH, 375 / 1280 px, print)`, async () => {
+        const mp = markupProblems(before, inline);
+        assert(!mp.length, `${page}: markup check: ${mp.join("; ")}`);
         const bad = [];
         for (const lang of ["th", "en", "zh"]) for (const width of [375, 1280]) {
           // up to 3 fresh pairs of loads (backstop for load-to-load differences of the same markup; see the header)
