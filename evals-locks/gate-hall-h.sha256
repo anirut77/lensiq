@@ -56,3 +56,9 @@ bf0f023857889df488b075a7890a7e85e5191a21f3fa2ddf33bcec409762a0f5  relock-1211b/e
 bf0f023857889df488b075a7890a7e85e5191a21f3fa2ddf33bcec409762a0f5  tests/e2e/exam-dashboard-tabs.e2e.mjs  # repo file (same commit as lock 2026-12-11T09:40:34Z; field: ~/LENSIQ-field/evals/gate-hall-h/relock-1211b/exam-dashboard-tabs.e2e.mjs)
 # field only relock-1211b/NOTE.txt (lock 2026-12-11T09:40:34Z: no repo file uses it)
 # relock-1211b (2026-12-11, branch next-1211-a, Fable risk on integ-exam): NEW tests/e2e/exam-dashboard-tabs.e2e.mjs, two dashboard tabs on one room keep every decision (stale tab closing, decisions in both tabs) and a full storage is reported; locked before the save merge. See relock-1211b/NOTE.txt.
+# locked 2026-12-11T10:04:52Z (tools/eval-guard.mjs lock, 2 files)
+d8b79ca230d4961850a362c9f9d504efc5960c7fa894dcb6ce8d736471562384  relock-1211c/exam-hall-states.e2e.mjs
+47693dce7a882bde5756453b7c97cfb12d2349dec79af31f29da9c5bd98c80be  relock-1211c/NOTE.txt
+d8b79ca230d4961850a362c9f9d504efc5960c7fa894dcb6ce8d736471562384  tests/e2e/exam-hall-states.e2e.mjs  # repo file (same commit as lock 2026-12-11T10:04:52Z; field: ~/LENSIQ-field/evals/gate-hall-h/relock-1211c/exam-hall-states.e2e.mjs)
+# field only relock-1211c/NOTE.txt (lock 2026-12-11T10:04:52Z: no repo file uses it)
+# relock-1211c (2026-12-11, branch next-1211-b): NEW tests/e2e/exam-hall-states.e2e.mjs, exam hall E (camera refused, no frames, crash guard) in TH/EN/ZH; locked before the no-frames fix in exam-hall.js. See relock-1211c/NOTE.txt.
