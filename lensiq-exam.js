@@ -609,7 +609,7 @@
   // evidence clip (opt-in, docs/EXAM.md): node -> board status of a clip that stays ON the camera device; board -> node "keep"
   const CLIP_KEYS = ["v", "type", "room", "node", "src", "seat", "t", "id", "st", "days"], KEEP_KEYS = ["v", "type", "room", "node", "t", "id"];
   const CLIP_ST = ["pending", "kept", "auto", "gone", "fail", "del"];
-  const PROF_KEYS = ["v", "type", "room", "t", "profiles"], MUTE_KEYS = ["v", "type", "room", "t", "ms"];
+  const PROF_KEYS = ["v", "type", "room", "t", "profiles", "pt"], MUTE_KEYS = ["v", "type", "room", "t", "ms"];
   const LVL_OK = ["info", "watch", "check", "setup", "end"];
   const shortText = (v, max) => String(v == null ? "" : v).replace(/[\u0000-\u001f\u007f<>]/g, "").replace(/\s+/g, " ").trim().slice(0, max);
   function cleanMsg(m) {
@@ -655,6 +655,11 @@
       if (ids.length > 200) return bad("profiles");
       for (const id of ids) { if (!SEAT_RE.test(id)) return bad("seat"); ps[id] = cleanProfile(m.profiles[id]); }
       out.profiles = ps;
+      if (m.pt != null) { // per-seat change times between dashboards (tombstones for removed profiles); nodes ignore them
+        if (typeof m.pt !== "object" || Array.isArray(m.pt) || Object.keys(m.pt).length > 400) return bad("pt");
+        const pt = {}; for (const [id, t] of Object.entries(m.pt)) { if (!SEAT_RE.test(id) || !fin(t)) return bad("pt"); pt[id] = t; }
+        out.pt = pt;
+      }
     } else if (m.type === "mute") {
       if (!fin(m.ms) || m.ms < 0 || m.ms > 600000) return bad("ms");
       out.ms = Math.round(m.ms);
@@ -685,6 +690,7 @@
     let alerts = [], log = [], seq = 0, muteUntil = -Infinity, suppressed = 0;
     /** @type {Object<string, any>} */ let clips = {}; // "<node>:<event id>" -> {st, t, days?, seat} — the clip itself never leaves the camera device
     /** @type {Object<string, any>} */ let profiles = {};
+    /** @type {Object<string, number>} */ let profT = {}; // seat -> time of its last profile change (a removal keeps its time: a tombstone)
     /** @type {Object<string, any>} */ let nodes = {};
     const seatsSeen = new Set();
     let risk = createRisk({ halfLifeMs });
@@ -704,7 +710,7 @@
         (m.seats || []).forEach(s => seatsSeen.add(s)); return { ok: true, kind: "hb" };
       }
       if (m.type === "mute") { mute(now, m.ms); return { ok: true, kind: "mute" }; }
-      if (m.type === "prof") { profiles = Object.assign({}, profiles, m.profiles); return { ok: true, kind: "prof" }; }
+      if (m.type === "prof") { mergeProf(m.profiles, m.pt); return { ok: true, kind: "prof" }; }
       if (m.type === "keep") return { ok: true, kind: "keep" };
       if (m.type === "clip") { clips[m.node + ":" + m.id] = { st: m.st, t: m.t, seat: m.seat, days: m.days }; return { ok: true, kind: "clip" }; }
       const ev = filtered(m); if (!ev) return { ok: true, kind: "filtered" };
@@ -740,7 +746,21 @@
     }
     function verdict(id, right) { const a = alerts.find(x => x.id === id); if (!a) return false; a.verdict = right == null ? null : right ? "right" : "wrong"; a.vt = Date.now(); return true; }
     function mute(now, ms = 60000) { muteUntil = Math.max(muteUntil, now + ms); log.push({ id: nextId(), t: now, seat: "", sig: "roommute", lvl: "info", kind: "log", dur: ms }); }
-    function setProfile(seat, p) { if (!SEAT_RE.test(String(seat))) return false; if (p == null || isPlainProfile(p)) delete profiles[seat]; else profiles[seat] = cleanProfile(p); return true; }
+    function setProfile(seat, p, t) { if (!SEAT_RE.test(String(seat))) return false; if (p == null || isPlainProfile(p)) delete profiles[seat]; else profiles[seat] = cleanProfile(p); profT[seat] = fin(t) ? t : Date.now(); return true; }
+    /** another copy's profiles (pt: seat -> change time, tombstones included): per seat the newer change wins; a copy without
+     * times (older saves, nodes) can only add a profile this board has never had or removed */
+    function mergeProf(ps, pt) {
+      ps = ps && typeof ps === "object" ? ps : {}; pt = pt && typeof pt === "object" ? pt : {};
+      let ch = false;
+      for (const s of new Set([...Object.keys(ps), ...Object.keys(pt)])) {
+        if (!SEAT_RE.test(s)) continue;
+        const t = fin(pt[s]) ? pt[s] : 0, mine = profT[s] || 0;
+        if (t ? t <= mine : (s in profiles || s in profT || !ps[s])) continue;
+        if (ps[s] && !isPlainProfile(ps[s])) profiles[s] = cleanProfile(ps[s]); else delete profiles[s];
+        if (t) profT[s] = t; ch = true;
+      }
+      return ch;
+    }
     function levels(now) { const out = {}; for (const s of new Set([...seatsSeen, ...risk.seats()])) { const sc = risk.score(s, now); out[s] = { score: Math.round(sc * 100) / 100, level: levelOf(sc) }; } return out; }
     function queue(now) {
       return alerts.filter(a => a.status === "open" || a.status === "going")
@@ -816,7 +836,7 @@
       }));
       return "﻿" + lines.map(r => r.map(cell).join(",")).join("\r\n");
     }
-    function toJSON() { return { v: 1, room, seq, alerts, log: log.filter(e => e.kind !== "alert"), muteUntil: fin(muteUntil) ? muteUntil : 0, suppressed, profiles, seats: [...seatsSeen], clips }; }
+    function toJSON() { return { v: 1, room, seq, alerts, log: log.filter(e => e.kind !== "alert"), muteUntil: fin(muteUntil) ? muteUntil : 0, suppressed, profiles, profT, seats: [...seatsSeen], clips }; }
     function load(j) {
       if (!j || j.v !== 1 || !Array.isArray(j.alerts) || !Array.isArray(j.log)) return false;
       alerts = j.alerts.filter(a => a && SIGNALS[a.sig] && fin(a.t)); log = j.log.filter(e => e && SIGNALS[e.sig] && fin(e.t)).concat(alerts).sort((a, b) => a.t - b.t);
@@ -825,6 +845,7 @@
         if (c && CLIP_ST.includes(c.st) && /^[a-z0-9]{6,24}:[a-z0-9_-]{1,16}$/i.test(k)) clips[k] = { st: c.st, t: +c.t || 0, seat: String(c.seat || ""), days: fin(c.days) ? c.days : undefined };
       }
       for (const [k, p] of Object.entries(j.profiles || {})) if (SEAT_RE.test(k)) profiles[k] = cleanProfile(p);
+      profT = {}; for (const [k, t] of Object.entries(j.profT && typeof j.profT === "object" ? j.profT : {})) if (SEAT_RE.test(k) && fin(t)) profT[k] = t;
       (j.seats || []).forEach(s => { if (SEAT_RE.test(String(s))) seatsSeen.add(String(s)); });
       risk = createRisk({ halfLifeMs });
       for (const e of log) if (e.seat && (e.kind === "alert" || e.kind === "info") && SIGNALS[e.sig].w > 0) risk.add(e.seat, e.t, (POINTS[e.lvl] || 0) * SIGNALS[e.sig].w, { alone: SIGNALS[e.sig].alone !== false });
@@ -859,13 +880,14 @@
       for (const [k, c] of Object.entries(j.clips && typeof j.clips === "object" ? j.clips : {})) if (!clips[k] && c && CLIP_ST.includes(c.st)) clips[k] = { st: c.st, t: +c.t || 0, seat: String(c.seat || ""), days: fin(c.days) ? c.days : undefined };
       (j.seats || []).forEach(x => { if (SEAT_RE.test(String(x))) seatsSeen.add(String(x)); });
       if (fin(j.muteUntil) && j.muteUntil > muteUntil) muteUntil = j.muteUntil;
+      if (mergeProf(j.profiles, j.profT)) added = true;
       return added;
     }
     function addSeats(ids) { (ids || []).forEach(s => { if (SEAT_RE.test(String(s))) seatsSeen.add(String(s)); }); }
     return {
       ingest, act, verdict, mute, setProfile, levels, queue, summary, precision, rows, csv, toJSON, load, merge, addSeats, keepClip, clipsOf, clipState, firstResp,
       spark: (seat, now, o) => risk.series(seat, now, o),
-      get alerts() { return alerts; }, get log() { return log; }, get profiles() { return profiles; }, get nodes() { return nodes; },
+      get alerts() { return alerts; }, get log() { return log; }, get profiles() { return profiles; }, get profT() { return profT; }, get nodes() { return nodes; },
       get room() { return room; }, get clips() { return clips; }, mutedUntil: () => muteUntil, seats: () => [...seatsSeen]
     };
   }
