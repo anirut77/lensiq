@@ -603,6 +603,9 @@
 
   /* ---------- messages between pages (BroadcastChannel / relay / file) ---------- */
   const MSG_TYPES = ["ev", "hb", "prof", "mute", "clip", "keep"];
+  /** a profile change time that may decide between copies: finite, >= 0 and at most 5 min ahead of this device's clock (a future
+   * time would beat every later real change; a removal with one would keep removing an accommodation). Others do not count. */
+  const okTime = t => fin(t) && t >= 0 && t <= Date.now() + 300000;
   const ROOM_RE = /^[A-Za-z0-9_.-]{1,24}$/, NODE_RE = /^[a-z0-9]{6,24}$/, CODE_RE = /^[a-z0-9_-]{1,16}$/i;
   const EV_KEYS = ["v", "type", "room", "node", "src", "seat", "sig", "lvl", "t", "dur", "n", "what", "code", "id"];
   const HB_KEYS = ["v", "type", "room", "node", "src", "name", "seats", "t", "fps", "q", "pos", "walk", "clip"];
@@ -655,9 +658,12 @@
       if (ids.length > 200) return bad("profiles");
       for (const id of ids) { if (!SEAT_RE.test(id)) return bad("seat"); ps[id] = cleanProfile(m.profiles[id]); }
       out.profiles = ps;
-      if (m.pt != null) { // per-seat change times between dashboards (tombstones for removed profiles); nodes ignore them
+      // per-seat change times between dashboards (tombstones for removed profiles); nodes ignore them. Cap: 400 entries (and the
+      // 8192-byte message limit above, which a room reaches first, at about 200 profiles): above it the message is refused, profile
+      // sync stops, and the dashboard says so (exam.db.profNotSent). A time that does not count (okTime) is left out, not the message.
+      if (m.pt != null) {
         if (typeof m.pt !== "object" || Array.isArray(m.pt) || Object.keys(m.pt).length > 400) return bad("pt");
-        const pt = {}; for (const [id, t] of Object.entries(m.pt)) { if (!SEAT_RE.test(id) || !fin(t)) return bad("pt"); pt[id] = t; }
+        const pt = {}; for (const [id, t] of Object.entries(m.pt)) { if (!SEAT_RE.test(id)) return bad("pt"); if (okTime(t)) pt[id] = t; }
         out.pt = pt;
       }
     } else if (m.type === "mute") {
@@ -746,7 +752,7 @@
     }
     function verdict(id, right) { const a = alerts.find(x => x.id === id); if (!a) return false; a.verdict = right == null ? null : right ? "right" : "wrong"; a.vt = Date.now(); return true; }
     function mute(now, ms = 60000) { muteUntil = Math.max(muteUntil, now + ms); log.push({ id: nextId(), t: now, seat: "", sig: "roommute", lvl: "info", kind: "log", dur: ms }); }
-    function setProfile(seat, p, t) { if (!SEAT_RE.test(String(seat))) return false; if (p == null || isPlainProfile(p)) delete profiles[seat]; else profiles[seat] = cleanProfile(p); profT[seat] = fin(t) ? t : Date.now(); return true; }
+    function setProfile(seat, p, t) { if (!SEAT_RE.test(String(seat))) return false; if (p == null || isPlainProfile(p)) delete profiles[seat]; else profiles[seat] = cleanProfile(p); profT[seat] = okTime(t) ? t : Date.now(); return true; }
     /** another copy's profiles (pt: seat -> change time, tombstones included): per seat the newer change wins; a copy without
      * times (older saves, nodes) can only add a profile this board has never had or removed */
     function mergeProf(ps, pt) {
@@ -754,7 +760,7 @@
       let ch = false;
       for (const s of new Set([...Object.keys(ps), ...Object.keys(pt)])) {
         if (!SEAT_RE.test(s)) continue;
-        const t = fin(pt[s]) ? pt[s] : 0, mine = profT[s] || 0;
+        const t = okTime(pt[s]) ? pt[s] : 0, mine = profT[s] || 0;
         if (t ? t <= mine : (s in profiles || s in profT || !ps[s])) continue;
         if (ps[s] && !isPlainProfile(ps[s])) profiles[s] = cleanProfile(ps[s]); else delete profiles[s];
         if (t) profT[s] = t; ch = true;
@@ -845,7 +851,7 @@
         if (c && CLIP_ST.includes(c.st) && /^[a-z0-9]{6,24}:[a-z0-9_-]{1,16}$/i.test(k)) clips[k] = { st: c.st, t: +c.t || 0, seat: String(c.seat || ""), days: fin(c.days) ? c.days : undefined };
       }
       for (const [k, p] of Object.entries(j.profiles || {})) if (SEAT_RE.test(k)) profiles[k] = cleanProfile(p);
-      profT = {}; for (const [k, t] of Object.entries(j.profT && typeof j.profT === "object" ? j.profT : {})) if (SEAT_RE.test(k) && fin(t)) profT[k] = t;
+      profT = {}; for (const [k, t] of Object.entries(j.profT && typeof j.profT === "object" ? j.profT : {})) if (SEAT_RE.test(k) && okTime(t)) profT[k] = t;
       (j.seats || []).forEach(s => { if (SEAT_RE.test(String(s))) seatsSeen.add(String(s)); });
       risk = createRisk({ halfLifeMs });
       for (const e of log) if (e.seat && (e.kind === "alert" || e.kind === "info") && SIGNALS[e.sig].w > 0) risk.add(e.seat, e.t, (POINTS[e.lvl] || 0) * SIGNALS[e.sig].w, { alone: SIGNALS[e.sig].alone !== false });
