@@ -110,3 +110,11 @@ f0203b829a9af9fcb7d8d4cace252ce95ab1be0128e1639a5832c0f5e489e1d2  relock-1212a/N
 37010e253465c230c8b798e7484bbf9c72ff233514fb22257099c39753cc4078  tests/e2e/exam-hall-visibility.e2e.mjs  # repo file (same commit as lock 2026-12-11T16:06:50Z; field: ~/LENSIQ-field/evals/gate-hall-h/relock-1212a/exam-hall-visibility.e2e.mjs)
 # field only relock-1212a/NOTE.txt (lock 2026-12-11T16:06:50Z: no repo file uses it)
 # relock-1212a (2026-12-11 local, branch exam-1212): NEW tests/e2e/exam-dashboard-clock.e2e.mjs (fast-clock change ignored -> the dashboard says so once per burst; FAILS on main c5413616) and tests/e2e/exam-hall-visibility.e2e.mjs (hall page hidden 6 s and shown again: no false noframes; PASSES on main, regression lock). See relock-1212a/NOTE.txt.
+# locked 2026-12-11T20:53:27Z (tools/eval-guard.mjs lock, 3 files)
+9c920420ce8932611e65c6f09d96d9c8cf8a7cbac6824231604d47019985c75d  relock-1213/exam-dashboard-clock.e2e.mjs
+a817ac746be18298190a962a86018c3c39b32f131465c0780c0557ec2c4fa3dd  relock-1213/exam-dashboard-clock-hold.e2e.mjs
+3170f86db5cb6e4dd1057f439975a94d5baa300ad3d27d3218fe9bb0c68ad860  relock-1213/NOTE.txt
+9c920420ce8932611e65c6f09d96d9c8cf8a7cbac6824231604d47019985c75d  tests/e2e/exam-dashboard-clock.e2e.mjs  # repo file (same commit as lock 2026-12-11T20:53:27Z; field: ~/LENSIQ-field/evals/gate-hall-h/relock-1213/exam-dashboard-clock.e2e.mjs)
+a817ac746be18298190a962a86018c3c39b32f131465c0780c0557ec2c4fa3dd  tests/e2e/exam-dashboard-clock-hold.e2e.mjs  # repo file (same commit as lock 2026-12-11T20:53:27Z; field: ~/LENSIQ-field/evals/gate-hall-h/relock-1213/exam-dashboard-clock-hold.e2e.mjs)
+# field only relock-1213/NOTE.txt (lock 2026-12-11T20:53:27Z: no repo file uses it)
+# relock-1213 (2026-12-12, branch exam-1213): RE-LOCK tests/e2e/exam-dashboard-clock.e2e.mjs (added C3: the clock warning asks to check BOTH devices' clocks, no longer blames only the other device; earlier assertions unchanged) and NEW tests/e2e/exam-dashboard-clock-hold.e2e.mjs (the clock warning stays at least 8 s over an ordinary status line). Both FAIL on main ba717db8. See relock-1213/NOTE.txt.

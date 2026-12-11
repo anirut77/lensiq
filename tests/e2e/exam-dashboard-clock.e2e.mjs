@@ -6,6 +6,8 @@
 //      the seat 3 profile (the removal's time does not count) and A's status line says, in the page language, that a change from
 //      another device was ignored and its clock should be checked; the message appears ONCE for that burst, not per message
 //   C2 the same in English and Chinese (no Thai letter)
+//   C3 (relock-1213, Fable finding A, 2026-12-12) the line says the two devices' clocks disagree and asks to check BOTH clocks; it
+//      does not blame only the other device (the device showing it may be the one whose clock is wrong)
 import { assert } from "./cdp.mjs";
 import { exceptions, sleep } from "./exam-kit.mjs";
 
@@ -48,6 +50,12 @@ export default async function ({ base, launch, check }) {
           assert(hits.length >= 1, `the status line never said a change was ignored (clock): ${JSON.stringify(eng.slice(-6))}`);
           assert(/warn|err/.test(eng.find(x => re.test(x)) || ""), "shown as a warning: " + JSON.stringify(eng.slice(-6)));
           if (l !== "th") assert(!THAI.test(hits[0]), "no Thai in " + l + ": " + hits[0]);
+          // relock-1213 (Fable finding A): either device may be the one with the wrong clock, so the line says the two devices' clocks
+          // disagree and asks to check BOTH, and no longer blames only the other device
+          const both = { th: /ทั้งสองเครื่อง/, en: /\bboth\b/i, zh: /两台/ }[l];
+          const blame = { th: /เวลาของเครื่องนั้นไม่ตรง|ตรวจนาฬิกาของเครื่องนั้น/, en: /that device(’|')s (time|clock)/i, zh: /该设备的时间不对|检查该设备的时钟/ }[l];
+          assert(both.test(hits[0]), "the line must ask to check both devices' clocks: " + hits[0]);
+          assert(!blame.test(hits[0]), "the line must not blame only the other device: " + hits[0]);
           const shows = eng.reduce((n, x, i) => n + (re.test(x) && !(i && re.test(eng[i - 1])) ? 1 : 0), 0);
           assert(shows === 1, `shown once for the burst, not per message: ${shows} times (${JSON.stringify(eng.slice(-8))})`);
           assert(!exceptions(a).length && !exceptions(b).length, "exceptions");
