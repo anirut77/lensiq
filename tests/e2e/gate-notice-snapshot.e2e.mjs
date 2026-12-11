@@ -1,5 +1,5 @@
 // tests/e2e/gate-notice-snapshot.e2e.mjs — S1 headroom for gate-notice.html (slot S4, branch headroom-gate-1208). Written and locked
-// (evals-locks/headroom-gate-1208-relock5.sha256) BEFORE the replacement. relock5 replaces the stored baseline of relock2-4 (hashes recorded
+// (evals-locks/headroom-gate-1208-relock5.sha256) AFTER its first green run on the page (the page itself was unchanged since relock4; relock2-4 had been locked before the page change, relock5 was not). relock6 (2026-12-11) only corrects this header: no code line changed. relock5 replaces the stored baseline of relock2-4 (hashes recorded
 // on one Mac: fonts / text metrics differ on the Linux CI runner, so they were not portable) by a RUNTIME A/B in the same browser, as
 // tests/e2e/headroom-1208-kit.mjs does (team T2): the page as served (its inline <style> of the gate.css rules it uses) and the same page
 // with that inline style put back as its original <link rel="stylesheet" href="gate.css?v=4"> (the markup before the change; the document is
