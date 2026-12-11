@@ -90,3 +90,9 @@ a8df50b7e252e5ddf0c691c247bf7bb7c24916b4fd9607d26f58d5958d5eb909  relock-1211e/N
 f8fc42a09d8a6e910d7de53fbfff3ed093e3c7ea62e768ac332fbf37875fd6ef  tests/e2e/exam-hall-webkit.e2e.mjs  # repo file (same commit as lock 2026-12-11T10:08:09Z; field: ~/LENSIQ-field/evals/gate-hall-h/relock-1211e/exam-hall-webkit.e2e.mjs)
 # field only relock-1211e/NOTE.txt (lock 2026-12-11T10:08:09Z: no repo file uses it)
 # relock-1211e (2026-12-11, branch next-1211-b): NEW tests/e2e/exam-hall-webkit.e2e.mjs, exam hall P3 (main flow in WebKit at 390 px, macOS shard); not run locally (no WebKit on the author's Mac). See relock-1211e/NOTE.txt.
+# locked 2026-12-11T11:01:30Z (tools/eval-guard.mjs lock, 2 files)
+0a3230041fdffabbc642b65fb30c65ca80ff27be5f673e6f544e97a96f5b2715  relock-1211h/exam-hall-blank-live.e2e.mjs
+41afc0018a11765853cc50d5262ab55106b81f769e9db14681b5381a478f349f  relock-1211h/NOTE.txt
+0a3230041fdffabbc642b65fb30c65ca80ff27be5f673e6f544e97a96f5b2715  tests/e2e/exam-hall-blank-live.e2e.mjs  # repo file (same commit as lock 2026-12-11T11:01:30Z; field: ~/LENSIQ-field/evals/gate-hall-h/relock-1211h/exam-hall-blank-live.e2e.mjs)
+# field only relock-1211h/NOTE.txt (lock 2026-12-11T11:01:30Z: no repo file uses it)
+# relock-1211h (2026-12-11, branch next-1211-c): RE-LOCK tests/e2e/exam-hall-blank-live.e2e.mjs, the hall page is brought to the front before the camera freezes (a hidden page's camera is paused on purpose); assertions unchanged, still fails before the fix. See relock-1211h/NOTE.txt.
