@@ -70,7 +70,12 @@
     if (r.ok && r.kind === "hb" && !knownNodes.has(m.node)) { knownNodes.add(m.node); sendProfiles(); }
     if (r.ok && r.kind !== "hb") changed(); else renderNodes();
   }
-  function sendProfiles() { if (link && board) link.send({ v: 1, type: "prof", room, t: Date.now(), profiles: board.profiles, pt: board.profT }); }
+  /** @returns {boolean} false when the message was refused (too many profiles for one message): said in the status line */
+  function sendProfiles() {
+    if (!link || !board || link.send({ v: 1, type: "prof", room, t: Date.now(), profiles: board.profiles, pt: board.profT })) return true;
+    engine(profNotSent, "warn"); return false;
+  }
+  const profNotSent = () => T("exam.db.profNotSent", "ส่งเงื่อนไขของที่นั่งให้เครื่องในห้องไม่ได้ (มีเงื่อนไขมากเกินกว่าที่ส่งได้ในครั้งเดียว) — ลดจำนวนเงื่อนไข หรือแจ้งผู้ดูแลระบบ");
 
   /* ---------- rendering ---------- */
   function spark(seat, now) {
@@ -250,8 +255,8 @@
     const seat = U.cleanSeat($("#accSeat").value);
     if (!seat) { $("#accSeat").focus(); return accMsg(() => T("exam.db.needSeat", "กรอกเลขที่นั่ง"), "warn"); }
     board.setProfile(seat, { gazeOff: $("#accGaze").checked, readAloud: $("#accRead").checked, breaks: $("#accBreaks").checked, noFaceX: +$("#accNoFace").value, ticX: +$("#accTic").value });
-    board.addSeats([seat]); sendProfiles(); changed();
-    accMsg(() => T("exam.db.accSaved", "บันทึกเงื่อนไขของที่นั่ง {s} และส่งให้เครื่องในห้องแล้ว", { s: seat }), "ok");
+    board.addSeats([seat]); const sent = sendProfiles(); changed();
+    if (sent) accMsg(() => T("exam.db.accSaved", "บันทึกเงื่อนไขของที่นั่ง {s} และส่งให้เครื่องในห้องแล้ว", { s: seat }), "ok"); else accMsg(profNotSent, "warn");
   });
   $("#accList").addEventListener("click", e => {
     const b = /** @type {HTMLElement} */ (e.target).closest("[data-unacc]"); if (!b) return;

@@ -7,7 +7,7 @@
   const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   const sig = id => T("exam.sig." + id, (E().SIGNALS[id] || { th: id }).th);
   const lvl = l => T("exam.lvl." + l, E().LEVEL_TH[l] || l);
-  const WHAT_TH = { phone: "โทรศัพท์", book: "หนังสือ", laptop: "แล็ปท็อป", screen: "จอภาพ", copy: "คัดลอก", cut: "ตัด", contextmenu: "คลิกขวา",
+  const WHAT_TH = { noframes: "กล้องไม่ส่งภาพ", phone: "โทรศัพท์", book: "หนังสือ", laptop: "แล็ปท็อป", screen: "จอภาพ", copy: "คัดลอก", cut: "ตัด", contextmenu: "คลิกขวา",
     print: "สั่งพิมพ์", printscreen: "ปุ่มจับภาพหน้าจอ", offline: "หลุด", online: "กลับมา",
     dark: "มืดเกินไป", bright: "สว่างเกินไป", backlight: "แสงย้อน", blur: "ภาพเบลอ", flat: "ภาพไม่มีรายละเอียด",
     faceoff: "ตัวตรวจใบหน้าทำงานในเครื่องนี้ไม่ได้" };

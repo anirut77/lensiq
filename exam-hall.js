@@ -205,9 +205,18 @@
   /* ---------- camera / detection ---------- */
   // a camera that is on but sends no picture (acceptance sheet E2): said plainly, no detection on a blank picture (it would raise
   // false empty-seat signals) and monitoring cannot start; cleared when frames come
-  let noFrames = false;
+  let noFrames = false, lastVF = 0, vfOn = false;
+  // a stream that froze keeps its video size: new frames are counted with requestVideoFrameCallback (none for 4 s = no picture)
+  function watchFrames() {
+    lastVF = performance.now(); if (vfOn || !video.requestVideoFrameCallback) return; vfOn = true;
+    const f = () => { lastVF = performance.now(); video.requestVideoFrameCallback(f); }; video.requestVideoFrameCallback(f);
+  }
   const noFramesText = () => T("exam.hall.noFrames", "กล้องเปิดแล้วแต่ไม่ส่งภาพ: ลองปิดโปรแกรมอื่นที่ใช้กล้อง เลือกกล้องตัวอื่น หรือโหลดหน้านี้ใหม่ — ยังเริ่มเฝ้าดูไม่ได้");
-  function setNoFrames(on) { if (on === noFrames) return; noFrames = on; if (on) engine(noFramesText, "warn"); else engine(() => T("exam.hall.camBack", "กล้องกลับมาแล้ว"), "ok"); }
+  function setNoFrames(on) {
+    if (on === noFrames) return; noFrames = on;
+    if (on) { engine(noFramesText, "warn"); if (monitoring) send({ seat: "", sig: "setup", lvl: "setup", t: Date.now(), what: "noframes" }); } // the dashboard logs it
+    else engine(() => T("exam.hall.camBack", "กล้องกลับมาแล้ว"), "ok");
+  }
   async function startCamera() {
     engine(() => T("exam.hall.loading", "กำลังเปิดกล้องและโหลดโมเดล (ในเครื่องนี้)..."));
     try {
@@ -216,7 +225,7 @@
         // the highest size the camera has: 3840x2160, then 1920x1080, then 1280x720 (what arrived is shown in the setup check)
         facing: "environment", ideal: SC.ladder.map(r => ({ width: r.width, height: r.height })), persistKey: "lq-exam-hall-cam",
         onChange: (c, ev) => {
-          if (ev.type === "started") { peopleAt = 0; loadSeats(); renderSc(); } // another camera / view: the old people count is not this view's
+          if (ev.type === "started") { peopleAt = 0; lastVF = performance.now(); loadSeats(); renderSc(); } // another camera / view: the old people count is not this view's
           else if (ev.type === "ended") engine(() => T("exam.hall.camLost", "สัญญาณกล้องหลุด — กำลังลองเชื่อมต่อใหม่"), "warn");
           else if (ev.type === "reconnected") { engine(() => T("exam.hall.camBack", "กล้องกลับมาแล้ว"), "ok"); if (monitoring && clipCfg.on) armClips(); }
         }
@@ -224,7 +233,7 @@
       const [, b] = await Promise.all([cam.start(), TEST ? Promise.resolve("test") : loadDetector()]);
       try { cam.attach($("#camPick")); } catch (e) { /* one camera */ }
       loadSeats();
-      noFrames = false; if (!video.videoWidth) setNoFrames(true); else engine(() => "", "ok"); // owner rule 2026-11-15: no idle status at rest (loading or failure only)
+      noFrames = false; watchFrames(); if (!video.videoWidth) setNoFrames(true); else engine(() => "", "ok"); // owner rule 2026-11-15: no idle status at rest (loading or failure only)
       if (!running) { running = true; loop(); }
       renderSc();
       clearInterval(hbTimer); hbTimer = setInterval(heartbeat, 5000); heartbeat();
@@ -550,7 +559,7 @@
     const t0 = performance.now();
     turn++;
     try {
-      const blank = !video.videoWidth || video.readyState < 2;
+      const blank = !document.hidden && (!video.videoWidth || video.readyState < 2 || (vfOn && performance.now() - lastVF > 4000));
       setNoFrames(blank);
       const d = blank ? null : await detect();
       if (d) {
@@ -573,6 +582,7 @@
     const msg = { v: 1, type: "ev", room, node: nodeId, src: "hall", seat: ev.seat || "", sig: ev.sig, lvl: ev.lvl, t: Math.round(ev.t), id: "e" + (++evSeq).toString(36) + "-" + evTag };
     for (const k of ["dur", "n"]) if (Number.isFinite(ev[k])) msg[k] = ev[k];
     if (ev.code) msg.code = ev.code;
+    if (ev.what) msg.what = ev.what;
     if (link && link.send(msg)) sent.push(msg);
     if (msg.seat && msg.lvl !== "info" && msg.lvl !== "setup") seatFlag[msg.seat] = msg.lvl;
     if (msg.sig === "back" && msg.seat) delete seatFlag[msg.seat];
