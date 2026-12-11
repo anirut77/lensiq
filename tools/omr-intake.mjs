@@ -85,7 +85,7 @@ export function measure(dir) {
     const s = src.find(r => r[0] === file), n = s ? String(s[3] || "").toLowerCase() : "";
     return /pencil|ดินสอ/.test(n) && /pen\b|ปากกา/.test(n) ? "mixed" : /pencil|ดินสอ/.test(n) ? "pencil" : /pen\b|ปากกา/.test(n) ? "pen" : "unknown"; };
   const photos = readdirSync(dir).filter(f => /\.(jpe?g|png|heic|tiff?)$/i.test(f)).sort();
-  const res = { photos: photos.length, keyed: 0, all: acc(), by: {}, why: {} };
+  const res = { photos: photos.length, keyed: 0, all: acc(), by: {}, why: {}, perPhoto: [] };
   if (!photos.length) return res;
   const tmp = mkdtempSync(join(tmpdir(), "omr-intake-"));
   try {
@@ -101,8 +101,10 @@ export function measure(dir) {
         if (x && x.ok && x.code.match && x.code.examMatch !== false) { r = x; form = f; break; }
         if (!r || (x && x.ok)) r = x;
       }
-      const ink = inkOf(file, row), A = [res.all, res.by[ink] = res.by[ink] || acc()];
+      const ink = inkOf(file, row), one = Object.assign(acc(), { file, ink }), A = [res.all, res.by[ink] = res.by[ink] || acc(), one];
       const refused = !form ? (r && !r.ok ? r.why : "format") : null;
+      if (refused) one.why = refused;
+      res.perPhoto.push(one);
       for (const X of A) { X.sheets++; if (refused) X.refused++; }
       if (refused) res.why[refused] = (res.why[refused] || 0) + 1;
       const n = form ? form.n : Math.max(0, ...qCols.map(([q]) => q + 1));
