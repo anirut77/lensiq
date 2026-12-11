@@ -6,6 +6,7 @@
 //   - a state file records each measured photo set by hash: the same set is measured once, a changed set again
 //   - the result text is numbers only: per photo a CODE (the file name only when it is a plain code such as xs-001,
 //     otherwise 'h' + 8 hex of its sha256), never a file name with a person's name, never an extension or path
+// relock9: the 'no path' check looks for a path (/Users, intake/, LENSIQ-field), not every '/' — the counts are written k/n.
 const test = require("node:test");
 const assert = require("node:assert/strict");
 const path = require("node:path");
@@ -61,7 +62,7 @@ test("formatResult: numbers and codes only", async () => {
   const res = { photos: 2, keyed: 2, all: { ...z, sheets: 2, rows: 40 }, by: { pen: z, pencil: z }, why: { dark: 1 },
     perPhoto: [{ file: "สมชาย ใจดี.jpg", ink: "pen", ...z }, { file: "xs-002.jpg", ink: "pencil", ...z, refused: 1, why: "dark" }] };
   const t = formatResult(res, { at: "2026-12-11T10:00:00Z", set: "0123456789abcdef", exit: 1 });
-  assert.ok(!/สมชาย|ใจดี|\.jpe?g|\.png|\//i.test(t), "no person's name, no extension, no path: " + t);
+  assert.ok(!/สมชาย|ใจดี|\.jpe?g|\.png|\/Users|intake\/|LENSIQ-field/i.test(t), "no person's name, no extension, no path: " + t);
   assert.match(t, /\bh[0-9a-f]{8}\b/); assert.match(t, /\bxs-002\b/);
   assert.match(t, /SILENT 1/); assert.match(t, /exit 1/);
   assert.match(t, /pencil/); assert.match(t, /pen\b/);
