@@ -102,3 +102,11 @@ a6cc9be90228690dcfcb93289b2376485130627bcf0041d1fc1eea5f9b80d91b  tests/e2e/exam
 0a3230041fdffabbc642b65fb30c65ca80ff27be5f673e6f544e97a96f5b2715  tests/e2e/exam-hall-blank-live.e2e.mjs  # repo file (same commit as lock 2026-12-11T11:01:30Z; field: ~/LENSIQ-field/evals/gate-hall-h/relock-1211h/exam-hall-blank-live.e2e.mjs)
 # field only relock-1211h/NOTE.txt (lock 2026-12-11T11:01:30Z: no repo file uses it)
 # relock-1211h (2026-12-11, branch next-1211-c): RE-LOCK tests/e2e/exam-hall-blank-live.e2e.mjs, the hall page is brought to the front before the camera freezes (a hidden page's camera is paused on purpose); assertions unchanged, still fails before the fix. See relock-1211h/NOTE.txt.
+# locked 2026-12-11T16:06:50Z (tools/eval-guard.mjs lock, 3 files)
+81e39acea8f1e8042b1fb3e134e1623019fe61856e027489252354de92764f01  relock-1212a/exam-dashboard-clock.e2e.mjs
+37010e253465c230c8b798e7484bbf9c72ff233514fb22257099c39753cc4078  relock-1212a/exam-hall-visibility.e2e.mjs
+f0203b829a9af9fcb7d8d4cace252ce95ab1be0128e1639a5832c0f5e489e1d2  relock-1212a/NOTE.txt
+81e39acea8f1e8042b1fb3e134e1623019fe61856e027489252354de92764f01  tests/e2e/exam-dashboard-clock.e2e.mjs  # repo file (same commit as lock 2026-12-11T16:06:50Z; field: ~/LENSIQ-field/evals/gate-hall-h/relock-1212a/exam-dashboard-clock.e2e.mjs)
+37010e253465c230c8b798e7484bbf9c72ff233514fb22257099c39753cc4078  tests/e2e/exam-hall-visibility.e2e.mjs  # repo file (same commit as lock 2026-12-11T16:06:50Z; field: ~/LENSIQ-field/evals/gate-hall-h/relock-1212a/exam-hall-visibility.e2e.mjs)
+# field only relock-1212a/NOTE.txt (lock 2026-12-11T16:06:50Z: no repo file uses it)
+# relock-1212a (2026-12-11 local, branch exam-1212): NEW tests/e2e/exam-dashboard-clock.e2e.mjs (fast-clock change ignored -> the dashboard says so once per burst; FAILS on main c5413616) and tests/e2e/exam-hall-visibility.e2e.mjs (hall page hidden 6 s and shown again: no false noframes; PASSES on main, regression lock). See relock-1212a/NOTE.txt.
