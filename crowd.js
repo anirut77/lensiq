@@ -389,7 +389,8 @@
       rp.hours.forEach((p, i) => {
         const row = el("tr");
         const io = line || p.in || p.out;
-        for (const v of [i + 1, hh(p.h) + "–" + hh((p.h + 1) % 24), (p.low ? "≥ " : "") + p.avg.toFixed(1), (p.low ? "≥ " : "") + p.peak, p.uniq, io ? p.in : "—", io ? p.out : "—"]) row.appendChild(el("td", "", String(v)));
+        const ge = p.low ? "≥ " : ""; // a dense hour: every count of the row is a lower bound (the CSV's one flag per row)
+        for (const v of [i + 1, hh(p.h) + "–" + hh((p.h + 1) % 24), ge + p.avg.toFixed(1), ge + p.peak, ge + p.uniq, io ? ge + p.in : "—", io ? ge + p.out : "—"]) row.appendChild(el("td", "", String(v)));
         body.appendChild(row);
       });
       tb.appendChild(body); tw.appendChild(tb); box.appendChild(tw);
@@ -457,8 +458,9 @@
     const lowHours = Array.from({ length: 24 }, (_, h) => h).filter(h => C.isLowHour(day, h));
     if (lowHours.length) kv(T("cr.sum.low", "ช่วงที่ภาพหนาแน่นเกินไป (ตัวเลขเป็นค่าต่ำสุด)"), T("cr.sum.lowV", "{m} นาที ในชั่วโมง {hs}",
       { m: (lowHours.reduce((a, h) => a + day.lowH[h], 0) / 60000).toFixed(1), hs: lowHours.map(hh).join(", ") }));
-    kv(T("cr.sum.visitors", "ผู้เข้าชมรวม (ประมาณ)"), String(visitors));
-    kv(T("cr.t.inout", "เข้า / ออก (เส้นนับ)"), line || day.in || day.out ? `${day.in} / ${day.out}` : "—");
+    const geD = lowHours.length ? "≥ " : ""; // any dense hour: the day's visitors and in / out include dense time (as the peak report)
+    kv(T("cr.sum.visitors", "ผู้เข้าชมรวม (ประมาณ)"), geD + visitors);
+    kv(T("cr.t.inout", "เข้า / ออก (เส้นนับ)"), line || day.in || day.out ? `${geD}${day.in} / ${geD}${day.out}` : "—");
     kv(T("cr.sum.peakH", "ช่วงเวลาคนเยอะ"), peaks.length ? peaks.map(p => hh(p.h)).join(", ") : "—");
     kv(T("cr.t.dwell", "เวลาอยู่ในโซนเฉลี่ย"), dwellAll(P) ? ZC.fmtMS(dwellAll(P)) : "—");
     if (day.funnel.pass) kv(T("cr.sum.funnel", "กรวยหน้าร้าน"), T("cr.sum.funnelV", "ผ่าน {p} → หยุดดู {s} → เข้า {e}", { p: day.funnel.pass, s: day.funnel.stop, e: day.in }));
@@ -481,12 +483,13 @@
 
   // ---------- CSV ----------
   const LOWC = () => T("cr.csv.low", "ค่าต่ำสุด (ภาพหนาแน่น)"); // 1 = the row's numbers include time when the scene was too dense
+  const anyLowHour = day => Array.from({ length: 24 }, (_, h) => h).some(h => C.isLowHour(day, h));
   function csv(P) {
     const day = C.ensureDay(P.day), rows = [];
     if (day.demo) rows.push([T("cr.csv.demo", "ข้อมูลจำลอง (โหมดตัวอย่าง) — ไม่ใช่ตัวเลขจริง")]);
     rows.push([T("cr.csv.site", "จุด/อีเวนต์"), String(P.settings.siteName || ""), T("cr.csv.date", "วันที่"), day.date]);
     rows.push([T("cr.t.peak", "มากสุดวันนี้"), day.peak, day.peakAt ? new Date(day.peakAt).toISOString() : "", T("cr.csv.in", "เข้า"), day.in, T("cr.csv.out", "ออก"), day.out,
-      T("cr.sum.visitors", "ผู้เข้าชมรวม (ประมาณ)"), day.hourly.uniq.reduce((a, b) => a + b, 0), LOWC(), day.peakLow ? 1 : 0]);
+      T("cr.sum.visitors", "ผู้เข้าชมรวม (ประมาณ)"), day.hourly.uniq.reduce((a, b) => a + b, 0), LOWC(), day.peakLow || anyLowHour(day) ? 1 : 0]);
     rows.push([]);
     // lower-bound flag (Crowd F6/A4b): appended as the LAST column of each table; the columns before it keep their place
     rows.push([T("zq.csv.h1", "ชั่วโมง"), T("cr.csv.avg", "คนในภาพเฉลี่ย"), T("cr.csv.max", "สูงสุด"), T("cr.csv.in", "เข้า"), T("cr.csv.out", "ออก"), T("cr.csv.uniq", "ผู้เข้าชม (ประมาณ)"), T("zq.csv.h3", "นาทีที่วัด"), LOWC()]);
@@ -532,9 +535,10 @@
     rows.push([T("cr.mk.sumH", "สรุป")]);
     rows.push([T("cr.mk.k", "ตัวชี้วัด"), T("cr.mk.v", "ค่า"), LOWC()]);
     const pk = t.peak, top = pk.hours[0];
-    rows.push([T("cr.sum.visitors", "ผู้เข้าชมรวม (ประมาณ)"), pk.visitors]);
-    rows.push([T("cr.mk.in", "เข้าทั้งวัน (เส้นนับ, คน)"), day.in]);
-    rows.push([T("cr.mk.out", "ออกทั้งวัน (เส้นนับ, คน)"), day.out]);
+    const lowDay = anyLowHour(day) ? 1 : 0; // the day's visitors / in / out include every dense hour
+    rows.push([T("cr.sum.visitors", "ผู้เข้าชมรวม (ประมาณ)"), pk.visitors, lowDay]);
+    rows.push([T("cr.mk.in", "เข้าทั้งวัน (เส้นนับ, คน)"), day.in, lowDay]);
+    rows.push([T("cr.mk.out", "ออกทั้งวัน (เส้นนับ, คน)"), day.out, lowDay]);
     rows.push([T("cr.mk.peakN", "คนในภาพสูงสุดพร้อมกัน (คน)"), day.peak, day.peakLow ? 1 : 0]);
     rows.push([T("cr.mk.peakAt", "เวลาที่คนในภาพสูงสุด"), day.peakAt ? ZC.fmtClock(day.peakAt) : ""]);
     rows.push([T("cr.mk.peakH", "ชั่วโมงที่คนเยอะสุด"), top ? hh(top.h) + "–" + hh((top.h + 1) % 24) : ""]);
