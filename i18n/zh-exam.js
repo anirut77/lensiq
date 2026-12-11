@@ -56,6 +56,7 @@
   "exam.db.needRoom": "请输入考场代码（英文字母或数字）",
   "exam.db.needSeat": "请输入座位号",
   "exam.db.needWho": "请先输入监考老师姓名 — 每次检查都需记录检查人",
+  "exam.db.saveFail": "无法在本设备上保存事件（存储空间可能已满）— 关闭页面前请先导出 CSV",
   "exam.db.noNodes": "尚无设备连接",
   "exam.db.noSeats": "尚无座位 — 请输入座位范围，或等待考场设备的事件",
   "exam.db.nodeHall": "考场摄像头设备",
