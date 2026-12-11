@@ -130,6 +130,7 @@
   "exam.db.x2": "2 倍",
   "exam.db.x3": "3 倍",
   "exam.hall.camBack": "摄像头已恢复",
+  "exam.hall.noFrames": "摄像头已打开但没有画面：请关闭其他使用摄像头的程序、换一个摄像头或重新加载本页 — 暂时无法开始监看",
   "exam.hall.camErr": "无法打开摄像头：{m}",
   "exam.hall.camFirst": "请先打开摄像头",
   "exam.hall.camLost": "摄像头信号中断 — 正在尝试重新连接",

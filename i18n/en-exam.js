@@ -130,6 +130,7 @@
   "exam.db.x2": "2 ×",
   "exam.db.x3": "3 ×",
   "exam.hall.camBack": "Camera is back",
+  "exam.hall.noFrames": "The camera is on but sends no picture: close other apps using the camera, pick another camera or reload this page — monitoring cannot start yet",
   "exam.hall.camErr": "Could not open the camera: {m}",
   "exam.hall.camFirst": "Open the camera first",
   "exam.hall.camLost": "Camera signal lost — trying to reconnect",

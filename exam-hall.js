@@ -203,6 +203,11 @@
   }
 
   /* ---------- camera / detection ---------- */
+  // a camera that is on but sends no picture (acceptance sheet E2): said plainly, no detection on a blank picture (it would raise
+  // false empty-seat signals) and monitoring cannot start; cleared when frames come
+  let noFrames = false;
+  const noFramesText = () => T("exam.hall.noFrames", "กล้องเปิดแล้วแต่ไม่ส่งภาพ: ลองปิดโปรแกรมอื่นที่ใช้กล้อง เลือกกล้องตัวอื่น หรือโหลดหน้านี้ใหม่ — ยังเริ่มเฝ้าดูไม่ได้");
+  function setNoFrames(on) { if (on === noFrames) return; noFrames = on; if (on) engine(noFramesText, "warn"); else engine(() => T("exam.hall.camBack", "กล้องกลับมาแล้ว"), "ok"); }
   async function startCamera() {
     engine(() => T("exam.hall.loading", "กำลังเปิดกล้องและโหลดโมเดล (ในเครื่องนี้)..."));
     try {
@@ -219,7 +224,7 @@
       const [, b] = await Promise.all([cam.start(), TEST ? Promise.resolve("test") : loadDetector()]);
       try { cam.attach($("#camPick")); } catch (e) { /* one camera */ }
       loadSeats();
-      engine(() => "", "ok"); // owner rule 2026-11-15: no idle status at rest (loading or failure only)
+      noFrames = false; if (!video.videoWidth) setNoFrames(true); else engine(() => "", "ok"); // owner rule 2026-11-15: no idle status at rest (loading or failure only)
       if (!running) { running = true; loop(); }
       renderSc();
       clearInterval(hbTimer); hbTimer = setInterval(heartbeat, 5000); heartbeat();
@@ -545,7 +550,9 @@
     const t0 = performance.now();
     turn++;
     try {
-      const d = await detect();
+      const blank = !video.videoWidth || video.readyState < 2;
+      setNoFrames(blank);
+      const d = blank ? null : await detect();
       if (d) {
         lastDets = d; peopleAt = performance.now(); quality(t0);
         if (lastTick) fpsEma = fpsEma ? fpsEma * 0.8 + 0.2 * (1000 / Math.max(1, t0 - lastTick)) : 1000 / Math.max(1, t0 - lastTick);
@@ -663,6 +670,7 @@
   $("#runBtn").addEventListener("click", () => {
     if (!running) { engine(() => T("exam.hall.camFirst", "เปิดกล้องก่อน"), "warn"); return; }
     if (!monitoring && !seats.length) { engine(() => T("exam.hall.seatsFirst", "วาดหรือสร้างที่นั่งก่อนเริ่มเฝ้าดู"), "warn"); return; }
+    if (!monitoring && noFrames) { engine(noFramesText, "warn"); return; }
     monitoring = !monitoring;
     clips.lock(); // the kept-clip list is re-locked whenever monitoring starts or stops (invigilator PIN)
     if (monitoring) { scSet(false); pcSet(false); rebuild(); examStart = Date.now(); if (clipCfg.on) armClips(); } // the setup check never runs during the exam
