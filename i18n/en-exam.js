@@ -56,6 +56,7 @@
   "exam.db.needRoom": "Enter the exam room code (English letters or digits)",
   "exam.db.needSeat": "Enter a seat number",
   "exam.db.needWho": "Enter the invigilator’s name first — every check is recorded with who checked",
+  "exam.db.saveFail": "Could not save the events on this device (storage may be full) — export the CSV before you close the page",
   "exam.db.noNodes": "No device connected yet",
   "exam.db.noSeats": "No seats yet — enter a seat range or wait for events from the room",
   "exam.db.nodeHall": "Exam hall camera",

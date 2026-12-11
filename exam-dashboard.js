@@ -15,7 +15,7 @@
   const K = { db: "lq-exam-db", board: r => "lq-exam-board-" + r };
   let lastImport = null;
   const importMsg = () => { if (lastImport) $("#importMsg").textContent = T("exam.db.imported", "นำเข้า {n} เหตุการณ์ (ข้าม {k})", lastImport); };
-  let room = "", board = null, link = null, ver = 0, saveT = null, rendered = -1;
+  let room = "", board = null, link = null, ver = 0, saveT = null, rendered = -1, dirty = false;
   const knownNodes = new Set();
 
   let lastEngine = null; // re-rendered on every language switch (status text is written by JS, not data-i18n)
@@ -35,14 +35,22 @@
     return out.slice(0, 200);
   }
   const seatSort = (a, b) => { const x = +a, y = +b; return Number.isFinite(x) && Number.isFinite(y) ? x - y : String(a).localeCompare(String(b)); };
-  // saved at most 300 ms after the first unsaved change (a live node sends often: a timer reset on every message never fired), and on pagehide
-  function changed() { ver++; if (!saveT) saveT = setTimeout(save, 300); render(); }
-  function save() { clearTimeout(saveT); saveT = null; if (board) U.store.set(K.board(room), board.toJSON()); }
+  // saved at most 300 ms after the first unsaved change (a live node sends often: a timer reset on every message never fired) and on
+  // pagehide, only when this tab has unsaved changes; another tab's save of the same room is merged in first (newest decision per
+  // alert kept, nothing removed), so two tabs never undo each other's decisions
+  function changed() { ver++; dirty = true; if (!saveT) saveT = setTimeout(save, 300); render(); }
+  function save() {
+    clearTimeout(saveT); saveT = null;
+    if (!board || !dirty) return;
+    if (board.merge(U.store.get(K.board(room), null))) { rendered = -1; render(); }
+    if (U.store.set(K.board(room), board.toJSON())) { dirty = false; return; }
+    engine(() => T("exam.db.saveFail", "บันทึกเหตุการณ์ลงเครื่องนี้ไม่ได้ (พื้นที่เก็บข้อมูลอาจเต็ม) — ส่งออก CSV ไว้ก่อนปิดหน้า"), "warn");
+  }
   W.addEventListener("pagehide", save);
 
   /* ---------- join / messages ---------- */
   function join(r) {
-    if (saveT && board && r !== room) save(); // the room being left keeps its last changes
+    if (dirty && board && r !== room) save(); // the room being left keeps its last changes
     room = r;
     board = E.createBoard({ room });
     const saved = U.store.get(K.board(room), null);
@@ -54,7 +62,7 @@
     knownNodes.clear();
     engine(() => T("exam.db.joined", "เปิดแดชบอร์ดห้อง {r} แล้ว — รอเหตุการณ์จากเครื่องในห้อง", { r: room }), "ok");
     sendProfiles();
-    changed();
+    dirty = false; ver++; render(); // opening a room changes nothing: no save until something happens here
   }
   function onMessage(m) {
     if (!board) return;
