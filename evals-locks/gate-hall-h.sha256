@@ -56,3 +56,9 @@ bf0f023857889df488b075a7890a7e85e5191a21f3fa2ddf33bcec409762a0f5  relock-1211b/e
 bf0f023857889df488b075a7890a7e85e5191a21f3fa2ddf33bcec409762a0f5  tests/e2e/exam-dashboard-tabs.e2e.mjs  # repo file (same commit as lock 2026-12-11T09:40:34Z; field: ~/LENSIQ-field/evals/gate-hall-h/relock-1211b/exam-dashboard-tabs.e2e.mjs)
 # field only relock-1211b/NOTE.txt (lock 2026-12-11T09:40:34Z: no repo file uses it)
 # relock-1211b (2026-12-11, branch next-1211-a, Fable risk on integ-exam): NEW tests/e2e/exam-dashboard-tabs.e2e.mjs, two dashboard tabs on one room keep every decision (stale tab closing, decisions in both tabs) and a full storage is reported; locked before the save merge. See relock-1211b/NOTE.txt.
+# locked 2026-12-11T11:21:10Z (tools/eval-guard.mjs lock, 2 files)
+dda82895a8aa3dd6031d106d3c76e0f33161037289860b49ecbeed58877acd80  relock-1211i/exam-hall-log.e2e.mjs
+5558925ac77cae96b28ea7f5adc1014a9e606b493e2dc4a4bb57b1ce99fc7043  relock-1211i/NOTE.txt
+dda82895a8aa3dd6031d106d3c76e0f33161037289860b49ecbeed58877acd80  tests/e2e/exam-hall-log.e2e.mjs  # repo file (same commit as lock 2026-12-11T11:21:10Z; field: ~/LENSIQ-field/evals/gate-hall-h/relock-1211i/exam-hall-log.e2e.mjs)
+# field only relock-1211i/NOTE.txt (lock 2026-12-11T11:21:10Z: no repo file uses it)
+# relock-1211i (2026-12-11, branch next-1211-a, CI 48762542481): RE-LOCK tests/e2e/exam-hall-log.e2e.mjs, CSV parsed as CSV (a locale time cell holds a comma), dashboards in en-US / UTC like the runner, and the time cell must be ISO 8601 local time with offset (stricter); locked before the CSV time change. See relock-1211i/NOTE.txt.

@@ -27,7 +27,23 @@ const CAPTURE = `window.__dl = []; window.__printed = 0; window.print = () => { 
     window.__dl.push({ name, pending: true }); const k = window.__dl.length - 1;
     fetch(href).then(r => r.arrayBuffer()).then(b => { const u = new Uint8Array(b);
       window.__dl[k] = { name, bom: u[0] === 0xef && u[1] === 0xbb && u[2] === 0xbf, text: new TextDecoder().decode(u) }; }); };`;
-const csvRows = text => text.replace(/^﻿/, "").split("\r\n").filter(Boolean);
+// RE-LOCK relock-1211i (CI 48762542481): rows are parsed as CSV (quoted cells may hold commas, as a locale time "12/11/2026,
+// 10:34:34 AM" did on the CI runner), never split on every comma; checks use the stable fields
+const parseCsv = text => {
+  const rows = []; let row = [], cell = "", q = false; const t = text.replace(/^\uFEFF/, "");
+  for (let i = 0; i < t.length; i++) {
+    const c = t[i];
+    if (q) { if (c === '"' && t[i + 1] === '"') { cell += '"'; i++; } else if (c === '"') q = false; else cell += c; continue; }
+    if (c === '"') q = true; else if (c === ",") { row.push(cell); cell = ""; } else if (c === "\r" && t[i + 1] === "\n") { row.push(cell); rows.push(row); row = []; cell = ""; i++; } else cell += c;
+  }
+  if (cell || row.length) { row.push(cell); rows.push(row); }
+  return rows;
+};
+// the time cell: ISO 8601 local time with its UTC offset ("2026-12-11 10:34:34 +00:00"), the same on every machine and locale
+const ISO_LOCAL = /^(\d{4}-\d\d-\d\d) (\d\d:\d\d:\d\d) ([+-]\d\d:\d\d)$/;
+const isoMs = s => { const m = ISO_LOCAL.exec(s); return m ? Date.parse(`${m[1]}T${m[2]}${m[3]}`) : NaN; };
+// CI-like browser locale and time zone for the dashboards (the runner is en-US / UTC; this Mac is th-TH / +07:00)
+const CI_LOCALE = async p => { await p.send("Emulation.setLocaleOverride", { locale: "en-US" }); await p.send("Emulation.setTimezoneOverride", { timezoneId: "UTC" }); };
 
 export default async function ({ base, launch, check, fakeCams }) {
   const browser = await launch();
@@ -39,6 +55,7 @@ export default async function ({ base, launch, check, fakeCams }) {
       await hall.waitFor("window.__LQ_EXAM_HALL && window.LQI18N", 8000);
       await hall.evaluate(() => { localStorage.removeItem("lq-exam-seats"); localStorage.removeItem("lq-exam-hall"); });
       db = await browser.newPage(null, { initScripts: ["try { localStorage.setItem('lq-lang', 'th'); } catch (e) {}"] });
+      await CI_LOCALE(db);
       await db.goto(`${base}/exam-dashboard.html?room=${ROOM}`);
       await db.waitFor("window.__LQ_EXAM_DB && __LQ_EXAM_DB.board", 8000);
       await hall.evaluate(r => { document.querySelector("#room").value = r; document.querySelector("#nodeName").value = "front"; document.querySelector("#setupForm").requestSubmit(); }, ROOM);
@@ -86,19 +103,26 @@ export default async function ({ base, launch, check, fakeCams }) {
         assert(/\.csv$/.test(f.name) && f.name.includes("HALLLOG"), "file name " + f.name);
         assert(f.bom && f.text.includes("\r\n"), "UTF-8 BOM and CRLF (opens in Excel)");
         assert(!/data:|blob:|base64/.test(f.text), "no image data in the CSV");
-        const rows = csvRows(f.text), head = rows[0];
+        const rows = parseCsv(f.text), head = rows[0].join(",");
         if (lang === "th") assert(/^เวลา,ห้อง,ที่นั่ง,เหตุผล/.test(head), "Thai header: " + head);
         else assert(!THAI.test(f.text) && /^Time,/i.test(head) && /Seat/i.test(head) && /Reason/i.test(head), "English header and no Thai: " + head + " | " + (f.text.match(/.{0,30}[฀-๿]+.{0,30}/) || [""])[0]);
         const labels = await db.evaluate(() => ({ phone: window.LQExamUI.sig("phone"), extra: window.LQExamUI.sig("extra") }));
-        const row = (seat, sig) => rows.slice(1).find(r => r.split(",")[1] === "HALLLOG" && r.split(",")[2] === seat && r.includes(labels[sig]));
+        assert(rows.every(r => r.length === rows[0].length), "every row has the header's column count: " + rows.map(r => r.length).join(","));
+        const row = (seat, sig) => rows.slice(1).find(r => r[1] === "HALLLOG" && r[2] === seat && r[3].includes(labels[sig]));
         const ph = row("4", "phone"), ex = row("3", "extra");
-        assert(ph && ex, `a row for the phone at seat 4 and the extra person at seat 3 (labels ${JSON.stringify(labels)}): ` + rows.slice(1, 6).join(" / "));
-        assert(ph.includes("T. Somsri") && ex.includes("T. Somsri"), "who checked is in both rows");
+        assert(ph && ex, `a row for the phone at seat 4 and the extra person at seat 3 (labels ${JSON.stringify(labels)}): ` + rows.slice(1, 6).map(r => r.join("|")).join(" / "));
+        assert(ph[5] === "T. Somsri" && ex[5] === "T. Somsri", "who checked is in both rows: " + ph[5] + " / " + ex[5]);
         const outs = await db.evaluate(() => { const b = __LQ_EXAM_DB.board; return b.alerts.filter(a => a.sig === "phone" || a.sig === "extra").map(a => a.status); });
         assert(outs.length === 2, "two decided alerts");
-        assert(ph.split(",")[6] && ex.split(",")[6] && ph.split(",")[6] !== ex.split(",")[6], "outcome column differs for 'going' and 'no issue': " + ph.split(",")[6] + " / " + ex.split(",")[6]);
+        assert(ph[6] && ex[6] && ph[6] !== ex[6], "outcome column differs for 'going' and 'no issue': " + ph[6] + " / " + ex[6]);
         const times = await db.evaluate(() => __LQ_EXAM_DB.board.rows().map(r => r.t));
         assert(times.length === rows.length - 1 && times.every((t, i) => !i || t >= times[i - 1]), "one CSV row per log row, in time order");
+        // RE-LOCK relock-1211i (STRICTER): the time cell is ISO 8601 local time with offset (a locale date such as "12/11/2026" is
+        // ambiguous in a committee record: 11 December or 12 November) and it is the event's time to the second
+        rows.slice(1).forEach((r, i) => {
+          assert(ISO_LOCAL.test(r[0]), "time cell is ISO 8601 with offset: " + r[0]);
+          assert(Math.abs(isoMs(r[0]) - times[i]) < 1000, `time cell ${r[0]} is the event time ${new Date(times[i]).toISOString()}`);
+        });
       });
 
       await check(`X2 print [${lang}]: the committee report lists the hall signals with who and outcome, the not-evidence note and a signature line`, async () => {
@@ -132,6 +156,7 @@ export default async function ({ base, launch, check, fakeCams }) {
       // an empty dashboard for the same room on another device: a separate browser context (own storage, no link to the live
       // node), the file imported there
       const db2 = await browser.newPage(null, { isolated: true, initScripts: ["try { localStorage.setItem('lq-lang', 'th'); } catch (e) {}"] });
+      await CI_LOCALE(db2);
       try {
         await db2.goto(`${base}/exam-dashboard.html?room=${ROOM}`);
         await db2.waitFor("window.__LQ_EXAM_DB && __LQ_EXAM_DB.board && __LQ_EXAM_DB.room === 'HALLLOG'", 8000);
@@ -144,8 +169,10 @@ export default async function ({ base, launch, check, fakeCams }) {
         await db2.evaluate(CAPTURE);
         await db2.evaluate(() => document.querySelector("#csvBtn").click());
         await db2.waitFor("window.__dl.length === 1 && !window.__dl[0].pending", 4000);
-        const rows = csvRows(await db2.evaluate(() => window.__dl[0].text));
-        assert(rows.slice(1).some(r => r.split(",")[2] === "4") && rows.slice(1).some(r => r.split(",")[2] === "3"), "imported hall signals in the CSV: " + rows.slice(0, 4).join(" / "));
+        // the node's file holds the node's events only; the invigilator's decisions are on the dashboard that made them, so the
+        // imported rows have no reviewer yet ("not checked"): only seat and reason are checked here
+        const rows = parseCsv(await db2.evaluate(() => window.__dl[0].text));
+        assert(rows.slice(1).some(r => r[2] === "4") && rows.slice(1).some(r => r[2] === "3"), "imported hall signals in the CSV: " + rows.slice(0, 4).map(r => r.join("|")).join(" / "));
         assert(!exceptions(db2).length, "exceptions: " + JSON.stringify(exceptions(db2).slice(0, 2)));
       } finally { await db2.close(); }
       await privacyScan(hall); await privacyScan(db);
