@@ -110,6 +110,7 @@
   "exam-clip-notice.e2e.mjs": 6,
   "exam-clip.e2e.mjs": 25,
   "exam-consent-reread.e2e.mjs": 19,
+  "exam-dashboard-clock-hold.e2e.mjs": 20,
   "exam-dashboard-clock.e2e.mjs": 20,
   "exam-dashboard-demo.e2e.mjs": 9,
   "exam-dashboard-profiles.e2e.mjs": 20,
