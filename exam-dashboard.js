@@ -42,7 +42,7 @@
   function save() {
     clearTimeout(saveT); saveT = null;
     if (!board || !dirty) return;
-    if (board.merge(U.store.get(K.board(room), null))) { rendered = -1; render(); }
+    if (board.merge(U.store.get(K.board(room), null))) { rendered = -1; render(); sendProfiles(); } // the nodes get the merged set
     if (U.store.set(K.board(room), board.toJSON())) { dirty = false; return; }
     engine(() => T("exam.db.saveFail", "บันทึกเหตุการณ์ลงเครื่องนี้ไม่ได้ (พื้นที่เก็บข้อมูลอาจเต็ม) — ส่งออก CSV ไว้ก่อนปิดหน้า"), "warn");
   }
@@ -70,7 +70,7 @@
     if (r.ok && r.kind === "hb" && !knownNodes.has(m.node)) { knownNodes.add(m.node); sendProfiles(); }
     if (r.ok && r.kind !== "hb") changed(); else renderNodes();
   }
-  function sendProfiles() { if (link && board) link.send({ v: 1, type: "prof", room, t: Date.now(), profiles: board.profiles }); }
+  function sendProfiles() { if (link && board) link.send({ v: 1, type: "prof", room, t: Date.now(), profiles: board.profiles, pt: board.profT }); }
 
   /* ---------- rendering ---------- */
   function spark(seat, now) {
