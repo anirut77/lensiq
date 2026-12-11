@@ -1,0 +1,5 @@
+# locked 2026-12-11T14:42:32Z (tools/eval-guard.mjs lock, 1 file)
+43d4c2e886ea860f2f03ab1544e699a131104b82072d3f30b9fea2b900bb180c  admin-attr-i18n.test.js
+43d4c2e886ea860f2f03ab1544e699a131104b82072d3f30b9fea2b900bb180c  tests/unit/admin-attr-i18n.test.js  # repo file (same commit as lock 2026-12-11T14:42:32Z; field: ~/LENSIQ-field/evals/sweep-1211-admin-attrs/admin-attr-i18n.test.js)
+# repo copy (byte-identical), locked 2026-12-11 BEFORE the fix on branch sweep-1211 (base 886d154e): admin.html Thai aria-label/placeholder go through data-i18n-attr
+43d4c2e886ea860f2f03ab1544e699a131104b82072d3f30b9fea2b900bb180c  tests/unit/admin-attr-i18n.test.js  # repo file
