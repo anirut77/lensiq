@@ -74,3 +74,11 @@ a8df50b7e252e5ddf0c691c247bf7bb7c24916b4fd9607d26f58d5958d5eb909  relock-1211e/N
 f8fc42a09d8a6e910d7de53fbfff3ed093e3c7ea62e768ac332fbf37875fd6ef  tests/e2e/exam-hall-webkit.e2e.mjs  # repo file (same commit as lock 2026-12-11T10:08:09Z; field: ~/LENSIQ-field/evals/gate-hall-h/relock-1211e/exam-hall-webkit.e2e.mjs)
 # field only relock-1211e/NOTE.txt (lock 2026-12-11T10:08:09Z: no repo file uses it)
 # relock-1211e (2026-12-11, branch next-1211-b): NEW tests/e2e/exam-hall-webkit.e2e.mjs, exam hall P3 (main flow in WebKit at 390 px, macOS shard); not run locally (no WebKit on the author's Mac). See relock-1211e/NOTE.txt.
+# locked 2026-12-11T10:27:22Z (tools/eval-guard.mjs lock, 3 files)
+3b347a4fb78ffb14b16a82de9ce4106982c279480972190fe8a17410295228ff  relock-1211f/exam-dashboard-profiles.e2e.mjs
+a6cc9be90228690dcfcb93289b2376485130627bcf0041d1fc1eea5f9b80d91b  relock-1211f/exam-dashboard-tabs.e2e.mjs
+062c475c74f065c5aebd192392a78b30b7245db8255f855f78650176f13710ec  relock-1211f/NOTE.txt
+3b347a4fb78ffb14b16a82de9ce4106982c279480972190fe8a17410295228ff  tests/e2e/exam-dashboard-profiles.e2e.mjs  # repo file (same commit as lock 2026-12-11T10:27:22Z; field: ~/LENSIQ-field/evals/gate-hall-h/relock-1211f/exam-dashboard-profiles.e2e.mjs)
+a6cc9be90228690dcfcb93289b2376485130627bcf0041d1fc1eea5f9b80d91b  tests/e2e/exam-dashboard-tabs.e2e.mjs  # repo file (same commit as lock 2026-12-11T10:27:22Z; field: ~/LENSIQ-field/evals/gate-hall-h/relock-1211f/exam-dashboard-tabs.e2e.mjs)
+# field only relock-1211f/NOTE.txt (lock 2026-12-11T10:27:22Z: no repo file uses it)
+# relock-1211f (2026-12-11, branch next-1211-c, Fable follow-up of integ-exam2): NEW tests/e2e/exam-dashboard-profiles.e2e.mjs (accommodation profiles across two tabs: added profile survives a stale tab, a removal is not undone, the nodes get the right set) and RE-LOCK of tests/e2e/exam-dashboard-tabs.e2e.mjs (T3 storage full also in Chinese, stricter); locked before the profile merge. See relock-1211f/NOTE.txt.
