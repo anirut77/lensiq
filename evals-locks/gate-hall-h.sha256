@@ -96,3 +96,9 @@ f8fc42a09d8a6e910d7de53fbfff3ed093e3c7ea62e768ac332fbf37875fd6ef  tests/e2e/exam
 0a3230041fdffabbc642b65fb30c65ca80ff27be5f673e6f544e97a96f5b2715  tests/e2e/exam-hall-blank-live.e2e.mjs  # repo file (same commit as lock 2026-12-11T11:01:30Z; field: ~/LENSIQ-field/evals/gate-hall-h/relock-1211h/exam-hall-blank-live.e2e.mjs)
 # field only relock-1211h/NOTE.txt (lock 2026-12-11T11:01:30Z: no repo file uses it)
 # relock-1211h (2026-12-11, branch next-1211-c): RE-LOCK tests/e2e/exam-hall-blank-live.e2e.mjs, the hall page is brought to the front before the camera freezes (a hidden page's camera is paused on purpose); assertions unchanged, still fails before the fix. See relock-1211h/NOTE.txt.
+# locked 2026-12-11T11:21:10Z (tools/eval-guard.mjs lock, 2 files)
+dda82895a8aa3dd6031d106d3c76e0f33161037289860b49ecbeed58877acd80  relock-1211i/exam-hall-log.e2e.mjs
+5558925ac77cae96b28ea7f5adc1014a9e606b493e2dc4a4bb57b1ce99fc7043  relock-1211i/NOTE.txt
+dda82895a8aa3dd6031d106d3c76e0f33161037289860b49ecbeed58877acd80  tests/e2e/exam-hall-log.e2e.mjs  # repo file (same commit as lock 2026-12-11T11:21:10Z; field: ~/LENSIQ-field/evals/gate-hall-h/relock-1211i/exam-hall-log.e2e.mjs)
+# field only relock-1211i/NOTE.txt (lock 2026-12-11T11:21:10Z: no repo file uses it)
+# relock-1211i (2026-12-11, branch next-1211-a, CI 48762542481): RE-LOCK tests/e2e/exam-hall-log.e2e.mjs, CSV parsed as CSV (a locale time cell holds a comma), dashboards in en-US / UTC like the runner, and the time cell must be ISO 8601 local time with offset (stricter); locked before the CSV time change. See relock-1211i/NOTE.txt.
