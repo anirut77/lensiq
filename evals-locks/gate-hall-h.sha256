@@ -96,3 +96,9 @@ a6cc9be90228690dcfcb93289b2376485130627bcf0041d1fc1eea5f9b80d91b  tests/e2e/exam
 47e9d481bdd2531ba63d51bdf498876a056ecd9cfe646c398bcee5e23c4931b1  tests/e2e/exam-hall-blank-live.e2e.mjs  # repo file (same commit as lock 2026-12-11T10:55:23Z; field: ~/LENSIQ-field/evals/gate-hall-h/relock-1211g/exam-hall-blank-live.e2e.mjs)
 # field only relock-1211g/NOTE.txt (lock 2026-12-11T10:55:23Z: no repo file uses it)
 # relock-1211g (2026-12-11, branch next-1211-c, Fable blocker on integ-exam3): NEW tests/unit/exam-prof-times.test.js (profile change times bounded: >= 0, <= now + 5 min, else they do not count) and NEW tests/e2e/exam-hall-blank-live.e2e.mjs (camera frozen during monitoring reaches the dashboard as a setup row; profiles that cannot be sent are reported); locked before the fix. See relock-1211g/NOTE.txt.
+# locked 2026-12-11T11:01:30Z (tools/eval-guard.mjs lock, 2 files)
+0a3230041fdffabbc642b65fb30c65ca80ff27be5f673e6f544e97a96f5b2715  relock-1211h/exam-hall-blank-live.e2e.mjs
+41afc0018a11765853cc50d5262ab55106b81f769e9db14681b5381a478f349f  relock-1211h/NOTE.txt
+0a3230041fdffabbc642b65fb30c65ca80ff27be5f673e6f544e97a96f5b2715  tests/e2e/exam-hall-blank-live.e2e.mjs  # repo file (same commit as lock 2026-12-11T11:01:30Z; field: ~/LENSIQ-field/evals/gate-hall-h/relock-1211h/exam-hall-blank-live.e2e.mjs)
+# field only relock-1211h/NOTE.txt (lock 2026-12-11T11:01:30Z: no repo file uses it)
+# relock-1211h (2026-12-11, branch next-1211-c): RE-LOCK tests/e2e/exam-hall-blank-live.e2e.mjs, the hall page is brought to the front before the camera freezes (a hidden page's camera is paused on purpose); assertions unchanged, still fails before the fix. See relock-1211h/NOTE.txt.

@@ -29,6 +29,9 @@ export default async function ({ base, launch, check, fakeCams }) {
       db = await browser.newPage(null, { initScripts: ["try { localStorage.setItem('lq-lang', 'th'); } catch (e) {}"] });
       await db.goto(`${base}/exam-dashboard.html?room=${ROOM}`);
       await db.waitFor("window.__LQ_EXAM_DB && __LQ_EXAM_DB.board", 8000);
+      // RE-LOCK relock-1211h: the hall page is brought to the front, as on a real hall device. Opening the dashboard page made the
+      // hall page "hidden" in this harness, and a hidden page's camera is paused on purpose (no blank-picture warning then).
+      await hall.send("Page.bringToFront");
       await hall.evaluate(r => { document.querySelector("#room").value = r; document.querySelector("#nodeName").value = "front"; document.querySelector("#setupForm").requestSubmit(); }, ROOM);
       await hall.waitFor("document.querySelector('#engine').classList.contains('ok') && document.querySelector('video').videoWidth > 0", 10000);
       await hall.evaluate(() => { document.querySelector("#gRows").value = "1"; document.querySelector("#gCols").value = "4"; document.querySelector("#gFirst").value = "1"; document.querySelector("#makeGrid").click(); });
