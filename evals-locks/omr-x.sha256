@@ -89,3 +89,8 @@ c82b04cf40be1b2c22b118a75feb3946b13cfb8c64e509c81749a57980dff8f8  relock7/omr-ho
 a75f9a4f046221de8a3e838c7cb09879f1aef4698f1f9bab91d924acada332b3  tests/e2e/omr-flow-1208.e2e.mjs  # repo file (same commit as lock 2026-12-09T05:08:33Z; field: ~/LENSIQ-field/evals/omr-x/relock7/omr-flow-1208.e2e.mjs)
 c82b04cf40be1b2c22b118a75feb3946b13cfb8c64e509c81749a57980dff8f8  tests/e2e/omr-honest-1208.e2e.mjs  # repo file (same commit as lock 2026-12-09T05:08:33Z; field: ~/LENSIQ-field/evals/omr-x/relock7/omr-honest-1208.e2e.mjs)
 # field only relock7/NOTE-wording.md (lock 2026-12-09T05:08:33Z: no repo file uses it)
+# locked 2026-12-11T14:22:10Z (tools/eval-guard.mjs lock, 2 files)
+a3d3630fcacd0b3dd6448ce51c4102d21c7d67722b67970452c0a7d9738cbe8e  relock8/NOTE-watch.md
+93f9132ca0e2e94fabdeb377bbfc9533a59e911863d9c5ede59669452b2a21ea  relock8/omr-intake-watch.test.js
+93f9132ca0e2e94fabdeb377bbfc9533a59e911863d9c5ede59669452b2a21ea  tests/unit/omr-intake-watch.test.js  # repo file (same commit as lock 2026-12-11T14:22:10Z; field: ~/LENSIQ-field/evals/omr-x/relock8/omr-intake-watch.test.js)
+# field only relock8/NOTE-watch.md (lock 2026-12-11T14:22:10Z: no repo file uses it)
