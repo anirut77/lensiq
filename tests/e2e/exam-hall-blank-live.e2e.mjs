@@ -1,0 +1,73 @@
+// tests/e2e/exam-hall-blank-live.e2e.mjs — exam hall camera that stops sending pictures AFTER monitoring started (Fable's open
+// question on integ-exam3, 2026-12-11) and the dashboard's warning when the accommodation profiles cannot be sent. Written and
+// locked BEFORE the product change (~/LENSIQ-field/evals/gate-hall-h/relock-1211g/).
+//   L1 the hall node is monitoring 4 seats; its camera freezes (no new frame): within 10 s the hall status line says the camera
+//      sends no picture, the node raises NO seat signal from the frozen picture while it lasts, and the invigilator's dashboard
+//      gets a setup row for that node whose reason says the camera sends no picture (page language, Thai here)
+//   L2 when frames come back the hall status line says the camera is back and seat monitoring goes on
+//   L3 a room with more accommodation profiles than one message can carry: the dashboard says plainly that the profiles were not
+//      sent to the room's devices (no silent failure)
+// Fake camera (tests/e2e/fake-cams.js) and scripted detections (?fakedet); no photo of a person.
+import { assert } from "./cdp.mjs";
+import { exceptions, sleep } from "./exam-kit.mjs";
+
+const ROOM = "BLANK1";
+const INIT = `window.__LQ_FAKE_CAMS = {n: 1, mode: "ok"}; window.__dets = [];
+  try { localStorage.setItem("lq-lang", "th"); localStorage.removeItem("lq-exam-seats"); localStorage.removeItem("lq-exam-hall"); } catch (e) {}
+  window.__LQ_FAKE_DET = key => key === "exam-hall" ? window.__dets : null;`;
+const P = (i, dx = 0) => ({ x: 0.04 + 0.23 * i + 0.06 + dx, y: 0.42, w: 0.1, h: 0.4, score: 0.9 });
+const FOUR = [0, 1, 2, 3].map(i => P(i));
+
+export default async function ({ base, launch, check, fakeCams }) {
+  const browser = await launch();
+  let hall = null, db = null;
+  try {
+    await check("L1 the camera freezes during monitoring: hall says so, no seat signal from the frozen picture, the dashboard gets a setup row", async () => {
+      hall = await browser.newPage(null, { initScripts: [fakeCams, INIT] });
+      await hall.goto(`${base}/exam-hall.html?cpu&fakedet`);
+      await hall.waitFor("window.__LQ_EXAM_HALL && window.LQI18N", 8000);
+      db = await browser.newPage(null, { initScripts: ["try { localStorage.setItem('lq-lang', 'th'); } catch (e) {}"] });
+      await db.goto(`${base}/exam-dashboard.html?room=${ROOM}`);
+      await db.waitFor("window.__LQ_EXAM_DB && __LQ_EXAM_DB.board", 8000);
+      await hall.evaluate(r => { document.querySelector("#room").value = r; document.querySelector("#nodeName").value = "front"; document.querySelector("#setupForm").requestSubmit(); }, ROOM);
+      await hall.waitFor("document.querySelector('#engine').classList.contains('ok') && document.querySelector('video').videoWidth > 0", 10000);
+      await hall.evaluate(() => { document.querySelector("#gRows").value = "1"; document.querySelector("#gCols").value = "4"; document.querySelector("#gFirst").value = "1"; document.querySelector("#makeGrid").click(); });
+      await hall.evaluate(d => { window.__dets = d; }, FOUR);
+      await hall.evaluate(() => document.querySelector("#runBtn").click());
+      await hall.waitFor("__LQ_EXAM_HALL.monitoring && Object.values(__LQ_EXAM_HALL.mon.state().seats).filter(s => s.occupied).length === 4", 5000);
+      const sentBefore = await hall.evaluate(() => __LQ_EXAM_HALL.sent.length);
+      // freeze the camera; the scripted detector would now "see" seat 2 empty, which must not become a signal
+      await hall.evaluate(() => { window.__LQ_FAKE.freeze("fake-cam-1", true); });
+      await hall.evaluate(d => { window.__dets = d.filter((_, i) => i !== 1); }, FOUR);
+      await hall.waitFor(`(e => e.classList.contains("warn") && /ภาพ/.test(e.textContent))(document.querySelector("#engine"))`, 10000);
+      await db.waitFor("__LQ_EXAM_DB.board.log.some(e => e.sig === 'setup' && e.what === 'noframes')", 8000);
+      const row = await db.evaluate(() => { __LQ_EXAM_DB.render(); const e = __LQ_EXAM_DB.board.log.find(x => x.sig === "setup" && x.what === "noframes"); return window.LQExamUI.reason(e); });
+      assert(/ไม่ส่งภาพ|ไม่มีภาพ/.test(row), "dashboard reason says the camera sends no picture: " + row);
+      await sleep(4000);
+      const seatSigs = await hall.evaluate(n => __LQ_EXAM_HALL.sent.slice(n).filter(m => m.seat).map(m => m.sig + ":" + m.seat), sentBefore);
+      assert(!seatSigs.length, "seat signals from a frozen picture: " + JSON.stringify(seatSigs));
+      assert(!exceptions(hall).length && !exceptions(db).length, "exceptions");
+    });
+
+    await check("L2 frames come back: the hall says the camera is back and monitoring goes on", async () => {
+      assert(hall, "no hall page (L1 failed)");
+      await hall.evaluate(d => { window.__dets = d; }, FOUR);
+      await hall.evaluate(() => { window.__LQ_FAKE.freeze("fake-cam-1", false); });
+      await hall.waitFor(`(e => e.classList.contains("ok") && !/ไม่ส่งภาพ/.test(e.textContent))(document.querySelector("#engine"))`, 10000);
+      assert(await hall.evaluate(() => __LQ_EXAM_HALL.monitoring), "still monitoring");
+    });
+
+    await check("L3 too many accommodation profiles for one message: the dashboard says they were not sent", async () => {
+      assert(db, "no dashboard (L1 failed)");
+      await db.evaluate(() => { for (let i = 1; i <= 250; i++) __LQ_EXAM_DB.board.setProfile("x" + i, { breaks: true }); });
+      await db.evaluate(() => { document.querySelector("#accSeat").value = "7"; document.querySelector("#accBreaks").checked = true; document.querySelector("#accForm").requestSubmit(); });
+      await sleep(400);
+      const msg = await db.evaluate(() => [...document.querySelectorAll("#accMsg, #engine")].map(e => e.className + " " + e.textContent.trim()).join(" | "));
+      assert(/warn|err/.test(msg) && /ส่ง/.test(msg) && /ไม่ได้|ไม่สำเร็จ/.test(msg), "a plain warning that the profiles were not sent: " + msg);
+      assert(!exceptions(db).length, "exceptions");
+    });
+  } finally {
+    for (const p of [hall, db]) if (p) await p.close().catch(() => {});
+    await browser.close();
+  }
+}

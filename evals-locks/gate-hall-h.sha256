@@ -64,3 +64,11 @@ a6cc9be90228690dcfcb93289b2376485130627bcf0041d1fc1eea5f9b80d91b  relock-1211f/e
 a6cc9be90228690dcfcb93289b2376485130627bcf0041d1fc1eea5f9b80d91b  tests/e2e/exam-dashboard-tabs.e2e.mjs  # repo file (same commit as lock 2026-12-11T10:27:22Z; field: ~/LENSIQ-field/evals/gate-hall-h/relock-1211f/exam-dashboard-tabs.e2e.mjs)
 # field only relock-1211f/NOTE.txt (lock 2026-12-11T10:27:22Z: no repo file uses it)
 # relock-1211f (2026-12-11, branch next-1211-c, Fable follow-up of integ-exam2): NEW tests/e2e/exam-dashboard-profiles.e2e.mjs (accommodation profiles across two tabs: added profile survives a stale tab, a removal is not undone, the nodes get the right set) and RE-LOCK of tests/e2e/exam-dashboard-tabs.e2e.mjs (T3 storage full also in Chinese, stricter); locked before the profile merge. See relock-1211f/NOTE.txt.
+# locked 2026-12-11T10:55:23Z (tools/eval-guard.mjs lock, 3 files)
+9a9fda00cfdf3b5397576c7ec3697f04d7aa5c4cfc117ce615bd592e71bc77fa  relock-1211g/exam-prof-times.test.js
+47e9d481bdd2531ba63d51bdf498876a056ecd9cfe646c398bcee5e23c4931b1  relock-1211g/exam-hall-blank-live.e2e.mjs
+6e41da82215db7321c5a0ac8485b740dbf5a6aecd75bab9f11f730e474ffb833  relock-1211g/NOTE.txt
+9a9fda00cfdf3b5397576c7ec3697f04d7aa5c4cfc117ce615bd592e71bc77fa  tests/unit/exam-prof-times.test.js  # repo file (same commit as lock 2026-12-11T10:55:23Z; field: ~/LENSIQ-field/evals/gate-hall-h/relock-1211g/exam-prof-times.test.js)
+47e9d481bdd2531ba63d51bdf498876a056ecd9cfe646c398bcee5e23c4931b1  tests/e2e/exam-hall-blank-live.e2e.mjs  # repo file (same commit as lock 2026-12-11T10:55:23Z; field: ~/LENSIQ-field/evals/gate-hall-h/relock-1211g/exam-hall-blank-live.e2e.mjs)
+# field only relock-1211g/NOTE.txt (lock 2026-12-11T10:55:23Z: no repo file uses it)
+# relock-1211g (2026-12-11, branch next-1211-c, Fable blocker on integ-exam3): NEW tests/unit/exam-prof-times.test.js (profile change times bounded: >= 0, <= now + 5 min, else they do not count) and NEW tests/e2e/exam-hall-blank-live.e2e.mjs (camera frozen during monitoring reaches the dashboard as a setup row; profiles that cannot be sent are reported); locked before the fix. See relock-1211g/NOTE.txt.
