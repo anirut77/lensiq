@@ -50,3 +50,9 @@ d8b79ca230d4961850a362c9f9d504efc5960c7fa894dcb6ce8d736471562384  relock-1211c/e
 d8b79ca230d4961850a362c9f9d504efc5960c7fa894dcb6ce8d736471562384  tests/e2e/exam-hall-states.e2e.mjs  # repo file (same commit as lock 2026-12-11T10:04:52Z; field: ~/LENSIQ-field/evals/gate-hall-h/relock-1211c/exam-hall-states.e2e.mjs)
 # field only relock-1211c/NOTE.txt (lock 2026-12-11T10:04:52Z: no repo file uses it)
 # relock-1211c (2026-12-11, branch next-1211-b): NEW tests/e2e/exam-hall-states.e2e.mjs, exam hall E (camera refused, no frames, crash guard) in TH/EN/ZH; locked before the no-frames fix in exam-hall.js. See relock-1211c/NOTE.txt.
+# locked 2026-12-11T10:07:08Z (tools/eval-guard.mjs lock, 2 files)
+3b59d6b89baad58f3124b3ea9214465f2a1a6671064d0e4f4e1280e4db3f7904  relock-1211d/exam-hall-widths.e2e.mjs
+3c6b0a1314cae9db37fb18c523162d54142807b4e97b1dc433242469581b4704  relock-1211d/NOTE.txt
+3b59d6b89baad58f3124b3ea9214465f2a1a6671064d0e4f4e1280e4db3f7904  tests/e2e/exam-hall-widths.e2e.mjs  # repo file (same commit as lock 2026-12-11T10:07:08Z; field: ~/LENSIQ-field/evals/gate-hall-h/relock-1211d/exam-hall-widths.e2e.mjs)
+# field only relock-1211d/NOTE.txt (lock 2026-12-11T10:07:08Z: no repo file uses it)
+# relock-1211d (2026-12-11, branch next-1211-b): NEW tests/e2e/exam-hall-widths.e2e.mjs, exam hall P4 (main flow at 360 and 430 px, camera-mobile audit at every step); passes without a product change. See relock-1211d/NOTE.txt.
