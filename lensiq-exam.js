@@ -40,7 +40,7 @@
  *   HALL_PLACE · hallPlacement({seats, persons, frameW, frameH, det, tiles}) -> camera placement verdict (numbers only)
  *   cleanMsg(msg) -> {ok, msg}|{ok:false, error}   strict allowlist for everything sent between pages (no images, no names)
  *   createBoard({room}) -> dashboard state: ingest(msg, now), act(id, action, {who, note}, now), verdict(id, right), mute(now, ms),
- *     setProfile(seat, p), levels(now), queue(now), log(), summary(), precision(), csv(labels), spark(seat, now), toJSON(), load(json),
+ *     setProfile(seat, p), levels(now), queue(now), log(), summary(), precision(), csv(labels), spark(seat, now), toJSON(), load(json), merge(json),
  *     keepClip(id, who, now) -> keep messages · clipsOf(alert) · clipState(alert) -> {st, days, t, n}|null   (opt-in evidence clip:
  *     "clip" status messages from the camera device; the video never leaves that device — lensiq-exam-clip.js)
  *   wilson(x, n) · median(a) · fmtDur(ms)
@@ -738,7 +738,7 @@
       else if (action === "escalate") a.status = "escalated";
       return true;
     }
-    function verdict(id, right) { const a = alerts.find(x => x.id === id); if (!a) return false; a.verdict = right == null ? null : right ? "right" : "wrong"; return true; }
+    function verdict(id, right) { const a = alerts.find(x => x.id === id); if (!a) return false; a.verdict = right == null ? null : right ? "right" : "wrong"; a.vt = Date.now(); return true; }
     function mute(now, ms = 60000) { muteUntil = Math.max(muteUntil, now + ms); log.push({ id: nextId(), t: now, seat: "", sig: "roommute", lvl: "info", kind: "log", dur: ms }); }
     function setProfile(seat, p) { if (!SEAT_RE.test(String(seat))) return false; if (p == null || isPlainProfile(p)) delete profiles[seat]; else profiles[seat] = cleanProfile(p); return true; }
     function levels(now) { const out = {}; for (const s of new Set([...seatsSeen, ...risk.seats()])) { const sc = risk.score(s, now); out[s] = { score: Math.round(sc * 100) / 100, level: levelOf(sc) }; } return out; }
@@ -830,9 +830,40 @@
       for (const e of log) if (e.seat && (e.kind === "alert" || e.kind === "info") && SIGNALS[e.sig].w > 0) risk.add(e.seat, e.t, (POINTS[e.lvl] || 0) * SIGNALS[e.sig].w, { alone: SIGNALS[e.sig].alone !== false });
       return true;
     }
+    /** fold another copy of this room's board (another tab's save) into this one: alerts are matched by their source event
+     * (node, time, seat, signal), not by id (each tab numbers its own); actions are united, the status is replayed from them in
+     * time order, the newer verdict wins; alerts / log rows only the other copy has are added. Nothing is removed. */
+    function merge(j) {
+      if (!j || j.v !== 1 || !Array.isArray(j.alerts) || !Array.isArray(j.log)) return false;
+      const key = e => [e.node || "", e.t, e.seat || "", e.sig, e.kind || ""].join("|"), byKey = new Map(log.map(e => [key(e), e]));
+      let added = false;
+      for (const o of j.alerts.concat(j.log)) {
+        if (!o || !SIGNALS[o.sig] || !fin(o.t)) continue;
+        const e = byKey.get(key(o));
+        if (!e) {
+          const c = Object.assign({}, o, { id: nextId() });
+          if (c.kind === "alert") { c.acts = (o.acts || []).map(x => Object.assign({}, x)); alerts.push(c); }
+          log.push(c); byKey.set(key(c), c); added = true;
+          if (c.seat && (c.kind === "alert" || c.kind === "info") && SIGNALS[c.sig].w > 0) risk.add(c.seat, c.t, (POINTS[c.lvl] || 0) * SIGNALS[c.sig].w, { alone: SIGNALS[c.sig].alone !== false });
+          continue;
+        }
+        if (e.kind !== "alert") continue;
+        const seen = new Set(e.acts.map(x => [x.a, x.who, x.t, x.note].join("|")));
+        for (const x of o.acts || []) if (x && !seen.has([x.a, x.who, x.t, x.note].join("|"))) { e.acts.push(Object.assign({}, x)); added = true; }
+        e.acts.sort((x, y) => x.t - y.t);
+        e.status = e.acts.reduce((st, x) => x.a === "going" ? (st === "open" ? "going" : st) : x.a === "noissue" ? "closed" : x.a === "escalate" ? "escalated" : st, "open");
+        if ((o.vt || 0) > (e.vt || 0)) { e.verdict = o.verdict == null ? null : o.verdict; e.vt = o.vt; added = true; }
+        e.n = Math.max(e.n || 1, o.n || 1); if (fin(o.last)) e.last = Math.max(e.last || 0, o.last);
+      }
+      if (added) log.sort((a, b) => a.t - b.t);
+      for (const [k, c] of Object.entries(j.clips && typeof j.clips === "object" ? j.clips : {})) if (!clips[k] && c && CLIP_ST.includes(c.st)) clips[k] = { st: c.st, t: +c.t || 0, seat: String(c.seat || ""), days: fin(c.days) ? c.days : undefined };
+      (j.seats || []).forEach(x => { if (SEAT_RE.test(String(x))) seatsSeen.add(String(x)); });
+      if (fin(j.muteUntil) && j.muteUntil > muteUntil) muteUntil = j.muteUntil;
+      return added;
+    }
     function addSeats(ids) { (ids || []).forEach(s => { if (SEAT_RE.test(String(s))) seatsSeen.add(String(s)); }); }
     return {
-      ingest, act, verdict, mute, setProfile, levels, queue, summary, precision, rows, csv, toJSON, load, addSeats, keepClip, clipsOf, clipState, firstResp,
+      ingest, act, verdict, mute, setProfile, levels, queue, summary, precision, rows, csv, toJSON, load, merge, addSeats, keepClip, clipsOf, clipState, firstResp,
       spark: (seat, now, o) => risk.series(seat, now, o),
       get alerts() { return alerts; }, get log() { return log; }, get profiles() { return profiles; }, get nodes() { return nodes; },
       get room() { return room; }, get clips() { return clips; }, mutedUntil: () => muteUntil, seats: () => [...seatsSeen]
