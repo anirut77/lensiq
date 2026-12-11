@@ -120,7 +120,6 @@
     try { fn(); } finally {
       if (noFaceApi()) prep(false); else api.faceApi().then(function () { prep(false); }, function () { prep(false); failLine(); });
       // a held press / photo waits WRAP_MS more (it may draw a reading at once); with nothing held the page is live at once
-      if (camWasm) warmWasm();
       if (held.length) setTimeout(release, WRAP_MS);
     }
   }
@@ -149,8 +148,10 @@
   };
   root.FRDeps = api;
   // a press on "Open camera" or a chosen photo: the detector is about to load (any time; added before the hold listeners below, which stop the event)
-  // (a camera press before the page files are in waits for them first: the camera itself needs only those)
-  d.addEventListener("click", function (e) { var t = /** @type {any} */ (e.target); if (t && t.closest && t.closest("#frStartCam")) { if (ran) warmWasm(); else camWasm = true; } }, true);
+  // (after a camera press the engine file waits until the camera is open and its video has a frame size: the camera
+  // itself needs only the page files, and no model file is requested before the camera opens — speed-models.e2e.mjs)
+  d.addEventListener("click", function (e) { var t = /** @type {any} */ (e.target); if (t && t.closest && t.closest("#frStartCam")) camWasm = true; }, true);
+  d.addEventListener("loadedmetadata", function (e) { var t = /** @type {any} */ (e.target); if (camWasm && t && t.tagName === "VIDEO" && t.srcObject) warmWasm(); }, true);
   d.addEventListener("change", function (e) { var t = /** @type {any} */ (e.target); if (!t || t.id !== "frFile") return; warmWasm();
     if (state === "loading" || state === "page") api.faceApi().catch(function () { /* shown when the page code asks for it (runPage) */ }); }, true);
   /** a press on a page button, or a chosen photo, before the page code runs: held, replayed once it has run; a failed load is tried again */
