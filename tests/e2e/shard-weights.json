@@ -110,6 +110,7 @@
   "exam-clip.e2e.mjs": 25,
   "exam-consent-reread.e2e.mjs": 19,
   "exam-dashboard-demo.e2e.mjs": 9,
+  "exam-dashboard-tabs.e2e.mjs": 25,
   "exam-dashboard.e2e.mjs": 8,
   "exam-hall-log.e2e.mjs": 20,
   "exam-hall-placement.e2e.mjs": 13,
