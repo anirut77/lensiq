@@ -257,8 +257,14 @@
     const b = /** @type {HTMLElement} */ (e.target).closest("[data-unacc]"); if (!b) return;
     board.setProfile(b.getAttribute("data-unacc"), null); sendProfiles(); changed();
   });
+  // CSV time: ISO 8601 local time with its UTC offset ("2026-12-11 10:34:34 +07:00"): the same on every machine, sortable, and not
+  // ambiguous in a committee record the way a locale date is ("12/11/2026": 11 December or 12 November)
+  const isoLocal = (/** @type {number} */ t) => {
+    const d = new Date(t), p = (/** @type {number} */ n) => String(n).padStart(2, "0"), o = -d.getTimezoneOffset(), a = Math.abs(o);
+    return `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())} ${p(d.getHours())}:${p(d.getMinutes())}:${p(d.getSeconds())} ${o >= 0 ? "+" : "-"}${p(Math.floor(a / 60))}:${p(a % 60)}`;
+  };
   const csvLabels = () => ({
-    sig: U.sig, lvl: U.lvl, outcome, time: t => new Date(t).toLocaleString(), clip: clipText, clipHead: T("exam.db.cClip", "คลิปหลักฐาน (อยู่ในเครื่องกล้อง)"),
+    sig: U.sig, lvl: U.lvl, outcome, time: isoLocal, clip: clipText, clipHead: T("exam.db.cClip", "คลิปหลักฐาน (อยู่ในเครื่องกล้อง)"),
     head: [T("exam.db.tTime", "เวลา"), T("exam.db.cRoom", "ห้อง"), T("exam.db.tSeat", "ที่นั่ง"), T("exam.db.tReason", "เหตุผล"), T("exam.db.tLvl", "ระดับ"),
       T("exam.db.cWho", "ผู้ตรวจ"), T("exam.db.cOut", "ผลการตรวจ"), T("exam.db.cResp", "เวลาตอบสนอง (วินาที)"), T("exam.db.cNote", "บันทึก")]
   });
