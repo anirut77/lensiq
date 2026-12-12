@@ -5,6 +5,11 @@
 // exactly these substitutions (each must match once, or the tool stops): its static server (tests/e2e/serve.py, no compression)
 // -> gzipServe() below; its results folder results/ -> results-gzip/ (file s2gz-<UTC>.json, "server" field added); its relative
 // imports -> absolute. Definitions, profile (Fast 3G + 4x CPU, cold cache), photo, runs, medians and the busy rule are the harness's own.
+// NOTICE — UNVERIFIED ASSUMPTION (owner entry 112 D): this profile assumes the real host (GitHub Pages) gzips application/wasm
+// (vendor/tfjs-backend-wasm*.wasm) as well as the text types. It was NOT checked against the live site (the team does not contact it).
+// The numbers that depend on it: "reading after photo" (the wasm engine, about 415 KB raw, is on that route in headless Chrome, which
+// has no WebGL; a phone with WebGL does not fetch it) and, a little, "camera ready" when a photo / camera press preloads it. FCP and
+// first control do not fetch the wasm. If the host sends .wasm uncompressed, the gzip "reading after photo" here is optimistic.
 // Server: python3 http.server's responses (200, Content-Type by extension, Content-Length) plus "Content-Encoding: gzip" (level 6,
 // "Vary: Accept-Encoding") for text types and application/wasm when the request accepts gzip; images, fonts, model weights
 // (application/octet-stream) and media are sent as they are. Assumption (not measured here): the host compresses the same types.
