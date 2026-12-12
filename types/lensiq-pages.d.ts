@@ -44,7 +44,7 @@ interface Window {
   /** palm.js test hook */
   __palm?: any;
   /** faceread-deps.js (S2): faceread.js page code after its files; face-api.js on demand */
-  FRDeps?: { after(fn: () => void): void; afterFull(fn: () => void): void; faceApi(): Promise<void>; readonly state: string; readonly full: boolean };
+  FRDeps?: { after(fn: () => void): void; afterFull(fn: () => void, key?: string): void; faceApi(): Promise<void>; readonly state: string; readonly full: boolean; readonly fullState: string; readonly waiting: boolean };
   /** fortune engines and knowledge bases of horoscope / astro / lifecal pages */
   FortuneKit?: any;
   HSCore?: any;

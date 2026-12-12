@@ -64,6 +64,8 @@
     "faceread.eng.ready": "Ready",
     "faceread.eng.readySlow": "Ready (this device may take a little longer)",
     "faceread.eng.modelFail": "Could not get ready to read your face: {msg}",
+    "faceread.eng.prepReading": "Preparing your reading, one moment...",
+    "faceread.eng.readFailNet": "Could not get your reading ready — check the connection and press the read button again, or use \"Upload photo\" instead",
     "faceread.eng.modelFail2": "Could not get ready to read your face — check the connection and tap \"Start camera\" again, or use \"Upload photo\" instead",
     "faceread.eng.noGl": "This device cannot run the face reader. Try opening this page in the latest Safari or Chrome",
     "faceread.eng.modelSlow": "Getting ready to read your face is taking too long — check the connection and tap \"Start camera\" again, or use \"Upload photo\" instead",
