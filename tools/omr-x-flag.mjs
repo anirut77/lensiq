@@ -24,6 +24,19 @@
 //   --heldout (omr-xfix-1207 heldout + check, omr-xfix2-1207 heldout2 / heldout1 / check: the same 36-sheet design on
 //   locked seed bases, 3 sheets per base and cell): silent 0; ambiguous 100 % flagged; extra flags on the clear-phone
 //   subset <= 10 % on heldout2 (the newest bases); reported on the others.
+// relock10 (owner entry 108, 2026-12-12 07:27, decided parked 48; record lock-records/OWNER-OMR-FLAG-GROUP-APPROVAL-2026-12-12.md):
+// "blank rows go in their own group 'ข้อว่าง N ข้อ' with ONE button 'ยืนยันว่างทั้งหมด'; the teacher still sees every blank row;
+// blank rows are NEVER auto-confirmed; other uncertain rows stay highlighted one by one; '0 silent' stays locked (break gates
+// 3/4 unchanged). Report the flag rate EXCLUDING the blank group separately (and including, for comparison)."
+//   BLANK GROUP   a row of a sheet that was read (not refused) whose reader reason is "blank" (flag "blank", or "unsure" with
+//                 reason "blank"): exactly the rows omr.js lists under 'ข้อว่าง N ข้อ'. They stay flagged rows for silent and
+//                 ambiguous-flagged (the teacher must still tap; nothing is confirmed without that tap).
+//   extra flags EXCLUDING the blank group = flagged clear rows outside the blank group / clear rows outside the blank group
+//                 (blank-group rows leave the numerator AND the denominator). This is the ONLY change of the gate: the <= 10 %
+//                 limit now applies to it; the old rate (blank group included) is still printed next to it, for comparison.
+//   Also printed, not gated: blank-group rows, and how many of them carry a mark in the truth (clear or ambiguous): the rows a
+//   single 'ยืนยันว่างทั้งหมด' tap would record as empty if the teacher does not look.
+// Unchanged: silent 0, ambiguous 100 % flagged or refused, the clear-phone subset, the sets, the 10 % figure, every other gate.
 // Numbers only; no image is written, opened from intake/ or sent anywhere.
 //   node tools/omr-x-flag.mjs [--heldout] [--json <out.json>]
 import { createRequire } from "node:module";
@@ -42,15 +55,23 @@ export const EXTRA_MAX = 0.10;
 export const isClearPhone = (geom, light) => (geom === "phone" || geom === "side") && light === "even";
 const arg = k => { const i = process.argv.indexOf(k); return i > 0 ? process.argv[i + 1] : null; };
 
-const acc = () => Object.assign(newAcc(), { rows: 0, flagged: 0, clearFl: 0 });
+const acc = () => Object.assign(newAcc(), { rows: 0, flagged: 0, clearFl: 0, blank: 0, clearBlank: 0, markedBlank: 0 });
+/** a row omr.js puts in the blank group (entry 108): read sheet, reader reason "blank" */
+export const inBlankGroup = (r, q) => !!r && r.flags[q] !== "multi" && (r.flags[q] === "blank" || !!r.reasons && r.reasons[q] === "blank");
 /** scores one read into the accumulators (locked score()) and adds the flag counts */
 function add(sheet, r, mode, accs) {
   const refused = score(sheet, r, mode, accs);
   sheet.rows.forEach((row, q) => {
-    const t = row.truth[mode], fl = !!refused || r.flags[q] === "multi" || r.flags[q] === "unsure";
-    for (const A of accs) { A.rows++; if (fl) { A.flagged++; if (!t.amb) A.clearFl++; } }
+    const t = row.truth[mode], fl = !!refused || r.flags[q] === "multi" || r.flags[q] === "unsure" || r.flags[q] === "blank";
+    const bg = !refused && inBlankGroup(r, q);
+    for (const A of accs) {
+      A.rows++; if (fl) { A.flagged++; if (!t.amb) A.clearFl++; }
+      if (bg) { A.blank++; if (!t.amb) A.clearBlank++; if (t.m.length) A.markedBlank++; }
+    }
   });
 }
+/** extra flags on clear rows with the blank group left out of numerator and denominator (entry 108) */
+export const extraExBlank = C => (C.clear - C.clearBlank) ? (C.clearFl - C.clearBlank) / (C.clear - C.clearBlank) : 1;
 function groups(R, geom, light) {
   const key = (k) => (R[k] = R[k] || acc());
   return [key("all"), key(`${geom}-${light}`), key(isClearPhone(geom, light) ? "CLEAR-PHONE" : "other")];
@@ -96,12 +117,15 @@ export function judge(name, res, gateExtra) {
   let pass = true;
   for (const mode of MODES) {
     const R = res[mode], A = R.all, C = R["CLEAR-PHONE"] || acc();
-    const extra = C.clear ? C.clearFl / C.clear : 1;
-    const ok = A.silent === 0 && A.ambFlagged === A.amb && (!gateExtra || extra <= EXTRA_MAX);
+    const ex = extraExBlank(C);
+    const ok = A.silent === 0 && A.ambFlagged === A.amb && (!gateExtra || ex <= EXTRA_MAX);
     pass = pass && ok;
     console.log(`${ok ? "PASS" : "FAIL"} ${name} cancel=${mode}: silent ${A.silent}, ambiguous flagged ${A.ambFlagged}/${A.amb}, ` +
-      `clear-phone extra flags ${C.clearFl}/${C.clear} = ${pct(C.clearFl, C.clear)}${gateExtra ? " (gate <= 10 %)" : " (reported)"}, ` +
-      `clear-phone flag rate ${C.flagged}/${C.rows} = ${pct(C.flagged, C.rows)}, all flag rate ${A.flagged}/${A.rows} = ${pct(A.flagged, A.rows)}, refused ${A.refused}/${A.sheets}`);
+      `clear-phone extra flags EXCLUDING the blank group ${C.clearFl - C.clearBlank}/${C.clear - C.clearBlank} = ${pct(C.clearFl - C.clearBlank, C.clear - C.clearBlank)}` +
+      `${gateExtra ? " (gate <= 10 %)" : " (reported)"}, INCLUDING ${C.clearFl}/${C.clear} = ${pct(C.clearFl, C.clear)} (comparison), ` +
+      `clear-phone flag rate excl. blank group ${C.flagged - C.blank}/${C.rows - C.blank} = ${pct(C.flagged - C.blank, C.rows - C.blank)}, incl. ${C.flagged}/${C.rows} = ${pct(C.flagged, C.rows)}, ` +
+      `all flag rate excl. ${A.flagged - A.blank}/${A.rows - A.blank} = ${pct(A.flagged - A.blank, A.rows - A.blank)}, incl. ${A.flagged}/${A.rows} = ${pct(A.flagged, A.rows)}, refused ${A.refused}/${A.sheets}`);
+    console.log(`   blank group (reported): all ${A.blank} rows, ${A.markedBlank} with a mark in the truth (${A.blank - A.clearBlank} ambiguous); clear-phone ${C.blank} rows, ${C.markedBlank} with a mark`);
     const keys = Object.keys(R).filter(k => k.includes("-") && k !== "CLEAR-PHONE").sort();
     console.log("   per subset (flag rate | extra flags on clear rows | silent | refused): " +
       keys.map(k => `${k} ${pct(R[k].flagged, R[k].rows)} | ${pct(R[k].clearFl, R[k].clear)} | ${R[k].silent} | ${R[k].refused}/${R[k].sheets}`).join("; "));

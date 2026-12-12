@@ -14,6 +14,10 @@
 //     still flagged, the line is hidden; the empty rows are still listed in place; focus goes to the next row to check
 //   4 an empty row can still be changed afterwards: one tap on a choice of row 8 makes it that answer
 //   5 no request other than same-origin GET, no network call, no image stored, no console error
+// relock10 (owner entry 108, 2026-12-12, decided parked 48; lock-records/OWNER-OMR-FLAG-GROUP-APPROVAL-2026-12-12.md): the group
+// reads 'ข้อว่าง N ข้อ' (EN 'Empty questions: N', ZH '空白题 N 道') and its ONE button 'ยืนยันว่างทั้งหมด' (EN 'Confirm all empty',
+// ZH '全部确认为空白'); the one-tap 'ยืนยัน N ข้อที่ไม่ถูกเตือน' never confirms an empty row (empty rows are never confirmed
+// without the group tap or their own tap). Everything else above is unchanged.
 // relock6 (owner inbox 101, Fable interim review of omr-flow-1208 @ 81778a4c): after the one-tap blank line, focus goes to the next row to check itself, not onto its confirm button.
 import { assert, privacyScan } from "./cdp.mjs";
 import { noErrors } from "./zones-lib.mjs";
@@ -55,10 +59,11 @@ window.__rev = () => ({
 });
 window.__blank = () => { const b = document.getElementById("revBlank"), k = document.getElementById("revBlankOk");
   return { shown: !!b && !b.hidden && !b.closest("[hidden]"), text: b ? b.textContent.replace(/\\s+/g, " ").trim() : null,
-    btn: k ? { tag: k.tagName, aria: k.getAttribute("aria-label") || "" } : null }; };
+    btn: k ? { tag: k.tagName, aria: k.getAttribute("aria-label") || "", text: k.textContent.trim() } : null }; };
 `;
 const SUM = (n, m) => `ตรวจแล้ว ${n} ข้อ · ให้ครูดู ${m} ข้อ`;
-const LINE = { th: n => `${n} ข้อว่าง — ตรวจรวมครั้งเดียว`, en: n => `${n} empty questions — check them all at once`, zh: n => `${n} 题空白 — 一次检查` };
+const LINE = { th: n => `ข้อว่าง ${n} ข้อ`, en: n => `Empty questions: ${n}`, zh: n => `空白题 ${n} 道` };
+const BTN = { th: "ยืนยันว่างทั้งหมด", en: "Confirm all empty", zh: "全部确认为空白" };
 const sheet = () => window.__LQOMRP.state.exams.find(e => e.kind === "box").sheets[0];
 
 export default async function (ctx) {
@@ -85,18 +90,23 @@ export default async function (ctx) {
       assert(r.rev.sum === SUM(20, 5), "summary before the tap: " + r.rev.sum);
       assert(r.blank.shown && r.blank.text && r.blank.text.includes(LINE.th(3)), "the empty-rows line: " + JSON.stringify(r.blank));
       assert(r.blank.btn && r.blank.btn.tag === "BUTTON" && r.blank.btn.aria.includes("3"), "a native button naming the count: " + JSON.stringify(r.blank.btn));
+      assert(r.blank.btn.text === BTN.th, "ONE button 'ยืนยันว่างทั้งหมด': " + JSON.stringify(r.blank.btn));
       const fl = r.rev.rows.filter(x => x.flag).map(x => x.q).sort((a, b) => a - b).join();
       assert(fl === "3,5,8,11,14", "each empty row still listed and highlighted: " + fl);
       for (const q of ["5", "8", "14"]) assert(r.rev.rows.find(x => x.q === q).ok, `row ${q} keeps its own confirm button`);
       const s = await page.evaluate(sheet);
       assert(!s.manual.length && !s.confirmed, "nothing confirmed automatically: " + JSON.stringify([s.manual, s.confirmed]));
+      const sure = await page.evaluate(() => { const b = /** @type {HTMLButtonElement} */ (document.getElementById("revSureOk")); b.click();
+        const x = window.__LQOMRP.state.exams.find(e => e.kind === "box").sheets[0]; return { manual: x.manual.slice(), sum: window.__rev().sum, blank: window.__blank() }; });
+      assert(![2, 4, 7, 10, 13].some(q => sure.manual.includes(q)), "'confirm the unflagged' never confirms an empty or flagged row: " + JSON.stringify(sure.manual));
+      assert(sure.sum === SUM(20, 5) && sure.blank.shown && sure.blank.text.includes(LINE.th(3)), "the empty group is still there after it: " + JSON.stringify(sure));
     });
 
     await ctx.check("omr blanks: the line in EN and ZH", async () => {
       for (const lang of ["en", "zh", "th"]) {
         await page.evaluate(l => window.LQI18N.setLang(l), lang);
         await page.waitFor(`window.LQI18N.lang === ${JSON.stringify(lang)}`, 5000);
-        await page.waitFor(`(window.__blank().text || "").includes(${JSON.stringify(LINE[lang](3))})`, 5000)
+        await page.waitFor(`(window.__blank().text || "").includes(${JSON.stringify(LINE[lang](3))}) && window.__blank().btn.text === ${JSON.stringify(BTN[lang])}`, 5000)
           .catch(async () => { throw new Error(lang + ": " + JSON.stringify(await page.evaluate(() => window.__blank()))); });
       }
     });
