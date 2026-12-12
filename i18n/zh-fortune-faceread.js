@@ -67,6 +67,8 @@
     "faceread.eng.ready": "已就绪",
     "faceread.eng.readySlow": "已就绪（此设备可能稍慢一些）",
     "faceread.eng.modelFail": "无法准备读取面相：{msg}",
+    "faceread.eng.prepReading": "正在准备解读，请稍候...",
+    "faceread.eng.readFailNet": "无法准备解读结果 — 请检查网络后再次点击读取按钮，或改用“上传照片”",
     "faceread.eng.modelFail2": "无法准备读取面相 — 请检查网络后再次点击“打开相机”，或改用“上传照片”",
     "faceread.eng.noGl": "此设备无法运行面相读取功能，请用最新版 Safari 或 Chrome 打开此页面",
     "faceread.eng.modelSlow": "准备读取面相的时间过长 — 请检查网络后再次点击“打开相机”，或改用“上传照片”",

@@ -1024,7 +1024,7 @@ if (typeof window !== "undefined" && typeof document !== "undefined" && document
   function addScript(src) { return new Promise(function (res, rej) { var s = document.createElement("script"); s.src = src; s.onload = res; s.onerror = rej; document.head.appendChild(s); }); }
   function loadFaceCap() {
     if (!fcapP) fcapP = addScript("lensiq-facecap.js?v=2").catch(function () { fcapP = null; throw Object.assign(new Error("face guide script did not load"), { name: "NetworkError" }); });
-    return fcapP.then(function () { fc = fc || LQFaceCap.controller({ cam: cam, canvas: ov, count: countEl, button: btnRead, busy: function () { return busy; }, fire: capture }); fc.setMode(mode); });
+    return fcapP.then(function () { fc = fc || LQFaceCap.controller({ cam: cam, canvas: ov, count: countEl, button: btnRead, busy: function () { return busy || readHeld(); }, fire: capture }); fc.setMode(mode); });
   }
   function hideHint() { if (fc) fc.hide(); }
   async function startLoop() {
@@ -1089,7 +1089,7 @@ if (typeof window !== "undefined" && typeof document !== "undefined" && document
 
   /* ---------- capture: automatic after 3-2-1, or the manual button at once; ~10 frames of the same face are averaged ---------- */
   async function capture() {
-    if (busy || !camera.active) return;
+    if (busy || readHeld() || !camera.active) return;
     busy = true; btnRead.disabled = true; touch(); if (fc) fc.auto.hold(); var offGreen = !(fc && LQFaceCap.green(fc.state));
     try {
       countEl.textContent = T("faceread.count.reading", "กำลังอ่าน..."); countEl.classList.add("small"); countEl.hidden = false;
@@ -1104,11 +1104,10 @@ if (typeof window !== "undefined" && typeof document !== "undefined" && document
       }
       if (mode === "other" && !consentOk.checked) return askConsent(); // consent withdrawn during the reading: nothing shown or counted, the consent line stays (N2)
       if (frames.length < 4) { if (capt.skipped) engineT("faceread.eng.otherFace", "มีใบหน้าอื่นเข้ามาในกรอบ ให้อยู่คนเดียวแล้วลองอีกครั้ง", null, "err"); else engineT("faceread.eng.unstable", "ยังจับใบหน้าได้ไม่นิ่งพอ ลองมองตรงและอยู่นิ่ง ๆ อีกครั้ง", null, "err"); return; }
-      var snap = snaps[Math.floor(snaps.length / 2)]; showResult(snap.cv, capt.average(), snap.d.box);
-      if (!offGreen && mode === "other") engineT("faceread.eng.rearDone", "ถ่ายเสร็จแล้ว ถ้าจะถ่ายคนต่อไป ขอความยินยอมจากเจ้าตัวและติ๊กช่องยินยอมใหม่", null, "ok");
-      if (offGreen) engineT("faceread.eng.notGreen", "ถ่ายก่อนวงรีเป็นสีเขียว ผลอาจคลาดเคลื่อน", null, "err"); // review D4
+      var snap = snaps[Math.floor(snaps.length / 2)], rear = mode === "other"; showResult(snap.cv, capt.average(), snap.d.box, function () { if (!offGreen && rear) engineT("faceread.eng.rearDone", "ถ่ายเสร็จแล้ว ถ้าจะถ่ายคนต่อไป ขอความยินยอมจากเจ้าตัวและติ๊กช่องยินยอมใหม่", null, "ok"); // the lines after the reading: after it is drawn, when it waited for phase 2
+        if (offGreen) engineT("faceread.eng.notGreen", "ถ่ายก่อนวงรีเป็นสีเขียว ผลอาจคลาดเคลื่อน", null, "err"); }); // review D4
     } catch (e) { console.error(e); if (failKind(e) === "oom") failLine("oom"); else failLine("readFail2"); }
-    finally { countEl.hidden = true; countEl.classList.remove("small"); busy = false; btnRead.disabled = !(fc && fc.manualOk());
+    finally { countEl.hidden = true; countEl.classList.remove("small"); busy = false; btnRead.disabled = readHeld() || !(fc && fc.manualOk());
       // rear mode: one tick = one person (review D2); the next person needs a new tick and a new start
       if (mode === "other") { consentOk.checked = false; if (camera.active) { stopLive(); hideHint(); } setMode(mode); } } }
   btnRead.addEventListener("click", function () { capture(); });
@@ -1139,15 +1138,20 @@ if (typeof window !== "undefined" && typeof document !== "undefined" && document
         $("#frForce").hidden = false;
         return;
       }
-      engineT("faceread.eng.photoOk", "อ่านรูปเรียบร้อย", null, "ok");
-      showResult(cv, d.pts, d.box);
+      showResult(cv, d.pts, d.box, function () { engineT("faceread.eng.photoOk", "อ่านรูปเรียบร้อย", null, "ok"); });
     } catch (e) { console.error(e); if (e && e.lqModel) modelMsg(e); else engineT("faceread.eng.photoFail", "อ่านรูปไม่สำเร็จ: {msg}", { msg: e.message || e }, "err"); }
   });
   $("#frForce").addEventListener("click", function () { $("#frForce").hidden = true; if (forceRead) forceRead(); forceRead = null; });
 
   /* ---------- แสดงผล ---------- */
-  function showResult(cv, pts, box) { // S1b: every reading (read button, automatic capture, photo, read anyway) waits here for phase 2 (faceread-deps.js)
-    if (window.FRDeps && !window.FRDeps.full) return window.FRDeps.afterFull(function () { showResult(cv, pts, box); }); $("#frForce").hidden = true;
+  /* S1b: every reading (read button, automatic capture, photo, read anyway) waits here for phase 2 (faceread-deps.js). Owner entry 112
+     A / B: only the latest waiting reading is drawn, once (keyed afterFull); while it waits the line says "preparing your reading" and
+     the read button stays off (a failed phase 2 frees it: a new read tries phase 2 again); once drawn, the line it replaced comes back,
+     then the route's own line (after). */
+  var readPrev = null, PREP = ["faceread.eng.prepReading", "กำลังเตรียมคำทำนาย รอสักครู่..."]; function readHeld() { return !!window.FRDeps && window.FRDeps.waiting; }
+  window.addEventListener("lq-fr-full", function (e) { if (readPrev && /** @type {CustomEvent} */ (e).detail === "loading") engineT(PREP[0], PREP[1]); else if (readPrev && camera.active && !busy) btnRead.disabled = readHeld() || !(fc && fc.manualOk()); });
+  function showResult(cv, pts, box, after) { if (window.FRDeps && !window.FRDeps.full) { readPrev = readPrev || engState || ["", ""]; btnRead.disabled = true; if (window.FRDeps.fullState !== "failed") engineT(PREP[0], PREP[1]);
+      return window.FRDeps.afterFull(function () { if (engState && engState[0] === PREP[0]) engineT(readPrev[0], readPrev[1], readPrev[2], readPrev[3]); readPrev = null; showResult(cv, pts, box, after); if (camera.active && !busy) btnRead.disabled = !(fc && fc.manualOk()); }, "read"); } $("#frForce").hidden = true;
     var img = cv.getContext("2d", { willReadFrequently: true }).getImageData(0, 0, cv.width, cv.height);
     var ageV = parseInt($("#frAge").value, 10);
     var R = FR.analyze(pts, img, ageV >= 1 && ageV <= 120 ? ageV : null);
@@ -1160,7 +1164,7 @@ if (typeof window !== "undefined" && typeof document !== "undefined" && document
     $("#frCardImg").hidden = true;
     resultSec.scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" });
     $("#frResTitle").focus({ preventScroll: true });
-    touch();
+    touch(); if (after) after();
   }
 
   /* ---------- คำทำนายโดยละเอียด (FortuneAI: เรียบเรียงในเครื่อง หรือ Claude AI เมื่อเซิร์ฟเวอร์เปิดและผู้ใช้ยินยอม) ---------- */

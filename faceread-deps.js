@@ -23,7 +23,10 @@
  *   lensiq-member.js, lensiq-fortune-hook.js) are in place first, as on main: window.LQFortuneAIReady(fn) (from fortune-read.js;
  *   lensiq-merit.js waits with it) runs fn once fortune-ai.js has run on this page, and afterFull waiters run WRAP_MS later, so the
  *   files that look for FortuneAI every 250 ms have wrapped it too. The page code itself runs at once (before the load event).
- *   A phase-2 file that fails: the plain line; the waiting reading stays held and the next press or photo tries phase 2 again.
+ *   A phase-2 file that fails: the plain line (main's "tap Open camera again, or Upload photo" when that button shows; with the camera open
+ *   "press the read button again"); the latest waiting reading stays held (one draw) and phase 2 is tried again at a press on "Open camera",
+ *   a chosen photo, a read, or when the network comes back (window "online"). Owner entry 112 A.
+ *   Note (owner entry 112 C): phase 2 arrives about 1.4 s later than on main; the owner accepted this trade for the faster camera.
  *   Network order (owner inbox 101, slot S1; the same files, model and settings): with no action face-api.js follows the page files
  *   (the camera needs only those: a press on "Open camera" is not slowed); a chosen photo needs both, so it requests face-api.js at
  *   once and the two downloads overlap (it still runs after the page files: scripts run in the order they are added). With the test
@@ -49,7 +52,9 @@
   var HOLD = "button, [role=button]:not(label), [role=tab]";
   var FAIL_TH = "เตรียมการอ่านใบหน้าไม่สำเร็จ — ตรวจอินเทอร์เน็ตแล้วกด เปิดกล้อง อีกครั้ง หรือใช้ปุ่ม อัปโหลดรูป แทน";
   var state = "idle", pageFn = null, ran = false, held = [], loads = {}, faP = null, failShown = "";
-  var full = false, fullState = "idle", fullWait = /** @type {Array<() => void>} */ ([]);
+  var full = false, fullState = "idle", fullWait = /** @type {Array<{fn: () => void, key: string}>} */ ([]);
+  // phase 2 failed with the camera open: the "Open camera" advice cannot be followed, so the plain read-again line (owner entry 112 A)
+  var READ_FAIL_TH = "เตรียมคำทำนายไม่สำเร็จ — ตรวจอินเทอร์เน็ตแล้วกดปุ่มอ่านอีกครั้ง หรือใช้ปุ่ม อัปโหลดรูป แทน", failKey = "";
   // FortuneAI wrappers: LQFortuneAIReady waiters (until fortune-ai.js has run here), and how to see that a loaded wrapper has wrapped
   // (the polling wrappers look every 250 ms: WRAP_MS later each one still looking has wrapped; timers run in due order)
   var WRAP_MS = 300, faWait = /** @type {Array<() => void>|null} */ ([]), faReady0 = root.LQFortuneAIReady;
@@ -110,9 +115,12 @@
     btn.setAttribute("data-i18n", on ? "faceread.frStartCamPrep" : "faceread.frStartCam");
     btn.textContent = on ? T("faceread.frStartCamPrep", "เปิดกล้อง · กำลังเตรียม…") : T("faceread.frStartCam", "เปิดกล้อง");
   }
-  function failLine() {
+  /** the plain failure line; phase 2 (phase2 = true) with the camera open says "press the read button again" instead of "Open camera" */
+  function failLine(phase2) {
     if (!eng) return;
-    failShown = T("faceread.eng.modelFail2", FAIL_TH); eng.textContent = failShown; eng.className = "fr-engine err";
+    if (phase2 !== undefined) failKey = phase2 && btn.hidden ? "faceread.eng.readFailNet" : "faceread.eng.modelFail2";
+    failShown = failKey === "faceread.eng.readFailNet" ? T(failKey, READ_FAIL_TH) : T("faceread.eng.modelFail2", FAIL_TH);
+    eng.textContent = failShown; eng.className = "fr-engine err";
   }
   function clearFail() { if (eng && failShown && eng.textContent === failShown) { eng.textContent = ""; eng.className = "fr-engine ok"; } failShown = ""; }
   function release() {
@@ -126,20 +134,24 @@
     ran = true; var fn = pageFn; pageFn = null;
     try { fn(); } finally {
       loadFull(); // first: the scripts run in the order they are added, so phase 2 is not queued behind face-api.js (unless a photo already asked for it)
-      if (noFaceApi()) prep(false); else api.faceApi().then(function () { prep(false); }, function () { prep(false); failLine(); });
+      if (noFaceApi()) prep(false); else api.faceApi().then(function () { prep(false); }, function () { prep(false); failLine(false); });
       release(); // a held press / photo goes on at once: a reading it makes waits for phase 2 (afterFull)
     }
   }
+  /** phase 2's state for the page code ("loading" / "failed" / "done"), as the window event "lq-fr-full" */
+  function fullEv() { try { root.dispatchEvent(new CustomEvent("lq-fr-full", { detail: fullState })); } catch (e) { /* no listener needed */ } }
   /** phase 2 (after phase 1, so phase 1 is not slowed); then the LQFortuneAIReady waiters, and WRAP_MS later the held readings */
   function loadFull() {
     if (fullState === "loading" || fullState === "done") return;
-    fullState = "loading"; clearFail();
+    fullState = "loading"; clearFail(); fullEv();
     var jobs = FULL.map(lazySrc).map(load);
     Promise.all(jobs).then(function () {
-      fullState = "done"; faSettle();
-      setTimeout(function () { full = true; for (var a = fullWait.splice(0), i = 0; i < a.length; i++) { try { a[i](); } catch (e) { setTimeout(function () { throw e; }); } } }, WRAP_MS);
-    }, function (e) { console.error(e); fullState = "failed"; failLine(); });
+      fullState = "done"; faSettle(); fullEv();
+      setTimeout(function () { full = true; for (var a = fullWait.splice(0), i = 0; i < a.length; i++) { try { a[i].fn(); } catch (e) { setTimeout(function () { throw e; }); } } }, WRAP_MS);
+    }, function (e) { console.error(e); fullState = "failed"; failLine(true); fullEv(); });
   }
+  /** a failed phase 2 is tried again: a press on "Open camera", a chosen photo, a read (afterFull), the network coming back */
+  function retryFull() { if (fullState === "failed" && ran) loadFull(); }
   function start() {
     if (state === "loading" || state === "page") return;
     state = "loading"; clearFail(); if (!ran) prep(true);
@@ -148,15 +160,23 @@
     Promise.all(jobs).then(function () { state = "page"; runPage(); }, function (e) {
       console.error(e); state = "failed";
       for (var a = held.splice(0), j = 0; j < a.length; j++) a[j].el.removeAttribute("data-lq-fr-wait");
-      prep(false); failLine();
+      prep(false); failLine(false);
     });
   }
   var api = {
     /** faceread.js page code: runs once the phase-1 files have run (at once when they already have) */
     after: function (fn) { pageFn = fn; runPage(); },
-    /** work that needs phase 2 (a reading, FortuneAI): runs once phase 2 is in (at once when it is); a failed phase 2 is tried again */
-    afterFull: function (/** @type {() => void} */ fn) { if (full) fn(); else { fullWait.push(fn); if (fullState === "failed" && ran) loadFull(); } },
+    /** work that needs phase 2 (a reading, FortuneAI): runs once phase 2 is in (at once when it is); a failed phase 2 is tried again.
+     *  With a key, it replaces the waiting work of the same key (the reading: only the latest held one is drawn, once) */
+    afterFull: function (/** @type {() => void} */ fn, /** @type {string=} */ key) {
+      if (full) { fn(); return; }
+      if (key) fullWait = fullWait.filter(function (w) { return w.key !== key; });
+      fullWait.push({ fn: fn, key: key || "" }); retryFull();
+    },
     get full() { return full; },
+    get fullState() { return fullState; },
+    /** a reading waits for phase 2 and phase 2 has not failed (the page keeps its read button off meanwhile) */
+    get waiting() { return !full && fullState !== "failed" && fullWait.some(function (w) { return w.key === "read"; }); },
     /** the detector runtime (vendor/face-api.js); resolved at once when it is there or not used (tier-1 / test detector) */
     faceApi: function () {
       if (root.faceapi || noFaceApi()) return Promise.resolve();
@@ -170,9 +190,9 @@
   // a press on "Open camera" or a chosen photo: the detector is about to load (any time; added before the hold listeners below, which stop the event)
   // (after a camera press the engine file waits until the camera is open and its video has a frame size: the camera
   // itself needs only the page files, and no model file is requested before the camera opens — speed-models.e2e.mjs)
-  d.addEventListener("click", function (e) { var t = /** @type {any} */ (e.target); if (t && t.closest && t.closest("#frStartCam")) camWasm = true; }, true);
+  d.addEventListener("click", function (e) { var t = /** @type {any} */ (e.target); if (t && t.closest && t.closest("#frStartCam")) { camWasm = true; retryFull(); } }, true);
   d.addEventListener("loadedmetadata", function (e) { var t = /** @type {any} */ (e.target); if (camWasm && t && t.tagName === "VIDEO" && t.srcObject) warmWasm(); }, true);
-  d.addEventListener("change", function (e) { var t = /** @type {any} */ (e.target); if (!t || t.id !== "frFile") return; warmWasm();
+  d.addEventListener("change", function (e) { var t = /** @type {any} */ (e.target); if (!t || t.id !== "frFile") return; warmWasm(); retryFull();
     if (state === "loading" || state === "page") api.faceApi().catch(function () { /* shown when the page code asks for it (runPage) */ }); }, true);
   /** a press on a page button, or a chosen photo, before the page code runs: held, replayed once it has run; a failed load is tried again */
   d.addEventListener("click", function (e) {
@@ -196,6 +216,7 @@
     if (state === "failed") start();
   }, true);
   root.addEventListener("lq-lang", function () { if (failShown && eng && eng.textContent === failShown) failLine(); });
+  root.addEventListener("online", retryFull);
   prep(true);
   if (d.readyState === "loading") d.addEventListener("DOMContentLoaded", start, { once: true }); else start();
 })(typeof window !== "undefined" ? window : null);
