@@ -3,7 +3,7 @@
 // faceread-s2-1206, not changed) for the commit checked out and passes when:
 //   D1 >= 3 counted runs (busy-machine rule of the harness) and the median first usable control is <= 7,700 ms (README S2 8,000 ms
 //      with the 0.3 s margin the coordinator set; 21650ee6 measured 7,555);
-//   D2 the median camera ready is <= 4,000 ms (the press at the first control opens the camera without waiting for the reading files);
+//   D2 the median camera ready is <= 5,000 ms (owner entry 108, 2026-12-12: was 4,000 ms; RE-LOCK 2) (the press at the first control opens the camera without waiting for the reading files);
 //   D3 every counted run ends with a reading shown after the photo (no error stop, no timeout).
 // Printed, not judged (bandwidth-bound floor, PARKED 53): the FCP and the time to the reading after the photo.
 // tools/faceread-s2b-check.mjs (C1-C3) is unchanged and still applies.
@@ -17,7 +17,7 @@ import { assertLocked } from "./eval-guard.mjs";
 
 const repo = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const FIELD = join(homedir(), "LENSIQ-field", "evals", "faceread-s2-1206"), DIR = join(FIELD, "results");
-const T = { control: 7700, camera: 4000 };
+const T = { control: 7700, camera: 5000 };
 
 /** @param {any} out the harness JSON @returns {{pass: boolean, misses: string[], row: any}} */
 export function judge(out) {
