@@ -11,6 +11,8 @@
 //       the hall node keeps sending (a log that is lost on a reload is no session log)
 //   X3  the node's own event file (exam-hall "export events"): JSON {format: "lensiq-exam", v: 1, msgs}, no image data, imports
 //       into an empty dashboard for the same room and the hall signals appear in that dashboard's CSV
+// RE-LOCK relock-1214s (2026-12-13, branch small-1214, owner entry 111 / parked 59): X1 also asks for two columns ADDED at the end
+// of every CSV row (date YYYY-MM-DD, local time HH:MM:SS) so Excel can filter by date; every earlier assertion is unchanged.
 import { assert, privacyScan } from "./cdp.mjs";
 import { exceptions } from "./exam-kit.mjs";
 
@@ -122,6 +124,17 @@ export default async function ({ base, launch, check, fakeCams }) {
         rows.slice(1).forEach((r, i) => {
           assert(ISO_LOCAL.test(r[0]), "time cell is ISO 8601 with offset: " + r[0]);
           assert(Math.abs(isoMs(r[0]) - times[i]) < 1000, `time cell ${r[0]} is the event time ${new Date(times[i]).toISOString()}`);
+        });
+        // RE-LOCK relock-1214s (owner entry 111, parked 59; ADDITIVE, nothing above changed): Excel opens the ISO cell as text, so
+        // every row ADDS two columns at its end: the event's date (YYYY-MM-DD) and its local time (HH:MM:SS), the same moment as the
+        // ISO cell; headers in the page language
+        const n = rows[0].length, hd = rows[0].slice(-2);
+        if (lang === "th") assert(/วันที่/.test(hd[0]) && /เวลา/.test(hd[1]), "Thai date / time headers at the end: " + hd.join(" | "));
+        else if (lang === "en") assert(/date/i.test(hd[0]) && /time/i.test(hd[1]), "English date / time headers at the end: " + hd.join(" | "));
+        else assert(/日期/.test(hd[0]) && /时间/.test(hd[1]), "Chinese date / time headers at the end: " + hd.join(" | "));
+        rows.slice(1).forEach(r => {
+          assert(/^\d{4}-\d\d-\d\d$/.test(r[n - 2]) && r[n - 2] === r[0].slice(0, 10), "date cell " + r[n - 2] + " is the date of " + r[0]);
+          assert(/^\d\d:\d\d:\d\d$/.test(r[n - 1]) && r[n - 1] === r[0].slice(11, 19), "time cell " + r[n - 1] + " is the local time of " + r[0]);
         });
       });
 

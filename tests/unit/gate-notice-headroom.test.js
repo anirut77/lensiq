@@ -9,6 +9,8 @@
 //   H3 the inline style is at most 4000 bytes, and keeps the print rules (body.gk-printing ...) and the .gn- rules the page uses
 //   H4 gate.css itself is unchanged (parking.html / village.html carry it whole, inline and verbatim; gate.html a part)
 //   H5 the script tags, their order and their ?v are those of main 9c85623a (no script changed)
+// RE-LOCK relock-1214s (2026-12-13, branch small-1214, owner entry 111 approved the bump, parked 56): H5's nav.js ?v 46 -> 47 only
+// (nav.js bytes unchanged; the site-wide nav.js ?v bump refreshes lensiq-i18n.js, which nav.js fetches with its own ?v). Nothing else.
 const test = require("node:test");
 const assert = require("node:assert/strict");
 const fs = require("node:fs");
@@ -65,5 +67,5 @@ test("H4 gate.css is unchanged", () => {
 });
 test("H5 script tags and ?v as on main", () => {
   const tags = [...html.matchAll(/<script src="([^"]+)"><\/script>/g)].map(m => m[1]);
-  assert.deepEqual(tags, ["lensiq-busy.js?v=4", "nav.js?v=46", "i18n/zh-gate.js?v=8", "gate-notice.js?v=2", "lensiq-config.js?v=31"]);
+  assert.deepEqual(tags, ["lensiq-busy.js?v=4", "nav.js?v=47", "i18n/zh-gate.js?v=8", "gate-notice.js?v=2", "lensiq-config.js?v=31"]);
 });

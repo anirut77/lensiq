@@ -1,0 +1,5 @@
+# locked 2026-12-12T15:55:58Z (tools/eval-guard.mjs lock, 2 files)
+227085b11d57baab8b4442ac0967cd683bc620773040970ad07542af1e8ff5bb  small-1214.test.js
+2bd1b197b3277bf01d6c894152d97319a0572031df4cfe69e00ff329af503bfa  NOTE.txt
+227085b11d57baab8b4442ac0967cd683bc620773040970ad07542af1e8ff5bb  tests/unit/small-1214.test.js  # repo file (same commit as lock 2026-12-12T15:55:58Z; field: ~/LENSIQ-field/evals/small-1214/small-1214.test.js)
+# field only NOTE.txt (lock 2026-12-12T15:55:58Z: no repo file uses it)
