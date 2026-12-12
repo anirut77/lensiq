@@ -71,7 +71,7 @@ export function gzipHarnessSource(src, selfUrl) {
     [`from "./eval-guard.mjs"`, `from ${JSON.stringify(abs("eval-guard.mjs"))}`],
     [`from "./perf-measure.mjs"`, `from ${JSON.stringify(abs("perf-measure.mjs"))}`],
     [`from "../tests/e2e/cdp.mjs"`, `from ${JSON.stringify(pathToFileURL(join(repo, "tests", "e2e", "cdp.mjs")).href)}`],
-    [`const srv = await serve(repo);`, `const srv = await (await import(${JSON.stringify(selfUrl)})).gzipServe(repo);`],
+    [`const srv = await serve(repo);`, `const srv = await globalThis.__lqGzipServe(repo); // ${selfUrl}`],
     [`at: new Date().toISOString(), runs, rows: [] };`,
       `at: new Date().toISOString(), runs, rows: [], server: "gzip (tools/faceread-s2-gzip.mjs: text types + wasm, level 6), not the locked profile" };`],
     [`mkdirSync(join(FIELD, "results"), { recursive: true });`, `mkdirSync(join(FIELD, "results-gzip"), { recursive: true });`],
@@ -99,6 +99,7 @@ async function main() {
   const copy = join(dir, "faceread-s2.mjs");
   writeFileSync(copy, gzipHarnessSource(src.toString("utf8"), import.meta.url));
   try {
+    globalThis.__lqGzipServe = gzipServe; // handed to the copy (importing this module from it would wait on its own top-level await)
     process.argv[1] = realpathSync(copy); // the copy's "run main() when started directly" test (module URLs are real paths: /tmp, /var)
     await import(pathToFileURL(copy).href);
   } finally { if (existsSync(dir)) rmSync(dir, { recursive: true, force: true }); }
