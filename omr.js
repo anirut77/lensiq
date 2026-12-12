@@ -33,9 +33,16 @@
   function save() {
     if (DEMO) return true;
     try { LS && LS.setItem(KEY, JSON.stringify(S)); return true; }
-    catch { msg("examMsg", T("om.err.quota", "บันทึกในเครื่องไม่สำเร็จ (พื้นที่เต็มหรือถูกปิดกั้น) ส่งออก CSV ไว้ก่อน"), true); return false; }
+    catch { msg("examMsg", () => T("om.err.quota", "บันทึกในเครื่องไม่สำเร็จ (พื้นที่เต็มหรือถูกปิดกั้น) ส่งออก CSV ไว้ก่อน"), true); return false; }
   }
-  function msg(id, text, bad) { const el = $(id); if (el) { el.textContent = text || ""; el.classList.toggle("bad", !!bad); } }
+  /** status lines keep how they were written (a function of the current language), so a language switch re-writes them */
+  const said = {};
+  function say(id, text, bad) {
+    const el = $(id); if (!el) return;
+    said[id] = typeof text === "function" ? { text, bad: !!bad } : null;
+    el.textContent = (typeof text === "function" ? text() : text) || ""; el.classList.toggle("bad", !!bad);
+  }
+  function msg(id, text, bad) { say(id, text, bad); }
   const exam = () => S.exams.find(e => e.id === S.cur) || null;
   const lay = e => O.layout({ kind: e.kind, n: e.n, choices: e.choices, idDigits: e.idDigits, labels: e.labels, examCode: e.examCode });
   const isBox = e => !!e && e.kind === "box";
@@ -107,12 +114,12 @@
       kind, examCode: kind === "box" ? examCode : undefined, cancel: kind === "box" ? (v("cancel") === "none" ? "none" : "blackout") : undefined,
       key: Array.from({ length: L.n }, () => []), sheets: [], created: Date.now() };
     S.exams.push(e); S.cur = e.id;
-    if (save()) msg("examMsg", T("om.exam.made", "สร้างชุดข้อสอบแล้ว พิมพ์กระดาษคำตอบและใส่เฉลยด้านล่าง"));
+    if (save()) msg("examMsg", () => T("om.exam.made", "สร้างชุดข้อสอบแล้ว พิมพ์กระดาษคำตอบและใส่เฉลยด้านล่าง"));
     f.reset(); renderExams();
   });
   $("printBtn").addEventListener("click", () => {
     const e = exam(); if (!e) return;
-    if (isBox(e) && !xReady()) { loadX(); msg("examMsg", WHY().loading); return; }
+    if (isBox(e) && !xReady()) { loadX(); msg("examMsg", () => WHY().loading); return; }
     const area = $("printArea"); area.textContent = ""; area.appendChild(svgEl(e));
     document.body.classList.add("om-printing");
     const done = () => { document.body.classList.remove("om-printing"); area.textContent = ""; window.removeEventListener("afterprint", done); };
@@ -126,13 +133,13 @@
     if (!window.confirm(T("om.del.confirm", "ลบชุดข้อสอบ \"{t}\" และคะแนน {n} แผ่น?", { t: e.title || "—", n: e.sheets.length }))) return;
     for (const s of e.sheets) pics.delete(s.id);
     S.exams = S.exams.filter(x => x !== e); S.cur = S.exams.length ? S.exams[S.exams.length - 1].id : null;
-    save(); closeReview(); renderExams(); msg("examMsg", T("om.del.done", "ลบชุดข้อสอบแล้ว"));
+    save(); closeReview(); renderExams(); msg("examMsg", () => T("om.del.done", "ลบชุดข้อสอบแล้ว"));
   });
   $("wipeAll").addEventListener("click", () => {
     if (!window.confirm(T("om.wipe.confirm", "ลบชุดข้อสอบ เฉลย และคะแนนทั้งหมดในเครื่องนี้?"))) return;
     S = { v: 1, cur: null, exams: [] }; pics.clear();
     try { LS && LS.removeItem(KEY); } catch {}
-    closeReview(); renderExams(); msg("wipeMsg", T("om.wipe.done", "ลบข้อมูลตรวจข้อสอบทั้งหมดแล้ว"));
+    closeReview(); renderExams(); msg("wipeMsg", () => T("om.wipe.done", "ลบข้อมูลตรวจข้อสอบทั้งหมดแล้ว"));
   });
 
   // ---------------------------------------------------------------- key
@@ -168,11 +175,11 @@
     const e = exam(); if (!e) return;
     const k = O.parseKey(/** @type {HTMLInputElement} */ ($("keyText")).value, e.choices, e.n);
     e.key = k; save(); renderKey(); renderResults(); renderMeta();
-    msg("keyMsg", T("om.key.set", "ใช้เฉลยแล้ว {k} จาก {n} ข้อ (ข้อที่ไม่มีเฉลยไม่คิดคะแนน)", { k: k.filter(x => x.length).length, n: e.n }));
+    msg("keyMsg", () => T("om.key.set", "ใช้เฉลยแล้ว {k} จาก {n} ข้อ (ข้อที่ไม่มีเฉลยไม่คิดคะแนน)", { k: k.filter(x => x.length).length, n: e.n }));
   });
   $("keyScan").addEventListener("click", () => {
     keyScan = !keyScan; $("keyScan").setAttribute("aria-pressed", String(keyScan));
-    msg("keyMsg", keyScan ? T("om.key.scanOn", "แผ่นถัดไปที่สแกนจะถูกใช้เป็นเฉลย (ไม่นับเป็นคะแนนนักเรียน)") : "");
+    msg("keyMsg", () => keyScan ? T("om.key.scanOn", "แผ่นถัดไปที่สแกนจะถูกใช้เป็นเฉลย (ไม่นับเป็นคะแนนนักเรียน)") : "");
   });
 
   // ---------------------------------------------------------------- reading
@@ -195,24 +202,24 @@
   /** returns the saved sheet, "key" when the sheet became the answer key, or null (status message says why) */
   function processGray(gray, w, h, source) {
     const e = exam();
-    if (!e) { status(T("om.why.exam", "เลือกหรือสร้างชุดข้อสอบก่อน"), true); return null; }
-    if (isBox(e) && !xReady()) { loadX(); status(WHY().loading, true); return null; }
+    if (!e) { status(() => T("om.why.exam", "เลือกหรือสร้างชุดข้อสอบก่อน"), true); return null; }
+    if (isBox(e) && !xReady()) { loadX(); status(() => WHY().loading, true); return null; }
     const L = lay(e), r = O.read(gray, w, h, L, { cancel: e.cancel });
-    if (!r.ok) { status(WHY()[r.why] || WHY().markers, true); return null; }
+    if (!r.ok) { status(() => WHY()[r.why] || WHY().markers, true); return null; }
     if (r.code.ok && !r.code.match) {
-      status(T("om.why.format", "กระดาษนี้พิมพ์สำหรับ {n} ข้อ {c} ตัวเลือก แต่ชุดที่เลือกคือ {en} ข้อ {ec} ตัวเลือก เลือกชุดให้ตรงก่อน",
+      status(() => T("om.why.format", "กระดาษนี้พิมพ์สำหรับ {n} ข้อ {c} ตัวเลือก แต่ชุดที่เลือกคือ {en} ข้อ {ec} ตัวเลือก เลือกชุดให้ตรงก่อน",
         { n: r.code.n, c: r.code.choices, en: e.n, ec: e.choices }), true);
       return null;
     }
     if (isBox(e) && r.code.examMatch === false) {
-      status(W.LQOMRX.examCode(T, r.code.exam, e.examCode), true);
+      status(() => W.LQOMRX.examCode(T, r.code.exam, e.examCode), true);
       return null;
     }
     if (keyScan) {
       // a faint / unclear key row blocks the key scan (never "no key" or a guess); the questions are named
       const unsure = r.flags.map((f, q) => f === "unsure" ? q + 1 : 0).filter(Boolean);
       if (unsure.length) {
-        status(T("om.key.unsure", "ยังไม่ใช้แผ่นนี้เป็นเฉลย: ข้อ {q} รอยจางหรือไม่ชัด ทำเครื่องหมายให้ชัดแล้วถ่ายใหม่ หรือพิมพ์เฉลยข้อนั้นเองในช่องเฉลย",
+        status(() => T("om.key.unsure", "ยังไม่ใช้แผ่นนี้เป็นเฉลย: ข้อ {q} รอยจางหรือไม่ชัด ทำเครื่องหมายให้ชัดแล้วถ่ายใหม่ หรือพิมพ์เฉลยข้อนั้นเองในช่องเฉลย",
           { q: unsure.slice(0, 15).join(", ") + (unsure.length > 15 ? " …" : "") }), true);
         return null;
       }
@@ -220,9 +227,9 @@
       keyScan = false; $("keyScan").setAttribute("aria-pressed", "false");
       save(); renderKey(); renderResults(); renderMeta();
       const multi = r.marks.filter(m => m.length > 1).length;
-      msg("keyMsg", T("om.key.scanned", "อ่านเฉลยจากกระดาษแล้ว {k} ข้อ{m} ตรวจในช่องเฉลยด้านบนก่อนใช้", {
+      msg("keyMsg", () => T("om.key.scanned", "อ่านเฉลยจากกระดาษแล้ว {k} ข้อ{m} ตรวจในช่องเฉลยด้านบนก่อนใช้", {
         k: r.marks.filter(m => m.length).length, m: multi ? T("om.key.scannedMulti", " (มี {n} ข้อรับหลายคำตอบ)", { n: multi }) : "" }));
-      status(T("om.key.scannedS", "ใช้แผ่นนี้เป็นเฉลยแล้ว"));
+      status(() => T("om.key.scannedS", "ใช้แผ่นนี้เป็นเฉลยแล้ว"));
       return "key";
     }
     const s = { id: uid("s"), at: Date.now(), source, sid: r.id, name: "", marks: r.marks, auto: r.marks.map(m => m.slice()),
@@ -231,13 +238,13 @@
     pics.set(s.id, O.warp(gray, w, h, r.H, 2));
     save();
     const g = O.grade(s.marks, e.key);
-    status(T("om.scan.read", "อ่านแผ่นแล้ว รหัส {id} · {s}/{m} คะแนน{f}", { id: s.sid || "—", s: g.score, m: g.max,
+    status(() => T("om.scan.read", "อ่านแผ่นแล้ว รหัส {id} · {s}/{m} คะแนน{f}", { id: s.sid || "—", s: g.score, m: g.max,
       f: needs(e, s) ? T("om.scan.readFlag", " · มีข้อให้ตรวจ") : "" }));
     if (navigator.vibrate && (!navigator.userActivation || navigator.userActivation.hasBeenActive)) try { navigator.vibrate(60); } catch {}
     renderResults(); renderMeta(); openReview(s.id);
     return s;
   }
-  function status(text, bad) { const el = $("scanStatus"); el.textContent = text; el.classList.toggle("bad", !!bad); }
+  function status(text, bad) { say("scanStatus", text, bad); }
 
   // ---------------------------------------------------------------- camera
   let cam = null, timer = 0, busy = false, stable = 0, lastPts = null, waitGone = false, goneCount = 0;
@@ -261,7 +268,7 @@
     const fm = O.findMarkers(small.gray, small.w, small.h);
     if (!fm.ok) {
       drawOverlay(null, vw, vh, false); stable = 0; lastPts = null;
-      if (waitGone && ++goneCount >= 4) { waitGone = false; status(T("om.scan.next", "พร้อมอ่านแผ่นถัดไป")); }
+      if (waitGone && ++goneCount >= 4) { waitGone = false; status(() => T("om.scan.next", "พร้อมอ่านแผ่นถัดไป")); }
       schedule(); return;
     }
     goneCount = 0;
@@ -270,8 +277,8 @@
     const moved = lastPts ? Math.max(...pts.map((p, i) => Math.hypot(p[0] - lastPts[i][0], p[1] - lastPts[i][1]))) / diag : 1;
     stable = moved < 0.012 ? stable + 1 : 0; lastPts = pts;
     drawOverlay(pts, vw, vh, stable >= 2);
-    if (waitGone) status(T("om.scan.change", "อ่านแผ่นนี้แล้ว เปลี่ยนเป็นแผ่นถัดไป (หรือกด \"ถ่ายตอนนี้\" เพื่ออ่านซ้ำ)"));
-    else if (stable < 2) status(T("om.scan.hold", "เห็นมุมครบแล้ว ถือนิ่ง ๆ"));
+    if (waitGone) status(() => T("om.scan.change", "อ่านแผ่นนี้แล้ว เปลี่ยนเป็นแผ่นถัดไป (หรือกด \"ถ่ายตอนนี้\" เพื่ออ่านซ้ำ)"));
+    else if (stable < 2) status(() => T("om.scan.hold", "เห็นมุมครบแล้ว ถือนิ่ง ๆ"));
     if (stable >= 3 && !waitGone && /** @type {HTMLInputElement} */ ($("autoSnap")).checked) { snap(); return; }
     schedule();
   }
@@ -289,15 +296,15 @@
   $("camStart").addEventListener("click", async () => {
     try {
       if (!cam) cam = W.LQCam.create(video, { facing: "environment", ideal: { width: 1920, height: 1080 }, mirror: false });
-      status(T("om.scan.opening", "กำลังเปิดกล้อง…"));
+      status(() => T("om.scan.opening", "กำลังเปิดกล้อง…"));
       await cam.start();
       /** @type {HTMLButtonElement} */ ($("camStop")).disabled = false; /** @type {HTMLButtonElement} */ ($("snap")).disabled = false;
       /** @type {HTMLButtonElement} */ ($("camStart")).disabled = true;
       $("camBox").classList.add("on");
-      status(T("om.scan.aim", "ส่องกล้องให้เห็นสี่เหลี่ยมดำครบทั้งสี่มุมของกระดาษ"));
+      status(() => T("om.scan.aim", "ส่องกล้องให้เห็นสี่เหลี่ยมดำครบทั้งสี่มุมของกระดาษ"));
       waitGone = false; schedule();
     } catch (err) {
-      status(W.LQCam && W.LQCam.errorText ? W.LQCam.errorText(err) : T("om.scan.camErr", "เปิดกล้องไม่ได้ ใช้ปุ่ม \"เลือกรูปจากเครื่อง\" แทน"), true);
+      status(() => W.LQCam && W.LQCam.errorText ? W.LQCam.errorText(err) : T("om.scan.camErr", "เปิดกล้องไม่ได้ ใช้ปุ่ม \"เลือกรูปจากเครื่อง\" แทน"), true);
     }
   });
   function stopCam() {
@@ -307,7 +314,7 @@
     /** @type {HTMLButtonElement} */ ($("camStart")).disabled = false;
     $("camBox").classList.remove("on"); drawOverlay(null, 1, 1, false);
   }
-  $("camStop").addEventListener("click", () => { stopCam(); status(T("om.scan.stopped", "ปิดกล้องแล้ว")); });
+  $("camStop").addEventListener("click", () => { stopCam(); status(() => T("om.scan.stopped", "ปิดกล้องแล้ว")); });
   $("snap").addEventListener("click", () => { waitGone = false; snap(); });
   $("photoFile").addEventListener("change", async ev => {
     const inp = /** @type {HTMLInputElement} */ (ev.target), files = Array.from(inp.files || []);
@@ -319,14 +326,21 @@
         const gi = grayOf(bmp, bmp.width, bmp.height, isBox(exam()) ? 2400 : 1600);
         if (bmp.close) bmp.close();
         if (processGray(gi.gray, gi.w, gi.h, "photo")) ok++;
-        else why.push(f.name + ": " + $("scanStatus").textContent);
-      } catch { status(T("om.scan.badFile", "เปิดรูปนี้ไม่ได้"), true); why.push(f.name + ": " + T("om.scan.badFile", "เปิดรูปนี้ไม่ได้")); }
+        else { const m = said.scanStatus, t = $("scanStatus").textContent; why.push({ name: f.name, text: m ? m.text : () => t }); }
+      } catch { status(() => T("om.scan.badFile", "เปิดรูปนี้ไม่ได้"), true); why.push({ name: f.name, text: () => T("om.scan.badFile", "เปิดรูปนี้ไม่ได้") }); }
     }
-    if (files.length > 1) status(T("om.scan.files", "อ่านได้ {ok} จาก {n} รูป", { ok, n: files.length }), ok < files.length);
-    const ul = $("scanWhy");
-    if (ul) { ul.textContent = ""; if (files.length > 1) for (const t of why) { const li = document.createElement("li"); li.textContent = t; ul.appendChild(li); } ul.hidden = !ul.childElementCount; }
+    if (files.length > 1) status(() => T("om.scan.files", "อ่านได้ {ok} จาก {n} รูป", { ok, n: files.length }), ok < files.length);
+    whyList = files.length > 1 ? why : [];
+    renderWhy();
     inp.value = "";
   });
+  /** @type {{name: string, text: () => string}[]} */
+  let whyList = [];
+  function renderWhy() {
+    const ul = $("scanWhy"); if (!ul) return;
+    ul.textContent = ""; for (const w of whyList) { const li = document.createElement("li"); li.textContent = w.name + ": " + w.text(); ul.appendChild(li); }
+    ul.hidden = !ul.childElementCount;
+  }
 
   // ---------------------------------------------------------------- review + manual correction
   const FLAG_L = () => ({ multi: T("om.flag.multi", "ระบายหลายวง"), unsure: T("om.flag.unsure", "รอยจาง / ไม่แน่ใจ"), blank: T("om.flag.blank", "ไม่ได้ระบาย") });
@@ -514,7 +528,7 @@
   $("revDone").addEventListener("click", () => {
     const e = exam(), s = curSheet(); if (!e || !s || s.marks.some((x, q) => toCheck(s, q)) || sidBad(e, s)) return;
     s.confirmed = true; s.sureOk = true; save(); renderResults(); closeReview();
-    msg("resMsg", T("om.rev.confirmed", "ยืนยันแผ่นรหัส {id} แล้ว", { id: s.sid || "—" }));
+    msg("resMsg", () => T("om.rev.confirmed", "ยืนยันแผ่นรหัส {id} แล้ว", { id: s.sid || "—" }));
   });
   $("revDel").addEventListener("click", () => {
     const e = exam(), s = curSheet(); if (!e || !s) return;
@@ -615,10 +629,16 @@
     if (!window.confirm(T("om.res.clearConfirm", "ลบผลสแกน {n} แผ่นของชุดนี้? (เฉลยยังอยู่)", { n: e.sheets.length }))) return;
     for (const s of e.sheets) pics.delete(s.id);
     e.sheets = []; save(); closeReview(); renderResults(); renderMeta();
-    msg("resMsg", T("om.res.cleared", "ลบผลสแกนแล้ว"));
+    msg("resMsg", () => T("om.res.cleared", "ลบผลสแกนแล้ว"));
   });
 
-  window.addEventListener("lq-lang", () => renderExams());
+  window.addEventListener("lq-lang", () => {
+    renderExams();
+    // re-write every status line in the new language; a line that cannot be re-written is cleared (EN / ZH never keep Thai)
+    for (const id of Object.keys(said)) { const m = said[id], el = $(id); if (el) el.textContent = m ? m.text() || "" : ""; }
+    renderWhy();
+    if (curSheet()) renderReview();
+  });
   /** draws the page's own printed sheet with the given answers filled in, slightly rotated on a table, as a canvas */
   async function demoPhoto(e, answers, id, deg) {
     if (isBox(e)) await loadX();
@@ -657,7 +677,7 @@
     closeReview(); renderResults(); renderMeta();
   }
   renderExams();
-  if (DEMO) demo().catch(err => { console.warn(err); status(T("om.why.markers", "ไม่เห็นสี่เหลี่ยมดำครบทั้งสี่มุม ถอยกล้องให้เห็นทั้งแผ่น และเพิ่มแสง"), true); });
+  if (DEMO) demo().catch(err => { console.warn(err); status(() => T("om.why.markers", "ไม่เห็นสี่เหลี่ยมดำครบทั้งสี่มุม ถอยกล้องให้เห็นทั้งแผ่น และเพิ่มแสง"), true); });
   W.__LQOMRP = {
     get state() { return S; }, pics, layout: () => { const e = exam(); return e && lay(e); },
     processCanvas(c) { const g = grayOf(c, c.width, c.height, 1600); return processGray(g.gray, g.w, g.h, "test"); },
