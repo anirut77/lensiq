@@ -1,9 +1,8 @@
 # Owner approval: face page camera ready D2 limit 4.0 s -> 5.0 s (2026-12-12)
 
-Owner entry 108 (07:27, 2026-12-12), item 2, as relayed by the coordinator to slot T3:
+Owner entry 108 (07:27, 2026-12-12), item 2, in the owner's own words (OWNER-INBOX-2026-11-21.md):
 
-> (A) parked 54 APPROVED: your own new check D2 in tools/faceread-s2c-check.mjs may be set to ≤ 5.0 s instead of ≤ 4.0 s — an
-> owner-approved relock, recorded the usual way [...] change ONLY that D2 limit, nothing else loosened.
+> 2. **54 Face camera-ready — approved:** the team's own new check D2 (tools/faceread-s2c-check.mjs) may be set to ≤ 5.0 s instead of ≤ 4.0 s (owner-approved relock, recorded the usual way); merge face6 after CI + Fable.
 
 ## What changed
 
