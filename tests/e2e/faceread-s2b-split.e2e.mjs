@@ -11,6 +11,18 @@
 //      face-capture.e2e.mjs) at 35 cm: no press, the automatic capture (3-2-1) starts while phase 2 is held (the count line goes into its
 //      "reading" style) and shows no reading meanwhile; after release main's automatic-capture reading is shown.
 //   X4 phase 2 held 20 s ("fortune-ai.js 20 s late"), a photo chosen in the middle: no reading meanwhile; after release main's reading.
+//   RE-LOCK 3 (owner entry 112, parked 62 A/B; locked before the code; X1-X4 unchanged): phase-2 files FAIL (DevTools Fetch.failRequest,
+//   every try) or are held, then come back:
+//   X5 (TH / EN / ZH) phase 2 fails, a photo: while it waits the status line is the plain "preparing your reading" line (never "photo
+//      read"), then the plain failure line of main (faceread.eng.modelFail2: "tap Open camera again, or Upload photo"); no reading. The
+//      network comes back (offline -> online): the held reading is drawn BY ITSELF, analyze() runs exactly once, main's photo reading,
+//      and the line is then "photo read". EN / ZH: no Thai in any status line.
+//   X6 (TH) phase 2 fails, two photos (both held); then the network is back and the advice is followed (a press on "Open camera"):
+//      exactly one reading is drawn (analyze() once), main's photo reading.
+//   X7 (TH / EN / ZH) camera route: phase 2 held, the read button pressed: the read button stays disabled and the status line is the
+//      "preparing your reading" line; phase 2 then fails: the line is the plain read-again line (faceread.eng.readFailNet: the camera
+//      is open, so it does not say "Open camera") and the read button is usable again; the network is back and read is pressed again:
+//      exactly one reading (analyze() once), main's camera reading. EN / ZH: no Thai in any status line.
 // "Main's reading" = the visible text of #frNarr, of the believers block (section.lq-merit) and of the look block (#frLook) hash to the
 // values recorded on main 97cfec66 with the same picture / camera / box and nothing held (MAIN_*); the believers block is shown.
 // Synthetic input only: the seeded picture of faceread-s2b.e2e.mjs, tests/e2e/fake-cams.js, the test detector (?fakedet). No person.
@@ -80,6 +92,55 @@ function judge(lang, how, route, r) {
 }
 const exceptions = page => page.consoleErrors.filter(e => e.kind === "exception").map(e => String(e.text).slice(0, 200));
 
+// RE-LOCK 3: the expected status lines (TH fallback in faceread.js / faceread-deps.js; EN / ZH from i18n/*-fortune-faceread.js)
+export const LINES = {
+  prep: { th: "กำลังเตรียมคำทำนาย รอสักครู่...", en: "Preparing your reading, one moment...", zh: "正在准备解读，请稍候..." },
+  failCam: { th: "เตรียมการอ่านใบหน้าไม่สำเร็จ — ตรวจอินเทอร์เน็ตแล้วกด เปิดกล้อง อีกครั้ง หรือใช้ปุ่ม อัปโหลดรูป แทน",
+    en: "Could not get ready to read your face — check the connection and tap \"Start camera\" again, or use \"Upload photo\" instead",
+    zh: "无法准备读取面相 — 请检查网络后再次点击“打开相机”，或改用“上传照片”" },
+  failRead: { th: "เตรียมคำทำนายไม่สำเร็จ — ตรวจอินเทอร์เน็ตแล้วกดปุ่มอ่านอีกครั้ง หรือใช้ปุ่ม อัปโหลดรูป แทน",
+    en: "Could not get your reading ready — check the connection and press the read button again, or use \"Upload photo\" instead",
+    zh: "无法准备解读结果 — 请检查网络后再次点击读取按钮，或改用“上传照片”" },
+  photoOk: { th: "อ่านรูปเรียบร้อย", en: "Photo read", zh: "照片读取完成" }
+};
+const THAI = /[\u0E00-\u0E7F]/;
+// every text the status line (#frEngine) takes, with whether a reading is shown at that moment
+const ENGLOG = `window.__eng = []; document.addEventListener("DOMContentLoaded", () => { const e = document.getElementById("frEngine"); if (!e) return;
+  new MutationObserver(() => window.__eng.push([e.textContent.trim(), document.querySelector("#frResult").hidden])).observe(e, { childList: true, characterData: true, subtree: true }); });`;
+const WRAP = `(() => { const F = window.FRCore; if (!F.__lqWrapped) { const o = F.analyze; F.analyze = function () { window.__lqCalls++; const r = o.apply(this, arguments); window.__lqR = r; return r; }; F.__lqWrapped = 1; } return true; })()`;
+const ENG = `document.querySelector("#frEngine").textContent.trim()`;
+/** like open(), but the phase-2 requests follow page.net: "fail" (Fetch.failRequest, every try), "hold" (paused) or "pass" */
+async function openNet(browser, base, lang, net) {
+  const page = await browser.newPage(null, { isolated: true, initScripts: [`try { localStorage.setItem("lq-lang", ${S(lang)}); } catch (e) {}`,
+    CAMS, `window.__LQ_FAKE_CAMS = { n: 1, mode: "ok" };`, DET, SPY, ENGLOG] });
+  const held = [];
+  page.net = net;
+  const go = id => page.net === "fail" ? page.send("Fetch.failRequest", { requestId: id, errorReason: "InternetDisconnected" }).catch(() => {})
+    : page.send("Fetch.continueRequest", { requestId: id }).catch(() => {});
+  const off = browser.on(m => {
+    if (m.sessionId !== page.sessionId || m.method !== "Fetch.requestPaused") return;
+    if (page.net === "hold") held.push(m.params.requestId); else go(m.params.requestId);
+  });
+  await page.send("Fetch.enable", { patterns: PHASE2.map(urlPattern => ({ urlPattern, requestStage: "Request" })) });
+  await page.send("Emulation.setDeviceMetricsOverride", { width: 390, height: 844, deviceScaleFactor: 2, mobile: true });
+  page.send("Page.navigate", { url: `${base}/faceread.html?fakedet` }).catch(() => {});
+  page.setNet = async n => { page.net = n; if (n !== "hold") for (const id of held.splice(0)) await go(id); };
+  // the network comes back as a phone sees it: offline, then online (the page gets its "online" event)
+  page.online = async () => {
+    await page.send("Network.emulateNetworkConditions", { offline: true, latency: 0, downloadThroughput: -1, uploadThroughput: -1 });
+    await sleep(300);
+    await page.send("Network.emulateNetworkConditions", { offline: false, latency: 0, downloadThroughput: -1, uploadThroughput: -1 });
+  };
+  const close = page.close;
+  page.close = async () => { off(); await page.setNet("pass"); await close(); };
+  return page;
+}
+const noThai = async (page, lang, how) => {
+  if (lang === "th") return;
+  const bad = (await page.evaluate("window.__eng")).map(e => e[0]).filter(t => THAI.test(t));
+  assert(!bad.length, `${lang} ${how}: Thai in the status line: ${S(bad.slice(0, 3))}`);
+};
+
 export default async function ({ base, launch, check }) {
   const browser = await launch();
   try {
@@ -148,6 +209,83 @@ export default async function ({ base, launch, check }) {
           judge(lang, "X4", "photo", await page.evaluate(HASHES));
         } finally { await page.close(); }
       });
+      await check(`faceread s2b split X5 ${lang}: phase 2 fails, a photo -> preparing line, then the failure line; network back -> the held reading by itself, once`, async () => {
+        const page = await openNet(browser, base, lang, "fail");
+        try {
+          await page.waitFor(`${usable} && ${langOk(lang)}`, 30000);
+          await page.evaluate(WRAP);
+          await sleep(300);
+          await page.evaluate(PHOTO);
+          await page.waitFor(`${ENG} === ${S(LINES.failCam[lang])}`, 15000).catch(() => {});
+          const log = await page.evaluate("window.__eng");
+          assert(await page.evaluate(ENG) === LINES.failCam[lang], `${lang} X5: the line is not main's failure line: ${S(await page.evaluate(ENG))}`);
+          assert(await page.evaluate(HIDDEN), `${lang} X5: a reading was shown without phase 2`);
+          assert(log.some(e => e[0] === LINES.prep[lang]), `${lang} X5: no "preparing your reading" line while it waited: ${S(log.map(e => e[0]))}`);
+          assert(!log.some(e => e[0] === LINES.photoOk[lang]), `${lang} X5: "photo read" was shown while the reading waited`);
+          await page.setNet("pass");
+          await page.online();
+          await page.waitFor(SHOWN, 30000);
+          await sleep(1500);
+          assert(await page.evaluate("window.__lqCalls") === 1, `${lang} X5: analyze() calls: ${await page.evaluate("window.__lqCalls")}`);
+          judge(lang, "X5", "photo", await page.evaluate(HASHES));
+          assert(await page.evaluate(ENG) === LINES.photoOk[lang], `${lang} X5: the line after the reading: ${S(await page.evaluate(ENG))}`);
+          await noThai(page, lang, "X5");
+          const ex = exceptions(page);
+          assert(!ex.length, "uncaught exceptions: " + ex.join(" | "));
+        } finally { await page.close(); }
+      });
+      await check(`faceread s2b split X7 ${lang}: camera route, phase 2 held then failing -> read button disabled + preparing line, then read-again line; back -> one reading`, async () => {
+        const page = await openNet(browser, base, lang, "hold");
+        try {
+          await page.waitFor(`${usable} && ${langOk(lang)}`, 30000);
+          await page.evaluate(WRAP);
+          await page.evaluate(`document.querySelector("#frStartCam").click(), true`);
+          await page.waitFor(LIVE, 20000);
+          const readOk = `!document.getElementById("frRead").hidden && !document.getElementById("frRead").disabled`;
+          await page.waitFor(readOk, 15000);
+          await page.evaluate(`document.getElementById("frRead").click(), true`);
+          await sleep(1500);
+          assert(await page.evaluate(HIDDEN), `${lang} X7: a reading was shown before phase 2`);
+          assert(await page.evaluate(`document.getElementById("frRead").disabled`), `${lang} X7: the read button is usable while the reading waits`);
+          assert(await page.evaluate(ENG) === LINES.prep[lang], `${lang} X7: the line while the reading waits: ${S(await page.evaluate(ENG))}`);
+          await page.setNet("fail");
+          await page.waitFor(`${ENG} === ${S(LINES.failRead[lang])}`, 15000).catch(() => {});
+          assert(await page.evaluate(ENG) === LINES.failRead[lang], `${lang} X7: the line after phase 2 failed: ${S(await page.evaluate(ENG))}`);
+          await page.waitFor(readOk, 10000).catch(() => {});
+          assert(await page.evaluate(readOk), `${lang} X7: the read button is not usable after phase 2 failed`);
+          assert(await page.evaluate(HIDDEN), `${lang} X7: a reading was shown without phase 2`);
+          await page.setNet("pass");
+          await page.evaluate(`document.getElementById("frRead").click(), true`);
+          await page.waitFor(SHOWN, 30000);
+          await sleep(1500);
+          assert(await page.evaluate("window.__lqCalls") === 1, `${lang} X7: analyze() calls: ${await page.evaluate("window.__lqCalls")}`);
+          judge(lang, "X7", "camera", await page.evaluate(HASHES));
+          await page.waitFor(readOk, 10000).catch(() => {});
+          assert(await page.evaluate(readOk), `${lang} X7: the read button is not usable after the reading`);
+          await noThai(page, lang, "X7");
+          const ex = exceptions(page);
+          assert(!ex.length, "uncaught exceptions: " + ex.join(" | "));
+        } finally { await page.close(); }
+      });
     }
+    await check("faceread s2b split X6 th: phase 2 fails, two photos held; network back + a press on Open camera -> exactly one reading", async () => {
+      const page = await openNet(browser, base, "th", "fail");
+      try {
+        await page.waitFor(usable, 30000);
+        await page.evaluate(WRAP);
+        await page.evaluate(PHOTO);
+        await page.waitFor(`${ENG} === ${S(LINES.failCam.th)}`, 15000);
+        await page.evaluate(PHOTO);
+        await sleep(500);
+        await page.waitFor(`${ENG} === ${S(LINES.failCam.th)}`, 15000);
+        assert(await page.evaluate(HIDDEN), "th X6: a reading was shown without phase 2");
+        await page.setNet("pass");
+        await page.evaluate(`document.querySelector("#frStartCam").click(), true`);
+        await page.waitFor(SHOWN, 30000);
+        await sleep(2000);
+        assert(await page.evaluate("window.__lqCalls") === 1, `th X6: analyze() calls: ${await page.evaluate("window.__lqCalls")}`);
+        judge("th", "X6", "photo", await page.evaluate(HASHES));
+      } finally { await page.close(); }
+    });
   } finally { await browser.close(); }
 }
