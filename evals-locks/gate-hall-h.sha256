@@ -118,3 +118,10 @@ a817ac746be18298190a962a86018c3c39b32f131465c0780c0557ec2c4fa3dd  relock-1213/ex
 a817ac746be18298190a962a86018c3c39b32f131465c0780c0557ec2c4fa3dd  tests/e2e/exam-dashboard-clock-hold.e2e.mjs  # repo file (same commit as lock 2026-12-11T20:53:27Z; field: ~/LENSIQ-field/evals/gate-hall-h/relock-1213/exam-dashboard-clock-hold.e2e.mjs)
 # field only relock-1213/NOTE.txt (lock 2026-12-11T20:53:27Z: no repo file uses it)
 # relock-1213 (2026-12-12, branch exam-1213): RE-LOCK tests/e2e/exam-dashboard-clock.e2e.mjs (added C3: the clock warning asks to check BOTH devices' clocks, no longer blames only the other device; earlier assertions unchanged) and NEW tests/e2e/exam-dashboard-clock-hold.e2e.mjs (the clock warning stays at least 8 s over an ordinary status line). Both FAIL on main ba717db8. See relock-1213/NOTE.txt.
+# locked 2026-12-12T15:55:59Z (tools/eval-guard.mjs lock, 3 files)
+37478f9620fa6693e1a91341ed55c15c89d60d4b26e32e4bfdd7e70fa03dc786  relock-1214s/exam-hall-log.e2e.mjs
+652335fa8460a6dae1a75e909757dc1e085998ebf1f96fe362a9dc222eec9021  relock-1214s/exam-dashboard-clock-hold.e2e.mjs
+aa2abeaffa6dbea61afe2fc1b0a5586ceb21c75c87d3c076091ace6e7a865e38  relock-1214s/NOTE.txt
+37478f9620fa6693e1a91341ed55c15c89d60d4b26e32e4bfdd7e70fa03dc786  tests/e2e/exam-hall-log.e2e.mjs  # repo file (same commit as lock 2026-12-12T15:55:59Z; field: ~/LENSIQ-field/evals/gate-hall-h/relock-1214s/exam-hall-log.e2e.mjs)
+652335fa8460a6dae1a75e909757dc1e085998ebf1f96fe362a9dc222eec9021  tests/e2e/exam-dashboard-clock-hold.e2e.mjs  # repo file (same commit as lock 2026-12-12T15:55:59Z; field: ~/LENSIQ-field/evals/gate-hall-h/relock-1214s/exam-dashboard-clock-hold.e2e.mjs)
+# field only relock-1214s/NOTE.txt (lock 2026-12-12T15:55:59Z: no repo file uses it)
