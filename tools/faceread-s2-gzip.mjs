@@ -11,7 +11,7 @@
 // Not judged: no target applies to this profile (the locked one is judged); it prints and records the four numbers.
 //   node tools/faceread-s2-gzip.mjs [--runs=3] [--cap=120]
 import { createHash } from "node:crypto";
-import { mkdirSync, readFileSync, rmSync, statSync, writeFileSync, existsSync } from "node:fs";
+import { existsSync, mkdirSync, readFileSync, realpathSync, rmSync, statSync, writeFileSync } from "node:fs";
 import { createServer } from "node:http";
 import { homedir, tmpdir } from "node:os";
 import { dirname, extname, join, normalize, resolve, sep } from "node:path";
@@ -99,7 +99,7 @@ async function main() {
   const copy = join(dir, "faceread-s2.mjs");
   writeFileSync(copy, gzipHarnessSource(src.toString("utf8"), import.meta.url));
   try {
-    process.argv[1] = copy; // the copy's "run main() when started directly" test
+    process.argv[1] = realpathSync(copy); // the copy's "run main() when started directly" test (module URLs are real paths: /tmp, /var)
     await import(pathToFileURL(copy).href);
   } finally { if (existsSync(dir)) rmSync(dir, { recursive: true, force: true }); }
 }
