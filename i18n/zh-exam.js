@@ -476,6 +476,7 @@
   "exam.sig.gaze": "视线离开屏幕（低权重）",
   "exam.sig.headturn": "长时间转离屏幕",
   "exam.sig.lean": "身体倾入邻座区域",
+  "exam.sig.stand": "在座位上站立较久",
   "exam.sig.mouth": "嘴部持续动作（不收音）",
   "exam.sig.multiface": "看到不止一个人",
   "exam.sig.neighbour": "转头朝向邻座（仅前方摄像头）",

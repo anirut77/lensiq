@@ -44,7 +44,7 @@
 
   /** objective, observable events only (what the camera / browser saw) — the same list docs/EXAM.md shows */
   const CLIP_SIGS = Object.freeze(["noface", "multiface", "headturn", "phone", "object", "frozen", "virtualcam", "fsexit", "screens",
-    "away", "paste", "early", "extra", "aisle", "lean", "empty"]);
+    "away", "paste", "early", "extra", "aisle", "lean", "stand", "empty"]);
 
   function cleanCfg(c) {
     const o = c && typeof c === "object" ? c : {};

@@ -476,6 +476,7 @@
   "exam.sig.gaze": "Gaze off the screen (low weight)",
   "exam.sig.headturn": "Head turned away from the screen for long",
   "exam.sig.lean": "Leaning into a neighbouring seat area",
+  "exam.sig.stand": "Standing up at the seat for a while",
   "exam.sig.mouth": "Continuous mouth movement (no audio)",
   "exam.sig.multiface": "More than one person visible",
   "exam.sig.neighbour": "Head turned toward a neighbouring seat (front camera only)",

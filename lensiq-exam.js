@@ -37,6 +37,8 @@
  *   pointInPoly(x, y, poly) · polyArea(poly) · polyCentroid(poly) · boxFracInPoly(box, poly, g=8) · seatOf(pt, seats)
  *   gridSeats({x, y, w, h}, rows, cols, ids?) -> [{id, poly}]
  *   createHallMonitor(seats, cfg?) -> {frame(t, {persons, phones}, {walk, elapsedMin}), mute(t, ms), state()} -> events
+ *     (stand: a person's box at a seat >= standRatio x that seat's learned seated height for standMs; the box bottom decides the
+ *     seat when it is standing, so a standing person is neither "extra" at the seat in front nor "aisle")
  *   HALL_PLACE · hallPlacement({seats, persons, frameW, frameH, det, tiles}) -> camera placement verdict (numbers only)
  *   cleanMsg(msg) -> {ok, msg}|{ok:false, error}   strict allowlist for everything sent between pages (no images, no names)
  *   createBoard({room}) -> dashboard state: ingest(msg, now), act(id, action, {who, note}, now), verdict(id, right), mute(now, ms),
@@ -80,6 +82,7 @@
     extra: { src: "hall", lvl: "watch", w: 1, th: "มีคนเพิ่มที่ที่นั่งนี้" },
     aisle: { src: "hall", lvl: "watch", w: 0.6, th: "มีคนยืนในทางเดินหรือระหว่างที่นั่ง" },
     lean: { src: "hall", lvl: "watch", w: 0.8, th: "เอนตัวเข้าเขตที่นั่งข้างเคียง" },
+    stand: { src: "hall", lvl: "watch", w: 0.6, th: "ลุกขึ้นยืนที่ที่นั่งนาน" },
     neighbour: { src: "hall", lvl: "info", w: 0.3, alone: false, th: "หันศีรษะไปทางที่นั่งข้างเคียง (กล้องหน้าเท่านั้น)" },
     room: { src: "room", lvl: "info", w: 0, th: "หลายที่นั่งขยับพร้อมกัน — พักการแจ้งเตือนรายที่นั่งชั่วคราว" },
     roommute: { src: "room", lvl: "info", w: 0, th: "ผู้คุมสอบพักการแจ้งเตือนทั้งห้อง 60 วินาที" },
@@ -173,6 +176,9 @@
     // hall (Mode A)
     emptyMs: 20000, earlyMs: 180000, minLeaveMin: 30, extraWatchMs: 5000, extraCheckMs: 15000, aisleMs: 8000,
     leanFrac: 0.25, leanMs: 4000, hallPhoneConf: 0.5, breaks: false,
+    // stand (F4): box height >= standRatio x the seat's seated baseline (median of the last 15 one-person, not-standing boxes;
+    // needs 5) for standMs; no accuracy claim until the mock exam
+    standRatio: 1.35, standMs: 6000, standBaseN: 5,
     room: { windowMs: 3000, frac: 0.4, min: 3, holdMs: 20000 }
   });
   /* Exam lab phone zoom pass (owner decision 217 ก, 2026-11-21): when the full-frame COCO-SSD pass finds no phone at
@@ -223,7 +229,7 @@
     if (p.gazeOff) c.gaze = false;
     if (p.readAloud) c.mouth = false;
     if (p.breaks) { c.breaks = true; c.emptyMs *= 3; c.noFaceCheckMs = Infinity; }
-    if (p.ticX > 1) { c.turnMs *= p.ticX; c.turnRepeat = Math.ceil(c.turnRepeat * p.ticX); c.yawDeg += 10 * (p.ticX - 1); c.pitchDeg += 10 * (p.ticX - 1); c.mouthMs *= p.ticX; c.leanMs *= p.ticX; }
+    if (p.ticX > 1) { c.turnMs *= p.ticX; c.turnRepeat = Math.ceil(c.turnRepeat * p.ticX); c.yawDeg += 10 * (p.ticX - 1); c.pitchDeg += 10 * (p.ticX - 1); c.mouthMs *= p.ticX; c.leanMs *= p.ticX; c.standMs *= p.ticX; }
     c.profile = p;
     return c;
   }
@@ -455,7 +461,9 @@
         extra: createGate({ k: 3, n: 5, stages: [{ ms: cfg.extraWatchMs, lvl: "watch" }, { ms: cfg.extraCheckMs, lvl: "check" }], cooldownMs: cfg.cooldownMs }),
         lean: createGate({ k: 3, n: 5, stages: [{ ms: c.leanMs, lvl: "watch" }], cooldownMs: cfg.cooldownMs }),
         phone: createGate({ k: cfg.phoneK, n: cfg.phoneN, stages: [{ ms: 0, lvl: "check" }], cooldownMs: cfg.cooldownMs }),
-        last: { n: 0, lean: 0 }
+        stand: createGate({ k: 3, n: 5, stages: [{ ms: c.standMs, lvl: "watch" }], cooldownMs: cfg.cooldownMs }),
+        hs: [], // box heights of the seated person (one person, not standing): the seat's own baseline
+        last: { n: 0, lean: 0, up: false }
       };
     }
     // neighbours = seats in the same row (centroids within 0.6 × this seat's height): leaning is sideways; the row in
@@ -465,16 +473,22 @@
     for (const s of seats) { const c = polyCentroid(s.poly), h = hOf(s.poly); NB[s.id] = seats.filter(z => z !== s && Math.abs(polyCentroid(z.poly)[1] - c[1]) < 0.6 * h); }
     const aisle = createGate({ k: 3, n: 5, stages: [{ ms: cfg.aisleMs, lvl: "watch" }], cooldownMs: cfg.cooldownMs });
     let suppressedN = 0;
+    /** the seat's seated box height (median of its baseline samples), 0 = not learned yet */
+    function baseH(s) { const a = S[s.id].hs; if (a.length < cfg.standBaseN) return 0; const b = a.slice().sort((x, y) => x - y); return b[b.length >> 1]; }
     /** persons/phones: [{x,y,w,h,score}] normalised to the frame */
     function frame(t, dets, o) {
       dets = dets || {}; o = o || {};
       const persons = dets.persons || [], phones = (dets.phones || []).filter(p => p.score >= cfg.hallPhoneConf), ev = [];
-      const per = {}; seats.forEach(s => { per[s.id] = { n: 0, lean: 0, phone: false }; });
+      const per = {}; seats.forEach(s => { per[s.id] = { n: 0, lean: 0, phone: false, up: false, h: 0 }; });
       let outside = 0;
       for (const b of persons) {
-        const s = seatOf([b.x + b.w / 2, b.y + b.h / 2], seats);
+        // a person standing at a seat: the box bottom stays in the own seat while its centre may rise into the seat in front
+        const sb = seatOf([b.x + b.w / 2, b.y + b.h * 0.9], seats), tall = z => { const bh = baseH(z); return bh > 0 && b.h >= cfg.standRatio * bh; };
+        const sc = seatOf([b.x + b.w / 2, b.y + b.h / 2], seats);
+        const s = sb && tall(sb) ? sb : sc;
         if (!s) { outside++; continue; }
         per[s.id].n++;
+        if (tall(s)) per[s.id].up = true; else per[s.id].h = b.h;
         let lean = 0;
         for (const z of NB[s.id]) lean = Math.max(lean, boxFracInPoly(b, z.poly));
         per[s.id].lean = Math.max(per[s.id].lean, lean);
@@ -483,9 +497,10 @@
       // room-level anomaly: many seats change at once (occupancy or lean) -> suppress per-seat alerts for a while
       let roomStart = false;
       for (const s of seats) {
-        const st = S[s.id], cur = per[s.id], moved = (cur.n > 0) !== (st.last.n > 0) || (cur.lean > cfg.leanFrac) !== (st.last.lean > cfg.leanFrac);
+        const st = S[s.id], cur = per[s.id], moved = (cur.n > 0) !== (st.last.n > 0) || (cur.lean > cfg.leanFrac) !== (st.last.lean > cfg.leanFrac) || cur.up !== st.last.up;
         if (moved && st.seen && room.note(s.id, t, seats.length)) roomStart = true;
-        st.last = { n: cur.n, lean: cur.lean };
+        st.last = { n: cur.n, lean: cur.lean, up: cur.up };
+        if (cur.n === 1 && !cur.up && cur.h > 0) { st.hs.push(cur.h); if (st.hs.length > 15) st.hs.shift(); }
       }
       if (roomStart) ev.push({ sig: "room", lvl: "info", t, seat: "" });
       const quiet = room.suppressed(t);
@@ -509,6 +524,8 @@
         for (const f of rl.fire) emit(s.id, "lean", f.lvl, { dur: Math.round(rl.dur) });
         const rp = st.phone.push(t, cur.phone);
         for (const f of rp.fire) emit(s.id, "phone", f.lvl);
+        const ru = st.stand.push(t, cur.up && !o.walk);
+        for (const f of ru.fire) emit(s.id, "stand", f.lvl, { dur: Math.round(ru.dur) });
       }
       const ra = aisle.push(t, outside > 0 && !o.walk);
       for (const f of ra.fire) emit("", "aisle", f.lvl, { n: outside, dur: Math.round(ra.dur) });
