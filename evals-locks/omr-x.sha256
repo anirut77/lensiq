@@ -99,3 +99,13 @@ a3d3630fcacd0b3dd6448ce51c4102d21c7d67722b67970452c0a7d9738cbe8e  relock8/NOTE-w
 02b70b1fe2de51987ca3bb56700548232ede598a498b64ebbf0800534602d334  relock9/omr-intake-watch.test.js
 02b70b1fe2de51987ca3bb56700548232ede598a498b64ebbf0800534602d334  tests/unit/omr-intake-watch.test.js  # repo file (same commit as lock 2026-12-11T14:23:15Z; field: ~/LENSIQ-field/evals/omr-x/relock9/omr-intake-watch.test.js)
 # field only relock9/NOTE.md (lock 2026-12-11T14:23:15Z: no repo file uses it)
+# locked 2026-12-12T00:37:51Z (tools/eval-guard.mjs lock, 4 files)
+54f5ee59d5f3b295c9b7bfe7f1b9b812cf330832abdf91105dd1ac67de6cee21  relock10/omr-x-flag.mjs
+85f3795fe1dab5069f3b8bd0bc2266960023ff04ad8c2facec16c87ac2117cd6  relock10/omr-blank-group-1208.e2e.mjs
+87fb24b47d4333d2c4a4611967e60be8a53d66b372ee4ac9e05a6437efec16aa  relock10/omr-honest-1208.e2e.mjs
+d4a0470b97dbc2425cc8e0160158285f3fcab1e7170529d4c2b3c722e7cbfadd  relock10/NOTE-entry108.md
+54f5ee59d5f3b295c9b7bfe7f1b9b812cf330832abdf91105dd1ac67de6cee21  tools/omr-x-flag.mjs  # repo file (same commit as lock 2026-12-12T00:37:51Z; field: ~/LENSIQ-field/evals/omr-x/relock10/omr-x-flag.mjs)
+85f3795fe1dab5069f3b8bd0bc2266960023ff04ad8c2facec16c87ac2117cd6  tests/e2e/omr-blank-group-1208.e2e.mjs  # repo file (same commit as lock 2026-12-12T00:37:51Z; field: ~/LENSIQ-field/evals/omr-x/relock10/omr-blank-group-1208.e2e.mjs)
+87fb24b47d4333d2c4a4611967e60be8a53d66b372ee4ac9e05a6437efec16aa  tests/e2e/omr-honest-1208.e2e.mjs  # repo file (same commit as lock 2026-12-12T00:37:51Z; field: ~/LENSIQ-field/evals/omr-x/relock10/omr-honest-1208.e2e.mjs)
+# field only relock10/NOTE-entry108.md (lock 2026-12-12T00:37:51Z: no repo file uses it)
+# note 2026-12-12 (owner inbox entry 108 item 1, 07:27, parked 48 closed): "blank rows go in their own group "ข้อว่าง N ข้อ" with one button "ยืนยันว่างทั้งหมด" (teacher still sees every blank; never auto-confirmed). Other uncertain rows stay highlighted one by one. 0 silent stays locked. Report the flag rate excluding the blank group separately." relock10 changes ONLY the gated number of tools/omr-x-flag.mjs: extra flags on clear-phone clear rows EXCLUDING the blank group (reader reason "blank"; out of numerator and denominator) <= 10 %; the rate including it is still printed for comparison. 0 silent, 100 % ambiguous flagged, the 10 % figure, the sets and break gates 3/4 are unchanged. e2e omr-blank-group-1208 / omr-honest-1208: wording 'ข้อว่าง N ข้อ' / 'ยืนยันว่างทั้งหมด'. Record: ~/Desktop/LENSIQ-review/lock-records/OWNER-OMR-FLAG-GROUP-APPROVAL-2026-12-12.md. Locked before the screen code.
