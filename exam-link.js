@@ -14,7 +14,7 @@
  *
  * API: create({room, onMessage(msg, via, ptIgnored), relay?, code?, pollMs=2000}) -> {send(msg) -> boolean, close(), relayOn, sent, recv}
  *      newNodeId() -> 12 lowercase letters/digits (random per device, not tied to a person)
- *      exportFile(name, msgs) · parseFile(text) -> {msgs, rejected}
+ *      exportFile(name, msgs) · parseFile(text) -> {msgs, rejected, ptIgnored?} (ptIgnored: profile change times left out, LQExam okTime)
  */
 (function (root) {
   "use strict";
@@ -81,8 +81,9 @@
     const list = Array.isArray(j) ? j : j && j.format === "lensiq-exam" && Array.isArray(j.msgs) ? j.msgs : null;
     if (!list) return { msgs: [], rejected: 1, error: "format" };
     const msgs = [], out = { msgs, rejected: 0 };
-    for (const m of list.slice(0, 20000)) { const c = E().cleanMsg(m); if (c.ok) msgs.push(c.msg); else out.rejected++; }
-    return out;
+    let ptIgnored = 0;
+    for (const m of list.slice(0, 20000)) { const c = E().cleanMsg(m); if (c.ok) { msgs.push(c.msg); ptIgnored += c.ptIgnored || 0; } else out.rejected++; }
+    return ptIgnored ? Object.assign(out, { ptIgnored }) : out;
   }
   root.LQExamLink = { create, newNodeId, exportFile, parseFile, relayBase };
 })(typeof self !== "undefined" ? self : this);

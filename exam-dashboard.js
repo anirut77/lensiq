@@ -23,6 +23,7 @@
   // one is kept); a warning shows at once
   const HOLD_MS = 8000;
   let holdUntil = 0, holdT = null, heldLine = null;
+  /** @type {Object<string, number>} */ let myChanges = {}; // seat -> profT of a profile change made on this page in this room (parked 60 C)
   function engine(text, kind, hold) {
     const now = performance.now();
     if (!hold && kind === "ok" && now < holdUntil) {
@@ -73,7 +74,9 @@
     U.store.set(K.db, { room, who: who(), seats: $("#seatRange").value });
     if (link) link.close();
     link = L.create({ room, onMessage });
-    knownNodes.clear();
+    knownNodes.clear(); myChanges = {};
+    // a held line belongs to the room being left: the new room's line shows at once (parked 60 E)
+    clearTimeout(holdT); holdT = null; heldLine = null; holdUntil = 0;
     engine(() => T("exam.db.joined", "เปิดแดชบอร์ดห้อง {r} แล้ว — รอเหตุการณ์จากเครื่องในห้อง", { r: room }), "ok");
     sendProfiles();
     dirty = false; ver++; render(); // opening a room changes nothing: no save until something happens here
@@ -82,9 +85,19 @@
   // applied; either device's clock may be the wrong one, so both are to be checked; the invigilator is told once per burst (a device keeps resending its times): again only after 30 s without one
   let clockIgnoredAt = 0;
   const clockIgnored = () => T("exam.db.clockIgnored", "ไม่ได้ใช้การเปลี่ยนแปลงจากอีกเครื่องหนึ่ง เพราะนาฬิกาของทั้งสองเครื่องไม่ตรงกัน — ตรวจนาฬิกาทั้งสองเครื่อง");
+  // parked 60 C, best effort with the existing "prof" message (no new message type, no wire change): a device that leaves out a
+  // change sends its own profiles back at once (rate-limited with the warning, so two devices never ping-pong); the device that
+  // made the change sees from that message's time (the other device's clock) that its change is more than 5 min ahead of it and
+  // that the other copy does not have it, and says so. Only changes made on this page after joining are judged, so a relay
+  // backlog of old messages at start cannot raise it.
+  let clockNotUsedAt = 0;
+  const clockNotUsed = () => T("exam.db.clockNotUsed", "อีกเครื่องหนึ่งไม่ได้ใช้การเปลี่ยนแปลงที่ทำบนเครื่องนี้ เพราะนาฬิกาของทั้งสองเครื่องไม่ตรงกัน — ตรวจนาฬิกาทั้งสองเครื่อง แล้วบันทึกเงื่อนไขอีกครั้ง");
+  const notUsedHere = (/** @type {any} */ m) => m.type === "prof" && m.pt && Object.keys(myChanges).some(s =>
+    board.profT[s] === myChanges[s] && myChanges[s] > m.t + 300000 && m.pt[s] !== myChanges[s]);
   function onMessage(m, via, ptIgnored) {
     if (!board) return;
-    if (ptIgnored) { const now = Date.now(); if (now - clockIgnoredAt > 30000) engine(clockIgnored, "warn", true); clockIgnoredAt = now; }
+    if (ptIgnored) { const now = Date.now(); if (now - clockIgnoredAt > 30000) { engine(clockIgnored, "warn", true); sendProfiles(); } clockIgnoredAt = now; }
+    if (notUsedHere(m)) { const now = Date.now(); if (now - clockNotUsedAt > 30000) engine(clockNotUsed, "warn", true); clockNotUsedAt = now; }
     const r = board.ingest(m, Date.now());
     if (r.ok && r.kind === "hb" && !knownNodes.has(m.node)) { knownNodes.add(m.node); sendProfiles(); }
     if (r.ok && r.kind !== "hb") changed(); else renderNodes();
@@ -274,12 +287,14 @@
     const seat = U.cleanSeat($("#accSeat").value);
     if (!seat) { $("#accSeat").focus(); return accMsg(() => T("exam.db.needSeat", "กรอกเลขที่นั่ง"), "warn"); }
     board.setProfile(seat, { gazeOff: $("#accGaze").checked, readAloud: $("#accRead").checked, breaks: $("#accBreaks").checked, noFaceX: +$("#accNoFace").value, ticX: +$("#accTic").value });
+    myChanges[seat] = board.profT[seat];
     board.addSeats([seat]); const sent = sendProfiles(); changed();
     if (sent) accMsg(() => T("exam.db.accSaved", "บันทึกเงื่อนไขของที่นั่ง {s} และส่งให้เครื่องในห้องแล้ว", { s: seat }), "ok"); else accMsg(profNotSent, "warn");
   });
   $("#accList").addEventListener("click", e => {
     const b = /** @type {HTMLElement} */ (e.target).closest("[data-unacc]"); if (!b) return;
-    board.setProfile(b.getAttribute("data-unacc"), null); sendProfiles(); changed();
+    const s = String(b.getAttribute("data-unacc"));
+    board.setProfile(s, null); myChanges[s] = board.profT[s]; sendProfiles(); changed();
   });
   // CSV time: ISO 8601 local time with its UTC offset ("2026-12-11 10:34:34 +07:00"): the same on every machine, sortable, and not
   // ambiguous in a committee record the way a locale date is ("12/11/2026": 11 December or 12 November)
@@ -287,8 +302,12 @@
     const d = new Date(t), p = (/** @type {number} */ n) => String(n).padStart(2, "0"), o = -d.getTimezoneOffset(), a = Math.abs(o);
     return `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())} ${p(d.getHours())}:${p(d.getMinutes())}:${p(d.getSeconds())} ${o >= 0 ? "+" : "-"}${p(Math.floor(a / 60))}:${p(a % 60)}`;
   };
+  // ...and, added at the end of every row, the same moment as a date (YYYY-MM-DD) and a local time (HH:MM:SS) on their own, which a
+  // spreadsheet reads as a date and a time (the ISO cell, with its offset, opens as text in Excel; owner entry 111, parked 59)
+  const csvExtra = () => [[T("exam.db.cDate", "วันที่ (ปปปป-ดด-วว)"), (/** @type {number} */ t) => isoLocal(t).slice(0, 10)],
+    [T("exam.db.cClock", "เวลาท้องถิ่น (ชม.:นาที:วินาที)"), (/** @type {number} */ t) => isoLocal(t).slice(11, 19)]];
   const csvLabels = () => ({
-    sig: U.sig, lvl: U.lvl, outcome, time: isoLocal, clip: clipText, clipHead: T("exam.db.cClip", "คลิปหลักฐาน (อยู่ในเครื่องกล้อง)"),
+    sig: U.sig, lvl: U.lvl, outcome, time: isoLocal, extra: csvExtra(), clip: clipText, clipHead: T("exam.db.cClip", "คลิปหลักฐาน (อยู่ในเครื่องกล้อง)"),
     head: [T("exam.db.tTime", "เวลา"), T("exam.db.cRoom", "ห้อง"), T("exam.db.tSeat", "ที่นั่ง"), T("exam.db.tReason", "เหตุผล"), T("exam.db.tLvl", "ระดับ"),
       T("exam.db.cWho", "ผู้ตรวจ"), T("exam.db.cOut", "ผลการตรวจ"), T("exam.db.cResp", "เวลาตอบสนอง (วินาที)"), T("exam.db.cNote", "บันทึก")]
   });
@@ -319,6 +338,8 @@
     const res = L.parseFile(await f.text());
     let n = 0; for (const m of res.msgs) if (m.room === room && board.ingest(m, m.t).ok) n++;
     lastImport = { n, k: res.rejected + res.msgs.length - n }; importMsg();
+    // profile change times in the file that do not count (LQExam okTime) were left out: said once per import (parked 60 D)
+    if (res.ptIgnored) engine(() => T("exam.db.fileClock", "ไฟล์ที่นำเข้ามีการเปลี่ยนเงื่อนไขของที่นั่ง {n} รายการที่เวลาไม่ตรงกับนาฬิกาของเครื่องนี้ จึงไม่ได้ใช้ — ตรวจนาฬิกาของเครื่องที่ส่งออกไฟล์และของเครื่องนี้", { n: res.ptIgnored }), "warn", true);
     changed();
   });
 

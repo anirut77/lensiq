@@ -834,12 +834,16 @@
       const head = L.head || ["เวลา", "ห้อง", "ที่นั่ง", "เหตุผล", "ระดับ", "ผู้ตรวจ", "ผลการตรวจ", "เวลาตอบสนอง (วินาที)", "บันทึก"];
       // evidence clip column only when this room used clips (the clip itself stays on the camera device)
       const anyClip = Object.keys(clips).length > 0, clipTxt = L.clip || (c => (c ? c.st : ""));
-      const lines = [anyClip ? head.concat([L.clipHead || "คลิปหลักฐาน (อยู่ในเครื่องกล้อง)"]) : head].concat(rows().map(e => {
+      // L.extra: [[header, cell(time)], ...] columns added at the END of every row (after the clip column), e.g. the date and the
+      // local time on their own for a spreadsheet; the columns before them never move (owner entry 111, parked 59)
+      const extra = Array.isArray(L.extra) ? L.extra : [];
+      const head2 = (anyClip ? head.concat([L.clipHead || "คลิปหลักฐาน (อยู่ในเครื่องกล้อง)"]) : head).concat(extra.map(x => x[0]));
+      const lines = [head2].concat(rows().map(e => {
         const acts = e.acts || [], r = e.kind === "alert" ? firstResp(e) : null;
         const row = [time(e.t), room, e.seat, label(e) + (e.dur ? " (" + fmtDur(e.dur) + ")" : ""), lvl(e.lvl),
           [...new Set(acts.map(x => x.who))].join("; "), e.kind === "alert" ? out(e) : "", r != null ? Math.round(r / 1000) : "",
           acts.filter(x => x.note).map(x => x.note).join(" | ")];
-        return anyClip ? row.concat([e.kind === "alert" ? clipTxt(clipState(e)) : ""]) : row;
+        return (anyClip ? row.concat([e.kind === "alert" ? clipTxt(clipState(e)) : ""]) : row).concat(extra.map(x => x[1](e.t)));
       }));
       return "﻿" + lines.map(r => r.map(cell).join(",")).join("\r\n");
     }
