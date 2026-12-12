@@ -118,3 +118,11 @@ a817ac746be18298190a962a86018c3c39b32f131465c0780c0557ec2c4fa3dd  relock-1213/ex
 a817ac746be18298190a962a86018c3c39b32f131465c0780c0557ec2c4fa3dd  tests/e2e/exam-dashboard-clock-hold.e2e.mjs  # repo file (same commit as lock 2026-12-11T20:53:27Z; field: ~/LENSIQ-field/evals/gate-hall-h/relock-1213/exam-dashboard-clock-hold.e2e.mjs)
 # field only relock-1213/NOTE.txt (lock 2026-12-11T20:53:27Z: no repo file uses it)
 # relock-1213 (2026-12-12, branch exam-1213): RE-LOCK tests/e2e/exam-dashboard-clock.e2e.mjs (added C3: the clock warning asks to check BOTH devices' clocks, no longer blames only the other device; earlier assertions unchanged) and NEW tests/e2e/exam-dashboard-clock-hold.e2e.mjs (the clock warning stays at least 8 s over an ordinary status line). Both FAIL on main ba717db8. See relock-1213/NOTE.txt.
+# locked 2026-12-12T16:09:02Z (tools/eval-guard.mjs lock, 3 files)
+c23f1fe0f720cc7bdd83c0ab3895cbaf96c1d7f177b999bf9fcdbcf200efff9f  relock-1214a/hall-stand.test.js
+e5ad8281db3b1ef4385ac04ebe702ccfc13d0ed464a5a0c3b1d07a1db687da76  relock-1214a/exam-hall-blank-live.e2e.mjs
+364d0d08be9b025f4e36d1f383b9e1ab2d92f91f212cd181c5f34a56db41c894  relock-1214a/NOTE.txt
+c23f1fe0f720cc7bdd83c0ab3895cbaf96c1d7f177b999bf9fcdbcf200efff9f  tests/unit/hall-stand.test.js  # repo file (same commit as lock 2026-12-12T16:09:02Z; field: ~/LENSIQ-field/evals/gate-hall-h/relock-1214a/hall-stand.test.js)
+e5ad8281db3b1ef4385ac04ebe702ccfc13d0ed464a5a0c3b1d07a1db687da76  tests/e2e/exam-hall-blank-live.e2e.mjs  # repo file (same commit as lock 2026-12-12T16:09:02Z; field: ~/LENSIQ-field/evals/gate-hall-h/relock-1214a/exam-hall-blank-live.e2e.mjs)
+# field only relock-1214a/NOTE.txt (lock 2026-12-12T16:09:02Z: no repo file uses it)
+# relock-1214a (2026-12-13, branch exam-1214): NEW tests/unit/hall-stand.test.js (exam hall F4 standing signal, S1-S8) and RE-LOCK tests/e2e/exam-hall-blank-live.e2e.mjs (added L4: a person stands up at seat 2 -> one stand Watch, shown on the dashboard; L1-L3 unchanged). Both FAIL on main 1f83c3dd. See relock-1214a/NOTE.txt.

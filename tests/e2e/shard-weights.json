@@ -116,7 +116,7 @@
   "exam-dashboard-profiles.e2e.mjs": 20,
   "exam-dashboard-tabs.e2e.mjs": 30,
   "exam-dashboard.e2e.mjs": 8,
-  "exam-hall-blank-live.e2e.mjs": 25,
+  "exam-hall-blank-live.e2e.mjs": 45,
   "exam-hall-log.e2e.mjs": 20,
   "exam-hall-placement.e2e.mjs": 13,
   "exam-hall-setup.e2e.mjs": 63,

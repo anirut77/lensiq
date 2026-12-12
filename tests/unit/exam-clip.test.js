@@ -288,7 +288,7 @@ test("every exam flag is an objective event (presence, objects, position, browse
   const OBJECTIVE = {
     lab: ["noface", "multiface", "headturn", "phone", "object", "mouth", "gaze", "frozen"], // camera: faces counted, head angle, objects, lip movement (no audio)
     browser: ["virtualcam", "away", "fsexit", "clip", "paste", "print", "screens", "device", "net", "reload"],
-    hall: ["empty", "back", "early", "extra", "aisle", "lean", "neighbour"], // seat enter / leave, people per seat, position
+    hall: ["empty", "back", "early", "extra", "aisle", "lean", "stand", "neighbour"], // seat enter / leave, people per seat, position (stand: box taller than the seat's seated baseline, F4)
     room: ["setup", "room", "roommute", "note"]
   };
   const all = Object.values(OBJECTIVE).flat();
