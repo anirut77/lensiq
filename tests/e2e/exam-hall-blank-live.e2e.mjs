@@ -7,6 +7,9 @@
 //   L2 when frames come back the hall status line says the camera is back and seat monitoring goes on
 //   L3 a room with more accommodation profiles than one message can carry: the dashboard says plainly that the profiles were not
 //      sent to the room's devices (no silent failure)
+//   L4 (relock-1214a, exam hall F4 standing signal, 2026-12-13) with live frames, the person at seat 2 stands up (box clearly taller
+//      than while seated) and stays up: the hall sends ONE "stand" Watch event for seat 2 (no extra / aisle / empty from it) and
+//      the dashboard shows it with a reason in the page language (Thai here) that says the person stood up at the seat
 // Fake camera (tests/e2e/fake-cams.js) and scripted detections (?fakedet); no photo of a person.
 import { assert } from "./cdp.mjs";
 import { exceptions, sleep } from "./exam-kit.mjs";
@@ -68,6 +71,25 @@ export default async function ({ base, launch, check, fakeCams }) {
       const msg = await db.evaluate(() => [...document.querySelectorAll("#accMsg, #engine")].map(e => e.className + " " + e.textContent.trim()).join(" | "));
       assert(/warn|err/.test(msg) && /ส่ง/.test(msg) && /ไม่ได้|ไม่สำเร็จ/.test(msg), "a plain warning that the profiles were not sent: " + msg);
       assert(!exceptions(db).length, "exceptions");
+    });
+
+    await check("L4 a person stands up at seat 2: one stand Watch event, shown on the dashboard in the page language", async () => {
+      assert(hall && db, "no pages (L1 failed)");
+      await hall.send("Page.bringToFront");
+      await hall.evaluate(d => { window.__dets = d; }, FOUR);
+      await sleep(3000); // seated frames after the camera came back
+      const n0 = await hall.evaluate(() => __LQ_EXAM_HALL.sent.length);
+      const UP = (i => ({ x: 0.04 + 0.23 * i + 0.06, y: 0.12, w: 0.1, h: 0.72, score: 0.9 }))(1); // seat 2, 1.8 x the seated height
+      await hall.evaluate(d => { window.__dets = d; }, [FOUR[0], UP, FOUR[2], FOUR[3]]);
+      await hall.waitFor(`__LQ_EXAM_HALL.sent.slice(${n0}).some(m => m.sig === "stand")`, 20000);
+      await sleep(1500);
+      const sent = await hall.evaluate(n => __LQ_EXAM_HALL.sent.slice(n).filter(m => m.seat).map(m => m.sig + ":" + m.seat + ":" + m.lvl), n0);
+      assert(sent.filter(x => x.startsWith("stand:")).length === 1 && sent.includes("stand:2:watch"), "one stand Watch at seat 2: " + JSON.stringify(sent));
+      assert(!sent.some(x => /^(extra|aisle|empty|lean):/.test(x)), "no other seat signal from standing: " + JSON.stringify(sent));
+      await db.waitFor("__LQ_EXAM_DB.board.log.some(e => e.sig === 'stand' && e.seat === '2')", 8000);
+      const row = await db.evaluate(() => { __LQ_EXAM_DB.render(); const e = __LQ_EXAM_DB.board.log.find(x => x.sig === "stand"); return window.LQExamUI.reason(e); });
+      assert(/ยืน/.test(row) && /ที่นั่ง/.test(row), "dashboard reason says the person stood up at the seat: " + row);
+      assert(!exceptions(hall).length && !exceptions(db).length, "exceptions");
     });
   } finally {
     for (const p of [hall, db]) if (p) await p.close().catch(() => {});
