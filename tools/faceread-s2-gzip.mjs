@@ -17,6 +17,7 @@ import { homedir, tmpdir } from "node:os";
 import { dirname, extname, join, normalize, resolve, sep } from "node:path";
 import { pathToFileURL, fileURLToPath } from "node:url";
 import { gzipSync } from "node:zlib";
+import { assertFreeSpace } from "./disk-guard.mjs";
 import { assertLocked } from "./eval-guard.mjs";
 
 const repo = resolve(dirname(fileURLToPath(import.meta.url)), "..");
@@ -87,6 +88,7 @@ export function gzipHarnessSource(src, selfUrl) {
 }
 
 async function main() {
+  assertFreeSpace({ label: "tools/faceread-s2-gzip.mjs" });
   // the harness and the photo must be the locked ones (phase faceread-s2-1206); the copy run here differs only by the substitutions
   const g = assertLocked(PHASE, [join(FIELD, "tools", "faceread-s2.mjs"), join(FIELD, "london-001_03.jpg")]);
   const src = readFileSync(HARNESS);
