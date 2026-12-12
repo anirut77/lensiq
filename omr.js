@@ -408,8 +408,8 @@
     $("revScore").textContent = T("om.rev.score", "{s}/{m} คะแนน", { s: g.score, m: g.max });
     const nb = blankRows(s).length;
     $("revBlank").hidden = !nb;
-    $("revBlankT").textContent = nb ? T("om.rev.blank", "{n} ข้อว่าง — ตรวจรวมครั้งเดียว", { n: nb }) : "";
-    $("revBlankOk").setAttribute("aria-label", T("om.rev.blankAria", "ยืนยันว่า {n} ข้อนี้ว่างจริง", { n: nb }));
+    $("revBlankT").textContent = nb ? T("om.rev.blank", "ข้อว่าง {n} ข้อ", { n: nb }) : "";
+    $("revBlankOk").setAttribute("aria-label", T("om.rev.blankAria", "ยืนยันว่าทั้ง {n} ข้อว่างจริง ครูเห็นทุกข้อในรายการ", { n: nb }));
     // the rows the scanner did not flag: one tap accepts them all (never a flagged row: those keep one explicit tap each);
     // the sheet confirm waits until no row is left to check
     const nSure = s.marks.filter((x, q) => !toCheck(s, q) && !s.manual.includes(q)).length, left = s.marks.filter((x, q) => toCheck(s, q)).length;
