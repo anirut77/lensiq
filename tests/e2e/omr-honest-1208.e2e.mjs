@@ -7,6 +7,10 @@
 //     but the sheet confirm stays disabled with the reason naming the student number ('รหัสนักเรียน') and the results table
 //     does not say 'ยืนยันแล้ว'; once the teacher types the number, the sheet can be confirmed
 //   3 nothing leaves the device; no console error
+// relock11 (Fable review of omr-flow-1212, finding C; coordinator 2026-12-12): status lines written before a language switch
+// ('สร้างชุดข้อสอบแล้ว…' in #examMsg, 'อ่านแผ่นแล้ว…' in #scanStatus, #keyMsg, #resMsg, #wipeMsg) follow the new language:
+// after switching to EN or ZH no status line and no open review line shows Thai, and the exam-created and sheet-read lines
+// are re-written in that language (not just cleared); back in TH they are Thai again. Locked before the fix.
 // relock10 (owner entry 108, 2026-12-12): the empty-rows group reads 'ข้อว่าง N ข้อ' with the button 'ยืนยันว่างทั้งหมด'; wording only.
 // relock7 (Fable verdict on integ-omrflow @ 81778a4c): the button label is 'ยืนยัน N ข้อที่ไม่ถูกเตือน' (rows the scanner did not flag); wording only.
 import { assert, privacyScan } from "./cdp.mjs";
@@ -114,6 +118,30 @@ export default async function (ctx) {
         const d = document.getElementById("revDone"); const was = d.disabled; d.click();
         const s = window.__LQOMRP.state.exams.find(e => e.kind === "box").sheets[0]; return { was, confirmed: !!s.confirmed, sid: s.sid }; });
       assert(!ok.was && ok.confirmed && ok.sid === "12345", "after typing the number the sheet can be confirmed: " + JSON.stringify(ok));
+    });
+
+    await ctx.check("omr honest: status lines follow a language switch (EN / ZH never show Thai)", async () => {
+      const read = () => page.evaluate(() => {
+        const t = id => { const el = document.getElementById(id); return el && !el.hidden && !el.closest("[hidden]") ? el.textContent.replace(/\s+/g, " ").trim() : ""; };
+        return { exam: t("examMsg"), scan: t("scanStatus"), key: t("keyMsg"), res: t("resMsg"), wipe: t("wipeMsg"),
+          sum: t("revSum"), why: t("revDoneWhy"), flags: t("revFlags"), blank: t("revBlankT") };
+      });
+      const th0 = await read();
+      assert(/สร้างชุดข้อสอบแล้ว/.test(th0.exam) && /^อ่านแผ่นแล้ว/.test(th0.scan), "Thai status lines before the switch: " + JSON.stringify(th0));
+      const WANT = { en: { exam: /Exam created/, scan: /^Sheet read/ }, zh: { exam: /试卷已创建/, scan: /^已读取/ } };
+      for (const lang of ["en", "zh"]) {
+        await page.evaluate(l => window.LQI18N.setLang(l), lang);
+        await page.waitFor(`window.LQI18N.lang === ${JSON.stringify(lang)}`, 5000);
+        await page.waitFor(`!/[\u0E00-\u0E7F]/.test(document.getElementById("scanStatus").textContent + document.getElementById("examMsg").textContent)`, 5000).catch(() => null);
+        const r = await read();
+        const thai = Object.entries(r).filter(([, v]) => /[\u0E00-\u0E7F]/.test(v));
+        assert(!thai.length, lang + ": Thai left after the switch: " + JSON.stringify(thai));
+        assert(WANT[lang].exam.test(r.exam) && WANT[lang].scan.test(r.scan), lang + ": exam-created / sheet-read lines re-written: " + JSON.stringify(r));
+      }
+      await page.evaluate(() => window.LQI18N.setLang("th"));
+      await page.waitFor(`window.LQI18N.lang === "th"`, 5000);
+      await page.waitFor(`/สร้างชุดข้อสอบแล้ว/.test(document.getElementById("examMsg").textContent)`, 5000)
+        .catch(async () => { throw new Error("th again: " + JSON.stringify(await read())); });
     });
 
     await ctx.check("omr honest: nothing leaves the device; no console error", async () => {
