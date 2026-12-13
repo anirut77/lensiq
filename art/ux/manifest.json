@@ -1,5 +1,83 @@
 {
  "codes": {
+  "B04": {
+   "approved": true,
+   "bytes": 398850,
+   "class": "B",
+   "files": [
+    {
+     "bytes": 26576,
+     "fmt": "avif",
+     "path": "art/ux/fakduang-bg-b04-540.avif",
+     "px": [
+      324,
+      540
+     ],
+     "size": 540
+    },
+    {
+     "bytes": 37222,
+     "fmt": "webp",
+     "path": "art/ux/fakduang-bg-b04-540.webp",
+     "px": [
+      324,
+      540
+     ],
+     "size": 540
+    },
+    {
+     "bytes": 49941,
+     "fmt": "jpg",
+     "path": "art/ux/fakduang-bg-b04-540.jpg",
+     "px": [
+      324,
+      540
+     ],
+     "size": 540
+    },
+    {
+     "bytes": 56400,
+     "fmt": "avif",
+     "path": "art/ux/fakduang-bg-b04-1080.avif",
+     "px": [
+      648,
+      1080
+     ],
+     "size": 1080
+    },
+    {
+     "bytes": 92286,
+     "fmt": "webp",
+     "path": "art/ux/fakduang-bg-b04-1080.webp",
+     "px": [
+      648,
+      1080
+     ],
+     "size": 1080
+    },
+    {
+     "bytes": 136425,
+     "fmt": "jpg",
+     "path": "art/ux/fakduang-bg-b04-1080.jpg",
+     "px": [
+      648,
+      1080
+     ],
+     "size": 1080
+    }
+   ],
+   "name": "fakduang-bg-b04",
+   "src": {
+    "bytes": 1947541,
+    "px": [
+     971,
+     1619
+    ],
+    "sha256": "9174f95fd89bd99ebddf0d6def47354c11faf7f13bc1afd44ea0958b8219a231"
+   },
+   "transparent": false,
+   "use": "background / share-card back / card back"
+  },
   "P01": {
    "approved": true,
    "bytes": 109244,
@@ -195,67 +273,4243 @@
    },
    "transparent": true,
    "use": "mascot pose (หมอฮู้)"
+  },
+  "P03": {
+   "approved": true,
+   "bytes": 103836,
+   "class": "P",
+   "files": [
+    {
+     "bytes": 2488,
+     "fmt": "avif",
+     "path": "art/ux/mor-hoo-p03-64.avif",
+     "px": [
+      64,
+      64
+     ],
+     "size": 64
+    },
+    {
+     "bytes": 2766,
+     "fmt": "webp",
+     "path": "art/ux/mor-hoo-p03-64.webp",
+     "px": [
+      64,
+      64
+     ],
+     "size": 64
+    },
+    {
+     "bytes": 2435,
+     "fmt": "png",
+     "path": "art/ux/mor-hoo-p03-64.png",
+     "px": [
+      64,
+      64
+     ],
+     "size": 64
+    },
+    {
+     "bytes": 8796,
+     "fmt": "avif",
+     "path": "art/ux/mor-hoo-p03-192.avif",
+     "px": [
+      192,
+      192
+     ],
+     "size": 192
+    },
+    {
+     "bytes": 11064,
+     "fmt": "webp",
+     "path": "art/ux/mor-hoo-p03-192.webp",
+     "px": [
+      192,
+      192
+     ],
+     "size": 192
+    },
+    {
+     "bytes": 11547,
+     "fmt": "png",
+     "path": "art/ux/mor-hoo-p03-192.png",
+     "px": [
+      192,
+      192
+     ],
+     "size": 192
+    },
+    {
+     "bytes": 25316,
+     "fmt": "avif",
+     "path": "art/ux/mor-hoo-p03-512.avif",
+     "px": [
+      512,
+      512
+     ],
+     "size": 512
+    },
+    {
+     "bytes": 39424,
+     "fmt": "webp",
+     "path": "art/ux/mor-hoo-p03-512.webp",
+     "px": [
+      512,
+      512
+     ],
+     "size": 512
+    }
+   ],
+   "name": "mor-hoo-p03",
+   "src": {
+    "bytes": 1043737,
+    "px": [
+     1024,
+     1024
+    ],
+    "sha256": "3ca3927ff655aa3d65a51f5025d7550b85833b29344fddbcfb3f0dccc9a624b6"
+   },
+   "transparent": true,
+   "use": "mascot pose (หมอฮู้)"
+  },
+  "P06": {
+   "approved": true,
+   "bytes": 92546,
+   "class": "P",
+   "files": [
+    {
+     "bytes": 2230,
+     "fmt": "avif",
+     "path": "art/ux/mor-hoo-p06-64.avif",
+     "px": [
+      64,
+      64
+     ],
+     "size": 64
+    },
+    {
+     "bytes": 2668,
+     "fmt": "webp",
+     "path": "art/ux/mor-hoo-p06-64.webp",
+     "px": [
+      64,
+      64
+     ],
+     "size": 64
+    },
+    {
+     "bytes": 2510,
+     "fmt": "png",
+     "path": "art/ux/mor-hoo-p06-64.png",
+     "px": [
+      64,
+      64
+     ],
+     "size": 64
+    },
+    {
+     "bytes": 7657,
+     "fmt": "avif",
+     "path": "art/ux/mor-hoo-p06-192.avif",
+     "px": [
+      192,
+      192
+     ],
+     "size": 192
+    },
+    {
+     "bytes": 9858,
+     "fmt": "webp",
+     "path": "art/ux/mor-hoo-p06-192.webp",
+     "px": [
+      192,
+      192
+     ],
+     "size": 192
+    },
+    {
+     "bytes": 11993,
+     "fmt": "png",
+     "path": "art/ux/mor-hoo-p06-192.png",
+     "px": [
+      192,
+      192
+     ],
+     "size": 192
+    },
+    {
+     "bytes": 21676,
+     "fmt": "avif",
+     "path": "art/ux/mor-hoo-p06-512.avif",
+     "px": [
+      512,
+      512
+     ],
+     "size": 512
+    },
+    {
+     "bytes": 33954,
+     "fmt": "webp",
+     "path": "art/ux/mor-hoo-p06-512.webp",
+     "px": [
+      512,
+      512
+     ],
+     "size": 512
+    }
+   ],
+   "name": "mor-hoo-p06",
+   "src": {
+    "bytes": 1092244,
+    "px": [
+     1024,
+     1024
+    ],
+    "sha256": "236118bf89be3cdd50e50be576cf08662f715a28e82160a80422b79b44637bc4"
+   },
+   "transparent": true,
+   "use": "mascot pose (หมอฮู้)"
+  },
+  "P07": {
+   "approved": true,
+   "bytes": 116509,
+   "class": "P",
+   "files": [
+    {
+     "bytes": 2597,
+     "fmt": "avif",
+     "path": "art/ux/mor-hoo-p07-64.avif",
+     "px": [
+      64,
+      64
+     ],
+     "size": 64
+    },
+    {
+     "bytes": 2974,
+     "fmt": "webp",
+     "path": "art/ux/mor-hoo-p07-64.webp",
+     "px": [
+      64,
+      64
+     ],
+     "size": 64
+    },
+    {
+     "bytes": 2496,
+     "fmt": "png",
+     "path": "art/ux/mor-hoo-p07-64.png",
+     "px": [
+      64,
+      64
+     ],
+     "size": 64
+    },
+    {
+     "bytes": 9968,
+     "fmt": "avif",
+     "path": "art/ux/mor-hoo-p07-192.avif",
+     "px": [
+      192,
+      192
+     ],
+     "size": 192
+    },
+    {
+     "bytes": 12142,
+     "fmt": "webp",
+     "path": "art/ux/mor-hoo-p07-192.webp",
+     "px": [
+      192,
+      192
+     ],
+     "size": 192
+    },
+    {
+     "bytes": 12595,
+     "fmt": "png",
+     "path": "art/ux/mor-hoo-p07-192.png",
+     "px": [
+      192,
+      192
+     ],
+     "size": 192
+    },
+    {
+     "bytes": 29643,
+     "fmt": "avif",
+     "path": "art/ux/mor-hoo-p07-512.avif",
+     "px": [
+      512,
+      512
+     ],
+     "size": 512
+    },
+    {
+     "bytes": 44094,
+     "fmt": "webp",
+     "path": "art/ux/mor-hoo-p07-512.webp",
+     "px": [
+      512,
+      512
+     ],
+     "size": 512
+    }
+   ],
+   "name": "mor-hoo-p07",
+   "src": {
+    "bytes": 1050283,
+    "px": [
+     1024,
+     1024
+    ],
+    "sha256": "d5fbee55881a1cd3a232a68e8032de6da9b275c2f4b8f71bfea64a827f6a4a3a"
+   },
+   "transparent": true,
+   "use": "mascot pose (หมอฮู้)"
+  },
+  "P08": {
+   "approved": true,
+   "bytes": 140349,
+   "class": "P",
+   "files": [
+    {
+     "bytes": 2933,
+     "fmt": "avif",
+     "path": "art/ux/mor-hoo-p08-64.avif",
+     "px": [
+      64,
+      64
+     ],
+     "size": 64
+    },
+    {
+     "bytes": 3410,
+     "fmt": "webp",
+     "path": "art/ux/mor-hoo-p08-64.webp",
+     "px": [
+      64,
+      64
+     ],
+     "size": 64
+    },
+    {
+     "bytes": 2228,
+     "fmt": "png",
+     "path": "art/ux/mor-hoo-p08-64.png",
+     "px": [
+      64,
+      64
+     ],
+     "size": 64
+    },
+    {
+     "bytes": 11301,
+     "fmt": "avif",
+     "path": "art/ux/mor-hoo-p08-192.avif",
+     "px": [
+      192,
+      192
+     ],
+     "size": 192
+    },
+    {
+     "bytes": 14714,
+     "fmt": "webp",
+     "path": "art/ux/mor-hoo-p08-192.webp",
+     "px": [
+      192,
+      192
+     ],
+     "size": 192
+    },
+    {
+     "bytes": 11257,
+     "fmt": "png",
+     "path": "art/ux/mor-hoo-p08-192.png",
+     "px": [
+      192,
+      192
+     ],
+     "size": 192
+    },
+    {
+     "bytes": 35338,
+     "fmt": "avif",
+     "path": "art/ux/mor-hoo-p08-512.avif",
+     "px": [
+      512,
+      512
+     ],
+     "size": 512
+    },
+    {
+     "bytes": 59168,
+     "fmt": "webp",
+     "path": "art/ux/mor-hoo-p08-512.webp",
+     "px": [
+      512,
+      512
+     ],
+     "size": 512
+    }
+   ],
+   "name": "mor-hoo-p08",
+   "src": {
+    "bytes": 1132211,
+    "px": [
+     1024,
+     1024
+    ],
+    "sha256": "2bcfb3a6bb858c9b14d06661bf608db3eb86e2047534a30592d4acd784434371"
+   },
+   "transparent": true,
+   "use": "mascot pose (หมอฮู้)"
+  },
+  "P09": {
+   "approved": true,
+   "bytes": 109310,
+   "class": "P",
+   "files": [
+    {
+     "bytes": 2490,
+     "fmt": "avif",
+     "path": "art/ux/mor-hoo-p09-64.avif",
+     "px": [
+      64,
+      64
+     ],
+     "size": 64
+    },
+    {
+     "bytes": 2738,
+     "fmt": "webp",
+     "path": "art/ux/mor-hoo-p09-64.webp",
+     "px": [
+      64,
+      64
+     ],
+     "size": 64
+    },
+    {
+     "bytes": 2397,
+     "fmt": "png",
+     "path": "art/ux/mor-hoo-p09-64.png",
+     "px": [
+      64,
+      64
+     ],
+     "size": 64
+    },
+    {
+     "bytes": 9179,
+     "fmt": "avif",
+     "path": "art/ux/mor-hoo-p09-192.avif",
+     "px": [
+      192,
+      192
+     ],
+     "size": 192
+    },
+    {
+     "bytes": 11254,
+     "fmt": "webp",
+     "path": "art/ux/mor-hoo-p09-192.webp",
+     "px": [
+      192,
+      192
+     ],
+     "size": 192
+    },
+    {
+     "bytes": 11187,
+     "fmt": "png",
+     "path": "art/ux/mor-hoo-p09-192.png",
+     "px": [
+      192,
+      192
+     ],
+     "size": 192
+    },
+    {
+     "bytes": 27429,
+     "fmt": "avif",
+     "path": "art/ux/mor-hoo-p09-512.avif",
+     "px": [
+      512,
+      512
+     ],
+     "size": 512
+    },
+    {
+     "bytes": 42636,
+     "fmt": "webp",
+     "path": "art/ux/mor-hoo-p09-512.webp",
+     "px": [
+      512,
+      512
+     ],
+     "size": 512
+    }
+   ],
+   "name": "mor-hoo-p09",
+   "src": {
+    "bytes": 992095,
+    "px": [
+     1024,
+     1024
+    ],
+    "sha256": "f4d19eb761c48924c50fbfc95a0351ac90002315766def4808ec7d280cf1fdff"
+   },
+   "transparent": true,
+   "use": "mascot pose (หมอฮู้)"
+  },
+  "P10": {
+   "approved": true,
+   "bytes": 113231,
+   "class": "P",
+   "files": [
+    {
+     "bytes": 2458,
+     "fmt": "avif",
+     "path": "art/ux/mor-hoo-p10-64.avif",
+     "px": [
+      64,
+      64
+     ],
+     "size": 64
+    },
+    {
+     "bytes": 2876,
+     "fmt": "webp",
+     "path": "art/ux/mor-hoo-p10-64.webp",
+     "px": [
+      64,
+      64
+     ],
+     "size": 64
+    },
+    {
+     "bytes": 2704,
+     "fmt": "png",
+     "path": "art/ux/mor-hoo-p10-64.png",
+     "px": [
+      64,
+      64
+     ],
+     "size": 64
+    },
+    {
+     "bytes": 9387,
+     "fmt": "avif",
+     "path": "art/ux/mor-hoo-p10-192.avif",
+     "px": [
+      192,
+      192
+     ],
+     "size": 192
+    },
+    {
+     "bytes": 11836,
+     "fmt": "webp",
+     "path": "art/ux/mor-hoo-p10-192.webp",
+     "px": [
+      192,
+      192
+     ],
+     "size": 192
+    },
+    {
+     "bytes": 13652,
+     "fmt": "png",
+     "path": "art/ux/mor-hoo-p10-192.png",
+     "px": [
+      192,
+      192
+     ],
+     "size": 192
+    },
+    {
+     "bytes": 27628,
+     "fmt": "avif",
+     "path": "art/ux/mor-hoo-p10-512.avif",
+     "px": [
+      512,
+      512
+     ],
+     "size": 512
+    },
+    {
+     "bytes": 42690,
+     "fmt": "webp",
+     "path": "art/ux/mor-hoo-p10-512.webp",
+     "px": [
+      512,
+      512
+     ],
+     "size": 512
+    }
+   ],
+   "name": "mor-hoo-p10",
+   "src": {
+    "bytes": 1749030,
+    "px": [
+     1254,
+     1254
+    ],
+    "sha256": "31d60f7616b732ef8e375d7ddbacf76932ef8d3c251085336e13481df9c8e2cb"
+   },
+   "transparent": true,
+   "use": "mascot pose (หมอฮู้)"
+  },
+  "P11": {
+   "approved": true,
+   "bytes": 104998,
+   "class": "P",
+   "files": [
+    {
+     "bytes": 2581,
+     "fmt": "avif",
+     "path": "art/ux/mor-hoo-p11-64.avif",
+     "px": [
+      64,
+      64
+     ],
+     "size": 64
+    },
+    {
+     "bytes": 2830,
+     "fmt": "webp",
+     "path": "art/ux/mor-hoo-p11-64.webp",
+     "px": [
+      64,
+      64
+     ],
+     "size": 64
+    },
+    {
+     "bytes": 2515,
+     "fmt": "png",
+     "path": "art/ux/mor-hoo-p11-64.png",
+     "px": [
+      64,
+      64
+     ],
+     "size": 64
+    },
+    {
+     "bytes": 8830,
+     "fmt": "avif",
+     "path": "art/ux/mor-hoo-p11-192.avif",
+     "px": [
+      192,
+      192
+     ],
+     "size": 192
+    },
+    {
+     "bytes": 11194,
+     "fmt": "webp",
+     "path": "art/ux/mor-hoo-p11-192.webp",
+     "px": [
+      192,
+      192
+     ],
+     "size": 192
+    },
+    {
+     "bytes": 12666,
+     "fmt": "png",
+     "path": "art/ux/mor-hoo-p11-192.png",
+     "px": [
+      192,
+      192
+     ],
+     "size": 192
+    },
+    {
+     "bytes": 25536,
+     "fmt": "avif",
+     "path": "art/ux/mor-hoo-p11-512.avif",
+     "px": [
+      512,
+      512
+     ],
+     "size": 512
+    },
+    {
+     "bytes": 38846,
+     "fmt": "webp",
+     "path": "art/ux/mor-hoo-p11-512.webp",
+     "px": [
+      512,
+      512
+     ],
+     "size": 512
+    }
+   ],
+   "name": "mor-hoo-p11",
+   "src": {
+    "bytes": 1112375,
+    "px": [
+     1024,
+     1024
+    ],
+    "sha256": "de2e57ad67eef1b00482e00a8afecc89f1ea06d4363d466412c334bbebd970d5"
+   },
+   "transparent": true,
+   "use": "mascot pose (หมอฮู้)"
+  },
+  "P12": {
+   "approved": true,
+   "bytes": 117137,
+   "class": "P",
+   "files": [
+    {
+     "bytes": 2721,
+     "fmt": "avif",
+     "path": "art/ux/mor-hoo-p12-64.avif",
+     "px": [
+      64,
+      64
+     ],
+     "size": 64
+    },
+    {
+     "bytes": 3104,
+     "fmt": "webp",
+     "path": "art/ux/mor-hoo-p12-64.webp",
+     "px": [
+      64,
+      64
+     ],
+     "size": 64
+    },
+    {
+     "bytes": 2543,
+     "fmt": "png",
+     "path": "art/ux/mor-hoo-p12-64.png",
+     "px": [
+      64,
+      64
+     ],
+     "size": 64
+    },
+    {
+     "bytes": 10453,
+     "fmt": "avif",
+     "path": "art/ux/mor-hoo-p12-192.avif",
+     "px": [
+      192,
+      192
+     ],
+     "size": 192
+    },
+    {
+     "bytes": 12818,
+     "fmt": "webp",
+     "path": "art/ux/mor-hoo-p12-192.webp",
+     "px": [
+      192,
+      192
+     ],
+     "size": 192
+    },
+    {
+     "bytes": 12342,
+     "fmt": "png",
+     "path": "art/ux/mor-hoo-p12-192.png",
+     "px": [
+      192,
+      192
+     ],
+     "size": 192
+    },
+    {
+     "bytes": 29168,
+     "fmt": "avif",
+     "path": "art/ux/mor-hoo-p12-512.avif",
+     "px": [
+      512,
+      512
+     ],
+     "size": 512
+    },
+    {
+     "bytes": 43988,
+     "fmt": "webp",
+     "path": "art/ux/mor-hoo-p12-512.webp",
+     "px": [
+      512,
+      512
+     ],
+     "size": 512
+    }
+   ],
+   "name": "mor-hoo-p12",
+   "src": {
+    "bytes": 1063325,
+    "px": [
+     1024,
+     1024
+    ],
+    "sha256": "df519ac0cac673c374cf9ce2bd0a19cacb0bc8b664f664c8876cd70bb5e8ff63"
+   },
+   "transparent": true,
+   "use": "mascot pose (หมอฮู้)"
+  },
+  "P13": {
+   "approved": true,
+   "bytes": 103752,
+   "class": "P",
+   "files": [
+    {
+     "bytes": 2505,
+     "fmt": "avif",
+     "path": "art/ux/mor-hoo-p13-64.avif",
+     "px": [
+      64,
+      64
+     ],
+     "size": 64
+    },
+    {
+     "bytes": 2898,
+     "fmt": "webp",
+     "path": "art/ux/mor-hoo-p13-64.webp",
+     "px": [
+      64,
+      64
+     ],
+     "size": 64
+    },
+    {
+     "bytes": 2461,
+     "fmt": "png",
+     "path": "art/ux/mor-hoo-p13-64.png",
+     "px": [
+      64,
+      64
+     ],
+     "size": 64
+    },
+    {
+     "bytes": 8619,
+     "fmt": "avif",
+     "path": "art/ux/mor-hoo-p13-192.avif",
+     "px": [
+      192,
+      192
+     ],
+     "size": 192
+    },
+    {
+     "bytes": 11216,
+     "fmt": "webp",
+     "path": "art/ux/mor-hoo-p13-192.webp",
+     "px": [
+      192,
+      192
+     ],
+     "size": 192
+    },
+    {
+     "bytes": 11390,
+     "fmt": "png",
+     "path": "art/ux/mor-hoo-p13-192.png",
+     "px": [
+      192,
+      192
+     ],
+     "size": 192
+    },
+    {
+     "bytes": 25101,
+     "fmt": "avif",
+     "path": "art/ux/mor-hoo-p13-512.avif",
+     "px": [
+      512,
+      512
+     ],
+     "size": 512
+    },
+    {
+     "bytes": 39562,
+     "fmt": "webp",
+     "path": "art/ux/mor-hoo-p13-512.webp",
+     "px": [
+      512,
+      512
+     ],
+     "size": 512
+    }
+   ],
+   "name": "mor-hoo-p13",
+   "src": {
+    "bytes": 1017936,
+    "px": [
+     1024,
+     1024
+    ],
+    "sha256": "8cffa4ef29129add3721d3a0f52ff12bf36257570ff728184aa8ec756d91458d"
+   },
+   "transparent": true,
+   "use": "mascot pose (หมอฮู้)"
+  },
+  "P14": {
+   "approved": true,
+   "bytes": 92074,
+   "class": "P",
+   "files": [
+    {
+     "bytes": 2240,
+     "fmt": "avif",
+     "path": "art/ux/mor-hoo-p14-64.avif",
+     "px": [
+      64,
+      64
+     ],
+     "size": 64
+    },
+    {
+     "bytes": 2550,
+     "fmt": "webp",
+     "path": "art/ux/mor-hoo-p14-64.webp",
+     "px": [
+      64,
+      64
+     ],
+     "size": 64
+    },
+    {
+     "bytes": 2459,
+     "fmt": "png",
+     "path": "art/ux/mor-hoo-p14-64.png",
+     "px": [
+      64,
+      64
+     ],
+     "size": 64
+    },
+    {
+     "bytes": 7434,
+     "fmt": "avif",
+     "path": "art/ux/mor-hoo-p14-192.avif",
+     "px": [
+      192,
+      192
+     ],
+     "size": 192
+    },
+    {
+     "bytes": 9812,
+     "fmt": "webp",
+     "path": "art/ux/mor-hoo-p14-192.webp",
+     "px": [
+      192,
+      192
+     ],
+     "size": 192
+    },
+    {
+     "bytes": 11796,
+     "fmt": "png",
+     "path": "art/ux/mor-hoo-p14-192.png",
+     "px": [
+      192,
+      192
+     ],
+     "size": 192
+    },
+    {
+     "bytes": 21995,
+     "fmt": "avif",
+     "path": "art/ux/mor-hoo-p14-512.avif",
+     "px": [
+      512,
+      512
+     ],
+     "size": 512
+    },
+    {
+     "bytes": 33788,
+     "fmt": "webp",
+     "path": "art/ux/mor-hoo-p14-512.webp",
+     "px": [
+      512,
+      512
+     ],
+     "size": 512
+    }
+   ],
+   "name": "mor-hoo-p14",
+   "src": {
+    "bytes": 1064962,
+    "px": [
+     1024,
+     1024
+    ],
+    "sha256": "4c3165deab35be92e804c5bcac50f10563a2509f88a15f51b9924ecf9dc09a58"
+   },
+   "transparent": true,
+   "use": "mascot pose (หมอฮู้)"
+  },
+  "R01": {
+   "approved": true,
+   "bytes": 42863,
+   "class": "R",
+   "files": [
+    {
+     "bytes": 2447,
+     "fmt": "avif",
+     "path": "art/ux/fakduang-sign-r01-64.avif",
+     "px": [
+      64,
+      64
+     ],
+     "size": 64
+    },
+    {
+     "bytes": 2786,
+     "fmt": "webp",
+     "path": "art/ux/fakduang-sign-r01-64.webp",
+     "px": [
+      64,
+      64
+     ],
+     "size": 64
+    },
+    {
+     "bytes": 2796,
+     "fmt": "png",
+     "path": "art/ux/fakduang-sign-r01-64.png",
+     "px": [
+      64,
+      64
+     ],
+     "size": 64
+    },
+    {
+     "bytes": 9106,
+     "fmt": "avif",
+     "path": "art/ux/fakduang-sign-r01-192.avif",
+     "px": [
+      192,
+      192
+     ],
+     "size": 192
+    },
+    {
+     "bytes": 12120,
+     "fmt": "webp",
+     "path": "art/ux/fakduang-sign-r01-192.webp",
+     "px": [
+      192,
+      192
+     ],
+     "size": 192
+    },
+    {
+     "bytes": 13608,
+     "fmt": "png",
+     "path": "art/ux/fakduang-sign-r01-192.png",
+     "px": [
+      192,
+      192
+     ],
+     "size": 192
+    }
+   ],
+   "name": "fakduang-sign-r01",
+   "src": {
+    "bytes": 1192171,
+    "px": [
+     1024,
+     1024
+    ],
+    "sha256": "1c0c37d22ca6cd7fe0537785ecc2c7f8df5c81f225b72a8bd70392c05b3572c9"
+   },
+   "transparent": true,
+   "use": "western sign"
+  },
+  "R02": {
+   "approved": true,
+   "bytes": 45619,
+   "class": "R",
+   "files": [
+    {
+     "bytes": 2501,
+     "fmt": "avif",
+     "path": "art/ux/fakduang-sign-r02-64.avif",
+     "px": [
+      64,
+      64
+     ],
+     "size": 64
+    },
+    {
+     "bytes": 2826,
+     "fmt": "webp",
+     "path": "art/ux/fakduang-sign-r02-64.webp",
+     "px": [
+      64,
+      64
+     ],
+     "size": 64
+    },
+    {
+     "bytes": 2939,
+     "fmt": "png",
+     "path": "art/ux/fakduang-sign-r02-64.png",
+     "px": [
+      64,
+      64
+     ],
+     "size": 64
+    },
+    {
+     "bytes": 9623,
+     "fmt": "avif",
+     "path": "art/ux/fakduang-sign-r02-192.avif",
+     "px": [
+      192,
+      192
+     ],
+     "size": 192
+    },
+    {
+     "bytes": 12890,
+     "fmt": "webp",
+     "path": "art/ux/fakduang-sign-r02-192.webp",
+     "px": [
+      192,
+      192
+     ],
+     "size": 192
+    },
+    {
+     "bytes": 14840,
+     "fmt": "png",
+     "path": "art/ux/fakduang-sign-r02-192.png",
+     "px": [
+      192,
+      192
+     ],
+     "size": 192
+    }
+   ],
+   "name": "fakduang-sign-r02",
+   "src": {
+    "bytes": 1332649,
+    "px": [
+     1024,
+     1024
+    ],
+    "sha256": "efe679d1285f0803ba6093a23beb7889de097310206ca9a3cb00b45a08986c3a"
+   },
+   "transparent": true,
+   "use": "western sign"
+  },
+  "R03": {
+   "approved": true,
+   "bytes": 40753,
+   "class": "R",
+   "files": [
+    {
+     "bytes": 2232,
+     "fmt": "avif",
+     "path": "art/ux/fakduang-sign-r03-64.avif",
+     "px": [
+      64,
+      64
+     ],
+     "size": 64
+    },
+    {
+     "bytes": 2376,
+     "fmt": "webp",
+     "path": "art/ux/fakduang-sign-r03-64.webp",
+     "px": [
+      64,
+      64
+     ],
+     "size": 64
+    },
+    {
+     "bytes": 2637,
+     "fmt": "png",
+     "path": "art/ux/fakduang-sign-r03-64.png",
+     "px": [
+      64,
+      64
+     ],
+     "size": 64
+    },
+    {
+     "bytes": 8885,
+     "fmt": "avif",
+     "path": "art/ux/fakduang-sign-r03-192.avif",
+     "px": [
+      192,
+      192
+     ],
+     "size": 192
+    },
+    {
+     "bytes": 11184,
+     "fmt": "webp",
+     "path": "art/ux/fakduang-sign-r03-192.webp",
+     "px": [
+      192,
+      192
+     ],
+     "size": 192
+    },
+    {
+     "bytes": 13439,
+     "fmt": "png",
+     "path": "art/ux/fakduang-sign-r03-192.png",
+     "px": [
+      192,
+      192
+     ],
+     "size": 192
+    }
+   ],
+   "name": "fakduang-sign-r03",
+   "src": {
+    "bytes": 1214081,
+    "px": [
+     1024,
+     1024
+    ],
+    "sha256": "7bccfd21ba7b7ea523f29eda0267205c82c9745ef77d446c232a9bac559fb7f5"
+   },
+   "transparent": true,
+   "use": "western sign"
+  },
+  "R04": {
+   "approved": true,
+   "bytes": 41760,
+   "class": "R",
+   "files": [
+    {
+     "bytes": 2430,
+     "fmt": "avif",
+     "path": "art/ux/fakduang-sign-r04-64.avif",
+     "px": [
+      64,
+      64
+     ],
+     "size": 64
+    },
+    {
+     "bytes": 2738,
+     "fmt": "webp",
+     "path": "art/ux/fakduang-sign-r04-64.webp",
+     "px": [
+      64,
+      64
+     ],
+     "size": 64
+    },
+    {
+     "bytes": 2699,
+     "fmt": "png",
+     "path": "art/ux/fakduang-sign-r04-64.png",
+     "px": [
+      64,
+      64
+     ],
+     "size": 64
+    },
+    {
+     "bytes": 8883,
+     "fmt": "avif",
+     "path": "art/ux/fakduang-sign-r04-192.avif",
+     "px": [
+      192,
+      192
+     ],
+     "size": 192
+    },
+    {
+     "bytes": 12128,
+     "fmt": "webp",
+     "path": "art/ux/fakduang-sign-r04-192.webp",
+     "px": [
+      192,
+      192
+     ],
+     "size": 192
+    },
+    {
+     "bytes": 12882,
+     "fmt": "png",
+     "path": "art/ux/fakduang-sign-r04-192.png",
+     "px": [
+      192,
+      192
+     ],
+     "size": 192
+    }
+   ],
+   "name": "fakduang-sign-r04",
+   "src": {
+    "bytes": 1566658,
+    "px": [
+     1254,
+     1254
+    ],
+    "sha256": "8bab5c9ad48ae578cbaa8f43a1e2609c68ee23240936aa516d25271f67dd0e29"
+   },
+   "transparent": true,
+   "use": "western sign"
+  },
+  "R05": {
+   "approved": true,
+   "bytes": 38744,
+   "class": "R",
+   "files": [
+    {
+     "bytes": 2202,
+     "fmt": "avif",
+     "path": "art/ux/fakduang-sign-r05-64.avif",
+     "px": [
+      64,
+      64
+     ],
+     "size": 64
+    },
+    {
+     "bytes": 2396,
+     "fmt": "webp",
+     "path": "art/ux/fakduang-sign-r05-64.webp",
+     "px": [
+      64,
+      64
+     ],
+     "size": 64
+    },
+    {
+     "bytes": 2684,
+     "fmt": "png",
+     "path": "art/ux/fakduang-sign-r05-64.png",
+     "px": [
+      64,
+      64
+     ],
+     "size": 64
+    },
+    {
+     "bytes": 8005,
+     "fmt": "avif",
+     "path": "art/ux/fakduang-sign-r05-192.avif",
+     "px": [
+      192,
+      192
+     ],
+     "size": 192
+    },
+    {
+     "bytes": 10904,
+     "fmt": "webp",
+     "path": "art/ux/fakduang-sign-r05-192.webp",
+     "px": [
+      192,
+      192
+     ],
+     "size": 192
+    },
+    {
+     "bytes": 12553,
+     "fmt": "png",
+     "path": "art/ux/fakduang-sign-r05-192.png",
+     "px": [
+      192,
+      192
+     ],
+     "size": 192
+    }
+   ],
+   "name": "fakduang-sign-r05",
+   "src": {
+    "bytes": 1753928,
+    "px": [
+     1254,
+     1254
+    ],
+    "sha256": "3471a69b9f86bb49e1781f75bf13d85b74ca32b72b65d507a4908a6b09e9b45f"
+   },
+   "transparent": true,
+   "use": "western sign"
+  },
+  "R06": {
+   "approved": true,
+   "bytes": 45105,
+   "class": "R",
+   "files": [
+    {
+     "bytes": 2309,
+     "fmt": "avif",
+     "path": "art/ux/fakduang-sign-r06-64.avif",
+     "px": [
+      64,
+      64
+     ],
+     "size": 64
+    },
+    {
+     "bytes": 2500,
+     "fmt": "webp",
+     "path": "art/ux/fakduang-sign-r06-64.webp",
+     "px": [
+      64,
+      64
+     ],
+     "size": 64
+    },
+    {
+     "bytes": 2884,
+     "fmt": "png",
+     "path": "art/ux/fakduang-sign-r06-64.png",
+     "px": [
+      64,
+      64
+     ],
+     "size": 64
+    },
+    {
+     "bytes": 9509,
+     "fmt": "avif",
+     "path": "art/ux/fakduang-sign-r06-192.avif",
+     "px": [
+      192,
+      192
+     ],
+     "size": 192
+    },
+    {
+     "bytes": 12376,
+     "fmt": "webp",
+     "path": "art/ux/fakduang-sign-r06-192.webp",
+     "px": [
+      192,
+      192
+     ],
+     "size": 192
+    },
+    {
+     "bytes": 15527,
+     "fmt": "png",
+     "path": "art/ux/fakduang-sign-r06-192.png",
+     "px": [
+      192,
+      192
+     ],
+     "size": 192
+    }
+   ],
+   "name": "fakduang-sign-r06",
+   "src": {
+    "bytes": 1842675,
+    "px": [
+     1254,
+     1254
+    ],
+    "sha256": "36336cbe64bb34c8d1d5f0c77510ffcd8439f44bab9c31911d990e0873e8bf13"
+   },
+   "transparent": true,
+   "use": "western sign"
+  },
+  "R07": {
+   "approved": true,
+   "bytes": 41260,
+   "class": "R",
+   "files": [
+    {
+     "bytes": 2282,
+     "fmt": "avif",
+     "path": "art/ux/fakduang-sign-r07-64.avif",
+     "px": [
+      64,
+      64
+     ],
+     "size": 64
+    },
+    {
+     "bytes": 2494,
+     "fmt": "webp",
+     "path": "art/ux/fakduang-sign-r07-64.webp",
+     "px": [
+      64,
+      64
+     ],
+     "size": 64
+    },
+    {
+     "bytes": 2783,
+     "fmt": "png",
+     "path": "art/ux/fakduang-sign-r07-64.png",
+     "px": [
+      64,
+      64
+     ],
+     "size": 64
+    },
+    {
+     "bytes": 8755,
+     "fmt": "avif",
+     "path": "art/ux/fakduang-sign-r07-192.avif",
+     "px": [
+      192,
+      192
+     ],
+     "size": 192
+    },
+    {
+     "bytes": 11390,
+     "fmt": "webp",
+     "path": "art/ux/fakduang-sign-r07-192.webp",
+     "px": [
+      192,
+      192
+     ],
+     "size": 192
+    },
+    {
+     "bytes": 13556,
+     "fmt": "png",
+     "path": "art/ux/fakduang-sign-r07-192.png",
+     "px": [
+      192,
+      192
+     ],
+     "size": 192
+    }
+   ],
+   "name": "fakduang-sign-r07",
+   "src": {
+    "bytes": 1199005,
+    "px": [
+     1024,
+     1024
+    ],
+    "sha256": "02ffa24427a1cb70b1e4dca050261e7ec793b9acfb42640743b1eb713fb0ea52"
+   },
+   "transparent": true,
+   "use": "western sign"
+  },
+  "S01": {
+   "approved": true,
+   "bytes": 100460,
+   "class": "S",
+   "files": [
+    {
+     "bytes": 2316,
+     "fmt": "avif",
+     "path": "art/ux/fakduang-sci-s01-64.avif",
+     "px": [
+      64,
+      64
+     ],
+     "size": 64
+    },
+    {
+     "bytes": 2574,
+     "fmt": "webp",
+     "path": "art/ux/fakduang-sci-s01-64.webp",
+     "px": [
+      64,
+      64
+     ],
+     "size": 64
+    },
+    {
+     "bytes": 2445,
+     "fmt": "png",
+     "path": "art/ux/fakduang-sci-s01-64.png",
+     "px": [
+      64,
+      64
+     ],
+     "size": 64
+    },
+    {
+     "bytes": 8382,
+     "fmt": "avif",
+     "path": "art/ux/fakduang-sci-s01-192.avif",
+     "px": [
+      192,
+      192
+     ],
+     "size": 192
+    },
+    {
+     "bytes": 10310,
+     "fmt": "webp",
+     "path": "art/ux/fakduang-sci-s01-192.webp",
+     "px": [
+      192,
+      192
+     ],
+     "size": 192
+    },
+    {
+     "bytes": 12182,
+     "fmt": "png",
+     "path": "art/ux/fakduang-sci-s01-192.png",
+     "px": [
+      192,
+      192
+     ],
+     "size": 192
+    },
+    {
+     "bytes": 24921,
+     "fmt": "avif",
+     "path": "art/ux/fakduang-sci-s01-512.avif",
+     "px": [
+      512,
+      512
+     ],
+     "size": 512
+    },
+    {
+     "bytes": 37330,
+     "fmt": "webp",
+     "path": "art/ux/fakduang-sci-s01-512.webp",
+     "px": [
+      512,
+      512
+     ],
+     "size": 512
+    }
+   ],
+   "name": "fakduang-sci-s01",
+   "src": {
+    "bytes": 1408213,
+    "px": [
+     1254,
+     1254
+    ],
+    "sha256": "63ea40d2cdc9f0cd40a4f8471f22ea594d0fdaaf441d79ab4e56e6ed53129ca8"
+   },
+   "transparent": true,
+   "use": "science page icon"
+  },
+  "S02": {
+   "approved": true,
+   "bytes": 99129,
+   "class": "S",
+   "files": [
+    {
+     "bytes": 2483,
+     "fmt": "avif",
+     "path": "art/ux/fakduang-sci-s02-64.avif",
+     "px": [
+      64,
+      64
+     ],
+     "size": 64
+    },
+    {
+     "bytes": 2734,
+     "fmt": "webp",
+     "path": "art/ux/fakduang-sci-s02-64.webp",
+     "px": [
+      64,
+      64
+     ],
+     "size": 64
+    },
+    {
+     "bytes": 2436,
+     "fmt": "png",
+     "path": "art/ux/fakduang-sci-s02-64.png",
+     "px": [
+      64,
+      64
+     ],
+     "size": 64
+    },
+    {
+     "bytes": 8526,
+     "fmt": "avif",
+     "path": "art/ux/fakduang-sci-s02-192.avif",
+     "px": [
+      192,
+      192
+     ],
+     "size": 192
+    },
+    {
+     "bytes": 10774,
+     "fmt": "webp",
+     "path": "art/ux/fakduang-sci-s02-192.webp",
+     "px": [
+      192,
+      192
+     ],
+     "size": 192
+    },
+    {
+     "bytes": 10668,
+     "fmt": "png",
+     "path": "art/ux/fakduang-sci-s02-192.png",
+     "px": [
+      192,
+      192
+     ],
+     "size": 192
+    },
+    {
+     "bytes": 24022,
+     "fmt": "avif",
+     "path": "art/ux/fakduang-sci-s02-512.avif",
+     "px": [
+      512,
+      512
+     ],
+     "size": 512
+    },
+    {
+     "bytes": 37486,
+     "fmt": "webp",
+     "path": "art/ux/fakduang-sci-s02-512.webp",
+     "px": [
+      512,
+      512
+     ],
+     "size": 512
+    }
+   ],
+   "name": "fakduang-sci-s02",
+   "src": {
+    "bytes": 1355297,
+    "px": [
+     1254,
+     1254
+    ],
+    "sha256": "dc5b9bb2c01d00b5a3af3b0124c7bbfd1419cfe6dcfc03d0ee2a7b4d09e0a607"
+   },
+   "transparent": true,
+   "use": "science page icon"
+  },
+  "S03": {
+   "approved": true,
+   "bytes": 104180,
+   "class": "S",
+   "files": [
+    {
+     "bytes": 2361,
+     "fmt": "avif",
+     "path": "art/ux/fakduang-sci-s03-64.avif",
+     "px": [
+      64,
+      64
+     ],
+     "size": 64
+    },
+    {
+     "bytes": 2488,
+     "fmt": "webp",
+     "path": "art/ux/fakduang-sci-s03-64.webp",
+     "px": [
+      64,
+      64
+     ],
+     "size": 64
+    },
+    {
+     "bytes": 2406,
+     "fmt": "png",
+     "path": "art/ux/fakduang-sci-s03-64.png",
+     "px": [
+      64,
+      64
+     ],
+     "size": 64
+    },
+    {
+     "bytes": 8388,
+     "fmt": "avif",
+     "path": "art/ux/fakduang-sci-s03-192.avif",
+     "px": [
+      192,
+      192
+     ],
+     "size": 192
+    },
+    {
+     "bytes": 10362,
+     "fmt": "webp",
+     "path": "art/ux/fakduang-sci-s03-192.webp",
+     "px": [
+      192,
+      192
+     ],
+     "size": 192
+    },
+    {
+     "bytes": 12301,
+     "fmt": "png",
+     "path": "art/ux/fakduang-sci-s03-192.png",
+     "px": [
+      192,
+      192
+     ],
+     "size": 192
+    },
+    {
+     "bytes": 26848,
+     "fmt": "avif",
+     "path": "art/ux/fakduang-sci-s03-512.avif",
+     "px": [
+      512,
+      512
+     ],
+     "size": 512
+    },
+    {
+     "bytes": 39026,
+     "fmt": "webp",
+     "path": "art/ux/fakduang-sci-s03-512.webp",
+     "px": [
+      512,
+      512
+     ],
+     "size": 512
+    }
+   ],
+   "name": "fakduang-sci-s03",
+   "src": {
+    "bytes": 1046738,
+    "px": [
+     1024,
+     1024
+    ],
+    "sha256": "7c6696d805c4f7e9de54fcda098f850564e700417833f88bdfdeb780e202ce13"
+   },
+   "transparent": true,
+   "use": "science page icon"
+  },
+  "S04": {
+   "approved": true,
+   "bytes": 109034,
+   "class": "S",
+   "files": [
+    {
+     "bytes": 2368,
+     "fmt": "avif",
+     "path": "art/ux/fakduang-sci-s04-64.avif",
+     "px": [
+      64,
+      64
+     ],
+     "size": 64
+    },
+    {
+     "bytes": 2678,
+     "fmt": "webp",
+     "path": "art/ux/fakduang-sci-s04-64.webp",
+     "px": [
+      64,
+      64
+     ],
+     "size": 64
+    },
+    {
+     "bytes": 2675,
+     "fmt": "png",
+     "path": "art/ux/fakduang-sci-s04-64.png",
+     "px": [
+      64,
+      64
+     ],
+     "size": 64
+    },
+    {
+     "bytes": 8849,
+     "fmt": "avif",
+     "path": "art/ux/fakduang-sci-s04-192.avif",
+     "px": [
+      192,
+      192
+     ],
+     "size": 192
+    },
+    {
+     "bytes": 10912,
+     "fmt": "webp",
+     "path": "art/ux/fakduang-sci-s04-192.webp",
+     "px": [
+      192,
+      192
+     ],
+     "size": 192
+    },
+    {
+     "bytes": 13780,
+     "fmt": "png",
+     "path": "art/ux/fakduang-sci-s04-192.png",
+     "px": [
+      192,
+      192
+     ],
+     "size": 192
+    },
+    {
+     "bytes": 27138,
+     "fmt": "avif",
+     "path": "art/ux/fakduang-sci-s04-512.avif",
+     "px": [
+      512,
+      512
+     ],
+     "size": 512
+    },
+    {
+     "bytes": 40634,
+     "fmt": "webp",
+     "path": "art/ux/fakduang-sci-s04-512.webp",
+     "px": [
+      512,
+      512
+     ],
+     "size": 512
+    }
+   ],
+   "name": "fakduang-sci-s04",
+   "src": {
+    "bytes": 1603560,
+    "px": [
+     1254,
+     1254
+    ],
+    "sha256": "8f9b44db7029b34e47eb020e15830d9b23f430f8298dc7fb4b97a2a60d98cfe1"
+   },
+   "transparent": true,
+   "use": "science page icon"
+  },
+  "S05": {
+   "approved": true,
+   "bytes": 174791,
+   "class": "S",
+   "files": [
+    {
+     "bytes": 3466,
+     "fmt": "avif",
+     "path": "art/ux/fakduang-sci-s05-64.avif",
+     "px": [
+      64,
+      64
+     ],
+     "size": 64
+    },
+    {
+     "bytes": 3876,
+     "fmt": "webp",
+     "path": "art/ux/fakduang-sci-s05-64.webp",
+     "px": [
+      64,
+      64
+     ],
+     "size": 64
+    },
+    {
+     "bytes": 2462,
+     "fmt": "png",
+     "path": "art/ux/fakduang-sci-s05-64.png",
+     "px": [
+      64,
+      64
+     ],
+     "size": 64
+    },
+    {
+     "bytes": 13922,
+     "fmt": "avif",
+     "path": "art/ux/fakduang-sci-s05-192.avif",
+     "px": [
+      192,
+      192
+     ],
+     "size": 192
+    },
+    {
+     "bytes": 18548,
+     "fmt": "webp",
+     "path": "art/ux/fakduang-sci-s05-192.webp",
+     "px": [
+      192,
+      192
+     ],
+     "size": 192
+    },
+    {
+     "bytes": 13640,
+     "fmt": "png",
+     "path": "art/ux/fakduang-sci-s05-192.png",
+     "px": [
+      192,
+      192
+     ],
+     "size": 192
+    },
+    {
+     "bytes": 47029,
+     "fmt": "avif",
+     "path": "art/ux/fakduang-sci-s05-512.avif",
+     "px": [
+      512,
+      512
+     ],
+     "size": 512
+    },
+    {
+     "bytes": 71848,
+     "fmt": "webp",
+     "path": "art/ux/fakduang-sci-s05-512.webp",
+     "px": [
+      512,
+      512
+     ],
+     "size": 512
+    }
+   ],
+   "name": "fakduang-sci-s05",
+   "src": {
+    "bytes": 1228949,
+    "px": [
+     1024,
+     1024
+    ],
+    "sha256": "45f8f0507415c0b933f8092d7a6df51ee018f688c694adea3c5b80047a175180"
+   },
+   "transparent": true,
+   "use": "science page icon"
+  },
+  "S06": {
+   "approved": true,
+   "bytes": 107573,
+   "class": "S",
+   "files": [
+    {
+     "bytes": 2364,
+     "fmt": "avif",
+     "path": "art/ux/fakduang-sci-s06-64.avif",
+     "px": [
+      64,
+      64
+     ],
+     "size": 64
+    },
+    {
+     "bytes": 2506,
+     "fmt": "webp",
+     "path": "art/ux/fakduang-sci-s06-64.webp",
+     "px": [
+      64,
+      64
+     ],
+     "size": 64
+    },
+    {
+     "bytes": 2652,
+     "fmt": "png",
+     "path": "art/ux/fakduang-sci-s06-64.png",
+     "px": [
+      64,
+      64
+     ],
+     "size": 64
+    },
+    {
+     "bytes": 8966,
+     "fmt": "avif",
+     "path": "art/ux/fakduang-sci-s06-192.avif",
+     "px": [
+      192,
+      192
+     ],
+     "size": 192
+    },
+    {
+     "bytes": 10662,
+     "fmt": "webp",
+     "path": "art/ux/fakduang-sci-s06-192.webp",
+     "px": [
+      192,
+      192
+     ],
+     "size": 192
+    },
+    {
+     "bytes": 13249,
+     "fmt": "png",
+     "path": "art/ux/fakduang-sci-s06-192.png",
+     "px": [
+      192,
+      192
+     ],
+     "size": 192
+    },
+    {
+     "bytes": 26810,
+     "fmt": "avif",
+     "path": "art/ux/fakduang-sci-s06-512.avif",
+     "px": [
+      512,
+      512
+     ],
+     "size": 512
+    },
+    {
+     "bytes": 40364,
+     "fmt": "webp",
+     "path": "art/ux/fakduang-sci-s06-512.webp",
+     "px": [
+      512,
+      512
+     ],
+     "size": 512
+    }
+   ],
+   "name": "fakduang-sci-s06",
+   "src": {
+    "bytes": 1108791,
+    "px": [
+     1024,
+     1024
+    ],
+    "sha256": "e0c82cae555233fadd1c9132e5564cfdc52c820845c09214b18515197f182c44"
+   },
+   "transparent": true,
+   "use": "science page icon"
+  },
+  "S07": {
+   "approved": true,
+   "bytes": 92682,
+   "class": "S",
+   "files": [
+    {
+     "bytes": 2156,
+     "fmt": "avif",
+     "path": "art/ux/fakduang-sci-s07-64.avif",
+     "px": [
+      64,
+      64
+     ],
+     "size": 64
+    },
+    {
+     "bytes": 2476,
+     "fmt": "webp",
+     "path": "art/ux/fakduang-sci-s07-64.webp",
+     "px": [
+      64,
+      64
+     ],
+     "size": 64
+    },
+    {
+     "bytes": 2268,
+     "fmt": "png",
+     "path": "art/ux/fakduang-sci-s07-64.png",
+     "px": [
+      64,
+      64
+     ],
+     "size": 64
+    },
+    {
+     "bytes": 7727,
+     "fmt": "avif",
+     "path": "art/ux/fakduang-sci-s07-192.avif",
+     "px": [
+      192,
+      192
+     ],
+     "size": 192
+    },
+    {
+     "bytes": 9682,
+     "fmt": "webp",
+     "path": "art/ux/fakduang-sci-s07-192.webp",
+     "px": [
+      192,
+      192
+     ],
+     "size": 192
+    },
+    {
+     "bytes": 10735,
+     "fmt": "png",
+     "path": "art/ux/fakduang-sci-s07-192.png",
+     "px": [
+      192,
+      192
+     ],
+     "size": 192
+    },
+    {
+     "bytes": 22530,
+     "fmt": "avif",
+     "path": "art/ux/fakduang-sci-s07-512.avif",
+     "px": [
+      512,
+      512
+     ],
+     "size": 512
+    },
+    {
+     "bytes": 35108,
+     "fmt": "webp",
+     "path": "art/ux/fakduang-sci-s07-512.webp",
+     "px": [
+      512,
+      512
+     ],
+     "size": 512
+    }
+   ],
+   "name": "fakduang-sci-s07",
+   "src": {
+    "bytes": 908629,
+    "px": [
+     1024,
+     1024
+    ],
+    "sha256": "2239a0679f91e2e9fd49706eafbdbf8c7bbadd31018836b94b8f05e4e12882a1"
+   },
+   "transparent": true,
+   "use": "science page icon"
+  },
+  "S08": {
+   "approved": true,
+   "bytes": 92890,
+   "class": "S",
+   "files": [
+    {
+     "bytes": 2288,
+     "fmt": "avif",
+     "path": "art/ux/fakduang-sci-s08-64.avif",
+     "px": [
+      64,
+      64
+     ],
+     "size": 64
+    },
+    {
+     "bytes": 2536,
+     "fmt": "webp",
+     "path": "art/ux/fakduang-sci-s08-64.webp",
+     "px": [
+      64,
+      64
+     ],
+     "size": 64
+    },
+    {
+     "bytes": 2365,
+     "fmt": "png",
+     "path": "art/ux/fakduang-sci-s08-64.png",
+     "px": [
+      64,
+      64
+     ],
+     "size": 64
+    },
+    {
+     "bytes": 7631,
+     "fmt": "avif",
+     "path": "art/ux/fakduang-sci-s08-192.avif",
+     "px": [
+      192,
+      192
+     ],
+     "size": 192
+    },
+    {
+     "bytes": 9632,
+     "fmt": "webp",
+     "path": "art/ux/fakduang-sci-s08-192.webp",
+     "px": [
+      192,
+      192
+     ],
+     "size": 192
+    },
+    {
+     "bytes": 11062,
+     "fmt": "png",
+     "path": "art/ux/fakduang-sci-s08-192.png",
+     "px": [
+      192,
+      192
+     ],
+     "size": 192
+    },
+    {
+     "bytes": 22556,
+     "fmt": "avif",
+     "path": "art/ux/fakduang-sci-s08-512.avif",
+     "px": [
+      512,
+      512
+     ],
+     "size": 512
+    },
+    {
+     "bytes": 34820,
+     "fmt": "webp",
+     "path": "art/ux/fakduang-sci-s08-512.webp",
+     "px": [
+      512,
+      512
+     ],
+     "size": 512
+    }
+   ],
+   "name": "fakduang-sci-s08",
+   "src": {
+    "bytes": 1415565,
+    "px": [
+     1254,
+     1254
+    ],
+    "sha256": "c9eb7bb1b027c152e7fce4e66baddff267c230e49745af316f2963c706eff204"
+   },
+   "transparent": true,
+   "use": "science page icon"
+  },
+  "S09": {
+   "approved": true,
+   "bytes": 100075,
+   "class": "S",
+   "files": [
+    {
+     "bytes": 2413,
+     "fmt": "avif",
+     "path": "art/ux/fakduang-sci-s09-64.avif",
+     "px": [
+      64,
+      64
+     ],
+     "size": 64
+    },
+    {
+     "bytes": 2622,
+     "fmt": "webp",
+     "path": "art/ux/fakduang-sci-s09-64.webp",
+     "px": [
+      64,
+      64
+     ],
+     "size": 64
+    },
+    {
+     "bytes": 2224,
+     "fmt": "png",
+     "path": "art/ux/fakduang-sci-s09-64.png",
+     "px": [
+      64,
+      64
+     ],
+     "size": 64
+    },
+    {
+     "bytes": 8450,
+     "fmt": "avif",
+     "path": "art/ux/fakduang-sci-s09-192.avif",
+     "px": [
+      192,
+      192
+     ],
+     "size": 192
+    },
+    {
+     "bytes": 10482,
+     "fmt": "webp",
+     "path": "art/ux/fakduang-sci-s09-192.webp",
+     "px": [
+      192,
+      192
+     ],
+     "size": 192
+    },
+    {
+     "bytes": 10295,
+     "fmt": "png",
+     "path": "art/ux/fakduang-sci-s09-192.png",
+     "px": [
+      192,
+      192
+     ],
+     "size": 192
+    },
+    {
+     "bytes": 25133,
+     "fmt": "avif",
+     "path": "art/ux/fakduang-sci-s09-512.avif",
+     "px": [
+      512,
+      512
+     ],
+     "size": 512
+    },
+    {
+     "bytes": 38456,
+     "fmt": "webp",
+     "path": "art/ux/fakduang-sci-s09-512.webp",
+     "px": [
+      512,
+      512
+     ],
+     "size": 512
+    }
+   ],
+   "name": "fakduang-sci-s09",
+   "src": {
+    "bytes": 1114076,
+    "px": [
+     1254,
+     1254
+    ],
+    "sha256": "19fc800d808bf7eaf43f4dd22e4e4dc698e87820ddb41a2e5964a2976a7149a6"
+   },
+   "transparent": true,
+   "use": "science page icon"
+  },
+  "S10": {
+   "approved": true,
+   "bytes": 88384,
+   "class": "S",
+   "files": [
+    {
+     "bytes": 2176,
+     "fmt": "avif",
+     "path": "art/ux/fakduang-sci-s10-64.avif",
+     "px": [
+      64,
+      64
+     ],
+     "size": 64
+    },
+    {
+     "bytes": 2430,
+     "fmt": "webp",
+     "path": "art/ux/fakduang-sci-s10-64.webp",
+     "px": [
+      64,
+      64
+     ],
+     "size": 64
+    },
+    {
+     "bytes": 2058,
+     "fmt": "png",
+     "path": "art/ux/fakduang-sci-s10-64.png",
+     "px": [
+      64,
+      64
+     ],
+     "size": 64
+    },
+    {
+     "bytes": 7604,
+     "fmt": "avif",
+     "path": "art/ux/fakduang-sci-s10-192.avif",
+     "px": [
+      192,
+      192
+     ],
+     "size": 192
+    },
+    {
+     "bytes": 9210,
+     "fmt": "webp",
+     "path": "art/ux/fakduang-sci-s10-192.webp",
+     "px": [
+      192,
+      192
+     ],
+     "size": 192
+    },
+    {
+     "bytes": 9387,
+     "fmt": "png",
+     "path": "art/ux/fakduang-sci-s10-192.png",
+     "px": [
+      192,
+      192
+     ],
+     "size": 192
+    },
+    {
+     "bytes": 21987,
+     "fmt": "avif",
+     "path": "art/ux/fakduang-sci-s10-512.avif",
+     "px": [
+      512,
+      512
+     ],
+     "size": 512
+    },
+    {
+     "bytes": 33532,
+     "fmt": "webp",
+     "path": "art/ux/fakduang-sci-s10-512.webp",
+     "px": [
+      512,
+      512
+     ],
+     "size": 512
+    }
+   ],
+   "name": "fakduang-sci-s10",
+   "src": {
+    "bytes": 734582,
+    "px": [
+     1024,
+     1024
+    ],
+    "sha256": "17aa9476f31e677fe1452b455da76656ab54c264e35206901d254f7f9a7e6544"
+   },
+   "transparent": true,
+   "use": "science page icon"
+  },
+  "S11": {
+   "approved": true,
+   "bytes": 188543,
+   "class": "S",
+   "files": [
+    {
+     "bytes": 3711,
+     "fmt": "avif",
+     "path": "art/ux/fakduang-sci-s11-64.avif",
+     "px": [
+      64,
+      64
+     ],
+     "size": 64
+    },
+    {
+     "bytes": 4022,
+     "fmt": "webp",
+     "path": "art/ux/fakduang-sci-s11-64.webp",
+     "px": [
+      64,
+      64
+     ],
+     "size": 64
+    },
+    {
+     "bytes": 2713,
+     "fmt": "png",
+     "path": "art/ux/fakduang-sci-s11-64.png",
+     "px": [
+      64,
+      64
+     ],
+     "size": 64
+    },
+    {
+     "bytes": 15920,
+     "fmt": "avif",
+     "path": "art/ux/fakduang-sci-s11-192.avif",
+     "px": [
+      192,
+      192
+     ],
+     "size": 192
+    },
+    {
+     "bytes": 19574,
+     "fmt": "webp",
+     "path": "art/ux/fakduang-sci-s11-192.webp",
+     "px": [
+      192,
+      192
+     ],
+     "size": 192
+    },
+    {
+     "bytes": 12670,
+     "fmt": "png",
+     "path": "art/ux/fakduang-sci-s11-192.png",
+     "px": [
+      192,
+      192
+     ],
+     "size": 192
+    },
+    {
+     "bytes": 53581,
+     "fmt": "avif",
+     "path": "art/ux/fakduang-sci-s11-512.avif",
+     "px": [
+      512,
+      512
+     ],
+     "size": 512
+    },
+    {
+     "bytes": 76352,
+     "fmt": "webp",
+     "path": "art/ux/fakduang-sci-s11-512.webp",
+     "px": [
+      512,
+      512
+     ],
+     "size": 512
+    }
+   ],
+   "name": "fakduang-sci-s11",
+   "src": {
+    "bytes": 1226972,
+    "px": [
+     1024,
+     1024
+    ],
+    "sha256": "b4c0d59491c36d51b9ef292fc38acffac0951097560dadb7126556f31e9a16f8"
+   },
+   "transparent": true,
+   "use": "science page icon"
+  },
+  "S12": {
+   "approved": true,
+   "bytes": 108272,
+   "class": "S",
+   "files": [
+    {
+     "bytes": 2547,
+     "fmt": "avif",
+     "path": "art/ux/fakduang-sci-s12-64.avif",
+     "px": [
+      64,
+      64
+     ],
+     "size": 64
+    },
+    {
+     "bytes": 2958,
+     "fmt": "webp",
+     "path": "art/ux/fakduang-sci-s12-64.webp",
+     "px": [
+      64,
+      64
+     ],
+     "size": 64
+    },
+    {
+     "bytes": 2428,
+     "fmt": "png",
+     "path": "art/ux/fakduang-sci-s12-64.png",
+     "px": [
+      64,
+      64
+     ],
+     "size": 64
+    },
+    {
+     "bytes": 8819,
+     "fmt": "avif",
+     "path": "art/ux/fakduang-sci-s12-192.avif",
+     "px": [
+      192,
+      192
+     ],
+     "size": 192
+    },
+    {
+     "bytes": 12116,
+     "fmt": "webp",
+     "path": "art/ux/fakduang-sci-s12-192.webp",
+     "px": [
+      192,
+      192
+     ],
+     "size": 192
+    },
+    {
+     "bytes": 11618,
+     "fmt": "png",
+     "path": "art/ux/fakduang-sci-s12-192.png",
+     "px": [
+      192,
+      192
+     ],
+     "size": 192
+    },
+    {
+     "bytes": 25944,
+     "fmt": "avif",
+     "path": "art/ux/fakduang-sci-s12-512.avif",
+     "px": [
+      512,
+      512
+     ],
+     "size": 512
+    },
+    {
+     "bytes": 41842,
+     "fmt": "webp",
+     "path": "art/ux/fakduang-sci-s12-512.webp",
+     "px": [
+      512,
+      512
+     ],
+     "size": 512
+    }
+   ],
+   "name": "fakduang-sci-s12",
+   "src": {
+    "bytes": 1546794,
+    "px": [
+     1254,
+     1254
+    ],
+    "sha256": "c62330122e6294e349606623806720b809e42a25aabd39789f86e01bf3ef1d80"
+   },
+   "transparent": true,
+   "use": "science page icon"
+  },
+  "S13": {
+   "approved": true,
+   "bytes": 101074,
+   "class": "S",
+   "files": [
+    {
+     "bytes": 2386,
+     "fmt": "avif",
+     "path": "art/ux/fakduang-sci-s13-64.avif",
+     "px": [
+      64,
+      64
+     ],
+     "size": 64
+    },
+    {
+     "bytes": 2718,
+     "fmt": "webp",
+     "path": "art/ux/fakduang-sci-s13-64.webp",
+     "px": [
+      64,
+      64
+     ],
+     "size": 64
+    },
+    {
+     "bytes": 2423,
+     "fmt": "png",
+     "path": "art/ux/fakduang-sci-s13-64.png",
+     "px": [
+      64,
+      64
+     ],
+     "size": 64
+    },
+    {
+     "bytes": 8686,
+     "fmt": "avif",
+     "path": "art/ux/fakduang-sci-s13-192.avif",
+     "px": [
+      192,
+      192
+     ],
+     "size": 192
+    },
+    {
+     "bytes": 10748,
+     "fmt": "webp",
+     "path": "art/ux/fakduang-sci-s13-192.webp",
+     "px": [
+      192,
+      192
+     ],
+     "size": 192
+    },
+    {
+     "bytes": 11606,
+     "fmt": "png",
+     "path": "art/ux/fakduang-sci-s13-192.png",
+     "px": [
+      192,
+      192
+     ],
+     "size": 192
+    },
+    {
+     "bytes": 24543,
+     "fmt": "avif",
+     "path": "art/ux/fakduang-sci-s13-512.avif",
+     "px": [
+      512,
+      512
+     ],
+     "size": 512
+    },
+    {
+     "bytes": 37964,
+     "fmt": "webp",
+     "path": "art/ux/fakduang-sci-s13-512.webp",
+     "px": [
+      512,
+      512
+     ],
+     "size": 512
+    }
+   ],
+   "name": "fakduang-sci-s13",
+   "src": {
+    "bytes": 1024015,
+    "px": [
+     1024,
+     1024
+    ],
+    "sha256": "4ad7d99e321d3851ee96fbcbdd59621160951a878180321b765ff745e7d4e262"
+   },
+   "transparent": true,
+   "use": "science page icon"
+  },
+  "S14": {
+   "approved": true,
+   "bytes": 93480,
+   "class": "S",
+   "files": [
+    {
+     "bytes": 2225,
+     "fmt": "avif",
+     "path": "art/ux/fakduang-sci-s14-64.avif",
+     "px": [
+      64,
+      64
+     ],
+     "size": 64
+    },
+    {
+     "bytes": 2296,
+     "fmt": "webp",
+     "path": "art/ux/fakduang-sci-s14-64.webp",
+     "px": [
+      64,
+      64
+     ],
+     "size": 64
+    },
+    {
+     "bytes": 2168,
+     "fmt": "png",
+     "path": "art/ux/fakduang-sci-s14-64.png",
+     "px": [
+      64,
+      64
+     ],
+     "size": 64
+    },
+    {
+     "bytes": 7897,
+     "fmt": "avif",
+     "path": "art/ux/fakduang-sci-s14-192.avif",
+     "px": [
+      192,
+      192
+     ],
+     "size": 192
+    },
+    {
+     "bytes": 9544,
+     "fmt": "webp",
+     "path": "art/ux/fakduang-sci-s14-192.webp",
+     "px": [
+      192,
+      192
+     ],
+     "size": 192
+    },
+    {
+     "bytes": 9688,
+     "fmt": "png",
+     "path": "art/ux/fakduang-sci-s14-192.png",
+     "px": [
+      192,
+      192
+     ],
+     "size": 192
+    },
+    {
+     "bytes": 22652,
+     "fmt": "avif",
+     "path": "art/ux/fakduang-sci-s14-512.avif",
+     "px": [
+      512,
+      512
+     ],
+     "size": 512
+    },
+    {
+     "bytes": 37010,
+     "fmt": "webp",
+     "path": "art/ux/fakduang-sci-s14-512.webp",
+     "px": [
+      512,
+      512
+     ],
+     "size": 512
+    }
+   ],
+   "name": "fakduang-sci-s14",
+   "src": {
+    "bytes": 1211092,
+    "px": [
+     1254,
+     1254
+    ],
+    "sha256": "37a1a6ff9062454428475e33d5c33fb3422fbdb48e23228c7ee7db6fb6b0d546"
+   },
+   "transparent": true,
+   "use": "science page icon"
+  },
+  "S15": {
+   "approved": true,
+   "bytes": 99770,
+   "class": "S",
+   "files": [
+    {
+     "bytes": 2642,
+     "fmt": "avif",
+     "path": "art/ux/fakduang-sci-s15-64.avif",
+     "px": [
+      64,
+      64
+     ],
+     "size": 64
+    },
+    {
+     "bytes": 2764,
+     "fmt": "webp",
+     "path": "art/ux/fakduang-sci-s15-64.webp",
+     "px": [
+      64,
+      64
+     ],
+     "size": 64
+    },
+    {
+     "bytes": 2290,
+     "fmt": "png",
+     "path": "art/ux/fakduang-sci-s15-64.png",
+     "px": [
+      64,
+      64
+     ],
+     "size": 64
+    },
+    {
+     "bytes": 8596,
+     "fmt": "avif",
+     "path": "art/ux/fakduang-sci-s15-192.avif",
+     "px": [
+      192,
+      192
+     ],
+     "size": 192
+    },
+    {
+     "bytes": 11026,
+     "fmt": "webp",
+     "path": "art/ux/fakduang-sci-s15-192.webp",
+     "px": [
+      192,
+      192
+     ],
+     "size": 192
+    },
+    {
+     "bytes": 9862,
+     "fmt": "png",
+     "path": "art/ux/fakduang-sci-s15-192.png",
+     "px": [
+      192,
+      192
+     ],
+     "size": 192
+    },
+    {
+     "bytes": 24638,
+     "fmt": "avif",
+     "path": "art/ux/fakduang-sci-s15-512.avif",
+     "px": [
+      512,
+      512
+     ],
+     "size": 512
+    },
+    {
+     "bytes": 37952,
+     "fmt": "webp",
+     "path": "art/ux/fakduang-sci-s15-512.webp",
+     "px": [
+      512,
+      512
+     ],
+     "size": 512
+    }
+   ],
+   "name": "fakduang-sci-s15",
+   "src": {
+    "bytes": 1209101,
+    "px": [
+     1254,
+     1254
+    ],
+    "sha256": "477b49a8c07ebe854f256a79ff41578c3bb008e265783e725d2b3aa4d02ca299"
+   },
+   "transparent": true,
+   "use": "science page icon"
+  },
+  "S16": {
+   "approved": true,
+   "bytes": 99159,
+   "class": "S",
+   "files": [
+    {
+     "bytes": 2296,
+     "fmt": "avif",
+     "path": "art/ux/fakduang-sci-s16-64.avif",
+     "px": [
+      64,
+      64
+     ],
+     "size": 64
+    },
+    {
+     "bytes": 2656,
+     "fmt": "webp",
+     "path": "art/ux/fakduang-sci-s16-64.webp",
+     "px": [
+      64,
+      64
+     ],
+     "size": 64
+    },
+    {
+     "bytes": 2405,
+     "fmt": "png",
+     "path": "art/ux/fakduang-sci-s16-64.png",
+     "px": [
+      64,
+      64
+     ],
+     "size": 64
+    },
+    {
+     "bytes": 8417,
+     "fmt": "avif",
+     "path": "art/ux/fakduang-sci-s16-192.avif",
+     "px": [
+      192,
+      192
+     ],
+     "size": 192
+    },
+    {
+     "bytes": 10570,
+     "fmt": "webp",
+     "path": "art/ux/fakduang-sci-s16-192.webp",
+     "px": [
+      192,
+      192
+     ],
+     "size": 192
+    },
+    {
+     "bytes": 11689,
+     "fmt": "png",
+     "path": "art/ux/fakduang-sci-s16-192.png",
+     "px": [
+      192,
+      192
+     ],
+     "size": 192
+    },
+    {
+     "bytes": 23702,
+     "fmt": "avif",
+     "path": "art/ux/fakduang-sci-s16-512.avif",
+     "px": [
+      512,
+      512
+     ],
+     "size": 512
+    },
+    {
+     "bytes": 37424,
+     "fmt": "webp",
+     "path": "art/ux/fakduang-sci-s16-512.webp",
+     "px": [
+      512,
+      512
+     ],
+     "size": 512
+    }
+   ],
+   "name": "fakduang-sci-s16",
+   "src": {
+    "bytes": 1008548,
+    "px": [
+     1024,
+     1024
+    ],
+    "sha256": "9a6f0b7cceea2d5c43a923c1061707ee29e8aeae17aa6bf2a3a685f6889b33f7"
+   },
+   "transparent": true,
+   "use": "science page icon"
+  },
+  "S17": {
+   "approved": true,
+   "bytes": 103876,
+   "class": "S",
+   "files": [
+    {
+     "bytes": 2464,
+     "fmt": "avif",
+     "path": "art/ux/fakduang-sci-s17-64.avif",
+     "px": [
+      64,
+      64
+     ],
+     "size": 64
+    },
+    {
+     "bytes": 2698,
+     "fmt": "webp",
+     "path": "art/ux/fakduang-sci-s17-64.webp",
+     "px": [
+      64,
+      64
+     ],
+     "size": 64
+    },
+    {
+     "bytes": 2451,
+     "fmt": "png",
+     "path": "art/ux/fakduang-sci-s17-64.png",
+     "px": [
+      64,
+      64
+     ],
+     "size": 64
+    },
+    {
+     "bytes": 8884,
+     "fmt": "avif",
+     "path": "art/ux/fakduang-sci-s17-192.avif",
+     "px": [
+      192,
+      192
+     ],
+     "size": 192
+    },
+    {
+     "bytes": 10782,
+     "fmt": "webp",
+     "path": "art/ux/fakduang-sci-s17-192.webp",
+     "px": [
+      192,
+      192
+     ],
+     "size": 192
+    },
+    {
+     "bytes": 11876,
+     "fmt": "png",
+     "path": "art/ux/fakduang-sci-s17-192.png",
+     "px": [
+      192,
+      192
+     ],
+     "size": 192
+    },
+    {
+     "bytes": 25411,
+     "fmt": "avif",
+     "path": "art/ux/fakduang-sci-s17-512.avif",
+     "px": [
+      512,
+      512
+     ],
+     "size": 512
+    },
+    {
+     "bytes": 39310,
+     "fmt": "webp",
+     "path": "art/ux/fakduang-sci-s17-512.webp",
+     "px": [
+      512,
+      512
+     ],
+     "size": 512
+    }
+   ],
+   "name": "fakduang-sci-s17",
+   "src": {
+    "bytes": 1375454,
+    "px": [
+     1254,
+     1254
+    ],
+    "sha256": "ae3e9df8619d4c9d5389c1562d53628fd5baccf8a5af95bd6ca2edba8668056e"
+   },
+   "transparent": true,
+   "use": "science page icon"
+  },
+  "S18": {
+   "approved": true,
+   "bytes": 106051,
+   "class": "S",
+   "files": [
+    {
+     "bytes": 2331,
+     "fmt": "avif",
+     "path": "art/ux/fakduang-sci-s18-64.avif",
+     "px": [
+      64,
+      64
+     ],
+     "size": 64
+    },
+    {
+     "bytes": 2594,
+     "fmt": "webp",
+     "path": "art/ux/fakduang-sci-s18-64.webp",
+     "px": [
+      64,
+      64
+     ],
+     "size": 64
+    },
+    {
+     "bytes": 2400,
+     "fmt": "png",
+     "path": "art/ux/fakduang-sci-s18-64.png",
+     "px": [
+      64,
+      64
+     ],
+     "size": 64
+    },
+    {
+     "bytes": 8429,
+     "fmt": "avif",
+     "path": "art/ux/fakduang-sci-s18-192.avif",
+     "px": [
+      192,
+      192
+     ],
+     "size": 192
+    },
+    {
+     "bytes": 10594,
+     "fmt": "webp",
+     "path": "art/ux/fakduang-sci-s18-192.webp",
+     "px": [
+      192,
+      192
+     ],
+     "size": 192
+    },
+    {
+     "bytes": 12079,
+     "fmt": "png",
+     "path": "art/ux/fakduang-sci-s18-192.png",
+     "px": [
+      192,
+      192
+     ],
+     "size": 192
+    },
+    {
+     "bytes": 27398,
+     "fmt": "avif",
+     "path": "art/ux/fakduang-sci-s18-512.avif",
+     "px": [
+      512,
+      512
+     ],
+     "size": 512
+    },
+    {
+     "bytes": 40226,
+     "fmt": "webp",
+     "path": "art/ux/fakduang-sci-s18-512.webp",
+     "px": [
+      512,
+      512
+     ],
+     "size": 512
+    }
+   ],
+   "name": "fakduang-sci-s18",
+   "src": {
+    "bytes": 1022786,
+    "px": [
+     1024,
+     1024
+    ],
+    "sha256": "ee25c2ca214b9dbc10d663b5ff64218d14a18b51e491613a8190241d8afaa8d6"
+   },
+   "transparent": true,
+   "use": "science page icon"
+  },
+  "Z01": {
+   "approved": true,
+   "bytes": 40559,
+   "class": "Z",
+   "files": [
+    {
+     "bytes": 2590,
+     "fmt": "avif",
+     "path": "art/ux/fakduang-zodiac-z01-64.avif",
+     "px": [
+      64,
+      64
+     ],
+     "size": 64
+    },
+    {
+     "bytes": 2956,
+     "fmt": "webp",
+     "path": "art/ux/fakduang-zodiac-z01-64.webp",
+     "px": [
+      64,
+      64
+     ],
+     "size": 64
+    },
+    {
+     "bytes": 2613,
+     "fmt": "png",
+     "path": "art/ux/fakduang-zodiac-z01-64.png",
+     "px": [
+      64,
+      64
+     ],
+     "size": 64
+    },
+    {
+     "bytes": 8999,
+     "fmt": "avif",
+     "path": "art/ux/fakduang-zodiac-z01-192.avif",
+     "px": [
+      192,
+      192
+     ],
+     "size": 192
+    },
+    {
+     "bytes": 11192,
+     "fmt": "webp",
+     "path": "art/ux/fakduang-zodiac-z01-192.webp",
+     "px": [
+      192,
+      192
+     ],
+     "size": 192
+    },
+    {
+     "bytes": 12209,
+     "fmt": "png",
+     "path": "art/ux/fakduang-zodiac-z01-192.png",
+     "px": [
+      192,
+      192
+     ],
+     "size": 192
+    }
+   ],
+   "name": "fakduang-zodiac-z01",
+   "src": {
+    "bytes": 1013138,
+    "px": [
+     1024,
+     1024
+    ],
+    "sha256": "a8b5e0ccf9e59d2e47dedb689d13f1cfd3ea5f5ce39ce5c128b0213b859d5539"
+   },
+   "transparent": true,
+   "use": "zodiac animal"
+  },
+  "Z02": {
+   "approved": true,
+   "bytes": 38402,
+   "class": "Z",
+   "files": [
+    {
+     "bytes": 2568,
+     "fmt": "avif",
+     "path": "art/ux/fakduang-zodiac-z02-64.avif",
+     "px": [
+      64,
+      64
+     ],
+     "size": 64
+    },
+    {
+     "bytes": 2952,
+     "fmt": "webp",
+     "path": "art/ux/fakduang-zodiac-z02-64.webp",
+     "px": [
+      64,
+      64
+     ],
+     "size": 64
+    },
+    {
+     "bytes": 2510,
+     "fmt": "png",
+     "path": "art/ux/fakduang-zodiac-z02-64.png",
+     "px": [
+      64,
+      64
+     ],
+     "size": 64
+    },
+    {
+     "bytes": 8408,
+     "fmt": "avif",
+     "path": "art/ux/fakduang-zodiac-z02-192.avif",
+     "px": [
+      192,
+      192
+     ],
+     "size": 192
+    },
+    {
+     "bytes": 10638,
+     "fmt": "webp",
+     "path": "art/ux/fakduang-zodiac-z02-192.webp",
+     "px": [
+      192,
+      192
+     ],
+     "size": 192
+    },
+    {
+     "bytes": 11326,
+     "fmt": "png",
+     "path": "art/ux/fakduang-zodiac-z02-192.png",
+     "px": [
+      192,
+      192
+     ],
+     "size": 192
+    }
+   ],
+   "name": "fakduang-zodiac-z02",
+   "src": {
+    "bytes": 1186562,
+    "px": [
+     1254,
+     1254
+    ],
+    "sha256": "356fa467a1ddbe8442fcd6108f5ebf1f144afcf04e2cac66442c3c69667a1b5a"
+   },
+   "transparent": true,
+   "use": "zodiac animal"
+  },
+  "Z03": {
+   "approved": true,
+   "bytes": 36128,
+   "class": "Z",
+   "files": [
+    {
+     "bytes": 2393,
+     "fmt": "avif",
+     "path": "art/ux/fakduang-zodiac-z03-64.avif",
+     "px": [
+      64,
+      64
+     ],
+     "size": 64
+    },
+    {
+     "bytes": 2776,
+     "fmt": "webp",
+     "path": "art/ux/fakduang-zodiac-z03-64.webp",
+     "px": [
+      64,
+      64
+     ],
+     "size": 64
+    },
+    {
+     "bytes": 2478,
+     "fmt": "png",
+     "path": "art/ux/fakduang-zodiac-z03-64.png",
+     "px": [
+      64,
+      64
+     ],
+     "size": 64
+    },
+    {
+     "bytes": 7704,
+     "fmt": "avif",
+     "path": "art/ux/fakduang-zodiac-z03-192.avif",
+     "px": [
+      192,
+      192
+     ],
+     "size": 192
+    },
+    {
+     "bytes": 9832,
+     "fmt": "webp",
+     "path": "art/ux/fakduang-zodiac-z03-192.webp",
+     "px": [
+      192,
+      192
+     ],
+     "size": 192
+    },
+    {
+     "bytes": 10945,
+     "fmt": "png",
+     "path": "art/ux/fakduang-zodiac-z03-192.png",
+     "px": [
+      192,
+      192
+     ],
+     "size": 192
+    }
+   ],
+   "name": "fakduang-zodiac-z03",
+   "src": {
+    "bytes": 940453,
+    "px": [
+     1024,
+     1024
+    ],
+    "sha256": "bf8c1ae05055fce081a482bf900c458e2668bd4bee2c1e12bdf04c382c60a0ef"
+   },
+   "transparent": true,
+   "use": "zodiac animal"
+  },
+  "Z04": {
+   "approved": true,
+   "bytes": 28939,
+   "class": "Z",
+   "files": [
+    {
+     "bytes": 2066,
+     "fmt": "avif",
+     "path": "art/ux/fakduang-zodiac-z04-64.avif",
+     "px": [
+      64,
+      64
+     ],
+     "size": 64
+    },
+    {
+     "bytes": 2090,
+     "fmt": "webp",
+     "path": "art/ux/fakduang-zodiac-z04-64.webp",
+     "px": [
+      64,
+      64
+     ],
+     "size": 64
+    },
+    {
+     "bytes": 2152,
+     "fmt": "png",
+     "path": "art/ux/fakduang-zodiac-z04-64.png",
+     "px": [
+      64,
+      64
+     ],
+     "size": 64
+    },
+    {
+     "bytes": 6133,
+     "fmt": "avif",
+     "path": "art/ux/fakduang-zodiac-z04-192.avif",
+     "px": [
+      192,
+      192
+     ],
+     "size": 192
+    },
+    {
+     "bytes": 7544,
+     "fmt": "webp",
+     "path": "art/ux/fakduang-zodiac-z04-192.webp",
+     "px": [
+      192,
+      192
+     ],
+     "size": 192
+    },
+    {
+     "bytes": 8954,
+     "fmt": "png",
+     "path": "art/ux/fakduang-zodiac-z04-192.png",
+     "px": [
+      192,
+      192
+     ],
+     "size": 192
+    }
+   ],
+   "name": "fakduang-zodiac-z04",
+   "src": {
+    "bytes": 912194,
+    "px": [
+     1024,
+     1024
+    ],
+    "sha256": "8d535a54282fcdc090164fa5b8136a08283a95fa36f4b4cffc1ad47fc7a7e130"
+   },
+   "transparent": true,
+   "use": "zodiac animal"
+  },
+  "Z05": {
+   "approved": true,
+   "bytes": 39058,
+   "class": "Z",
+   "files": [
+    {
+     "bytes": 2664,
+     "fmt": "avif",
+     "path": "art/ux/fakduang-zodiac-z05-64.avif",
+     "px": [
+      64,
+      64
+     ],
+     "size": 64
+    },
+    {
+     "bytes": 2872,
+     "fmt": "webp",
+     "path": "art/ux/fakduang-zodiac-z05-64.webp",
+     "px": [
+      64,
+      64
+     ],
+     "size": 64
+    },
+    {
+     "bytes": 2489,
+     "fmt": "png",
+     "path": "art/ux/fakduang-zodiac-z05-64.png",
+     "px": [
+      64,
+      64
+     ],
+     "size": 64
+    },
+    {
+     "bytes": 8757,
+     "fmt": "avif",
+     "path": "art/ux/fakduang-zodiac-z05-192.avif",
+     "px": [
+      192,
+      192
+     ],
+     "size": 192
+    },
+    {
+     "bytes": 10964,
+     "fmt": "webp",
+     "path": "art/ux/fakduang-zodiac-z05-192.webp",
+     "px": [
+      192,
+      192
+     ],
+     "size": 192
+    },
+    {
+     "bytes": 11312,
+     "fmt": "png",
+     "path": "art/ux/fakduang-zodiac-z05-192.png",
+     "px": [
+      192,
+      192
+     ],
+     "size": 192
+    }
+   ],
+   "name": "fakduang-zodiac-z05",
+   "src": {
+    "bytes": 1112323,
+    "px": [
+     1024,
+     1024
+    ],
+    "sha256": "671a90505e1d7f308d1e981ffda19e6ef27edaccb9a08dda05b2e6ff1a09d1c3"
+   },
+   "transparent": true,
+   "use": "zodiac animal"
+  },
+  "Z06": {
+   "approved": true,
+   "bytes": 30942,
+   "class": "Z",
+   "files": [
+    {
+     "bytes": 2202,
+     "fmt": "avif",
+     "path": "art/ux/fakduang-zodiac-z06-64.avif",
+     "px": [
+      64,
+      64
+     ],
+     "size": 64
+    },
+    {
+     "bytes": 2594,
+     "fmt": "webp",
+     "path": "art/ux/fakduang-zodiac-z06-64.webp",
+     "px": [
+      64,
+      64
+     ],
+     "size": 64
+    },
+    {
+     "bytes": 2113,
+     "fmt": "png",
+     "path": "art/ux/fakduang-zodiac-z06-64.png",
+     "px": [
+      64,
+      64
+     ],
+     "size": 64
+    },
+    {
+     "bytes": 6555,
+     "fmt": "avif",
+     "path": "art/ux/fakduang-zodiac-z06-192.avif",
+     "px": [
+      192,
+      192
+     ],
+     "size": 192
+    },
+    {
+     "bytes": 9114,
+     "fmt": "webp",
+     "path": "art/ux/fakduang-zodiac-z06-192.webp",
+     "px": [
+      192,
+      192
+     ],
+     "size": 192
+    },
+    {
+     "bytes": 8364,
+     "fmt": "png",
+     "path": "art/ux/fakduang-zodiac-z06-192.png",
+     "px": [
+      192,
+      192
+     ],
+     "size": 192
+    }
+   ],
+   "name": "fakduang-zodiac-z06",
+   "src": {
+    "bytes": 778606,
+    "px": [
+     1024,
+     1024
+    ],
+    "sha256": "405c322e90bf2b686aebc17d515ae3c1080c74bf43fcfe5358732b2683f11903"
+   },
+   "transparent": true,
+   "use": "zodiac animal"
+  },
+  "Z07": {
+   "approved": true,
+   "bytes": 38987,
+   "class": "Z",
+   "files": [
+    {
+     "bytes": 2575,
+     "fmt": "avif",
+     "path": "art/ux/fakduang-zodiac-z07-64.avif",
+     "px": [
+      64,
+      64
+     ],
+     "size": 64
+    },
+    {
+     "bytes": 2904,
+     "fmt": "webp",
+     "path": "art/ux/fakduang-zodiac-z07-64.webp",
+     "px": [
+      64,
+      64
+     ],
+     "size": 64
+    },
+    {
+     "bytes": 2525,
+     "fmt": "png",
+     "path": "art/ux/fakduang-zodiac-z07-64.png",
+     "px": [
+      64,
+      64
+     ],
+     "size": 64
+    },
+    {
+     "bytes": 8346,
+     "fmt": "avif",
+     "path": "art/ux/fakduang-zodiac-z07-192.avif",
+     "px": [
+      192,
+      192
+     ],
+     "size": 192
+    },
+    {
+     "bytes": 10902,
+     "fmt": "webp",
+     "path": "art/ux/fakduang-zodiac-z07-192.webp",
+     "px": [
+      192,
+      192
+     ],
+     "size": 192
+    },
+    {
+     "bytes": 11735,
+     "fmt": "png",
+     "path": "art/ux/fakduang-zodiac-z07-192.png",
+     "px": [
+      192,
+      192
+     ],
+     "size": 192
+    }
+   ],
+   "name": "fakduang-zodiac-z07",
+   "src": {
+    "bytes": 1242621,
+    "px": [
+     1254,
+     1254
+    ],
+    "sha256": "c004b48d1fd71353de0ddd7f40a385a5eb670d0b48e2515590f2adde1adc3740"
+   },
+   "transparent": true,
+   "use": "zodiac animal"
+  },
+  "Z08": {
+   "approved": true,
+   "bytes": 37967,
+   "class": "Z",
+   "files": [
+    {
+     "bytes": 2407,
+     "fmt": "avif",
+     "path": "art/ux/fakduang-zodiac-z08-64.avif",
+     "px": [
+      64,
+      64
+     ],
+     "size": 64
+    },
+    {
+     "bytes": 2680,
+     "fmt": "webp",
+     "path": "art/ux/fakduang-zodiac-z08-64.webp",
+     "px": [
+      64,
+      64
+     ],
+     "size": 64
+    },
+    {
+     "bytes": 2485,
+     "fmt": "png",
+     "path": "art/ux/fakduang-zodiac-z08-64.png",
+     "px": [
+      64,
+      64
+     ],
+     "size": 64
+    },
+    {
+     "bytes": 8064,
+     "fmt": "avif",
+     "path": "art/ux/fakduang-zodiac-z08-192.avif",
+     "px": [
+      192,
+      192
+     ],
+     "size": 192
+    },
+    {
+     "bytes": 10150,
+     "fmt": "webp",
+     "path": "art/ux/fakduang-zodiac-z08-192.webp",
+     "px": [
+      192,
+      192
+     ],
+     "size": 192
+    },
+    {
+     "bytes": 12181,
+     "fmt": "png",
+     "path": "art/ux/fakduang-zodiac-z08-192.png",
+     "px": [
+      192,
+      192
+     ],
+     "size": 192
+    }
+   ],
+   "name": "fakduang-zodiac-z08",
+   "src": {
+    "bytes": 1043489,
+    "px": [
+     1024,
+     1024
+    ],
+    "sha256": "656fb21608b65f39e99b1215bc8fcd680ee237a4e3e676d6ee56f867fc6009e4"
+   },
+   "transparent": true,
+   "use": "zodiac animal"
+  },
+  "Z09": {
+   "approved": true,
+   "bytes": 43049,
+   "class": "Z",
+   "files": [
+    {
+     "bytes": 2684,
+     "fmt": "avif",
+     "path": "art/ux/fakduang-zodiac-z09-64.avif",
+     "px": [
+      64,
+      64
+     ],
+     "size": 64
+    },
+    {
+     "bytes": 3010,
+     "fmt": "webp",
+     "path": "art/ux/fakduang-zodiac-z09-64.webp",
+     "px": [
+      64,
+      64
+     ],
+     "size": 64
+    },
+    {
+     "bytes": 2678,
+     "fmt": "png",
+     "path": "art/ux/fakduang-zodiac-z09-64.png",
+     "px": [
+      64,
+      64
+     ],
+     "size": 64
+    },
+    {
+     "bytes": 9803,
+     "fmt": "avif",
+     "path": "art/ux/fakduang-zodiac-z09-192.avif",
+     "px": [
+      192,
+      192
+     ],
+     "size": 192
+    },
+    {
+     "bytes": 12176,
+     "fmt": "webp",
+     "path": "art/ux/fakduang-zodiac-z09-192.webp",
+     "px": [
+      192,
+      192
+     ],
+     "size": 192
+    },
+    {
+     "bytes": 12698,
+     "fmt": "png",
+     "path": "art/ux/fakduang-zodiac-z09-192.png",
+     "px": [
+      192,
+      192
+     ],
+     "size": 192
+    }
+   ],
+   "name": "fakduang-zodiac-z09",
+   "src": {
+    "bytes": 1035851,
+    "px": [
+     1024,
+     1024
+    ],
+    "sha256": "2c690d3436420d54d9958a471d35d2bf463344b541162b39591b546353dd4365"
+   },
+   "transparent": true,
+   "use": "zodiac animal"
+  },
+  "Z10": {
+   "approved": true,
+   "bytes": 40575,
+   "class": "Z",
+   "files": [
+    {
+     "bytes": 2496,
+     "fmt": "avif",
+     "path": "art/ux/fakduang-zodiac-z10-64.avif",
+     "px": [
+      64,
+      64
+     ],
+     "size": 64
+    },
+    {
+     "bytes": 2888,
+     "fmt": "webp",
+     "path": "art/ux/fakduang-zodiac-z10-64.webp",
+     "px": [
+      64,
+      64
+     ],
+     "size": 64
+    },
+    {
+     "bytes": 2479,
+     "fmt": "png",
+     "path": "art/ux/fakduang-zodiac-z10-64.png",
+     "px": [
+      64,
+      64
+     ],
+     "size": 64
+    },
+    {
+     "bytes": 9255,
+     "fmt": "avif",
+     "path": "art/ux/fakduang-zodiac-z10-192.avif",
+     "px": [
+      192,
+      192
+     ],
+     "size": 192
+    },
+    {
+     "bytes": 11510,
+     "fmt": "webp",
+     "path": "art/ux/fakduang-zodiac-z10-192.webp",
+     "px": [
+      192,
+      192
+     ],
+     "size": 192
+    },
+    {
+     "bytes": 11947,
+     "fmt": "png",
+     "path": "art/ux/fakduang-zodiac-z10-192.png",
+     "px": [
+      192,
+      192
+     ],
+     "size": 192
+    }
+   ],
+   "name": "fakduang-zodiac-z10",
+   "src": {
+    "bytes": 1424732,
+    "px": [
+     1254,
+     1254
+    ],
+    "sha256": "9160f10e007d186cfa3853f8ad754e92c06724102b8b7eab89471e7dd47356af"
+   },
+   "transparent": true,
+   "use": "zodiac animal"
+  },
+  "Z11": {
+   "approved": true,
+   "bytes": 39656,
+   "class": "Z",
+   "files": [
+    {
+     "bytes": 2602,
+     "fmt": "avif",
+     "path": "art/ux/fakduang-zodiac-z11-64.avif",
+     "px": [
+      64,
+      64
+     ],
+     "size": 64
+    },
+    {
+     "bytes": 2922,
+     "fmt": "webp",
+     "path": "art/ux/fakduang-zodiac-z11-64.webp",
+     "px": [
+      64,
+      64
+     ],
+     "size": 64
+    },
+    {
+     "bytes": 2483,
+     "fmt": "png",
+     "path": "art/ux/fakduang-zodiac-z11-64.png",
+     "px": [
+      64,
+      64
+     ],
+     "size": 64
+    },
+    {
+     "bytes": 8988,
+     "fmt": "avif",
+     "path": "art/ux/fakduang-zodiac-z11-192.avif",
+     "px": [
+      192,
+      192
+     ],
+     "size": 192
+    },
+    {
+     "bytes": 11164,
+     "fmt": "webp",
+     "path": "art/ux/fakduang-zodiac-z11-192.webp",
+     "px": [
+      192,
+      192
+     ],
+     "size": 192
+    },
+    {
+     "bytes": 11497,
+     "fmt": "png",
+     "path": "art/ux/fakduang-zodiac-z11-192.png",
+     "px": [
+      192,
+      192
+     ],
+     "size": 192
+    }
+   ],
+   "name": "fakduang-zodiac-z11",
+   "src": {
+    "bytes": 1322513,
+    "px": [
+     1254,
+     1254
+    ],
+    "sha256": "6103d430a29d6014211aea9728bc0409e933798ae4a1a66c3611fc46d1aa8f2c"
+   },
+   "transparent": true,
+   "use": "zodiac animal"
+  },
+  "Z12": {
+   "approved": true,
+   "bytes": 38892,
+   "class": "Z",
+   "files": [
+    {
+     "bytes": 2508,
+     "fmt": "avif",
+     "path": "art/ux/fakduang-zodiac-z12-64.avif",
+     "px": [
+      64,
+      64
+     ],
+     "size": 64
+    },
+    {
+     "bytes": 2632,
+     "fmt": "webp",
+     "path": "art/ux/fakduang-zodiac-z12-64.webp",
+     "px": [
+      64,
+      64
+     ],
+     "size": 64
+    },
+    {
+     "bytes": 2452,
+     "fmt": "png",
+     "path": "art/ux/fakduang-zodiac-z12-64.png",
+     "px": [
+      64,
+      64
+     ],
+     "size": 64
+    },
+    {
+     "bytes": 8776,
+     "fmt": "avif",
+     "path": "art/ux/fakduang-zodiac-z12-192.avif",
+     "px": [
+      192,
+      192
+     ],
+     "size": 192
+    },
+    {
+     "bytes": 11136,
+     "fmt": "webp",
+     "path": "art/ux/fakduang-zodiac-z12-192.webp",
+     "px": [
+      192,
+      192
+     ],
+     "size": 192
+    },
+    {
+     "bytes": 11388,
+     "fmt": "png",
+     "path": "art/ux/fakduang-zodiac-z12-192.png",
+     "px": [
+      192,
+      192
+     ],
+     "size": 192
+    }
+   ],
+   "name": "fakduang-zodiac-z12",
+   "src": {
+    "bytes": 1024642,
+    "px": [
+     1024,
+     1024
+    ],
+    "sha256": "61246d3fc79d3124122f7a2708f88316270883f7a9054d6aaf3db7bcd2bd45e8"
+   },
+   "transparent": true,
+   "use": "zodiac animal"
   }
  },
  "dir": "art/ux/",
  "empty": [],
  "format": 1,
  "missing": [
-  "B01",
-  "B02",
-  "B03",
-  "B04",
-  "D01",
-  "D02",
-  "D03",
-  "D04",
-  "K01",
-  "K02",
-  "K03",
-  "K04",
-  "K05",
-  "P03",
-  "P04",
-  "P05",
-  "P06",
-  "P07",
-  "P08",
-  "P09",
-  "P10",
-  "P11",
-  "P12",
-  "P13",
-  "P14",
-  "R01",
-  "R02",
-  "R03",
-  "R04",
-  "R05",
-  "R06",
-  "R07",
   "R08",
   "R09",
   "R10",
   "R11",
   "R12",
-  "S01",
-  "S02",
-  "S03",
-  "S04",
-  "S05",
-  "S06",
-  "S07",
-  "S08",
-  "S09",
-  "S10",
-  "S11",
-  "S12",
-  "S13",
-  "S14",
-  "S15",
-  "S16",
-  "S17",
-  "S18",
   "T00",
   "T01",
   "T02",
@@ -277,27 +4531,7 @@
   "T18",
   "T19",
   "T20",
-  "T21",
-  "V01",
-  "V02",
-  "V03",
-  "V04",
-  "V05",
-  "V06",
-  "V07",
-  "V08",
-  "Z01",
-  "Z02",
-  "Z03",
-  "Z04",
-  "Z05",
-  "Z06",
-  "Z07",
-  "Z08",
-  "Z09",
-  "Z10",
-  "Z11",
-  "Z12"
+  "T21"
  ],
- "total_bytes": 223279
+ "total_bytes": 4434552
 }
