@@ -83,8 +83,8 @@
       "uxt.cal.good": "Good day",
       "uxt.cal.open": "Open the good-day calendar",
       "uxt.lock.h": "For your own chart",
-      "uxt.lock.soon": "Coming soon",
-      "uxt.lock.aria": "For your own chart: not available yet, coming soon",
+      "uxt.lock.soon": "Not available yet",
+      "uxt.lock.aria": "For your own chart: not available yet",
       "uxt.loading": "Preparing today's card…",
       "uxt.note": "Based on traditional beliefs; please use your own judgement"
     },
@@ -108,8 +108,8 @@
       "uxt.cal.good": "好日子",
       "uxt.cal.open": "打开好日子日历",
       "uxt.lock.h": "你的专属运势",
-      "uxt.lock.soon": "即将推出",
-      "uxt.lock.aria": "你的专属运势：尚未开放，即将推出",
+      "uxt.lock.soon": "暂未开放",
+      "uxt.lock.aria": "你的专属运势：暂未开放",
       "uxt.loading": "正在准备今日之牌…",
       "uxt.note": "依据传统信仰，请自行判断"
     }
