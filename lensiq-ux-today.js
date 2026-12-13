@@ -16,7 +16,8 @@
  *      locked "ของดวงคุณ" slot: dashed border, lock icon, "เร็วๆ นี้". No prices, no payment, no accounts.
  *
  * Hooks (coordinator contract):
- *   LQUX.mountToday(el)   render the card into el (S1's hub placeholder); also auto-mounts into [data-lqux-today] on load.
+ *   LQUX.mountToday(el)   render the card into el; auto-mounts into S1's hub slot #lqUxToday (fortune.html; on load and on window
+ *                         "lqux:hub") or any [data-lqux-today].
  *                         Returns a Promise of the result (below), or of false when LQUX.on() is false.
  *   LQUX.todayResult()    Promise of {day, id, name, general, advice, img, open, line} (S2 ritual wraps this).
  *   LQUX.todayReveal      optional function(result, cardEl) -> Promise, set by S2: awaited before the card turns face up.
@@ -199,7 +200,7 @@
       return '<li class="lqt-d' + (x.good ? " good" : "") + (i === 0 ? " now" : "") + '"><span class="lqt-wd">' + esc(WD[L] ? WD[L][x.wd] : WD.th[x.wd]) + '</span><span class="lqt-dn">' + x.d +
         '</span><span class="lqt-dot"' + (x.good ? ' role="img" aria-label="' + esc(t("uxt.cal.good")) + '"' : ' aria-hidden="true"') + "></span></li>";
     }).join("");
-    return '<section class="lqt" aria-labelledby="lqtH" data-day="' + esc(m.day) + '" data-card="' + esc(m.id) + '">' +
+    return '<section class="lqt" data-i18n-skip="" aria-labelledby="lqtH" data-day="' + esc(m.day) + '" data-card="' + esc(m.id) + '">' +
       '<div class="lqt-top"><h2 class="lqt-h" id="lqtH">' + esc(t("uxt.h")) + '</h2><span class="lqt-date">' + esc(m.dateText) + "</span></div>" +
       '<div class="lqt-main"><button type="button" class="lqt-card' + (m.open ? " open" : "") + '" aria-label="' + esc(m.open ? t("uxt.openAria", { c: m.name }) : t("uxt.tapAria")) + '">' + face + "</button>" +
       '<div class="lqt-body"><p class="lqt-k">' + esc(t("uxt.card")) + "</p>" + body + "</div></div>" +
@@ -308,6 +309,8 @@
   if (!("todayReveal" in UX)) UX.todayReveal = null;
   if (!on()) return;
   W.addEventListener("lq-lang", function () { mounted.forEach(function (el) { mountToday(el); }); });
-  var auto = function () { var el = D.querySelector("[data-lqux-today]"); if (el) mountToday(el); };
+  // S1's hub slot: <section id="lqUxToday"> on fortune.html (built by lensiq-ux.js, which then fires window "lqux:hub"), or any [data-lqux-today]
+  W.addEventListener("lqux:hub", function (e) { var el = e && e.detail && e.detail.today; if (el) mountToday(el); });
+  var auto = function () { var el = D.querySelector("#lqUxToday") || D.querySelector("[data-lqux-today]"); if (el) mountToday(el); };
   if (D.readyState === "loading") D.addEventListener("DOMContentLoaded", auto); else auto();
 })(typeof window !== "undefined" ? window : globalThis);
