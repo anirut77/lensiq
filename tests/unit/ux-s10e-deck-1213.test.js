@@ -1,0 +1,166 @@
+// tests/unit/ux-s10e-deck-1213.test.js — UX round slot S10e (owner entry 125): the owner redid TC07 TS02 TW06 TW13 (full
+// portrait, no bars); the minor deck is 56/56 files and G05-G11 are final. Card originals come in two 3:5 sizes (750x1250 and
+// 971x1619 / 972x1619): the encoder NORMALIZES every card to ONE 3:5 master, 750x1250 (the ordered size of image-jobs-3.tsv and
+// the smallest original, so no card is ever enlarged; every web step is a whole-pixel 3:5 copy of it: 144x240 and 288x480), by a
+// deterministic resize only (no crop, so the gold frame and the banner are never cut; a card more than 3 % off 3:5 fails the
+// check and keeps the vendor art). Image set 4 (AP LK FS EB SM DY BD, entries 126-127) belongs to a later slot: the shared
+// tooling ignores those codes cleanly. Written and locked BEFORE the code (~/LENSIQ-field/evals/ux-s10e-deck-1213/). Unit tests
+// only (no new e2e file: Chrome shards are near their 50-min ceiling). Fails on origin/main c69e3235 (E1 no normalized master
+// recorded / no CARD_NORM, E4 no set-4 skip list).
+//   E1 every manifest T code records "norm": [750, 1250]; its original is within 3 % of 3:5; its files are exactly 144x240 (240)
+//      and 288x480 (480), AVIF + WebP + JPEG; tools/ux-images.py declares CARD_NORM = {"T": (750, 1250)}
+//   E2 the four redone cards are the owner's new files (sha256 + size pinned from the 2026-12-13 21:35 originals) and in DECK
+//   E3 the per-file caps survive the normalization: AVIF 240 <= 11 500, 480 <= 36 000 (S10d D2), every T file <= 20 000 / 60 000
+//      (S10c K3), card back + ten small + two large faces <= 220 000 for any draw; DECK holds the 69 that pass and only cards
+//      whose originals are not 3:5 (T03 T08 T09 T20 T21 TP01 TP10 TP14 TS05, as measured 2026-12-13) may be missing
+//   E4 image set 4 is ignored cleanly: tools/ux-images.py lists SKIP_PREFIXES with AP LK FS EB SM DY BD; no such code in the
+//      manifest, in WIRED or in DECK; no art/ux/ file named after them
+//   E5 switch OFF = zero new requests, zero byte change: budget pages (help / fortune / tarot / lek7), nav.js, build-site.mjs,
+//      lensiq-ux.js, lensiq-config.js, tarot-kb.js, tarot.js keep their main bytes; MODULES as on main (lensiq-ux-art.js?v=1
+//      pinned by S10 I5 / S10c K7); no page names art/ux/ or an art module; vendor deck + CREDITS stay
+//   E6 modest repo growth: art/ux/ total <= main's 15 821 706 + 250 000 bytes, tarot faces <= main's 9 814 010 x 1.03; no T
+//      step above 480 (no unused 512 / 1080 card files)
+"use strict";
+const test = require("node:test");
+const assert = require("node:assert/strict");
+const fs = require("node:fs");
+const path = require("node:path");
+const vm = require("node:vm");
+const crypto = require("node:crypto");
+
+const ROOT = path.join(__dirname, "..", "..");
+const read = f => fs.readFileSync(path.join(ROOT, f), "utf8");
+const sha = f => crypto.createHash("sha256").update(fs.readFileSync(path.join(ROOT, f))).digest("hex");
+const MAN = () => JSON.parse(read("art/ux/manifest.json"));
+const SUITS = ["W", "C", "S", "P"];
+const ALL78 = Array.from({ length: 22 }, (_, i) => "T" + String(i).padStart(2, "0"))
+  .concat(SUITS.flatMap(s => Array.from({ length: 14 }, (_, i) => "T" + s + String(i + 1).padStart(2, "0"))));
+const NOT_3x5 = ["T03", "T08", "T09", "T20", "T21", "TP01", "TP10", "TP14", "TS05"];
+const SET4 = ["AP", "LK", "FS", "EB", "SM", "DY", "BD"];
+const REDONE = {
+  TC07: ["d1fdb33c03c67b6926f54350e66e8d2c2c5250923b64662e09daa848120e0a30", [971, 1619]],
+  TS02: ["5a1de2523d63240ffca3133fba263bad060927d0413588ae219d09e019be0e54", [750, 1250]],
+  TW06: ["fa6e6b32d4d81132ad8565e1fbb33fb4596d804ac132032c00cbeb8e90852a18", [971, 1619]],
+  TW13: ["ee32449bf577695fa78a27697a5e24f3eb783325dc7c6de62e9f1bc26dce77b4", [750, 1250]]
+};
+
+function art() {
+  const win = { addEventListener() {} };
+  const ctx = { window: win, console, location: { pathname: "/tarot.html", search: "", hostname: "localhost" },
+    localStorage: { getItem: () => null, setItem() { throw new Error("no storage write"); }, removeItem() {} } };
+  win.location = ctx.location; win.localStorage = ctx.localStorage;
+  vm.createContext(ctx);
+  vm.runInContext(read("lensiq-ux-art.js"), ctx);
+  return win.LQArt;
+}
+
+test("E1 every card normalized to one 3:5 master (750x1250): exact 144x240 / 288x480 files, no crop", () => {
+  assert.match(read("tools/ux-images.py"), /^CARD_NORM = \{"T": \(750, 1250\)\}/m, "CARD_NORM in the encoder");
+  const m = MAN();
+  const T = Object.keys(m.codes).filter(c => /^T/.test(c));
+  assert.ok(T.length >= 69, "faces " + T.length);
+  const PX = { 240: [144, 240], 480: [288, 480] };
+  for (const c of T) {
+    const e = m.codes[c];
+    assert.deepEqual(e.norm, [750, 1250], c + " norm");
+    const [w, h] = e.src.px;
+    assert.ok(Math.abs(w / h - 0.6) / 0.6 <= 0.03, c + " original " + w + "x" + h + " within 3 % of 3:5");
+    assert.equal(e.files.length, 6, c + " six files");
+    for (const s of [240, 480]) for (const f of ["avif", "webp", "jpg"]) {
+      const x = e.files.find(y => y.size === s && y.fmt === f);
+      assert.ok(x, c + " " + s + " " + f);
+      assert.deepEqual(x.px, PX[s], x.path + " px");
+      assert.equal(x.path, "art/ux/" + e.name + "-" + s + "." + f, x.path);
+    }
+  }
+});
+
+test("E2 the four redone cards are the owner's new originals and in the deck", () => {
+  const a = art(), m = MAN();
+  for (const [c, [h, px]] of Object.entries(REDONE)) {
+    assert.ok(m.codes[c], c + " in the manifest");
+    assert.equal(m.codes[c].src.sha256, h, c + " original");
+    assert.deepEqual(m.codes[c].src.px, px, c + " original size");
+    assert.ok(Object.prototype.hasOwnProperty.call(a.DECK, c), c + " in DECK");
+    assert.deepEqual(Array.from(a.DECK[c][3]), [144, 288], c + " widths");
+  }
+});
+
+test("E3 caps hold after normalization; DECK = the cards that pass", () => {
+  const a = art(), m = MAN();
+  const T = Object.keys(m.codes).filter(c => /^T/.test(c));
+  const CAP = { 240: 11500, 480: 36000 };
+  for (const c of T) for (const f of m.codes[c].files) {
+    assert.ok(f.bytes <= (f.size <= 240 ? 20000 : 60000), f.path + " " + f.bytes);
+    if (f.fmt === "avif") assert.ok(f.bytes <= CAP[f.size], f.path + " avif " + f.bytes + " > " + CAP[f.size]);
+    assert.equal(fs.statSync(path.join(ROOT, f.path)).size, f.bytes, f.path + " bytes as in the manifest");
+  }
+  const back = m.codes.B04.files.find(f => f.size === 540 && f.fmt === "avif").bytes;
+  const big = T.map(c => m.codes[c].files.find(f => f.size === 480 && f.fmt === "avif").bytes).sort((x, y) => y - x);
+  const small = T.map(c => m.codes[c].files.find(f => f.size === 240 && f.fmt === "avif").bytes).sort((x, y) => y - x);
+  let sum = back;
+  for (let i = 0; i < 10; i++) sum += small[i % small.length];
+  for (let i = 0; i < 2; i++) sum += big[i % big.length];
+  assert.ok(sum <= 220000, "worst draw " + sum);
+  assert.ok(back + 10 * CAP[240] + 2 * CAP[480] <= 220000, "cap worst case");
+  const deck = Object.keys(a.DECK).sort();
+  assert.deepEqual(deck, T.slice().sort(), "DECK = manifest T codes");
+  for (const c of ALL78) if (!deck.includes(c)) assert.ok(NOT_3x5.includes(c), "missing from DECK only when not 3:5: " + c);
+  assert.ok(deck.length >= 69 && deck.length <= 78, "deck " + deck.length + "/78");
+});
+
+test("E4 image set 4 (AP LK FS EB SM DY BD) is ignored cleanly by the shared tooling", () => {
+  const py = read("tools/ux-images.py");
+  const mm = /^SKIP_PREFIXES = \(([^)]*)\)/m.exec(py);
+  assert.ok(mm, "SKIP_PREFIXES in tools/ux-images.py");
+  const got = [...mm[1].matchAll(/"([A-Z]+)"/g)].map(x => x[1]);
+  for (const p of SET4) assert.ok(got.includes(p), "skips " + p);
+  assert.match(read("tools/ux-image-status.py"), /SKIP_PREFIXES|skipped\(/, "the status tool uses the skip list");
+  const a = art(), m = MAN();
+  const re = new RegExp("^(" + SET4.join("|") + ")\\d");
+  for (const c of Object.keys(m.codes)) assert.doesNotMatch(c, re, "manifest code " + c);
+  for (const c of Object.keys(a.WIRED).concat(Object.keys(a.DECK))) assert.doesNotMatch(c, re, "wired / deck code " + c);
+  for (const f of fs.readdirSync(path.join(ROOT, "art/ux"))) assert.doesNotMatch(f, /-(ap|lk|fs|eb|sm|dy|bd)\d/i, "art/ux/" + f);
+});
+
+test("E5 switch OFF: zero new requests and zero byte change on the pages; readings untouched", () => {
+  const PIN = {
+    "help.html": "7fbd28a35dbd77613d992bcde43bddc12f0fe6d8c8bf2638f6dca3a2cbb83d9e",
+    "fortune.html": "1a17840ead1c208c93df2ca725c3358dd03de24c55df72f470b790768812fe81",
+    "tarot.html": "844dc7ffd74f04fae0d2b1b79793ceb80138a7287578584f1e3f1b11e4a1d3bb",
+    "lek7.html": "6afa10a7101e9c9e94505c31144d92bf6141ac44895ebe1cab1958af4f49500b",
+    "nav.js": "a845a62e0b65b9957e5bdcfba15b8303a39072ab9e372c1dc0254c347e6fd3f0",
+    "tools/build-site.mjs": "64a7fc11c47949ab2ffb97d2e90e40158cbd77dcdb063cc694245c874694ba8e",
+    "lensiq-ux.js": "3bbd4adc9aac474940d4c7dc809c4daa1d35b2c29f94cabb6d49b69149316e28",
+    "lensiq-config.js": "c81d8b570eae828ca331e4e6b450da6da4602ec092b63cbb897e5f9cd0b91d5d",
+    "tarot-kb.js": "2925fc289569f90a2673bc57c606ddbbee58bba890b610fd3832bab121a3d308",
+    "tarot.js": "d1f0cbb6185cc98c5b4a840142c929b09247163e223733716acce4b4cc90bb4c",
+    "vendor/tarot/CREDITS.txt": "bd29004c1689ba6a0ae03babacd5271f76fbafd5aa2c3aac4c6dabb632fd1b24"
+  };
+  for (const [f, h] of Object.entries(PIN)) assert.equal(sha(f), h, f + " bytes as on main c69e3235");
+  const mods = /var MODULES = \[([^\]]*)\]/.exec(read("lensiq-ux.js"));
+  assert.deepEqual([...mods[1].matchAll(/"([^"]+)"/g)].map(x => x[1]), ["lensiq-ux-brand.js?v=1", "lensiq-ux-result.js?v=1",
+    "lensiq-ux-ritual.js?v=1", "lensiq-ux-today.js?v=1", "lensiq-ux-biz.js?v=1", "lensiq-ux-art.js?v=1", "lensiq-ux-deck.js?v=1"]);
+  for (const f of fs.readdirSync(ROOT).filter(n => /\.html$/.test(n))) {
+    const t = read(f);
+    assert.doesNotMatch(t, /art\/ux\//, f + " names art/ux/");
+    assert.doesNotMatch(t, /lensiq-ux-(art|deck)\.js/, f + " loads an art module");
+  }
+  const kb = require(path.join(ROOT, "tarot-kb.js"));
+  assert.equal(kb.cards.length, 78);
+  for (const c of kb.cards) assert.ok(fs.statSync(path.join(ROOT, c.img)).size > 0, "vendor file " + c.img);
+});
+
+test("E6 modest repo growth; no card step above 480", () => {
+  const m = MAN();
+  const T = Object.keys(m.codes).filter(c => /^T/.test(c));
+  const listed = Object.values(m.codes).reduce((s, e) => s + e.bytes, 0);
+  assert.equal(m.total_bytes, listed, "total_bytes = sum of codes");
+  assert.ok(m.total_bytes <= 15821706 + 250000, "art/ux total " + m.total_bytes);
+  const tb = T.reduce((s, c) => s + m.codes[c].bytes, 0);
+  assert.ok(tb <= Math.round(9814010 * 1.03), "tarot faces " + tb);
+  for (const c of T) for (const f of m.codes[c].files) assert.ok(f.size <= 480, f.path + " step");
+  let disk = 0;
+  for (const f of fs.readdirSync(path.join(ROOT, "art/ux"))) if (f !== "manifest.json") disk += fs.statSync(path.join(ROOT, "art/ux", f)).size;
+  assert.equal(disk, m.total_bytes, "art/ux/ holds only manifest files");
+});
