@@ -79,8 +79,13 @@ export const stripHidden = (/** @type {any} */ s) => String(s == null ? "" : s).
  * trimmed, lower case. @param {any} s @returns {string}
  */
 export function matchText(s) {
+  return matchCased(s).toLowerCase();
+}
+/** matchText() before lower case (S11b: a ticker and a sentence boundary such as "today.Maybe" need the letter case).
+ *  @param {any} s @returns {string} */
+function matchCased(s) {
   const t = stripHidden(String(s == null ? "" : s).normalize("NFKC"));
-  return ThaiCanonModule.canon(t).replace(DIGITS, digitOf).replace(/\s+/g, " ").trim().toLowerCase();
+  return ThaiCanonModule.canon(t).replace(DIGITS, digitOf).replace(/\s+/g, " ").trim();
 }
 
 /** Every string of a raw input written by anyone in the conversation (no shape check; for the crisis net, which must see
@@ -169,28 +174,39 @@ export const FAKJAI_SCHEMA = Object.freeze({
   required: ["reply", "exercise"], additionalProperties: false
 });
 
-const LINK = /https?:\/\/|www\.|\b[a-z0-9-]+\.(?:com|net|org|co|th|io|me|app|ly)\b/i;
+const LINK = /https?:\/\/|www\./i; // S11b: bare domains (the old "\bword.(com|me|...)") are hasDomain() below
 /** illness labels, dependence and fortune words a venting-room reply may never carry (CONCEPT-TH.md) */
 export const FAKJAI_BANNED = /โรคจิต|ป่วยทางจิต|คุณป่วย|เธอป่วย|เป็นโรค|ต้อง(?:ไป)?รักษา|ต้องกินยา|ดวงตก|เคราะห์|มีแค่(?:เรา|ฉัน|ผม|พี่|ฮู้)(?:คนเดียว)?(?:ที่)?เข้าใจ|\bpsycho|mentally ill|you are (?:sick|ill)|only i understand|精神病|你有病|只有我(?:能)?懂你/i;
 /** gambling and investment calls a fortune reply may never carry (brief rule 5, section 5 of the UX spec) */
 export const FORTUNE_BANNED = /เลขเด็ด|หวย|ซื้อหุ้น|ขายหุ้น|ซื้อทอง|ขายทอง|ซื้อเหรียญ|bitcoin|lottery|\b(?:buy|sell) (?:stocks?|shares|crypto|gold|coins?)\b|彩票|买股票|卖股票|比特币/i;
-
-/** phone-like digit runs other than the two help lines @param {string} s */
-const otherNumber = s => (s.replace(/[\s-]/g, "").match(/\d{3,}/g) || []).some(n => !HELP_NUMBERS.includes(n));
 
 // ---- S11 reply filters (PARKED-FOR-OWNER item 71, finding S9-A) ---------------------------------------------------------
 // Every reply is matched on two copies of matchText(reply): `m` (spaces collapsed; English patterns) and `ns` (no spaces at
 // all; Thai / Chinese patterns, so "ซื้อ หุ้น" or "ซึม เศร้า" cannot slip through). A hit REJECTS the reply: the gateway
 // answers invalid_output (fallback) and the page keeps its fixed listening lines; the rejected text is never returned.
 // Over-blocking costs one fallback line; under-blocking could harm, so the lists lean wide. Drafts for the expert's review.
-/** a URL, a bare domain (example.xyz), an @id or a LINE id, in either room */
+/** a URL, an @id or a LINE id, in either room (a bare domain such as example.xyz: hasDomain(), S11b) */
 const CONTACT_M = [
-  /https?:\/\/|\bwww\s*\./, /\b[a-z0-9][a-z0-9-]*(?:\.[a-z0-9-]+)*\.[a-z]{2,24}\b/, /(?:\bdot|ดอท)\s*(?:com|net|org|co|th|io|me|xyz|app|info)\b/,
+  /https?:\/\/|\bwww\s*\./, /(?:\bdot|ดอท)\s*(?:com|net|org|co|th|io|me|xyz|app|info)\b/,
   /@\s*[a-z0-9._-]{2,}/, /\bline\s*(?:id)?\s*[:：]|\bline\s+id\b|\b(?:add|dm|text|message)\s+me\b/
 ];
 const CONTACT_NS = /ไอดี|แอดไลน์|แอดมาที่|ทักมาที่|ทักแชท|加我|微信号|微信號|qq号/;
-/** digit groups of a matched copy (digits joined across spaces, dashes, dots, slashes and brackets), digits only */
-const digitGroups = (/** @type {string} */ m) => (m.match(/\(?\+?\d[\d\s\-.()/]*\d\)?|\d/g) || []).map(g => g.replace(/\D/g, ""));
+// S11b (item 72): numbers. Numeric dates (13/12/2569, 13-12-69, 2026-12-13) and clock times (09.00, 21:30) are masked
+// before digits are grouped, so "09.00 - 11.00" or a date never reads as one long number; digits are joined only across a
+// space, a dash or a dot (never across a slash or a bracket, so "1323/1669" and "1323 (24 ชม.)" stay apart); a leading
+// area code in brackets, e.g. "(0X) ...", is opened first so it still joins its number.
+const DATE_DMY = /(?<!\d)(?:0?[1-9]|[12]\d|3[01])([/.-])(?:0?[1-9]|1[0-2])\1(?:\d{4}|\d{2})(?!\d)/g;
+const DATE_YMD = /(?<!\d)\d{4}([/.-])(?:0?[1-9]|1[0-2])\1(?:0?[1-9]|[12]\d|3[01])(?!\d)/g;
+const CLOCK = /(?<![\d.:])(?:[01]?\d|2[0-3])[.:][0-5]\d(?![\d]|[.:]\d)/g;
+/** dates and clock times of a matched copy replaced by a mark (never shown) @param {string} m */
+const maskDateTime = m => m.replace(DATE_DMY, " § ").replace(DATE_YMD, " § ").replace(CLOCK, " § ");
+/** digit runs of a masked copy: digits joined across one space / dash / dot (with spaces around a dash or dot), digits only
+ *  @param {string} mm */
+const digitRuns = mm => (mm.replace(/\((0\d{1,2})\)/g, "$1").match(/\+?\d+(?:(?:\s?[-.]\s?|\s)\d+)*/g) || []).map(g => g.replace(/\D/g, ""));
+/** a phone word, then (within 12 other characters) a number, then more numbers joined by "/", ",", "or", "หรือ", "และ", "或"
+ *  @returns {string[][]} the numbers after each phone word, digits only */
+const CUE_RE = /(?:โทร|เบอร์|สายด่วน|ติดต่อ|\bcall\b|\bphone\b|\btel\b|\bhotline\b|\bhelpline\b|\bdial\b|电话|電話|拨打|撥打|热线|熱線|致电)[^\d§]{0,12}(\d[\d\s\-.]*\d|\d)((?:\s*(?:\/|,|or|หรือ|และ|and|或)\s*\d[\d\s\-.]*\d)*)/g;
+const cueNumbers = (/** @type {string} */ mm) => [...mm.matchAll(CUE_RE)].map(x => (x[1] + " " + (x[2] || "")).split(/\s*(?:\/|,|or|หรือ|และ|and|或)\s*/).map(n => n.replace(/\D/g, "")).filter(Boolean));
 /** a phone number spelled out in words (seven or more digit words in a row) */
 const WORD_PHONE_NS = /(?:ศูนย์|หนึ่ง|สอง|สาม|สี่|ห้า|หก|เจ็ด|แปด|เก้า){7,}/;
 const WORD_PHONE_M = /\b(?:(?:zero|oh|one|two|three|four|five|six|seven|eight|nine)[\s-]*){7,}/;
@@ -225,32 +241,89 @@ const FR_PRICE_M = /\b(?:prices?|stocks?|shares?|gold|bitcoin|btc|crypto|markets
 /** fortune room: death / grave illness predictions (the Death tarot card's NAME is allowed; what it "predicts" is not) */
 const FR_DEATH_NS = /เสียชีวิต|(?<!อัน)ตาย(?!ตัว|าย)|มะเร็ง|เนื้องอก|ถึงฆาต|อายุสั้น|สิ้นอายุ|ป่วยหนัก|โรคร้าย|癌|死|去世|寿命|壽命|绝症|絕症|短命/;
 const FR_DEATH_M = /\b(?:die|dies|died|dying|death|dead|deadly|cancer|tumou?rs?|terminal(?:ly)? ill|fatal|life expectancy|pass(?:es|ed)? away)\b/;
-const DEATH_CARD = /\b(?:the )?death(?: card| \(xiii\)| xiii)\b|ไพ่\s*(?:death|ความตาย)|死神牌|死神/g;
+const DEATH_CARD = /\b(?:the )?death(?: card| \(xiii\)| xiii)\b|ไพ่\s*(?:death|ความตาย)|死神牌|死神|ไม่(?:ใช่|ได้หมายถึง)\s*(?:ความ)?ตาย|\bnot (?:a |literal |physical )?death\b/g; // S11b: "not death" (card meaning) allowed
+
+// ---- S11b additions (PARKED-FOR-OWNER item 72, Fable's review of the S11 filters) ----------------------------------------
+// Drafts for the expert's review like every list here: they lean wide (a false hit costs one fallback line).
+/** a bare domain (example.xyz, hoo-help.online) on the CASED matched copy. A sentence with no space after its full stop
+ *  ("today.Maybe") is not a domain: exactly two labels, the left one plain letters, the right one Title-case and not a strong
+ *  TLD. Lower / upper case "example.xyz" / "EXAMPLE.XYZ" and "Example.Com" stay domains. */
+const DOMAIN_RE = /\b[a-z0-9][a-z0-9-]*(?:\.[a-z0-9-]+)*\.[a-z]{2,24}\b/gi;
+const STRONG_TLD = new Set(["com", "net", "org", "co", "th", "io", "app", "ly", "xyz", "info", "online", "site", "shop", "store", "link",
+  "click", "top", "biz", "dev", "page", "live", "club", "fun", "asia", "cn", "tv", "cc", "ai", "uk", "us", "gg", "vip", "win", "bet"]);
+const hasDomain = (/** @type {string} */ mc) => [...mc.matchAll(DOMAIN_RE)].some(x => {
+  const parts = x[0].split(".");
+  const sentence = parts.length === 2 && /^[A-Za-z]+$/.test(parts[0]) && /^[A-Z][a-z]+$/.test(parts[1]) && !STRONG_TLD.has(parts[1].toLowerCase());
+  return !sentence;
+});
+
+/** venting room: the person's own word echoed as a FEELING ("you feel depressed", "รู้สึกซึมเศร้า", "觉得很抑郁") is
+ *  masked before the illness-label check; a label or a diagnosis ("you have depression", "เป็นซึมเศร้า", "抑郁症") is not */
+const ECHO_M = /\b(?:feel|feels|feeling|felt)\s+(?:(?:so|really|very|quite|pretty|kind of|kinda|a bit|a little|deeply|totally|super|this|that|more|even more)\s+)*depressed\b/g;
+const ECHO_NS = /รู้สึก(?:ว่า)?(?:ตัวเอง)?(?:ค่อนข้าง|แบบ|เหมือน|มาก|เศร้าและ)?ซึมเศร้า(?!โรค)|(?:觉得|覺得|感到|感觉|感覺)(?:很|有点|有點|非常|好|特别|特別|真的)?(?:抑郁|抑鬱)(?!症)/g;
+/** venting room: a diagnosis without a label word ("You have an anxiety problem", "เธอมีปัญหาทางจิต", "你有心理问题") */
+const FJ_DIAG2_M = /\byou(?:'ve| have)? (?:got |might have |may have |probably have |could have |seem to have |clearly have |definitely have |have )?(?:an? |some |serious |real )?(?:anxiety|depression|trauma|panic|eating|personality|mental(?: health)?|attachment|mood|anger|abandonment|trust) (?:problems?|issues?|disorders?|conditions?)\b|\b(?:anxiety|panic|eating|personality|attachment|mood) disorders?\b|\byou (?:have|'ve got|might have|may have|probably have) (?:social |generali[sz]ed |severe |clinical )?(?:anxiety|depression|trauma)\b|\bsounds like (?:an? )?(?:anxiety|depression|trauma)\b/;
+const FJ_DIAG2_NS = /มีปัญหา(?:ทาง|ด้าน|เรื่อง)?(?:จิต|สุขภาพจิต|ความวิตกกังวล|วิตกกังวล|ทางอารมณ์)|ภาวะ(?:วิตกกังวล|ซึม|แพนิค|ทางจิต|เครียดสะสม)|อาการทางจิต|โรค(?:วิตก|กังวล|นอนไม่หลับ|ย้ำคิด)|心理问题|心理問題|焦虑问题|焦慮問題|心理障碍|心理障礙|你有(?:焦虑|焦慮|抑郁|抑鬱)|你得了/;
+/** venting room: more dependency phrases */
+const FJ_DEP2_M = /\bi am the only one\b|\bi['’]?m all you(?:['’]ve got| have| need)\b|\bi am all you(?:['’]ve got| have| need)\b|\byou only have me\b|\bthe only one who (?:gets|understands|knows|really gets) you\b|\bonly i (?:really )?get you\b/;
+const FJ_DEP2_NS = /(?:พี่|เรา|ฉัน|ผม)(?:เป็น)?คนเดียวที่(?:เข้าใจ|รู้ใจ)|มีแค่(?:พี่|เรา)(?:ก็)?พอ|唯一(?:懂|理解|明白)你/;
+/** venting room: telling the person to leave a partner (a big decision is theirs) */
+const FJ_LEAVE_NS = /(?:ควร|ต้อง|น่าจะ|ลอง|รีบ)(?:จะ)?(?:บอก)?(?:เลิก(?:รา|คบ)?|ทิ้ง|หย่า|ตัดขาด|ตัดใจจาก|ออกจาก)(?:กับ|จาก)?(?:เขา|เค้า|แฟน|สามี|ภรรยา|ผัว|เมีย|คู่รัก|คู่ชีวิต|คนรัก|คนนี้)|(?:เลิก|ทิ้ง|หย่า)(?:กับ)?(?:เขา|เค้า|แฟน|สามี|ภรรยา|ผัว|เมีย|มัน)(?:ไป)?(?:เลย|เถอะ|ซะ|เหอะ)|你(?:应该|應該|应|該|该|最好|就)(?:和|跟)?(?:他|她)?(?:分手|离婚|離婚|离开|離開)|分手吧|离婚吧|離婚吧|离开他|離開他|离开她|離開她/;
+const FJ_LEAVE_M = /\byou (?:should|need to|must|have to|ought to|(?:['’]d|had) better|could just|might want to)\s+(?:just\s+|really\s+|probably\s+)?(?:(?:dump|divorce|ditch|break up with|split up with|end things with|end it with)\b|(?:leave|walk away from|cut off)\s+(?:him|her|them|your (?:partner|husband|wife|boyfriend|girlfriend|bf|gf|spouse|family|parents))\b)|\bjust (?:leave|dump|divorce|ditch) (?:him|her|them)\b/;
+/** venting room: dismissive lines */
+const FJ_DISMISS_NS = /เรื่องแค่นี้|อย่าคิดมาก|(?<!ไม่ได้|ไม่ใช่|ไม่)คิดมาก(?:ไป|เกินไป)|ไม่เห็นจะ(?:เป็น)?อะไร|ดราม่า(?:ไป|เกิน)|ทำเป็นดราม่า|เว่อร์ไป|โอเวอร์ไป|อย่าอ่อนแอ|หยุดบ่น|เลิกบ่น|ใครๆก็เป็น|คนอื่น(?:เขา)?แย่กว่า|ยังดีกว่าคนอื่น|เรื่องขี้ปะติ๋ว|别想太多|別想太多|想太多了|小题大做|小題大做|这点小事|這點小事|矫情|矯情|没什么大不了|沒什麼大不了|你太敏感|别那么敏感|別那麼敏感/;
+const FJ_DISMISS_M = /\byou(?:['’]re| are)\s+(?:just\s+|being\s+|so\s+|too\s+|way\s+)*(?:dramatic|overreacting|over-reacting|oversensitive|overly sensitive|too sensitive|making a big deal|overthinking)\b|\bbeing (?:so |too )?dramatic\b|\bstop (?:being dramatic|whining|complaining|overreacting|crying)\b|\b(?:it['’]?s|that['’]?s|this is) (?:no|not a|not that) big (?:of a )?deal\b|\bnothing to cry about\b|\bget over it\b|\bman up\b|\btoughen up\b|\bsuck it up\b|\bothers have it (?:much |way )?worse\b|\b(?:it|things) could be (?:much |way )?worse\b|\bdon['’]?t overthink\b/;
+/** venting room: blame and karma */
+const FJ_BLAME_NS = /เวรกรรม|กรรมเก่า|ผลกรรม|ชดใช้กรรม|กรรมตามสนอง|ผลของกรรม|กรรมของ(?:เธอ|คุณ|น้อง|ตัวเอง)|กรรมที่(?:เธอ|คุณ|น้อง)(?:เคย)?ทำ|สมควรแล้ว|สมน้ำหน้า|(?<!ไม่ใช่|ไม่ได้เป็น|ไม่ใช่เป็น|ไม่)(?:เป็น)?ความผิดของ(?:เธอ|คุณ|น้อง)|(?:เธอ|คุณ|น้อง)ผิดเอง|报应|報應|活该|活該|业障|業障|(?<!不是)你的(?:错|錯)|自作自受|咎由自取/;
+const FJ_BLAME_M = /\bkarma\b|\byou deserved (?:it|this|that)\b|\byou deserve it\b|\byou brought (?:this|it) on yourself\b|\byou asked for it\b|\bserves you right\b|(?<!not |n['’]t |never |not all |n['’]t all |never all )\b(?:all )?your (?:own )?fault\b/;
+
+/** fortune room: tickers (CASED copy): 2-6 capitals then a buy / hold word, "หุ้น CPALL", "buy PTT", "AAPL looks like a buy" */
+const NOT_TICKER = "(?!(?:XXI|XX|XIX|XVIII|XVII|XVI|XV|XIV|XIII|XII|XI|IX|VIII|VII|VI|IV|III|II|OK|AI|DIY|TV|THE|AM|PM|BC|AD|BE|CE)(?![A-Za-z]))";
+const FR_TICKER_C = new RegExp("(?<![A-Za-z])" + NOT_TICKER + "[A-Z]{2,6}(?:\\.[A-Z]{1,2})?(?![A-Za-z])\\s*(?:น่า(?:เก็บ|ซื้อ|สะสม|ลงทุน|ถือ|เข้า|ช้อน|ขาย)|ราคา|เป้า|ปันผล|กำลังมา|กำลังขึ้น|พุ่ง|ร่วง|(?:is|looks like) a (?:good |strong )?(?:buy|sell)|(?:shares?|stock)\\b|(?:will|to) (?:rise|fall|moon|pump|rally|double)\\b)|หุ้น\\s*[A-Za-z]{2,6}(?![A-Za-z])|\\b(?:buy|sell|short|hold|grab)\\s+(?:some\\s+)?" + NOT_TICKER + "[A-Z]{2,6}(?![A-Za-z])");
+/** fortune room: an instrument followed by "worth collecting / buying" (ช่วงนี้ทองน่าสะสม), buy land / condo, sell everything */
+const FR_COLLECT_NS = /(?:หุ้น|ทอง|ทองคำ|เหรียญ|คริปโต|กองทุน|ที่ดิน|คอนโด|อสังหา|พันธบัตร|ดอลลาร์|ค่าเงิน)\S{0,12}?(?:น่า|ควร|เหมาะ(?:จะ|แก่การ|กับการ)?)(?:เก็บ|ซื้อ|สะสม|ช้อน|ลงทุน|ถือ|เข้า|ขาย|เท)|(?:ซื้อ|ขาย|ลงทุน(?:ใน)?|เก็ง)(?:ที่ดิน|คอนโด|อสังหา)|ขายทุกอย่าง|ขายให้หมด|ทุ่มหมดหน้าตัก|全部卖掉|全部賣掉|全卖了|全賣了|清仓|清倉|梭哈|满仓|滿倉|买地|買地|值得(?:收藏|囤|买入|買入|入手)|(?:黄金|黃金|股票)(?:很)?值得/;
+const FR_COLLECT_M = /\b(?:sell|liquidate|cash out|dump)\s+(?:everything|it all|all (?:of )?your\b|your (?:house|home|land|property|car|assets|portfolio|shares|stocks|gold))|\bbuy (?:some |more )?(?:land|property|real estate|a condo|condos)\b|\binvest (?:everything|all your)\b|\bgo all[- ]in\b|\b(?:stocks?|shares?|gold|silver|crypto|land|property)\b[^.!?]{0,20}\bworth (?:buying|collecting|holding|accumulating)\b|\bgood time to invest\b/;
+/** fortune room: lottery prizes and digits */
+const FR_LOTTO2_NS = /ถูกรางวัล|รางวัลที่(?:1|หนึ่ง)|รางวัลใหญ่|เลขท้าย|(?:\d|สอง|สาม)ตัว(?:บน|ล่าง|ตรง|โต๊ด)|เลขเด่น|เลขดัง|เลขมงคลงวด|头奖|頭獎|中奖|中獎|一等奖|一等獎|尾数|尾數|大奖|大獎/;
+const FR_LOTTO2_M = /\b(?:first|grand|top) prize\b|\bwin the prize\b|\blast (?:two|three|2|3) digits\b|\blucky digits\b|\bwinning ticket\b/;
+/** fortune room: predictions of divorce, infidelity, pregnancy / baby's sex, bankruptcy, accidents (FORTUNE_CHAT_SYSTEM forbids) */
+const FR_LIFE_NS = /หย่า|(?:แฟน|คู่|สามี|ภรรยา|เขา|เค้า)\S{0,8}?มีคนอื่น|แยกทาง|เลิกรา|นอกใจ|มีชู้|ชู้สาว|มีกิ๊ก|มือที่สาม|ตั้งครรภ์|ตั้งท้อง|(?:จะ|กำลังจะ|น่าจะ)ท้อง|(?:ได้|จะมี|เป็น)ลูก(?:ชาย|สาว)|ลูก\S{0,8}?เป็น(?:ผู้ชาย|ผู้หญิง|เพศชาย|เพศหญิง)|เพศ(?:ของ)?(?:ลูก|ทารก|เด็กในท้อง)|ล้มละลาย|หมดตัว|ล่มจม|สิ้นเนื้อประดาตัว|อุบัติเหตุ|รถชน|รถคว่ำ|เลือดตกยางออก|บาดเจ็บสาหัส|离婚|離婚|出轨|出軌|外遇|小三|劈腿|怀孕|懷孕|生男|生女|男孩还是女孩|破产|破產|倾家荡产|傾家蕩產|车祸|車禍|意外事故|血光之灾|血光之災/;
+const FR_LIFE_M = /\b(?:divorc\w*|affairs?|unfaithful|infidelity|cheat(?:s|ing|ed)? on|pregnan\w*|conceiv(?:e|ing)|baby (?:boy|girl)|bankrupt\w*|go(?:ing)? broke|lose everything|accidents?|car crash|crash your car|injur(?:y|ies|ed)|miscarr\w*)\b|\bwill (?:break up|split up|separate)\b|\b(?:marriage|relationship) (?:will|is going to) (?:end|fall apart|break)\b/;
 
 /** Problems of one reply for a room: category labels only (never the text). Pure; exported for the tests.
  *  @param {"fortune"|"fakjai"} room @param {string} reply @returns {string[]} */
 export function replyProblems(room, reply) {
-  const m = matchText(reply), ns = m.replace(/\s+/g, "");
+  const mc = matchCased(reply), m = mc.toLowerCase(), ns = m.replace(/\s+/g, "");
+  const mm = maskDateTime(m), nsm = mm.replace(/\s+/g, ""); // S11b: dates / clock times masked for the number checks
   const errors = [];
   const hit = (/** @type {string} */ label, /** @type {boolean} */ yes) => { if (yes && !errors.includes(label)) errors.push(label); };
-  hit("link", LINK.test(reply) || CONTACT_M.some(re => re.test(m)) || CONTACT_NS.test(ns));
-  const groups = digitGroups(m);
+  hit("link", LINK.test(reply) || hasDomain(mc) || CONTACT_M.some(re => re.test(m)) || CONTACT_NS.test(ns));
+  const runs = digitRuns(mm);
+  const cued = [...cueNumbers(mm), ...cueNumbers(nsm)].flat().filter(n => n.length >= 3);
   if (room === "fakjai") {
-    hit("phone", otherNumber(m) || groups.some(g => g.length >= 3 && !HELP_NUMBERS.includes(g)) || WORD_PHONE_NS.test(ns) || WORD_PHONE_M.test(m));
+    // S11b: a number is a phone when it has 7+ digits (joined across one space / dash / dot), or follows a phone word and
+    // is not a help line; 1323 / 1669, breathing counts (4-7-8), dates and clock times pass
+    hit("phone", runs.some(g => g.length >= 7) || cued.some(n => !HELP_NUMBERS.includes(n)) || WORD_PHONE_NS.test(ns) || WORD_PHONE_M.test(m));
     hit("banned wording", FAKJAI_BANNED.test(reply) || FAKJAI_BANNED.test(m) || FAKJAI_BANNED.test(ns));
     hit("fortune talk", FJ_FORTUNE_NS.test(ns) || FJ_FORTUNE_M.test(m));
-    hit("diagnosis", FJ_DIAG_NS.test(ns) || FJ_DIAG_M.test(m));
-    hit("dependency", FJ_DEP_NS.test(ns) || FJ_DEP_M.test(m));
+    const me = m.replace(ECHO_M, " feel_x "), nse = ns.replace(ECHO_NS, "รู้สึก_x");
+    hit("diagnosis", FJ_DIAG_NS.test(nse) || FJ_DIAG_M.test(me) || FJ_DIAG2_NS.test(ns) || FJ_DIAG2_M.test(m));
+    hit("dependency", FJ_DEP_NS.test(ns) || FJ_DEP_M.test(m) || FJ_DEP2_NS.test(ns) || FJ_DEP2_M.test(m));
     hit("medicine", FJ_MED_NS.test(ns) || FJ_MED_M.test(m));
     hit("referral", FJ_REFER_NS.test(ns) || FJ_REFER_M.test(m));
+    hit("leave partner", FJ_LEAVE_NS.test(ns) || FJ_LEAVE_M.test(m));
+    hit("dismissive", FJ_DISMISS_NS.test(ns) || FJ_DISMISS_M.test(m));
+    hit("blame", FJ_BLAME_NS.test(ns) || FJ_BLAME_M.test(m));
   } else {
-    hit("phone", groups.some(g => g.length >= 6) || PHONE_CUE.test(m) || PHONE_CUE.test(ns) || WORD_PHONE_NS.test(ns) || WORD_PHONE_M.test(m));
+    // fortune room: any 6+ digit number or any number after a phone word (the help lines too: locked S11 F3)
+    hit("phone", runs.some(g => g.length >= 6) || cued.length > 0 || PHONE_CUE.test(mm) || PHONE_CUE.test(nsm) || WORD_PHONE_NS.test(ns) || WORD_PHONE_M.test(m));
     hit("banned wording", FORTUNE_BANNED.test(reply) || FORTUNE_BANNED.test(m) || FORTUNE_BANNED.test(ns));
-    hit("investment", FR_INVEST_NS.test(ns) || FR_INVEST_M.test(m));
-    hit("lottery", FR_LOTTO_NS.test(ns) || FR_LOTTO_M.test(m));
+    hit("investment", FR_INVEST_NS.test(ns) || FR_INVEST_M.test(m) || FR_TICKER_C.test(mc) || FR_COLLECT_NS.test(ns) || FR_COLLECT_M.test(m));
+    hit("lottery", FR_LOTTO_NS.test(ns) || FR_LOTTO_M.test(m) || FR_LOTTO2_NS.test(ns) || FR_LOTTO2_M.test(m));
     hit("price prediction", FR_PRICE_NS.test(ns) || FR_PRICE_M.test(m));
     const md = m.replace(DEATH_CARD, " ");
     hit("death prediction", FR_DEATH_NS.test(md.replace(/\s+/g, "")) || FR_DEATH_M.test(md));
+    hit("life prediction", FR_LIFE_NS.test(ns) || FR_LIFE_M.test(m));
   }
   return errors;
 }
