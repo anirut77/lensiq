@@ -5,3 +5,8 @@ bf1903eccce87abbd20ce690f745d72af8360a581e14bdab6b3aa980552c5b93  NOTE.txt
 2912e474ee23c0dfcd0120b2fda08e8e724bdc099994af43398ab58bf7429a94  tests/unit/plate-synth.test.js  # repo file (same commit as lock 2026-12-13T08:42:28Z; field: ~/LENSIQ-field/evals/plate-synth-1213/plate-synth.test.js)
 9837cca03275499e6c8c874e2ee7bcc89f32a3cfac69b95375746ff5f1ec792a  tests/python/test_plate_synth_render.py  # repo file (same commit as lock 2026-12-13T08:42:28Z; field: ~/LENSIQ-field/evals/plate-synth-1213/test_plate_synth_render.py)
 # field only NOTE.txt (lock 2026-12-13T08:42:28Z: no repo file uses it)
+# locked 2026-12-13T09:05:57Z (tools/eval-guard.mjs lock, 2 files)
+2d6128a658ff385c42b11e7b033f1fa942ad208969ecba65d6f306136e048e9e  relock1/plate-synth-safety.test.js
+c4a6bd04cdf1ea6d65093f765e54dd7ad1ed26be25933bf56da0ccadb29fe571  relock1/NOTE.txt
+2d6128a658ff385c42b11e7b033f1fa942ad208969ecba65d6f306136e048e9e  tests/unit/plate-synth-safety.test.js  # repo file (same commit as lock 2026-12-13T09:05:57Z; field: ~/LENSIQ-field/evals/plate-synth-1213/relock1/plate-synth-safety.test.js)
+# field only relock1/NOTE.txt (lock 2026-12-13T09:05:57Z: no repo file uses it)
