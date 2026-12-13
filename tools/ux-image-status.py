@@ -1,0 +1,293 @@
+#!/usr/bin/env python3
+"""tools/ux-image-status.py — check the owner's UX images, encode the good ones, wire them, report in Thai (slot S10).
+
+Reads the originals in ~/Desktop/LENSIQ-review/ux/images-in/<CODE>.png against ux/image-jobs.tsv (code, WxH, transparent
+yes/no, prompt). Originals are only READ, never written, moved or copied. No network.
+
+Checks per file (numbers measured on a 256-px copy, so they are cheap and deterministic):
+  missing / empty     the code of the tsv has no readable file
+  size   FAIL         aspect ratio more than 3 % off the ordered WxH, or the longest side below the smallest web step of
+                      its class
+         warn         smaller than the ordered WxH (fine for the web steps; e.g. a print background)
+  alpha  FAIL         ordered transparent but no alpha channel, or more than 12 % of all pixels half-transparent
+                      (a hazy box behind the art); ordered opaque but has transparent pixels
+         warn         art touches the edge (more than 2 % of the 4-px border ring is not transparent)
+  outline warn        mascot / icon art (P S V Z K; R badges have a gold ring by design) whose silhouette edge is less than 15 % warm purple: the STYLE asks
+                      for a thin warm-purple outline (diagrams D and opaque art are not checked)
+
+Wiring: a code is ENCODED (tools/ux-images.py --only) and WIRED (lensiq-ux-art.js, block WIRED) only when it passes (warnings
+allowed), its class has a page placement now (WIRE_CLASSES / WIRE_CODES) and it is approved (T = tarot faces: never, until the
+owner approves). Codes that pass but have no placement yet are listed as "ready" in the report.
+
+Usage (repo root; Pillow >= 11.3 with AVIF)
+  python3 tools/ux-image-status.py                    # checks + Thai report (default ~/Desktop/LENSIQ-review/ux/IMAGE-STATUS-TH.md)
+  python3 tools/ux-image-status.py --encode --wire    # also encode the passing wired codes and rewrite the WIRED block
+  options: --src DIR --jobs TSV --out FILE --stdout
+"""
+import argparse
+import colorsys
+import importlib.util
+import json
+import os
+import re
+import subprocess
+import sys
+
+from PIL import Image, ImageFilter
+
+REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+_spec = importlib.util.spec_from_file_location("ux_images", os.path.join(REPO, "tools", "ux-images.py"))
+UXI = importlib.util.module_from_spec(_spec)
+_spec.loader.exec_module(UXI)
+
+OUT = os.path.join(UXI.REVIEW, "ux", "IMAGE-STATUS-TH.md")
+MAN = os.path.join(REPO, "art", "ux", "manifest.json")
+ART_JS = os.path.join(REPO, "lensiq-ux-art.js")
+WIRE_CLASSES = {"P", "S", "Z", "R"}
+WIRE_CODES = {"B01", "B04"}
+OUTLINE_CLASSES = set("PSVZK")
+# looked at by eye (things a pixel check cannot see); a code here FAILS until the owner sends a new file (remove the line then)
+MANUAL = {
+    "B01": "มีหมอฮู้ตัวใหญ่กลางภาพ (สั่งไว้ว่าไม่มีตัวละคร เว้นกลางว่าง) — ข้อความและปุ่มในพิธีจะทับหน้านกฮูก",
+    "V06": "มีพี่ฮู้ตัวใหญ่กลางภาพ (สั่งไว้ว่าเว้นกลางว่าง) — ใช้เป็นพื้นหลังห้องแชตไม่ได้",
+}
+GROUP = {"P": "หมอฮู้ท่าต่างๆ", "D": "ภาพอธิบายใบหน้า/มือ", "B": "ฉาก/พื้นหลัง", "V": "ฝากใจ (พี่ฮู้)", "S": "ไอคอนประจำศาสตร์",
+         "Z": "นักษัตร 12 ตัว", "R": "ราศีตะวันตก 12 ราศี", "T": "ไพ่ทาโรต์ชุดของเรา", "K": "ตู้/เริ่มต้นใช้งาน"}
+PLACE = {
+    "P01": "หน้าแรก: หมอฮู้ต้อนรับบนกล่อง \"วันนี้อยากรู้เรื่องไหน?\" (แทนรูปหมอฮู้เดิม)",
+    "P02": "หน้าแรก: ไอคอนหัวข้อ ภาพรวมชีวิต", "P03": "หน้าแรก: ไอคอนหัวข้อ การงาน", "P04": "หน้าแรก: ไอคอนหัวข้อ การเงิน",
+    "P05": "หน้าแรก: ไอคอนหัวข้อ ความรัก", "P06": "หน้าแรก: ไอคอนหัวข้อ สุขภาพ", "P07": "หน้าแรก: ไอคอนหัวข้อ ธุรกิจ-การลงทุน",
+    "P08": "หน้าแรก: ไอคอนหัวข้อ ตัดสินใจ/ควรระวัง", "P09": "หน้าแรก: ไอคอนหัวข้อ เสริมดวง/ทำบุญ",
+    "P10": "พิธีดูไพ่/เซียมซี/ไพ่วันนี้: หมอฮู้สับไพ่", "P11": "พิธีเลข 7 ตัว: หมอฮู้กำลังคิด", "P12": "กล่อง \"พลังของวันนี้\" ท้ายผล: หมอฮู้ดีใจ",
+    "B01": "พื้นหลังหน้าต่างพิธี", "B04": "หลังไพ่ในพิธีและไพ่วันนี้",
+}
+
+
+def plan_place(code):
+    if code in PLACE:
+        return PLACE[code]
+    if code[0] == "S":
+        return "หน้าแรก: ไอคอนการ์ดศาสตร์ + ลิงก์ในแผ่นล่าง"
+    if code[0] == "Z":
+        return "หน้านักษัตร: ปุ่มเลือกปีนักษัตร"
+    if code[0] == "R":
+        return "(ยังไม่มีจุดวางบนหน้า — ไฟล์พร้อมใช้)"
+    return "(ยังไม่มีจุดวางบนหน้า)"
+
+
+def jobs_full(path):
+    out = {}
+    if os.path.isfile(path):
+        with open(path, encoding="utf-8") as f:
+            for line in f:
+                p = line.rstrip("\n").split("\t")
+                if len(p) >= 3 and re.fullmatch(r"[A-Z]\d{2}", p[0]):
+                    m = re.fullmatch(r"(\d+)x(\d+)", p[1].strip())
+                    out[p[0]] = {"wh": (int(m.group(1)), int(m.group(2))) if m else None, "transparent": p[2].strip().lower() == "yes"}
+    return out
+
+
+def purple(rgb):
+    h, s, v = colorsys.rgb_to_hsv(rgb[0] / 255.0, rgb[1] / 255.0, rgb[2] / 255.0)
+    return s > 0.15 and 0.68 <= h <= 0.92
+
+
+def check(code, path, job):
+    """-> (status 'ok'|'warn'|'fail', [reasons TH], info dict)"""
+    reasons, fail = [], False
+    try:
+        src = Image.open(path)
+        src.load()
+    except Exception:
+        return "fail", ["อ่านไฟล์ไม่ได้"], {}
+    w, h = src.size
+    info = {"px": [w, h], "bytes": os.path.getsize(path)}
+    steps = UXI.CLASSES[code[0]][1]
+    want = job.get("wh")
+    if want:
+        ra, rb = w / float(h), want[0] / float(want[1])
+        if abs(ra - rb) / rb > 0.03:
+            fail = True
+            reasons.append("สัดส่วนภาพไม่ตรงที่สั่ง (ได้ %dx%d, สั่ง %dx%d)" % (w, h, want[0], want[1]))
+        elif max(w, h) < max(want):
+            reasons.append("เล็กกว่าที่สั่ง (ได้ %dx%d, สั่ง %dx%d) — พอสำหรับเว็บ" % (w, h, want[0], want[1]))
+    if max(w, h) < min(steps):
+        fail = True
+        reasons.append("ความละเอียดต่ำเกินไป (ด้านยาว %d px < %d px)" % (max(w, h), min(steps)))
+    has_alpha = "A" in src.getbands() or (src.mode == "P" and "transparency" in src.info)
+    im = src.convert("RGBA")
+    im.thumbnail((256, 256))
+    tw, th = im.size
+    a = im.getchannel("A")
+    A = a.load()
+    if job.get("transparent"):
+        if not has_alpha:
+            fail = True
+            reasons.append("ไม่มีพื้นใส (สั่งพื้นใส)")
+        else:
+            data = list(a.getdata())
+            semi = sum(1 for v in data if 8 < v < 200) / float(len(data))
+            info["semi"] = round(semi, 3)
+            if semi > 0.12:
+                fail = True
+                reasons.append("พื้นหลังเป็นฝ้าโปร่งแสง %.0f%% ของภาพ (ตัวละครจะมีกล่องจางๆ รอบตัว / สีซีด)" % (semi * 100))
+            ring = [A[x, y] for y in range(th) for x in range(tw) if x < 4 or y < 4 or x >= tw - 4 or y >= th - 4]
+            touch = sum(1 for v in ring if v > 8) / float(len(ring))
+            info["edge"] = round(touch, 3)
+            if touch > 0.02:
+                reasons.append("ภาพชิดขอบ/อาจถูกตัด (%.0f%% ของขอบไม่ใส)" % (touch * 100))
+            if code[0] in OUTLINE_CLASSES:
+                mn = a.filter(ImageFilter.MinFilter(3)).load()
+                px = im.load()
+                edge = [px[x, y][:3] for y in range(th) for x in range(tw) if A[x, y] > 200 and mn[x, y] < 40]
+                share = sum(1 for c in edge if purple(c)) / float(max(1, len(edge)))
+                info["outline_purple"] = round(share, 2)
+                if share < 0.15:
+                    reasons.append("เส้นขอบไม่ใช่สีม่วงอุ่นตาม STYLE (ม่วง %.0f%% ของขอบ)" % (share * 100))
+    else:
+        if has_alpha and a.getextrema()[0] < 250:
+            fail = True
+            reasons.append("มีส่วนโปร่งใส (สั่งภาพทึบ)")
+    if code in MANUAL:
+        fail = True
+        reasons.append("ตรวจด้วยตา: " + MANUAL[code])
+    return ("fail" if fail else "warn" if reasons else "ok"), reasons, info
+
+
+def wireable(code, man_codes):
+    c = man_codes.get(code)
+    return (code[0] in WIRE_CLASSES or code in WIRE_CODES) and code[0] != "T" and (c is None or c.get("approved", True))
+
+
+def wired_block(man, failing):
+    rows = []
+    for code in sorted(man["codes"]):
+        c = man["codes"][code]
+        if not wireable(code, man["codes"]) or code in failing or not c.get("approved"):
+            continue
+        sizes = sorted({f["size"] for f in c["files"]})
+        fb = "png" if c["transparent"] else "jpg"
+        rows.append('    %s: ["%s", [%s], "%s"]' % (code, c["name"], ", ".join(str(s) for s in sizes), fb))
+    return "  var WIRED = {\n" + ",\n".join(rows) + "\n  };\n"
+
+
+def main():
+    ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
+    ap.add_argument("--src", default=UXI.SRC)
+    ap.add_argument("--jobs", default=UXI.JOBS)
+    ap.add_argument("--out", default=OUT)
+    ap.add_argument("--stdout", action="store_true")
+    ap.add_argument("--encode", action="store_true")
+    ap.add_argument("--wire", action="store_true")
+    a = ap.parse_args()
+    J = jobs_full(a.jobs)
+    if not J:
+        sys.exit("ux-image-status: no jobs (tsv missing: %s)" % a.jobs)
+    man = {"codes": {}}
+    if os.path.isfile(MAN):
+        with open(MAN, encoding="utf-8") as f:
+            man = json.load(f)
+    res = {}
+    for code in sorted(J):
+        p = os.path.join(a.src, code + ".png")
+        if not os.path.isfile(p) or os.path.getsize(p) == 0:
+            res[code] = ("missing", [], {})
+            continue
+        res[code] = check(code, p, J[code])
+    failing = {c for c, r in res.items() if r[0] == "fail"}
+    good = [c for c, r in res.items() if r[0] in ("ok", "warn")]
+    to_wire = [c for c in good if wireable(c, man["codes"])]
+    if a.encode and to_wire:
+        subprocess.run([sys.executable, os.path.join(REPO, "tools", "ux-images.py"), "--src", a.src, "--jobs", a.jobs,
+                        "--only", ",".join(to_wire)], check=True)
+        with open(MAN, encoding="utf-8") as f:
+            man = json.load(f)
+    if a.wire:
+        with open(ART_JS, encoding="utf-8") as f:
+            js = f.read()
+        new = re.sub(r"(/\* WIRED:BEGIN[^\n]*\n)[\s\S]*?(  /\* WIRED:END \*/)", lambda m: m.group(1) + wired_block(man, failing) + m.group(2), js, count=1)
+        if new == js and "WIRED:BEGIN" not in js:
+            sys.exit("ux-image-status: no WIRED block in lensiq-ux-art.js")
+        if new != js:
+            with open(ART_JS, "w", encoding="utf-8") as f:
+                f.write(new)
+    wired = sorted(c for c in man["codes"] if wireable(c, man["codes"]) and c not in failing and man["codes"][c].get("approved"))
+    text = report(J, res, wired, man)
+    if a.stdout:
+        sys.stdout.write(text)
+    else:
+        with open(a.out, "w", encoding="utf-8") as f:
+            f.write(text)
+        print("ux-image-status: %d codes · present %d · wired %d · fail %d · missing %d -> %s" % (
+            len(J), len(J) - sum(1 for r in res.values() if r[0] == "missing"), len(wired), len(failing),
+            sum(1 for r in res.values() if r[0] == "missing"), a.out))
+
+
+def report(J, res, wired, man):
+    missing = [c for c in sorted(J) if res[c][0] == "missing"]
+    fail = [c for c in sorted(J) if res[c][0] == "fail"]
+    warn = [c for c in sorted(J) if res[c][0] == "warn"]
+    present = [c for c in sorted(J) if res[c][0] != "missing"]
+    ready = [c for c in present if res[c][0] != "fail" and c not in wired]
+    L = []
+    L.append("# สถานะภาพ UX (ฝากดวง / หมอฮู้) — สร้างโดย tools/ux-image-status.py")
+    L.append("")
+    L.append("ไฟล์นี้เขียนใหม่ทุกครั้งที่รันเครื่องมือ (ไม่มีเวลาในไฟล์ เพื่อให้ผลเหมือนเดิมเมื่อภาพไม่เปลี่ยน)")
+    L.append("ภาพทั้งหมดแสดงเฉพาะเมื่อเปิดสวิตช์ UX (โหมดนักพัฒนา) — ลูกค้าตอนนี้ไม่เห็นและไม่โหลดภาพใดเลย")
+    L.append("")
+    L.append("## สรุป")
+    L.append("- รหัสทั้งหมดใน image-jobs.tsv: %d" % len(J))
+    L.append("- ได้รับไฟล์แล้ว: %d · ยังไม่ได้รับ: %d" % (len(present), len(missing)))
+    L.append("- ติดตั้งบนหน้าเว็บแล้ว (บีบอัด AVIF/WebP + PNG/JPEG สำรอง): %d" % len(wired))
+    L.append("- ไม่ผ่าน (ต้องทำใหม่): %d · ผ่านแต่มีข้อสังเกต: %d" % (len(fail), len(warn)))
+    L.append("- ผ่านแล้ว รอจุดวางบนหน้า (ยังไม่ติดตั้ง): %d" % len(ready))
+    L.append("")
+    L.append("## ไม่ผ่าน — ขอทำใหม่ (ยังไม่ติดตั้ง หน้าเว็บใช้ไอคอนเดิมแทน)")
+    if not fail:
+        L.append("- ไม่มี")
+    for c in fail:
+        L.append("- %s (%s): %s" % (c, GROUP.get(c[0], c[0]), "; ".join(res[c][1])))
+    L.append("")
+    L.append("## ยังไม่ได้รับไฟล์ (%d รหัส)" % len(missing))
+    by = {}
+    for c in missing:
+        by.setdefault(c[0], []).append(c)
+    if not missing:
+        L.append("- ครบแล้ว")
+    for k in sorted(by):
+        note = " — ใช้เมื่อเจ้าของอนุมัติชุดไพ่เท่านั้น (ตอนนี้ใช้ภาพไพ่เดิม)" if k == "T" else ""
+        L.append("- %s: %s%s" % (GROUP.get(k, k), " ".join(by[k]), note))
+    L.append("")
+    L.append("## ผ่านแต่มีข้อสังเกต (ติดตั้งได้ตามปกติ ถ้ามีจุดวาง)")
+    if not warn:
+        L.append("- ไม่มี")
+    for c in warn:
+        L.append("- %s: %s" % (c, "; ".join(res[c][1])))
+    L.append("")
+    L.append("## ติดตั้งแล้ว (%d)" % len(wired))
+    total = 0
+    for c in wired:
+        e = man["codes"][c]
+        total += e["bytes"]
+        L.append("- %s → %s · %s" % (c, plan_place(c), ", ".join(sorted({"%d" % f["size"] for f in e["files"]}, key=int)) + " px"))
+    L.append("- ขนาดไฟล์ที่บีบแล้วรวม (ทุกขนาด ทุกรูปแบบ): %d ไบต์ — หน้าเว็บโหลดเฉพาะขนาดที่ต้องใช้ แบบ lazy" % total)
+    L.append("")
+    L.append("## ผ่านแล้ว รอจุดวางบนหน้า")
+    if not ready:
+        L.append("- ไม่มี")
+    parked = {"D": "ภาพใบหน้า/มือ ต้องวาดชื่อจุด 3 ภาษา + เลขโซนทับภาพ (งานรอบถัดไป)",
+              "V": "อยู่ในโมดูลฝากใจ (สวิตช์ของตัวเอง, ไฟล์ของ S8) — ต้องให้ผู้ประสานงานอนุมัติจุดเกี่ยว",
+              "K": "หน้าจอตู้/ใบพิมพ์ — รอออกแบบหน้าตู้", "B02": "พื้นหลังใบพิมพ์/ตู้ — รอออกแบบใบพิมพ์",
+              "B03": "พื้นการ์ดแชร์ — การ์ดแชร์ต้องคงเดิมจนเจ้าของตกลง"}
+    for c in ready:
+        L.append("- %s: %s" % (c, parked.get(c, parked.get(c[0], "ยังไม่ได้บีบอัด — รัน --encode --wire"))))
+    L.append("")
+    L.append("## วิธีอัปเดตเมื่อได้ภาพเพิ่ม")
+    L.append("วางไฟล์ใน ux/images-in/<รหัส>.png แล้วรัน (ที่ repo):")
+    L.append("`python3 tools/ux-image-status.py --encode --wire` แล้ว commit art/ux/ + lensiq-ux-art.js")
+    L.append("")
+    return "\n".join(L) + "\n"
+
+
+if __name__ == "__main__":
+    main()
