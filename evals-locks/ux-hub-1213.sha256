@@ -12,3 +12,8 @@ fd7180e1bab1ae6b1b8a653e05cbdfe4bca5621a59c48befe667dcb693f195d2  relock1/ux-hub
 d7dca2bb0ef525a7ce6089c3673253998708a656ba56563c7738e158ecf62a8d  tests/unit/ux-hub-1213.test.js  # repo file (same commit as lock 2026-12-13T01:22:36Z; field: ~/LENSIQ-field/evals/ux-hub-1213/relock1/ux-hub-1213.test.js)
 fd7180e1bab1ae6b1b8a653e05cbdfe4bca5621a59c48befe667dcb693f195d2  tests/e2e/ux-hub-1213.e2e.mjs  # repo file (same commit as lock 2026-12-13T01:22:36Z; field: ~/LENSIQ-field/evals/ux-hub-1213/relock1/ux-hub-1213.e2e.mjs)
 # field only relock1/NOTE.txt (lock 2026-12-13T01:22:36Z: no repo file uses it)
+# locked 2026-12-13T05:31:12Z (tools/eval-guard.mjs lock, 2 files)
+a3c7c94d4911d78e203e56690c7bb68a722dc99a6b2f99405c911a41b47d1d63  relock2/ux-hub-1213.e2e.mjs
+8fa8de35c75eb75a28b10ff07b331c260248895cbf284fcf1c7020da087686cf  relock2/NOTE.txt
+a3c7c94d4911d78e203e56690c7bb68a722dc99a6b2f99405c911a41b47d1d63  tests/e2e/ux-hub-1213.e2e.mjs  # repo file (same commit as lock 2026-12-13T05:31:12Z; field: ~/LENSIQ-field/evals/ux-hub-1213/relock2/ux-hub-1213.e2e.mjs)
+# field only relock2/NOTE.txt (lock 2026-12-13T05:31:12Z: no repo file uses it)
