@@ -8,7 +8,10 @@ Each slot keeps its own section.
 Where the text lives: `TEXT` in `lensiq-ux-ritual.js` (the file is loaded only when `window.LQUX.on()` is true).
 Display only: the ritual never changes a reading (tests/unit/ux-ritual-1213.test.js, tests/e2e/ux-ritual-1213.e2e.mjs).
 
-Hook for another page (S4 daily card): after the page has rendered its result as today, call
+S4 daily card (lensiq-ux-today.js, hub top): wired through S4's hook `LQUX.todayReveal(result, cardEl)`, which this file
+sets when on; S4 awaits it before turning its card face up (S4 computes the card; the ritual plays steps I–IV in front of it).
+
+Hook for any other page: after the page has rendered its result as today, call
 `window.LQRitual && window.LQRitual.veil("daily", { focus: "#resultHeading", dock: "#resultBox" })`; no page tag is needed
 (lensiq-ux.js loads this file on every page when the switch is on; it may load after the page script, so guard with
 `window.LQRitual &&` or wait for it). `veil()` returns a Promise of

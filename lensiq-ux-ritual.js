@@ -17,7 +17,9 @@
    is false (or LQUX is missing) it does nothing: no DOM, no listener.
 
    Pages wired here (adapters below): tarot.html (tarot spread, daily card tab, เซียมซี tab) and lek7.html.
-   Hook for other pages (S4 daily card page; nothing to add to the page, lensiq-ux.js loads this file):
+   S4 daily card (lensiq-ux-today.js): wired through S4's own hook LQUX.todayReveal(result, cardEl) (set below), awaited by S4
+   before its card turns face up; S4 computes the card, the ritual only plays steps I–IV in front of it.
+   Hook for other pages (nothing to add to the page, lensiq-ux.js loads this file):
        // after the page has rendered its result as today:
        if (window.LQRitual) window.LQRitual.veil("daily", { focus: "#yourResultHeading", dock: "#yourResultBox" });
      veil(kind, opts) → Promise<"done"|"skip"|"off">. kind: "tarot" | "siamsee" | "lek7" | "daily".
@@ -362,6 +364,11 @@
       veil("lek7", { ready: function () { return vis($("#lcResult")); }, focus: "#lcResTitle" }).then(t.sync);
     });
   }
+
+  // S4's daily card (lensiq-ux-today.js, hub top) awaits LQUX.todayReveal(result, cardEl) before it turns its card face up; S4
+  // has already worked out the card (TR.dailyCard), so the ritual only plays steps I–IV in front of it (step V = the opened card
+  // with its own share). S4 sets todayReveal = null only when nobody set it, so the load order does not matter.
+  if (typeof root.LQUX.todayReveal !== "function") root.LQUX.todayReveal = function () { return veil("daily", {}); };
 
   function start() {
     attachTarot(); attachLek7();
