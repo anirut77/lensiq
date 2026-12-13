@@ -2,7 +2,7 @@
 
 Owner entry 113, UX round, spec section 4. **DRAFT: every string below (TH / EN / ZH) is a draft for the expert to review.**
 Source: `lensiq-ux-today.js` (TH = `TH`, EN / ZH = `DICT`). EN / ZH contain no Thai (tests/unit/ux-s4-today.test.js T1).
-Shown only when `LQUX.on()` (customer switch off; dev mode shows it). No prices anywhere: the locked slot says "เร็วๆ นี้".
+Shown only when `LQUX.on()` (customer switch off; dev mode shows it). No prices anywhere: the locked slot says "เร็วๆ นี้" (EN "Not available yet", ZH "暂未开放": owner decision 226 bans the labels "Coming soon" / "即将推出" in customer text).
 
 Not new text (reused, unchanged): the card name, meaning and advice come from tarot-kb.js / i18n/en-kb-tarot.js /
 i18n/zh-kb-tarot.js exactly as tarot.html#daily shows them; the occasion names (`uxt.ev.*`) repeat planner.html wording
@@ -32,8 +32,8 @@ an unlucky one. The spec words "วันดี/วันระวัง" are th
 | `uxt.cal.good` | วันดี | Good day | 好日子 |
 | `uxt.cal.open` | เปิดปฏิทินวันดี | Open the good-day calendar | 打开好日子日历 |
 | `uxt.lock.h` | ของดวงคุณ | For your own chart | 你的专属运势 |
-| `uxt.lock.soon` | เร็วๆ นี้ | Coming soon | 即将推出 |
-| `uxt.lock.aria` | ของดวงคุณ: ยังไม่เปิดให้ใช้ เร็วๆ นี้ | For your own chart: not available yet, coming soon | 你的专属运势：尚未开放，即将推出 |
+| `uxt.lock.soon` | เร็วๆ นี้ | Not available yet | 暂未开放 |
+| `uxt.lock.aria` | ของดวงคุณ: ยังไม่เปิดให้ใช้ เร็วๆ นี้ | For your own chart: not available yet | 你的专属运势：暂未开放 |
 | `uxt.loading` | กำลังเตรียมไพ่ของวันนี้… | Preparing today's card… | 正在准备今日之牌… |
 | `uxt.note` | ตามความเชื่อ โปรดใช้วิจารณญาณ | Based on traditional beliefs; please use your own judgement | 依据传统信仰，请自行判断 |
 
