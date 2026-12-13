@@ -1,0 +1,7 @@
+# locked 2026-12-13T03:11:08Z (tools/eval-guard.mjs lock, 3 files)
+c5d22c13663c258e7f7c77ff50f11bdaecbf1865c3b46e45ec89dd84777d700d  ux-s7-brand-1213.test.js
+a1c72e21b9403b8dfe634773060b774f9c08e6497cbb9b3c9fc163564997a97a  ux-s7-brand-1213.e2e.mjs
+566882e94e89b1c5fba0446246b3422b5adfa3e89a3a464814acb8b0d02e6bfe  NOTE.txt
+c5d22c13663c258e7f7c77ff50f11bdaecbf1865c3b46e45ec89dd84777d700d  tests/unit/ux-s7-brand-1213.test.js  # repo file (same commit as lock 2026-12-13T03:11:08Z; field: ~/LENSIQ-field/evals/ux-s7-brand-1213/ux-s7-brand-1213.test.js)
+a1c72e21b9403b8dfe634773060b774f9c08e6497cbb9b3c9fc163564997a97a  tests/e2e/ux-s7-brand-1213.e2e.mjs  # repo file (same commit as lock 2026-12-13T03:11:08Z; field: ~/LENSIQ-field/evals/ux-s7-brand-1213/ux-s7-brand-1213.e2e.mjs)
+# field only NOTE.txt (lock 2026-12-13T03:11:08Z: no repo file uses it)
