@@ -1,0 +1,7 @@
+# locked 2026-12-13T01:35:09Z (tools/eval-guard.mjs lock, 3 files)
+06062bfc5d3d394f011acd0691194b85651cdde7f181d7112b2539e98c1fb1cf  ux-ritual-1213.test.js
+dd30d94d534a1bd257c788498becf15bb4df88e6826b4b050d13e9ab127e70e0  ux-ritual-1213.e2e.mjs
+159d1fb8a9a69296b6872f787e923dbb071114bf483b1722c5dfe4f905ac30f5  NOTE.txt
+06062bfc5d3d394f011acd0691194b85651cdde7f181d7112b2539e98c1fb1cf  tests/unit/ux-ritual-1213.test.js  # repo file (same commit as lock 2026-12-13T01:35:09Z; field: ~/LENSIQ-field/evals/ux-ritual-1213/ux-ritual-1213.test.js)
+dd30d94d534a1bd257c788498becf15bb4df88e6826b4b050d13e9ab127e70e0  tests/e2e/ux-ritual-1213.e2e.mjs  # repo file (same commit as lock 2026-12-13T01:35:09Z; field: ~/LENSIQ-field/evals/ux-ritual-1213/ux-ritual-1213.e2e.mjs)
+# field only NOTE.txt (lock 2026-12-13T01:35:09Z: no repo file uses it)
