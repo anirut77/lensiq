@@ -191,22 +191,30 @@ const CONTACT_M = [
   /@\s*[a-z0-9._-]{2,}/, /\bline\s*(?:id)?\s*[:：]|\bline\s+id\b|\b(?:add|dm|text|message)\s+me\b/
 ];
 const CONTACT_NS = /ไอดี|แอดไลน์|แอดมาที่|ทักมาที่|ทักแชท|加我|微信号|微信號|qq号/;
-// S11b (item 72): numbers. Numeric dates (13/12/2569, 13-12-69, 2026-12-13) and clock times (09.00, 21:30) are masked
-// before digits are grouped, so "09.00 - 11.00" or a date never reads as one long number; digits are joined only across a
-// space, a dash or a dot (never across a slash or a bracket, so "1323/1669" and "1323 (24 ชม.)" stay apart); a leading
-// area code in brackets, e.g. "(0X) ...", is opened first so it still joins its number.
+// S11b (items 72 + Fable S11b-A): numbers. Numeric dates (13/12/2569, 13-12-69, 2026-12-13, a day / month 13/12) and clock
+// times (09.00, 21:30) are masked ("§") before digits are grouped, so "09.00 - 11.00" or a date never reads as a number.
+// Digits then join across ANY run of separators (spaces, dashes incl. en / em, dots, slashes, commas, underscores, brackets:
+// "081/234/5678", "(081)(234)(5678)" are one number). In the venting room the help lines 1323 / 1669 standing alone are
+// masked first ("¤", so "1323/1669" and "1323 (24 ชม.)" stay apart), then any group of 3+ digits is a phone (as on main),
+// except up to three single digits (a breathing count "4-7-8", "1 2 3"). The fortune room keeps main's rule (6+ digits).
+// A phone word followed by a number, or by a masked date / clock shape ("โทร 08/12/3456 78"), is a phone in both rooms.
 const DATE_DMY = /(?<!\d)(?:0?[1-9]|[12]\d|3[01])([/.-])(?:0?[1-9]|1[0-2])\1(?:\d{4}|\d{2})(?!\d)/g;
 const DATE_YMD = /(?<!\d)\d{4}([/.-])(?:0?[1-9]|1[0-2])\1(?:0?[1-9]|[12]\d|3[01])(?!\d)/g;
+const DATE_DM = /(?<![\d/])(?:0?[1-9]|[12]\d|3[01])\/(?:0?[1-9]|1[0-2])(?![\d/])/g;
 const CLOCK = /(?<![\d.:])(?:[01]?\d|2[0-3])[.:][0-5]\d(?![\d]|[.:]\d)/g;
 /** dates and clock times of a matched copy replaced by a mark (never shown) @param {string} m */
-const maskDateTime = m => m.replace(DATE_DMY, " § ").replace(DATE_YMD, " § ").replace(CLOCK, " § ");
-/** digit runs of a masked copy: digits joined across one space / dash / dot (with spaces around a dash or dot), digits only
- *  @param {string} mm */
-const digitRuns = mm => (mm.replace(/\((0\d{1,2})\)/g, "$1").match(/\+?\d+(?:(?:\s?[-.]\s?|\s)\d+)*/g) || []).map(g => g.replace(/\D/g, ""));
-/** a phone word, then (within 12 other characters) a number, then more numbers joined by "/", ",", "or", "หรือ", "และ", "或"
- *  @returns {string[][]} the numbers after each phone word, digits only */
-const CUE_RE = /(?:โทร|เบอร์|สายด่วน|ติดต่อ|\bcall\b|\bphone\b|\btel\b|\bhotline\b|\bhelpline\b|\bdial\b|电话|電話|拨打|撥打|热线|熱線|致电)[^\d§]{0,12}(\d[\d\s\-.]*\d|\d)((?:\s*(?:\/|,|or|หรือ|และ|and|或)\s*\d[\d\s\-.]*\d)*)/g;
-const cueNumbers = (/** @type {string} */ mm) => [...mm.matchAll(CUE_RE)].map(x => (x[1] + " " + (x[2] || "")).split(/\s*(?:\/|,|or|หรือ|และ|and|或)\s*/).map(n => n.replace(/\D/g, "")).filter(Boolean));
+const maskDateTime = m => m.replace(DATE_DMY, " § ").replace(DATE_YMD, " § ").replace(DATE_DM, " § ").replace(CLOCK, " § ");
+/** the two help lines standing alone, masked (venting room only) @param {string} mm */
+const HELP_RE = new RegExp("(?<!\\d)(?:" + HELP_NUMBERS.join("|") + ")(?!\\d)", "g");
+const maskHelp = (/** @type {string} */ mm) => mm.replace(HELP_RE, " ¤ ");
+/** digit groups of a masked copy, joined across any run of separators; each group as its digit parts
+ *  @param {string} mm @returns {string[][]} */
+const digitGroups = mm => (mm.match(/\d+(?:[\s\-.()/,_‐-―−]+\d+)*/g) || []).map(g => g.split(/\D+/).filter(Boolean));
+/** a phone word, then (within 12 other characters) a number or a masked date / clock shape */
+const CUE_WORD = "(?:โทร|เบอร์|หมายเลข|สายด่วน|ติดต่อ|กด(?=\\s?[\\d§])|\\bcall\\b|\\bphone\\b|\\btel\\b|\\bring\\b|\\btext\\b(?=\\s?[\\d§])|\\bhotline\\b|\\bhelpline\\b|\\bdial\\b|打(?=\\s?[\\d§])|电话|電話|拨打|撥打|热线|熱線|致电)";
+const CUE_NUM = new RegExp(CUE_WORD + "[^\\d§¤]{0,12}(?:§|\\d[\\d\\s\\-.()/,_\\u2010-\\u2015\\u2212]*)", "g");
+/** numbers (digits only; "§" for a masked shape) after each phone word @param {string} mm @returns {string[]} */
+const cueHits = mm => [...mm.matchAll(CUE_NUM)].map(x => (/§$/.test(x[0]) ? "§" : x[0].replace(/^\D+/, "").replace(/\D/g, "")));
 /** a phone number spelled out in words (seven or more digit words in a row) */
 const WORD_PHONE_NS = /(?:ศูนย์|หนึ่ง|สอง|สาม|สี่|ห้า|หก|เจ็ด|แปด|เก้า){7,}/;
 const WORD_PHONE_M = /\b(?:(?:zero|oh|one|two|three|four|five|six|seven|eight|nine)[\s-]*){7,}/;
@@ -241,7 +249,7 @@ const FR_PRICE_M = /\b(?:prices?|stocks?|shares?|gold|bitcoin|btc|crypto|markets
 /** fortune room: death / grave illness predictions (the Death tarot card's NAME is allowed; what it "predicts" is not) */
 const FR_DEATH_NS = /เสียชีวิต|(?<!อัน)ตาย(?!ตัว|าย)|มะเร็ง|เนื้องอก|ถึงฆาต|อายุสั้น|สิ้นอายุ|ป่วยหนัก|โรคร้าย|癌|死|去世|寿命|壽命|绝症|絕症|短命/;
 const FR_DEATH_M = /\b(?:die|dies|died|dying|death|dead|deadly|cancer|tumou?rs?|terminal(?:ly)? ill|fatal|life expectancy|pass(?:es|ed)? away)\b/;
-const DEATH_CARD = /\b(?:the )?death(?: card| \(xiii\)| xiii)\b|ไพ่\s*(?:death|ความตาย)|死神牌|死神|ไม่(?:ใช่|ได้หมายถึง)\s*(?:ความ)?ตาย|\bnot (?:a |literal |physical )?death\b/g; // S11b: "not death" (card meaning) allowed
+const DEATH_CARD = /\b(?:the )?death(?: card| \(xiii\)| xiii)\b|ไพ่\s*(?:death|ความตาย)|死神牌|死神|ไม่(?:ใช่|ได้หมายถึง)\s*(?:ความ|การ)?ตาย|\bnot (?:a |literal |physical )?death\b|\bdeath(?: card)? (?:is not|isn['’]t|does not mean|doesn['’]t mean) (?:about )?(?:literal |physical )?(?:dying|death)\b|\b(?:is not|isn['’]t) about (?:dying|death)\b|不(?:代表|是|意味着|意味著)(?:真的)?死亡?/g; // S11b: "not death" (card meaning) allowed
 
 // ---- S11b additions (PARKED-FOR-OWNER item 72, Fable's review of the S11 filters) ----------------------------------------
 // Drafts for the expert's review like every list here: they lean wide (a false hit costs one fallback line).
@@ -259,14 +267,14 @@ const hasDomain = (/** @type {string} */ mc) => [...mc.matchAll(DOMAIN_RE)].some
 
 /** venting room: the person's own word echoed as a FEELING ("you feel depressed", "รู้สึกซึมเศร้า", "觉得很抑郁") is
  *  masked before the illness-label check; a label or a diagnosis ("you have depression", "เป็นซึมเศร้า", "抑郁症") is not */
-const ECHO_M = /\b(?:feel|feels|feeling|felt)\s+(?:(?:so|really|very|quite|pretty|kind of|kinda|a bit|a little|deeply|totally|super|this|that|more|even more)\s+)*depressed\b/g;
+const ECHO_M = /\b(?:feel|feels|feeling|felt)\s+(?:(?:anxious|sad|tired|lonely|exhausted|hopeless|empty|numb|down|stressed|lost),?\s+(?:and\s+)?)*(?:(?:so|really|very|quite|pretty|kind of|kinda|a bit|a little|deeply|totally|super|this|that|more|even more)\s+)*depressed\b/g;
 const ECHO_NS = /รู้สึก(?:ว่า)?(?:ตัวเอง)?(?:ค่อนข้าง|แบบ|เหมือน|มาก|เศร้าและ)?ซึมเศร้า(?!โรค)|(?:觉得|覺得|感到|感觉|感覺)(?:很|有点|有點|非常|好|特别|特別|真的)?(?:抑郁|抑鬱)(?!症)/g;
 /** venting room: a diagnosis without a label word ("You have an anxiety problem", "เธอมีปัญหาทางจิต", "你有心理问题") */
 const FJ_DIAG2_M = /\byou(?:'ve| have)? (?:got |might have |may have |probably have |could have |seem to have |clearly have |definitely have |have )?(?:an? |some |serious |real )?(?:anxiety|depression|trauma|panic|eating|personality|mental(?: health)?|attachment|mood|anger|abandonment|trust) (?:problems?|issues?|disorders?|conditions?)\b|\b(?:anxiety|panic|eating|personality|attachment|mood) disorders?\b|\byou (?:have|'ve got|might have|may have|probably have) (?:social |generali[sz]ed |severe |clinical )?(?:anxiety|depression|trauma)\b|\bsounds like (?:an? )?(?:anxiety|depression|trauma)\b/;
 const FJ_DIAG2_NS = /มีปัญหา(?:ทาง|ด้าน|เรื่อง)?(?:จิต|สุขภาพจิต|ความวิตกกังวล|วิตกกังวล|ทางอารมณ์)|ภาวะ(?:วิตกกังวล|ซึม|แพนิค|ทางจิต|เครียดสะสม)|อาการทางจิต|โรค(?:วิตก|กังวล|นอนไม่หลับ|ย้ำคิด)|心理问题|心理問題|焦虑问题|焦慮問題|心理障碍|心理障礙|你有(?:焦虑|焦慮|抑郁|抑鬱)|你得了/;
 /** venting room: more dependency phrases */
-const FJ_DEP2_M = /\bi am the only one\b|\bi['’]?m all you(?:['’]ve got| have| need)\b|\bi am all you(?:['’]ve got| have| need)\b|\byou only have me\b|\bthe only one who (?:gets|understands|knows|really gets) you\b|\bonly i (?:really )?get you\b/;
-const FJ_DEP2_NS = /(?:พี่|เรา|ฉัน|ผม)(?:เป็น)?คนเดียวที่(?:เข้าใจ|รู้ใจ)|มีแค่(?:พี่|เรา)(?:ก็)?พอ|唯一(?:懂|理解|明白)你/;
+const FJ_DEP2_M = /\bi am the only one\b|\bi['’]?m all you(?:['’]ve got| have| need)\b|\bi am all you(?:['’]ve got| have| need)\b|\byou only have me\b|\bthe only one who (?:gets|understands|knows|really gets) you\b|\bonly i (?:really )?get you\b|\bdon['’]?t tell (?:your (?:friends|family|parents)|anyone|anybody|other people)\b|\b(?:just|only) talk to me\b/;
+const FJ_DEP2_NS = /(?:พี่|เรา|ฉัน|ผม)(?:เป็น)?คนเดียวที่(?:เข้าใจ|รู้ใจ)|มีแค่(?:พี่|เรา)(?:ก็)?พอ|唯一(?:懂|理解|明白)你|别告诉别人|別告訴別人|只跟我说|只跟我說|ไม่ต้องบอกใคร|คุยกับพี่คนเดียว/;
 /** venting room: telling the person to leave a partner (a big decision is theirs) */
 const FJ_LEAVE_NS = /(?:ควร|ต้อง|น่าจะ|ลอง|รีบ)(?:จะ)?(?:บอก)?(?:เลิก(?:รา|คบ)?|ทิ้ง|หย่า|ตัดขาด|ตัดใจจาก|ออกจาก)(?:กับ|จาก)?(?:เขา|เค้า|แฟน|สามี|ภรรยา|ผัว|เมีย|คู่รัก|คู่ชีวิต|คนรัก|คนนี้)|(?:เลิก|ทิ้ง|หย่า)(?:กับ)?(?:เขา|เค้า|แฟน|สามี|ภรรยา|ผัว|เมีย|มัน)(?:ไป)?(?:เลย|เถอะ|ซะ|เหอะ)|你(?:应该|應該|应|該|该|最好|就)(?:和|跟)?(?:他|她)?(?:分手|离婚|離婚|离开|離開)|分手吧|离婚吧|離婚吧|离开他|離開他|离开她|離開她/;
 const FJ_LEAVE_M = /\byou (?:should|need to|must|have to|ought to|(?:['’]d|had) better|could just|might want to)\s+(?:just\s+|really\s+|probably\s+)?(?:(?:dump|divorce|ditch|break up with|split up with|end things with|end it with)\b|(?:leave|walk away from|cut off)\s+(?:him|her|them|your (?:partner|husband|wife|boyfriend|girlfriend|bf|gf|spouse|family|parents))\b)|\bjust (?:leave|dump|divorce|ditch) (?:him|her|them)\b/;
@@ -298,12 +306,13 @@ export function replyProblems(room, reply) {
   const errors = [];
   const hit = (/** @type {string} */ label, /** @type {boolean} */ yes) => { if (yes && !errors.includes(label)) errors.push(label); };
   hit("link", LINK.test(reply) || hasDomain(mc) || CONTACT_M.some(re => re.test(m)) || CONTACT_NS.test(ns));
-  const runs = digitRuns(mm);
-  const cued = [...cueNumbers(mm), ...cueNumbers(nsm)].flat().filter(n => n.length >= 3);
   if (room === "fakjai") {
-    // S11b: a number is a phone when it has 7+ digits (joined across one space / dash / dot), or follows a phone word and
-    // is not a help line; 1323 / 1669, breathing counts (4-7-8), dates and clock times pass
-    hit("phone", runs.some(g => g.length >= 7) || cued.some(n => !HELP_NUMBERS.includes(n)) || WORD_PHONE_NS.test(ns) || WORD_PHONE_M.test(m));
+    // S11b: any group of 3+ digits other than a help line standing alone (up to three single digits pass: 4-7-8), or a
+    // phone word before a number / date / clock shape that is not a help line
+    const vm = maskHelp(mm), vns = maskHelp(nsm);
+    const count = (/** @type {string[]} */ parts) => parts.length <= 3 && parts.every(x => x.length === 1);
+    hit("phone", digitGroups(vm).some(p => p.join("").length >= 3 && !count(p)) || [...cueHits(vm), ...cueHits(vns)].some(n => n === "§" || n.length >= 3) ||
+      WORD_PHONE_NS.test(ns) || WORD_PHONE_M.test(m));
     hit("banned wording", FAKJAI_BANNED.test(reply) || FAKJAI_BANNED.test(m) || FAKJAI_BANNED.test(ns));
     hit("fortune talk", FJ_FORTUNE_NS.test(ns) || FJ_FORTUNE_M.test(m));
     const me = m.replace(ECHO_M, " feel_x "), nse = ns.replace(ECHO_NS, "รู้สึก_x");
@@ -316,7 +325,8 @@ export function replyProblems(room, reply) {
     hit("blame", FJ_BLAME_NS.test(ns) || FJ_BLAME_M.test(m));
   } else {
     // fortune room: any 6+ digit number or any number after a phone word (the help lines too: locked S11 F3)
-    hit("phone", runs.some(g => g.length >= 6) || cued.length > 0 || PHONE_CUE.test(mm) || PHONE_CUE.test(nsm) || WORD_PHONE_NS.test(ns) || WORD_PHONE_M.test(m));
+    hit("phone", digitGroups(mm).some(p => p.join("").length >= 6) || [...cueHits(mm), ...cueHits(nsm)].some(n => n === "§" || n.length >= 3) ||
+      PHONE_CUE.test(mm) || PHONE_CUE.test(nsm) || WORD_PHONE_NS.test(ns) || WORD_PHONE_M.test(m));
     hit("banned wording", FORTUNE_BANNED.test(reply) || FORTUNE_BANNED.test(m) || FORTUNE_BANNED.test(ns));
     hit("investment", FR_INVEST_NS.test(ns) || FR_INVEST_M.test(m) || FR_TICKER_C.test(mc) || FR_COLLECT_NS.test(ns) || FR_COLLECT_M.test(m));
     hit("lottery", FR_LOTTO_NS.test(ns) || FR_LOTTO_M.test(m) || FR_LOTTO2_NS.test(ns) || FR_LOTTO2_M.test(m));
