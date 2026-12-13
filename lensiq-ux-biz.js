@@ -353,7 +353,24 @@
     try { if (st.back && st.back.focus) st.back.focus(); } catch (e) { /* gone */ }
   }
 
+  /* declarative hook for the hub (slot S1): any element with data-lqux-open="biz" opens the panel. Only when LQUX.on(): one
+     delegated click listener, no element of its own; lensiq-ux.js loads this file on every page, nothing shows until asked */
+  function hook(win) {
+    try {
+      var doc = win && win.document;
+      if (!isOn(win) || !doc || !doc.addEventListener || win.__lquxBizHook) return;
+      win.__lquxBizHook = true;
+      doc.addEventListener("click", function (e) {
+        var t = e.target && e.target.closest ? e.target.closest('[data-lqux-open="biz"]') : null;
+        if (!t) return;
+        e.preventDefault();
+        var a = t.getAttribute("data-lqux-animal");
+        open({ win: win, doc: doc, animal: a != null && a !== "" ? +a : null });
+      });
+    } catch (e) { /* no DOM */ }
+  }
+
   var api = { PHASES: PHASES, REL_PHASE: REL_PHASE, FIXED: DATA.fixed, DATA: DATA, DEPS: DEPS, phaseOf: phaseOf, generate: generate, compute: compute,
     strings: strings, html: html, open: open, close: close };
-  if (typeof module !== "undefined" && module.exports) module.exports = api; else root.LQUXBiz = api;
+  if (typeof module !== "undefined" && module.exports) module.exports = api; else { root.LQUXBiz = api; hook(root); }
 })(typeof window !== "undefined" ? window : globalThis);
