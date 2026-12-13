@@ -26,6 +26,9 @@
 //      bytes (sha256 as on main 029139dc); running the module with the switch on leaves window.TAROT_KB deep-equal
 //   K10 display only and print: lazy, alt kept (the page's own <img> is reused), no request API, no storage, no random, no text
 //      (no Thai, no CJK); its CSS never hides the deck in print (print shows the new art)
+// RE-LOCK relock1 (2026-12-13, before the code commit): K9 read window.TAROT_KB from the vm context object instead of the fake
+// window (tarot-kb.js sets root.TAROT_KB with root = window when a window exists), so it could never load the deck. Same
+// assertions, now on the object tarot-kb.js really writes: not looser.
 "use strict";
 const test = require("node:test");
 const assert = require("node:assert/strict");
@@ -250,8 +253,8 @@ test("K9 readings byte-identical: tarot / share / brand / switch files unchanged
   for (const [f, h] of Object.entries(PIN)) assert.equal(sha(f), h, f + " bytes as on main 029139dc");
   const plain = v => JSON.stringify(v, (k, x) => (typeof x === "function" ? "fn:" + x.length : x));
   const rec = { make: 0, add: 0, listen: 0, cls: 0 };
-  const off = load({ on: false, kb: true }).ctx, onr = load({ on: true, kb: true, doc: fakeDoc(rec), pathname: "/tarot.html" }).ctx;
-  const before = plain(load({ kb: true }).ctx.TAROT_KB);
+  const off = load({ on: false, kb: true }).win, onr = load({ on: true, kb: true, doc: fakeDoc(rec), pathname: "/tarot.html" }).win;
+  const before = plain(load({ kb: true }).win.TAROT_KB);
   assert.ok(before.length > 10000, "TAROT_KB loaded");
   assert.equal(plain(off.TAROT_KB), before, "off");
   assert.equal(plain(onr.TAROT_KB), before, "on: card names, meanings, order and image paths unchanged");
