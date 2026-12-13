@@ -1,0 +1,5 @@
+# locked 2026-12-13T01:02:00Z (tools/eval-guard.mjs lock, 2 files)
+37d77bd72c33d55e7c95f24e2853e5e10c6eed036ff15bac9b91bcc52f872dda  ux-switch-1213.test.js
+38714baeb8059d85999df86ff06da6434b45be7a5f22609cf35828da119e4074  NOTE.txt
+37d77bd72c33d55e7c95f24e2853e5e10c6eed036ff15bac9b91bcc52f872dda  tests/unit/ux-switch-1213.test.js  # repo file (same commit as lock 2026-12-13T01:02:00Z; field: ~/LENSIQ-field/evals/ux-switch-1213/ux-switch-1213.test.js)
+# field only NOTE.txt (lock 2026-12-13T01:02:00Z: no repo file uses it)
