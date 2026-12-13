@@ -1800,6 +1800,396 @@
    "transparent": true,
    "use": "western sign"
   },
+  "R08": {
+   "approved": true,
+   "bytes": 44893,
+   "class": "R",
+   "files": [
+    {
+     "bytes": 2408,
+     "fmt": "avif",
+     "path": "art/ux/fakduang-sign-r08-64.avif",
+     "px": [
+      64,
+      64
+     ],
+     "size": 64
+    },
+    {
+     "bytes": 2732,
+     "fmt": "webp",
+     "path": "art/ux/fakduang-sign-r08-64.webp",
+     "px": [
+      64,
+      64
+     ],
+     "size": 64
+    },
+    {
+     "bytes": 2904,
+     "fmt": "png",
+     "path": "art/ux/fakduang-sign-r08-64.png",
+     "px": [
+      64,
+      64
+     ],
+     "size": 64
+    },
+    {
+     "bytes": 9492,
+     "fmt": "avif",
+     "path": "art/ux/fakduang-sign-r08-192.avif",
+     "px": [
+      192,
+      192
+     ],
+     "size": 192
+    },
+    {
+     "bytes": 12776,
+     "fmt": "webp",
+     "path": "art/ux/fakduang-sign-r08-192.webp",
+     "px": [
+      192,
+      192
+     ],
+     "size": 192
+    },
+    {
+     "bytes": 14581,
+     "fmt": "png",
+     "path": "art/ux/fakduang-sign-r08-192.png",
+     "px": [
+      192,
+      192
+     ],
+     "size": 192
+    }
+   ],
+   "name": "fakduang-sign-r08",
+   "src": {
+    "bytes": 1238226,
+    "px": [
+     1024,
+     1024
+    ],
+    "sha256": "dd3aec9a16c78010d4ff0d0caf0b0ac49541d77d1a101ff14613c2f4dd47a09e"
+   },
+   "transparent": true,
+   "use": "western sign"
+  },
+  "R09": {
+   "approved": true,
+   "bytes": 43617,
+   "class": "R",
+   "files": [
+    {
+     "bytes": 2329,
+     "fmt": "avif",
+     "path": "art/ux/fakduang-sign-r09-64.avif",
+     "px": [
+      64,
+      64
+     ],
+     "size": 64
+    },
+    {
+     "bytes": 2572,
+     "fmt": "webp",
+     "path": "art/ux/fakduang-sign-r09-64.webp",
+     "px": [
+      64,
+      64
+     ],
+     "size": 64
+    },
+    {
+     "bytes": 2839,
+     "fmt": "png",
+     "path": "art/ux/fakduang-sign-r09-64.png",
+     "px": [
+      64,
+      64
+     ],
+     "size": 64
+    },
+    {
+     "bytes": 9089,
+     "fmt": "avif",
+     "path": "art/ux/fakduang-sign-r09-192.avif",
+     "px": [
+      192,
+      192
+     ],
+     "size": 192
+    },
+    {
+     "bytes": 12244,
+     "fmt": "webp",
+     "path": "art/ux/fakduang-sign-r09-192.webp",
+     "px": [
+      192,
+      192
+     ],
+     "size": 192
+    },
+    {
+     "bytes": 14544,
+     "fmt": "png",
+     "path": "art/ux/fakduang-sign-r09-192.png",
+     "px": [
+      192,
+      192
+     ],
+     "size": 192
+    }
+   ],
+   "name": "fakduang-sign-r09",
+   "src": {
+    "bytes": 1250382,
+    "px": [
+     1024,
+     1024
+    ],
+    "sha256": "aca8f20ed24eed58d2f706995dd73aff453f98410f053d0246e0e27119c05625"
+   },
+   "transparent": true,
+   "use": "western sign"
+  },
+  "R10": {
+   "approved": true,
+   "bytes": 42544,
+   "class": "R",
+   "files": [
+    {
+     "bytes": 2353,
+     "fmt": "avif",
+     "path": "art/ux/fakduang-sign-r10-64.avif",
+     "px": [
+      64,
+      64
+     ],
+     "size": 64
+    },
+    {
+     "bytes": 2552,
+     "fmt": "webp",
+     "path": "art/ux/fakduang-sign-r10-64.webp",
+     "px": [
+      64,
+      64
+     ],
+     "size": 64
+    },
+    {
+     "bytes": 2850,
+     "fmt": "png",
+     "path": "art/ux/fakduang-sign-r10-64.png",
+     "px": [
+      64,
+      64
+     ],
+     "size": 64
+    },
+    {
+     "bytes": 8850,
+     "fmt": "avif",
+     "path": "art/ux/fakduang-sign-r10-192.avif",
+     "px": [
+      192,
+      192
+     ],
+     "size": 192
+    },
+    {
+     "bytes": 11726,
+     "fmt": "webp",
+     "path": "art/ux/fakduang-sign-r10-192.webp",
+     "px": [
+      192,
+      192
+     ],
+     "size": 192
+    },
+    {
+     "bytes": 14213,
+     "fmt": "png",
+     "path": "art/ux/fakduang-sign-r10-192.png",
+     "px": [
+      192,
+      192
+     ],
+     "size": 192
+    }
+   ],
+   "name": "fakduang-sign-r10",
+   "src": {
+    "bytes": 1273557,
+    "px": [
+     1024,
+     1024
+    ],
+    "sha256": "c2eb98c9d9a6e9ea3b35be0dd5da56603b17ff18d61defb9ebf8671425552db8"
+   },
+   "transparent": true,
+   "use": "western sign"
+  },
+  "R11": {
+   "approved": true,
+   "bytes": 43723,
+   "class": "R",
+   "files": [
+    {
+     "bytes": 2424,
+     "fmt": "avif",
+     "path": "art/ux/fakduang-sign-r11-64.avif",
+     "px": [
+      64,
+      64
+     ],
+     "size": 64
+    },
+    {
+     "bytes": 2728,
+     "fmt": "webp",
+     "path": "art/ux/fakduang-sign-r11-64.webp",
+     "px": [
+      64,
+      64
+     ],
+     "size": 64
+    },
+    {
+     "bytes": 2811,
+     "fmt": "png",
+     "path": "art/ux/fakduang-sign-r11-64.png",
+     "px": [
+      64,
+      64
+     ],
+     "size": 64
+    },
+    {
+     "bytes": 9166,
+     "fmt": "avif",
+     "path": "art/ux/fakduang-sign-r11-192.avif",
+     "px": [
+      192,
+      192
+     ],
+     "size": 192
+    },
+    {
+     "bytes": 12422,
+     "fmt": "webp",
+     "path": "art/ux/fakduang-sign-r11-192.webp",
+     "px": [
+      192,
+      192
+     ],
+     "size": 192
+    },
+    {
+     "bytes": 14172,
+     "fmt": "png",
+     "path": "art/ux/fakduang-sign-r11-192.png",
+     "px": [
+      192,
+      192
+     ],
+     "size": 192
+    }
+   ],
+   "name": "fakduang-sign-r11",
+   "src": {
+    "bytes": 1219495,
+    "px": [
+     1024,
+     1024
+    ],
+    "sha256": "036d18ded0114c7345b90aadc58b346ccdb805a288360a94f9c0790b6a7a0437"
+   },
+   "transparent": true,
+   "use": "western sign"
+  },
+  "R12": {
+   "approved": true,
+   "bytes": 40626,
+   "class": "R",
+   "files": [
+    {
+     "bytes": 2270,
+     "fmt": "avif",
+     "path": "art/ux/fakduang-sign-r12-64.avif",
+     "px": [
+      64,
+      64
+     ],
+     "size": 64
+    },
+    {
+     "bytes": 2542,
+     "fmt": "webp",
+     "path": "art/ux/fakduang-sign-r12-64.webp",
+     "px": [
+      64,
+      64
+     ],
+     "size": 64
+    },
+    {
+     "bytes": 2713,
+     "fmt": "png",
+     "path": "art/ux/fakduang-sign-r12-64.png",
+     "px": [
+      64,
+      64
+     ],
+     "size": 64
+    },
+    {
+     "bytes": 8471,
+     "fmt": "avif",
+     "path": "art/ux/fakduang-sign-r12-192.avif",
+     "px": [
+      192,
+      192
+     ],
+     "size": 192
+    },
+    {
+     "bytes": 11008,
+     "fmt": "webp",
+     "path": "art/ux/fakduang-sign-r12-192.webp",
+     "px": [
+      192,
+      192
+     ],
+     "size": 192
+    },
+    {
+     "bytes": 13622,
+     "fmt": "png",
+     "path": "art/ux/fakduang-sign-r12-192.png",
+     "px": [
+      192,
+      192
+     ],
+     "size": 192
+    }
+   ],
+   "name": "fakduang-sign-r12",
+   "src": {
+    "bytes": 1278743,
+    "px": [
+     1024,
+     1024
+    ],
+    "sha256": "deedee732b0b1b8b44f1aaf82d4fc152407aa5e88563d0e73e4874a5482c691b"
+   },
+   "transparent": true,
+   "use": "western sign"
+  },
   "S01": {
    "approved": true,
    "bytes": 100460,
@@ -4504,34 +4894,6 @@
  "dir": "art/ux/",
  "empty": [],
  "format": 1,
- "missing": [
-  "R08",
-  "R09",
-  "R10",
-  "R11",
-  "R12",
-  "T00",
-  "T01",
-  "T02",
-  "T03",
-  "T04",
-  "T05",
-  "T06",
-  "T07",
-  "T08",
-  "T09",
-  "T10",
-  "T11",
-  "T12",
-  "T13",
-  "T14",
-  "T15",
-  "T16",
-  "T17",
-  "T18",
-  "T19",
-  "T20",
-  "T21"
- ],
- "total_bytes": 4434552
+ "missing": [],
+ "total_bytes": 4649955
 }

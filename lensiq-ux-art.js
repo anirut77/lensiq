@@ -49,6 +49,11 @@
     R05: ["fakduang-sign-r05", [64, 192], "png"],
     R06: ["fakduang-sign-r06", [64, 192], "png"],
     R07: ["fakduang-sign-r07", [64, 192], "png"],
+    R08: ["fakduang-sign-r08", [64, 192], "png"],
+    R09: ["fakduang-sign-r09", [64, 192], "png"],
+    R10: ["fakduang-sign-r10", [64, 192], "png"],
+    R11: ["fakduang-sign-r11", [64, 192], "png"],
+    R12: ["fakduang-sign-r12", [64, 192], "png"],
     S01: ["fakduang-sci-s01", [64, 192, 512], "png"],
     S02: ["fakduang-sci-s02", [64, 192, 512], "png"],
     S03: ["fakduang-sci-s03", [64, 192, 512], "png"],
@@ -199,7 +204,7 @@
     if (doc.getElementById("lqaCss") || !doc.head) return;
     var back = bg("B04", "back"), sky = bg("B01", "bg");
     var t = ".lqa-pic{display:inline-block;flex:none;line-height:0}.lqa-pic img{display:block;width:100%;height:100%;object-fit:contain}" +
-      ".lqa-tile{width:44px;height:44px;margin:-6px 10px -6px -4px}.lqa-sci{width:48px;height:48px}.lqa-sheet{float:right;width:40px;height:40px;margin:0 0 0 8px}" +
+      ".lqa-tile{width:44px;height:44px;margin:-6px 10px -6px -4px}.lqa-sci{width:48px;height:48px}#lqUxSheet a.lqa-has{position:relative;padding-right:64px}.lqa-sheet{position:absolute;right:12px;top:50%;width:40px;height:40px;margin-top:-20px}" +
       ".lqa-zodiac{width:32px;height:32px;margin:0 auto}" +
       "@media screen{html:not([data-lq-crisis]):not([data-lq-calm]) .lqa-has>.lqux-ic,html:not([data-lq-crisis]):not([data-lq-calm]) .lqa-has>.ft-ic," +
       "html:not([data-lq-crisis]):not([data-lq-calm]) .lqa-has>.pd-ic,html:not([data-lq-crisis]):not([data-lq-calm]) .lqa-has>.ft-ill," +
