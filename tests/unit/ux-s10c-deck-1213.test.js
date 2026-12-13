@@ -1,0 +1,276 @@
+// tests/unit/ux-s10c-deck-1213.test.js — UX round slot S10c (owner entry 123, 2026-12-13 16:30 "tarot art swap APPROVED"):
+// our own หมอฮู้ / Master Hoo tarot deck (ux/images-in/T00-T21, card back B04) on tarot.html, the daily card, the share card and
+// print, behind the SAME OFF UX switch (window.LQUX.on(); dev mode only). Written and locked BEFORE the code
+// (~/LENSIQ-field/evals/ux-s10c-deck-1213/). Unit tests only (no new e2e file: Chrome shards are near their 50-min ceiling); the
+// existing e2e ux-ritual-1213 / ux-s3-result (readings identical with the switch on and off) are re-run, not edited.
+//   K1 lensiq-ux-deck.js loads in Node without a document and exposes window.LQDeck: codeOf, has, decide, numeral, sources,
+//      layout, on; lensiq-ux-art.js (slot S10) exposes the deck table LQArt.DECK + LQArt.face() / LQArt.faceSet() while its
+//      icon table WIRED still holds no tarot face (S10 lock I2 / I3 unchanged: LQArt.src("T05", …) stays "")
+//   K2 LQArt.DECK is in step with art/ux/manifest.json: only codes T00-T21, approved (owner entry 123), size steps 240 / 480,
+//      JPEG fallback, widths as the files; every manifest T code is in DECK; every file exists
+//   K3 card faces stay small: T files at 240 <= 20 000 bytes, at 480 <= 60 000; no T file above 480 px; the bytes tarot.html can
+//      ask for when on (card back B04 at 540 + ten small faces + two large faces, AVIF) <= 220 000
+//   K4 mapping: vendor/tarot/m00.jpg … m21.jpg -> T00 … T21 (same order as tarot-kb.js majors); a minor card, an unknown path or a
+//      code without our art -> keep the current art; numeral(): "0", "I" … "XXI" (the card's own roman numeral of tarot-kb.js)
+//   K5 lazy: decide(src, inCard, flipped) -> "keep" (no art of ours: today's file), "wait" (our face, card face down: no request at
+//      all), "show" (our face, card shown: swap now); sources() picks AVIF / WebP srcsets of the DECK files and a JPEG fallback
+//   K6 share card (fortune-share-card.js 1080 x 1350, unchanged): layout(n, x, y, w, h) puts n cards (3:5) inside the art box
+//      without overlap, centred, for n = 1 … 10; the module lends art ONLY through window.LQShareArt (no canvas toBlob, no
+//      HTMLCanvasElement, no LQShare.model: S7's one-shot wrapper in lensiq-ux-brand.js stays the only one)
+//   K7 OFF = zero requests: no page names lensiq-ux-deck.js; lensiq-ux.js MODULES lists "lensiq-ux-deck.js?v=1" once, after
+//      lensiq-ux-art.js; the deck module never names art/ux/ (paths come from LQArt)
+//   K8 inert when off (LQUX.on() false or missing): no element, no listener, no observer, no class, no LQShareArt call; on the hub
+//      (fortune.html) without the S10 preview flag ?art=1 the same (S7 X2 allows only art/brand/ files on the dev hub)
+//   K9 readings byte-identical: tarot-kb.js / tarot.js / tarot.html / tarot.css / the tarot i18n files / fortune-share.js /
+//      fortune-share-card.js / lensiq-ux-brand.js / lensiq-ux-today.js / lensiq-config.js / nav.js / tools/build-site.mjs keep their
+//      bytes (sha256 as on main 029139dc); running the module with the switch on leaves window.TAROT_KB deep-equal
+//   K10 display only and print: lazy, alt kept (the page's own <img> is reused), no request API, no storage, no random, no text
+//      (no Thai, no CJK); its CSS never hides the deck in print (print shows the new art)
+"use strict";
+const test = require("node:test");
+const assert = require("node:assert/strict");
+const fs = require("node:fs");
+const path = require("node:path");
+const vm = require("node:vm");
+const crypto = require("node:crypto");
+
+const ROOT = path.join(__dirname, "..", "..");
+const read = f => fs.readFileSync(path.join(ROOT, f), "utf8");
+const FILE = "lensiq-ux-deck.js";
+const MAN = () => JSON.parse(read("art/ux/manifest.json"));
+const ROMAN = ["0", "I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX", "X", "XI", "XII", "XIII", "XIV", "XV", "XVI", "XVII", "XVIII",
+  "XIX", "XX", "XXI"];
+
+/** a fresh realm with lensiq-ux-art.js then lensiq-ux-deck.js (S1's loader order); on = LQUX.on() (undefined = no LQUX) */
+function load({ on, doc = null, pathname = "/tarot.html", search = "", stored = null, kb = false } = {}) {
+  const win = { listeners: 0, observers: 0, shareArt: [], addEventListener() { win.listeners++; } };
+  win.LQShareArt = (sel, fn) => { win.shareArt.push([sel, typeof fn]); };
+  if (on !== undefined) win.LQUX = { on: () => on };
+  const ctx = { window: win, console, setTimeout, clearTimeout, Promise,
+    location: { pathname, search, hostname: "localhost" },
+    localStorage: { getItem: k => (k === "lq-ux-art" ? stored : null), setItem() { throw new Error("no storage write"); }, removeItem() {} } };
+  win.location = ctx.location; win.localStorage = ctx.localStorage;
+  if (doc) { ctx.document = doc; win.document = doc; }
+  ctx.MutationObserver = function () { win.observers++; this.observe = () => {}; this.disconnect = () => {}; };
+  win.MutationObserver = ctx.MutationObserver;
+  vm.createContext(ctx);
+  if (kb) vm.runInContext(read("tarot-kb.js"), ctx);
+  vm.runInContext(read("lensiq-ux-art.js"), ctx);
+  vm.runInContext(read(FILE), ctx);
+  return { win, ctx };
+}
+const K = () => load({ on: true }).win;
+function fakeDoc(rec, htmlClass = "lq-ft lq-ft-read") {
+  const node = () => ({ appendChild() { rec.add++; }, insertBefore() { rec.add++; }, setAttribute() {}, getAttribute: () => null,
+    removeAttribute() {}, hasAttribute: () => false, addEventListener() { rec.listen++; }, querySelector: () => null,
+    querySelectorAll: () => [], closest: () => null,
+    classList: { contains: c => htmlClass.split(" ").includes(c), add() { rec.cls++; }, remove() {}, toggle() { rec.cls++; } }, className: htmlClass });
+  return { readyState: "complete", currentScript: null, documentElement: node(), head: node(), body: node(),
+    createElement() { rec.make++; return node(); }, createTextNode() { rec.make++; return node(); }, addEventListener() { rec.listen++; },
+    querySelector: () => null, querySelectorAll: () => [], getElementById: () => null };
+}
+
+test("K1 lensiq-ux-deck.js loads in Node; LQDeck + LQArt.DECK / face / faceSet; S10's WIRED keeps no tarot face", () => {
+  assert.ok(fs.existsSync(path.join(ROOT, FILE)), FILE + " exists");
+  const w = K();
+  assert.ok(w.LQDeck, "window.LQDeck");
+  for (const f of ["codeOf", "has", "decide", "numeral", "sources", "layout", "on"]) assert.equal(typeof w.LQDeck[f], "function", "LQDeck." + f);
+  assert.equal(typeof w.LQArt.DECK, "object", "LQArt.DECK");
+  for (const f of ["face", "faceSet"]) assert.equal(typeof w.LQArt[f], "function", "LQArt." + f);
+  assert.ok(Object.keys(w.LQArt.DECK).length >= 1, "at least one face of ours");
+  for (const c of Object.keys(w.LQArt.WIRED)) assert.ok(!/^T/.test(c), "WIRED holds no tarot face: " + c);
+  assert.equal(w.LQArt.src("T05", 44, "avif"), "", "S10 src() stays icon-only");
+});
+
+test("K2 LQArt.DECK matches art/ux/manifest.json (T00-T21, approved, 240 / 480, JPEG fallback)", () => {
+  const a = K().LQArt, m = MAN();
+  const manT = Object.keys(m.codes).filter(c => /^T/.test(c)).sort();
+  assert.deepEqual(Object.keys(a.DECK).sort(), manT, "DECK = the T codes of the manifest");
+  for (const [code, d] of Object.entries(a.DECK)) {
+    assert.match(code, /^T(0\d|1\d|2[01])$/, code);
+    const e = m.codes[code];
+    assert.equal(e.approved, true, code + " approved (owner entry 123)");
+    assert.equal(e.transparent, false, code + " opaque");
+    assert.equal(d[0], e.name, code + " name");
+    assert.deepEqual(Array.from(d[1]), [240, 480], code + " steps");
+    assert.equal(d[2], "jpg", code + " fallback");
+    const widths = [240, 480].map(s => e.files.find(f => f.size === s && f.fmt === "avif").px[0]);
+    assert.deepEqual(Array.from(d[3]), widths, code + " widths");
+    for (const f of e.files) assert.ok(fs.existsSync(path.join(ROOT, f.path)), f.path + " on disk");
+    for (const s of [240, 480]) for (const f of ["avif", "webp", "jpg"]) {
+      assert.ok(e.files.some(x => x.size === s && x.fmt === f), code + " " + s + " " + f);
+    }
+  }
+  const any = Object.keys(a.DECK)[0], name = a.DECK[any][0];
+  assert.equal(a.face(any, 60, "avif"), "art/ux/" + name + "-240.avif", "small card -> 240");
+  assert.equal(a.face(any, 200, "webp"), "art/ux/" + name + "-480.webp", "large card -> 480");
+  assert.equal(a.face(any, 999, "jpg"), "art/ux/" + name + "-480.jpg", "largest when none is big enough");
+  assert.equal(a.face(any, 60, "gif"), "");
+  assert.equal(a.face("T99", 60, "avif"), "");
+  assert.equal(a.face("P01", 60, "avif"), "", "faces only");
+  const set = a.faceSet(any, "avif").split(",").map(s => s.trim());
+  assert.deepEqual(set, [0, 1].map(i => "art/ux/" + name + "-" + [240, 480][i] + ".avif " + a.DECK[any][3][i] + "w"));
+});
+
+test("K3 faces stay small; tarot on-state art bytes <= 220 000", () => {
+  const a = K().LQArt, m = MAN();
+  for (const [code, e] of Object.entries(m.codes)) {
+    if (!/^T/.test(code)) continue;
+    for (const f of e.files) {
+      assert.ok(f.size <= 480, f.path + " step");
+      assert.ok(Math.max(...f.px) <= 480, f.path + " px");
+      assert.ok(f.bytes <= (f.size <= 240 ? 20000 : 60000), f.path + ": " + f.bytes);
+      assert.equal(fs.statSync(path.join(ROOT, f.path)).size, f.bytes, f.path + " bytes as in the manifest");
+    }
+  }
+  const codes = Object.keys(a.DECK);
+  const avif = (c, s) => m.codes[c].files.find(f => f.size === s && f.fmt === "avif").bytes;
+  const big = codes.map(c => avif(c, 480)).sort((x, y) => y - x), small = codes.map(c => avif(c, 240)).sort((x, y) => y - x);
+  const back = m.codes.B04.files.find(f => f.size === 540 && f.fmt === "avif").bytes;
+  let sum = back;
+  for (let i = 0; i < 10; i++) sum += small[i % small.length];
+  for (let i = 0; i < 2; i++) sum += big[i % big.length];
+  assert.ok(sum <= 220000, "tarot on-state deck bytes " + sum);
+});
+
+test("K4 mapping: majors m00-m21 -> T00-T21; minors / unknown keep the current art; roman numerals", () => {
+  const d = K().LQDeck, a = K().LQArt;
+  for (let n = 0; n < 22; n++) {
+    const t = "T" + String(n).padStart(2, "0");
+    assert.equal(d.codeOf("vendor/tarot/m" + String(n).padStart(2, "0") + ".jpg"), t, "m" + n);
+    assert.equal(d.codeOf("https://x.test/lensiq/vendor/tarot/m" + String(n).padStart(2, "0") + ".jpg?v=2"), t, "absolute m" + n);
+    assert.equal(d.numeral(t), ROMAN[n], "numeral " + t);
+    assert.equal(d.has(t), Object.prototype.hasOwnProperty.call(a.DECK, t), "has " + t);
+  }
+  const kb = require(path.join(ROOT, "tarot-kb.js"));
+  for (const c of kb.cards) {
+    if (c.arcana === "major") { assert.equal(d.codeOf(c.img), "T" + String(c.n).padStart(2, "0"), c.id); assert.equal(d.numeral(d.codeOf(c.img)), c.numeral, c.id); }
+    else assert.equal(d.codeOf(c.img), "", "minor keeps its art: " + c.id);
+  }
+  for (const s of ["", "vendor/tarot/m22.jpg", "vendor/tarot/cups01.jpg", "art/ux/x.avif", "vendor/tarot/m5.jpg", null, undefined]) assert.equal(d.codeOf(s), "", String(s));
+  assert.equal(d.has("T99"), false);
+  assert.equal(d.numeral("T99"), "");
+});
+
+test("K5 lazy: keep / wait / show; sources() from the DECK files", () => {
+  const d = K().LQDeck, a = K().LQArt;
+  const mine = Object.keys(a.DECK)[0], src = "vendor/tarot/m" + mine.slice(1) + ".jpg";
+  const notMine = Array.from({ length: 22 }, (_, i) => "T" + String(i).padStart(2, "0")).find(c => !a.DECK[c]);
+  assert.equal(d.decide(src, true, false), "wait", "face down: no request");
+  assert.equal(d.decide(src, true, true), "show", "turned over: our face");
+  assert.equal(d.decide(src, false, false), "show", "not a card button (modal, hub card): shown");
+  assert.equal(d.decide("vendor/tarot/cups03.jpg", true, true), "keep", "minor: current art");
+  assert.equal(d.decide("vendor/tarot/cups03.jpg", true, false), "keep");
+  if (notMine) assert.equal(d.decide("vendor/tarot/m" + notMine.slice(1) + ".jpg", true, true), "keep", notMine + " without our art");
+  assert.equal(d.decide("", true, true), "keep");
+  const s = d.sources(mine, 84);
+  assert.equal(s.avif, a.faceSet(mine, "avif"));
+  assert.equal(s.webp, a.faceSet(mine, "webp"));
+  assert.equal(s.fallback, a.face(mine, 84, "jpg"));
+  assert.equal(s.sizes, "84px");
+  assert.equal(d.sources(mine, 0).sizes, "120px", "unknown width -> 120px");
+  assert.equal(d.sources("T99", 84), null);
+});
+
+test("K6 share card: layout fits the art box; art only through window.LQShareArt", () => {
+  const d = K().LQDeck;
+  const box = { x: 90, y: 160, w: 900, h: 340 };
+  for (let n = 1; n <= 10; n++) {
+    const r = d.layout(n, box.x, box.y, box.w, box.h);
+    assert.equal(r.length, n, "n " + n);
+    let minX = Infinity, maxX = -Infinity;
+    r.forEach((q, i) => {
+      assert.ok(q.w > 0 && q.h > 0, "size " + n);
+      assert.ok(Math.abs(q.w / q.h - 0.6) < 0.01, "3:5 " + n);
+      assert.ok(q.x >= box.x - 0.01 && q.y >= box.y - 0.01 && q.x + q.w <= box.x + box.w + 0.01 && q.y + q.h <= box.y + box.h + 0.01, "inside " + n + " " + JSON.stringify(q));
+      if (i) assert.ok(q.x >= r[i - 1].x + r[i - 1].w - 0.01, "no overlap " + n);
+      minX = Math.min(minX, q.x); maxX = Math.max(maxX, q.x + q.w);
+    });
+    assert.ok(Math.abs((minX - box.x) - (box.x + box.w - maxX)) < 1, "centred " + n);
+  }
+  assert.ok(d.layout(1, 90, 160, 900, 340)[0].h >= 300, "one card is large");
+  const src = read(FILE).replace(/\/\*[\s\S]*?\*\/|\/\/.*$/gm, "");
+  assert.match(src, /LQShareArt/, "lends art through LQShareArt");
+  for (const bad of [/toBlob/, /HTMLCanvasElement/, /LQShare\.model/, /\.model\s*=/, /getContext\s*\(/]) assert.doesNotMatch(src, bad, "module uses " + bad);
+});
+
+test("K7 OFF = zero requests: only lensiq-ux.js MODULES loads lensiq-ux-deck.js (after lensiq-ux-art.js); no art/ux/ in it", () => {
+  for (const f of fs.readdirSync(ROOT).filter(n => /\.(html|js|css)$/.test(n))) {
+    if (f === "lensiq-ux.js" || f === FILE) continue;
+    assert.ok(!/lensiq-ux-deck/.test(read(f)), f + " names lensiq-ux-deck.js");
+  }
+  const mods = /var MODULES = \[([^\]]*)\]/.exec(read("lensiq-ux.js"));
+  assert.ok(mods, "MODULES list");
+  const names = [...mods[1].matchAll(/"([^"]+)"/g)].map(x => x[1]);
+  assert.equal(names.filter(n => /^lensiq-ux-deck\.js/.test(n)).length, 1, "one entry: " + names);
+  assert.ok(names.indexOf("lensiq-ux-deck.js?v=1") > names.indexOf("lensiq-ux-art.js?v=1") && names.indexOf("lensiq-ux-art.js?v=1") >= 0, "after the art module: " + names);
+  assert.doesNotMatch(read(FILE), /art\/ux\//, "paths come from LQArt");
+});
+
+test("K8 inert when off; nothing on the hub without the preview flag", () => {
+  for (const on of [false, undefined]) {
+    const rec = { make: 0, add: 0, listen: 0, cls: 0 };
+    const { win } = load({ on, doc: fakeDoc(rec), pathname: "/tarot.html" });
+    assert.equal(rec.make + rec.add + rec.cls, 0, "DOM touched with on=" + on + " " + JSON.stringify(rec));
+    assert.equal(rec.listen + win.listeners + win.observers, 0, "listeners / observers with on=" + on);
+    assert.equal(win.shareArt.length, 0, "no share art with on=" + on);
+  }
+  const rec = { make: 0, add: 0, listen: 0, cls: 0 };
+  const { win } = load({ on: true, doc: fakeDoc(rec, "lq-ft lq-ft-menu"), pathname: "/fortune.html", search: "?dev=1" });
+  assert.equal(rec.make + rec.add + rec.cls + rec.listen + win.observers + win.shareArt.length, 0, "hub without ?art=1: " + JSON.stringify(rec));
+  const rec2 = { make: 0, add: 0, listen: 0, cls: 0 };
+  const r2 = load({ on: true, doc: fakeDoc(rec2, "fk"), pathname: "/omr.html" });
+  assert.equal(rec2.make + rec2.add + rec2.cls + rec2.listen + r2.win.shareArt.length, 0, "B2B page: nothing");
+  // on, tarot.html: it starts (style + observer) and lends art for the tarot result and the daily card only
+  const rec3 = { make: 0, add: 0, listen: 0, cls: 0 };
+  const r3 = load({ on: true, doc: fakeDoc(rec3), pathname: "/tarot.html" });
+  assert.ok(r3.win.observers >= 1, "observer when on");
+  assert.deepEqual(r3.win.shareArt.map(x => x[0]).sort(), ["#trDailyText", "#trResult"], "share art roots");
+});
+
+test("K9 readings byte-identical: tarot / share / brand / switch files unchanged; TAROT_KB untouched when on", () => {
+  const sha = f => crypto.createHash("sha256").update(fs.readFileSync(path.join(ROOT, f))).digest("hex");
+  const PIN = {
+    "tarot.html": "844dc7ffd74f04fae0d2b1b79793ceb80138a7287578584f1e3f1b11e4a1d3bb",
+    "tarot.js": "d1f0cbb6185cc98c5b4a840142c929b09247163e223733716acce4b4cc90bb4c",
+    "tarot-kb.js": "2925fc289569f90a2673bc57c606ddbbee58bba890b610fd3832bab121a3d308",
+    "tarot.css": "65447dfa300dfc78cbe884bfe6bf39fa19e44d5050dc14e731218c0ae18c33ad",
+    "tarot-depth.js": "55124be46e015d42ac6ca6bd78872ebb433aaf72c80d544ba0dba6576735025e",
+    "i18n/zh-fortune-tarot.js": "deadb2a818d90779aa18f92e734eb76ee3c43cfe160835e8ca2da44a6ca3083d",
+    "i18n/zh-kb-tarot.js": "b529e21d70c2b33d5f2f5ee8e6b273b3d68dfc0c08766d2ddb4b255ce46dd86e",
+    "i18n/en-kb-tarot.js": "208ecf78493f0f99c7d66a6a2d84a21aeced6a49cbe317899d32999e67c492a1",
+    "fortune-share.js": "dc031b22b88488834567416970b50fa18c7407440e05fa3eff67fb1c1a8de204",
+    "fortune-share-card.js": "e5aaeadd3122ebd0593303c88c4d4f6ae47d9c3f3b7b7f369dd09447fdb00e1a",
+    "lensiq-ux-brand.js": "afc6e54a2e43faa176710ae2e3303938f742f4f7e79df19a08147336051c56d4",
+    "lensiq-ux-today.js": "78e0d57234255f418d4a37642d5491f2e021b2d85730fdfb383dca2517df8d8c",
+    "lensiq-config.js": "c81d8b570eae828ca331e4e6b450da6da4602ec092b63cbb897e5f9cd0b91d5d",
+    "nav.js": "a845a62e0b65b9957e5bdcfba15b8303a39072ab9e372c1dc0254c347e6fd3f0",
+    "tools/build-site.mjs": "64a7fc11c47949ab2ffb97d2e90e40158cbd77dcdb063cc694245c874694ba8e"
+  };
+  for (const [f, h] of Object.entries(PIN)) assert.equal(sha(f), h, f + " bytes as on main 029139dc");
+  const plain = v => JSON.stringify(v, (k, x) => (typeof x === "function" ? "fn:" + x.length : x));
+  const rec = { make: 0, add: 0, listen: 0, cls: 0 };
+  const off = load({ on: false, kb: true }).ctx, onr = load({ on: true, kb: true, doc: fakeDoc(rec), pathname: "/tarot.html" }).ctx;
+  const before = plain(load({ kb: true }).ctx.TAROT_KB);
+  assert.ok(before.length > 10000, "TAROT_KB loaded");
+  assert.equal(plain(off.TAROT_KB), before, "off");
+  assert.equal(plain(onr.TAROT_KB), before, "on: card names, meanings, order and image paths unchanged");
+});
+
+test("K10 display only: lazy, the page's own <img> kept (alt), no request / storage / random / text; print shows the deck", () => {
+  const raw = read(FILE), src = raw.replace(/\/\*[\s\S]*?\*\/|\/\/.*$/gm, "");
+  assert.match(src, /"loading",\s*"lazy"/, "lazy images");
+  assert.doesNotMatch(src, /eager/, "no eager image");
+  assert.doesNotMatch(src, /setAttribute\(\s*"alt"/, "the page's alt text is kept (no alt written)");
+  for (const bad of [/\bfetch\s*\(/, /XMLHttpRequest/, /sendBeacon/, /WebSocket/, /\.setItem\s*\(/, /sessionStorage/, /indexedDB/,
+    /Math\.random/, /document\.write/, /\bseed/i, /innerHTML\s*=/, /TAROT_KB/, /\bKB\./, /\.img\s*=/]) {
+    assert.doesNotMatch(src, bad, "module uses " + bad);
+  }
+  assert.doesNotMatch(raw, /[฀-๿]/, "no Thai text");
+  assert.doesNotMatch(raw, /[一-鿿]/, "no CJK text");
+  const css = K().LQDeck.CSS;
+  assert.equal(typeof css, "string");
+  assert.ok(css.length > 0, "CSS");
+  assert.doesNotMatch(css, /display:\s*none/, "the deck is never hidden (screen or print)");
+  assert.doesNotMatch(css, /lqa-pic/, "not S10's decorative class (S10 hides that in print)");
+});
