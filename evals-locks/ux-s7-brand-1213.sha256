@@ -5,3 +5,8 @@ a1c72e21b9403b8dfe634773060b774f9c08e6497cbb9b3c9fc163564997a97a  ux-s7-brand-12
 c5d22c13663c258e7f7c77ff50f11bdaecbf1865c3b46e45ec89dd84777d700d  tests/unit/ux-s7-brand-1213.test.js  # repo file (same commit as lock 2026-12-13T03:11:08Z; field: ~/LENSIQ-field/evals/ux-s7-brand-1213/ux-s7-brand-1213.test.js)
 a1c72e21b9403b8dfe634773060b774f9c08e6497cbb9b3c9fc163564997a97a  tests/e2e/ux-s7-brand-1213.e2e.mjs  # repo file (same commit as lock 2026-12-13T03:11:08Z; field: ~/LENSIQ-field/evals/ux-s7-brand-1213/ux-s7-brand-1213.e2e.mjs)
 # field only NOTE.txt (lock 2026-12-13T03:11:08Z: no repo file uses it)
+# locked 2026-12-13T03:38:15Z (tools/eval-guard.mjs lock, 2 files)
+87e044d8021097f2b1994cbedbe34526dd25a5153c3da1702448655954d7e407  relock1/ux-s7-brand-1213.e2e.mjs
+9d20948fccbd52df79f8d95c86e340e8eb4556d818a7f29b16a81ea21f5c37e0  relock1/NOTE.txt
+87e044d8021097f2b1994cbedbe34526dd25a5153c3da1702448655954d7e407  tests/e2e/ux-s7-brand-1213.e2e.mjs  # repo file (same commit as lock 2026-12-13T03:38:15Z; field: ~/LENSIQ-field/evals/ux-s7-brand-1213/relock1/ux-s7-brand-1213.e2e.mjs)
+# field only relock1/NOTE.txt (lock 2026-12-13T03:38:15Z: no repo file uses it)
