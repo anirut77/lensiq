@@ -29,6 +29,11 @@
 // RE-LOCK relock1 (2026-12-13, before the code commit): K9 read window.TAROT_KB from the vm context object instead of the fake
 // window (tarot-kb.js sets root.TAROT_KB with root = window when a window exists), so it could never load the deck. Same
 // assertions, now on the object tarot-kb.js really writes: not looser.
+// RE-LOCK relock2 (2026-12-13, owner entry 124: our own minor arcana TW / TC / TS / TP 01-14 join the deck as they land):
+// K2 accepts the minor codes in DECK (same manifest checks for every code); K5's "minor keeps today's art" picks a minor that
+// has no art of ours yet instead of the fixed cups03 (the same assertion, it only stays true as files land); new K11: cardOf()
+// maps every card of tarot-kb.js to its own-art code, fileOf() back to its vendor file, and decide() uses our face exactly for
+// the cards in DECK. K1-K10 otherwise unchanged.
 "use strict";
 const test = require("node:test");
 const assert = require("node:assert/strict");
@@ -90,7 +95,7 @@ test("K2 LQArt.DECK matches art/ux/manifest.json (T00-T21, approved, 240 / 480, 
   const manT = Object.keys(m.codes).filter(c => /^T/.test(c)).sort();
   assert.deepEqual(Object.keys(a.DECK).sort(), manT, "DECK = the T codes of the manifest");
   for (const [code, d] of Object.entries(a.DECK)) {
-    assert.match(code, /^T(0\d|1\d|2[01])$/, code);
+    assert.match(code, /^T((0\d|1\d|2[01])|[WCSP](0[1-9]|1[0-4]))$/, code);
     const e = m.codes[code];
     assert.equal(e.approved, true, code + " approved (owner entry 123)");
     assert.equal(e.transparent, false, code + " opaque");
@@ -162,8 +167,13 @@ test("K5 lazy: keep / wait / show; sources() from the DECK files", () => {
   assert.equal(d.decide(src, true, false), "wait", "face down: no request");
   assert.equal(d.decide(src, true, true), "show", "turned over: our face");
   assert.equal(d.decide(src, false, false), "show", "not a card button (modal, hub card): shown");
-  assert.equal(d.decide("vendor/tarot/cups03.jpg", true, true), "keep", "minor: current art");
-  assert.equal(d.decide("vendor/tarot/cups03.jpg", true, false), "keep");
+  const SU = { W: "wands", C: "cups", S: "swords", P: "pentacles" };
+  const bare = Object.keys(SU).flatMap(k => Array.from({ length: 14 }, (_, i) => "T" + k + String(i + 1).padStart(2, "0"))).find(c => !a.DECK[c]);
+  if (bare) {
+    const f = "vendor/tarot/" + SU[bare[1]] + bare.slice(2) + ".jpg";
+    assert.equal(d.decide(f, true, true), "keep", "minor without art of ours: current art " + f);
+    assert.equal(d.decide(f, true, false), "keep");
+  }
   if (notMine) assert.equal(d.decide("vendor/tarot/m" + notMine.slice(1) + ".jpg", true, true), "keep", notMine + " without our art");
   assert.equal(d.decide("", true, true), "keep");
   const s = d.sources(mine, 84);
@@ -276,4 +286,26 @@ test("K10 display only: lazy, the page's own <img> kept (alt), no request / stor
   assert.ok(css.length > 0, "CSS");
   assert.doesNotMatch(css, /display:\s*none/, "the deck is never hidden (screen or print)");
   assert.doesNotMatch(css, /lqa-pic/, "not S10's decorative class (S10 hides that in print)");
+});
+
+test("K11 own art for every card that has it (T / TW / TC / TS / TP), today's file for the rest", () => {
+  const d = K().LQDeck, a = K().LQArt;
+  for (const f of ["cardOf", "fileOf"]) assert.equal(typeof d[f], "function", "LQDeck." + f);
+  const kb = require(path.join(ROOT, "tarot-kb.js"));
+  const SU = { wands: "W", cups: "C", swords: "S", pentacles: "P" };
+  const seen = new Set();
+  for (const c of kb.cards) {
+    const want = c.arcana === "major" ? "T" + String(c.n).padStart(2, "0") : "T" + SU[c.suit] + String(c.n).padStart(2, "0");
+    assert.equal(d.cardOf(c.img), want, c.id);
+    assert.equal(d.fileOf(want), c.img.split("/").pop(), "fileOf " + want);
+    assert.equal(d.decide(c.img, true, true), a.DECK[want] ? "show" : "keep", "decide " + c.id);
+    assert.equal(d.decide(c.img, true, false), a.DECK[want] ? "wait" : "keep", "face down " + c.id);
+    seen.add(want);
+  }
+  assert.equal(seen.size, 78, "78 distinct codes");
+  for (const code of Object.keys(a.DECK)) assert.ok(seen.has(code), "DECK code is a card: " + code);
+  for (const s of ["vendor/tarot/wands00.jpg", "vendor/tarot/cups15.jpg", "vendor/tarot/coins01.jpg", ""]) assert.equal(d.cardOf(s), "", s);
+  assert.equal(d.numeral("TW01"), "", "Ace: no numeral");
+  assert.equal(d.numeral("TC05"), "V");
+  assert.equal(d.numeral("TP14"), "", "court: no numeral");
 });

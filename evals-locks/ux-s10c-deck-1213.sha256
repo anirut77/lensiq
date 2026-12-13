@@ -6,3 +6,6 @@
 # locked 2026-12-13T10:04:42Z (tools/eval-guard.mjs lock, 1 file)
 433ed68e5d024e501ce722711ae514841da14d0ca2a536fefc2167cd7533401a  relock1/ux-s10c-deck-1213.test.js
 433ed68e5d024e501ce722711ae514841da14d0ca2a536fefc2167cd7533401a  tests/unit/ux-s10c-deck-1213.test.js  # repo file (same commit as lock 2026-12-13T10:04:42Z; field: ~/LENSIQ-field/evals/ux-s10c-deck-1213/relock1/ux-s10c-deck-1213.test.js)
+# locked 2026-12-13T10:22:26Z (tools/eval-guard.mjs lock, 1 file)
+79b4c8f2f8fffa985e971d9fbfe2eeef3e536ce0b2a3d9dc663f2c6364b6871e  relock2/ux-s10c-deck-1213.test.js
+79b4c8f2f8fffa985e971d9fbfe2eeef3e536ce0b2a3d9dc663f2c6364b6871e  tests/unit/ux-s10c-deck-1213.test.js  # repo file (same commit as lock 2026-12-13T10:22:26Z; field: ~/LENSIQ-field/evals/ux-s10c-deck-1213/relock2/ux-s10c-deck-1213.test.js)
