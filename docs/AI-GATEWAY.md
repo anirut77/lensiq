@@ -524,6 +524,53 @@ already refuse any other base); a dev setup that rewrites the request host to a 
   `tests/unit/backend-deploy-gate.test.js` plants image bytes, label text, a name, a phone number, query text, the
   caller address and the tester code, and finds none of them in any AI or lookup log line or stored row.
 
+## 10c. AI chat rooms (S9, owner entries 116 + 117, 2026-12-13): built, calling nothing until the owner acts
+
+Two SEPARATE routes with SEPARATE system prompts, both gateway features (`ai/features.js`), both closed by default:
+
+| Route | Feature | System prompt | Input `input` |
+|---|---|---|---|
+| `POST /v1/ai/fortune_chat` | follow-up question to the fortune mascot about a reading | `FORTUNE_CHAT_SYSTEM` (`ai/chat-prompts.js`) | `{lang?, messages, reading?}` |
+| `POST /v1/ai/fakjai_chat` | ฝากใจ venting room (`~/Desktop/LENSIQ-review/fakjai/CONCEPT-TH.md`) | `FAKJAI_SYSTEM` | `{lang?, messages}` |
+
+`messages` = 1–12 `{role: "user" | "assistant", text}` (each ≤ 1,000 characters, all ≤ 6,000, the last from the person),
+`reading` ≤ 2,000 characters, body ≤ 16 KB, `lang` th / en / zh; unknown keys refused (400 `bad_input`; 413 / 415 as the
+gateway). The rest of the body is the gateway's (`consent: true`, `providers`, `mode: "text"`). Answers: fortune
+`{reply}`, fakjai `{reply, exercise: "breathing" | "thanks3" | "letgo" | null}`; a reply with a link, banned wording
+(illness labels, "only I understand you", fortune words in ฝากใจ; lottery / buy-sell calls in fortune) or a phone number
+other than 1323 / 1669 is never returned (`verify`, counted as `schema_mismatch` → `invalid_output`).
+
+Locks (each one alone keeps every provider uncalled; `ai/chat.js`, `ai/chat-route.js`, `index.js`):
+
+1. `AI_CHAT` Worker var: only `"test"` opens the rooms; it is `"off"` in `[env.test.vars]` and in production (repeated
+   because every test var is, locked prod-tooling T1; production does not route `/v1/ai/*` either). Off = 404
+   `ai_chat_off` for both routes and their `/v1/ai/providers` data, before the request counter, the tester gate or D1.
+2. Crisis first (both rooms): every user message (any turn) and the reading go through the site's crisis net
+   (`fortune-ai.js` `FortuneAI.crisis.check`, imported as `merit.js` does). A signal answers status 200
+   `{fallback: true, reason: "crisis", crisis: true, panel: "crisis"}` at once — no D1, no Turnstile, no limit, no budget,
+   no provider — and the page opens its crisis panel (S8 `fakjai/fakjai-ui.js`). `build()` refuses crisis text again.
+3. Input validation and size limits (above).
+4. The gateway as for every feature: consent + shown providers, Turnstile, membership, per-user per-minute / per-day and
+   global limits, monthly budget reserved before the call, fallback chain, JSON schema, `verify`.
+5. Hard caps from the Worker vars (fail closed: missing / invalid / out of range = 0): `AI_CHAT_FORTUNE_MONTHLY_USD`,
+   `AI_CHAT_FAKJAI_MONTHLY_USD` (≤ 1,000 each; effective budget = min(admin budget, var)), `AI_CHAT_USER_DAILY` (≤ 200,
+   per room; effective = min(admin per-user daily, var)). The gateway refuses a chat feature reached without them.
+6. Defaults of a new install: gateway off, both features off, **empty chain** (the owner chooses the provider), budget 0,
+   600 output tokens.
+7. Key: only the provider's Worker secret (§3, `SECRET_NAMES`), set by the owner with
+   `npx wrangler secret put <NAME> --env test` from `backend/`. No key = not offered on the consent screen, not called.
+
+No message text is logged: the crisis path logs `{event: "ai.chat.crisis", feature}`; the gateway logs counts and ids.
+Browser side: `lensiq-ai-chat.js` (`LQAIChat.on()`, `LQAIChat.ask(room, input)`), switch `ON = false` in the file,
+turned on only by `window.LENSIQ_AI_CHAT = true` (not in `lensiq-config.js` today; dev mode does not turn it on); while
+off it answers `{off: true}` and makes no request. It checks the crisis net on the device first (the ฝากใจ room sends
+nothing without it) and sends through `LQAI.run` (consent screen). No page loads it yet; S8's `fakjai/fakjai-ai-stub.js`
+keeps answering with fixed lines until the coordinator wires `LQAIChat.ask("fakjai", …)` behind the owner's switch.
+Prompts and names (`NAMES` in `ai/chat-prompts.js`, one place) are drafts for the owner's / an expert's review.
+Tests: `tests/unit/backend-ai-chat.test.js` (S1–S13), `tests/unit/ai-chat-client.test.js` (K1–K3), mock provider
+`tests/unit/ai-chat-mock-provider.js`; locked in `evals-locks/ai-chat-1213.sha256` before the code. Owner steps (Thai):
+`~/Desktop/LENSIQ-review/ux/AI-OWNER-STEPS-TH.md`.
+
 ## 11. Open points
 
 - PDPA: remembered consent and image mode go to counsel (`docs/PDPA-NOTES-FOR-COUNSEL.md` §F).
