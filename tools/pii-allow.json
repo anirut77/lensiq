@@ -1148,6 +1148,14 @@
    },
    "kind": "synthetic",
    "reason": "S11 fixtures: made-up phone-shaped strings (Thai mobile / Bangkok landline / +66 shapes) the AI chat reply filters must refuse; no real number"
+  },
+  {
+   "path": "tests/unit/ai-chat-filter-s11b.test.js",
+   "types": {
+    "phone": 4
+   },
+   "kind": "synthetic",
+   "reason": "S11b fixtures: the same made-up phone-shaped strings (Thai mobile shapes) next to a date or a time range, which the AI chat reply filters must still refuse; no real number"
   }
  ]
 }
