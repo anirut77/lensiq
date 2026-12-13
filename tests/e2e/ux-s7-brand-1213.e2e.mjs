@@ -13,6 +13,8 @@
 //   X6 ?dev=1 hub topic tile -> the bottom sheet heading carries the mascot ([data-lqb="sheet"]); the sheet still opens at the
 //      bottom; Escape closes it
 //   every check: no uncaught exception
+// RE-LOCK relock1 (2026-12-13, before the code commit): X5's text probe is wrapped over two lines (format-check: one line was
+// 206 characters, max 200). Same expression, same assertions: not looser.
 import { assert } from "./cdp.mjs";
 
 const THAI = /[฀-๿]/;
@@ -131,7 +133,8 @@ export default async function ({ base, launch, check }) {
           const s = await page.evaluate(STATE);
           assert(s.logo === "FakDuang", lang + ": logo " + s.logo);
           assert(/\| FakDuang$/.test(s.title), lang + ": title " + s.title);
-          const txt = await page.evaluate(`[...document.querySelectorAll("[data-lqb]")].map(e => e.innerText + " " + (e.getAttribute("aria-label") || "") + " " + (e.getAttribute("title") || "")).join(" | ")
+          const txt = await page.evaluate(`[...document.querySelectorAll("[data-lqb]")]
+            .map(e => e.innerText + " " + (e.getAttribute("aria-label") || "") + " " + (e.getAttribute("title") || "")).join(" | ")
             + " | " + (document.querySelector("header .logo").getAttribute("aria-label") || "")`);
           assert(!THAI.test(txt), lang + ": Thai left: " + (txt.match(/.{0,30}[฀-๿]+.{0,30}/) || [""])[0]);
           assert(exceptions(page).length === 0, lang + ": " + exceptions(page));
