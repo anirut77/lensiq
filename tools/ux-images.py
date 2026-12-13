@@ -17,6 +17,7 @@ missing (--force re-encodes all). A code whose file is missing or empty (0 bytes
 
 Names (art/ux/): P -> mor-hoo-pNN (หมอฮู้ poses) · V -> p-hoo-vNN (พี่ฮู้, ฝากใจ) · S -> fakduang-sci-sNN · D -> fakduang-diagram-dNN
 · B -> fakduang-bg-bNN · K -> fakduang-kiosk-kNN · Z -> fakduang-zodiac-zNN · R -> fakduang-sign-rNN · T -> fakduang-tarot-tNN
+· G -> lensiq-cat-gNN (B2B category heroes G05-G11, owner entry 124; slot S10d encodes them, no page asks for them yet)
 (T = our own tarot faces: approved by the owner on 2026-12-13, entry 123; shown only behind the UX switch by lensiq-ux-deck.js,
 slot S10c; steps 240 / 480 so a card on a phone asks for a small file).
 
@@ -69,6 +70,11 @@ def job_files(path):
     return [f for f in out if os.path.isfile(f)]
 BRAND_SRC = os.path.join(REVIEW, "brand")
 PNG_MAX = 192  # a PNG fallback is never larger than this (px, longest side)
+# AVIF byte targets per class and step (slot S10d): the tarot page can ask for ten small and two large faces at once (locked
+# budget: ux-s10c-deck K3 <= 220 000 bytes with the card back), so a face whose AVIF is above its target is re-encoded at a
+# lower quality (55 -> 50 -> 45 -> 40 -> 35, first that fits; deterministic). 26 576 (back) + 10 x 11 500 + 2 x 36 000 = 213 576.
+AVIF_CAP = {"T": {240: 11500, 480: 36000}}
+AVIF_Q = (55, 50, 45, 40, 35)
 
 # class -> (name prefix, longest-side steps in px, use)
 CLASSES = {
@@ -81,6 +87,7 @@ CLASSES = {
     "Z": ("fakduang-zodiac-z", [64, 192], "zodiac animal"),
     "R": ("fakduang-sign-r", [64, 192], "western sign"),
     "T": ("fakduang-tarot-t", [240, 480], "own tarot face (owner entry 123: approved)"),
+    "G": ("lensiq-cat-g", [540, 1080], "B2B category hero, cat-*.html (owner entry 124; encoded, no page placement yet)"),
 }
 FALLBACK_CODES = (["P%02d" % i for i in range(1, 15)] + ["D%02d" % i for i in range(1, 5)] + ["S%02d" % i for i in range(1, 19)]
                   + ["B%02d" % i for i in range(1, 5)] + ["K%02d" % i for i in range(1, 6)] + ["V%02d" % i for i in range(1, 9)]
@@ -109,12 +116,15 @@ def sha256(path):
     return h.hexdigest()
 
 
-def encode(im, out_base, opaque, png_ok):
+def encode(im, out_base, opaque, png_ok, avif_cap=0):
     """AVIF + WebP (+ PNG <= 192 px when transparent, or JPEG when opaque); returns [(path, fmt)]"""
     if opaque:
         im = im.convert("RGB")
     im.save(out_base + ".webp", "WEBP", quality=80, method=6, **({} if opaque else {"alpha_quality": 80}))
-    im.save(out_base + ".avif", "AVIF", quality=55, speed=4)
+    for q in AVIF_Q:
+        im.save(out_base + ".avif", "AVIF", quality=q, speed=4)
+        if not avif_cap or os.path.getsize(out_base + ".avif") <= avif_cap:
+            break
     out = [(out_base + ".avif", "avif"), (out_base + ".webp", "webp")]
     if opaque:
         im.save(out_base + ".jpg", "JPEG", quality=78, optimize=True, progressive=True)
@@ -154,7 +164,8 @@ def do_code(code, path, transparent, out_root):
     rows = []
     for n in sorted({f[2] for f in files}):
         small = scaled(im, n)
-        for p, f in encode(small, os.path.join(out_root, "art", "ux", "%s-%d" % (name, n)), not transparent, n <= PNG_MAX):
+        cap = AVIF_CAP.get(code[0], {}).get(n, 0)
+        for p, f in encode(small, os.path.join(out_root, "art", "ux", "%s-%d" % (name, n)), not transparent, n <= PNG_MAX, cap):
             rel = os.path.relpath(p, out_root).replace(os.sep, "/")
             rows.append({"path": rel, "fmt": f, "size": n, "px": list(small.size), "bytes": os.path.getsize(p)})
     return src_px, rows
