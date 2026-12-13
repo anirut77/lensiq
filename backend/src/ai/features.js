@@ -18,13 +18,18 @@
 //                  with a public route. P7 (2026-11-10): pc_fields, pc_claims, pc_translate are live (ai/pc-features.js:
 //                  schemas, prompts, verify); they stay OFF with budget 0 on a new install (settings.js). Tests inject
 //                  extra features through deps.aiFeatures.
+//   chat           true = an AI chat room (S9, ai/chat.js): reachable only through ai/chat-route.js (AI_CHAT switch, crisis
+//                  answered first) and refused by the gateway without the hard caps from the Worker vars
+//   maxOutputTokens default output allowance of a new install (else 1 500)
 // Every output schema is checked with schema.js assertSupportedSchema when the request is built.
 
+import { buildFakjaiChat, buildFortuneChat } from "./chat.js";
+import { NAMES } from "./chat-prompts.js";
 import { autoCheck, buildClaims, buildFields, buildTranslate } from "./pc-features.js";
 
 /** @typedef {{th: string, en: string, zh: string}} L3 */
 /** @typedef {{id: string, status: "live"|"planned", legacy?: boolean, imageCapable?: boolean, timeoutMs?: number, overallMs?: number,
- *    gatewayRetries?: boolean, sdkRetries?: number, autoCheck?: Function, label: L3, build?: Function}} Feature */
+ *    gatewayRetries?: boolean, sdkRetries?: number, autoCheck?: Function, chat?: boolean, maxOutputTokens?: number, label: L3, build?: Function}} Feature */
 
 /** @type {Readonly<Record<string, Feature>>} */
 export const FEATURES = Object.freeze({
@@ -39,7 +44,13 @@ export const FEATURES = Object.freeze({
   pc_claims: { id: "pc_claims", status: "live", imageCapable: false, autoCheck, timeoutMs: 30000, build: buildClaims, label: { th: "ตรวจสินค้า: คำโฆษณาเกินจริง", en: "Product Check: over-claims",
     zh: "产品核查：夸大宣传" } },
   pc_translate: { id: "pc_translate", status: "live", imageCapable: false, autoCheck, timeoutMs: 30000, build: buildTranslate, label: { th: "ตรวจสินค้า: แปลฉลาก",
-    en: "Product Check: label translation", zh: "产品核查：标签翻译" } }
+    en: "Product Check: label translation", zh: "产品核查：标签翻译" } },
+  // S9 (owner entries 116 + 117): the two AI chat rooms, SEPARATE routes with SEPARATE system prompts (ai/chat-prompts.js);
+  // off, empty chain and budget 0 on a new install, and closed by the AI_CHAT Worker var (ai/chat.js)
+  fortune_chat: { id: "fortune_chat", status: "live", chat: true, imageCapable: false, timeoutMs: 30000, maxOutputTokens: 600, build: buildFortuneChat,
+    label: { th: `ถาม${NAMES.fortuneMascot.th}ต่อจากคำทำนาย`, en: `Ask ${NAMES.fortuneMascot.en} about a reading`, zh: `向${NAMES.fortuneMascot.zh}追问解读` } },
+  fakjai_chat: { id: "fakjai_chat", status: "live", chat: true, imageCapable: false, timeoutMs: 30000, maxOutputTokens: 600, build: buildFakjaiChat,
+    label: { th: `${NAMES.room.th}: คุยระบายกับ${NAMES.roomMascot.th}`, en: `${NAMES.room.en}: venting chat`, zh: `${NAMES.room.zh}：倾诉聊天` } }
 });
 
 /** Registry with test features merged in (deps.aiFeatures). @param {Record<string, Feature>} [injected] */

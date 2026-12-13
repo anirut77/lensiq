@@ -33,6 +33,8 @@
 //   POST /api/pc/batch                  the card's one call per tap (<= 16 lookups, one rate-limit count)
 //   GET  /v1/ai/providers?feature=…      AI gateway consent-screen data (round 17 P5, ai/gateway.js; no secrets)
 //   POST /v1/ai/:feature                 AI gateway (consent, Turnstile action "ai", limits, budget, fallback chain)
+//   POST /v1/ai/fortune_chat | fakjai_chat   AI chat rooms (S9, ai/chat.js + chat-route.js): 404 ai_chat_off unless
+//                                        AI_CHAT = "test", before D1; crisis text answered with the crisis panel path, never sent
 //   POST /v1/tester/check               closed test (tester.js): {ok:true} when X-Tester-Code is valid (or no gate is set)
 //   GET  /v1/merit/guidance              Merit MVP (merit.js): every published belief-guidance item (the device filters)
 //   POST /v1/merit/interest              "request interest" form — OFF unless MERIT_INTEREST_FORM=on (404 merit_interest_off)
@@ -73,6 +75,8 @@ import { adminCspReports, ingestCspReport } from "./csp.js";
 import { adminMailLog, mailStatus } from "./mail.js";
 import { fortuneRun, fortuneStatus } from "./fortune.js";
 import { adminGateway, adminPutGateway, adminUsage, aiRoute, providersInfo } from "./ai/gateway.js";
+import { AI_CHAT_OFF_BODY, aiChatEnabled, isChatFeature, isChatPath } from "./ai/chat.js";
+import { chatRoute } from "./ai/chat-route.js";
 import * as keystore from "./ai/keystore.js";
 import { LEGACY_KEY_UNUSED, getGateway, legacyKeyUnused } from "./ai/settings.js";
 import { medRoute } from "./med.js";
@@ -138,6 +142,9 @@ async function publicRoute(request, env, url, deps) {
   // Gate camera receiver (gate-camera.js, owner inbox 82 path A): TEST deployment only, OFF unless GATE_CAMERA = "test" — refused
   // before any database access
   if (isGateCameraPath(p) && !gateCameraEnabled(env)) return reply(GATE_CAMERA_OFF_BODY, 404);
+  // AI chat rooms (S9, ai/chat.js): OFF unless AI_CHAT = "test" (written only in [env.test.vars], as "off") — refused before
+  // the request cap, the tester gate or any database access; the consent-screen data of the rooms too
+  if ((isChatPath(p) || (p === "/v1/ai/providers" && isChatFeature(url.searchParams.get("feature")))) && !aiChatEnabled(env)) return reply(AI_CHAT_OFF_BODY, 404);
   const capped = await countRequest(env);
   if (!capped.ok) return json(capBody(capped.code), capped.code === "config_invalid" ? 503 : 429, { ...cors, "Retry-After": String(capped.retryAfter) });
   // deploy B3: tester access code (TESTER_GATE=required). Checked only on the gated routes below.
@@ -307,7 +314,7 @@ async function publicRoute(request, env, url, deps) {
     if (!originAllowed(request, allow, { required: true })) return reply({ error: "origin not allowed", fallback: true, reason: "bad_request" }, 403);
     const st = await gate();
     if (!st.ok) return json(testerBody(st), st.status, gateHeaders(st));
-    const [body, status] = await aiRoute(env, request, aim[1], deps, { tester: st });
+    const [body, status] = isChatFeature(aim[1]) ? await chatRoute(env, request, aim[1], deps, { tester: st }) : await aiRoute(env, request, aim[1], deps, { tester: st });
     return reply(body, status);
   }
   if (p === "/api/fortune/status" && m === "GET") {

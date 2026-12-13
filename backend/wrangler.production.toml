@@ -110,6 +110,12 @@ DAILY_REQUEST_CAP = "20000"
 PUBLIC_ROUTES = "/health,/health/deep,/v1/config,/v1/leads,/v1/tester/check"
 D1_WRITE_BUDGET = "5000"
 ADMIN_UNAUTH_WRITES_HOUR = "120"
+# AI chat rooms (src/ai/chat.js): repeated from [env.test.vars] because every var is (unit test T1). OFF in production: only
+# "test" opens them, the hard caps are 0 and /v1/ai/* is not in PUBLIC_ROUTES above. Production AI = owner decision + code change.
+AI_CHAT = "off"
+AI_CHAT_FORTUNE_MONTHLY_USD = "0"
+AI_CHAT_FAKJAI_MONTHLY_USD = "0"
+AI_CHAT_USER_DAILY = "0"
 
 [[env.production.d1_databases]]
 binding = "DB"

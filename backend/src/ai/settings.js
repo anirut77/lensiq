@@ -43,10 +43,10 @@ export const legacyKeyUnused = (gw, keyStatus) => !gw.legacyKeyStore && !!(keySt
  *  @param {{id?: string}} f */
 const defaultChain = f => ((f && f.id && /** @type {any} */ (DEFAULT_CHAINS)[f.id]) || []).map(e => ({ ...e }));
 
-/** @param {{id?: string, timeoutMs?: number}} f */
+/** @param {{id?: string, timeoutMs?: number, maxOutputTokens?: number}} f */
 export const defaultFeature = f => ({
   enabled: false, chain: defaultChain(f), timeoutMs: (f && f.timeoutMs) || 30000, monthlyBudgetUsd: 0,
-  perUserDaily: 10, perUserPerMinute: 3, globalPerMinute: 60, maxOutputTokens: 1500, imageModeAllowed: false
+  perUserDaily: 10, perUserPerMinute: 3, globalPerMinute: 60, maxOutputTokens: (f && f.maxOutputTokens) || 1500, imageModeAllowed: false
 });
 
 export const DEFAULT_GATEWAY = Object.freeze({

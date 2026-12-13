@@ -310,14 +310,14 @@ export const AUTO_PER_MINUTE = 6, AUTO_PER_DAY = 150;
  * POST /v1/ai/:feature (Origin is checked by the router). Returns [body, status]; every refusal carries fallback:true and
  * a reason so the page keeps its on-device result.
  * @param {Env} env @param {Request} request @param {string} featureId @param {any} [deps]
- * @param {{tester?: {required?: boolean, ok?: boolean}}} [ctx] the router's tester-gate state for this request
+ * @param {{tester?: {required?: boolean, ok?: boolean}, clamp?: Function}} [ctx] tester-gate state; clamp = hard caps of an S9 chat room (chat-route.js)
  */
 export async function aiRoute(env, request, featureId, deps = {}, ctx = {}) {
   const reg = featuresWith(deps.aiFeatures);
   const meta = FEATURE_RE.test(featureId) ? reg[featureId] : null;
-  if (!meta || meta.legacy || typeof meta.build !== "function") return fb("unavailable", 404);
+  if (!meta || meta.legacy || typeof meta.build !== "function" || (meta.chat && typeof ctx.clamp !== "function")) return fb("unavailable", 404); // S9: chat needs caps
   const gw = await getGateway(env.DB, { features: deps.aiFeatures });
-  const fs = gw.features[featureId];
+  const fs = meta.chat ? ctx.clamp(gw.features[featureId]) : gw.features[featureId];
   if (!gw.enabled || !fs || !fs.enabled) return fb("disabled", 503);
   let body;
   try { body = await readJson(request, fs.imageModeAllowed ? MAX_BODY_IMAGE : MAX_BODY_TEXT); } catch (e) { return fb("bad_request", e.status || 400); }
