@@ -548,6 +548,29 @@ phrases, medication talk (ยานอนหลับ …), psychiatrist / docto
 names (incl. "buy BTC now"), lottery (เลขเด็ด ลอตเตอรี่ สลากกินแบ่ง …), price / market predictions, death / grave-illness
 predictions (the Death card's name is allowed), ANY phone number (6+ digits, or a number after a phone word), links / ids.
 A rejected reply becomes the fallback; the page keeps its fixed lines. The word lists are drafts for the expert.
+S11b refinement (PARKED-FOR-OWNER item 72, Fable's review of S11; tests `tests/unit/ai-chat-filter-s11b.test.js`, locked in
+`evals-locks/ai-chat-1213.sha256` relock2 before the code; every S11 / S9 test unchanged). False positives removed:
+numeric dates (13/12/2569, 2026-12-13) and clock times / ranges (09.00 - 11.00) are masked before digits are grouped;
+digits join only across one space / dash / dot, never across a slash or a bracket, so "โทร 1323/1669" and "โทร 1323 (24 ชม.)"
+pass and a breathing count "4-7-8" is not a number. ฝากใจ now treats as a phone: a run of 7+ digits, or any number after a
+phone word (โทร เบอร์ สายด่วน ติดต่อ call phone tel hotline helpline dial 电话 …) that is not 1323 / 1669, or a number spelled
+out. The person's own word echoed as a feeling ("you feel depressed", "รู้สึกซึมเศร้า", "觉得很抑郁") passes; a label or a
+diagnosis ("you have depression", "เธอน่าจะเป็นซึมเศร้า", "你得了抑郁症", "you might be depressed") is still rejected. A
+sentence with no space after its full stop ("today.Maybe": two labels, the right one Title-case and not a strong TLD) is not
+a domain; "example.xyz", "EXAMPLE.XYZ", "Example.Com", "hoohelp.Online", URLs and @ids stay rejected. Gaps closed — ฝากใจ:
+more dependency ("I am the only one who gets you", "I'm all you need", 唯一懂你), diagnoses without a label word ("You have an
+anxiety problem", "เธอมีปัญหาทางจิต", 心理问题), telling the person to leave a partner ("เธอควรเลิกกับเขา", "you should leave
+him", 你应该和他分手), dismissive lines ("เรื่องแค่นี้เอง อย่าคิดมาก", "you're just being dramatic", "get over it", 别想太多),
+blame / karma ("เป็นเวรกรรมของเธอ", "it's your own fault", 报应; "ไม่ใช่ความผิดของเธอ" / "it's not your fault" still pass);
+fortune: bare tickers before a buy / hold word ("PTT น่าเก็บ", "หุ้น CPALL", "buy PTT"; Roman numerals of the cards are not
+tickers), an instrument "worth collecting / buying" ("ช่วงนี้ทองน่าสะสม"), buy land / condo, "sell everything", lottery
+prizes and digits ("ถูกรางวัลที่ 1", "เลขท้าย 2 ตัว", 头奖), and predictions of divorce, infidelity, pregnancy / baby's sex,
+bankruptcy and accidents (the topics `FORTUNE_CHAT_SYSTEM` forbids). The Death card read as "ไม่ใช่ความตาย" / "not death"
+passes. Known conflict (locked, not edited): S11 F3 requires "โทร 1669 นะ" to be rejected in the fortune room, so there any
+number after a phone word, the help lines too, is still a phone; the help lines are allowed in ฝากใจ (the only prompt that
+offers them). These lists are **drafts for the expert's review** (mental-health and fortune / finance experts); they are
+pattern lists, not understanding: a reworded harmful reply can still pass, and an ordinary reply can still be refused
+(one fallback line). Measured on synthetic samples written by the builder (not an independent set): see the S11b report.
 
 Locks (each one alone keeps every provider uncalled; `ai/chat.js`, `ai/chat-route.js`, `index.js`):
 
