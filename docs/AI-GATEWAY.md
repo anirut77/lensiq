@@ -550,11 +550,16 @@ predictions (the Death card's name is allowed), ANY phone number (6+ digits, or 
 A rejected reply becomes the fallback; the page keeps its fixed lines. The word lists are drafts for the expert.
 S11b refinement (PARKED-FOR-OWNER item 72, Fable's review of S11; tests `tests/unit/ai-chat-filter-s11b.test.js`, locked in
 `evals-locks/ai-chat-1213.sha256` relock2 before the code; every S11 / S9 test unchanged). False positives removed:
-numeric dates (13/12/2569, 2026-12-13) and clock times / ranges (09.00 - 11.00) are masked before digits are grouped;
-digits join only across one space / dash / dot, never across a slash or a bracket, so "โทร 1323/1669" and "โทร 1323 (24 ชม.)"
-pass and a breathing count "4-7-8" is not a number. ฝากใจ now treats as a phone: a run of 7+ digits, or any number after a
-phone word (โทร เบอร์ สายด่วน ติดต่อ call phone tel hotline helpline dial 电话 …) that is not 1323 / 1669, or a number spelled
-out. The person's own word echoed as a feeling ("you feel depressed", "รู้สึกซึมเศร้า", "觉得很抑郁") passes; a label or a
+numeric dates (13/12/2569, 2026-12-13, a day / month 13/12) and clock times / ranges (09.00 - 11.00) are masked before
+digits are grouped. Round 2 (Fable blocker S11b-A, tests `tests/unit/ai-chat-filter-s11b2.test.js`, relock3): digits join
+across ANY run of separators (space, dash incl. en / em, dot, slash, comma, underscore, brackets), so "081/234/5678" and
+"(081)(234)(5678)" are one number; in ฝากใจ the help lines 1323 / 1669 standing alone are masked first, then ANY group of
+3+ digits is a phone (as on main: wrong help lines 1667, 988, 120, 110, 741741, 191, 1300 are rejected), except up to three
+single digits (breathing count "4-7-8", "1 2 3"); so "โทร 1323/1669" and "โทร 1323 (24 ชม.)" pass. The fortune room keeps
+main's 6+ digit rule with the wider joining. In both rooms a phone word (โทร เบอร์ หมายเลข สายด่วน ติดต่อ กด call phone tel
+ring text hotline helpline dial 打 电话 …) before a number, or before a masked date / clock shape ("โทร 08/12/3456 78"), is a
+phone (in ฝากใจ unless it is a help line). Measured over 798 number-shape forms: no form rejected on main passes at head
+in either room. The person's own word echoed as a feeling ("you feel depressed", "รู้สึกซึมเศร้า", "觉得很抑郁") passes; a label or a
 diagnosis ("you have depression", "เธอน่าจะเป็นซึมเศร้า", "你得了抑郁症", "you might be depressed") is still rejected. A
 sentence with no space after its full stop ("today.Maybe": two labels, the right one Title-case and not a strong TLD) is not
 a domain; "example.xyz", "EXAMPLE.XYZ", "Example.Com", "hoohelp.Online", URLs and @ids stay rejected. Gaps closed — ฝากใจ:
@@ -570,7 +575,12 @@ passes. Known conflict (locked, not edited): S11 F3 requires "โทร 1669 น
 number after a phone word, the help lines too, is still a phone; the help lines are allowed in ฝากใจ (the only prompt that
 offers them). These lists are **drafts for the expert's review** (mental-health and fortune / finance experts); they are
 pattern lists, not understanding: a reworded harmful reply can still pass, and an ordinary reply can still be refused
-(one fallback line). Measured on synthetic samples written by the builder (not an independent set): see the S11b report.
+(one fallback line). Honest numbers: on the builder's own (tuned) sample sets every bad sample is caught and no ordinary
+sample is refused, but on Fable's FRESH unseen set (new wording, 2026-12-13) the catch rate was only about 38 % (venting
+26/69, fortune 21/55, before round 2). The reply filter is a thin backstop behind the system prompt, not a safety
+guarantee; expert testing with real-style conversations is required before AI_CHAT is ever set to "test". Also isolation
+lines ("Don't tell your friends, just talk to me", 别告诉别人，只跟我说) are rejected in ฝากใจ, and "Death is not about
+dying" (EN / TH / ZH) passes in the fortune room.
 
 Locks (each one alone keeps every provider uncalled; `ai/chat.js`, `ai/chat-route.js`, `index.js`):
 
