@@ -7,6 +7,10 @@
 // overlay). Files that fail the aspect / by-eye checks and files that have not landed are not wired (the page keeps today's art).
 // Written and locked BEFORE the code (~/LENSIQ-field/evals/ux-s10f-art4-1213/). Unit tests only (no new e2e file: Chrome shards
 // are near their 50-min ceiling). Fails on origin/integ-ux-s10e f2e99ad1 (set 4 skipped: no class, no manifest code, no wiring).
+// RELOCK 1 (2026-12-13, found on the first run against the code; ~/LENSIQ-field/evals/ux-s10f-art4-1213/relock1/): test fault only — F4 compared
+// the plain objects FACE / BROW / SIAMSI of the module's vm realm with deepStrictEqual against objects of this realm (different
+// Object.prototype, so equal tables failed); they are copied into this realm first ({ ...x }), as the arrays already were
+// (Array.from). Same expected values; nothing loosened.
 //   F1 the encoder knows set 4: SET4 two-letter classes (klass()), steps per class (SM4 one 960 step), CODE_RE matches AP01 /
 //      FS1, image-jobs-4.tsv is read, SKIP_PREFIXES empty
 //   F2 manifest set-4 codes: class / name / steps / formats (AVIF + WebP + JPEG, PNG <= 192 for the transparent SM1-SM3), files
@@ -147,10 +151,10 @@ test("F4 mappings and picture data", () => {
   assert.deepEqual(Object.keys(a.LOOK), CARDS, "LOOK card ids");
   assert.deepEqual(Object.values(a.LOOK), range("LK", 28, 2), "LOOK codes");
   for (const id of CARDS) assert.ok(look.IDS.includes(id), "card id of lensiq-look-art.js: " + id);
-  assert.deepEqual(a.FACE, { wood: "FS1", fire: "FS2", earth: "FS3", metal: "FS4", water: "FS5" });
+  assert.deepEqual({ ...a.FACE }, { wood: "FS1", fire: "FS2", earth: "FS3", metal: "FS4", water: "FS5" });
   const kb = require(path.join(ROOT, "faceread-kb.js"));
   for (const el of Object.keys(a.FACE)) assert.ok(kb.elements[el] && kb.elements[el].color, "element " + el);
-  assert.deepEqual(a.BROW, { straight: "EB1", willow: "EB2", crescent: "EB3", short: "EB5", sword: "EB6" });
+  assert.deepEqual({ ...a.BROW }, { straight: "EB1", willow: "EB2", crescent: "EB3", short: "EB5", sword: "EB6" });
   const fr = read("faceread.js");
   for (const cat of Object.keys(a.BROW)) assert.match(fr, new RegExp('return "' + cat + '";'), "brow type of faceread.js: " + cat);
   const hs = require(path.join(ROOT, "horoscope-kb.js"));
@@ -163,7 +167,7 @@ test("F4 mappings and picture data", () => {
   });
   assert.equal(a.dayIndex("#123456", hs.days), -1);
   assert.equal(a.dayIndex("", hs.days), -1);
-  assert.deepEqual(a.SIAMSI, { idle: "SM1", fall: "SM2", slip: "SM3", bg: "SM4" });
+  assert.deepEqual({ ...a.SIAMSI }, { idle: "SM1", fall: "SM2", slip: "SM3", bg: "SM4" });
   const all = new Set(Object.values(m.codes).flatMap(e => e.files.map(f => f.path)));
   for (const [key, box] of Object.entries(a.PLACE4)) {
     assert.ok(Array.isArray(box) && box.length === 2 && box.every(n => Number.isInteger(n) && n > 0 && n <= 160), "PLACE4." + key);
