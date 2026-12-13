@@ -77,6 +77,12 @@ Print and kiosk use the cream icon (`<source media="print">`; kiosk = cream only
    `<source>`, png / jpg as the `<img>` fallback.
 5. Wire a code: add it to `POSES` in `lensiq-ux-brand.js` (`{name, sizes}` from the manifest) and use
    `LQBrand.poseSrc(code, size, fmt)`. พี่ฮู้: when V01 lands, point `ART["p-hoo"]` / the ฝากใจ module at `p-hoo-v01`.
+6. Slot S10e (owner entry 125): own tarot cards arrive as 750x1250 or 971x1619 / 972x1619. `CARD_NORM = {"T": (750, 1250)}`
+   normalizes every card to ONE 3:5 size: each step is the exact 3:5 box of 750x1250 (240 -> 144x240, 480 -> 288x480, the steps
+   S10c set; the 375 / 750 above is history), resampled once from the original (LANCZOS, no crop, no bars; a card more than 3 %
+   off 3:5 fails the check and keeps the vendor art). The manifest records `"norm": [750, 1250]` per card (a changed norm
+   re-encodes). The AVIF re-compress rule (S10d: 240 <= 11 500, 480 <= 36 000 bytes; K3 worst draw <= 220 000) is unchanged.
+   Image set 4 (`SKIP_PREFIXES`: AP LK FS EB SM DY BD, entries 126-127) is skipped by every reader until its own slot (S10f).
 `--brand` rebuilds `art/brand/` from `brand/` (byte-identical on re-run). Needs Pillow >= 11 with AVIF
 (`python3 -m pip install --user "pillow>=11.3"`). No network.
 
