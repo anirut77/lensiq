@@ -1164,6 +1164,14 @@
    },
    "kind": "synthetic",
    "reason": "S11b round-2 fixtures: made-up phone-shaped strings in many separator forms (Thai mobile / Bangkok landline / +66 shapes) the AI chat reply filters must refuse; no real number"
+  },
+  {
+   "path": "art/ux/lensiq-look-lk13-128.jpg",
+   "types": {
+    "email": 1
+   },
+   "kind": "false-positive",
+   "reason": "false positive: compressed JPEG bytes of an illustrated look card (no text, no person data) happen to form an e-mail shape; encoded by tools/ux-images.py, deterministic"
   }
  ]
 }
