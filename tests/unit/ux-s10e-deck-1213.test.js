@@ -7,19 +7,24 @@
 // tooling ignores those codes cleanly. Written and locked BEFORE the code (~/LENSIQ-field/evals/ux-s10e-deck-1213/). Unit tests
 // only (no new e2e file: Chrome shards are near their 50-min ceiling). Fails on origin/main c69e3235 (E1 no normalized master
 // recorded / no CARD_NORM, E4 no set-4 skip list).
+// RELOCK 1 (2026-12-13, slot S10f, owner entries 126-127; ~/LENSIQ-field/evals/ux-s10e-deck-1213/relock1/): image set 4 is
+// now encoded and wired by slot S10f, so E4 no longer asks that set 4 be skipped (its own lock is
+// tests/unit/ux-s10f-art4-1213.test.js, F1-F7) and keeps what it guarded for the deck: no set-4 code in DECK, none with a card
+// normalization, the deck tooling unchanged. E6 keeps its 250 000-byte growth cap on everything that is NOT set 4 (set 4 has
+// its own cap, 3 200 000 bytes, in ux-s10f F7) and keeps "art/ux/ holds only manifest files". Nothing else changed.
 //   E1 every manifest T code records "norm": [750, 1250]; its original is within 3 % of 3:5; its files are exactly 144x240 (240)
 //      and 288x480 (480), AVIF + WebP + JPEG; tools/ux-images.py declares CARD_NORM = {"T": (750, 1250)}
 //   E2 the four redone cards are the owner's new files (sha256 + size pinned from the 2026-12-13 21:35 originals) and in DECK
 //   E3 the per-file caps survive the normalization: AVIF 240 <= 11 500, 480 <= 36 000 (S10d D2), every T file <= 20 000 / 60 000
 //      (S10c K3), card back + ten small + two large faces <= 220 000 for any draw; DECK holds the 69 that pass and only cards
 //      whose originals are not 3:5 (T03 T08 T09 T20 T21 TP01 TP10 TP14 TS05, as measured 2026-12-13) may be missing
-//   E4 image set 4 is ignored cleanly: tools/ux-images.py lists SKIP_PREFIXES with AP LK FS EB SM DY BD; no such code in the
-//      manifest, in WIRED or in DECK; no art/ux/ file named after them
+//   E4 (relock 1) image set 4 never touches the deck: no set-4 code (AP LK FS EB SM DY BD) in DECK or with a "norm"; the
+//      encoder classes set 4 apart (klass(): SM1 is not a science icon S, DY1 / BD1 are not D / B), CARD_NORM stays T only
 //   E5 switch OFF = zero new requests, zero byte change: budget pages (help / fortune / tarot / lek7), nav.js, build-site.mjs,
 //      lensiq-ux.js, lensiq-config.js, tarot-kb.js, tarot.js keep their main bytes; MODULES as on main (lensiq-ux-art.js?v=1
 //      pinned by S10 I5 / S10c K7); no page names art/ux/ or an art module; vendor deck + CREDITS stay
-//   E6 modest repo growth: art/ux/ total <= main's 15 821 706 + 250 000 bytes, tarot faces <= main's 9 814 010 x 1.03; no T
-//      step above 480 (no unused 512 / 1080 card files)
+//   E6 modest repo growth: art/ux/ total WITHOUT set 4 <= main's 15 821 706 + 250 000 bytes (relock 1; set 4 capped by
+//      ux-s10f F7), tarot faces <= main's 9 814 010 x 1.03; no T step above 480 (no unused 512 / 1080 card files)
 "use strict";
 const test = require("node:test");
 const assert = require("node:assert/strict");
@@ -109,18 +114,17 @@ test("E3 caps hold after normalization; DECK = the cards that pass", () => {
   assert.ok(deck.length >= 69 && deck.length <= 78, "deck " + deck.length + "/78");
 });
 
-test("E4 image set 4 (AP LK FS EB SM DY BD) is ignored cleanly by the shared tooling", () => {
+test("E4 image set 4 (AP LK FS EB SM DY BD) never touches the deck (relock 1: wired by slot S10f)", () => {
   const py = read("tools/ux-images.py");
-  const mm = /^SKIP_PREFIXES = \(([^)]*)\)/m.exec(py);
-  assert.ok(mm, "SKIP_PREFIXES in tools/ux-images.py");
-  const got = [...mm[1].matchAll(/"([A-Z]+)"/g)].map(x => x[1]);
-  for (const p of SET4) assert.ok(got.includes(p), "skips " + p);
-  assert.match(read("tools/ux-image-status.py"), /SKIP_PREFIXES|skipped\(/, "the status tool uses the skip list");
+  assert.match(py, /^CARD_NORM = \{"T": \(750, 1250\)\}/m, "CARD_NORM stays T only");
+  assert.match(py, /^def klass\(code\):/m, "set-4 classes apart from S / D / B");
   const a = art(), m = MAN();
   const re = new RegExp("^(" + SET4.join("|") + ")\\d");
-  for (const c of Object.keys(m.codes)) assert.doesNotMatch(c, re, "manifest code " + c);
-  for (const c of Object.keys(a.WIRED).concat(Object.keys(a.DECK))) assert.doesNotMatch(c, re, "wired / deck code " + c);
-  for (const f of fs.readdirSync(path.join(ROOT, "art/ux"))) assert.doesNotMatch(f, /-(ap|lk|fs|eb|sm|dy|bd)\d/i, "art/ux/" + f);
+  for (const c of Object.keys(a.DECK)) assert.doesNotMatch(c, re, "deck code " + c);
+  for (const [c, e] of Object.entries(m.codes)) if (re.test(c)) {
+    assert.equal(e.norm, undefined, c + " no card normalization");
+    assert.notEqual(e.class, "T", c + " class");
+  }
 });
 
 test("E5 switch OFF: zero new requests and zero byte change on the pages; readings untouched", () => {
@@ -156,7 +160,9 @@ test("E6 modest repo growth; no card step above 480", () => {
   const T = Object.keys(m.codes).filter(c => /^T/.test(c));
   const listed = Object.values(m.codes).reduce((s, e) => s + e.bytes, 0);
   assert.equal(m.total_bytes, listed, "total_bytes = sum of codes");
-  assert.ok(m.total_bytes <= 15821706 + 250000, "art/ux total " + m.total_bytes);
+  const re4 = new RegExp("^(" + SET4.join("|") + ")\\d");
+  const not4 = Object.entries(m.codes).filter(([c]) => !re4.test(c)).reduce((s, [, e]) => s + e.bytes, 0);
+  assert.ok(not4 <= 15821706 + 250000, "art/ux total without set 4 " + not4);
   const tb = T.reduce((s, c) => s + m.codes[c].bytes, 0);
   assert.ok(tb <= Math.round(9814010 * 1.03), "tarot faces " + tb);
   for (const c of T) for (const f of m.codes[c].files) assert.ok(f.size <= 480, f.path + " step");
