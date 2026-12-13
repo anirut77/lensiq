@@ -12,7 +12,12 @@
 //      the page's last content is not hidden under it; hidden at 1280 px; also on tarot.html; NOT on ?kiosk / ?booth
 //   E5 ?lang=en / ?lang=zh: hub, sheet and bar text hold no Thai; ZH shows Chinese
 //   E6 prefers-reduced-motion: the sheet has no transition / animation
+//   E7 (relock2) the read bar of a reading page (.lq-readbar, fortune-readbar.js) is never under the bottom bar: with ?dev=1 at 390 px
+//      on tarot.html the read bar sits right above #lqUxBar (no overlap); with ?dev=1&kiosk=1 (no bottom bar) and with the switch OFF
+//      it stays at the very bottom as on main
 //   every check: no uncaught exception
+// RE-LOCK relock2 (2026-12-13, branch ux-s1b-1213, Fable finding A after the ux-s1 merge): adds E7 (stricter) and wraps the long
+// innerText line of E5 over two lines (format only, same expression). E1-E6 assertions unchanged.
 // RE-LOCK relock1 (2026-12-13, before any counted run): E4 scrolls with behavior "instant" (styles.css sets html
 // scroll-behavior:smooth, so scrollTo(0, y) had not moved yet when the footer was measured). Same assertion: not looser.
 import { assert } from "./cdp.mjs";
@@ -160,7 +165,8 @@ export default async function ({ base, launch, check }) {
           await page.evaluate(`document.querySelector('.lqux-tile[data-topic="biz"]').click()`);
           await page.waitFor(`document.getElementById("lqUxSheet").open`, 3000);
           await sleep(300);
-          const txt = await page.evaluate(`["lqUxHub", "lqUxSheet", "lqUxBar", "lqUxSci"].map(id => { const e = document.getElementById(id); return e ? e.innerText + " " + (e.getAttribute("aria-label") || "") : "MISSING " + id; }).join(" | ")`);
+          const txt = await page.evaluate(`["lqUxHub", "lqUxSheet", "lqUxBar", "lqUxSci"].map(id => { const e = document.getElementById(id);
+            return e ? e.innerText + " " + (e.getAttribute("aria-label") || "") : "MISSING " + id; }).join(" | ")`);
           assert(!/MISSING/.test(txt), lang + ": " + txt.slice(0, 120));
           assert(!THAI.test(txt), lang + ": Thai left: " + (txt.match(/.{0,30}[฀-๿]+.{0,30}/) || [""])[0]);
           if (lang === "zh") assert(/[一-鿿]/.test(txt), "zh: Chinese shown");
@@ -179,6 +185,27 @@ export default async function ({ base, launch, check }) {
         assert(m[0].split(",").every(v => parseFloat(v) === 0), "no transition: " + m[0]);
         assert(m[1] === "none" || parseFloat(m[2]) === 0, "no animation: " + m[1] + " " + m[2]);
       } finally { await page.close(); }
+    });
+
+    await check("ux hub E7: the read bar sits above the bottom bar (dev), at the bottom without it (kiosk, off)", async () => {
+      const RB = `(() => { const r = document.querySelector(".lq-readbar:not([hidden])"), u = document.getElementById("lqUxBar");
+        const a = r && r.getBoundingClientRect(), b = u && getComputedStyle(u).display !== "none" ? u.getBoundingClientRect() : null;
+        return a && a.height ? { rt: a.top, rb: a.bottom, ut: b ? b.top : null, ub: b ? b.bottom : null } : false; })()`;
+      for (const [q, ux] of [["?dev=1", true], ["?dev=1&kiosk=1", false], ["", false]]) {
+        const page = await open(browser, base, "tarot.html" + q, { store: {} });
+        try {
+          const g = await page.waitFor(RB, 8000);
+          if (ux) {
+            assert(g.ut !== null && Math.round(g.ub) === 844, q + ": bottom bar at the bottom: " + JSON.stringify(g));
+            assert(g.rb <= g.ut + 1, q + ": read bar not under the bottom bar: " + JSON.stringify(g));
+            assert(g.rt >= 844 - 60 - 90, q + ": read bar right above the bottom bar: " + JSON.stringify(g));
+          } else {
+            assert(g.ut === null, q + ": no bottom bar");
+            assert(Math.round(g.rb) === 844, q + ": read bar at the very bottom as on main: " + JSON.stringify(g));
+          }
+          assert(exceptions(page).length === 0, q + ": " + exceptions(page));
+        } finally { await page.close(); }
+      }
     });
   } finally { await browser.close(); }
 }
