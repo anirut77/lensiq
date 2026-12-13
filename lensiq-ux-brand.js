@@ -54,8 +54,9 @@
   };
   /** mascot art per mascot id: พี่ฮู้ uses the หมอฮู้ files until V01 lands (tools/ux-images.py) */
   var ART = { "mor-hoo": "mor-hoo", "p-hoo": "mor-hoo" };
-  /** poses wired here, from tools/ux-images.py (art/ux/manifest.json: code -> name + sizes); the others wait for slot S10 */
-  var POSES = { P01: { name: "mor-hoo-p01", sizes: [64, 192, 512] } };
+  /** poses offered to the slots (art/ux/manifest.json of tools/ux-images.py: code -> name + sizes); no page uses one yet:
+   * wiring is slot S10's (mascotPicture(kind, px, code) / poseSrc) */
+  var POSES = { P01: { name: "mor-hoo-p01", sizes: [64, 192, 512] }, P02: { name: "mor-hoo-p02", sizes: [64, 192, 512] } };
   /** mascot size in CSS px per placement (the file is picked for 2x screens) */
   var KINDS = { hub: 56, sheet: 28, ritual: 56, result: 44, logo: 28 };
 
@@ -173,7 +174,7 @@
     if (k === "hub") {
       m = D.createElement("figure"); m.className = "lqb-hub lqb-m"; m.setAttribute("data-lqb", "hub"); m.setAttribute("data-i18n-skip", "");
       m.setAttribute("role", "img"); m.setAttribute("data-lqb-aria", "mascot.alt"); m.setAttribute("aria-label", tx("mascot.alt"));
-      var p = mascotPicture("hubpic", KINDS.hub, "P01"); p.removeAttribute("data-lqb"); m.appendChild(p); // P01 = the welcome pose
+      var p = mascotPicture("hubpic", KINDS.hub); p.removeAttribute("data-lqb"); m.appendChild(p); // poses (P01 …) are wired by S10
       var cap = D.createElement("figcaption"); cap.setAttribute("aria-hidden", "true"); cap.setAttribute("data-lqb-name", "mascot"); cap.textContent = mascotName();
       m.appendChild(cap);
       el.insertBefore(m, el.firstChild);

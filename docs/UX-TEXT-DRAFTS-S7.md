@@ -49,11 +49,11 @@ speaking line yet (no place reads naturally without editing S1-S3 text); proposa
 | fakduang-icon-cream-512 | 14 019 | 24 882 | — |
 
 `art/ux/` — made by `python3 tools/ux-images.py` from `~/Desktop/LENSIQ-review/ux/images-in/`; `art/ux/manifest.json` lists
-every code, its files and bytes. Now: P01 (welcome pose, wired to the hub mascot) 8 files 109 244 bytes; P02 (not wired,
-for S10) 8 files 114 035 bytes; 97 of 99 codes missing, 0 empty.
+every code, its files and bytes. Now: P01 8 files 109 244 bytes; P02 8 files 114 035 bytes (offered in `POSES`; no page
+uses them yet: wiring is S10's); 97 of 99 codes missing, 0 empty.
 
 What a page asks for when the switch is ON (fortune.html, Chrome, 2x screen): favicon night-64.png 1 830 + logo
-night-64.avif 1 327 + hub mor-hoo-p01-192.avif 8 622 (+ the sheet mascot mor-hoo-64.avif 2 249 when a topic is opened) ≈ 11.8 KB;
+night-64.avif 1 327 + hub mor-hoo-192.avif 7 256 (+ the sheet mascot mor-hoo-64.avif 2 249 when a topic is opened) ≈ 10.4 KB;
 the share card adds mor-hoo-192.webp 9 416 once a result is shared. Switch OFF: 0 requests, 0 bytes.
 Print and kiosk use the cream icon (`<source media="print">`; kiosk = cream only, favicon too).
 
@@ -85,7 +85,7 @@ Print and kiosk use the cream icon (`<source media="print">`; kiosk = cream only
 | slot | target | S7 hook |
 |---|---|---|
 | S1 | `lensiq-ux.js` MODULES | ONE line: `"lensiq-ux-brand.js?v=1"` first in the list (loader only) |
-| S1 | `#lqUxHub` (event `lqux:hub`) | figure `[data-lqb="hub"]` (P01, 56 px, name caption) floated right, first child of the hub |
+| S1 | `#lqUxHub` (event `lqux:hub`) | figure `[data-lqb="hub"]` (mor-hoo, 56 px, name caption) floated right, first child of the hub |
 | S1 | `#lqUxSheet h2` (event `lqux:sheet`) | `[data-lqb="sheet"]` 28 px at the end of the heading |
 | S2 | `dialog.lqr` (ritual veil) | `[data-lqb="ritual"]` 56 px before the step heading (MutationObserver) |
 | S3 | `.lqux-res .lqux-energy` | `[data-lqb="result"]` 44 px above "พลังของวันนี้" (re-added if S3 rebuilds the frame) |
