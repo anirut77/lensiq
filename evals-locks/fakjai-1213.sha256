@@ -9,3 +9,8 @@ c963dc3995a6f76893bb892b5de2951e93883884c8788a4fdb54868259a9c5f8  tests/unit/fak
 778350f3a065e42a2502698bd13321a7f116e0d5bdd7f63286b1fc9f6b774252  tests/unit/fakjai-nonet.test.js  # repo file (same commit as lock 2026-12-13T03:20:05Z; field: ~/LENSIQ-field/evals/fakjai-1213/fakjai-nonet.test.js)
 3b5b40991cf8fd21f7ebb6259df3a0535dc5bfe247cd66a65cb575f64d8863bf  tests/e2e/fakjai-shell.e2e.mjs  # repo file (same commit as lock 2026-12-13T03:20:05Z; field: ~/LENSIQ-field/evals/fakjai-1213/fakjai-shell.e2e.mjs)
 # field only NOTE.txt (lock 2026-12-13T03:20:05Z: no repo file uses it)
+# locked 2026-12-13T04:02:19Z (tools/eval-guard.mjs lock, 2 files)
+f96643da53cc4a8861b3fc5fe7cadae5984da3aec78298d01e45f20807096c8a  relock1/fakjai-shell.e2e.mjs
+6117374972228eaed4bb7a4d8524c16eadb8b4fb4ffcecd5dcc7160ce68db93a  relock1/NOTE.txt
+f96643da53cc4a8861b3fc5fe7cadae5984da3aec78298d01e45f20807096c8a  tests/e2e/fakjai-shell.e2e.mjs  # repo file (same commit as lock 2026-12-13T04:02:19Z; field: ~/LENSIQ-field/evals/fakjai-1213/relock1/fakjai-shell.e2e.mjs)
+# field only relock1/NOTE.txt (lock 2026-12-13T04:02:19Z: no repo file uses it)

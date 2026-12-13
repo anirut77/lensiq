@@ -11,6 +11,9 @@
 //   F4  delete my data: after the chat (stats consent on) the fj-consent / fj-stats / fj-chat keys exist; "ลบข้อมูลของฉัน"
 //       + confirm removes every fj-* key while lq-dev, lq-fortune-calm and a fortune key survive; the consent screen returns
 //   F5  EN / ZH screens contain no Thai; no uncaught exception anywhere
+// RE-LOCK 1 (2026-12-13, first run, test bug only): the harness's off-page preview (cdp.mjs OFF_PREVIEW) removes every
+//   #lqOff notice unless a page is opened with { offNotice: true }, so F1 could never see the off sentence. F1 now opens the
+//   page with offNotice: true (as the harness asks for any test of the off state). No assertion changed.
 import { assert } from "./cdp.mjs";
 
 const sleep = ms => new Promise(r => setTimeout(r, ms));
@@ -20,8 +23,8 @@ const SHARED = new Set(["/lensiq-thai-canon.js", "/fortune-crisis-net.js", "/len
 const exceptions = page => page.consoleErrors.filter(e => e.kind === "exception").map(e => String(e.text).slice(0, 200));
 const paths = page => page.requests.map(r => new URL(r.url)).filter(u => !/favicon\.ico$/.test(u.pathname));
 
-async function open(browser, base, url, store) {
-  const page = await browser.newPage(null, { isolated: true });
+async function open(browser, base, url, store, offNotice = false) {
+  const page = await browser.newPage(null, { isolated: true, offNotice });
   await page.send("Emulation.setDeviceMetricsOverride", { width: 390, height: 844, deviceScaleFactor: 1, mobile: true });
   if (store) {
     await page.goto(`${base}/robots.txt`);
@@ -65,7 +68,7 @@ export default async function ({ base, launch, check }) {
   const browser = await launch();
   try {
     await check("fakjai F1: switch off — only the off sentence, two requests, nothing stored", async () => {
-      const page = await open(browser, base, "fakjai/fakjai.html", { local: {}, session: {} });
+      const page = await open(browser, base, "fakjai/fakjai.html", { local: {}, session: {} }, true);
       try {
         const got = paths(page).map(u => u.pathname.replace(/^.*\/fakjai\//, "fakjai/"));
         assert(JSON.stringify(got) === JSON.stringify(["fakjai/fakjai.html", "fakjai/fakjai-config.js"]), "requests: " + got);
