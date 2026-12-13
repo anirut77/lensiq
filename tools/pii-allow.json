@@ -1054,6 +1054,14 @@
    "reason": "synthetic sequential test number typed into the numbers page (numerology input) to prove print / share leave typed text out; not a real number"
   },
   {
+   "path": "tests/e2e/ux-s3-result.e2e.mjs",
+   "types": {
+    "phone": 1
+   },
+   "kind": "synthetic",
+   "reason": "synthetic sequential test number typed into the numbers page (the same one as fortune-share-print-kit.mjs) to compare the reading with the UX switch on and off; not a real number"
+  },
+  {
    "path": "tests/e2e/fortune-share-print-kit.mjs",
    "types": {
     "phone": 4
