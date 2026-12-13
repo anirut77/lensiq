@@ -19,3 +19,9 @@ db89127643d5b2d9e4454a1a17b8fdd0aa33000111e7a99430bacda2d1402e85  relock2/fakjai
 102eaec404693f556df6dc9b281613b49827de0919edc2098d80fad76053d0ca  relock2/NOTE.txt
 db89127643d5b2d9e4454a1a17b8fdd0aa33000111e7a99430bacda2d1402e85  tests/unit/fakjai-off.test.js  # repo file (same commit as lock 2026-12-13T05:58:28Z; field: ~/LENSIQ-field/evals/fakjai-1213/relock2/fakjai-off.test.js)
 # field only relock2/NOTE.txt (lock 2026-12-13T05:58:28Z: no repo file uses it)
+# locked 2026-12-13T07:13:23Z (tools/eval-guard.mjs lock, 2 files)
+bcf4bc77165c65988ef424c79a929d657ed9e3e6a6e1b40374c98d74cabb633a  relock3/fakjai-stats-s11.test.js
+a614e7446b26d7e3b2568c6b12105e208b89c8323b84b0fbe974e2fc4be158b9  relock3/NOTE.txt
+bcf4bc77165c65988ef424c79a929d657ed9e3e6a6e1b40374c98d74cabb633a  tests/unit/fakjai-stats-s11.test.js  # repo file (same commit as lock 2026-12-13T07:13:23Z; field: ~/LENSIQ-field/evals/fakjai-1213/relock3/fakjai-stats-s11.test.js)
+# field only relock3/NOTE.txt (lock 2026-12-13T07:13:23Z: no repo file uses it)
+# relock3 (slot S11, PARKED-FOR-OWNER item 71 finding S8-A): NEW tests/unit/fakjai-stats-s11.test.js locked BEFORE the code (keyword counts with complementary suppression: with AND without each 0 or >= K). Branch ux-s11-1213, base origin/main 9c1ae196. On base K1 and K2 fail; K3 is a guard that already holds. Stricter only.
