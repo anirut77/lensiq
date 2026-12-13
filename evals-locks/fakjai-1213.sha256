@@ -1,0 +1,11 @@
+# locked 2026-12-13T03:20:05Z (tools/eval-guard.mjs lock, 5 files)
+86d7af9a750661fe3e60dda9a56913c674703ad27ee98905946789cdb8928328  fakjai-logic.test.js
+c963dc3995a6f76893bb892b5de2951e93883884c8788a4fdb54868259a9c5f8  fakjai-off.test.js
+778350f3a065e42a2502698bd13321a7f116e0d5bdd7f63286b1fc9f6b774252  fakjai-nonet.test.js
+3b5b40991cf8fd21f7ebb6259df3a0535dc5bfe247cd66a65cb575f64d8863bf  fakjai-shell.e2e.mjs
+b3ae68c3b185f3eca1fc637c72d542e6ba6b3f09c7d663b474cef567d98d3197  NOTE.txt
+86d7af9a750661fe3e60dda9a56913c674703ad27ee98905946789cdb8928328  tests/unit/fakjai-logic.test.js  # repo file (same commit as lock 2026-12-13T03:20:05Z; field: ~/LENSIQ-field/evals/fakjai-1213/fakjai-logic.test.js)
+c963dc3995a6f76893bb892b5de2951e93883884c8788a4fdb54868259a9c5f8  tests/unit/fakjai-off.test.js  # repo file (same commit as lock 2026-12-13T03:20:05Z; field: ~/LENSIQ-field/evals/fakjai-1213/fakjai-off.test.js)
+778350f3a065e42a2502698bd13321a7f116e0d5bdd7f63286b1fc9f6b774252  tests/unit/fakjai-nonet.test.js  # repo file (same commit as lock 2026-12-13T03:20:05Z; field: ~/LENSIQ-field/evals/fakjai-1213/fakjai-nonet.test.js)
+3b5b40991cf8fd21f7ebb6259df3a0535dc5bfe247cd66a65cb575f64d8863bf  tests/e2e/fakjai-shell.e2e.mjs  # repo file (same commit as lock 2026-12-13T03:20:05Z; field: ~/LENSIQ-field/evals/fakjai-1213/fakjai-shell.e2e.mjs)
+# field only NOTE.txt (lock 2026-12-13T03:20:05Z: no repo file uses it)
