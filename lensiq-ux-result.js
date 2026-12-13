@@ -27,13 +27,13 @@
   const L = {
     th: { frame: "สรุปผลการดู", result: "ผลการดู", summary: "สรุป", details: "รายละเอียด", open: "อ่านรายละเอียดทั้งหมด", fold: "พับรายละเอียด",
       advice: "คำแนะนำ", energy: "พลังของวันนี้", share: "บันทึก / แชร์", again: "ดูใหม่", other: "ดูศาสตร์อื่น",
-      deeper: "อยากรู้ลึกกว่านี้", tryNext: "ลองดู", printShort: "พิมพ์ฉบับย่อ", soon: "เร็วๆ นี้" },
+      deeper: "อยากรู้ลึกกว่านี้", tryNext: "ลองดู", printShort: "พิมพ์ฉบับย่อ" },
     en: { frame: "Reading summary", result: "Your reading", summary: "Summary", details: "Details", open: "Read all details", fold: "Fold details",
       advice: "Advice", energy: "Today's energy", share: "Save / share", again: "Read again", other: "Another reading",
-      deeper: "Want to go deeper?", tryNext: "Try", printShort: "Print short version", soon: "Coming soon" },
+      deeper: "Want to go deeper?", tryNext: "Try", printShort: "Print short version" },
     zh: { frame: "解读摘要", result: "你的解读", summary: "摘要", details: "详细内容", open: "阅读全部详情", fold: "收起详情",
       advice: "建议", energy: "今日能量", share: "保存 / 分享", again: "再看一次", other: "看其他占卜",
-      deeper: "想了解更深入？", tryNext: "试试", printShort: "打印简版", soon: "即将推出" },
+      deeper: "想了解更深入？", tryNext: "试试", printShort: "打印简版" },
   };
 
   /* ---------- sciences: name, symbol, related science, energy pool (8 a science; index i is the same sentence in each language) ---------- */
