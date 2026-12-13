@@ -163,3 +163,17 @@ window.LENSIQ_FORTUNE_THEME = window.LENSIQ_FORTUNE_THEME || "a";
   /** @type {any} */ (window).LQFortuneTheme = { apply: apply };
   if (typeof document !== "undefined") apply(document);
 })();
+
+// UX round (owner entry 113): the ONE customer switch, OFF until the owner turns it on; dev mode shows it. LQUX.on() + lazy lensiq-ux.js: docs/CONFIG-NOTES.md
+window.LENSIQ_UX_ON = window.LENSIQ_UX_ON === true;
+(function () {
+  var W = /** @type {any} */ (window);
+  var dev = function () {
+    try { var m = /[?&]dev=([01])\b/.exec(String(location.search || "")); return m ? m[1] === "1" : localStorage.getItem("lq-dev") === "1"; } catch (e) { return false; }
+  };
+  W.LQUX = W.LQUX || { on: function () { return W.LENSIQ_UX_ON === true || dev(); } };
+  if (!W.LQUX.on() || typeof document === "undefined" || document.querySelector('script[src*="lensiq-ux.js"]')) return;
+  var me = /** @type {HTMLScriptElement|null} */ (document.currentScript), s = document.createElement("script");
+  s.src = (me && me.src ? me.src.replace(/[^/]*$/, "") : "") + "lensiq-ux.js?v=1";
+  (document.head || document.documentElement).appendChild(s);
+})();

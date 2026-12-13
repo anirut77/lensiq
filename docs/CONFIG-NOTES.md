@@ -220,3 +220,12 @@ tick with no reading on screen IS cleared (unlike known limit 1 of the kiosk pag
 again at the same address without its #fragment: typed birth data, names, the reading, a pet photo and the camera are gone and ?booth stays.
 A booth may set `window.LENSIQ_BOOTH_IDLE_MS` (a number >= 2000; anything else = 60 s); it has no effect without ?booth. Tests:
 tests/unit/booth-idle-1206.test.js, tests/e2e/booth-idle-1206.e2e.mjs.
+UX round switch (owner entry 113, 2026-12-13, slot S1): `window.LENSIQ_UX_ON` is the ONE customer switch for the whole UX round
+(topic-first hub, bottom sheet, mobile bottom bar, ritual steps, result frame, daily card, business-guidance topic). Default `false`
+(only a pre-set `true` turns it on); it stays off until the owner turns it on. `window.LQUX.on()` is the only check every slot uses: true
+when `LENSIQ_UX_ON` is true OR dev mode is active (`?dev=1`, or localStorage `lq-dev` = "1" as nav.js devHook writes it; `?dev=0` wins;
+blocked storage = off). `lensiq-config.js` defines `LQUX.on()` on every page that loads it and, only when it is on, appends
+`lensiq-ux.js?v=1` once (never a static tag on a page), so customers get no extra request, no new element and no visible change.
+`lensiq-ux.js` keeps the same contract when it runs and holds the S1 hub / bottom sheet / bottom bar code. nav.js bytes stay
+untouched (K3P pin). Pages call `window.LQUX && window.LQUX.on()` (a cached older config has no LQUX). Test:
+tests/unit/ux-switch-1213.test.js.
