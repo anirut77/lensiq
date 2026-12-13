@@ -1,0 +1,7 @@
+# locked 2026-12-13T08:42:28Z (tools/eval-guard.mjs lock, 3 files)
+2912e474ee23c0dfcd0120b2fda08e8e724bdc099994af43398ab58bf7429a94  plate-synth.test.js
+9837cca03275499e6c8c874e2ee7bcc89f32a3cfac69b95375746ff5f1ec792a  test_plate_synth_render.py
+bf1903eccce87abbd20ce690f745d72af8360a581e14bdab6b3aa980552c5b93  NOTE.txt
+2912e474ee23c0dfcd0120b2fda08e8e724bdc099994af43398ab58bf7429a94  tests/unit/plate-synth.test.js  # repo file (same commit as lock 2026-12-13T08:42:28Z; field: ~/LENSIQ-field/evals/plate-synth-1213/plate-synth.test.js)
+9837cca03275499e6c8c874e2ee7bcc89f32a3cfac69b95375746ff5f1ec792a  tests/python/test_plate_synth_render.py  # repo file (same commit as lock 2026-12-13T08:42:28Z; field: ~/LENSIQ-field/evals/plate-synth-1213/test_plate_synth_render.py)
+# field only NOTE.txt (lock 2026-12-13T08:42:28Z: no repo file uses it)
