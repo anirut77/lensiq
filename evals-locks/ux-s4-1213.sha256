@@ -1,0 +1,5 @@
+# locked 2026-12-13T01:06:05Z (tools/eval-guard.mjs lock, 2 files)
+5715f8139ddc98f71c9c72872a16997e41529410175d7a747c86a345096c806a  ux-s4-today.test.js
+59bed8b59c183b17659879a892231ce5141283f4ca466f2041f9a9175f0a6d9f  NOTE.txt
+5715f8139ddc98f71c9c72872a16997e41529410175d7a747c86a345096c806a  tests/unit/ux-s4-today.test.js  # repo file (same commit as lock 2026-12-13T01:06:05Z; field: ~/LENSIQ-field/evals/ux-s4-1213/ux-s4-today.test.js)
+# field only NOTE.txt (lock 2026-12-13T01:06:05Z: no repo file uses it)
