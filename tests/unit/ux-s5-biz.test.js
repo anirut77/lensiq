@@ -36,9 +36,14 @@ const load = () => require(path.join(ROOT, "lensiq-ux-biz.js"));
 /* forbidden terms (owner hard rule 5 / spec section 5) */
 const BAD = {
   any: [/[0-9๐-๙０-９]/, /[$€£¥฿₿%％]/],
-  en: [/\b(?:stocks?|shares?|equit(?:y|ies)|crypto\w*|bitcoin|btc|eth|coins?|tokens?|gold|silver|oil|forex|fx|etfs?|funds?|bonds?|options?|futures|tickers?|nasdaq|nyse|dow|index|indices|prices?|priced|pricing|buy\w*|bought|sell\w*|sold|predict\w*|prediction|forecast\w*|prophec\w*|bull\w*|bear\w*|rally|surge\w*|plunge\w*|crash\w*|soar\w*|guarantee\w*|profit\w*|returns?|yield\w*|dividend\w*|lucky number\w*|market\w*|baht|dollars?|usd|thb|cny|rmb|yuan|euros?|rich|wealth)\b/i,
+  en: [
+    /\b(?:stocks?|shares?|equit(?:y|ies)|crypto\w*|bitcoin|btc|eth|coins?|tokens?|gold|silver|oil|forex|fx|etfs?|funds?|bonds?)\b/i,
+    /\b(?:options?|futures|tickers?|nasdaq|nyse|dow|index|indices|prices?|priced|pricing|buy\w*|bought|sell\w*|sold|predict\w*)\b/i,
+    /\b(?:prediction|forecast\w*|prophec\w*|bull\w*|bear\w*|rally|surge\w*|plunge\w*|crash\w*|soar\w*|guarantee\w*|profit\w*)\b/i,
+    /\b(?:returns?|yield\w*|dividend\w*|lucky number\w*|market\w*|baht|dollars?|usd|thb|cny|rmb|yuan|euros?|rich|wealth)\b/i,
     /\b[A-Z]{2,5}\b/],
-  th: [/หุ้น|คริปโต|บิตคอยน์|เหรียญ|ทอง|กองทุน|พันธบัตร|ตราสาร|ราคา|ซื้อ|ขาย|ทำนาย|พยากรณ์|ขาขึ้น|ขาลง|ตลาด|กำไร|ปันผล|เก็งกำไร|รับประกัน|การันตี|รวย|โชคลาภ|เลขเด็ด|บาท|ดอลลาร์|หยวน|ฟอเร็กซ์|น้ำมัน|ดัชนี|ค่าเงิน|อัตราแลกเปลี่ยน|ผลตอบแทน|ควรลงทุน|ลงทุนเลย/],
+  th: [/หุ้น|คริปโต|บิตคอยน์|เหรียญ|ทอง|กองทุน|พันธบัตร|ตราสาร|ราคา|ซื้อ|ขาย|ทำนาย|พยากรณ์|ขาขึ้น|ขาลง|ตลาด|กำไร/,
+    /ปันผล|เก็งกำไร|รับประกัน|การันตี|รวย|โชคลาภ|เลขเด็ด|บาท|ดอลลาร์|หยวน|ฟอเร็กซ์|น้ำมัน|ดัชนี|ค่าเงิน|อัตราแลกเปลี่ยน|ผลตอบแทน|ควรลงทุน|ลงทุนเลย/],
   zh: [/股|币|黄金|金价|白银|原油|基金|债券|期货|期权|外汇|价|买|卖|预测|预言|预知|涨|跌|牛市|熊市|行情|市场|稳赚|保证|保本|收益|利润|回报|分红|发财|致富|元|美元|人民币|泰铢|指数|应该投资|马上投资/],
 };
 function badHits(text, lang) {
@@ -72,7 +77,8 @@ test("B2 the phase comes from zodiac.js relation of the birth animal to the sola
   assert.deepEqual(RELS.slice().sort(), Z.ORDER.slice().sort(), "zodiac.js still has these eight relations");
   // the same grouping zodiac.js uses for its years: full clash / co-clash / harmony-trine / neutral
   const zsrc = SRC("zodiac.js");
-  assert.match(zsrc, /\["full", "ชงเต็ม", \["clash"\], "care"\], \["co", "ชงร่วม", \["same", "harm", "punish", "break"\], "care"\], \["good", "ปีเสริมดวง", \["harmony", "trine"\], "good"\], \["neutral", "ปีปกติ", \["neutral"\], "ok"\]/);
+  assert.ok(zsrc.includes('["full", "ชงเต็ม", ["clash"], "care"], ["co", "ชงร่วม", ["same", "harm", "punish", "break"], "care"], ' +
+    '["good", "ปีเสริมดวง", ["harmony", "trine"], "good"], ["neutral", "ปีปกติ", ["neutral"], "ok"]'), "zodiac.js year groups unchanged");
   // compute() = Zodiac.relation(animal, LQPeriod.solarMonth(ms).branch), for many instants and every animal
   const t0 = Date.UTC(2026, 0, 1);
   for (let i = 0; i < 26; i++) {
