@@ -1140,6 +1140,14 @@
    },
    "kind": "synthetic",
    "reason": "S10 fixture: a made-up 10-digit mobile-shaped number the venting-room reply filter must refuse; no real number"
+  },
+  {
+   "path": "tests/unit/ai-chat-filter-s11.test.js",
+   "types": {
+    "phone": 6
+   },
+   "kind": "synthetic",
+   "reason": "S11 fixtures: made-up phone-shaped strings (Thai mobile / Bangkok landline / +66 shapes) the AI chat reply filters must refuse; no real number"
   }
  ]
 }
