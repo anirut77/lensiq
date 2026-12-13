@@ -1124,6 +1124,14 @@
    },
    "kind": "synthetic",
    "reason": "synthetic camera timestamp (Axis LPV \"datetime\" field, format YYYYMMDD HHMMSSFFF = the fixture's own made-up time) in lock commit c3876a2d; no person's data. Empty in the tree since 879e1257; this covers the history line seen by --range"
+  },
+  {
+   "path": "tests/unit/backend-ai-chat.test.js",
+   "types": {
+    "phone": 1
+   },
+   "kind": "synthetic",
+   "reason": "S10 fixture: a made-up 10-digit mobile-shaped number the venting-room reply filter must refuse; no real number"
   }
  ]
 }
