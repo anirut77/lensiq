@@ -22,7 +22,6 @@ Rules the drafts follow: polite, encouraging, no threats; "พลังของ
 | deeper | อยากรู้ลึกกว่านี้ | Want to go deeper? | 想了解更深入？ |
 | tryNext | ลองดู | Try | 试试 |
 | printShort | พิมพ์ฉบับย่อ | Print short version | 打印简版 |
-| soon | เร็วๆ นี้ | Coming soon | 即将推出 |
 
 ## Science names (`SCI.<science>.name`) and "go deeper" target
 
