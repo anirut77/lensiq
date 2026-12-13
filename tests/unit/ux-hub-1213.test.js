@@ -11,6 +11,8 @@
 //   T5 LQUX.BAR: 5 slots in order home, read, today, history, account, each with an href to an existing page and a label in 3 languages
 //   T6 LQUX.kiosk(search, shared, bodyClass): ?kiosk / ?booth / LENSIQ_SHARED_DEVICE / a xx-kiosk body class = kiosk (no bar)
 //   T7 the file loads without error on a page it does not handle and adds nothing when off (inert)
+// RE-LOCK relock1 (2026-12-13, before any counted run): T1 / T5 compare the ids with Array.from(...) instead of .map(...): arrays made
+// inside the vm context have another Array.prototype, so assert.deepEqual failed on equal ids. Same ids, same order: not looser.
 "use strict";
 const test = require("node:test");
 const assert = require("node:assert/strict");
@@ -51,7 +53,7 @@ const page = href => href.split("#")[0];
 test("T1 eight topics in spec order, 2-3 recommended sciences each, all of them science cards of fortune.html", () => {
   const T = UX().TOPICS;
   assert.ok(Array.isArray(T), "LQUX.TOPICS is an array");
-  assert.deepEqual(T.map(t => t.id), ORDER);
+  assert.deepEqual(Array.from(T, t => t.id), ORDER); // Array.from: the vm realm's arrays are not deepEqual to this realm's
   const cards = hubCards();
   assert.ok(cards.length >= 16, "fortune.html science cards: " + cards.length);
   for (const t of T) {
@@ -106,7 +108,7 @@ test("T4 no price, currency, ticker, coin, gold, buy-sell or market-direction wo
 
 test("T5 bottom bar: 5 slots home, read, today, history, account; existing pages; labels in 3 languages", () => {
   const ux = UX();
-  assert.deepEqual(ux.BAR.map(b => b.id), ["home", "read", "today", "history", "account"]);
+  assert.deepEqual(Array.from(ux.BAR, b => b.id), ["home", "read", "today", "history", "account"]);
   for (const b of ux.BAR) {
     assert.ok(fs.existsSync(path.join(ROOT, page(b.href))), b.id + ": " + b.href);
     for (const l of ["th", "en", "zh"]) assert.ok(ux.TEXT[l]["bar." + b.id], l + " bar." + b.id);

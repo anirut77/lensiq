@@ -13,6 +13,8 @@
 //   E5 ?lang=en / ?lang=zh: hub, sheet and bar text hold no Thai; ZH shows Chinese
 //   E6 prefers-reduced-motion: the sheet has no transition / animation
 //   every check: no uncaught exception
+// RE-LOCK relock1 (2026-12-13, before any counted run): E4 scrolls with behavior "instant" (styles.css sets html
+// scroll-behavior:smooth, so scrollTo(0, y) had not moved yet when the footer was measured). Same assertion: not looser.
 import { assert } from "./cdp.mjs";
 
 const THAI = /[฀-๿]/;
@@ -123,7 +125,7 @@ export default async function ({ base, launch, check }) {
       try {
         await barReady(page);
         const b = await page.evaluate(`(() => { const n = document.getElementById("lqUxBar"), r = n.getBoundingClientRect();
-          window.scrollTo(0, document.documentElement.scrollHeight); const last = [...document.querySelectorAll("footer, main")].pop();
+          window.scrollTo({ top: document.documentElement.scrollHeight, behavior: "instant" }); const last = [...document.querySelectorAll("footer, main")].pop();
           return { labels: [...n.querySelectorAll("a")].map(a => a.textContent.trim()), pos: getComputedStyle(n).position, top: r.top, bottom: r.bottom, h: r.height,
             label: n.getAttribute("aria-label"), lastBottom: last ? last.getBoundingClientRect().bottom : 0, barTop: n.getBoundingClientRect().top }; })()`);
         assert(b.labels.length === 5, "5 slots: " + b.labels);
