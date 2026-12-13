@@ -539,16 +539,28 @@ gateway). The rest of the body is the gateway's (`consent: true`, `providers`, `
 `{reply}`, fakjai `{reply, exercise: "breathing" | "thanks3" | "letgo" | null}`; a reply with a link, banned wording
 (illness labels, "only I understand you", fortune words in ฝากใจ; lottery / buy-sell calls in fortune) or a phone number
 other than 1323 / 1669 is never returned (`verify`, counted as `schema_mismatch` → `invalid_output`).
+S11 hardening (PARKED-FOR-OWNER item 71, `replyProblems` in `ai/chat.js`, tests `tests/unit/ai-chat-filter-s11.test.js`): the
+filters match a normalised copy (`matchText`: NFKC, zero-width / soft hyphen / bidi / control characters removed, sara am
+recomposed, Thai / Arabic-Indic digits folded, spaces collapsed; Thai / Chinese patterns also with every space removed, so
+"ซื้อ หุ้น" is caught). ฝากใจ rejects: phone numbers other than 1323 / 1669 (any digits, separators, spelled out), @ids / LINE
+ids / URLs / bare domains, fortune talk (ดวง ราศี ไพ่ ดูดวง …), illness labels (ซึมเศร้า, depression, 抑郁症 …), dependency
+phrases, medication talk (ยานอนหลับ …), psychiatrist / doctor referral. Fortune rejects: buy / sell / invest calls and coin
+names (incl. "buy BTC now"), lottery (เลขเด็ด ลอตเตอรี่ สลากกินแบ่ง …), price / market predictions, death / grave-illness
+predictions (the Death card's name is allowed), ANY phone number (6+ digits, or a number after a phone word), links / ids.
+A rejected reply becomes the fallback; the page keeps its fixed lines. The word lists are drafts for the expert.
 
 Locks (each one alone keeps every provider uncalled; `ai/chat.js`, `ai/chat-route.js`, `index.js`):
 
 1. `AI_CHAT` Worker var: only `"test"` opens the rooms; it is `"off"` in `[env.test.vars]` and in production (repeated
    because every test var is, locked prod-tooling T1; production does not route `/v1/ai/*` either). Off = 404
    `ai_chat_off` for both routes and their `/v1/ai/providers` data, before the request counter, the tester gate or D1.
-2. Crisis first (both rooms): every user message (any turn) and the reading go through the site's crisis net
+2. Crisis first (both rooms): every message of either role (any turn; S11: assistant turns too, and each also in its
+   `matchText` copy, so bidi / control characters cannot split a phrase) and the reading go through the site's crisis net
    (`fortune-ai.js` `FortuneAI.crisis.check`, imported as `merit.js` does). A signal answers status 200
    `{fallback: true, reason: "crisis", crisis: true, panel: "crisis"}` at once — no D1, no Turnstile, no limit, no budget,
    no provider — and the page opens its crisis panel (S8 `fakjai/fakjai-ui.js`). `build()` refuses crisis text again.
+   S11: `index.js` runs this check (`chat-route.js` `crisisFirst`) right after lock 1, BEFORE the request counter and the
+   tester gate, so a person in crisis never gets 403 / 429 / 503; other text goes on to them unchanged.
 3. Input validation and size limits (above).
 4. The gateway as for every feature: consent + shown providers, Turnstile, membership, per-user per-minute / per-day and
    global limits, monthly budget reserved before the call, fallback chain, JSON schema, `verify`.

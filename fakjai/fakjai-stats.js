@@ -5,8 +5,11 @@
  *   Raw text is never stored: makeRecord() reads the conversation to find keyword ids and returns ids only.
  *   aggregate(): one-way counts per field. A cell under K = 20 is hidden; when the hidden cells of a field add up to less
  *   than K, more cells are hidden (smallest first) until they reach K, so no small group can be found by subtraction.
+ *   Keywords (S11, item 71 finding S8-A): a keyword is a yes / no attribute, so its count also tells the conversations
+ *   WITHOUT it (total - count). Each keyword is treated as the two-cell partition {with, without} and suppressed like a
+ *   field: shown only when both cells are 0 or >= K.
  *   K can be raised, never lowered. Sending the counts to an agency needs an agreement first (owner); not built.
- * Pure (no DOM, no storage, no network). Tests: tests/unit/fakjai-logic.test.js. */
+ * Pure (no DOM, no storage, no network). Tests: tests/unit/fakjai-logic.test.js, tests/unit/fakjai-stats-s11.test.js. */
 (function (root) {
   "use strict";
   const K = 20;
@@ -112,7 +115,11 @@
     const kwc = count(r => r.keywords);
     /** @type {Record<string, number>} */ const byKeyword = {};
     let kwHidden = false;
-    for (const id of Object.keys(kwc)) { if (kwc[id] >= k) byKeyword[id] = kwc[id]; else kwHidden = true; }
+    // complementary suppression: {with, without} must each be 0 or >= k, else total - count would point at a small group
+    for (const id of Object.keys(kwc)) {
+      const p = suppress({ with: kwc[id], without: n - kwc[id] }, k);
+      if (p.out.with !== undefined) byKeyword[id] = kwc[id]; else kwHidden = true;
+    }
     const enough = n >= k;
     /** @param {{out: Record<string, number>}} p */
     const show = p => (enough ? p.out : {});

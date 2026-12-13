@@ -76,7 +76,7 @@ import { adminMailLog, mailStatus } from "./mail.js";
 import { fortuneRun, fortuneStatus } from "./fortune.js";
 import { adminGateway, adminPutGateway, adminUsage, aiRoute, providersInfo } from "./ai/gateway.js";
 import { AI_CHAT_OFF_BODY, aiChatEnabled, isChatFeature, isChatPath } from "./ai/chat.js";
-import { chatRoute } from "./ai/chat-route.js";
+import { chatRoute, crisisFirst } from "./ai/chat-route.js";
 import * as keystore from "./ai/keystore.js";
 import { LEGACY_KEY_UNUSED, getGateway, legacyKeyUnused } from "./ai/settings.js";
 import { medRoute } from "./med.js";
@@ -145,6 +145,13 @@ async function publicRoute(request, env, url, deps) {
   // AI chat rooms (S9, ai/chat.js): OFF unless AI_CHAT = "test" (written only in [env.test.vars], as "off") — refused before
   // the request cap, the tester gate or any database access; the consent-screen data of the rooms too
   if ((isChatPath(p) || (p === "/v1/ai/providers" && isChatFeature(url.searchParams.get("feature")))) && !aiChatEnabled(env)) return reply(AI_CHAT_OFF_BODY, 404);
+  // S9-D (item 71): crisis text in a chat room is answered with the crisis panel path BEFORE the request counter and the
+  // tester gate (no 403 / 429 / 503 for a person in crisis); no D1, nothing sent. Other text goes on unchanged.
+  if (isChatPath(p) && m === "POST") {
+    const first = await crisisFirst(env, request, p.slice("/v1/ai/".length), originAllowed(request, allow, { required: true }));
+    if (first.early) return reply(first.early[0], first.early[1]);
+    request = first.request; // the same bytes and headers (the body was read once above)
+  }
   const capped = await countRequest(env);
   if (!capped.ok) return json(capBody(capped.code), capped.code === "config_invalid" ? 503 : 429, { ...cors, "Retry-After": String(capped.retryAfter) });
   // deploy B3: tester access code (TESTER_GATE=required). Checked only on the gated routes below.
