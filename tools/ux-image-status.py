@@ -50,6 +50,9 @@ MAN = os.path.join(REPO, "art", "ux", "manifest.json")
 ART_JS = os.path.join(REPO, "lensiq-ux-art.js")
 WIRE_CLASSES = {"P", "S", "Z", "R"}
 WIRE_CODES = {"B01", "B04"}
+# encoded and kept in art/ux/ but wired nowhere yet (slot S10d, owner entry 124): the B2B category heroes G05-G11 for the
+# cat-*.html pages, where no UX module has a placement (no new page hook: the off state of those pages must not change)
+PARK_CLASSES = {"G"}
 OUTLINE_CLASSES = set("PSVZK")
 # looked at by eye (things a pixel check cannot see); a code here FAILS until the owner sends a new file (remove the line then)
 MANUAL = {
@@ -176,6 +179,11 @@ def deckable(code, man_codes):
     return code[0] == "T" and (c is None or c.get("approved", True))
 
 
+def parkable(code, man_codes):
+    c = man_codes.get(code)
+    return code[0] in PARK_CLASSES and (c is None or c.get("approved", True))
+
+
 def deck_block(man, failing):
     rows = []
     for code in sorted(man["codes"]):
@@ -250,7 +258,7 @@ def main():
         res[code] = check(code, p, J[code])
     failing = {c for c, r in res.items() if r[0] == "fail"}
     good = [c for c, r in res.items() if r[0] in ("ok", "warn")]
-    to_wire = [c for c in good if wireable(c, man["codes"]) or deckable(c, man["codes"])]
+    to_wire = [c for c in good if wireable(c, man["codes"]) or deckable(c, man["codes"]) or parkable(c, man["codes"])]
     if a.encode and to_wire:
         subprocess.run([sys.executable, os.path.join(REPO, "tools", "ux-images.py"), "--src", a.src, "--jobs", a.jobs,
                         "--only", ",".join(to_wire)], check=True)
@@ -258,7 +266,7 @@ def main():
             man = json.load(f)
     if a.encode:
         keep = {c for c in man["codes"] if c not in failing and man["codes"][c].get("approved")
-                and (wireable(c, man["codes"]) or deckable(c, man["codes"]))}
+                and (wireable(c, man["codes"]) or deckable(c, man["codes"]) or parkable(c, man["codes"]))}
         for p in prune(man, keep):
             print("ux-image-status: removed stale " + p)
     if a.wire:
@@ -275,7 +283,8 @@ def main():
                 f.write(new)
     wired = sorted(c for c in man["codes"] if wireable(c, man["codes"]) and c not in failing and man["codes"][c].get("approved"))
     deck = sorted(c for c in man["codes"] if deckable(c, man["codes"]) and c not in failing and man["codes"][c].get("approved"))
-    text = report(J, res, wired, man, deck)
+    parked = sorted(c for c in man["codes"] if parkable(c, man["codes"]) and c not in failing and man["codes"][c].get("approved"))
+    text = report(J, res, wired, man, deck, parked)
     if a.stdout:
         sys.stdout.write(text)
     else:
@@ -288,12 +297,12 @@ def main():
             sum(1 for r in res.values() if r[0] == "missing"), a.out))
 
 
-def report(J, res, wired, man, deck=()):
+def report(J, res, wired, man, deck=(), parked=()):
     missing = [c for c in sorted(J) if res[c][0] == "missing"]
     fail = [c for c in sorted(J) if res[c][0] == "fail"]
     warn = [c for c in sorted(J) if res[c][0] == "warn"]
     present = [c for c in sorted(J) if res[c][0] != "missing"]
-    ready = [c for c in present if res[c][0] != "fail" and c not in wired and c not in deck]
+    ready = [c for c in present if res[c][0] != "fail" and c not in wired and c not in deck and c not in parked]
     L = []
     L.append("# สถานะภาพ UX (ฝากดวง / หมอฮู้) — สร้างโดย tools/ux-image-status.py")
     L.append("")
@@ -312,6 +321,7 @@ def report(J, res, wired, man, deck=()):
     L.append("- ไพ่ทาโรต์ชุดหมอฮู้ติดตั้งแล้ว: %d จาก 78 ใบ (ชุดใหญ่ %d/22 · ชุดเล็ก %d/56) · ไม่ผ่าน ใช้ภาพไพ่เดิมไปก่อน: %d ใบ (%s) · ใบที่ยังไม่มีภาพของเราใช้ภาพเดิม (รายชื่อ: %s)" % (
         len(deck), len(dmaj), len(deck) - len(dmaj), len(tfail), " ".join(tfail) or "-", MINOR_NOTE))
     L.append("- ไม่ผ่าน (ต้องทำใหม่): %d · ผ่านแต่มีข้อสังเกต: %d" % (len(fail), len(warn)))
+    L.append("- บีบอัดแล้ว รอจุดวางบนหน้า (ยังไม่ผูกกับหน้าใด): %d (%s)" % (len(parked), " ".join(parked) or "-"))
     L.append("- ผ่านแล้ว รอจุดวางบนหน้า (ยังไม่ติดตั้ง): %d" % len(ready))
     L.append("")
     L.append("## ไม่ผ่าน — ขอทำใหม่ (ยังไม่ติดตั้ง หน้าเว็บใช้ไอคอนเดิมแทน)")
@@ -357,17 +367,26 @@ def report(J, res, wired, man, deck=()):
     L.append("- ใบที่ยังไม่มีภาพของเรา (ชุดเล็ก TW/TC/TS/TP ที่ยังไม่มาถึง) ใช้ภาพไพ่เดิม — รายชื่อใน " + MINOR_NOTE + " (สร้างด้วย tools/tarot-missing.py)")
     L.append("- ขนาดไฟล์ไพ่รวม (ทุกขนาด ทุกรูปแบบ): %d ไบต์" % dtotal)
     L.append("")
+    L.append("## บีบอัดแล้ว รอจุดวางบนหน้า (%d)" % len(parked))
+    L.append("- ภาพหน้าหมวด B2B (cat-*.html): ไฟล์พร้อมใช้ใน art/ux/ แต่ยังไม่มีหน้าใดโหลด — หน้า cat-* ไม่อยู่หลังสวิตช์ฝากดวง และโมดูล UX ยังไม่มีจุดวางบนหน้าเหล่านี้ (เพิ่มจุดเกี่ยวจะเปลี่ยนหน้าตอนปิดสวิตช์ จึงรอผู้ประสานงาน/เจ้าของตัดสิน)")
+    CAT = {"G05": "cat-education", "G06": "cat-fortune", "G07": "cat-health", "G08": "cat-hr", "G09": "cat-marketing",
+           "G10": "cat-security", "G11": "cat-studio"}
+    for c in parked:
+        e = man["codes"][c]
+        L.append("- %s → %s.html (รอจุดวาง) · %s · %s · %d ไบต์ทุกขนาดทุกรูปแบบ" % (c, CAT.get(c, "?"), e["name"],
+                 ", ".join(sorted({"%d" % f["size"] for f in e["files"]}, key=int)) + " px", e["bytes"]))
+    L.append("")
     L.append("## ผ่านแล้ว รอจุดวางบนหน้า")
     if not ready:
         L.append("- ไม่มี")
-    parked = {"D": "ภาพใบหน้า/มือ ต้องวาดชื่อจุด 3 ภาษา + เลขโซนทับภาพ (งานรอบถัดไป)",
+    why_wait = {"D": "ภาพใบหน้า/มือ ต้องวาดชื่อจุด 3 ภาษา + เลขโซนทับภาพ (งานรอบถัดไป)",
               "V": "อยู่ในโมดูลฝากใจ (สวิตช์ของตัวเอง, ไฟล์ของ S8) — ต้องให้ผู้ประสานงานอนุมัติจุดเกี่ยว",
               "K": "หน้าจอตู้/ใบพิมพ์ — รอออกแบบหน้าตู้", "B02": "พื้นหลังใบพิมพ์/ตู้ — รอออกแบบใบพิมพ์",
               "B03": "พื้นการ์ดแชร์ — การ์ดแชร์ต้องคงเดิมจนเจ้าของตกลง",
               "T": "ยังไม่ได้บีบอัด — รัน --encode --wire",
               "G": "ภาพหน้าหมวด B2B (cat-*.html) — โมดูล UX ยังไม่มีจุดวางบนหน้า cat-* (หน้า B2B ไม่อยู่หลังสวิตช์ฝากดวง); รอรอบถัดไป"}
     for c in ready:
-        L.append("- %s: %s" % (c, parked.get(c, parked.get(c[0], "ยังไม่ได้บีบอัด — รัน --encode --wire"))))
+        L.append("- %s: %s" % (c, why_wait.get(c, why_wait.get(c[0], "ยังไม่ได้บีบอัด — รัน --encode --wire"))))
     L.append("")
     L.append("## วิธีอัปเดตเมื่อได้ภาพเพิ่ม")
     L.append("วางไฟล์ใน ux/images-in/<รหัส>.png แล้วรัน (ที่ repo):")
