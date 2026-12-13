@@ -48,26 +48,37 @@ speaking line yet (no place reads naturally without editing S1-S3 text); proposa
 | fakduang-icon-cream-192 | 5 142 | 7 134 | 7 622 |
 | fakduang-icon-cream-512 | 14 019 | 24 882 | — |
 
-`art/ux/` — poses from `~/Desktop/LENSIQ-review/ux/images-in/` (`python3 tools/ux-images.py`). Now: P01 (welcome pose,
-used by the hub mascot): p01-64 avif 2 425 / webp 2 782 / png 2 364; p01-192 avif 8 622 / webp 11 758 / png 11 292;
-p01-512 avif 26 465 / webp 43 536 — 109 244 bytes.
+`art/ux/` — made by `python3 tools/ux-images.py` from `~/Desktop/LENSIQ-review/ux/images-in/`; `art/ux/manifest.json` lists
+every code, its files and bytes. Now: P01 (welcome pose, wired to the hub mascot) 8 files 109 244 bytes; P02 (not wired,
+for S10) 8 files 114 035 bytes; 97 of 99 codes missing, 0 empty.
 
 What a page asks for when the switch is ON (fortune.html, Chrome, 2x screen): favicon night-64.png 1 830 + logo
-night-64.avif 1 327 + hub P01-192.avif 8 622 (+ the sheet mascot mor-hoo-64.avif 2 249 when a topic is opened) ≈ 11.8 KB;
+night-64.avif 1 327 + hub mor-hoo-p01-192.avif 8 622 (+ the sheet mascot mor-hoo-64.avif 2 249 when a topic is opened) ≈ 11.8 KB;
 the share card adds mor-hoo-192.webp 9 416 once a result is shared. Switch OFF: 0 requests, 0 bytes.
 Print and kiosk use the cream icon (`<source media="print">`; kiosk = cream only, favicon too).
 
-## Image pipeline (`tools/ux-images.py`)
+## Image pipeline (`tools/ux-images.py`) — owner entries 118-120 (direct files, no sprite sheets, no slicer)
 
-1. The owner drops `<CODE>.png` (codes P01…V08 of `ux/IMAGE-PROMPTS-TH.md`) into `~/Desktop/LENSIQ-review/ux/images-in/`.
-2. `python3 tools/ux-images.py --report` lists present / missing codes and the files it would make (writes nothing).
-3. `python3 tools/ux-images.py --only P02` (or no `--only` for everything) writes `art/ux/<code>-<size>.{avif,webp}` + a
-   PNG fallback (transparent art, <= 192 px) or a JPEG fallback (opaque families B, K, T and V06). Sizes per family: P / S / V
-   64 · 192 · 512; Z / R 64 · 192; D 480 · 960 wide; B / K 540 · 1080; T 375 · 750 (only with `--allow-tarot`, owner approval).
-   It prints a byte table; put it in the commit message.
-4. Wire it: add the code to `POSES` in `lensiq-ux-brand.js`; use `LQBrand.poseSrc(code, size, fmt)` in the slot that shows it. When V01 lands, set `ART["p-hoo"] = "p-hoo"` after making `art/brand/p-hoo-*` (or point
-   พี่ฮู้ to the V01 pose).
-Needs Pillow >= 11 with AVIF (`python3 -m pip install --user "pillow>=11.3"`). The script never copies an original.
+1. The owner's generator (`ux/gen_codex.sh`, jobs in `ux/image-jobs.tsv`: code, WxH, transparent yes/no, prompt) writes
+   `~/Desktop/LENSIQ-review/ux/images-in/<CODE>.png` (99 codes).
+2. `python3 tools/ux-images.py --report` prints counts only: codes · present · unchanged · to encode · missing · empty.
+3. `python3 tools/ux-images.py` encodes every new or changed code (source sha256 differs from the manifest, or an output is
+   missing; `--force` = all; `--only P03,V01` = these) and rewrites `art/ux/manifest.json`. Originals are only read.
+   Per code: AVIF + WebP at each step, plus a PNG fallback (transparent, steps <= 192 px) or a JPEG fallback (opaque).
+   Steps (longest side): P / V / S 64 · 192 · 512; Z / R 64 · 192; D 480 · 960; B / K 540 · 1080; T 375 · 750.
+   Names: P `mor-hoo-pNN`, V `p-hoo-vNN`, S `fakduang-sci-sNN`, D `fakduang-diagram-dNN`, B `fakduang-bg-bNN`,
+   K `fakduang-kiosk-kNN`, Z `fakduang-zodiac-zNN`, R `fakduang-sign-rNN`, T `fakduang-tarot-tNN` (T: `"approved": false`,
+   pages keep the current tarot art until the owner approves).
+4. Manifest format (sorted keys, no timestamps):
+   `{"format": 1, "dir": "art/ux/", "codes": {"P01": {"class": "P", "name": "mor-hoo-p01", "use": "...", "transparent": true,
+   "approved": true, "src": {"sha256": "...", "px": [1024, 1024], "bytes": 1214544}, "files": [{"path":
+   "art/ux/mor-hoo-p01-192.avif", "fmt": "avif", "size": 192, "px": [192, 192], "bytes": 8622}, ...], "bytes": 109244}},
+   "missing": [...], "empty": [...], "total_bytes": 223279}`. Use: pick the smallest `size` >= 2 x CSS px; avif / webp as
+   `<source>`, png / jpg as the `<img>` fallback.
+5. Wire a code: add it to `POSES` in `lensiq-ux-brand.js` (`{name, sizes}` from the manifest) and use
+   `LQBrand.poseSrc(code, size, fmt)`. พี่ฮู้: when V01 lands, point `ART["p-hoo"]` / the ฝากใจ module at `p-hoo-v01`.
+`--brand` rebuilds `art/brand/` from `brand/` (byte-identical on re-run). Needs Pillow >= 11 with AVIF
+(`python3 -m pip install --user "pillow>=11.3"`). No network.
 
 ## Integration points (no S1-S5 file edited; each hook runs only if the target exists)
 

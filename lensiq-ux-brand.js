@@ -54,8 +54,8 @@
   };
   /** mascot art per mascot id: พี่ฮู้ uses the หมอฮู้ files until V01 lands (tools/ux-images.py) */
   var ART = { "mor-hoo": "mor-hoo", "p-hoo": "mor-hoo" };
-  /** poses / art from ux/images-in/ already made by tools/ux-images.py (art/ux/<code>-<size>.*): code -> sizes */
-  var POSES = { P01: [64, 192, 512] };
+  /** poses wired here, from tools/ux-images.py (art/ux/manifest.json: code -> name + sizes); the others wait for slot S10 */
+  var POSES = { P01: { name: "mor-hoo-p01", sizes: [64, 192, 512] } };
   /** mascot size in CSS px per placement (the file is picked for 2x screens) */
   var KINDS = { hub: 56, sheet: 28, ritual: 56, result: 44, logo: 28 };
 
@@ -72,14 +72,15 @@
   };
   /** @param {any} size @param {any} [fmt] @param {any} [who] mascot id (default mor-hoo) */
   var mascotSrc = function (size, fmt, who) { return file(/** @type {any} */ (ART)[String(who)] || "mor-hoo", size, fmt); };
-  /** art/ux/<code>-<n>.<fmt> of a shipped pose, or "" @param {any} code @param {any} size @param {any} [fmt] */
+  /** art/ux/<name>-<n>.<fmt> of a wired pose, or "" @param {any} code @param {any} size @param {any} [fmt] */
   var poseSrc = function (code, size, fmt) {
-    var c = String(code || "").toUpperCase(), z = /** @type {any} */ (POSES)[c];
-    if (!z) return "";
+    var c = String(code || "").toUpperCase(), e = /** @type {any} */ (POSES)[c];
+    if (!e) return "";
+    var z = e.sizes;
     var f = FMT.indexOf(fmt) >= 0 ? fmt : "png", s = Number(size) || 0, n = z[z.length - 1];
     for (var i = 0; i < z.length; i++) if (s <= z[i]) { n = z[i]; break; }
     if (f === "png") while (n > PNG_MAX && z.indexOf(n) > 0) n = z[z.indexOf(n) - 1];
-    return "art/ux/" + c.toLowerCase() + "-" + n + "." + f;
+    return "art/ux/" + e.name + "-" + n + "." + f;
   };
   /** @param {any} size @param {any} [variant] @param {any} [fmt] */
   var iconSrc = function (size, variant, fmt) { return file("fakduang-icon-" + (variant === "cream" ? "cream" : "night"), size, fmt); };
