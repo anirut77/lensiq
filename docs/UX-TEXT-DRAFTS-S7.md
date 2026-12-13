@@ -83,6 +83,25 @@ Print and kiosk use the cream icon (`<source media="print">`; kiosk = cream only
    off 3:5 fails the check and keeps the vendor art). The manifest records `"norm": [750, 1250]` per card (a changed norm
    re-encodes). The AVIF re-compress rule (S10d: 240 <= 11 500, 480 <= 36 000 bytes; K3 worst draw <= 220 000) is unchanged.
    Image set 4 (`SKIP_PREFIXES`: AP LK FS EB SM DY BD, entries 126-127) is skipped by every reader until its own slot (S10f).
+7. Slot S10f (owner entries 126-127): image set 4 (`ux/image-jobs-4.tsv`, 95 rows) is read with the other job lists;
+   `SKIP_PREFIXES` is empty. Its classes have two letters (`klass()`: SM1 is siamsi, not science icon S; DY1 / BD1 are not D /
+   B). Steps = 2x the CSS box of the placement (`PLACE4` in `lensiq-ux-art.js`): AP `lensiq-app-apNN` 64 · 128 (opaque, JPEG
+   fallback); LK `lensiq-look-lkNN` 128 · 256; FS `fakduang-face-fsN` 160 · 320; EB `fakduang-brow-ebN` 128 · 256; SM
+   `fakduang-siamsi-smN` 128 · 256 (SM1-SM3 transparent, PNG 128) and SM4 one 960 step (`CODE_STEPS`, stage background); DY
+   `fakduang-deity-dyN` 160 · 320; BD `fakduang-buddha-bdN` 160 · 320. `tools/ux-image-status.py` wires them like the icons
+   (`WIRE_CLASSES`); EB4 (thick brows) has no placement (`NO_PLACE`: faceread measures no brow thickness); AP06 fails by eye
+   (`MANUAL`: a PDF-brand-like logo). Placements (switch ON only; lensiq-ux-art.js):
+   - system pages: app icon in the first `h1`; cat-*.html `article.cat-tool .cat-top` gets the icon of the page it opens.
+     A page without such a target gets nothing (no style, element or observer).
+   - faceread: LK over the look-card SVG (SVG hidden only after the picture loaded; back on error / crisis / print); FS beside
+     `#frElShape` (element from the `--el` colour = `FR_KB.elements[*].color`); EB in the brow row of `#frFeatures` (type by
+     its `FR_KB.features.brow.cats[*].label`).
+   - tarot.html#siamsee: SM4 stage background under a dark veil; SM1 before the draw, SM2 once `#ssFall` shows; SM3 heads the
+     result.
+   - horoscope: DY replaces `.hero-dot` (day from the hero `--c` = `HSKB.days[*].hex`); BD (owner entry 127, respectful
+     placement only) floats beside the buddha / buddhaNote text in the Thai tab (`#pn-th dl.kv` dd): whole picture (contain),
+     no radius, no overlay, never a background, never on the share card (horoscope.js / fortune-share-card.js untouched).
+   Lock: `tests/unit/ux-s10f-art4-1213.test.js` (+ relock1 of ux-s10e-deck-1213 E4 / E6).
 `--brand` rebuilds `art/brand/` from `brand/` (byte-identical on re-run). Needs Pillow >= 11 with AVIF
 (`python3 -m pip install --user "pillow>=11.3"`). No network.
 

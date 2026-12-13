@@ -18,6 +18,9 @@ Checks per file (numbers measured on a 256-px copy, so they are cheap and determ
 Wiring: a code is ENCODED (tools/ux-images.py --only) and WIRED (lensiq-ux-art.js, block WIRED) only when it passes (warnings
 allowed), its class has a page placement now (WIRE_CLASSES / WIRE_CODES) and it is approved. Codes that pass but have no
 placement yet are listed as "ready" in the report.
+Image set 4 (owner entries 126-127, ux/image-jobs-4.tsv, slot S10f): classes AP LK FS EB SM DY BD (two letters, klass() of
+tools/ux-images.py) are wired like the icons (WIRE_CLASSES); lensiq-ux-art.js places them (PLACE4). EB4 (thick brows) has no
+placement: faceread measures no brow thickness (NO_PLACE). BD (พระประจำวัน) only beside the buddha / buddhaNote text.
 Tarot faces T00-T21 (owner entry 123, approved 2026-12-13): a passing T code is encoded and written to the DECK block of
 lensiq-ux-art.js (never to WIRED); lensiq-ux-deck.js (slot S10c) shows it on the tarot cards behind the UX switch. A face that
 fails (e.g. a card ratio other than 3:5) keeps today's card art, like every minor arcana card (no art of ours yet).
@@ -48,20 +51,24 @@ _spec.loader.exec_module(UXI)
 OUT = os.path.join(UXI.REVIEW, "ux", "IMAGE-STATUS-TH.md")
 MAN = os.path.join(REPO, "art", "ux", "manifest.json")
 ART_JS = os.path.join(REPO, "lensiq-ux-art.js")
-WIRE_CLASSES = {"P", "S", "Z", "R"}
+WIRE_CLASSES = {"P", "S", "Z", "R", "AP", "LK", "FS", "EB", "SM", "DY", "BD"}
+# passes but has no page placement (never encoded, listed as "ready" with the reason)
+NO_PLACE = {"EB4": "คิ้วหนาเต็ม — หน้าอ่านโหงวเฮ้งวัดความหนาคิ้วจากจุด 68 จุดไม่ได้ จึงไม่มีผลชนิดนี้ให้แสดงภาพ"}
 WIRE_CODES = {"B01", "B04"}
 # encoded and kept in art/ux/ but wired nowhere yet (slot S10d, owner entry 124): the B2B category heroes G05-G11 for the
 # cat-*.html pages, where no UX module has a placement (no new page hook: the off state of those pages must not change)
 PARK_CLASSES = {"G"}
-OUTLINE_CLASSES = set("PSVZK")
+OUTLINE_CLASSES = set("PSVZK") | {"SM"}
 # looked at by eye (things a pixel check cannot see); a code here FAILS until the owner sends a new file (remove the line then)
 MANUAL = {
     "B01": "มีหมอฮู้ตัวใหญ่กลางภาพ (สั่งไว้ว่าไม่มีตัวละคร เว้นกลางว่าง) — ข้อความและปุ่มในพิธีจะทับหน้านกฮูก",
     "V06": "มีพี่ฮู้ตัวใหญ่กลางภาพ (สั่งไว้ว่าเว้นกลางว่าง) — ใช้เป็นพื้นหลังห้องแชตไม่ได้",
+    "AP06": "ไอคอนเอกสารมีสัญลักษณ์คล้ายโลโก้ PDF ของแบรนด์ (สั่งไว้ว่าไม่มีโลโก้) — ขอแบบเป็นหน้ากระดาษธรรมดา + ลูกศร",
 }
 GROUP = {"P": "หมอฮู้ท่าต่างๆ", "D": "ภาพอธิบายใบหน้า/มือ", "B": "ฉาก/พื้นหลัง", "V": "ฝากใจ (พี่ฮู้)", "S": "ไอคอนประจำศาสตร์",
          "Z": "นักษัตร 12 ตัว", "R": "ราศีตะวันตก 12 ราศี", "T": "ไพ่ทาโรต์ชุดของเรา", "K": "ตู้/เริ่มต้นใช้งาน",
-         "G": "ภาพหน้าหมวดธุรกิจ (B2B)"}
+         "G": "ภาพหน้าหมวดธุรกิจ (B2B)", "AP": "ไอคอนแอปหน้าระบบ", "LK": "การ์ดภาพลุค (แต่งหน้า/ทรงผม/เครื่องประดับ)",
+         "FS": "รูปหน้าห้าธาตุ", "EB": "ชนิดคิ้ว", "SM": "เซียมซี", "DY": "เทวดาประจำวัน", "BD": "พระประจำวัน"}
 PLACE = {
     "P01": "หน้าแรก: หมอฮู้ต้อนรับบนกล่อง \"วันนี้อยากรู้เรื่องไหน?\" (แทนรูปหมอฮู้เดิม)",
     "P02": "หน้าแรก: ไอคอนหัวข้อ ภาพรวมชีวิต", "P03": "หน้าแรก: ไอคอนหัวข้อ การงาน", "P04": "หน้าแรก: ไอคอนหัวข้อ การเงิน",
@@ -77,6 +84,13 @@ MINOR_NOTE = "~/Desktop/LENSIQ-review/ux/TAROT-MINOR-MISSING-TH.md"
 def plan_place(code):
     if code in PLACE:
         return PLACE[code]
+    k = UXI.klass(code)
+    set4 = {"AP": "หน้าระบบ: ไอคอนข้างหัวข้อหน้า + การ์ดในหน้า cat-*", "LK": "หน้าอ่านโหงวเฮ้ง: การ์ดคำแนะนำลุค (แทนภาพลายเส้น ถ้าโหลดไม่ได้ใช้ลายเส้นเดิม)",
+            "FS": "หน้าอ่านโหงวเฮ้ง: ข้างคำอธิบายรูปหน้าในกล่องธาตุ", "EB": "หน้าอ่านโหงวเฮ้ง: แถวคิ้วในตารางอวัยวะ",
+            "DY": "หน้าดวงวันเดือนปีเกิด: แทนวงกลมตัวอักษรในกล่องหัว", "BD": "หน้าดวงวันเดือนปีเกิด แท็บดวงไทย: ข้างชื่อพระและคำอธิบาย (ไม่อยู่บนการ์ดแชร์ ไม่ใช้เป็นพื้นหลัง ไม่ครอป ไม่มีอะไรทับ)",
+            "SM": {"SM1": "เซียมซี: หมอฮู้เขย่าเซียมซี (ก่อนเสี่ยง)", "SM2": "เซียมซี: หมอฮู้ตอนไม้หล่น", "SM3": "เซียมซี: หัวใบผล", "SM4": "เซียมซี: พื้นหลังเวที (มีชั้นสีเข้มทับให้อ่านง่าย)"}.get(code, "เซียมซี")}
+    if k in set4:
+        return set4[k]
     if code[0] == "S":
         return "หน้าแรก: ไอคอนการ์ดศาสตร์ + ลิงก์ในแผ่นล่าง"
     if code[0] == "Z":
@@ -113,9 +127,9 @@ def check(code, path, job):
         return "fail", ["อ่านไฟล์ไม่ได้"], {}
     w, h = src.size
     info = {"px": [w, h], "bytes": os.path.getsize(path)}
-    if code[0] not in UXI.CLASSES:
-        return "warn", ["ยังไม่มีขั้นตอนบีบอัด/จุดวางสำหรับกลุ่ม %s ในรอบนี้ (ไฟล์ได้รับแล้ว)" % code[0]], info
-    steps = UXI.CLASSES[code[0]][1]
+    if UXI.klass(code) not in UXI.CLASSES:
+        return "warn", ["ยังไม่มีขั้นตอนบีบอัด/จุดวางสำหรับกลุ่ม %s ในรอบนี้ (ไฟล์ได้รับแล้ว)" % UXI.klass(code)], info
+    steps = UXI.CODE_STEPS.get(code, UXI.CLASSES[UXI.klass(code)][1])
     want = job.get("wh")
     if want:
         ra, rb = w / float(h), want[0] / float(want[1])
@@ -152,7 +166,7 @@ def check(code, path, job):
             info["edge"] = round(touch, 3)
             if touch > 0.02:
                 reasons.append("ภาพชิดขอบ/อาจถูกตัด (%.0f%% ของขอบไม่ใส)" % (touch * 100))
-            if code[0] in OUTLINE_CLASSES:
+            if UXI.klass(code) in OUTLINE_CLASSES:
                 mn = a.filter(ImageFilter.MinFilter(3)).load()
                 px = im.load()
                 edge = [px[x, y][:3] for y in range(th) for x in range(tw) if A[x, y] > 200 and mn[x, y] < 40]
@@ -172,7 +186,8 @@ def check(code, path, job):
 
 def wireable(code, man_codes):
     c = man_codes.get(code)
-    return (code[0] in WIRE_CLASSES or code in WIRE_CODES) and code[0] != "T" and (c is None or c.get("approved", True))
+    return ((UXI.klass(code) in WIRE_CLASSES or code in WIRE_CODES) and code[0] != "T" and code not in NO_PLACE
+            and (c is None or c.get("approved", True)))
 
 
 def deckable(code, man_codes):
@@ -182,7 +197,7 @@ def deckable(code, man_codes):
 
 def parkable(code, man_codes):
     c = man_codes.get(code)
-    return code[0] in PARK_CLASSES and (c is None or c.get("approved", True))
+    return UXI.klass(code) in PARK_CLASSES and (c is None or c.get("approved", True))
 
 
 def deck_block(man, failing):
@@ -324,7 +339,9 @@ def report(J, res, wired, man, deck=(), parked=()):
     L.append("- ไม่ผ่าน (ต้องทำใหม่): %d · ผ่านแต่มีข้อสังเกต: %d" % (len(fail), len(warn)))
     L.append("- บีบอัดแล้ว รอจุดวางบนหน้า (ยังไม่ผูกกับหน้าใด): %d (%s)" % (len(parked), " ".join(parked) or "-"))
     L.append("- ผ่านแล้ว รอจุดวางบนหน้า (ยังไม่ติดตั้ง): %d" % len(ready))
-    L.append("- ชุดภาพที่ 4 (AP LK FS EB SM DY BD, ข้อ 126-127): ไม่อยู่ในรอบนี้ — เครื่องมือนี้ข้ามไว้ (ไม่ตรวจ ไม่บีบ ไม่ผูก) รอรอบ S10f")
+    s4 = [c for c in sorted(J) if UXI.klass(c) in UXI.SET4]
+    L.append("- ชุดภาพที่ 4 (AP LK FS EB SM DY BD, ข้อ 126-127, รอบ S10f): %d รหัส · ติดตั้งแล้ว %d · ไม่ผ่าน %d · ยังไม่ได้รับ %d" % (
+        len(s4), sum(1 for c in s4 if c in wired), sum(1 for c in s4 if res[c][0] == "fail"), sum(1 for c in s4 if res[c][0] == "missing")))
     L.append("")
     L.append("## รายชื่อที่ต้องทำใหม่ (ส่งเข้าคิวทำใหม่รอบเดียวได้เลย)")
     if not fail:
@@ -341,12 +358,12 @@ def report(J, res, wired, man, deck=(), parked=()):
     if not fail:
         L.append("- ไม่มี")
     for c in fail:
-        L.append("- %s (%s): %s" % (c, GROUP.get(c[0], c[0]), "; ".join(res[c][1])))
+        L.append("- %s (%s): %s" % (c, GROUP.get(UXI.klass(c), c[0]), "; ".join(res[c][1])))
     L.append("")
     L.append("## ยังไม่ได้รับไฟล์ (%d รหัส)" % len(missing))
     by = {}
     for c in missing:
-        by.setdefault(c[0], []).append(c)
+        by.setdefault(UXI.klass(c), []).append(c)
     if not missing:
         L.append("- ครบแล้ว")
     for k in sorted(by):
@@ -403,7 +420,7 @@ def report(J, res, wired, man, deck=(), parked=()):
               "T": "ยังไม่ได้บีบอัด — รัน --encode --wire",
               "G": "ภาพหน้าหมวด B2B (cat-*.html) — โมดูล UX ยังไม่มีจุดวางบนหน้า cat-* (หน้า B2B ไม่อยู่หลังสวิตช์ฝากดวง); รอรอบถัดไป"}
     for c in ready:
-        L.append("- %s: %s" % (c, why_wait.get(c, why_wait.get(c[0], "ยังไม่ได้บีบอัด — รัน --encode --wire"))))
+        L.append("- %s: %s" % (c, NO_PLACE.get(c) or why_wait.get(c, why_wait.get(c[0], "ยังไม่ได้บีบอัด — รัน --encode --wire"))))
     L.append("")
     L.append("## วิธีอัปเดตเมื่อได้ภาพเพิ่ม")
     L.append("วางไฟล์ใน ux/images-in/<รหัส>.png แล้วรัน (ที่ repo):")

@@ -21,7 +21,21 @@
  *   every other fortune page — ritual (S2 dialog.lqr): the mascot P10 (cards) / P11 (other), card backs B04, background B01;
  *     result frame (S3 .lqux-energy): P12; zodiac.html year picker: Z01-Z12
  *   crisis / calm state and print: pictures hidden, the old icons come back
- * Tests: tests/unit/ux-s10-images-1213.test.js. Status: ~/Desktop/LENSIQ-review/ux/IMAGE-STATUS-TH.md (tools/ux-image-status.py). */
+ * Image set 4 (slot S10f, owner entries 126-127; tables APP / LOOK / FACE / BROW / DAY / BUDDHA / SIAMSI, boxes PLACE4):
+ *   system pages (no lq-ft) and planner.html — the page title (first h1) gets its app icon AP01-AP36; the cards of the
+ *     cat-*.html pages (article.cat-tool) get the icon of the page they open. A page with no such target is left alone (no
+ *     element, no style, no listener, no observer: S10 I7 "B2B page: nothing" still holds there)
+ *   faceread.html — look cards LK01-LK28 over the SVG of lensiq-look-art.js (the SVG is hidden only once the picture has
+ *     loaded, and comes back on error / crisis / print); face shape FS1-FS5 beside the element shape text; brow type
+ *     EB1 EB2 EB3 EB5 EB6 in the brow row of the features table (EB4 = thick brows: no measured type, no placement)
+ *   tarot.html#siamsee — stage background SM4 (under a dark veil), the mascot SM1 (before the draw) / SM2 (stick fallen),
+ *     SM3 at the head of the result
+ *   horoscope.html — the day deity DY1-DY8 replaces the letter dot of the hero (day from the hero colour = HSKB.days hex);
+ *     the Buddha image of the birth day BD1-BD8 (owner entry 127, respectful placement only) sits beside the existing
+ *     buddha / buddhaNote text of the Thai tab (#pn-th), whole (object-fit contain), no radius, no overlay, never a
+ *     background, never on a share card (the share canvas of horoscope.js is not touched)
+ *   a code that is not wired (failed check, not landed) keeps today's dot / SVG / nothing
+ * Tests: tests/unit/ux-s10-images-1213.test.js, tests/unit/ux-s10f-art4-1213.test.js. Status: ~/Desktop/LENSIQ-review/ux/IMAGE-STATUS-TH.md (tools/ux-image-status.py). */
 (function (root) {
   "use strict";
   var W = /** @type {any} */ (root);
@@ -30,7 +44,88 @@
   /* code: [name, size steps (px, longest side), fallback format] — written by tools/ux-image-status.py --wire */
   /* WIRED:BEGIN (generated from art/ux/manifest.json; do not edit by hand) */
   var WIRED = {
+    AP01: ["lensiq-app-ap01", [64, 128], "jpg"],
+    AP02: ["lensiq-app-ap02", [64, 128], "jpg"],
+    AP03: ["lensiq-app-ap03", [64, 128], "jpg"],
+    AP04: ["lensiq-app-ap04", [64, 128], "jpg"],
+    AP05: ["lensiq-app-ap05", [64, 128], "jpg"],
+    AP07: ["lensiq-app-ap07", [64, 128], "jpg"],
+    AP08: ["lensiq-app-ap08", [64, 128], "jpg"],
+    AP09: ["lensiq-app-ap09", [64, 128], "jpg"],
+    AP10: ["lensiq-app-ap10", [64, 128], "jpg"],
+    AP11: ["lensiq-app-ap11", [64, 128], "jpg"],
+    AP12: ["lensiq-app-ap12", [64, 128], "jpg"],
+    AP13: ["lensiq-app-ap13", [64, 128], "jpg"],
+    AP14: ["lensiq-app-ap14", [64, 128], "jpg"],
+    AP15: ["lensiq-app-ap15", [64, 128], "jpg"],
+    AP16: ["lensiq-app-ap16", [64, 128], "jpg"],
+    AP17: ["lensiq-app-ap17", [64, 128], "jpg"],
+    AP18: ["lensiq-app-ap18", [64, 128], "jpg"],
+    AP20: ["lensiq-app-ap20", [64, 128], "jpg"],
+    AP21: ["lensiq-app-ap21", [64, 128], "jpg"],
+    AP22: ["lensiq-app-ap22", [64, 128], "jpg"],
+    AP23: ["lensiq-app-ap23", [64, 128], "jpg"],
+    AP24: ["lensiq-app-ap24", [64, 128], "jpg"],
+    AP25: ["lensiq-app-ap25", [64, 128], "jpg"],
+    AP26: ["lensiq-app-ap26", [64, 128], "jpg"],
+    AP27: ["lensiq-app-ap27", [64, 128], "jpg"],
+    AP28: ["lensiq-app-ap28", [64, 128], "jpg"],
+    AP29: ["lensiq-app-ap29", [64, 128], "jpg"],
+    AP30: ["lensiq-app-ap30", [64, 128], "jpg"],
+    AP31: ["lensiq-app-ap31", [64, 128], "jpg"],
+    AP32: ["lensiq-app-ap32", [64, 128], "jpg"],
+    AP33: ["lensiq-app-ap33", [64, 128], "jpg"],
+    AP34: ["lensiq-app-ap34", [64, 128], "jpg"],
+    AP35: ["lensiq-app-ap35", [64, 128], "jpg"],
+    AP36: ["lensiq-app-ap36", [64, 128], "jpg"],
     B04: ["fakduang-bg-b04", [540, 1080], "jpg"],
+    BD1: ["fakduang-buddha-bd1", [160, 320], "jpg"],
+    BD2: ["fakduang-buddha-bd2", [160, 320], "jpg"],
+    BD3: ["fakduang-buddha-bd3", [160, 320], "jpg"],
+    BD4: ["fakduang-buddha-bd4", [160, 320], "jpg"],
+    BD5: ["fakduang-buddha-bd5", [160, 320], "jpg"],
+    BD6: ["fakduang-buddha-bd6", [160, 320], "jpg"],
+    BD7: ["fakduang-buddha-bd7", [160, 320], "jpg"],
+    BD8: ["fakduang-buddha-bd8", [160, 320], "jpg"],
+    DY1: ["fakduang-deity-dy1", [160, 320], "jpg"],
+    DY3: ["fakduang-deity-dy3", [160, 320], "jpg"],
+    DY4: ["fakduang-deity-dy4", [160, 320], "jpg"],
+    DY5: ["fakduang-deity-dy5", [160, 320], "jpg"],
+    DY7: ["fakduang-deity-dy7", [160, 320], "jpg"],
+    EB1: ["fakduang-brow-eb1", [128, 256], "jpg"],
+    EB5: ["fakduang-brow-eb5", [128, 256], "jpg"],
+    FS2: ["fakduang-face-fs2", [160, 320], "jpg"],
+    FS3: ["fakduang-face-fs3", [160, 320], "jpg"],
+    FS4: ["fakduang-face-fs4", [160, 320], "jpg"],
+    FS5: ["fakduang-face-fs5", [160, 320], "jpg"],
+    LK01: ["lensiq-look-lk01", [128, 256], "jpg"],
+    LK02: ["lensiq-look-lk02", [128, 256], "jpg"],
+    LK03: ["lensiq-look-lk03", [128, 256], "jpg"],
+    LK04: ["lensiq-look-lk04", [128, 256], "jpg"],
+    LK05: ["lensiq-look-lk05", [128, 256], "jpg"],
+    LK06: ["lensiq-look-lk06", [128, 256], "jpg"],
+    LK07: ["lensiq-look-lk07", [128, 256], "jpg"],
+    LK08: ["lensiq-look-lk08", [128, 256], "jpg"],
+    LK09: ["lensiq-look-lk09", [128, 256], "jpg"],
+    LK10: ["lensiq-look-lk10", [128, 256], "jpg"],
+    LK11: ["lensiq-look-lk11", [128, 256], "jpg"],
+    LK12: ["lensiq-look-lk12", [128, 256], "jpg"],
+    LK13: ["lensiq-look-lk13", [128, 256], "jpg"],
+    LK14: ["lensiq-look-lk14", [128, 256], "jpg"],
+    LK15: ["lensiq-look-lk15", [128, 256], "jpg"],
+    LK16: ["lensiq-look-lk16", [128, 256], "jpg"],
+    LK17: ["lensiq-look-lk17", [128, 256], "jpg"],
+    LK18: ["lensiq-look-lk18", [128, 256], "jpg"],
+    LK19: ["lensiq-look-lk19", [128, 256], "jpg"],
+    LK20: ["lensiq-look-lk20", [128, 256], "jpg"],
+    LK21: ["lensiq-look-lk21", [128, 256], "jpg"],
+    LK22: ["lensiq-look-lk22", [128, 256], "jpg"],
+    LK23: ["lensiq-look-lk23", [128, 256], "jpg"],
+    LK24: ["lensiq-look-lk24", [128, 256], "jpg"],
+    LK25: ["lensiq-look-lk25", [128, 256], "jpg"],
+    LK26: ["lensiq-look-lk26", [128, 256], "jpg"],
+    LK27: ["lensiq-look-lk27", [128, 256], "jpg"],
+    LK28: ["lensiq-look-lk28", [128, 256], "jpg"],
     P01: ["mor-hoo-p01", [64, 192, 512], "png"],
     P02: ["mor-hoo-p02", [64, 192, 512], "png"],
     P03: ["mor-hoo-p03", [64, 192, 512], "png"],
@@ -75,6 +170,10 @@
     S16: ["fakduang-sci-s16", [64, 192, 512], "png"],
     S17: ["fakduang-sci-s17", [64, 192, 512], "png"],
     S18: ["fakduang-sci-s18", [64, 192, 512], "png"],
+    SM1: ["fakduang-siamsi-sm1", [128, 256], "png"],
+    SM2: ["fakduang-siamsi-sm2", [128, 256], "png"],
+    SM3: ["fakduang-siamsi-sm3", [128, 256], "png"],
+    SM4: ["fakduang-siamsi-sm4", [960], "jpg"],
     Z01: ["fakduang-zodiac-z01", [64, 192], "png"],
     Z02: ["fakduang-zodiac-z02", [64, 192], "png"],
     Z03: ["fakduang-zodiac-z03", [64, 192], "png"],
@@ -210,6 +309,63 @@
     }
     return out.join(", ");
   };
+  /* ---------- image set 4 (slot S10f, owner entries 126-127): pure tables and picture data ---------- */
+  /** system page -> app icon (ux/image-jobs-4.tsv order) */
+  var APP = {};
+  ["afterhours", "attendance", "bays", "booth", "cameras", "converter", "creative", "crowd", "customers", "driver", "exam", "exam-hall",
+    "exam-lab", "gate", "hr", "insights", "interview", "medicine", "neuro", "nutrition", "omr", "parking", "photobooth", "planner", "qc",
+    "queue", "retail", "signage", "store", "studio", "tables", "teamface", "tryon", "village", "case-review", "creative-suite"
+  ].forEach(function (p, i) { /** @type {any} */ (APP)[p + ".html"] = "AP" + two(i + 1); });
+  /** look card id of lensiq-look-art.js -> illustrated card ("moustache" has none: its SVG stays) */
+  var LOOK = {};
+  ["brow-arch", "brow-extend", "brow-lift", "brow-define", "brow-fill", "brow-open", "liner-thin", "liner-wing-short", "liner-wing-long",
+    "liner-tight", "lip-warm", "lip-center", "lip-matte", "lip-gloss", "hair-open", "hair-cheek", "hair-chin", "hair-colour", "beard-jaw",
+    "beard-light", "ear-drop", "ear-hoop", "ear-stud", "ear-angular", "glasses-round", "glasses-rect", "glasses-cat", "necklace-long"
+  ].forEach(function (id, i) { /** @type {any} */ (LOOK)[id] = "LK" + two(i + 1); });
+  /** faceread element id -> face shape; measured brow type -> brow picture (EB4 thick brows: faceread measures no thickness) */
+  var FACE = { wood: "FS1", fire: "FS2", earth: "FS3", metal: "FS4", water: "FS5" };
+  var BROW = { straight: "EB1", willow: "EB2", crescent: "EB3", short: "EB5", sword: "EB6" };
+  /** index of HSKB.days (Sun, Mon, Tue, Wed day, Thu, Fri, Sat, Wed night) -> day deity / Buddha image of the day */
+  var DAY = [], BUDDHA = [];
+  for (var d8 = 1; d8 <= 8; d8++) { DAY.push("DY" + d8); BUDDHA.push("BD" + d8); }
+  var SIAMSI = { idle: "SM1", fall: "SM2", slip: "SM3", bg: "SM4" };
+  /** the only set-4 code ever used as a background */
+  var BG4 = ["SM4"];
+  /** placement -> [CSS width, CSS height] (px); the file is picked for 2x screens on the longest side */
+  var PLACE4 = { app: [40, 40], appcard: [44, 44], look: [64, 64], face: [72, 90], brow: [96, 72], siamsi: [88, 88], slip: [72, 72],
+    deity: [84, 105], buddha: [96, 120] };
+  /** app icon of a link or path (folders, query and hash ignored) @param {any} href */
+  var appCode = function (href) {
+    var p = String(href || "").split("#")[0].split("?")[0], f = p.slice(p.lastIndexOf("/") + 1);
+    return /** @type {any} */ (APP)[f] || "";
+  };
+  /** index of the day whose hex colour is hex (case and spaces ignored), else -1 @param {any} hex @param {any} days */
+  var dayIndex = function (hex, days) {
+    var h = String(hex || "").trim().toLowerCase();
+    if (!h || !days || !days.length) return -1;
+    for (var k = 0; k < days.length; k++) if (days[k] && String(days[k].hex || "").toLowerCase() === h) return k;
+    return -1;
+  };
+  /** picture data of a wired set-4 code in a PLACE4 box, or null @param {any} code @param {any} key */
+  var pic4 = function (code, key) {
+    var c = String(code || "").toUpperCase(), box = /** @type {any} */ (PLACE4)[String(key)];
+    if (!box || !has(c)) return null;
+    var px = Math.max(box[0], box[1]);
+    return { w: box[0], h: box[1], px: px, avif: srcset(c, px, "avif"), webp: srcset(c, px, "webp"), src: src(c, px, /** @type {any} */ (WIRED)[c][2]) };
+  };
+  /* styles of the set-4 placements (shared by the fortune pages and the system pages). The Buddha image rule is plain on
+   * purpose: whole picture (contain), no radius, no shadow, no overlay, no filter. */
+  var CSS4 = ".lqa-app{width:40px;height:40px;margin:0 10px 0 0;vertical-align:middle;border-radius:22%;overflow:hidden}" +
+    ".lqa-appcard{width:44px;height:44px;border-radius:22%;overflow:hidden}.cat-top.lqa-has{justify-content:flex-start;align-items:center;gap:12px}" +
+    ".lqa-look{display:block;width:64px;height:64px;margin:0 auto;border-radius:12px;overflow:hidden}" +
+    "@media screen{html:not([data-lq-crisis]):not([data-lq-calm]) .lq-look-card.lqa-ok>svg{display:none}" +
+    "html:not([data-lq-crisis]):not([data-lq-calm]) .lqa-has>.hero-dot{display:none}}" +
+    ".lqa-face{float:right;width:72px;height:90px;margin:2px 0 8px 12px;border-radius:8px;overflow:hidden}" +
+    ".lqa-brow{display:block;width:96px;height:72px;margin:0 0 4px;border-radius:6px;overflow:hidden}" +
+    ".lqa-siamsi{width:88px;height:88px}.lqa-slip{width:72px;height:72px}" +
+    ".lqa-deity{width:84px;height:105px;border-radius:10px;overflow:hidden;box-shadow:0 0 0 3px #fff,0 0 0 5px var(--c,#674ff2)}" +
+    "@media (max-width:600px){.lqa-deity{width:56px;height:70px}}" +
+    "dd.lqa-has{display:flow-root}.lqa-buddha{float:right;width:96px;height:120px;margin:0 0 8px 12px}.lqa-buddha img{object-fit:contain}";
   /** @param {any} c */
   var inDeck = function (c) { return Object.prototype.hasOwnProperty.call(DECK, String(c)); };
   /** a deck face file: the smallest step whose width >= 2 x cssW (else the largest); "" when not in DECK or a wrong format
@@ -242,13 +398,92 @@
   var on = function () { try { return !!(W.LQUX && typeof W.LQUX.on === "function" && W.LQUX.on() === true); } catch (e) { return false; } };
 
   W.LQArt = { WIRED: WIRED, TOPIC: TOPIC, SCI: SCI, ZODIAC: ZODIAC, SIGNS: SIGNS, POSE: POSE, PLACE: PLACE, DECK: DECK,
-    has: has, src: src, srcset: srcset, face: face, faceSet: faceSet, sciCode: sciCode, allowed: allowed, on: on };
+    has: has, src: src, srcset: srcset, face: face, faceSet: faceSet, sciCode: sciCode, allowed: allowed, on: on,
+    APP: APP, LOOK: LOOK, FACE: FACE, BROW: BROW, DAY: DAY, BUDDHA: BUDDHA, SIAMSI: SIAMSI, BG4: BG4, PLACE4: PLACE4, CSS4: CSS4,
+    appCode: appCode, dayIndex: dayIndex, pic4: pic4 };
   if (!D || !on()) return;
   var doc = D, H = doc.documentElement;
-  if (!/(^|\s)lq-ft(\s|$)/.test(String(H.className || ""))) return;
+  var loc = W.location || {};
+
+  /* ---------- image set 4 on a page (switch on): helpers shared by the system pages and the fortune pages ---------- */
+  var BASE = ".lqa-pic{display:inline-block;flex:none;line-height:0}.lqa-pic img{display:block;width:100%;height:100%;object-fit:contain}" +
+    "html[data-lq-crisis] .lqa-pic,html[data-lq-calm] .lqa-pic{display:none!important}@media print{.lqa-pic{display:none!important}}";
+  /** the set-4 style, once; sys = also the base picture rules (the fortune pages get them from css()) @param {boolean} sys */
+  var css4 = function (sys) {
+    if (doc.getElementById("lqaCss4") || !doc.head) return;
+    var s = doc.createElement("style"); s.id = "lqaCss4"; s.appendChild(doc.createTextNode((sys ? BASE : "") + CSS4)); doc.head.appendChild(s);
+  };
+  /** a set-4 picture in its PLACE4 box: lazy, decorative; host gets lqa-ok once it has loaded (the look card hides its SVG
+   * only then) and keeps today's art if it fails (data-lqa-x: never asked for again on this page)
+   * @param {string} code @param {string} key @param {any} host */
+  var picture4 = function (code, key, host) {
+    var d = /** @type {any} */ (pic4(code, key)), p = doc.createElement("picture");
+    p.className = "lqa-pic lqa-p4 lqa-" + key; p.setAttribute("data-lqa", code); p.setAttribute("aria-hidden", "true");
+    ["avif", "webp"].forEach(function (f) {
+      var s = doc.createElement("source");
+      s.setAttribute("type", "image/" + f); s.setAttribute("srcset", d[f]); s.setAttribute("sizes", d.px + "px");
+      p.appendChild(s);
+    });
+    var im = doc.createElement("img");
+    im.setAttribute("width", String(d.w)); im.setAttribute("height", String(d.h));
+    im.setAttribute("alt", ""); im.setAttribute("loading", "lazy"); im.setAttribute("decoding", "async");
+    im.addEventListener("load", function () { host.classList.add("lqa-ok"); });
+    im.addEventListener("error", function () {
+      host.setAttribute("data-lqa-x", code);
+      if (p.parentNode === host) host.removeChild(p);
+      host.classList.remove("lqa-has"); host.classList.remove("lqa-ok");
+    });
+    im.setAttribute("src", d.src);
+    p.appendChild(im);
+    return p;
+  };
+  /** put the set-4 picture of code into host (before ref, else first); a code that is not wired removes an old one, so the
+   * page shows today's art again; true when a picture is there @param {any} host @param {string} code @param {string} key @param {any} ref */
+  var set4 = function (host, code, key, ref) {
+    if (!host) return false;
+    var had = host.querySelector(":scope > .lqa-p4");
+    if (!has(code) || !pic4(code, key)) {
+      if (had) { host.removeChild(had); host.classList.remove("lqa-has"); host.classList.remove("lqa-ok"); }
+      return false;
+    }
+    if (host.getAttribute("data-lqa-x") === code) return false;
+    if (had) {
+      if (had.getAttribute("data-lqa") === code) return true;
+      host.removeChild(had); host.classList.remove("lqa-ok");
+    }
+    host.insertBefore(picture4(code, key, host), ref && ref.parentNode === host ? ref : host.firstChild);
+    host.classList.add("lqa-has");
+    return true;
+  };
+
+  if (!/(^|\s)lq-ft(\s|$)/.test(String(H.className || ""))) {
+    /* a system page (no lq-ft): only the app icon of the page title and of the cat-*.html cards. A page with no such target
+     * gets nothing at all: no style, no element, no observer */
+    var sysScan = function () {
+      var n = 0;
+      try {
+        var h1 = doc.querySelector("h1"), code = appCode(loc.pathname);
+        if (h1 && has(code)) { css4(true); if (set4(h1, code, "app", h1.firstChild)) n++; }
+        [].forEach.call(doc.querySelectorAll("article.cat-tool"), function (/** @type {any} */ card) {
+          var a = card.querySelector("a.sl-go[href]"), top = card.querySelector(".cat-top"), c = a ? appCode(a.getAttribute("href")) : "";
+          if (top && has(c)) { css4(true); if (set4(top, c, "appcard", top.firstChild)) n++; }
+        });
+      } catch (e) { /* the art layer must never break a page */ }
+      return n;
+    };
+    var sysStart = function () {
+      if (!sysScan()) return;
+      try {
+        // the language switch rewrites the title text (and drops the icon): put it back
+        var h1 = doc.querySelector("h1");
+        if (h1 && W.MutationObserver) new W.MutationObserver(function () { sysScan(); }).observe(h1, { childList: true });
+      } catch (e) { /* the art layer must never break a page */ }
+    };
+    if (doc.readyState === "loading") doc.addEventListener("DOMContentLoaded", sysStart); else sysStart();
+    return;
+  }
   var stored = null;
   try { stored = W.localStorage ? W.localStorage.getItem("lq-ux-art") : null; } catch (e) { stored = null; }
-  var loc = W.location || {};
   if (!allowed(loc.pathname, loc.search, stored)) return;
 
   /* ---------- the page (switch on, art allowed) ---------- */
@@ -308,8 +543,66 @@
       "html[data-lq-crisis] .lqa-pic,html[data-lq-calm] .lqa-pic{display:none!important}@media print{.lqa-pic{display:none!important}}";
     if (back) t += "html.lqa-on dialog.lqr .lqr-cards i,html.lqa-on dialog.lqr .lqr-card,html.lqa-on .lqt-back{" + back + "}";
     if (sky) t += "html.lqa-on dialog.lqr:not(.lqa-plain){" + sky.replace(/background-image:/g, "background-image:linear-gradient(#0e1430cc,#0e1430cc),") + "}";
+    var stage = bg4(SIAMSI.bg);
+    if (stage) t += "@media screen{html.lqa-on:not([data-lq-crisis]):not([data-lq-calm]) #panelSiamsee .ss-stage{" + stage + "}}";
     var s = doc.createElement("style"); s.id = "lqaCss"; s.appendChild(doc.createTextNode(t)); doc.head.appendChild(s);
     H.classList.add("lqa-on");
+    css4(false);
+  };
+  /** the siamsi stage background (SM4, its one 960 step) under a dark veil, so the text and buttons stay readable @param {string} code */
+  var bg4 = function (code) {
+    if (BG4.indexOf(code) < 0 || !has(code)) return "";
+    var fb = /** @type {any} */ (WIRED)[code][2], veil = "linear-gradient(#0e1430b3,#0e1430e6),";
+    var u = function (/** @type {string} */ f) { return 'url("' + src(code, 480, f) + '")'; };
+    return "background-image:" + veil + u(fb) + ";background-image:" + veil + "image-set(" + u("avif") + ' type("image/avif"),' + u("webp") +
+      ' type("image/webp"),' + u(fb) + ' type("image/jpeg"));background-size:cover;background-position:center;';
+  };
+  /** set-4 placements of the fortune pages (planner title, faceread, siamsi, horoscope) */
+  var scan4 = function () {
+    var t = doc.querySelector("h1"), ac = appCode(loc.pathname);
+    if (t && has(ac)) set4(t, ac, "app", t.firstChild);
+    // faceread: illustrated look cards over the SVG (the card id comes from the suggestion rule of lensiq-look.js)
+    var LQL = W.LQLook, rules = (LQL && LQL.RULES) || [];
+    [].forEach.call(doc.querySelectorAll(".lq-look-item[data-look-id] > .lq-look-card"), function (/** @type {any} */ box) {
+      var id = String(box.parentNode.getAttribute("data-look-id")), card = "";
+      for (var k = 0; k < rules.length; k++) if (rules[k] && rules[k].id === id) { card = String(rules[k].card || ""); break; }
+      set4(box, /** @type {any} */ (LOOK)[card] || "", "look", box.firstChild);
+    });
+    // faceread: face shape of the element (by its colour in FR_KB) and the measured brow type (by its label in FR_KB)
+    var FK = W.FR_KB, el = doc.getElementById("frElement");
+    if (el && FK && FK.elements) {
+      var col = String(el.style.getPropertyValue("--el") || "").trim().toLowerCase(), fid = "";
+      Object.keys(FK.elements).forEach(function (k) { if (col && String(FK.elements[k].color || "").toLowerCase() === col) fid = k; });
+      set4(el, /** @type {any} */ (FACE)[fid] || "", "face", doc.getElementById("frElShape"));
+    }
+    var cell = doc.querySelector("#frFeatures > tr:first-child > td:nth-child(3)");
+    if (cell && FK && FK.features && FK.features.brow) {
+      var lab = cell.querySelector(":scope > b"), txt = lab ? String(lab.textContent || "").trim() : "", cats = FK.features.brow.cats || {}, bt = "";
+      Object.keys(cats).forEach(function (k) { if (txt && String(cats[k].label || "").trim() === txt) bt = k; });
+      set4(cell, /** @type {any} */ (BROW)[bt] || "", "brow", lab);
+    }
+    // siamsi: the mascot shakes (SM1) until the stick has fallen (SM2); SM3 heads the result
+    var stage = doc.querySelector("#panelSiamsee .ss-stage");
+    if (stage) {
+      var fall = doc.getElementById("ssFall"), fallen = !!(fall && !fall.hasAttribute("hidden"));
+      set4(stage, fallen && has(SIAMSI.fall) ? SIAMSI.fall : SIAMSI.idle, "siamsi", stage.querySelector(".ss-actions"));
+      set4(doc.querySelector("#ssResult .ss-res-head"), SIAMSI.slip, "slip", null);
+    }
+    // horoscope: the day deity replaces the letter dot of the hero (the day comes from the hero colour = HSKB.days hex)
+    var HK = W.HSKB, days = (HK && HK.days) || [], hero = /** @type {any} */ (doc.querySelector("#pn-ov .hero")), di = -1;
+    if (hero) {
+      di = dayIndex(hero.style.getPropertyValue("--c"), days);
+      set4(hero, di >= 0 ? DAY[di] : "", "deity", hero.querySelector(".hero-dot"));
+    }
+    // horoscope, Thai tab only (#pn-th): the Buddha image of the birth day beside the buddha / buddhaNote text (owner entry
+    // 127); skipped when the text names another day's image
+    var kv = doc.querySelector("#pn-th dl.kv"), dd = null;
+    if (kv) [].forEach.call(kv.querySelectorAll(":scope > dd"), function (/** @type {any} */ x) { if (x.querySelector(":scope > b") && x.querySelector(":scope > small")) dd = x; });
+    if (dd) {
+      var bn = /** @type {any} */ (dd).querySelector(":scope > b"), name = String(bn.textContent || "").trim(), same = di >= 0;
+      days.forEach(function (/** @type {any} */ x, /** @type {number} */ k) { if (k !== di && String(x.buddha || "") === name) same = false; });
+      set4(dd, same ? BUDDHA[di] : "", "buddha", /** @type {any} */ (dd).firstChild);
+    }
   };
 
   var scan = function () {
@@ -335,6 +628,7 @@
         var inp = l.querySelector("input[value]"), n = inp ? Number(inp.getAttribute("value")) : -1;
         if (n >= 0 && n < 12) add(l, ZODIAC[n], "zodiac", l.querySelector(".zd-emo"));
       });
+      scan4();
     } catch (e) { /* the art layer must never break a page */ }
   };
   /** @param {any} n */
@@ -349,8 +643,11 @@
       if (!doc.body) return;
       css(); scan();
       new W.MutationObserver(function (/** @type {MutationRecord[]} */ list) {
-        if (list.some(function (r) { var l = [].slice.call(r.addedNodes); return l.length && l.some(function (n) { return !mine(n); }); })) later();
-      }).observe(doc.body, { childList: true, subtree: true });
+        if (list.some(function (r) {
+          if (r.type === "attributes") return /** @type {any} */ (r.target).id === "ssFall"; // the siamsi stick fell / was put back
+          var l = [].slice.call(r.addedNodes); return l.length && l.some(function (n) { return !mine(n); });
+        })) later();
+      }).observe(doc.body, { childList: true, subtree: true, attributes: true, attributeFilter: ["hidden"] });
       W.addEventListener("lqux:hub", later);
       W.addEventListener("lqux:sheet", later);
     } catch (e) { /* the art layer must never break a page */ }

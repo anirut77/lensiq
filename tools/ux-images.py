@@ -21,7 +21,12 @@ Names (art/ux/): P -> mor-hoo-pNN (หมอฮู้ poses) · V -> p-hoo-vNN (
 (T = our own tarot faces: approved by the owner on 2026-12-13, entry 123; shown only behind the UX switch by lensiq-ux-deck.js,
 slot S10c; steps 240 / 480 so a card on a phone asks for a small file; every card is normalized to ONE 3:5 size, 750x1250,
 CARD_NORM, slot S10e: each step is its exact 3:5 box, 144x240 / 288x480, and the manifest records "norm": [750, 1250]).
-Codes of image set 4 (SKIP_PREFIXES: AP LK FS EB SM DY BD, entries 126-127) are ignored here; a later slot wires them.
+Image set 4 (owner entries 126-127, ux/image-jobs-4.tsv; slot S10f) has two-letter classes (klass(): AP LK FS EB SM DY BD):
+AP -> lensiq-app-apNN (app icons of the system pages) · LK -> lensiq-look-lkNN (illustrated look cards, the SVG stays as the
+fallback) · FS -> fakduang-face-fsN (five-element face shapes) · EB -> fakduang-brow-ebN (brow types) · SM -> fakduang-siamsi-smN
+(siamsi; SM4 = the stage background, one 960 step) · DY -> fakduang-deity-dyN (day deities, horoscope hero) · BD ->
+fakduang-buddha-bdN (พระประจำวัน, owner entry 127: shown beside the buddha / buddhaNote text only; never on a share card or as a
+background). SKIP_PREFIXES is empty since S10f (kept for a later set).
 
 Manifest art/ux/manifest.json (sorted keys, no timestamps; the contract for wiring, slot S10):
   { "format": 1, "dir": "art/ux/",
@@ -60,12 +65,13 @@ REVIEW = os.path.join(HOME, "Desktop", "LENSIQ-review")
 SRC = os.path.join(REVIEW, "ux", "images-in")
 JOBS = os.path.join(REVIEW, "ux", "image-jobs.tsv")
 # later job lists in the same folder (owner entry 124: own minor arcana TW / TC / TS / TP 01-14 + B2B heroes G05-G11)
-JOBS_MORE = ["image-jobs-3.tsv"]
-CODE_RE = r"(?:T[WCSP]|[A-Z])\d{2}"
-# image set 4 (owner entries 126-127: AP app icons, LK look cards, FS face shapes, EB brows, SM siamsi, DY day deities, BD
-# พระประจำวัน; ux/image-jobs-4.tsv) belongs to a later slot (S10f): these codes are skipped by every reader of the job lists and
-# of images-in/, so their files may sit in images-in/ without being checked, encoded, wired or reported as failing.
-SKIP_PREFIXES = ("AP", "LK", "FS", "EB", "SM", "DY", "BD")
+JOBS_MORE = ["image-jobs-3.tsv", "image-jobs-4.tsv"]
+CODE_RE = r"(?:T[WCSP]|AP|LK|[A-Z])\d{2}|(?:FS|EB|SM|DY|BD)\d"
+# codes of a later image set that every reader of the job lists skips (S10e skipped set 4 here; slot S10f wires set 4, so the
+# list is empty now; a later set may use it again)
+SKIP_PREFIXES = ()
+# image set 4 (owner entries 126-127, slot S10f): two-letter classes; every other class is the first letter of the code
+SET4 = ("AP", "LK", "FS", "EB", "SM", "DY", "BD")
 # ONE 3:5 size per own tarot card (slot S10e, owner entry 125): originals come as 750x1250 or 971x1619 / 972x1619. Every card
 # that passed the 3:5 check (within 3 %) is normalized to the 750x1250 geometry: each web step is the exact 3:5 box of that size
 # (240 -> 144x240, 480 -> 288x480), resampled ONCE from the original straight into the box (LANCZOS; a plain resize, never a crop
@@ -77,7 +83,12 @@ CARD_NORM = {"T": (750, 1250)}
 
 def skipped(code):
     """a code of a later image set (SKIP_PREFIXES): ignored here, handled by its own slot"""
-    return code.startswith(SKIP_PREFIXES)
+    return bool(SKIP_PREFIXES) and code.startswith(SKIP_PREFIXES)
+
+
+def klass(code):
+    """class of a code: the two-letter prefix of image set 4 (SM1 is siamsi, not a science icon S), else the first letter"""
+    return code[:2] if code[:2] in SET4 else code[:1]
 
 
 def job_files(path):
@@ -106,7 +117,17 @@ CLASSES = {
     "R": ("fakduang-sign-r", [64, 192], "western sign"),
     "T": ("fakduang-tarot-t", [240, 480], "own tarot face (owner entry 123: approved)"),
     "G": ("lensiq-cat-g", [540, 1080], "B2B category hero, cat-*.html (owner entry 124; encoded, no page placement yet)"),
+    # image set 4 (slot S10f, owner entries 126-127): steps = 2x the CSS box of the placement (lensiq-ux-art.js PLACE4)
+    "AP": ("lensiq-app-ap", [64, 128], "app icon of a system page (page title + cat-*.html card)"),
+    "LK": ("lensiq-look-lk", [128, 256], "illustrated look card (lensiq-look-art.js SVG stays as the fallback)"),
+    "FS": ("fakduang-face-fs", [160, 320], "five-element face shape (faceread)"),
+    "EB": ("fakduang-brow-eb", [128, 256], "brow type (faceread)"),
+    "SM": ("fakduang-siamsi-sm", [128, 256], "siamsi (tarot.html#siamsee)"),
+    "DY": ("fakduang-deity-dy", [160, 320], "day deity (horoscope hero, replaces the letter dot)"),
+    "BD": ("fakduang-buddha-bd", [160, 320], "พระประจำวัน (horoscope, beside the buddha / buddhaNote text only; owner entry 127)"),
 }
+# one code with its own steps: SM4 is the siamsi stage background (1080x1920 ordered): one 960 step (540x960) behind a dark veil
+CODE_STEPS = {"SM4": [960]}
 FALLBACK_CODES = (["P%02d" % i for i in range(1, 15)] + ["D%02d" % i for i in range(1, 5)] + ["S%02d" % i for i in range(1, 19)]
                   + ["B%02d" % i for i in range(1, 5)] + ["K%02d" % i for i in range(1, 6)] + ["V%02d" % i for i in range(1, 9)]
                   + ["Z%02d" % i for i in range(1, 13)] + ["R%02d" % i for i in range(1, 13)] + ["T%02d" % i for i in range(0, 22)])
@@ -156,7 +177,7 @@ def encode(im, out_base, opaque, png_ok, avif_cap=0):
 
 def norm_box(code, im, longest):
     """the exact box of the class's one normalized size (CARD_NORM) at this step, or None for classes without one"""
-    norm = CARD_NORM.get(code[0])
+    norm = CARD_NORM.get(klass(code))
     if not norm:
         return None
     w, h = im.size
@@ -175,8 +196,10 @@ def scaled(im, longest):
 
 
 def plan(code, transparent, out_root):
-    prefix, steps, use = CLASSES[code[0]]
-    name = prefix + code[1:].lower()
+    k = klass(code)
+    prefix, steps, use = CLASSES[k]
+    steps = CODE_STEPS.get(code, steps)
+    name = prefix + code[len(k):].lower()
     files = []
     for n in steps:
         base = os.path.join("art", "ux", "%s-%d" % (name, n))
@@ -195,7 +218,7 @@ def do_code(code, path, transparent, out_root):
     for n in sorted({f[2] for f in files}):
         box = norm_box(code, im, n)
         small = scaled(im, n) if box is None else im.copy() if im.size == box else im.resize(box, Image.LANCZOS)
-        cap = AVIF_CAP.get(code[0], {}).get(n, 0)
+        cap = AVIF_CAP.get(klass(code), {}).get(n, 0)
         for p, f in encode(small, os.path.join(out_root, "art", "ux", "%s-%d" % (name, n)), not transparent, n <= PNG_MAX, cap):
             rel = os.path.relpath(p, out_root).replace(os.sep, "/")
             rows.append({"path": rel, "fmt": f, "size": n, "px": list(small.size), "bytes": os.path.getsize(p)})
@@ -252,7 +275,7 @@ def main():
     only = {c.strip().upper() for c in a.only.split(",") if c.strip()}
     missing, empty, todo, same = [], [], [], 0
     for code in sorted(J):
-        if code[0] not in CLASSES:
+        if klass(code) not in CLASSES:
             continue
         p = os.path.join(a.src, code + ".png")
         if not os.path.isfile(p):
@@ -269,7 +292,7 @@ def main():
             continue
         h = sha256(p)
         old = man["codes"].get(code)
-        norm = list(CARD_NORM[code[0]]) if code[0] in CARD_NORM else None
+        norm = list(CARD_NORM[klass(code)]) if klass(code) in CARD_NORM else None
         fresh = old and old.get("src", {}).get("sha256") == h and old.get("norm") == norm and all(os.path.isfile(os.path.join(out_root, x["path"])) for x in old.get("files", []))
         if fresh and not a.force:
             same += 1
@@ -283,11 +306,11 @@ def main():
         transparent = J[code]
         name, use, _ = plan(code, transparent, out_root)
         src_px, rows = do_code(code, p, transparent, out_root)
-        man["codes"][code] = {"class": code[0], "name": name, "use": use, "transparent": transparent, "approved": True,
+        man["codes"][code] = {"class": klass(code), "name": name, "use": use, "transparent": transparent, "approved": True,
                               "src": {"sha256": h, "px": src_px, "bytes": os.path.getsize(p)},
                               "files": rows, "bytes": sum(r["bytes"] for r in rows)}
-        if code[0] in CARD_NORM:
-            man["codes"][code]["norm"] = list(CARD_NORM[code[0]])
+        if klass(code) in CARD_NORM:
+            man["codes"][code]["norm"] = list(CARD_NORM[klass(code)])
         print("%8d  %s (%d files)" % (man["codes"][code]["bytes"], name, len(rows)))
     man["missing"], man["empty"] = missing, empty
     man["total_bytes"] = sum(c["bytes"] for c in man["codes"].values())

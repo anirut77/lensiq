@@ -1,5 +1,2657 @@
 {
  "codes": {
+  "AP01": {
+   "approved": true,
+   "bytes": 14009,
+   "class": "AP",
+   "files": [
+    {
+     "bytes": 1140,
+     "fmt": "avif",
+     "path": "art/ux/lensiq-app-ap01-64.avif",
+     "px": [
+      64,
+      64
+     ],
+     "size": 64
+    },
+    {
+     "bytes": 1424,
+     "fmt": "webp",
+     "path": "art/ux/lensiq-app-ap01-64.webp",
+     "px": [
+      64,
+      64
+     ],
+     "size": 64
+    },
+    {
+     "bytes": 1986,
+     "fmt": "jpg",
+     "path": "art/ux/lensiq-app-ap01-64.jpg",
+     "px": [
+      64,
+      64
+     ],
+     "size": 64
+    },
+    {
+     "bytes": 1958,
+     "fmt": "avif",
+     "path": "art/ux/lensiq-app-ap01-128.avif",
+     "px": [
+      128,
+      128
+     ],
+     "size": 128
+    },
+    {
+     "bytes": 2880,
+     "fmt": "webp",
+     "path": "art/ux/lensiq-app-ap01-128.webp",
+     "px": [
+      128,
+      128
+     ],
+     "size": 128
+    },
+    {
+     "bytes": 4621,
+     "fmt": "jpg",
+     "path": "art/ux/lensiq-app-ap01-128.jpg",
+     "px": [
+      128,
+      128
+     ],
+     "size": 128
+    }
+   ],
+   "name": "lensiq-app-ap01",
+   "src": {
+    "bytes": 1118006,
+    "px": [
+     1254,
+     1254
+    ],
+    "sha256": "a5800406b89f28ef08a16fd1ff7bab697af7584530e4173e2ad3b3dd728b3a51"
+   },
+   "transparent": false,
+   "use": "app icon of a system page (page title + cat-*.html card)"
+  },
+  "AP02": {
+   "approved": true,
+   "bytes": 16243,
+   "class": "AP",
+   "files": [
+    {
+     "bytes": 1336,
+     "fmt": "avif",
+     "path": "art/ux/lensiq-app-ap02-64.avif",
+     "px": [
+      64,
+      64
+     ],
+     "size": 64
+    },
+    {
+     "bytes": 1560,
+     "fmt": "webp",
+     "path": "art/ux/lensiq-app-ap02-64.webp",
+     "px": [
+      64,
+      64
+     ],
+     "size": 64
+    },
+    {
+     "bytes": 2150,
+     "fmt": "jpg",
+     "path": "art/ux/lensiq-app-ap02-64.jpg",
+     "px": [
+      64,
+      64
+     ],
+     "size": 64
+    },
+    {
+     "bytes": 2534,
+     "fmt": "avif",
+     "path": "art/ux/lensiq-app-ap02-128.avif",
+     "px": [
+      128,
+      128
+     ],
+     "size": 128
+    },
+    {
+     "bytes": 3468,
+     "fmt": "webp",
+     "path": "art/ux/lensiq-app-ap02-128.webp",
+     "px": [
+      128,
+      128
+     ],
+     "size": 128
+    },
+    {
+     "bytes": 5195,
+     "fmt": "jpg",
+     "path": "art/ux/lensiq-app-ap02-128.jpg",
+     "px": [
+      128,
+      128
+     ],
+     "size": 128
+    }
+   ],
+   "name": "lensiq-app-ap02",
+   "src": {
+    "bytes": 1421452,
+    "px": [
+     1254,
+     1254
+    ],
+    "sha256": "860447b9ee988242b3e369e82c18b7edb1d3a4058bbd9fa6380cc277b63f90a6"
+   },
+   "transparent": false,
+   "use": "app icon of a system page (page title + cat-*.html card)"
+  },
+  "AP03": {
+   "approved": true,
+   "bytes": 9940,
+   "class": "AP",
+   "files": [
+    {
+     "bytes": 805,
+     "fmt": "avif",
+     "path": "art/ux/lensiq-app-ap03-64.avif",
+     "px": [
+      64,
+      64
+     ],
+     "size": 64
+    },
+    {
+     "bytes": 926,
+     "fmt": "webp",
+     "path": "art/ux/lensiq-app-ap03-64.webp",
+     "px": [
+      64,
+      64
+     ],
+     "size": 64
+    },
+    {
+     "bytes": 1684,
+     "fmt": "jpg",
+     "path": "art/ux/lensiq-app-ap03-64.jpg",
+     "px": [
+      64,
+      64
+     ],
+     "size": 64
+    },
+    {
+     "bytes": 1332,
+     "fmt": "avif",
+     "path": "art/ux/lensiq-app-ap03-128.avif",
+     "px": [
+      128,
+      128
+     ],
+     "size": 128
+    },
+    {
+     "bytes": 1762,
+     "fmt": "webp",
+     "path": "art/ux/lensiq-app-ap03-128.webp",
+     "px": [
+      128,
+      128
+     ],
+     "size": 128
+    },
+    {
+     "bytes": 3431,
+     "fmt": "jpg",
+     "path": "art/ux/lensiq-app-ap03-128.jpg",
+     "px": [
+      128,
+      128
+     ],
+     "size": 128
+    }
+   ],
+   "name": "lensiq-app-ap03",
+   "src": {
+    "bytes": 1274758,
+    "px": [
+     1254,
+     1254
+    ],
+    "sha256": "3e8677fb7856f381eb167e26837f0bae96f6b663049d01f74c945f733ee78060"
+   },
+   "transparent": false,
+   "use": "app icon of a system page (page title + cat-*.html card)"
+  },
+  "AP04": {
+   "approved": true,
+   "bytes": 16549,
+   "class": "AP",
+   "files": [
+    {
+     "bytes": 1354,
+     "fmt": "avif",
+     "path": "art/ux/lensiq-app-ap04-64.avif",
+     "px": [
+      64,
+      64
+     ],
+     "size": 64
+    },
+    {
+     "bytes": 1648,
+     "fmt": "webp",
+     "path": "art/ux/lensiq-app-ap04-64.webp",
+     "px": [
+      64,
+      64
+     ],
+     "size": 64
+    },
+    {
+     "bytes": 2119,
+     "fmt": "jpg",
+     "path": "art/ux/lensiq-app-ap04-64.jpg",
+     "px": [
+      64,
+      64
+     ],
+     "size": 64
+    },
+    {
+     "bytes": 2597,
+     "fmt": "avif",
+     "path": "art/ux/lensiq-app-ap04-128.avif",
+     "px": [
+      128,
+      128
+     ],
+     "size": 128
+    },
+    {
+     "bytes": 3772,
+     "fmt": "webp",
+     "path": "art/ux/lensiq-app-ap04-128.webp",
+     "px": [
+      128,
+      128
+     ],
+     "size": 128
+    },
+    {
+     "bytes": 5059,
+     "fmt": "jpg",
+     "path": "art/ux/lensiq-app-ap04-128.jpg",
+     "px": [
+      128,
+      128
+     ],
+     "size": 128
+    }
+   ],
+   "name": "lensiq-app-ap04",
+   "src": {
+    "bytes": 1417903,
+    "px": [
+     1254,
+     1254
+    ],
+    "sha256": "62996ba8d86e4032934c0e61c61f77559cabe31c07e1902378aa2ee2654cc222"
+   },
+   "transparent": false,
+   "use": "app icon of a system page (page title + cat-*.html card)"
+  },
+  "AP05": {
+   "approved": true,
+   "bytes": 14057,
+   "class": "AP",
+   "files": [
+    {
+     "bytes": 1132,
+     "fmt": "avif",
+     "path": "art/ux/lensiq-app-ap05-64.avif",
+     "px": [
+      64,
+      64
+     ],
+     "size": 64
+    },
+    {
+     "bytes": 1346,
+     "fmt": "webp",
+     "path": "art/ux/lensiq-app-ap05-64.webp",
+     "px": [
+      64,
+      64
+     ],
+     "size": 64
+    },
+    {
+     "bytes": 1894,
+     "fmt": "jpg",
+     "path": "art/ux/lensiq-app-ap05-64.jpg",
+     "px": [
+      64,
+      64
+     ],
+     "size": 64
+    },
+    {
+     "bytes": 2189,
+     "fmt": "avif",
+     "path": "art/ux/lensiq-app-ap05-128.avif",
+     "px": [
+      128,
+      128
+     ],
+     "size": 128
+    },
+    {
+     "bytes": 3140,
+     "fmt": "webp",
+     "path": "art/ux/lensiq-app-ap05-128.webp",
+     "px": [
+      128,
+      128
+     ],
+     "size": 128
+    },
+    {
+     "bytes": 4356,
+     "fmt": "jpg",
+     "path": "art/ux/lensiq-app-ap05-128.jpg",
+     "px": [
+      128,
+      128
+     ],
+     "size": 128
+    }
+   ],
+   "name": "lensiq-app-ap05",
+   "src": {
+    "bytes": 1469254,
+    "px": [
+     1254,
+     1254
+    ],
+    "sha256": "c7aa20289ed8940672a99f0e00d833131990da4f9f691cad5da7f05473996826"
+   },
+   "transparent": false,
+   "use": "app icon of a system page (page title + cat-*.html card)"
+  },
+  "AP07": {
+   "approved": true,
+   "bytes": 12824,
+   "class": "AP",
+   "files": [
+    {
+     "bytes": 1046,
+     "fmt": "avif",
+     "path": "art/ux/lensiq-app-ap07-64.avif",
+     "px": [
+      64,
+      64
+     ],
+     "size": 64
+    },
+    {
+     "bytes": 1228,
+     "fmt": "webp",
+     "path": "art/ux/lensiq-app-ap07-64.webp",
+     "px": [
+      64,
+      64
+     ],
+     "size": 64
+    },
+    {
+     "bytes": 1913,
+     "fmt": "jpg",
+     "path": "art/ux/lensiq-app-ap07-64.jpg",
+     "px": [
+      64,
+      64
+     ],
+     "size": 64
+    },
+    {
+     "bytes": 1837,
+     "fmt": "avif",
+     "path": "art/ux/lensiq-app-ap07-128.avif",
+     "px": [
+      128,
+      128
+     ],
+     "size": 128
+    },
+    {
+     "bytes": 2668,
+     "fmt": "webp",
+     "path": "art/ux/lensiq-app-ap07-128.webp",
+     "px": [
+      128,
+      128
+     ],
+     "size": 128
+    },
+    {
+     "bytes": 4132,
+     "fmt": "jpg",
+     "path": "art/ux/lensiq-app-ap07-128.jpg",
+     "px": [
+      128,
+      128
+     ],
+     "size": 128
+    }
+   ],
+   "name": "lensiq-app-ap07",
+   "src": {
+    "bytes": 1226056,
+    "px": [
+     1254,
+     1254
+    ],
+    "sha256": "9c74477bc80a3f84557ab88f19f7e4739808a58e2395ed869a73c3dd6bd61eb6"
+   },
+   "transparent": false,
+   "use": "app icon of a system page (page title + cat-*.html card)"
+  },
+  "AP08": {
+   "approved": true,
+   "bytes": 13276,
+   "class": "AP",
+   "files": [
+    {
+     "bytes": 1122,
+     "fmt": "avif",
+     "path": "art/ux/lensiq-app-ap08-64.avif",
+     "px": [
+      64,
+      64
+     ],
+     "size": 64
+    },
+    {
+     "bytes": 1272,
+     "fmt": "webp",
+     "path": "art/ux/lensiq-app-ap08-64.webp",
+     "px": [
+      64,
+      64
+     ],
+     "size": 64
+    },
+    {
+     "bytes": 1872,
+     "fmt": "jpg",
+     "path": "art/ux/lensiq-app-ap08-64.jpg",
+     "px": [
+      64,
+      64
+     ],
+     "size": 64
+    },
+    {
+     "bytes": 2023,
+     "fmt": "avif",
+     "path": "art/ux/lensiq-app-ap08-128.avif",
+     "px": [
+      128,
+      128
+     ],
+     "size": 128
+    },
+    {
+     "bytes": 2894,
+     "fmt": "webp",
+     "path": "art/ux/lensiq-app-ap08-128.webp",
+     "px": [
+      128,
+      128
+     ],
+     "size": 128
+    },
+    {
+     "bytes": 4093,
+     "fmt": "jpg",
+     "path": "art/ux/lensiq-app-ap08-128.jpg",
+     "px": [
+      128,
+      128
+     ],
+     "size": 128
+    }
+   ],
+   "name": "lensiq-app-ap08",
+   "src": {
+    "bytes": 1498775,
+    "px": [
+     1254,
+     1254
+    ],
+    "sha256": "335b8410be4155d90a3e13711c6580b4b8aa4cf587e40408514870fb893a60db"
+   },
+   "transparent": false,
+   "use": "app icon of a system page (page title + cat-*.html card)"
+  },
+  "AP09": {
+   "approved": true,
+   "bytes": 11715,
+   "class": "AP",
+   "files": [
+    {
+     "bytes": 1005,
+     "fmt": "avif",
+     "path": "art/ux/lensiq-app-ap09-64.avif",
+     "px": [
+      64,
+      64
+     ],
+     "size": 64
+    },
+    {
+     "bytes": 1130,
+     "fmt": "webp",
+     "path": "art/ux/lensiq-app-ap09-64.webp",
+     "px": [
+      64,
+      64
+     ],
+     "size": 64
+    },
+    {
+     "bytes": 1830,
+     "fmt": "jpg",
+     "path": "art/ux/lensiq-app-ap09-64.jpg",
+     "px": [
+      64,
+      64
+     ],
+     "size": 64
+    },
+    {
+     "bytes": 1602,
+     "fmt": "avif",
+     "path": "art/ux/lensiq-app-ap09-128.avif",
+     "px": [
+      128,
+      128
+     ],
+     "size": 128
+    },
+    {
+     "bytes": 2340,
+     "fmt": "webp",
+     "path": "art/ux/lensiq-app-ap09-128.webp",
+     "px": [
+      128,
+      128
+     ],
+     "size": 128
+    },
+    {
+     "bytes": 3808,
+     "fmt": "jpg",
+     "path": "art/ux/lensiq-app-ap09-128.jpg",
+     "px": [
+      128,
+      128
+     ],
+     "size": 128
+    }
+   ],
+   "name": "lensiq-app-ap09",
+   "src": {
+    "bytes": 1371093,
+    "px": [
+     1254,
+     1254
+    ],
+    "sha256": "2f8bac2dc4a8b3714322b6e18c85db2f55a7857204077571d85bb41fc9a86097"
+   },
+   "transparent": false,
+   "use": "app icon of a system page (page title + cat-*.html card)"
+  },
+  "AP10": {
+   "approved": true,
+   "bytes": 15195,
+   "class": "AP",
+   "files": [
+    {
+     "bytes": 1208,
+     "fmt": "avif",
+     "path": "art/ux/lensiq-app-ap10-64.avif",
+     "px": [
+      64,
+      64
+     ],
+     "size": 64
+    },
+    {
+     "bytes": 1536,
+     "fmt": "webp",
+     "path": "art/ux/lensiq-app-ap10-64.webp",
+     "px": [
+      64,
+      64
+     ],
+     "size": 64
+    },
+    {
+     "bytes": 2155,
+     "fmt": "jpg",
+     "path": "art/ux/lensiq-app-ap10-64.jpg",
+     "px": [
+      64,
+      64
+     ],
+     "size": 64
+    },
+    {
+     "bytes": 2149,
+     "fmt": "avif",
+     "path": "art/ux/lensiq-app-ap10-128.avif",
+     "px": [
+      128,
+      128
+     ],
+     "size": 128
+    },
+    {
+     "bytes": 3168,
+     "fmt": "webp",
+     "path": "art/ux/lensiq-app-ap10-128.webp",
+     "px": [
+      128,
+      128
+     ],
+     "size": 128
+    },
+    {
+     "bytes": 4979,
+     "fmt": "jpg",
+     "path": "art/ux/lensiq-app-ap10-128.jpg",
+     "px": [
+      128,
+      128
+     ],
+     "size": 128
+    }
+   ],
+   "name": "lensiq-app-ap10",
+   "src": {
+    "bytes": 1474991,
+    "px": [
+     1254,
+     1254
+    ],
+    "sha256": "f96454a9bb8a7e6964c59c1190fc5b6c5651c98f30d20b77f642dfd63d9cd12f"
+   },
+   "transparent": false,
+   "use": "app icon of a system page (page title + cat-*.html card)"
+  },
+  "AP11": {
+   "approved": true,
+   "bytes": 13383,
+   "class": "AP",
+   "files": [
+    {
+     "bytes": 1105,
+     "fmt": "avif",
+     "path": "art/ux/lensiq-app-ap11-64.avif",
+     "px": [
+      64,
+      64
+     ],
+     "size": 64
+    },
+    {
+     "bytes": 1236,
+     "fmt": "webp",
+     "path": "art/ux/lensiq-app-ap11-64.webp",
+     "px": [
+      64,
+      64
+     ],
+     "size": 64
+    },
+    {
+     "bytes": 1921,
+     "fmt": "jpg",
+     "path": "art/ux/lensiq-app-ap11-64.jpg",
+     "px": [
+      64,
+      64
+     ],
+     "size": 64
+    },
+    {
+     "bytes": 2031,
+     "fmt": "avif",
+     "path": "art/ux/lensiq-app-ap11-128.avif",
+     "px": [
+      128,
+      128
+     ],
+     "size": 128
+    },
+    {
+     "bytes": 2872,
+     "fmt": "webp",
+     "path": "art/ux/lensiq-app-ap11-128.webp",
+     "px": [
+      128,
+      128
+     ],
+     "size": 128
+    },
+    {
+     "bytes": 4218,
+     "fmt": "jpg",
+     "path": "art/ux/lensiq-app-ap11-128.jpg",
+     "px": [
+      128,
+      128
+     ],
+     "size": 128
+    }
+   ],
+   "name": "lensiq-app-ap11",
+   "src": {
+    "bytes": 1379442,
+    "px": [
+     1254,
+     1254
+    ],
+    "sha256": "793fcef26309efa55140c31e87dc0832d649df7be294094602c363554b853bfd"
+   },
+   "transparent": false,
+   "use": "app icon of a system page (page title + cat-*.html card)"
+  },
+  "AP12": {
+   "approved": true,
+   "bytes": 16767,
+   "class": "AP",
+   "files": [
+    {
+     "bytes": 1343,
+     "fmt": "avif",
+     "path": "art/ux/lensiq-app-ap12-64.avif",
+     "px": [
+      64,
+      64
+     ],
+     "size": 64
+    },
+    {
+     "bytes": 1654,
+     "fmt": "webp",
+     "path": "art/ux/lensiq-app-ap12-64.webp",
+     "px": [
+      64,
+      64
+     ],
+     "size": 64
+    },
+    {
+     "bytes": 2264,
+     "fmt": "jpg",
+     "path": "art/ux/lensiq-app-ap12-64.jpg",
+     "px": [
+      64,
+      64
+     ],
+     "size": 64
+    },
+    {
+     "bytes": 2625,
+     "fmt": "avif",
+     "path": "art/ux/lensiq-app-ap12-128.avif",
+     "px": [
+      128,
+      128
+     ],
+     "size": 128
+    },
+    {
+     "bytes": 3574,
+     "fmt": "webp",
+     "path": "art/ux/lensiq-app-ap12-128.webp",
+     "px": [
+      128,
+      128
+     ],
+     "size": 128
+    },
+    {
+     "bytes": 5307,
+     "fmt": "jpg",
+     "path": "art/ux/lensiq-app-ap12-128.jpg",
+     "px": [
+      128,
+      128
+     ],
+     "size": 128
+    }
+   ],
+   "name": "lensiq-app-ap12",
+   "src": {
+    "bytes": 1399559,
+    "px": [
+     1254,
+     1254
+    ],
+    "sha256": "e3155aabe1418bf45eb0f66a2bba98860cb6bc0b733735f0602dd36c1db038d1"
+   },
+   "transparent": false,
+   "use": "app icon of a system page (page title + cat-*.html card)"
+  },
+  "AP13": {
+   "approved": true,
+   "bytes": 13030,
+   "class": "AP",
+   "files": [
+    {
+     "bytes": 1019,
+     "fmt": "avif",
+     "path": "art/ux/lensiq-app-ap13-64.avif",
+     "px": [
+      64,
+      64
+     ],
+     "size": 64
+    },
+    {
+     "bytes": 1252,
+     "fmt": "webp",
+     "path": "art/ux/lensiq-app-ap13-64.webp",
+     "px": [
+      64,
+      64
+     ],
+     "size": 64
+    },
+    {
+     "bytes": 1968,
+     "fmt": "jpg",
+     "path": "art/ux/lensiq-app-ap13-64.jpg",
+     "px": [
+      64,
+      64
+     ],
+     "size": 64
+    },
+    {
+     "bytes": 1768,
+     "fmt": "avif",
+     "path": "art/ux/lensiq-app-ap13-128.avif",
+     "px": [
+      128,
+      128
+     ],
+     "size": 128
+    },
+    {
+     "bytes": 2456,
+     "fmt": "webp",
+     "path": "art/ux/lensiq-app-ap13-128.webp",
+     "px": [
+      128,
+      128
+     ],
+     "size": 128
+    },
+    {
+     "bytes": 4567,
+     "fmt": "jpg",
+     "path": "art/ux/lensiq-app-ap13-128.jpg",
+     "px": [
+      128,
+      128
+     ],
+     "size": 128
+    }
+   ],
+   "name": "lensiq-app-ap13",
+   "src": {
+    "bytes": 1276524,
+    "px": [
+     1254,
+     1254
+    ],
+    "sha256": "6e1a067eb559b7ef47baf9971d1e4e3d825c695b0ab93dc0714feebe888a24d3"
+   },
+   "transparent": false,
+   "use": "app icon of a system page (page title + cat-*.html card)"
+  },
+  "AP14": {
+   "approved": true,
+   "bytes": 13948,
+   "class": "AP",
+   "files": [
+    {
+     "bytes": 1154,
+     "fmt": "avif",
+     "path": "art/ux/lensiq-app-ap14-64.avif",
+     "px": [
+      64,
+      64
+     ],
+     "size": 64
+    },
+    {
+     "bytes": 1330,
+     "fmt": "webp",
+     "path": "art/ux/lensiq-app-ap14-64.webp",
+     "px": [
+      64,
+      64
+     ],
+     "size": 64
+    },
+    {
+     "bytes": 2050,
+     "fmt": "jpg",
+     "path": "art/ux/lensiq-app-ap14-64.jpg",
+     "px": [
+      64,
+      64
+     ],
+     "size": 64
+    },
+    {
+     "bytes": 1956,
+     "fmt": "avif",
+     "path": "art/ux/lensiq-app-ap14-128.avif",
+     "px": [
+      128,
+      128
+     ],
+     "size": 128
+    },
+    {
+     "bytes": 2844,
+     "fmt": "webp",
+     "path": "art/ux/lensiq-app-ap14-128.webp",
+     "px": [
+      128,
+      128
+     ],
+     "size": 128
+    },
+    {
+     "bytes": 4614,
+     "fmt": "jpg",
+     "path": "art/ux/lensiq-app-ap14-128.jpg",
+     "px": [
+      128,
+      128
+     ],
+     "size": 128
+    }
+   ],
+   "name": "lensiq-app-ap14",
+   "src": {
+    "bytes": 1277003,
+    "px": [
+     1254,
+     1254
+    ],
+    "sha256": "9803642406272674ec2e5b455ec63b03d2b5086a02951c81cd7a3cc36b28655b"
+   },
+   "transparent": false,
+   "use": "app icon of a system page (page title + cat-*.html card)"
+  },
+  "AP15": {
+   "approved": true,
+   "bytes": 12546,
+   "class": "AP",
+   "files": [
+    {
+     "bytes": 1041,
+     "fmt": "avif",
+     "path": "art/ux/lensiq-app-ap15-64.avif",
+     "px": [
+      64,
+      64
+     ],
+     "size": 64
+    },
+    {
+     "bytes": 1220,
+     "fmt": "webp",
+     "path": "art/ux/lensiq-app-ap15-64.webp",
+     "px": [
+      64,
+      64
+     ],
+     "size": 64
+    },
+    {
+     "bytes": 1890,
+     "fmt": "jpg",
+     "path": "art/ux/lensiq-app-ap15-64.jpg",
+     "px": [
+      64,
+      64
+     ],
+     "size": 64
+    },
+    {
+     "bytes": 1808,
+     "fmt": "avif",
+     "path": "art/ux/lensiq-app-ap15-128.avif",
+     "px": [
+      128,
+      128
+     ],
+     "size": 128
+    },
+    {
+     "bytes": 2558,
+     "fmt": "webp",
+     "path": "art/ux/lensiq-app-ap15-128.webp",
+     "px": [
+      128,
+      128
+     ],
+     "size": 128
+    },
+    {
+     "bytes": 4029,
+     "fmt": "jpg",
+     "path": "art/ux/lensiq-app-ap15-128.jpg",
+     "px": [
+      128,
+      128
+     ],
+     "size": 128
+    }
+   ],
+   "name": "lensiq-app-ap15",
+   "src": {
+    "bytes": 1197330,
+    "px": [
+     1254,
+     1254
+    ],
+    "sha256": "9766515b88de796685b4675c7a6b8d5cd69510113235c62ee522f08fc8b795d0"
+   },
+   "transparent": false,
+   "use": "app icon of a system page (page title + cat-*.html card)"
+  },
+  "AP16": {
+   "approved": true,
+   "bytes": 12541,
+   "class": "AP",
+   "files": [
+    {
+     "bytes": 1022,
+     "fmt": "avif",
+     "path": "art/ux/lensiq-app-ap16-64.avif",
+     "px": [
+      64,
+      64
+     ],
+     "size": 64
+    },
+    {
+     "bytes": 1224,
+     "fmt": "webp",
+     "path": "art/ux/lensiq-app-ap16-64.webp",
+     "px": [
+      64,
+      64
+     ],
+     "size": 64
+    },
+    {
+     "bytes": 1838,
+     "fmt": "jpg",
+     "path": "art/ux/lensiq-app-ap16-64.jpg",
+     "px": [
+      64,
+      64
+     ],
+     "size": 64
+    },
+    {
+     "bytes": 1818,
+     "fmt": "avif",
+     "path": "art/ux/lensiq-app-ap16-128.avif",
+     "px": [
+      128,
+      128
+     ],
+     "size": 128
+    },
+    {
+     "bytes": 2658,
+     "fmt": "webp",
+     "path": "art/ux/lensiq-app-ap16-128.webp",
+     "px": [
+      128,
+      128
+     ],
+     "size": 128
+    },
+    {
+     "bytes": 3981,
+     "fmt": "jpg",
+     "path": "art/ux/lensiq-app-ap16-128.jpg",
+     "px": [
+      128,
+      128
+     ],
+     "size": 128
+    }
+   ],
+   "name": "lensiq-app-ap16",
+   "src": {
+    "bytes": 993201,
+    "px": [
+     1024,
+     1024
+    ],
+    "sha256": "173a0f95712294dfd7d91f5f292ac6269634b5569e16f5b5dac26f5f4b1b91f2"
+   },
+   "transparent": false,
+   "use": "app icon of a system page (page title + cat-*.html card)"
+  },
+  "AP17": {
+   "approved": true,
+   "bytes": 10899,
+   "class": "AP",
+   "files": [
+    {
+     "bytes": 899,
+     "fmt": "avif",
+     "path": "art/ux/lensiq-app-ap17-64.avif",
+     "px": [
+      64,
+      64
+     ],
+     "size": 64
+    },
+    {
+     "bytes": 984,
+     "fmt": "webp",
+     "path": "art/ux/lensiq-app-ap17-64.webp",
+     "px": [
+      64,
+      64
+     ],
+     "size": 64
+    },
+    {
+     "bytes": 1786,
+     "fmt": "jpg",
+     "path": "art/ux/lensiq-app-ap17-64.jpg",
+     "px": [
+      64,
+      64
+     ],
+     "size": 64
+    },
+    {
+     "bytes": 1509,
+     "fmt": "avif",
+     "path": "art/ux/lensiq-app-ap17-128.avif",
+     "px": [
+      128,
+      128
+     ],
+     "size": 128
+    },
+    {
+     "bytes": 2060,
+     "fmt": "webp",
+     "path": "art/ux/lensiq-app-ap17-128.webp",
+     "px": [
+      128,
+      128
+     ],
+     "size": 128
+    },
+    {
+     "bytes": 3661,
+     "fmt": "jpg",
+     "path": "art/ux/lensiq-app-ap17-128.jpg",
+     "px": [
+      128,
+      128
+     ],
+     "size": 128
+    }
+   ],
+   "name": "lensiq-app-ap17",
+   "src": {
+    "bytes": 1353974,
+    "px": [
+     1254,
+     1254
+    ],
+    "sha256": "604e01c9731ad018a381f1a66ac4076f7e0b8eb5b7b07ce9de521717975fcd4f"
+   },
+   "transparent": false,
+   "use": "app icon of a system page (page title + cat-*.html card)"
+  },
+  "AP18": {
+   "approved": true,
+   "bytes": 12336,
+   "class": "AP",
+   "files": [
+    {
+     "bytes": 1001,
+     "fmt": "avif",
+     "path": "art/ux/lensiq-app-ap18-64.avif",
+     "px": [
+      64,
+      64
+     ],
+     "size": 64
+    },
+    {
+     "bytes": 1132,
+     "fmt": "webp",
+     "path": "art/ux/lensiq-app-ap18-64.webp",
+     "px": [
+      64,
+      64
+     ],
+     "size": 64
+    },
+    {
+     "bytes": 1961,
+     "fmt": "jpg",
+     "path": "art/ux/lensiq-app-ap18-64.jpg",
+     "px": [
+      64,
+      64
+     ],
+     "size": 64
+    },
+    {
+     "bytes": 1663,
+     "fmt": "avif",
+     "path": "art/ux/lensiq-app-ap18-128.avif",
+     "px": [
+      128,
+      128
+     ],
+     "size": 128
+    },
+    {
+     "bytes": 2460,
+     "fmt": "webp",
+     "path": "art/ux/lensiq-app-ap18-128.webp",
+     "px": [
+      128,
+      128
+     ],
+     "size": 128
+    },
+    {
+     "bytes": 4119,
+     "fmt": "jpg",
+     "path": "art/ux/lensiq-app-ap18-128.jpg",
+     "px": [
+      128,
+      128
+     ],
+     "size": 128
+    }
+   ],
+   "name": "lensiq-app-ap18",
+   "src": {
+    "bytes": 1456921,
+    "px": [
+     1254,
+     1254
+    ],
+    "sha256": "6f30841f0dc969373af70c2f72baac16b1ad05d15edfd99bf0fa48299de92703"
+   },
+   "transparent": false,
+   "use": "app icon of a system page (page title + cat-*.html card)"
+  },
+  "AP20": {
+   "approved": true,
+   "bytes": 16407,
+   "class": "AP",
+   "files": [
+    {
+     "bytes": 1295,
+     "fmt": "avif",
+     "path": "art/ux/lensiq-app-ap20-64.avif",
+     "px": [
+      64,
+      64
+     ],
+     "size": 64
+    },
+    {
+     "bytes": 1580,
+     "fmt": "webp",
+     "path": "art/ux/lensiq-app-ap20-64.webp",
+     "px": [
+      64,
+      64
+     ],
+     "size": 64
+    },
+    {
+     "bytes": 2184,
+     "fmt": "jpg",
+     "path": "art/ux/lensiq-app-ap20-64.jpg",
+     "px": [
+      64,
+      64
+     ],
+     "size": 64
+    },
+    {
+     "bytes": 2495,
+     "fmt": "avif",
+     "path": "art/ux/lensiq-app-ap20-128.avif",
+     "px": [
+      128,
+      128
+     ],
+     "size": 128
+    },
+    {
+     "bytes": 3640,
+     "fmt": "webp",
+     "path": "art/ux/lensiq-app-ap20-128.webp",
+     "px": [
+      128,
+      128
+     ],
+     "size": 128
+    },
+    {
+     "bytes": 5213,
+     "fmt": "jpg",
+     "path": "art/ux/lensiq-app-ap20-128.jpg",
+     "px": [
+      128,
+      128
+     ],
+     "size": 128
+    }
+   ],
+   "name": "lensiq-app-ap20",
+   "src": {
+    "bytes": 1394215,
+    "px": [
+     1254,
+     1254
+    ],
+    "sha256": "9cc2a31e9ec1032961f96134b2c661087d4c4fda8d445e80beee957e415914dc"
+   },
+   "transparent": false,
+   "use": "app icon of a system page (page title + cat-*.html card)"
+  },
+  "AP21": {
+   "approved": true,
+   "bytes": 12945,
+   "class": "AP",
+   "files": [
+    {
+     "bytes": 1021,
+     "fmt": "avif",
+     "path": "art/ux/lensiq-app-ap21-64.avif",
+     "px": [
+      64,
+      64
+     ],
+     "size": 64
+    },
+    {
+     "bytes": 1218,
+     "fmt": "webp",
+     "path": "art/ux/lensiq-app-ap21-64.webp",
+     "px": [
+      64,
+      64
+     ],
+     "size": 64
+    },
+    {
+     "bytes": 1805,
+     "fmt": "jpg",
+     "path": "art/ux/lensiq-app-ap21-64.jpg",
+     "px": [
+      64,
+      64
+     ],
+     "size": 64
+    },
+    {
+     "bytes": 1945,
+     "fmt": "avif",
+     "path": "art/ux/lensiq-app-ap21-128.avif",
+     "px": [
+      128,
+      128
+     ],
+     "size": 128
+    },
+    {
+     "bytes": 2780,
+     "fmt": "webp",
+     "path": "art/ux/lensiq-app-ap21-128.webp",
+     "px": [
+      128,
+      128
+     ],
+     "size": 128
+    },
+    {
+     "bytes": 4176,
+     "fmt": "jpg",
+     "path": "art/ux/lensiq-app-ap21-128.jpg",
+     "px": [
+      128,
+      128
+     ],
+     "size": 128
+    }
+   ],
+   "name": "lensiq-app-ap21",
+   "src": {
+    "bytes": 1374248,
+    "px": [
+     1254,
+     1254
+    ],
+    "sha256": "2c90eeb46b0bee04346edbaf9407275e5ae3bf024128a89cc4628b2ad3ef6932"
+   },
+   "transparent": false,
+   "use": "app icon of a system page (page title + cat-*.html card)"
+  },
+  "AP22": {
+   "approved": true,
+   "bytes": 12836,
+   "class": "AP",
+   "files": [
+    {
+     "bytes": 1062,
+     "fmt": "avif",
+     "path": "art/ux/lensiq-app-ap22-64.avif",
+     "px": [
+      64,
+      64
+     ],
+     "size": 64
+    },
+    {
+     "bytes": 1284,
+     "fmt": "webp",
+     "path": "art/ux/lensiq-app-ap22-64.webp",
+     "px": [
+      64,
+      64
+     ],
+     "size": 64
+    },
+    {
+     "bytes": 1921,
+     "fmt": "jpg",
+     "path": "art/ux/lensiq-app-ap22-64.jpg",
+     "px": [
+      64,
+      64
+     ],
+     "size": 64
+    },
+    {
+     "bytes": 1784,
+     "fmt": "avif",
+     "path": "art/ux/lensiq-app-ap22-128.avif",
+     "px": [
+      128,
+      128
+     ],
+     "size": 128
+    },
+    {
+     "bytes": 2626,
+     "fmt": "webp",
+     "path": "art/ux/lensiq-app-ap22-128.webp",
+     "px": [
+      128,
+      128
+     ],
+     "size": 128
+    },
+    {
+     "bytes": 4159,
+     "fmt": "jpg",
+     "path": "art/ux/lensiq-app-ap22-128.jpg",
+     "px": [
+      128,
+      128
+     ],
+     "size": 128
+    }
+   ],
+   "name": "lensiq-app-ap22",
+   "src": {
+    "bytes": 1284597,
+    "px": [
+     1254,
+     1254
+    ],
+    "sha256": "1c7796f76752c26095b9b16ca589239ffef3c78227be2ac46f0ec40b8673eb0c"
+   },
+   "transparent": false,
+   "use": "app icon of a system page (page title + cat-*.html card)"
+  },
+  "AP23": {
+   "approved": true,
+   "bytes": 13559,
+   "class": "AP",
+   "files": [
+    {
+     "bytes": 1110,
+     "fmt": "avif",
+     "path": "art/ux/lensiq-app-ap23-64.avif",
+     "px": [
+      64,
+      64
+     ],
+     "size": 64
+    },
+    {
+     "bytes": 1294,
+     "fmt": "webp",
+     "path": "art/ux/lensiq-app-ap23-64.webp",
+     "px": [
+      64,
+      64
+     ],
+     "size": 64
+    },
+    {
+     "bytes": 1870,
+     "fmt": "jpg",
+     "path": "art/ux/lensiq-app-ap23-64.jpg",
+     "px": [
+      64,
+      64
+     ],
+     "size": 64
+    },
+    {
+     "bytes": 2056,
+     "fmt": "avif",
+     "path": "art/ux/lensiq-app-ap23-128.avif",
+     "px": [
+      128,
+      128
+     ],
+     "size": 128
+    },
+    {
+     "bytes": 3046,
+     "fmt": "webp",
+     "path": "art/ux/lensiq-app-ap23-128.webp",
+     "px": [
+      128,
+      128
+     ],
+     "size": 128
+    },
+    {
+     "bytes": 4183,
+     "fmt": "jpg",
+     "path": "art/ux/lensiq-app-ap23-128.jpg",
+     "px": [
+      128,
+      128
+     ],
+     "size": 128
+    }
+   ],
+   "name": "lensiq-app-ap23",
+   "src": {
+    "bytes": 1495213,
+    "px": [
+     1254,
+     1254
+    ],
+    "sha256": "472fc9f5c0618194a8a5d85f0917fd26399c1fa949e0fae69fb12bd1c0ce133b"
+   },
+   "transparent": false,
+   "use": "app icon of a system page (page title + cat-*.html card)"
+  },
+  "AP24": {
+   "approved": true,
+   "bytes": 10830,
+   "class": "AP",
+   "files": [
+    {
+     "bytes": 915,
+     "fmt": "avif",
+     "path": "art/ux/lensiq-app-ap24-64.avif",
+     "px": [
+      64,
+      64
+     ],
+     "size": 64
+    },
+    {
+     "bytes": 1066,
+     "fmt": "webp",
+     "path": "art/ux/lensiq-app-ap24-64.webp",
+     "px": [
+      64,
+      64
+     ],
+     "size": 64
+    },
+    {
+     "bytes": 1747,
+     "fmt": "jpg",
+     "path": "art/ux/lensiq-app-ap24-64.jpg",
+     "px": [
+      64,
+      64
+     ],
+     "size": 64
+    },
+    {
+     "bytes": 1403,
+     "fmt": "avif",
+     "path": "art/ux/lensiq-app-ap24-128.avif",
+     "px": [
+      128,
+      128
+     ],
+     "size": 128
+    },
+    {
+     "bytes": 1946,
+     "fmt": "webp",
+     "path": "art/ux/lensiq-app-ap24-128.webp",
+     "px": [
+      128,
+      128
+     ],
+     "size": 128
+    },
+    {
+     "bytes": 3753,
+     "fmt": "jpg",
+     "path": "art/ux/lensiq-app-ap24-128.jpg",
+     "px": [
+      128,
+      128
+     ],
+     "size": 128
+    }
+   ],
+   "name": "lensiq-app-ap24",
+   "src": {
+    "bytes": 1202953,
+    "px": [
+     1254,
+     1254
+    ],
+    "sha256": "9e8db25563c6cda53aeac57881828b1c548f641db1f0938a99b385d25317a9f7"
+   },
+   "transparent": false,
+   "use": "app icon of a system page (page title + cat-*.html card)"
+  },
+  "AP25": {
+   "approved": true,
+   "bytes": 12341,
+   "class": "AP",
+   "files": [
+    {
+     "bytes": 1022,
+     "fmt": "avif",
+     "path": "art/ux/lensiq-app-ap25-64.avif",
+     "px": [
+      64,
+      64
+     ],
+     "size": 64
+    },
+    {
+     "bytes": 1200,
+     "fmt": "webp",
+     "path": "art/ux/lensiq-app-ap25-64.webp",
+     "px": [
+      64,
+      64
+     ],
+     "size": 64
+    },
+    {
+     "bytes": 1814,
+     "fmt": "jpg",
+     "path": "art/ux/lensiq-app-ap25-64.jpg",
+     "px": [
+      64,
+      64
+     ],
+     "size": 64
+    },
+    {
+     "bytes": 1810,
+     "fmt": "avif",
+     "path": "art/ux/lensiq-app-ap25-128.avif",
+     "px": [
+      128,
+      128
+     ],
+     "size": 128
+    },
+    {
+     "bytes": 2588,
+     "fmt": "webp",
+     "path": "art/ux/lensiq-app-ap25-128.webp",
+     "px": [
+      128,
+      128
+     ],
+     "size": 128
+    },
+    {
+     "bytes": 3907,
+     "fmt": "jpg",
+     "path": "art/ux/lensiq-app-ap25-128.jpg",
+     "px": [
+      128,
+      128
+     ],
+     "size": 128
+    }
+   ],
+   "name": "lensiq-app-ap25",
+   "src": {
+    "bytes": 1303887,
+    "px": [
+     1254,
+     1254
+    ],
+    "sha256": "b52bd8ee6d226a9656dded74bf8e85b9eee6b1386abb93374b44846a4335679e"
+   },
+   "transparent": false,
+   "use": "app icon of a system page (page title + cat-*.html card)"
+  },
+  "AP26": {
+   "approved": true,
+   "bytes": 13787,
+   "class": "AP",
+   "files": [
+    {
+     "bytes": 1130,
+     "fmt": "avif",
+     "path": "art/ux/lensiq-app-ap26-64.avif",
+     "px": [
+      64,
+      64
+     ],
+     "size": 64
+    },
+    {
+     "bytes": 1278,
+     "fmt": "webp",
+     "path": "art/ux/lensiq-app-ap26-64.webp",
+     "px": [
+      64,
+      64
+     ],
+     "size": 64
+    },
+    {
+     "bytes": 1981,
+     "fmt": "jpg",
+     "path": "art/ux/lensiq-app-ap26-64.jpg",
+     "px": [
+      64,
+      64
+     ],
+     "size": 64
+    },
+    {
+     "bytes": 2103,
+     "fmt": "avif",
+     "path": "art/ux/lensiq-app-ap26-128.avif",
+     "px": [
+      128,
+      128
+     ],
+     "size": 128
+    },
+    {
+     "bytes": 2894,
+     "fmt": "webp",
+     "path": "art/ux/lensiq-app-ap26-128.webp",
+     "px": [
+      128,
+      128
+     ],
+     "size": 128
+    },
+    {
+     "bytes": 4401,
+     "fmt": "jpg",
+     "path": "art/ux/lensiq-app-ap26-128.jpg",
+     "px": [
+      128,
+      128
+     ],
+     "size": 128
+    }
+   ],
+   "name": "lensiq-app-ap26",
+   "src": {
+    "bytes": 1303458,
+    "px": [
+     1254,
+     1254
+    ],
+    "sha256": "b0b0a891ca78531b1ecfae9ea6051799090d167666eb7d90dc08beca70499f0a"
+   },
+   "transparent": false,
+   "use": "app icon of a system page (page title + cat-*.html card)"
+  },
+  "AP27": {
+   "approved": true,
+   "bytes": 15697,
+   "class": "AP",
+   "files": [
+    {
+     "bytes": 1156,
+     "fmt": "avif",
+     "path": "art/ux/lensiq-app-ap27-64.avif",
+     "px": [
+      64,
+      64
+     ],
+     "size": 64
+    },
+    {
+     "bytes": 1498,
+     "fmt": "webp",
+     "path": "art/ux/lensiq-app-ap27-64.webp",
+     "px": [
+      64,
+      64
+     ],
+     "size": 64
+    },
+    {
+     "bytes": 2176,
+     "fmt": "jpg",
+     "path": "art/ux/lensiq-app-ap27-64.jpg",
+     "px": [
+      64,
+      64
+     ],
+     "size": 64
+    },
+    {
+     "bytes": 2320,
+     "fmt": "avif",
+     "path": "art/ux/lensiq-app-ap27-128.avif",
+     "px": [
+      128,
+      128
+     ],
+     "size": 128
+    },
+    {
+     "bytes": 3364,
+     "fmt": "webp",
+     "path": "art/ux/lensiq-app-ap27-128.webp",
+     "px": [
+      128,
+      128
+     ],
+     "size": 128
+    },
+    {
+     "bytes": 5183,
+     "fmt": "jpg",
+     "path": "art/ux/lensiq-app-ap27-128.jpg",
+     "px": [
+      128,
+      128
+     ],
+     "size": 128
+    }
+   ],
+   "name": "lensiq-app-ap27",
+   "src": {
+    "bytes": 1185372,
+    "px": [
+     1254,
+     1254
+    ],
+    "sha256": "f03fffd77458f27ec86a50d05e2d437bfc8044a328be7c6dc6f324f97e25046c"
+   },
+   "transparent": false,
+   "use": "app icon of a system page (page title + cat-*.html card)"
+  },
+  "AP28": {
+   "approved": true,
+   "bytes": 9944,
+   "class": "AP",
+   "files": [
+    {
+     "bytes": 819,
+     "fmt": "avif",
+     "path": "art/ux/lensiq-app-ap28-64.avif",
+     "px": [
+      64,
+      64
+     ],
+     "size": 64
+    },
+    {
+     "bytes": 858,
+     "fmt": "webp",
+     "path": "art/ux/lensiq-app-ap28-64.webp",
+     "px": [
+      64,
+      64
+     ],
+     "size": 64
+    },
+    {
+     "bytes": 1818,
+     "fmt": "jpg",
+     "path": "art/ux/lensiq-app-ap28-64.jpg",
+     "px": [
+      64,
+      64
+     ],
+     "size": 64
+    },
+    {
+     "bytes": 1271,
+     "fmt": "avif",
+     "path": "art/ux/lensiq-app-ap28-128.avif",
+     "px": [
+      128,
+      128
+     ],
+     "size": 128
+    },
+    {
+     "bytes": 1690,
+     "fmt": "webp",
+     "path": "art/ux/lensiq-app-ap28-128.webp",
+     "px": [
+      128,
+      128
+     ],
+     "size": 128
+    },
+    {
+     "bytes": 3488,
+     "fmt": "jpg",
+     "path": "art/ux/lensiq-app-ap28-128.jpg",
+     "px": [
+      128,
+      128
+     ],
+     "size": 128
+    }
+   ],
+   "name": "lensiq-app-ap28",
+   "src": {
+    "bytes": 1135376,
+    "px": [
+     1254,
+     1254
+    ],
+    "sha256": "73ac14c8fc835a7f6b98105c61d632d2e65419e15293ac21054ef8dea2b06537"
+   },
+   "transparent": false,
+   "use": "app icon of a system page (page title + cat-*.html card)"
+  },
+  "AP29": {
+   "approved": true,
+   "bytes": 11735,
+   "class": "AP",
+   "files": [
+    {
+     "bytes": 973,
+     "fmt": "avif",
+     "path": "art/ux/lensiq-app-ap29-64.avif",
+     "px": [
+      64,
+      64
+     ],
+     "size": 64
+    },
+    {
+     "bytes": 1172,
+     "fmt": "webp",
+     "path": "art/ux/lensiq-app-ap29-64.webp",
+     "px": [
+      64,
+      64
+     ],
+     "size": 64
+    },
+    {
+     "bytes": 1808,
+     "fmt": "jpg",
+     "path": "art/ux/lensiq-app-ap29-64.jpg",
+     "px": [
+      64,
+      64
+     ],
+     "size": 64
+    },
+    {
+     "bytes": 1610,
+     "fmt": "avif",
+     "path": "art/ux/lensiq-app-ap29-128.avif",
+     "px": [
+      128,
+      128
+     ],
+     "size": 128
+    },
+    {
+     "bytes": 2340,
+     "fmt": "webp",
+     "path": "art/ux/lensiq-app-ap29-128.webp",
+     "px": [
+      128,
+      128
+     ],
+     "size": 128
+    },
+    {
+     "bytes": 3832,
+     "fmt": "jpg",
+     "path": "art/ux/lensiq-app-ap29-128.jpg",
+     "px": [
+      128,
+      128
+     ],
+     "size": 128
+    }
+   ],
+   "name": "lensiq-app-ap29",
+   "src": {
+    "bytes": 1331355,
+    "px": [
+     1254,
+     1254
+    ],
+    "sha256": "1235d64bae6d29faacf726a6b74f82a70fc659c8ae120feabb31ae70c4b8ae37"
+   },
+   "transparent": false,
+   "use": "app icon of a system page (page title + cat-*.html card)"
+  },
+  "AP30": {
+   "approved": true,
+   "bytes": 13972,
+   "class": "AP",
+   "files": [
+    {
+     "bytes": 1178,
+     "fmt": "avif",
+     "path": "art/ux/lensiq-app-ap30-64.avif",
+     "px": [
+      64,
+      64
+     ],
+     "size": 64
+    },
+    {
+     "bytes": 1422,
+     "fmt": "webp",
+     "path": "art/ux/lensiq-app-ap30-64.webp",
+     "px": [
+      64,
+      64
+     ],
+     "size": 64
+    },
+    {
+     "bytes": 1935,
+     "fmt": "jpg",
+     "path": "art/ux/lensiq-app-ap30-64.jpg",
+     "px": [
+      64,
+      64
+     ],
+     "size": 64
+    },
+    {
+     "bytes": 2102,
+     "fmt": "avif",
+     "path": "art/ux/lensiq-app-ap30-128.avif",
+     "px": [
+      128,
+      128
+     ],
+     "size": 128
+    },
+    {
+     "bytes": 3034,
+     "fmt": "webp",
+     "path": "art/ux/lensiq-app-ap30-128.webp",
+     "px": [
+      128,
+      128
+     ],
+     "size": 128
+    },
+    {
+     "bytes": 4301,
+     "fmt": "jpg",
+     "path": "art/ux/lensiq-app-ap30-128.jpg",
+     "px": [
+      128,
+      128
+     ],
+     "size": 128
+    }
+   ],
+   "name": "lensiq-app-ap30",
+   "src": {
+    "bytes": 1411359,
+    "px": [
+     1254,
+     1254
+    ],
+    "sha256": "294511a2548f4736c932021ff7d6ec5b0d9680f56a92fdc1d9a98dc25fe98825"
+   },
+   "transparent": false,
+   "use": "app icon of a system page (page title + cat-*.html card)"
+  },
+  "AP31": {
+   "approved": true,
+   "bytes": 11276,
+   "class": "AP",
+   "files": [
+    {
+     "bytes": 953,
+     "fmt": "avif",
+     "path": "art/ux/lensiq-app-ap31-64.avif",
+     "px": [
+      64,
+      64
+     ],
+     "size": 64
+    },
+    {
+     "bytes": 1052,
+     "fmt": "webp",
+     "path": "art/ux/lensiq-app-ap31-64.webp",
+     "px": [
+      64,
+      64
+     ],
+     "size": 64
+    },
+    {
+     "bytes": 1692,
+     "fmt": "jpg",
+     "path": "art/ux/lensiq-app-ap31-64.jpg",
+     "px": [
+      64,
+      64
+     ],
+     "size": 64
+    },
+    {
+     "bytes": 1615,
+     "fmt": "avif",
+     "path": "art/ux/lensiq-app-ap31-128.avif",
+     "px": [
+      128,
+      128
+     ],
+     "size": 128
+    },
+    {
+     "bytes": 2282,
+     "fmt": "webp",
+     "path": "art/ux/lensiq-app-ap31-128.webp",
+     "px": [
+      128,
+      128
+     ],
+     "size": 128
+    },
+    {
+     "bytes": 3682,
+     "fmt": "jpg",
+     "path": "art/ux/lensiq-app-ap31-128.jpg",
+     "px": [
+      128,
+      128
+     ],
+     "size": 128
+    }
+   ],
+   "name": "lensiq-app-ap31",
+   "src": {
+    "bytes": 1362486,
+    "px": [
+     1254,
+     1254
+    ],
+    "sha256": "5c625685e975765f5825f955e2c21ec733768f0470f17455b714eb5b72d559ab"
+   },
+   "transparent": false,
+   "use": "app icon of a system page (page title + cat-*.html card)"
+  },
+  "AP32": {
+   "approved": true,
+   "bytes": 14519,
+   "class": "AP",
+   "files": [
+    {
+     "bytes": 1172,
+     "fmt": "avif",
+     "path": "art/ux/lensiq-app-ap32-64.avif",
+     "px": [
+      64,
+      64
+     ],
+     "size": 64
+    },
+    {
+     "bytes": 1418,
+     "fmt": "webp",
+     "path": "art/ux/lensiq-app-ap32-64.webp",
+     "px": [
+      64,
+      64
+     ],
+     "size": 64
+    },
+    {
+     "bytes": 2003,
+     "fmt": "jpg",
+     "path": "art/ux/lensiq-app-ap32-64.jpg",
+     "px": [
+      64,
+      64
+     ],
+     "size": 64
+    },
+    {
+     "bytes": 2203,
+     "fmt": "avif",
+     "path": "art/ux/lensiq-app-ap32-128.avif",
+     "px": [
+      128,
+      128
+     ],
+     "size": 128
+    },
+    {
+     "bytes": 3036,
+     "fmt": "webp",
+     "path": "art/ux/lensiq-app-ap32-128.webp",
+     "px": [
+      128,
+      128
+     ],
+     "size": 128
+    },
+    {
+     "bytes": 4687,
+     "fmt": "jpg",
+     "path": "art/ux/lensiq-app-ap32-128.jpg",
+     "px": [
+      128,
+      128
+     ],
+     "size": 128
+    }
+   ],
+   "name": "lensiq-app-ap32",
+   "src": {
+    "bytes": 1306013,
+    "px": [
+     1254,
+     1254
+    ],
+    "sha256": "5b0200de4afd52acd6cd3e9fcec9a47c9d12a59e2a2c170b035a0cda8d4c26f8"
+   },
+   "transparent": false,
+   "use": "app icon of a system page (page title + cat-*.html card)"
+  },
+  "AP33": {
+   "approved": true,
+   "bytes": 14487,
+   "class": "AP",
+   "files": [
+    {
+     "bytes": 1208,
+     "fmt": "avif",
+     "path": "art/ux/lensiq-app-ap33-64.avif",
+     "px": [
+      64,
+      64
+     ],
+     "size": 64
+    },
+    {
+     "bytes": 1448,
+     "fmt": "webp",
+     "path": "art/ux/lensiq-app-ap33-64.webp",
+     "px": [
+      64,
+      64
+     ],
+     "size": 64
+    },
+    {
+     "bytes": 2005,
+     "fmt": "jpg",
+     "path": "art/ux/lensiq-app-ap33-64.jpg",
+     "px": [
+      64,
+      64
+     ],
+     "size": 64
+    },
+    {
+     "bytes": 2147,
+     "fmt": "avif",
+     "path": "art/ux/lensiq-app-ap33-128.avif",
+     "px": [
+      128,
+      128
+     ],
+     "size": 128
+    },
+    {
+     "bytes": 3154,
+     "fmt": "webp",
+     "path": "art/ux/lensiq-app-ap33-128.webp",
+     "px": [
+      128,
+      128
+     ],
+     "size": 128
+    },
+    {
+     "bytes": 4525,
+     "fmt": "jpg",
+     "path": "art/ux/lensiq-app-ap33-128.jpg",
+     "px": [
+      128,
+      128
+     ],
+     "size": 128
+    }
+   ],
+   "name": "lensiq-app-ap33",
+   "src": {
+    "bytes": 1257639,
+    "px": [
+     1254,
+     1254
+    ],
+    "sha256": "88aeb86ae0d2ff503d94a9c0f724c78a18804b9ff1bf98be88fef3de7ccef83b"
+   },
+   "transparent": false,
+   "use": "app icon of a system page (page title + cat-*.html card)"
+  },
+  "AP34": {
+   "approved": true,
+   "bytes": 13530,
+   "class": "AP",
+   "files": [
+    {
+     "bytes": 1098,
+     "fmt": "avif",
+     "path": "art/ux/lensiq-app-ap34-64.avif",
+     "px": [
+      64,
+      64
+     ],
+     "size": 64
+    },
+    {
+     "bytes": 1280,
+     "fmt": "webp",
+     "path": "art/ux/lensiq-app-ap34-64.webp",
+     "px": [
+      64,
+      64
+     ],
+     "size": 64
+    },
+    {
+     "bytes": 1883,
+     "fmt": "jpg",
+     "path": "art/ux/lensiq-app-ap34-64.jpg",
+     "px": [
+      64,
+      64
+     ],
+     "size": 64
+    },
+    {
+     "bytes": 2037,
+     "fmt": "avif",
+     "path": "art/ux/lensiq-app-ap34-128.avif",
+     "px": [
+      128,
+      128
+     ],
+     "size": 128
+    },
+    {
+     "bytes": 2900,
+     "fmt": "webp",
+     "path": "art/ux/lensiq-app-ap34-128.webp",
+     "px": [
+      128,
+      128
+     ],
+     "size": 128
+    },
+    {
+     "bytes": 4332,
+     "fmt": "jpg",
+     "path": "art/ux/lensiq-app-ap34-128.jpg",
+     "px": [
+      128,
+      128
+     ],
+     "size": 128
+    }
+   ],
+   "name": "lensiq-app-ap34",
+   "src": {
+    "bytes": 1195838,
+    "px": [
+     1254,
+     1254
+    ],
+    "sha256": "097009e469f9298d2d05b47ac9ab8bb5d985ee4dab3b8f0af4cc6c71136974ef"
+   },
+   "transparent": false,
+   "use": "app icon of a system page (page title + cat-*.html card)"
+  },
+  "AP35": {
+   "approved": true,
+   "bytes": 12256,
+   "class": "AP",
+   "files": [
+    {
+     "bytes": 977,
+     "fmt": "avif",
+     "path": "art/ux/lensiq-app-ap35-64.avif",
+     "px": [
+      64,
+      64
+     ],
+     "size": 64
+    },
+    {
+     "bytes": 1116,
+     "fmt": "webp",
+     "path": "art/ux/lensiq-app-ap35-64.webp",
+     "px": [
+      64,
+      64
+     ],
+     "size": 64
+    },
+    {
+     "bytes": 1988,
+     "fmt": "jpg",
+     "path": "art/ux/lensiq-app-ap35-64.jpg",
+     "px": [
+      64,
+      64
+     ],
+     "size": 64
+    },
+    {
+     "bytes": 1640,
+     "fmt": "avif",
+     "path": "art/ux/lensiq-app-ap35-128.avif",
+     "px": [
+      128,
+      128
+     ],
+     "size": 128
+    },
+    {
+     "bytes": 2236,
+     "fmt": "webp",
+     "path": "art/ux/lensiq-app-ap35-128.webp",
+     "px": [
+      128,
+      128
+     ],
+     "size": 128
+    },
+    {
+     "bytes": 4299,
+     "fmt": "jpg",
+     "path": "art/ux/lensiq-app-ap35-128.jpg",
+     "px": [
+      128,
+      128
+     ],
+     "size": 128
+    }
+   ],
+   "name": "lensiq-app-ap35",
+   "src": {
+    "bytes": 1221256,
+    "px": [
+     1254,
+     1254
+    ],
+    "sha256": "9d91bc5ec71f9ffbddb84ee4aef7f90531b7ec514bad77f0e2857e552c3aa269"
+   },
+   "transparent": false,
+   "use": "app icon of a system page (page title + cat-*.html card)"
+  },
+  "AP36": {
+   "approved": true,
+   "bytes": 13901,
+   "class": "AP",
+   "files": [
+    {
+     "bytes": 1185,
+     "fmt": "avif",
+     "path": "art/ux/lensiq-app-ap36-64.avif",
+     "px": [
+      64,
+      64
+     ],
+     "size": 64
+    },
+    {
+     "bytes": 1338,
+     "fmt": "webp",
+     "path": "art/ux/lensiq-app-ap36-64.webp",
+     "px": [
+      64,
+      64
+     ],
+     "size": 64
+    },
+    {
+     "bytes": 1893,
+     "fmt": "jpg",
+     "path": "art/ux/lensiq-app-ap36-64.jpg",
+     "px": [
+      64,
+      64
+     ],
+     "size": 64
+    },
+    {
+     "bytes": 2175,
+     "fmt": "avif",
+     "path": "art/ux/lensiq-app-ap36-128.avif",
+     "px": [
+      128,
+      128
+     ],
+     "size": 128
+    },
+    {
+     "bytes": 3024,
+     "fmt": "webp",
+     "path": "art/ux/lensiq-app-ap36-128.webp",
+     "px": [
+      128,
+      128
+     ],
+     "size": 128
+    },
+    {
+     "bytes": 4286,
+     "fmt": "jpg",
+     "path": "art/ux/lensiq-app-ap36-128.jpg",
+     "px": [
+      128,
+      128
+     ],
+     "size": 128
+    }
+   ],
+   "name": "lensiq-app-ap36",
+   "src": {
+    "bytes": 1226681,
+    "px": [
+     1254,
+     1254
+    ],
+    "sha256": "1db4d2f5393506d92a8e70ecd9182c0faa3cada2591b49d1fad3c50444876e2e"
+   },
+   "transparent": false,
+   "use": "app icon of a system page (page title + cat-*.html card)"
+  },
   "B04": {
    "approved": true,
    "bytes": 398850,
@@ -77,6 +2729,1488 @@
    },
    "transparent": false,
    "use": "background / share-card back / card back"
+  },
+  "BD1": {
+   "approved": true,
+   "bytes": 84867,
+   "class": "BD",
+   "files": [
+    {
+     "bytes": 5230,
+     "fmt": "avif",
+     "path": "art/ux/fakduang-buddha-bd1-160.avif",
+     "px": [
+      128,
+      160
+     ],
+     "size": 160
+    },
+    {
+     "bytes": 6466,
+     "fmt": "webp",
+     "path": "art/ux/fakduang-buddha-bd1-160.webp",
+     "px": [
+      128,
+      160
+     ],
+     "size": 160
+    },
+    {
+     "bytes": 6428,
+     "fmt": "jpg",
+     "path": "art/ux/fakduang-buddha-bd1-160.jpg",
+     "px": [
+      128,
+      160
+     ],
+     "size": 160
+    },
+    {
+     "bytes": 18999,
+     "fmt": "avif",
+     "path": "art/ux/fakduang-buddha-bd1-320.avif",
+     "px": [
+      256,
+      320
+     ],
+     "size": 320
+    },
+    {
+     "bytes": 24306,
+     "fmt": "webp",
+     "path": "art/ux/fakduang-buddha-bd1-320.webp",
+     "px": [
+      256,
+      320
+     ],
+     "size": 320
+    },
+    {
+     "bytes": 23438,
+     "fmt": "jpg",
+     "path": "art/ux/fakduang-buddha-bd1-320.jpg",
+     "px": [
+      256,
+      320
+     ],
+     "size": 320
+    }
+   ],
+   "name": "fakduang-buddha-bd1",
+   "src": {
+    "bytes": 3790984,
+    "px": [
+     1122,
+     1402
+    ],
+    "sha256": "e2dd5770152f69a525ae30fbb41bacea993304988b53f12de868a5590b594e12"
+   },
+   "transparent": false,
+   "use": "พระประจำวัน (horoscope, beside the buddha / buddhaNote text only; owner entry 127)"
+  },
+  "BD2": {
+   "approved": true,
+   "bytes": 41216,
+   "class": "BD",
+   "files": [
+    {
+     "bytes": 2516,
+     "fmt": "avif",
+     "path": "art/ux/fakduang-buddha-bd2-160.avif",
+     "px": [
+      128,
+      160
+     ],
+     "size": 160
+    },
+    {
+     "bytes": 3250,
+     "fmt": "webp",
+     "path": "art/ux/fakduang-buddha-bd2-160.webp",
+     "px": [
+      128,
+      160
+     ],
+     "size": 160
+    },
+    {
+     "bytes": 4174,
+     "fmt": "jpg",
+     "path": "art/ux/fakduang-buddha-bd2-160.jpg",
+     "px": [
+      128,
+      160
+     ],
+     "size": 160
+    },
+    {
+     "bytes": 7444,
+     "fmt": "avif",
+     "path": "art/ux/fakduang-buddha-bd2-320.avif",
+     "px": [
+      256,
+      320
+     ],
+     "size": 320
+    },
+    {
+     "bytes": 10658,
+     "fmt": "webp",
+     "path": "art/ux/fakduang-buddha-bd2-320.webp",
+     "px": [
+      256,
+      320
+     ],
+     "size": 320
+    },
+    {
+     "bytes": 13174,
+     "fmt": "jpg",
+     "path": "art/ux/fakduang-buddha-bd2-320.jpg",
+     "px": [
+      256,
+      320
+     ],
+     "size": 320
+    }
+   ],
+   "name": "fakduang-buddha-bd2",
+   "src": {
+    "bytes": 2464665,
+    "px": [
+     1122,
+     1402
+    ],
+    "sha256": "52776a9cc287eb5cdea6fe94552f01d8070709063a505d139dfbd6fbc197e9cf"
+   },
+   "transparent": false,
+   "use": "พระประจำวัน (horoscope, beside the buddha / buddhaNote text only; owner entry 127)"
+  },
+  "BD3": {
+   "approved": true,
+   "bytes": 62044,
+   "class": "BD",
+   "files": [
+    {
+     "bytes": 3364,
+     "fmt": "avif",
+     "path": "art/ux/fakduang-buddha-bd3-160.avif",
+     "px": [
+      128,
+      160
+     ],
+     "size": 160
+    },
+    {
+     "bytes": 4464,
+     "fmt": "webp",
+     "path": "art/ux/fakduang-buddha-bd3-160.webp",
+     "px": [
+      128,
+      160
+     ],
+     "size": 160
+    },
+    {
+     "bytes": 4974,
+     "fmt": "jpg",
+     "path": "art/ux/fakduang-buddha-bd3-160.jpg",
+     "px": [
+      128,
+      160
+     ],
+     "size": 160
+    },
+    {
+     "bytes": 12850,
+     "fmt": "avif",
+     "path": "art/ux/fakduang-buddha-bd3-320.avif",
+     "px": [
+      256,
+      320
+     ],
+     "size": 320
+    },
+    {
+     "bytes": 17976,
+     "fmt": "webp",
+     "path": "art/ux/fakduang-buddha-bd3-320.webp",
+     "px": [
+      256,
+      320
+     ],
+     "size": 320
+    },
+    {
+     "bytes": 18416,
+     "fmt": "jpg",
+     "path": "art/ux/fakduang-buddha-bd3-320.jpg",
+     "px": [
+      256,
+      320
+     ],
+     "size": 320
+    }
+   ],
+   "name": "fakduang-buddha-bd3",
+   "src": {
+    "bytes": 3032084,
+    "px": [
+     1122,
+     1402
+    ],
+    "sha256": "efe91c7dff341993cf917354496b15b12b9bae5aa2c0e5aa1b536381ff710a14"
+   },
+   "transparent": false,
+   "use": "พระประจำวัน (horoscope, beside the buddha / buddhaNote text only; owner entry 127)"
+  },
+  "BD4": {
+   "approved": true,
+   "bytes": 51394,
+   "class": "BD",
+   "files": [
+    {
+     "bytes": 2947,
+     "fmt": "avif",
+     "path": "art/ux/fakduang-buddha-bd4-160.avif",
+     "px": [
+      128,
+      160
+     ],
+     "size": 160
+    },
+    {
+     "bytes": 3848,
+     "fmt": "webp",
+     "path": "art/ux/fakduang-buddha-bd4-160.webp",
+     "px": [
+      128,
+      160
+     ],
+     "size": 160
+    },
+    {
+     "bytes": 4766,
+     "fmt": "jpg",
+     "path": "art/ux/fakduang-buddha-bd4-160.jpg",
+     "px": [
+      128,
+      160
+     ],
+     "size": 160
+    },
+    {
+     "bytes": 9855,
+     "fmt": "avif",
+     "path": "art/ux/fakduang-buddha-bd4-320.avif",
+     "px": [
+      256,
+      320
+     ],
+     "size": 320
+    },
+    {
+     "bytes": 13878,
+     "fmt": "webp",
+     "path": "art/ux/fakduang-buddha-bd4-320.webp",
+     "px": [
+      256,
+      320
+     ],
+     "size": 320
+    },
+    {
+     "bytes": 16100,
+     "fmt": "jpg",
+     "path": "art/ux/fakduang-buddha-bd4-320.jpg",
+     "px": [
+      256,
+      320
+     ],
+     "size": 320
+    }
+   ],
+   "name": "fakduang-buddha-bd4",
+   "src": {
+    "bytes": 3307691,
+    "px": [
+     1122,
+     1402
+    ],
+    "sha256": "a031b92114d2038771dbc0c480058efbfc2c5f9e6539f8884e75960e38174317"
+   },
+   "transparent": false,
+   "use": "พระประจำวัน (horoscope, beside the buddha / buddhaNote text only; owner entry 127)"
+  },
+  "BD5": {
+   "approved": true,
+   "bytes": 59339,
+   "class": "BD",
+   "files": [
+    {
+     "bytes": 3293,
+     "fmt": "avif",
+     "path": "art/ux/fakduang-buddha-bd5-160.avif",
+     "px": [
+      128,
+      160
+     ],
+     "size": 160
+    },
+    {
+     "bytes": 4260,
+     "fmt": "webp",
+     "path": "art/ux/fakduang-buddha-bd5-160.webp",
+     "px": [
+      128,
+      160
+     ],
+     "size": 160
+    },
+    {
+     "bytes": 4970,
+     "fmt": "jpg",
+     "path": "art/ux/fakduang-buddha-bd5-160.jpg",
+     "px": [
+      128,
+      160
+     ],
+     "size": 160
+    },
+    {
+     "bytes": 12255,
+     "fmt": "avif",
+     "path": "art/ux/fakduang-buddha-bd5-320.avif",
+     "px": [
+      256,
+      320
+     ],
+     "size": 320
+    },
+    {
+     "bytes": 16908,
+     "fmt": "webp",
+     "path": "art/ux/fakduang-buddha-bd5-320.webp",
+     "px": [
+      256,
+      320
+     ],
+     "size": 320
+    },
+    {
+     "bytes": 17653,
+     "fmt": "jpg",
+     "path": "art/ux/fakduang-buddha-bd5-320.jpg",
+     "px": [
+      256,
+      320
+     ],
+     "size": 320
+    }
+   ],
+   "name": "fakduang-buddha-bd5",
+   "src": {
+    "bytes": 3385496,
+    "px": [
+     1122,
+     1402
+    ],
+    "sha256": "e307cea59de9a55bbc77b1b49e5fcc2efbcedbb4c64325262cec0bdcdda708cb"
+   },
+   "transparent": false,
+   "use": "พระประจำวัน (horoscope, beside the buddha / buddhaNote text only; owner entry 127)"
+  },
+  "BD6": {
+   "approved": true,
+   "bytes": 53316,
+   "class": "BD",
+   "files": [
+    {
+     "bytes": 3150,
+     "fmt": "avif",
+     "path": "art/ux/fakduang-buddha-bd6-160.avif",
+     "px": [
+      128,
+      160
+     ],
+     "size": 160
+    },
+    {
+     "bytes": 4072,
+     "fmt": "webp",
+     "path": "art/ux/fakduang-buddha-bd6-160.webp",
+     "px": [
+      128,
+      160
+     ],
+     "size": 160
+    },
+    {
+     "bytes": 4836,
+     "fmt": "jpg",
+     "path": "art/ux/fakduang-buddha-bd6-160.jpg",
+     "px": [
+      128,
+      160
+     ],
+     "size": 160
+    },
+    {
+     "bytes": 10289,
+     "fmt": "avif",
+     "path": "art/ux/fakduang-buddha-bd6-320.avif",
+     "px": [
+      256,
+      320
+     ],
+     "size": 320
+    },
+    {
+     "bytes": 14616,
+     "fmt": "webp",
+     "path": "art/ux/fakduang-buddha-bd6-320.webp",
+     "px": [
+      256,
+      320
+     ],
+     "size": 320
+    },
+    {
+     "bytes": 16353,
+     "fmt": "jpg",
+     "path": "art/ux/fakduang-buddha-bd6-320.jpg",
+     "px": [
+      256,
+      320
+     ],
+     "size": 320
+    }
+   ],
+   "name": "fakduang-buddha-bd6",
+   "src": {
+    "bytes": 2861918,
+    "px": [
+     1122,
+     1402
+    ],
+    "sha256": "f6016d26c9d08debf2e377b2329d94a60659a9723a286431b712cff357ce92e8"
+   },
+   "transparent": false,
+   "use": "พระประจำวัน (horoscope, beside the buddha / buddhaNote text only; owner entry 127)"
+  },
+  "BD7": {
+   "approved": true,
+   "bytes": 84583,
+   "class": "BD",
+   "files": [
+    {
+     "bytes": 4938,
+     "fmt": "avif",
+     "path": "art/ux/fakduang-buddha-bd7-160.avif",
+     "px": [
+      128,
+      160
+     ],
+     "size": 160
+    },
+    {
+     "bytes": 6020,
+     "fmt": "webp",
+     "path": "art/ux/fakduang-buddha-bd7-160.webp",
+     "px": [
+      128,
+      160
+     ],
+     "size": 160
+    },
+    {
+     "bytes": 6258,
+     "fmt": "jpg",
+     "path": "art/ux/fakduang-buddha-bd7-160.jpg",
+     "px": [
+      128,
+      160
+     ],
+     "size": 160
+    },
+    {
+     "bytes": 19475,
+     "fmt": "avif",
+     "path": "art/ux/fakduang-buddha-bd7-320.avif",
+     "px": [
+      256,
+      320
+     ],
+     "size": 320
+    },
+    {
+     "bytes": 24684,
+     "fmt": "webp",
+     "path": "art/ux/fakduang-buddha-bd7-320.webp",
+     "px": [
+      256,
+      320
+     ],
+     "size": 320
+    },
+    {
+     "bytes": 23208,
+     "fmt": "jpg",
+     "path": "art/ux/fakduang-buddha-bd7-320.jpg",
+     "px": [
+      256,
+      320
+     ],
+     "size": 320
+    }
+   ],
+   "name": "fakduang-buddha-bd7",
+   "src": {
+    "bytes": 3858639,
+    "px": [
+     1122,
+     1402
+    ],
+    "sha256": "2f36295141bf2dd7d84b32adb312acd0c5a60524f95d707078bbaa8e8c5cc4c8"
+   },
+   "transparent": false,
+   "use": "พระประจำวัน (horoscope, beside the buddha / buddhaNote text only; owner entry 127)"
+  },
+  "BD8": {
+   "approved": true,
+   "bytes": 80248,
+   "class": "BD",
+   "files": [
+    {
+     "bytes": 4746,
+     "fmt": "avif",
+     "path": "art/ux/fakduang-buddha-bd8-160.avif",
+     "px": [
+      128,
+      160
+     ],
+     "size": 160
+    },
+    {
+     "bytes": 6076,
+     "fmt": "webp",
+     "path": "art/ux/fakduang-buddha-bd8-160.webp",
+     "px": [
+      128,
+      160
+     ],
+     "size": 160
+    },
+    {
+     "bytes": 6119,
+     "fmt": "jpg",
+     "path": "art/ux/fakduang-buddha-bd8-160.jpg",
+     "px": [
+      128,
+      160
+     ],
+     "size": 160
+    },
+    {
+     "bytes": 17708,
+     "fmt": "avif",
+     "path": "art/ux/fakduang-buddha-bd8-320.avif",
+     "px": [
+      256,
+      320
+     ],
+     "size": 320
+    },
+    {
+     "bytes": 23288,
+     "fmt": "webp",
+     "path": "art/ux/fakduang-buddha-bd8-320.webp",
+     "px": [
+      256,
+      320
+     ],
+     "size": 320
+    },
+    {
+     "bytes": 22311,
+     "fmt": "jpg",
+     "path": "art/ux/fakduang-buddha-bd8-320.jpg",
+     "px": [
+      256,
+      320
+     ],
+     "size": 320
+    }
+   ],
+   "name": "fakduang-buddha-bd8",
+   "src": {
+    "bytes": 3652249,
+    "px": [
+     1122,
+     1402
+    ],
+    "sha256": "eaab6b1bcd1d8223d26c87b71da9181951bcb76b3a22945371b4924e4f2e0476"
+   },
+   "transparent": false,
+   "use": "พระประจำวัน (horoscope, beside the buddha / buddhaNote text only; owner entry 127)"
+  },
+  "DY1": {
+   "approved": true,
+   "bytes": 90994,
+   "class": "DY",
+   "files": [
+    {
+     "bytes": 5987,
+     "fmt": "avif",
+     "path": "art/ux/fakduang-deity-dy1-160.avif",
+     "px": [
+      128,
+      160
+     ],
+     "size": 160
+    },
+    {
+     "bytes": 7028,
+     "fmt": "webp",
+     "path": "art/ux/fakduang-deity-dy1-160.webp",
+     "px": [
+      128,
+      160
+     ],
+     "size": 160
+    },
+    {
+     "bytes": 7124,
+     "fmt": "jpg",
+     "path": "art/ux/fakduang-deity-dy1-160.jpg",
+     "px": [
+      128,
+      160
+     ],
+     "size": 160
+    },
+    {
+     "bytes": 20792,
+     "fmt": "avif",
+     "path": "art/ux/fakduang-deity-dy1-320.avif",
+     "px": [
+      256,
+      320
+     ],
+     "size": 320
+    },
+    {
+     "bytes": 25290,
+     "fmt": "webp",
+     "path": "art/ux/fakduang-deity-dy1-320.webp",
+     "px": [
+      256,
+      320
+     ],
+     "size": 320
+    },
+    {
+     "bytes": 24773,
+     "fmt": "jpg",
+     "path": "art/ux/fakduang-deity-dy1-320.jpg",
+     "px": [
+      256,
+      320
+     ],
+     "size": 320
+    }
+   ],
+   "name": "fakduang-deity-dy1",
+   "src": {
+    "bytes": 3882495,
+    "px": [
+     1122,
+     1402
+    ],
+    "sha256": "a62b6748c735e06ebcb191457d1b21fbab4c7f66ccc6db400891d859faf4a570"
+   },
+   "transparent": false,
+   "use": "day deity (horoscope hero, replaces the letter dot)"
+  },
+  "DY3": {
+   "approved": true,
+   "bytes": 61317,
+   "class": "DY",
+   "files": [
+    {
+     "bytes": 3705,
+     "fmt": "avif",
+     "path": "art/ux/fakduang-deity-dy3-160.avif",
+     "px": [
+      128,
+      160
+     ],
+     "size": 160
+    },
+    {
+     "bytes": 4504,
+     "fmt": "webp",
+     "path": "art/ux/fakduang-deity-dy3-160.webp",
+     "px": [
+      128,
+      160
+     ],
+     "size": 160
+    },
+    {
+     "bytes": 5199,
+     "fmt": "jpg",
+     "path": "art/ux/fakduang-deity-dy3-160.jpg",
+     "px": [
+      128,
+      160
+     ],
+     "size": 160
+    },
+    {
+     "bytes": 12869,
+     "fmt": "avif",
+     "path": "art/ux/fakduang-deity-dy3-320.avif",
+     "px": [
+      256,
+      320
+     ],
+     "size": 320
+    },
+    {
+     "bytes": 16774,
+     "fmt": "webp",
+     "path": "art/ux/fakduang-deity-dy3-320.webp",
+     "px": [
+      256,
+      320
+     ],
+     "size": 320
+    },
+    {
+     "bytes": 18266,
+     "fmt": "jpg",
+     "path": "art/ux/fakduang-deity-dy3-320.jpg",
+     "px": [
+      256,
+      320
+     ],
+     "size": 320
+    }
+   ],
+   "name": "fakduang-deity-dy3",
+   "src": {
+    "bytes": 3547149,
+    "px": [
+     1122,
+     1402
+    ],
+    "sha256": "21105c70df43bc363732cc8894e939cff6a41bccc6c39773613ed185150082e4"
+   },
+   "transparent": false,
+   "use": "day deity (horoscope hero, replaces the letter dot)"
+  },
+  "DY4": {
+   "approved": true,
+   "bytes": 90879,
+   "class": "DY",
+   "files": [
+    {
+     "bytes": 5716,
+     "fmt": "avif",
+     "path": "art/ux/fakduang-deity-dy4-160.avif",
+     "px": [
+      128,
+      160
+     ],
+     "size": 160
+    },
+    {
+     "bytes": 7074,
+     "fmt": "webp",
+     "path": "art/ux/fakduang-deity-dy4-160.webp",
+     "px": [
+      128,
+      160
+     ],
+     "size": 160
+    },
+    {
+     "bytes": 7015,
+     "fmt": "jpg",
+     "path": "art/ux/fakduang-deity-dy4-160.jpg",
+     "px": [
+      128,
+      160
+     ],
+     "size": 160
+    },
+    {
+     "bytes": 20173,
+     "fmt": "avif",
+     "path": "art/ux/fakduang-deity-dy4-320.avif",
+     "px": [
+      256,
+      320
+     ],
+     "size": 320
+    },
+    {
+     "bytes": 26104,
+     "fmt": "webp",
+     "path": "art/ux/fakduang-deity-dy4-320.webp",
+     "px": [
+      256,
+      320
+     ],
+     "size": 320
+    },
+    {
+     "bytes": 24797,
+     "fmt": "jpg",
+     "path": "art/ux/fakduang-deity-dy4-320.jpg",
+     "px": [
+      256,
+      320
+     ],
+     "size": 320
+    }
+   ],
+   "name": "fakduang-deity-dy4",
+   "src": {
+    "bytes": 2848343,
+    "px": [
+     1024,
+     1280
+    ],
+    "sha256": "59971f52ea507d4424ef914a92497efa046bb359783dd37fbcef6f55ef5bc5cf"
+   },
+   "transparent": false,
+   "use": "day deity (horoscope hero, replaces the letter dot)"
+  },
+  "DY5": {
+   "approved": true,
+   "bytes": 82847,
+   "class": "DY",
+   "files": [
+    {
+     "bytes": 5246,
+     "fmt": "avif",
+     "path": "art/ux/fakduang-deity-dy5-160.avif",
+     "px": [
+      128,
+      160
+     ],
+     "size": 160
+    },
+    {
+     "bytes": 6242,
+     "fmt": "webp",
+     "path": "art/ux/fakduang-deity-dy5-160.webp",
+     "px": [
+      128,
+      160
+     ],
+     "size": 160
+    },
+    {
+     "bytes": 6379,
+     "fmt": "jpg",
+     "path": "art/ux/fakduang-deity-dy5-160.jpg",
+     "px": [
+      128,
+      160
+     ],
+     "size": 160
+    },
+    {
+     "bytes": 18494,
+     "fmt": "avif",
+     "path": "art/ux/fakduang-deity-dy5-320.avif",
+     "px": [
+      256,
+      320
+     ],
+     "size": 320
+    },
+    {
+     "bytes": 23538,
+     "fmt": "webp",
+     "path": "art/ux/fakduang-deity-dy5-320.webp",
+     "px": [
+      256,
+      320
+     ],
+     "size": 320
+    },
+    {
+     "bytes": 22948,
+     "fmt": "jpg",
+     "path": "art/ux/fakduang-deity-dy5-320.jpg",
+     "px": [
+      256,
+      320
+     ],
+     "size": 320
+    }
+   ],
+   "name": "fakduang-deity-dy5",
+   "src": {
+    "bytes": 2914386,
+    "px": [
+     1024,
+     1280
+    ],
+    "sha256": "1fd01b73e62a2eff8e03aa8ae11dbc49095d4c89412711386de14f8af45d413b"
+   },
+   "transparent": false,
+   "use": "day deity (horoscope hero, replaces the letter dot)"
+  },
+  "DY7": {
+   "approved": true,
+   "bytes": 86570,
+   "class": "DY",
+   "files": [
+    {
+     "bytes": 5570,
+     "fmt": "avif",
+     "path": "art/ux/fakduang-deity-dy7-160.avif",
+     "px": [
+      128,
+      160
+     ],
+     "size": 160
+    },
+    {
+     "bytes": 6800,
+     "fmt": "webp",
+     "path": "art/ux/fakduang-deity-dy7-160.webp",
+     "px": [
+      128,
+      160
+     ],
+     "size": 160
+    },
+    {
+     "bytes": 6783,
+     "fmt": "jpg",
+     "path": "art/ux/fakduang-deity-dy7-160.jpg",
+     "px": [
+      128,
+      160
+     ],
+     "size": 160
+    },
+    {
+     "bytes": 19262,
+     "fmt": "avif",
+     "path": "art/ux/fakduang-deity-dy7-320.avif",
+     "px": [
+      256,
+      320
+     ],
+     "size": 320
+    },
+    {
+     "bytes": 24496,
+     "fmt": "webp",
+     "path": "art/ux/fakduang-deity-dy7-320.webp",
+     "px": [
+      256,
+      320
+     ],
+     "size": 320
+    },
+    {
+     "bytes": 23659,
+     "fmt": "jpg",
+     "path": "art/ux/fakduang-deity-dy7-320.jpg",
+     "px": [
+      256,
+      320
+     ],
+     "size": 320
+    }
+   ],
+   "name": "fakduang-deity-dy7",
+   "src": {
+    "bytes": 3645763,
+    "px": [
+     1122,
+     1402
+    ],
+    "sha256": "cb292de6586e5d7608dc0b610166e889942c737bcacc4ab8e494c85483d0ad10"
+   },
+   "transparent": false,
+   "use": "day deity (horoscope hero, replaces the letter dot)"
+  },
+  "EB1": {
+   "approved": true,
+   "bytes": 11290,
+   "class": "EB",
+   "files": [
+    {
+     "bytes": 806,
+     "fmt": "avif",
+     "path": "art/ux/fakduang-brow-eb1-128.avif",
+     "px": [
+      128,
+      96
+     ],
+     "size": 128
+    },
+    {
+     "bytes": 866,
+     "fmt": "webp",
+     "path": "art/ux/fakduang-brow-eb1-128.webp",
+     "px": [
+      128,
+      96
+     ],
+     "size": 128
+    },
+    {
+     "bytes": 1917,
+     "fmt": "jpg",
+     "path": "art/ux/fakduang-brow-eb1-128.jpg",
+     "px": [
+      128,
+      96
+     ],
+     "size": 128
+    },
+    {
+     "bytes": 1433,
+     "fmt": "avif",
+     "path": "art/ux/fakduang-brow-eb1-256.avif",
+     "px": [
+      256,
+      192
+     ],
+     "size": 256
+    },
+    {
+     "bytes": 1992,
+     "fmt": "webp",
+     "path": "art/ux/fakduang-brow-eb1-256.webp",
+     "px": [
+      256,
+      192
+     ],
+     "size": 256
+    },
+    {
+     "bytes": 4276,
+     "fmt": "jpg",
+     "path": "art/ux/fakduang-brow-eb1-256.jpg",
+     "px": [
+      256,
+      192
+     ],
+     "size": 256
+    }
+   ],
+   "name": "fakduang-brow-eb1",
+   "src": {
+    "bytes": 910392,
+    "px": [
+     1024,
+     768
+    ],
+    "sha256": "8a1b45d8324614ca7e1771952338048de79dddf1f8bc6ffcc6cc53b445cf67d8"
+   },
+   "transparent": false,
+   "use": "brow type (faceread)"
+  },
+  "EB5": {
+   "approved": true,
+   "bytes": 9539,
+   "class": "EB",
+   "files": [
+    {
+     "bytes": 681,
+     "fmt": "avif",
+     "path": "art/ux/fakduang-brow-eb5-128.avif",
+     "px": [
+      128,
+      96
+     ],
+     "size": 128
+    },
+    {
+     "bytes": 714,
+     "fmt": "webp",
+     "path": "art/ux/fakduang-brow-eb5-128.webp",
+     "px": [
+      128,
+      96
+     ],
+     "size": 128
+    },
+    {
+     "bytes": 1635,
+     "fmt": "jpg",
+     "path": "art/ux/fakduang-brow-eb5-128.jpg",
+     "px": [
+      128,
+      96
+     ],
+     "size": 128
+    },
+    {
+     "bytes": 1267,
+     "fmt": "avif",
+     "path": "art/ux/fakduang-brow-eb5-256.avif",
+     "px": [
+      256,
+      192
+     ],
+     "size": 256
+    },
+    {
+     "bytes": 1644,
+     "fmt": "webp",
+     "path": "art/ux/fakduang-brow-eb5-256.webp",
+     "px": [
+      256,
+      192
+     ],
+     "size": 256
+    },
+    {
+     "bytes": 3598,
+     "fmt": "jpg",
+     "path": "art/ux/fakduang-brow-eb5-256.jpg",
+     "px": [
+      256,
+      192
+     ],
+     "size": 256
+    }
+   ],
+   "name": "fakduang-brow-eb5",
+   "src": {
+    "bytes": 1680810,
+    "px": [
+     1448,
+     1086
+    ],
+    "sha256": "799ab6e288a3bc16076703d753e64d8792431f9aa2bc11697002da54459d91af"
+   },
+   "transparent": false,
+   "use": "brow type (faceread)"
+  },
+  "FS2": {
+   "approved": true,
+   "bytes": 21975,
+   "class": "FS",
+   "files": [
+    {
+     "bytes": 1442,
+     "fmt": "avif",
+     "path": "art/ux/fakduang-face-fs2-160.avif",
+     "px": [
+      128,
+      160
+     ],
+     "size": 160
+    },
+    {
+     "bytes": 1614,
+     "fmt": "webp",
+     "path": "art/ux/fakduang-face-fs2-160.webp",
+     "px": [
+      128,
+      160
+     ],
+     "size": 160
+    },
+    {
+     "bytes": 3216,
+     "fmt": "jpg",
+     "path": "art/ux/fakduang-face-fs2-160.jpg",
+     "px": [
+      128,
+      160
+     ],
+     "size": 160
+    },
+    {
+     "bytes": 3230,
+     "fmt": "avif",
+     "path": "art/ux/fakduang-face-fs2-320.avif",
+     "px": [
+      256,
+      320
+     ],
+     "size": 320
+    },
+    {
+     "bytes": 4376,
+     "fmt": "webp",
+     "path": "art/ux/fakduang-face-fs2-320.webp",
+     "px": [
+      256,
+      320
+     ],
+     "size": 320
+    },
+    {
+     "bytes": 8097,
+     "fmt": "jpg",
+     "path": "art/ux/fakduang-face-fs2-320.jpg",
+     "px": [
+      256,
+      320
+     ],
+     "size": 320
+    }
+   ],
+   "name": "fakduang-face-fs2",
+   "src": {
+    "bytes": 1799149,
+    "px": [
+     1122,
+     1402
+    ],
+    "sha256": "8baa3eb95295772ef25793ecb98a9589d40d2523da20ef197a430ef314faef7f"
+   },
+   "transparent": false,
+   "use": "five-element face shape (faceread)"
+  },
+  "FS3": {
+   "approved": true,
+   "bytes": 27425,
+   "class": "FS",
+   "files": [
+    {
+     "bytes": 1784,
+     "fmt": "avif",
+     "path": "art/ux/fakduang-face-fs3-160.avif",
+     "px": [
+      128,
+      160
+     ],
+     "size": 160
+    },
+    {
+     "bytes": 2198,
+     "fmt": "webp",
+     "path": "art/ux/fakduang-face-fs3-160.webp",
+     "px": [
+      128,
+      160
+     ],
+     "size": 160
+    },
+    {
+     "bytes": 3805,
+     "fmt": "jpg",
+     "path": "art/ux/fakduang-face-fs3-160.jpg",
+     "px": [
+      128,
+      160
+     ],
+     "size": 160
+    },
+    {
+     "bytes": 3939,
+     "fmt": "avif",
+     "path": "art/ux/fakduang-face-fs3-320.avif",
+     "px": [
+      256,
+      320
+     ],
+     "size": 320
+    },
+    {
+     "bytes": 5790,
+     "fmt": "webp",
+     "path": "art/ux/fakduang-face-fs3-320.webp",
+     "px": [
+      256,
+      320
+     ],
+     "size": 320
+    },
+    {
+     "bytes": 9909,
+     "fmt": "jpg",
+     "path": "art/ux/fakduang-face-fs3-320.jpg",
+     "px": [
+      256,
+      320
+     ],
+     "size": 320
+    }
+   ],
+   "name": "fakduang-face-fs3",
+   "src": {
+    "bytes": 2067673,
+    "px": [
+     1122,
+     1402
+    ],
+    "sha256": "5f6e674fe7fabcb645f4d607f550736069d81a8c4e6596b0bc0579fe5ca0d338"
+   },
+   "transparent": false,
+   "use": "five-element face shape (faceread)"
+  },
+  "FS4": {
+   "approved": true,
+   "bytes": 25921,
+   "class": "FS",
+   "files": [
+    {
+     "bytes": 1739,
+     "fmt": "avif",
+     "path": "art/ux/fakduang-face-fs4-160.avif",
+     "px": [
+      129,
+      160
+     ],
+     "size": 160
+    },
+    {
+     "bytes": 2086,
+     "fmt": "webp",
+     "path": "art/ux/fakduang-face-fs4-160.webp",
+     "px": [
+      129,
+      160
+     ],
+     "size": 160
+    },
+    {
+     "bytes": 3768,
+     "fmt": "jpg",
+     "path": "art/ux/fakduang-face-fs4-160.jpg",
+     "px": [
+      129,
+      160
+     ],
+     "size": 160
+    },
+    {
+     "bytes": 3754,
+     "fmt": "avif",
+     "path": "art/ux/fakduang-face-fs4-320.avif",
+     "px": [
+      258,
+      320
+     ],
+     "size": 320
+    },
+    {
+     "bytes": 5176,
+     "fmt": "webp",
+     "path": "art/ux/fakduang-face-fs4-320.webp",
+     "px": [
+      258,
+      320
+     ],
+     "size": 320
+    },
+    {
+     "bytes": 9398,
+     "fmt": "jpg",
+     "path": "art/ux/fakduang-face-fs4-320.jpg",
+     "px": [
+      258,
+      320
+     ],
+     "size": 320
+    }
+   ],
+   "name": "fakduang-face-fs4",
+   "src": {
+    "bytes": 1919068,
+    "px": [
+     1126,
+     1397
+    ],
+    "sha256": "daee5735ee9402af91d150b41031bc5b6840f849718d5255df6b9275bfc5ed12"
+   },
+   "transparent": false,
+   "use": "five-element face shape (faceread)"
+  },
+  "FS5": {
+   "approved": true,
+   "bytes": 23673,
+   "class": "FS",
+   "files": [
+    {
+     "bytes": 1572,
+     "fmt": "avif",
+     "path": "art/ux/fakduang-face-fs5-160.avif",
+     "px": [
+      128,
+      160
+     ],
+     "size": 160
+    },
+    {
+     "bytes": 1870,
+     "fmt": "webp",
+     "path": "art/ux/fakduang-face-fs5-160.webp",
+     "px": [
+      128,
+      160
+     ],
+     "size": 160
+    },
+    {
+     "bytes": 3546,
+     "fmt": "jpg",
+     "path": "art/ux/fakduang-face-fs5-160.jpg",
+     "px": [
+      128,
+      160
+     ],
+     "size": 160
+    },
+    {
+     "bytes": 3248,
+     "fmt": "avif",
+     "path": "art/ux/fakduang-face-fs5-320.avif",
+     "px": [
+      256,
+      320
+     ],
+     "size": 320
+    },
+    {
+     "bytes": 4702,
+     "fmt": "webp",
+     "path": "art/ux/fakduang-face-fs5-320.webp",
+     "px": [
+      256,
+      320
+     ],
+     "size": 320
+    },
+    {
+     "bytes": 8735,
+     "fmt": "jpg",
+     "path": "art/ux/fakduang-face-fs5-320.jpg",
+     "px": [
+      256,
+      320
+     ],
+     "size": 320
+    }
+   ],
+   "name": "fakduang-face-fs5",
+   "src": {
+    "bytes": 1939006,
+    "px": [
+     1122,
+     1402
+    ],
+    "sha256": "c12ecd8f9429a85f099d4896a46607c9ffac90c652b694eeaf17c56d1aa52d6b"
+   },
+   "transparent": false,
+   "use": "five-element face shape (faceread)"
   },
   "G05": {
    "approved": true,
@@ -623,6 +4757,2190 @@
    },
    "transparent": false,
    "use": "B2B category hero, cat-*.html (owner entry 124; encoded, no page placement yet)"
+  },
+  "LK01": {
+   "approved": true,
+   "bytes": 38948,
+   "class": "LK",
+   "files": [
+    {
+     "bytes": 2848,
+     "fmt": "avif",
+     "path": "art/ux/lensiq-look-lk01-128.avif",
+     "px": [
+      128,
+      128
+     ],
+     "size": 128
+    },
+    {
+     "bytes": 3316,
+     "fmt": "webp",
+     "path": "art/ux/lensiq-look-lk01-128.webp",
+     "px": [
+      128,
+      128
+     ],
+     "size": 128
+    },
+    {
+     "bytes": 4282,
+     "fmt": "jpg",
+     "path": "art/ux/lensiq-look-lk01-128.jpg",
+     "px": [
+      128,
+      128
+     ],
+     "size": 128
+    },
+    {
+     "bytes": 6901,
+     "fmt": "avif",
+     "path": "art/ux/lensiq-look-lk01-256.avif",
+     "px": [
+      256,
+      256
+     ],
+     "size": 256
+    },
+    {
+     "bytes": 9148,
+     "fmt": "webp",
+     "path": "art/ux/lensiq-look-lk01-256.webp",
+     "px": [
+      256,
+      256
+     ],
+     "size": 256
+    },
+    {
+     "bytes": 12453,
+     "fmt": "jpg",
+     "path": "art/ux/lensiq-look-lk01-256.jpg",
+     "px": [
+      256,
+      256
+     ],
+     "size": 256
+    }
+   ],
+   "name": "lensiq-look-lk01",
+   "src": {
+    "bytes": 2500157,
+    "px": [
+     1254,
+     1254
+    ],
+    "sha256": "6faa8c3111d687f8ae9a9daf684ce145b695f89cc724095cd0ae13ba07593a2e"
+   },
+   "transparent": false,
+   "use": "illustrated look card (lensiq-look-art.js SVG stays as the fallback)"
+  },
+  "LK02": {
+   "approved": true,
+   "bytes": 38639,
+   "class": "LK",
+   "files": [
+    {
+     "bytes": 2852,
+     "fmt": "avif",
+     "path": "art/ux/lensiq-look-lk02-128.avif",
+     "px": [
+      128,
+      128
+     ],
+     "size": 128
+    },
+    {
+     "bytes": 3252,
+     "fmt": "webp",
+     "path": "art/ux/lensiq-look-lk02-128.webp",
+     "px": [
+      128,
+      128
+     ],
+     "size": 128
+    },
+    {
+     "bytes": 4423,
+     "fmt": "jpg",
+     "path": "art/ux/lensiq-look-lk02-128.jpg",
+     "px": [
+      128,
+      128
+     ],
+     "size": 128
+    },
+    {
+     "bytes": 6789,
+     "fmt": "avif",
+     "path": "art/ux/lensiq-look-lk02-256.avif",
+     "px": [
+      256,
+      256
+     ],
+     "size": 256
+    },
+    {
+     "bytes": 8856,
+     "fmt": "webp",
+     "path": "art/ux/lensiq-look-lk02-256.webp",
+     "px": [
+      256,
+      256
+     ],
+     "size": 256
+    },
+    {
+     "bytes": 12467,
+     "fmt": "jpg",
+     "path": "art/ux/lensiq-look-lk02-256.jpg",
+     "px": [
+      256,
+      256
+     ],
+     "size": 256
+    }
+   ],
+   "name": "lensiq-look-lk02",
+   "src": {
+    "bytes": 2394604,
+    "px": [
+     1254,
+     1254
+    ],
+    "sha256": "67c6ec123855ad8566d129ccfdb0526313b51b0c988534cb839bfa1ddc115228"
+   },
+   "transparent": false,
+   "use": "illustrated look card (lensiq-look-art.js SVG stays as the fallback)"
+  },
+  "LK03": {
+   "approved": true,
+   "bytes": 34753,
+   "class": "LK",
+   "files": [
+    {
+     "bytes": 2499,
+     "fmt": "avif",
+     "path": "art/ux/lensiq-look-lk03-128.avif",
+     "px": [
+      128,
+      128
+     ],
+     "size": 128
+    },
+    {
+     "bytes": 2922,
+     "fmt": "webp",
+     "path": "art/ux/lensiq-look-lk03-128.webp",
+     "px": [
+      128,
+      128
+     ],
+     "size": 128
+    },
+    {
+     "bytes": 4261,
+     "fmt": "jpg",
+     "path": "art/ux/lensiq-look-lk03-128.jpg",
+     "px": [
+      128,
+      128
+     ],
+     "size": 128
+    },
+    {
+     "bytes": 5761,
+     "fmt": "avif",
+     "path": "art/ux/lensiq-look-lk03-256.avif",
+     "px": [
+      256,
+      256
+     ],
+     "size": 256
+    },
+    {
+     "bytes": 7714,
+     "fmt": "webp",
+     "path": "art/ux/lensiq-look-lk03-256.webp",
+     "px": [
+      256,
+      256
+     ],
+     "size": 256
+    },
+    {
+     "bytes": 11596,
+     "fmt": "jpg",
+     "path": "art/ux/lensiq-look-lk03-256.jpg",
+     "px": [
+      256,
+      256
+     ],
+     "size": 256
+    }
+   ],
+   "name": "lensiq-look-lk03",
+   "src": {
+    "bytes": 2132982,
+    "px": [
+     1254,
+     1254
+    ],
+    "sha256": "0189640264020060f3f71fadd257deb39af11839595f73c42f51e30cd50ed29b"
+   },
+   "transparent": false,
+   "use": "illustrated look card (lensiq-look-art.js SVG stays as the fallback)"
+  },
+  "LK04": {
+   "approved": true,
+   "bytes": 39818,
+   "class": "LK",
+   "files": [
+    {
+     "bytes": 2843,
+     "fmt": "avif",
+     "path": "art/ux/lensiq-look-lk04-128.avif",
+     "px": [
+      128,
+      128
+     ],
+     "size": 128
+    },
+    {
+     "bytes": 3272,
+     "fmt": "webp",
+     "path": "art/ux/lensiq-look-lk04-128.webp",
+     "px": [
+      128,
+      128
+     ],
+     "size": 128
+    },
+    {
+     "bytes": 4298,
+     "fmt": "jpg",
+     "path": "art/ux/lensiq-look-lk04-128.jpg",
+     "px": [
+      128,
+      128
+     ],
+     "size": 128
+    },
+    {
+     "bytes": 7278,
+     "fmt": "avif",
+     "path": "art/ux/lensiq-look-lk04-256.avif",
+     "px": [
+      256,
+      256
+     ],
+     "size": 256
+    },
+    {
+     "bytes": 9418,
+     "fmt": "webp",
+     "path": "art/ux/lensiq-look-lk04-256.webp",
+     "px": [
+      256,
+      256
+     ],
+     "size": 256
+    },
+    {
+     "bytes": 12709,
+     "fmt": "jpg",
+     "path": "art/ux/lensiq-look-lk04-256.jpg",
+     "px": [
+      256,
+      256
+     ],
+     "size": 256
+    }
+   ],
+   "name": "lensiq-look-lk04",
+   "src": {
+    "bytes": 2481947,
+    "px": [
+     1254,
+     1254
+    ],
+    "sha256": "9d59ac99f6ade8f2dc3839b454d844314bf70f51c74e095e7feae3af9ce66118"
+   },
+   "transparent": false,
+   "use": "illustrated look card (lensiq-look-art.js SVG stays as the fallback)"
+  },
+  "LK05": {
+   "approved": true,
+   "bytes": 30842,
+   "class": "LK",
+   "files": [
+    {
+     "bytes": 2209,
+     "fmt": "avif",
+     "path": "art/ux/lensiq-look-lk05-128.avif",
+     "px": [
+      128,
+      128
+     ],
+     "size": 128
+    },
+    {
+     "bytes": 2540,
+     "fmt": "webp",
+     "path": "art/ux/lensiq-look-lk05-128.webp",
+     "px": [
+      128,
+      128
+     ],
+     "size": 128
+    },
+    {
+     "bytes": 3704,
+     "fmt": "jpg",
+     "path": "art/ux/lensiq-look-lk05-128.jpg",
+     "px": [
+      128,
+      128
+     ],
+     "size": 128
+    },
+    {
+     "bytes": 5230,
+     "fmt": "avif",
+     "path": "art/ux/lensiq-look-lk05-256.avif",
+     "px": [
+      256,
+      256
+     ],
+     "size": 256
+    },
+    {
+     "bytes": 6896,
+     "fmt": "webp",
+     "path": "art/ux/lensiq-look-lk05-256.webp",
+     "px": [
+      256,
+      256
+     ],
+     "size": 256
+    },
+    {
+     "bytes": 10263,
+     "fmt": "jpg",
+     "path": "art/ux/lensiq-look-lk05-256.jpg",
+     "px": [
+      256,
+      256
+     ],
+     "size": 256
+    }
+   ],
+   "name": "lensiq-look-lk05",
+   "src": {
+    "bytes": 2185629,
+    "px": [
+     1254,
+     1254
+    ],
+    "sha256": "83b8dbd880d6ca9f568eec5383978b79b865e5bdf4e2a7f4769b7b3f210fd72f"
+   },
+   "transparent": false,
+   "use": "illustrated look card (lensiq-look-art.js SVG stays as the fallback)"
+  },
+  "LK06": {
+   "approved": true,
+   "bytes": 29502,
+   "class": "LK",
+   "files": [
+    {
+     "bytes": 2164,
+     "fmt": "avif",
+     "path": "art/ux/lensiq-look-lk06-128.avif",
+     "px": [
+      128,
+      128
+     ],
+     "size": 128
+    },
+    {
+     "bytes": 2402,
+     "fmt": "webp",
+     "path": "art/ux/lensiq-look-lk06-128.webp",
+     "px": [
+      128,
+      128
+     ],
+     "size": 128
+    },
+    {
+     "bytes": 3667,
+     "fmt": "jpg",
+     "path": "art/ux/lensiq-look-lk06-128.jpg",
+     "px": [
+      128,
+      128
+     ],
+     "size": 128
+    },
+    {
+     "bytes": 4975,
+     "fmt": "avif",
+     "path": "art/ux/lensiq-look-lk06-256.avif",
+     "px": [
+      256,
+      256
+     ],
+     "size": 256
+    },
+    {
+     "bytes": 6614,
+     "fmt": "webp",
+     "path": "art/ux/lensiq-look-lk06-256.webp",
+     "px": [
+      256,
+      256
+     ],
+     "size": 256
+    },
+    {
+     "bytes": 9680,
+     "fmt": "jpg",
+     "path": "art/ux/lensiq-look-lk06-256.jpg",
+     "px": [
+      256,
+      256
+     ],
+     "size": 256
+    }
+   ],
+   "name": "lensiq-look-lk06",
+   "src": {
+    "bytes": 1972055,
+    "px": [
+     1254,
+     1254
+    ],
+    "sha256": "af06ab483bb8b153f127533cd8ed15b8bfec4654196fe7f9a2e74eba995faa56"
+   },
+   "transparent": false,
+   "use": "illustrated look card (lensiq-look-art.js SVG stays as the fallback)"
+  },
+  "LK07": {
+   "approved": true,
+   "bytes": 29002,
+   "class": "LK",
+   "files": [
+    {
+     "bytes": 1984,
+     "fmt": "avif",
+     "path": "art/ux/lensiq-look-lk07-128.avif",
+     "px": [
+      128,
+      128
+     ],
+     "size": 128
+    },
+    {
+     "bytes": 2264,
+     "fmt": "webp",
+     "path": "art/ux/lensiq-look-lk07-128.webp",
+     "px": [
+      128,
+      128
+     ],
+     "size": 128
+    },
+    {
+     "bytes": 3462,
+     "fmt": "jpg",
+     "path": "art/ux/lensiq-look-lk07-128.jpg",
+     "px": [
+      128,
+      128
+     ],
+     "size": 128
+    },
+    {
+     "bytes": 4896,
+     "fmt": "avif",
+     "path": "art/ux/lensiq-look-lk07-256.avif",
+     "px": [
+      256,
+      256
+     ],
+     "size": 256
+    },
+    {
+     "bytes": 6618,
+     "fmt": "webp",
+     "path": "art/ux/lensiq-look-lk07-256.webp",
+     "px": [
+      256,
+      256
+     ],
+     "size": 256
+    },
+    {
+     "bytes": 9778,
+     "fmt": "jpg",
+     "path": "art/ux/lensiq-look-lk07-256.jpg",
+     "px": [
+      256,
+      256
+     ],
+     "size": 256
+    }
+   ],
+   "name": "lensiq-look-lk07",
+   "src": {
+    "bytes": 2262135,
+    "px": [
+     1254,
+     1254
+    ],
+    "sha256": "e2f4eaa48e4af0d307c23886c4aa5c33dd99bbeb5d5497b2d046546e847c68b3"
+   },
+   "transparent": false,
+   "use": "illustrated look card (lensiq-look-art.js SVG stays as the fallback)"
+  },
+  "LK08": {
+   "approved": true,
+   "bytes": 31534,
+   "class": "LK",
+   "files": [
+    {
+     "bytes": 2226,
+     "fmt": "avif",
+     "path": "art/ux/lensiq-look-lk08-128.avif",
+     "px": [
+      128,
+      128
+     ],
+     "size": 128
+    },
+    {
+     "bytes": 2518,
+     "fmt": "webp",
+     "path": "art/ux/lensiq-look-lk08-128.webp",
+     "px": [
+      128,
+      128
+     ],
+     "size": 128
+    },
+    {
+     "bytes": 3650,
+     "fmt": "jpg",
+     "path": "art/ux/lensiq-look-lk08-128.jpg",
+     "px": [
+      128,
+      128
+     ],
+     "size": 128
+    },
+    {
+     "bytes": 5427,
+     "fmt": "avif",
+     "path": "art/ux/lensiq-look-lk08-256.avif",
+     "px": [
+      256,
+      256
+     ],
+     "size": 256
+    },
+    {
+     "bytes": 7276,
+     "fmt": "webp",
+     "path": "art/ux/lensiq-look-lk08-256.webp",
+     "px": [
+      256,
+      256
+     ],
+     "size": 256
+    },
+    {
+     "bytes": 10437,
+     "fmt": "jpg",
+     "path": "art/ux/lensiq-look-lk08-256.jpg",
+     "px": [
+      256,
+      256
+     ],
+     "size": 256
+    }
+   ],
+   "name": "lensiq-look-lk08",
+   "src": {
+    "bytes": 2336994,
+    "px": [
+     1254,
+     1254
+    ],
+    "sha256": "3338f74351fdfda3d87587067f3a41e5b3b9700c7ca55b43e7a2fa97991c6898"
+   },
+   "transparent": false,
+   "use": "illustrated look card (lensiq-look-art.js SVG stays as the fallback)"
+  },
+  "LK09": {
+   "approved": true,
+   "bytes": 31084,
+   "class": "LK",
+   "files": [
+    {
+     "bytes": 2118,
+     "fmt": "avif",
+     "path": "art/ux/lensiq-look-lk09-128.avif",
+     "px": [
+      128,
+      128
+     ],
+     "size": 128
+    },
+    {
+     "bytes": 2316,
+     "fmt": "webp",
+     "path": "art/ux/lensiq-look-lk09-128.webp",
+     "px": [
+      128,
+      128
+     ],
+     "size": 128
+    },
+    {
+     "bytes": 3420,
+     "fmt": "jpg",
+     "path": "art/ux/lensiq-look-lk09-128.jpg",
+     "px": [
+      128,
+      128
+     ],
+     "size": 128
+    },
+    {
+     "bytes": 5638,
+     "fmt": "avif",
+     "path": "art/ux/lensiq-look-lk09-256.avif",
+     "px": [
+      256,
+      256
+     ],
+     "size": 256
+    },
+    {
+     "bytes": 7252,
+     "fmt": "webp",
+     "path": "art/ux/lensiq-look-lk09-256.webp",
+     "px": [
+      256,
+      256
+     ],
+     "size": 256
+    },
+    {
+     "bytes": 10340,
+     "fmt": "jpg",
+     "path": "art/ux/lensiq-look-lk09-256.jpg",
+     "px": [
+      256,
+      256
+     ],
+     "size": 256
+    }
+   ],
+   "name": "lensiq-look-lk09",
+   "src": {
+    "bytes": 2568341,
+    "px": [
+     1254,
+     1254
+    ],
+    "sha256": "7d465d16f1264359cc2485f209dbb5cd08c5d7ae346fce5c7d9a82f31ebf1f53"
+   },
+   "transparent": false,
+   "use": "illustrated look card (lensiq-look-art.js SVG stays as the fallback)"
+  },
+  "LK10": {
+   "approved": true,
+   "bytes": 35271,
+   "class": "LK",
+   "files": [
+    {
+     "bytes": 2559,
+     "fmt": "avif",
+     "path": "art/ux/lensiq-look-lk10-128.avif",
+     "px": [
+      128,
+      128
+     ],
+     "size": 128
+    },
+    {
+     "bytes": 2898,
+     "fmt": "webp",
+     "path": "art/ux/lensiq-look-lk10-128.webp",
+     "px": [
+      128,
+      128
+     ],
+     "size": 128
+    },
+    {
+     "bytes": 4182,
+     "fmt": "jpg",
+     "path": "art/ux/lensiq-look-lk10-128.jpg",
+     "px": [
+      128,
+      128
+     ],
+     "size": 128
+    },
+    {
+     "bytes": 5930,
+     "fmt": "avif",
+     "path": "art/ux/lensiq-look-lk10-256.avif",
+     "px": [
+      256,
+      256
+     ],
+     "size": 256
+    },
+    {
+     "bytes": 7804,
+     "fmt": "webp",
+     "path": "art/ux/lensiq-look-lk10-256.webp",
+     "px": [
+      256,
+      256
+     ],
+     "size": 256
+    },
+    {
+     "bytes": 11898,
+     "fmt": "jpg",
+     "path": "art/ux/lensiq-look-lk10-256.jpg",
+     "px": [
+      256,
+      256
+     ],
+     "size": 256
+    }
+   ],
+   "name": "lensiq-look-lk10",
+   "src": {
+    "bytes": 2084635,
+    "px": [
+     1254,
+     1254
+    ],
+    "sha256": "8b88f410f330ff517855ea77e91e64c98a1b2becaad17992948bd2900cb7fd89"
+   },
+   "transparent": false,
+   "use": "illustrated look card (lensiq-look-art.js SVG stays as the fallback)"
+  },
+  "LK11": {
+   "approved": true,
+   "bytes": 34727,
+   "class": "LK",
+   "files": [
+    {
+     "bytes": 2500,
+     "fmt": "avif",
+     "path": "art/ux/lensiq-look-lk11-128.avif",
+     "px": [
+      128,
+      128
+     ],
+     "size": 128
+    },
+    {
+     "bytes": 2980,
+     "fmt": "webp",
+     "path": "art/ux/lensiq-look-lk11-128.webp",
+     "px": [
+      128,
+      128
+     ],
+     "size": 128
+    },
+    {
+     "bytes": 4080,
+     "fmt": "jpg",
+     "path": "art/ux/lensiq-look-lk11-128.jpg",
+     "px": [
+      128,
+      128
+     ],
+     "size": 128
+    },
+    {
+     "bytes": 5960,
+     "fmt": "avif",
+     "path": "art/ux/lensiq-look-lk11-256.avif",
+     "px": [
+      256,
+      256
+     ],
+     "size": 256
+    },
+    {
+     "bytes": 7984,
+     "fmt": "webp",
+     "path": "art/ux/lensiq-look-lk11-256.webp",
+     "px": [
+      256,
+      256
+     ],
+     "size": 256
+    },
+    {
+     "bytes": 11223,
+     "fmt": "jpg",
+     "path": "art/ux/lensiq-look-lk11-256.jpg",
+     "px": [
+      256,
+      256
+     ],
+     "size": 256
+    }
+   ],
+   "name": "lensiq-look-lk11",
+   "src": {
+    "bytes": 2184152,
+    "px": [
+     1254,
+     1254
+    ],
+    "sha256": "afee7661ae7bb6de41837317dc63ea85ba52ffecd17d20c63c20058ae04ead69"
+   },
+   "transparent": false,
+   "use": "illustrated look card (lensiq-look-art.js SVG stays as the fallback)"
+  },
+  "LK12": {
+   "approved": true,
+   "bytes": 26977,
+   "class": "LK",
+   "files": [
+    {
+     "bytes": 1968,
+     "fmt": "avif",
+     "path": "art/ux/lensiq-look-lk12-128.avif",
+     "px": [
+      128,
+      128
+     ],
+     "size": 128
+    },
+    {
+     "bytes": 2148,
+     "fmt": "webp",
+     "path": "art/ux/lensiq-look-lk12-128.webp",
+     "px": [
+      128,
+      128
+     ],
+     "size": 128
+    },
+    {
+     "bytes": 3382,
+     "fmt": "jpg",
+     "path": "art/ux/lensiq-look-lk12-128.jpg",
+     "px": [
+      128,
+      128
+     ],
+     "size": 128
+    },
+    {
+     "bytes": 4608,
+     "fmt": "avif",
+     "path": "art/ux/lensiq-look-lk12-256.avif",
+     "px": [
+      256,
+      256
+     ],
+     "size": 256
+    },
+    {
+     "bytes": 5826,
+     "fmt": "webp",
+     "path": "art/ux/lensiq-look-lk12-256.webp",
+     "px": [
+      256,
+      256
+     ],
+     "size": 256
+    },
+    {
+     "bytes": 9045,
+     "fmt": "jpg",
+     "path": "art/ux/lensiq-look-lk12-256.jpg",
+     "px": [
+      256,
+      256
+     ],
+     "size": 256
+    }
+   ],
+   "name": "lensiq-look-lk12",
+   "src": {
+    "bytes": 2184923,
+    "px": [
+     1254,
+     1254
+    ],
+    "sha256": "272687732aa2883181a72ff5bf0763960b0701aa0c35b28113156fb38f7451e2"
+   },
+   "transparent": false,
+   "use": "illustrated look card (lensiq-look-art.js SVG stays as the fallback)"
+  },
+  "LK13": {
+   "approved": true,
+   "bytes": 42424,
+   "class": "LK",
+   "files": [
+    {
+     "bytes": 2963,
+     "fmt": "avif",
+     "path": "art/ux/lensiq-look-lk13-128.avif",
+     "px": [
+      128,
+      128
+     ],
+     "size": 128
+    },
+    {
+     "bytes": 3402,
+     "fmt": "webp",
+     "path": "art/ux/lensiq-look-lk13-128.webp",
+     "px": [
+      128,
+      128
+     ],
+     "size": 128
+    },
+    {
+     "bytes": 4570,
+     "fmt": "jpg",
+     "path": "art/ux/lensiq-look-lk13-128.jpg",
+     "px": [
+      128,
+      128
+     ],
+     "size": 128
+    },
+    {
+     "bytes": 7642,
+     "fmt": "avif",
+     "path": "art/ux/lensiq-look-lk13-256.avif",
+     "px": [
+      256,
+      256
+     ],
+     "size": 256
+    },
+    {
+     "bytes": 10052,
+     "fmt": "webp",
+     "path": "art/ux/lensiq-look-lk13-256.webp",
+     "px": [
+      256,
+      256
+     ],
+     "size": 256
+    },
+    {
+     "bytes": 13795,
+     "fmt": "jpg",
+     "path": "art/ux/lensiq-look-lk13-256.jpg",
+     "px": [
+      256,
+      256
+     ],
+     "size": 256
+    }
+   ],
+   "name": "lensiq-look-lk13",
+   "src": {
+    "bytes": 2359896,
+    "px": [
+     1254,
+     1254
+    ],
+    "sha256": "1671c63e22615be3eadd15464c7f0afc7f01f4abcba164aefbed465a00a7e6d7"
+   },
+   "transparent": false,
+   "use": "illustrated look card (lensiq-look-art.js SVG stays as the fallback)"
+  },
+  "LK14": {
+   "approved": true,
+   "bytes": 41400,
+   "class": "LK",
+   "files": [
+    {
+     "bytes": 2970,
+     "fmt": "avif",
+     "path": "art/ux/lensiq-look-lk14-128.avif",
+     "px": [
+      128,
+      128
+     ],
+     "size": 128
+    },
+    {
+     "bytes": 3390,
+     "fmt": "webp",
+     "path": "art/ux/lensiq-look-lk14-128.webp",
+     "px": [
+      128,
+      128
+     ],
+     "size": 128
+    },
+    {
+     "bytes": 4243,
+     "fmt": "jpg",
+     "path": "art/ux/lensiq-look-lk14-128.jpg",
+     "px": [
+      128,
+      128
+     ],
+     "size": 128
+    },
+    {
+     "bytes": 7810,
+     "fmt": "avif",
+     "path": "art/ux/lensiq-look-lk14-256.avif",
+     "px": [
+      256,
+      256
+     ],
+     "size": 256
+    },
+    {
+     "bytes": 10034,
+     "fmt": "webp",
+     "path": "art/ux/lensiq-look-lk14-256.webp",
+     "px": [
+      256,
+      256
+     ],
+     "size": 256
+    },
+    {
+     "bytes": 12953,
+     "fmt": "jpg",
+     "path": "art/ux/lensiq-look-lk14-256.jpg",
+     "px": [
+      256,
+      256
+     ],
+     "size": 256
+    }
+   ],
+   "name": "lensiq-look-lk14",
+   "src": {
+    "bytes": 2229355,
+    "px": [
+     1254,
+     1254
+    ],
+    "sha256": "e31242f65b65a1e1ebbf16b968111869b58e58d64ec1448b96892373595ad26e"
+   },
+   "transparent": false,
+   "use": "illustrated look card (lensiq-look-art.js SVG stays as the fallback)"
+  },
+  "LK15": {
+   "approved": true,
+   "bytes": 28737,
+   "class": "LK",
+   "files": [
+    {
+     "bytes": 2111,
+     "fmt": "avif",
+     "path": "art/ux/lensiq-look-lk15-128.avif",
+     "px": [
+      128,
+      128
+     ],
+     "size": 128
+    },
+    {
+     "bytes": 2430,
+     "fmt": "webp",
+     "path": "art/ux/lensiq-look-lk15-128.webp",
+     "px": [
+      128,
+      128
+     ],
+     "size": 128
+    },
+    {
+     "bytes": 3523,
+     "fmt": "jpg",
+     "path": "art/ux/lensiq-look-lk15-128.jpg",
+     "px": [
+      128,
+      128
+     ],
+     "size": 128
+    },
+    {
+     "bytes": 4799,
+     "fmt": "avif",
+     "path": "art/ux/lensiq-look-lk15-256.avif",
+     "px": [
+      256,
+      256
+     ],
+     "size": 256
+    },
+    {
+     "bytes": 6362,
+     "fmt": "webp",
+     "path": "art/ux/lensiq-look-lk15-256.webp",
+     "px": [
+      256,
+      256
+     ],
+     "size": 256
+    },
+    {
+     "bytes": 9512,
+     "fmt": "jpg",
+     "path": "art/ux/lensiq-look-lk15-256.jpg",
+     "px": [
+      256,
+      256
+     ],
+     "size": 256
+    }
+   ],
+   "name": "lensiq-look-lk15",
+   "src": {
+    "bytes": 1993114,
+    "px": [
+     1254,
+     1254
+    ],
+    "sha256": "1cce8a112f0bc79859850a441c64662877c7190f438012065fd875072291be21"
+   },
+   "transparent": false,
+   "use": "illustrated look card (lensiq-look-art.js SVG stays as the fallback)"
+  },
+  "LK16": {
+   "approved": true,
+   "bytes": 31585,
+   "class": "LK",
+   "files": [
+    {
+     "bytes": 2166,
+     "fmt": "avif",
+     "path": "art/ux/lensiq-look-lk16-128.avif",
+     "px": [
+      128,
+      128
+     ],
+     "size": 128
+    },
+    {
+     "bytes": 2424,
+     "fmt": "webp",
+     "path": "art/ux/lensiq-look-lk16-128.webp",
+     "px": [
+      128,
+      128
+     ],
+     "size": 128
+    },
+    {
+     "bytes": 3573,
+     "fmt": "jpg",
+     "path": "art/ux/lensiq-look-lk16-128.jpg",
+     "px": [
+      128,
+      128
+     ],
+     "size": 128
+    },
+    {
+     "bytes": 5634,
+     "fmt": "avif",
+     "path": "art/ux/lensiq-look-lk16-256.avif",
+     "px": [
+      256,
+      256
+     ],
+     "size": 256
+    },
+    {
+     "bytes": 7422,
+     "fmt": "webp",
+     "path": "art/ux/lensiq-look-lk16-256.webp",
+     "px": [
+      256,
+      256
+     ],
+     "size": 256
+    },
+    {
+     "bytes": 10366,
+     "fmt": "jpg",
+     "path": "art/ux/lensiq-look-lk16-256.jpg",
+     "px": [
+      256,
+      256
+     ],
+     "size": 256
+    }
+   ],
+   "name": "lensiq-look-lk16",
+   "src": {
+    "bytes": 2466821,
+    "px": [
+     1254,
+     1254
+    ],
+    "sha256": "ecd245ad5f27547fe927ecac052ff5dcbdfea56c2418e8be535ed0b60d69683e"
+   },
+   "transparent": false,
+   "use": "illustrated look card (lensiq-look-art.js SVG stays as the fallback)"
+  },
+  "LK17": {
+   "approved": true,
+   "bytes": 36981,
+   "class": "LK",
+   "files": [
+    {
+     "bytes": 2614,
+     "fmt": "avif",
+     "path": "art/ux/lensiq-look-lk17-128.avif",
+     "px": [
+      128,
+      128
+     ],
+     "size": 128
+    },
+    {
+     "bytes": 3054,
+     "fmt": "webp",
+     "path": "art/ux/lensiq-look-lk17-128.webp",
+     "px": [
+      128,
+      128
+     ],
+     "size": 128
+    },
+    {
+     "bytes": 4209,
+     "fmt": "jpg",
+     "path": "art/ux/lensiq-look-lk17-128.jpg",
+     "px": [
+      128,
+      128
+     ],
+     "size": 128
+    },
+    {
+     "bytes": 6595,
+     "fmt": "avif",
+     "path": "art/ux/lensiq-look-lk17-256.avif",
+     "px": [
+      256,
+      256
+     ],
+     "size": 256
+    },
+    {
+     "bytes": 8526,
+     "fmt": "webp",
+     "path": "art/ux/lensiq-look-lk17-256.webp",
+     "px": [
+      256,
+      256
+     ],
+     "size": 256
+    },
+    {
+     "bytes": 11983,
+     "fmt": "jpg",
+     "path": "art/ux/lensiq-look-lk17-256.jpg",
+     "px": [
+      256,
+      256
+     ],
+     "size": 256
+    }
+   ],
+   "name": "lensiq-look-lk17",
+   "src": {
+    "bytes": 2196067,
+    "px": [
+     1254,
+     1254
+    ],
+    "sha256": "d51f986c250200fd0043871ed53b9118cb21bccf37029b001c2a6dc58a042b4e"
+   },
+   "transparent": false,
+   "use": "illustrated look card (lensiq-look-art.js SVG stays as the fallback)"
+  },
+  "LK18": {
+   "approved": true,
+   "bytes": 34386,
+   "class": "LK",
+   "files": [
+    {
+     "bytes": 2470,
+     "fmt": "avif",
+     "path": "art/ux/lensiq-look-lk18-128.avif",
+     "px": [
+      128,
+      128
+     ],
+     "size": 128
+    },
+    {
+     "bytes": 2896,
+     "fmt": "webp",
+     "path": "art/ux/lensiq-look-lk18-128.webp",
+     "px": [
+      128,
+      128
+     ],
+     "size": 128
+    },
+    {
+     "bytes": 4095,
+     "fmt": "jpg",
+     "path": "art/ux/lensiq-look-lk18-128.jpg",
+     "px": [
+      128,
+      128
+     ],
+     "size": 128
+    },
+    {
+     "bytes": 5918,
+     "fmt": "avif",
+     "path": "art/ux/lensiq-look-lk18-256.avif",
+     "px": [
+      256,
+      256
+     ],
+     "size": 256
+    },
+    {
+     "bytes": 7764,
+     "fmt": "webp",
+     "path": "art/ux/lensiq-look-lk18-256.webp",
+     "px": [
+      256,
+      256
+     ],
+     "size": 256
+    },
+    {
+     "bytes": 11243,
+     "fmt": "jpg",
+     "path": "art/ux/lensiq-look-lk18-256.jpg",
+     "px": [
+      256,
+      256
+     ],
+     "size": 256
+    }
+   ],
+   "name": "lensiq-look-lk18",
+   "src": {
+    "bytes": 2288373,
+    "px": [
+     1254,
+     1254
+    ],
+    "sha256": "0fda0a156ddc3ee5cd9410e83f9056efe78d9a04af28d9cf19604f96a2b725ed"
+   },
+   "transparent": false,
+   "use": "illustrated look card (lensiq-look-art.js SVG stays as the fallback)"
+  },
+  "LK19": {
+   "approved": true,
+   "bytes": 35081,
+   "class": "LK",
+   "files": [
+    {
+     "bytes": 2494,
+     "fmt": "avif",
+     "path": "art/ux/lensiq-look-lk19-128.avif",
+     "px": [
+      128,
+      128
+     ],
+     "size": 128
+    },
+    {
+     "bytes": 2962,
+     "fmt": "webp",
+     "path": "art/ux/lensiq-look-lk19-128.webp",
+     "px": [
+      128,
+      128
+     ],
+     "size": 128
+    },
+    {
+     "bytes": 4105,
+     "fmt": "jpg",
+     "path": "art/ux/lensiq-look-lk19-128.jpg",
+     "px": [
+      128,
+      128
+     ],
+     "size": 128
+    },
+    {
+     "bytes": 6108,
+     "fmt": "avif",
+     "path": "art/ux/lensiq-look-lk19-256.avif",
+     "px": [
+      256,
+      256
+     ],
+     "size": 256
+    },
+    {
+     "bytes": 8014,
+     "fmt": "webp",
+     "path": "art/ux/lensiq-look-lk19-256.webp",
+     "px": [
+      256,
+      256
+     ],
+     "size": 256
+    },
+    {
+     "bytes": 11398,
+     "fmt": "jpg",
+     "path": "art/ux/lensiq-look-lk19-256.jpg",
+     "px": [
+      256,
+      256
+     ],
+     "size": 256
+    }
+   ],
+   "name": "lensiq-look-lk19",
+   "src": {
+    "bytes": 2075922,
+    "px": [
+     1254,
+     1254
+    ],
+    "sha256": "0997cfc23326b48de7057c8eff98fc8c6c82aa3f7feceb1f9b5f40ee07d16b4f"
+   },
+   "transparent": false,
+   "use": "illustrated look card (lensiq-look-art.js SVG stays as the fallback)"
+  },
+  "LK20": {
+   "approved": true,
+   "bytes": 30057,
+   "class": "LK",
+   "files": [
+    {
+     "bytes": 2132,
+     "fmt": "avif",
+     "path": "art/ux/lensiq-look-lk20-128.avif",
+     "px": [
+      128,
+      128
+     ],
+     "size": 128
+    },
+    {
+     "bytes": 2398,
+     "fmt": "webp",
+     "path": "art/ux/lensiq-look-lk20-128.webp",
+     "px": [
+      128,
+      128
+     ],
+     "size": 128
+    },
+    {
+     "bytes": 3668,
+     "fmt": "jpg",
+     "path": "art/ux/lensiq-look-lk20-128.jpg",
+     "px": [
+      128,
+      128
+     ],
+     "size": 128
+    },
+    {
+     "bytes": 5011,
+     "fmt": "avif",
+     "path": "art/ux/lensiq-look-lk20-256.avif",
+     "px": [
+      256,
+      256
+     ],
+     "size": 256
+    },
+    {
+     "bytes": 6400,
+     "fmt": "webp",
+     "path": "art/ux/lensiq-look-lk20-256.webp",
+     "px": [
+      256,
+      256
+     ],
+     "size": 256
+    },
+    {
+     "bytes": 10448,
+     "fmt": "jpg",
+     "path": "art/ux/lensiq-look-lk20-256.jpg",
+     "px": [
+      256,
+      256
+     ],
+     "size": 256
+    }
+   ],
+   "name": "lensiq-look-lk20",
+   "src": {
+    "bytes": 1939571,
+    "px": [
+     1254,
+     1254
+    ],
+    "sha256": "0bf0fa785a711ab9707d80b7f68e2c04194c71ab3cf7bdfe8989e16fad4d706e"
+   },
+   "transparent": false,
+   "use": "illustrated look card (lensiq-look-art.js SVG stays as the fallback)"
+  },
+  "LK21": {
+   "approved": true,
+   "bytes": 27656,
+   "class": "LK",
+   "files": [
+    {
+     "bytes": 2024,
+     "fmt": "avif",
+     "path": "art/ux/lensiq-look-lk21-128.avif",
+     "px": [
+      128,
+      128
+     ],
+     "size": 128
+    },
+    {
+     "bytes": 2342,
+     "fmt": "webp",
+     "path": "art/ux/lensiq-look-lk21-128.webp",
+     "px": [
+      128,
+      128
+     ],
+     "size": 128
+    },
+    {
+     "bytes": 3484,
+     "fmt": "jpg",
+     "path": "art/ux/lensiq-look-lk21-128.jpg",
+     "px": [
+      128,
+      128
+     ],
+     "size": 128
+    },
+    {
+     "bytes": 4580,
+     "fmt": "avif",
+     "path": "art/ux/lensiq-look-lk21-256.avif",
+     "px": [
+      256,
+      256
+     ],
+     "size": 256
+    },
+    {
+     "bytes": 5954,
+     "fmt": "webp",
+     "path": "art/ux/lensiq-look-lk21-256.webp",
+     "px": [
+      256,
+      256
+     ],
+     "size": 256
+    },
+    {
+     "bytes": 9272,
+     "fmt": "jpg",
+     "path": "art/ux/lensiq-look-lk21-256.jpg",
+     "px": [
+      256,
+      256
+     ],
+     "size": 256
+    }
+   ],
+   "name": "lensiq-look-lk21",
+   "src": {
+    "bytes": 2135766,
+    "px": [
+     1254,
+     1254
+    ],
+    "sha256": "df3d3be64d1645ce02f905c2050b2ead1b6cbaa7388cbfee5cb7db7ec07bc5d9"
+   },
+   "transparent": false,
+   "use": "illustrated look card (lensiq-look-art.js SVG stays as the fallback)"
+  },
+  "LK22": {
+   "approved": true,
+   "bytes": 30088,
+   "class": "LK",
+   "files": [
+    {
+     "bytes": 2261,
+     "fmt": "avif",
+     "path": "art/ux/lensiq-look-lk22-128.avif",
+     "px": [
+      128,
+      128
+     ],
+     "size": 128
+    },
+    {
+     "bytes": 2528,
+     "fmt": "webp",
+     "path": "art/ux/lensiq-look-lk22-128.webp",
+     "px": [
+      128,
+      128
+     ],
+     "size": 128
+    },
+    {
+     "bytes": 3716,
+     "fmt": "jpg",
+     "path": "art/ux/lensiq-look-lk22-128.jpg",
+     "px": [
+      128,
+      128
+     ],
+     "size": 128
+    },
+    {
+     "bytes": 5021,
+     "fmt": "avif",
+     "path": "art/ux/lensiq-look-lk22-256.avif",
+     "px": [
+      256,
+      256
+     ],
+     "size": 256
+    },
+    {
+     "bytes": 6630,
+     "fmt": "webp",
+     "path": "art/ux/lensiq-look-lk22-256.webp",
+     "px": [
+      256,
+      256
+     ],
+     "size": 256
+    },
+    {
+     "bytes": 9932,
+     "fmt": "jpg",
+     "path": "art/ux/lensiq-look-lk22-256.jpg",
+     "px": [
+      256,
+      256
+     ],
+     "size": 256
+    }
+   ],
+   "name": "lensiq-look-lk22",
+   "src": {
+    "bytes": 2028515,
+    "px": [
+     1254,
+     1254
+    ],
+    "sha256": "926154a05a3859072fb12e5610ebd2b47a5512704a72afe75a85adf6d97f1151"
+   },
+   "transparent": false,
+   "use": "illustrated look card (lensiq-look-art.js SVG stays as the fallback)"
+  },
+  "LK23": {
+   "approved": true,
+   "bytes": 41366,
+   "class": "LK",
+   "files": [
+    {
+     "bytes": 3017,
+     "fmt": "avif",
+     "path": "art/ux/lensiq-look-lk23-128.avif",
+     "px": [
+      128,
+      128
+     ],
+     "size": 128
+    },
+    {
+     "bytes": 3550,
+     "fmt": "webp",
+     "path": "art/ux/lensiq-look-lk23-128.webp",
+     "px": [
+      128,
+      128
+     ],
+     "size": 128
+    },
+    {
+     "bytes": 4726,
+     "fmt": "jpg",
+     "path": "art/ux/lensiq-look-lk23-128.jpg",
+     "px": [
+      128,
+      128
+     ],
+     "size": 128
+    },
+    {
+     "bytes": 7192,
+     "fmt": "avif",
+     "path": "art/ux/lensiq-look-lk23-256.avif",
+     "px": [
+      256,
+      256
+     ],
+     "size": 256
+    },
+    {
+     "bytes": 9690,
+     "fmt": "webp",
+     "path": "art/ux/lensiq-look-lk23-256.webp",
+     "px": [
+      256,
+      256
+     ],
+     "size": 256
+    },
+    {
+     "bytes": 13191,
+     "fmt": "jpg",
+     "path": "art/ux/lensiq-look-lk23-256.jpg",
+     "px": [
+      256,
+      256
+     ],
+     "size": 256
+    }
+   ],
+   "name": "lensiq-look-lk23",
+   "src": {
+    "bytes": 2267465,
+    "px": [
+     1254,
+     1254
+    ],
+    "sha256": "fb5e3f9b9fab9d67f24dd1deac6fa235957934c7535b9973ed7d3b6687920012"
+   },
+   "transparent": false,
+   "use": "illustrated look card (lensiq-look-art.js SVG stays as the fallback)"
+  },
+  "LK24": {
+   "approved": true,
+   "bytes": 31728,
+   "class": "LK",
+   "files": [
+    {
+     "bytes": 2309,
+     "fmt": "avif",
+     "path": "art/ux/lensiq-look-lk24-128.avif",
+     "px": [
+      128,
+      128
+     ],
+     "size": 128
+    },
+    {
+     "bytes": 2612,
+     "fmt": "webp",
+     "path": "art/ux/lensiq-look-lk24-128.webp",
+     "px": [
+      128,
+      128
+     ],
+     "size": 128
+    },
+    {
+     "bytes": 3755,
+     "fmt": "jpg",
+     "path": "art/ux/lensiq-look-lk24-128.jpg",
+     "px": [
+      128,
+      128
+     ],
+     "size": 128
+    },
+    {
+     "bytes": 5459,
+     "fmt": "avif",
+     "path": "art/ux/lensiq-look-lk24-256.avif",
+     "px": [
+      256,
+      256
+     ],
+     "size": 256
+    },
+    {
+     "bytes": 7100,
+     "fmt": "webp",
+     "path": "art/ux/lensiq-look-lk24-256.webp",
+     "px": [
+      256,
+      256
+     ],
+     "size": 256
+    },
+    {
+     "bytes": 10493,
+     "fmt": "jpg",
+     "path": "art/ux/lensiq-look-lk24-256.jpg",
+     "px": [
+      256,
+      256
+     ],
+     "size": 256
+    }
+   ],
+   "name": "lensiq-look-lk24",
+   "src": {
+    "bytes": 2228314,
+    "px": [
+     1254,
+     1254
+    ],
+    "sha256": "a56a2a887e0994e89730cf3f900bcd6288f441bb52a41fc3432d5c94056ba2d0"
+   },
+   "transparent": false,
+   "use": "illustrated look card (lensiq-look-art.js SVG stays as the fallback)"
+  },
+  "LK25": {
+   "approved": true,
+   "bytes": 39443,
+   "class": "LK",
+   "files": [
+    {
+     "bytes": 2880,
+     "fmt": "avif",
+     "path": "art/ux/lensiq-look-lk25-128.avif",
+     "px": [
+      128,
+      128
+     ],
+     "size": 128
+    },
+    {
+     "bytes": 3216,
+     "fmt": "webp",
+     "path": "art/ux/lensiq-look-lk25-128.webp",
+     "px": [
+      128,
+      128
+     ],
+     "size": 128
+    },
+    {
+     "bytes": 4317,
+     "fmt": "jpg",
+     "path": "art/ux/lensiq-look-lk25-128.jpg",
+     "px": [
+      128,
+      128
+     ],
+     "size": 128
+    },
+    {
+     "bytes": 7276,
+     "fmt": "avif",
+     "path": "art/ux/lensiq-look-lk25-256.avif",
+     "px": [
+      256,
+      256
+     ],
+     "size": 256
+    },
+    {
+     "bytes": 9306,
+     "fmt": "webp",
+     "path": "art/ux/lensiq-look-lk25-256.webp",
+     "px": [
+      256,
+      256
+     ],
+     "size": 256
+    },
+    {
+     "bytes": 12448,
+     "fmt": "jpg",
+     "path": "art/ux/lensiq-look-lk25-256.jpg",
+     "px": [
+      256,
+      256
+     ],
+     "size": 256
+    }
+   ],
+   "name": "lensiq-look-lk25",
+   "src": {
+    "bytes": 2229283,
+    "px": [
+     1254,
+     1254
+    ],
+    "sha256": "2f89d09f66b84b86469542a5f61db7f4b74a86cae4655f29c383fdd1f4dcf018"
+   },
+   "transparent": false,
+   "use": "illustrated look card (lensiq-look-art.js SVG stays as the fallback)"
+  },
+  "LK26": {
+   "approved": true,
+   "bytes": 33671,
+   "class": "LK",
+   "files": [
+    {
+     "bytes": 2630,
+     "fmt": "avif",
+     "path": "art/ux/lensiq-look-lk26-128.avif",
+     "px": [
+      128,
+      128
+     ],
+     "size": 128
+    },
+    {
+     "bytes": 2988,
+     "fmt": "webp",
+     "path": "art/ux/lensiq-look-lk26-128.webp",
+     "px": [
+      128,
+      128
+     ],
+     "size": 128
+    },
+    {
+     "bytes": 4196,
+     "fmt": "jpg",
+     "path": "art/ux/lensiq-look-lk26-128.jpg",
+     "px": [
+      128,
+      128
+     ],
+     "size": 128
+    },
+    {
+     "bytes": 5458,
+     "fmt": "avif",
+     "path": "art/ux/lensiq-look-lk26-256.avif",
+     "px": [
+      256,
+      256
+     ],
+     "size": 256
+    },
+    {
+     "bytes": 7500,
+     "fmt": "webp",
+     "path": "art/ux/lensiq-look-lk26-256.webp",
+     "px": [
+      256,
+      256
+     ],
+     "size": 256
+    },
+    {
+     "bytes": 10899,
+     "fmt": "jpg",
+     "path": "art/ux/lensiq-look-lk26-256.jpg",
+     "px": [
+      256,
+      256
+     ],
+     "size": 256
+    }
+   ],
+   "name": "lensiq-look-lk26",
+   "src": {
+    "bytes": 1959724,
+    "px": [
+     1254,
+     1254
+    ],
+    "sha256": "50641f0cc88afa2386e32935c1a90af232fe28c0293f9137941b30bdf94b79c6"
+   },
+   "transparent": false,
+   "use": "illustrated look card (lensiq-look-art.js SVG stays as the fallback)"
+  },
+  "LK27": {
+   "approved": true,
+   "bytes": 36773,
+   "class": "LK",
+   "files": [
+    {
+     "bytes": 2756,
+     "fmt": "avif",
+     "path": "art/ux/lensiq-look-lk27-128.avif",
+     "px": [
+      128,
+      128
+     ],
+     "size": 128
+    },
+    {
+     "bytes": 3044,
+     "fmt": "webp",
+     "path": "art/ux/lensiq-look-lk27-128.webp",
+     "px": [
+      128,
+      128
+     ],
+     "size": 128
+    },
+    {
+     "bytes": 4071,
+     "fmt": "jpg",
+     "path": "art/ux/lensiq-look-lk27-128.jpg",
+     "px": [
+      128,
+      128
+     ],
+     "size": 128
+    },
+    {
+     "bytes": 6695,
+     "fmt": "avif",
+     "path": "art/ux/lensiq-look-lk27-256.avif",
+     "px": [
+      256,
+      256
+     ],
+     "size": 256
+    },
+    {
+     "bytes": 8598,
+     "fmt": "webp",
+     "path": "art/ux/lensiq-look-lk27-256.webp",
+     "px": [
+      256,
+      256
+     ],
+     "size": 256
+    },
+    {
+     "bytes": 11609,
+     "fmt": "jpg",
+     "path": "art/ux/lensiq-look-lk27-256.jpg",
+     "px": [
+      256,
+      256
+     ],
+     "size": 256
+    }
+   ],
+   "name": "lensiq-look-lk27",
+   "src": {
+    "bytes": 2039122,
+    "px": [
+     1254,
+     1254
+    ],
+    "sha256": "6f730b36d4a012f653cc5ce85abe2663a0dc018c433b6e0c35b60be63ce8c24c"
+   },
+   "transparent": false,
+   "use": "illustrated look card (lensiq-look-art.js SVG stays as the fallback)"
+  },
+  "LK28": {
+   "approved": true,
+   "bytes": 23104,
+   "class": "LK",
+   "files": [
+    {
+     "bytes": 1693,
+     "fmt": "avif",
+     "path": "art/ux/lensiq-look-lk28-128.avif",
+     "px": [
+      128,
+      128
+     ],
+     "size": 128
+    },
+    {
+     "bytes": 1862,
+     "fmt": "webp",
+     "path": "art/ux/lensiq-look-lk28-128.webp",
+     "px": [
+      128,
+      128
+     ],
+     "size": 128
+    },
+    {
+     "bytes": 2854,
+     "fmt": "jpg",
+     "path": "art/ux/lensiq-look-lk28-128.jpg",
+     "px": [
+      128,
+      128
+     ],
+     "size": 128
+    },
+    {
+     "bytes": 4019,
+     "fmt": "avif",
+     "path": "art/ux/lensiq-look-lk28-256.avif",
+     "px": [
+      256,
+      256
+     ],
+     "size": 256
+    },
+    {
+     "bytes": 5050,
+     "fmt": "webp",
+     "path": "art/ux/lensiq-look-lk28-256.webp",
+     "px": [
+      256,
+      256
+     ],
+     "size": 256
+    },
+    {
+     "bytes": 7626,
+     "fmt": "jpg",
+     "path": "art/ux/lensiq-look-lk28-256.jpg",
+     "px": [
+      256,
+      256
+     ],
+     "size": 256
+    }
+   ],
+   "name": "lensiq-look-lk28",
+   "src": {
+    "bytes": 1695873,
+    "px": [
+     1254,
+     1254
+    ],
+    "sha256": "0c887d411e70009afface3a0ed04c4f0cd28641eb17e9395d629fb6809f273c7"
+   },
+   "transparent": false,
+   "use": "illustrated look card (lensiq-look-art.js SVG stays as the fallback)"
   },
   "P01": {
    "approved": true,
@@ -4695,6 +11013,258 @@
    },
    "transparent": true,
    "use": "science page icon"
+  },
+  "SM1": {
+   "approved": true,
+   "bytes": 48236,
+   "class": "SM",
+   "files": [
+    {
+     "bytes": 5578,
+     "fmt": "avif",
+     "path": "art/ux/fakduang-siamsi-sm1-128.avif",
+     "px": [
+      128,
+      128
+     ],
+     "size": 128
+    },
+    {
+     "bytes": 6850,
+     "fmt": "webp",
+     "path": "art/ux/fakduang-siamsi-sm1-128.webp",
+     "px": [
+      128,
+      128
+     ],
+     "size": 128
+    },
+    {
+     "bytes": 6264,
+     "fmt": "png",
+     "path": "art/ux/fakduang-siamsi-sm1-128.png",
+     "px": [
+      128,
+      128
+     ],
+     "size": 128
+    },
+    {
+     "bytes": 12750,
+     "fmt": "avif",
+     "path": "art/ux/fakduang-siamsi-sm1-256.avif",
+     "px": [
+      256,
+      256
+     ],
+     "size": 256
+    },
+    {
+     "bytes": 16794,
+     "fmt": "webp",
+     "path": "art/ux/fakduang-siamsi-sm1-256.webp",
+     "px": [
+      256,
+      256
+     ],
+     "size": 256
+    }
+   ],
+   "name": "fakduang-siamsi-sm1",
+   "src": {
+    "bytes": 1345558,
+    "px": [
+     1254,
+     1254
+    ],
+    "sha256": "ea4a717b254dcd1765131fac63d49e6594f8eff4d9b4dcaca1c076b0e5dddba5"
+   },
+   "transparent": true,
+   "use": "siamsi (tarot.html#siamsee)"
+  },
+  "SM2": {
+   "approved": true,
+   "bytes": 41961,
+   "class": "SM",
+   "files": [
+    {
+     "bytes": 4838,
+     "fmt": "avif",
+     "path": "art/ux/fakduang-siamsi-sm2-128.avif",
+     "px": [
+      128,
+      128
+     ],
+     "size": 128
+    },
+    {
+     "bytes": 5948,
+     "fmt": "webp",
+     "path": "art/ux/fakduang-siamsi-sm2-128.webp",
+     "px": [
+      128,
+      128
+     ],
+     "size": 128
+    },
+    {
+     "bytes": 6140,
+     "fmt": "png",
+     "path": "art/ux/fakduang-siamsi-sm2-128.png",
+     "px": [
+      128,
+      128
+     ],
+     "size": 128
+    },
+    {
+     "bytes": 10725,
+     "fmt": "avif",
+     "path": "art/ux/fakduang-siamsi-sm2-256.avif",
+     "px": [
+      256,
+      256
+     ],
+     "size": 256
+    },
+    {
+     "bytes": 14310,
+     "fmt": "webp",
+     "path": "art/ux/fakduang-siamsi-sm2-256.webp",
+     "px": [
+      256,
+      256
+     ],
+     "size": 256
+    }
+   ],
+   "name": "fakduang-siamsi-sm2",
+   "src": {
+    "bytes": 1268501,
+    "px": [
+     1254,
+     1254
+    ],
+    "sha256": "9866bc77360d93e24fa6bceb3a36b8283c902e4ab1c31f66d1f7bb999a805175"
+   },
+   "transparent": true,
+   "use": "siamsi (tarot.html#siamsee)"
+  },
+  "SM3": {
+   "approved": true,
+   "bytes": 36515,
+   "class": "SM",
+   "files": [
+    {
+     "bytes": 4131,
+     "fmt": "avif",
+     "path": "art/ux/fakduang-siamsi-sm3-128.avif",
+     "px": [
+      128,
+      128
+     ],
+     "size": 128
+    },
+    {
+     "bytes": 5142,
+     "fmt": "webp",
+     "path": "art/ux/fakduang-siamsi-sm3-128.webp",
+     "px": [
+      128,
+      128
+     ],
+     "size": 128
+    },
+    {
+     "bytes": 5462,
+     "fmt": "png",
+     "path": "art/ux/fakduang-siamsi-sm3-128.png",
+     "px": [
+      128,
+      128
+     ],
+     "size": 128
+    },
+    {
+     "bytes": 9256,
+     "fmt": "avif",
+     "path": "art/ux/fakduang-siamsi-sm3-256.avif",
+     "px": [
+      256,
+      256
+     ],
+     "size": 256
+    },
+    {
+     "bytes": 12524,
+     "fmt": "webp",
+     "path": "art/ux/fakduang-siamsi-sm3-256.webp",
+     "px": [
+      256,
+      256
+     ],
+     "size": 256
+    }
+   ],
+   "name": "fakduang-siamsi-sm3",
+   "src": {
+    "bytes": 895688,
+    "px": [
+     1024,
+     1024
+    ],
+    "sha256": "0b87716fd5842f78d0cf93723a5fc982c74242bd23ae70e93cbc93d92cabc4c3"
+   },
+   "transparent": true,
+   "use": "siamsi (tarot.html#siamsee)"
+  },
+  "SM4": {
+   "approved": true,
+   "bytes": 165688,
+   "class": "SM",
+   "files": [
+    {
+     "bytes": 37768,
+     "fmt": "avif",
+     "path": "art/ux/fakduang-siamsi-sm4-960.avif",
+     "px": [
+      540,
+      960
+     ],
+     "size": 960
+    },
+    {
+     "bytes": 54374,
+     "fmt": "webp",
+     "path": "art/ux/fakduang-siamsi-sm4-960.webp",
+     "px": [
+      540,
+      960
+     ],
+     "size": 960
+    },
+    {
+     "bytes": 73546,
+     "fmt": "jpg",
+     "path": "art/ux/fakduang-siamsi-sm4-960.jpg",
+     "px": [
+      540,
+      960
+     ],
+     "size": 960
+    }
+   ],
+   "name": "fakduang-siamsi-sm4",
+   "src": {
+    "bytes": 2300883,
+    "px": [
+     941,
+     1672
+    ],
+    "sha256": "48bca46c9ae2ae520f314b7e9abb29be4e7cc63092f0bbe532acebbb8678a7fe"
+   },
+   "transparent": false,
+   "use": "siamsi (tarot.html#siamsee)"
   },
   "T00": {
    "approved": true,
@@ -11294,6 +17864,8 @@
  "dir": "art/ux/",
  "empty": [],
  "format": 1,
- "missing": [],
- "total_bytes": 15821706
+ "missing": [
+  "AP19"
+ ],
+ "total_bytes": 18562400
 }
