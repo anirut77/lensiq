@@ -110,7 +110,12 @@
     T16: ["fakduang-tarot-t16", [240, 480], "jpg", [144, 288]],
     T17: ["fakduang-tarot-t17", [240, 480], "jpg", [144, 288]],
     T18: ["fakduang-tarot-t18", [240, 480], "jpg", [144, 288]],
-    T19: ["fakduang-tarot-t19", [240, 480], "jpg", [144, 288]]
+    T19: ["fakduang-tarot-t19", [240, 480], "jpg", [144, 288]],
+    TW01: ["fakduang-tarot-tw01", [240, 480], "jpg", [144, 288]],
+    TW02: ["fakduang-tarot-tw02", [240, 480], "jpg", [144, 288]],
+    TW03: ["fakduang-tarot-tw03", [240, 480], "jpg", [144, 288]],
+    TW04: ["fakduang-tarot-tw04", [240, 480], "jpg", [144, 288]],
+    TW05: ["fakduang-tarot-tw05", [240, 480], "jpg", [144, 288]]
   };
   /* DECK:END */
 
