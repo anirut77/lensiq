@@ -25,7 +25,9 @@ export async function chatRoute(env, request, featureId, deps = {}, ctx = {}) {
   }
   try { cleanChatInput(featureId, body.input); } catch { return fb("bad_input", 400); }
   // the gateway reads the same bytes again (the body was consumed above); headers kept (Turnstile, Origin, caller)
-  const again = new Request(request.url, { method: "POST", headers: request.headers, body: JSON.stringify(body) });
+  const headers = new Headers(request.headers);
+  headers.delete("Content-Length"); // the re-serialised body may differ in length; the runtime sets it
+  const again = new Request(request.url, { method: "POST", headers, body: JSON.stringify(body) });
   const caps = chatCaps(env, featureId);
   return aiRoute(env, again, featureId, deps, { ...ctx, clamp: (/** @type {any} */ fs) => clampCaps(fs, caps) });
 }
