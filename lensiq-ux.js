@@ -16,7 +16,7 @@
 (function () {
   "use strict";
   var W = /** @type {any} */ (window);
-  var MODULES = ["lensiq-ux-brand.js?v=1", "lensiq-ux-result.js?v=1", "lensiq-ux-ritual.js?v=1", "lensiq-ux-today.js?v=1", "lensiq-ux-biz.js?v=1", "lensiq-ux-art.js?v=1"];
+  var MODULES = ["lensiq-ux-brand.js?v=1", "lensiq-ux-result.js?v=1", "lensiq-ux-ritual.js?v=1", "lensiq-ux-today.js?v=1", "lensiq-ux-biz.js?v=1", "lensiq-ux-art.js?v=1", "lensiq-ux-deck.js?v=1"];
   var dev = function () {
     try { var m = /[?&]dev=([01])\b/.exec(String(location.search || "")); return m ? m[1] === "1" : localStorage.getItem("lq-dev") === "1"; } catch (e) { return false; }
   };

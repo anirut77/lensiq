@@ -8,7 +8,7 @@
  * Images: tools/ux-images.py encodes ux/images-in/<CODE>.png into art/ux/<name>-<step>.<avif|webp|png|jpg> + manifest.json;
  * tools/ux-image-status.py checks each original (size / alpha / outline), writes the Thai status report and rewrites the WIRED
  * block below (only codes that pass, have a placement and are approved). Tarot faces T (owner entry 123, approved 2026-12-13)
- * never enter WIRED: they go to the DECK block, which only lensiq-ux-deck.js (slot S10c) uses, through face() / faceSet().
+ * never enter WIRED: they go to the DECK block, which only the deck module of slot S10c uses, through face() / faceSet().
  * Every picture is decorative (alt "", aria-hidden), lazy, AVIF / WebP with a PNG (<= 192 px) or JPEG fallback; a code that
  * is not wired keeps today's emoji / CSS art. Readings stay byte-identical: nothing here reads or writes a reading, a seed,
  * a text or the share card; it only adds <picture> elements next to existing icons and CSS backgrounds.
@@ -91,7 +91,7 @@
   /* WIRED:END */
 
   /* tarot faces of our own deck — code: [name, size steps (px, longest side), fallback format, widths (px) of the steps];
-   * written by tools/ux-image-status.py --wire; used only by lensiq-ux-deck.js (this file never shows a face) */
+   * written by tools/ux-image-status.py --wire; used only by the deck module of slot S10c (this file never shows a face) */
   /* DECK:BEGIN (generated from art/ux/manifest.json; do not edit by hand) */
   var DECK = {
     T00: ["fakduang-tarot-t00", [240, 480], "jpg", [144, 288]],
