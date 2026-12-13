@@ -56,7 +56,7 @@
       "sheet.lead": "ศาสตร์ที่เหมาะกับเรื่องนี้", "sheet.close": "ปิด", "sheet.all": "ดูทุกศาสตร์",
       "sheet.health.note": "เป็นแนวทางดูแลตัวเองตามความเชื่อ ไม่ใช่การวินิจฉัย หากไม่สบายควรพบแพทย์",
       "sheet.decide.note": "ใช้ประกอบการคิดเท่านั้น การตัดสินใจเป็นของคุณเสมอ",
-      "sheet.biz.note": "แนวทางพิจารณา ไม่ใช่คำทำนาย",
+      "sheet.biz.note": "แนวทางพิจารณา ไม่ใช่คำทำนาย", "sheet.biz.more": "ดูแนวทางธุรกิจ-การลงทุน",
       "biz.fixed": "ไม่ใช่คำแนะนำทางการเงิน การลงทุนมีความเสี่ยง ควรปรึกษาผู้เชี่ยวชาญ",
       "sci.h": "ดูตามศาสตร์", "sci.lead": "รู้อยู่แล้วว่าอยากดูศาสตร์ไหน เลือกได้เลย",
       "bar.aria": "เมนูหลัก", "bar.home": "หน้าแรก", "bar.read": "ดูดวง", "bar.today": "วันนี้", "bar.history": "ประวัติ", "bar.account": "บัญชี",
@@ -98,7 +98,7 @@
       "sheet.lead": "Readings that suit this topic", "sheet.close": "Close", "sheet.all": "See all readings",
       "sheet.health.note": "Self-care ideas based on belief, not a diagnosis. If you feel unwell, please see a doctor.",
       "sheet.decide.note": "Use it to help you think. The decision is always yours.",
-      "sheet.biz.note": "Points to consider, not predictions",
+      "sheet.biz.note": "Points to consider, not predictions", "sheet.biz.more": "See the business & investing guide",
       "biz.fixed": "Not financial advice. Investing carries risk; please consult a qualified professional.",
       "sci.h": "Browse by reading", "sci.lead": "Already know which reading you want? Pick it here",
       "bar.aria": "Main menu", "bar.home": "Home", "bar.read": "Readings", "bar.today": "Today", "bar.history": "History", "bar.account": "Account",
@@ -140,7 +140,7 @@
       "sheet.lead": "适合这个话题的占卜", "sheet.close": "关闭", "sheet.all": "查看全部占卜",
       "sheet.health.note": "依据信仰的自我照顾建议，并非诊断。身体不适请就医。",
       "sheet.decide.note": "仅供思考参考，决定始终由你自己做。",
-      "sheet.biz.note": "参考思路，并非预测",
+      "sheet.biz.note": "参考思路，并非预测", "sheet.biz.more": "查看经营与投资参考",
       "biz.fixed": "非理财建议。投资有风险，请咨询专业人士。",
       "sci.h": "按占卜浏览", "sci.lead": "已经知道想看哪一种？直接选择",
       "bar.aria": "主菜单", "bar.home": "首页", "bar.read": "占卜", "bar.today": "今日", "bar.history": "记录", "bar.account": "账户",
@@ -191,16 +191,22 @@
   var lang = function () { var l = String((W.LQI18N && W.LQI18N.lang) || (D.documentElement && D.documentElement.lang) || "th"); return /^zh/.test(l) ? "zh" : /^en/.test(l) ? "en" : "th"; };
   /** @param {string} k */
   var tx = function (k) { var d = TEXT[lang()]; return (d && d[k]) || TEXT.th[k] || k; };
+  /** text with "\n" = a preferred line break (<br>) @param {Element} e @param {string} v */
+  var put = function (e, v) {
+    e.textContent = "";
+    if (!e.classList.contains("lqux-t")) v = String(v).replace(/\n/g, " "); // a tile title only
+    String(v).split("\n").forEach(function (part, i) { if (i) e.appendChild(D.createElement("br")); e.appendChild(D.createTextNode(part)); });
+  };
   /** @param {string} tag @param {string} [cls] @param {string} [key] */
   var el = function (tag, cls, key) {
     var e = D.createElement(tag);
     if (cls) e.className = cls;
-    if (key) { e.setAttribute("data-lqux-t", key); e.textContent = tx(key); }
+    if (key) { e.setAttribute("data-lqux-t", key); put(e, tx(key)); }
     return e;
   };
   /** @param {Element|Document} root */
   var fill = function (root) {
-    [].forEach.call(root.querySelectorAll("[data-lqux-t]"), function (/** @type {Element} */ e) { e.textContent = tx(String(e.getAttribute("data-lqux-t"))); });
+    [].forEach.call(root.querySelectorAll("[data-lqux-t]"), function (/** @type {Element} */ e) { put(e, tx(String(e.getAttribute("data-lqux-t")))); });
     [].forEach.call(root.querySelectorAll("[data-lqux-aria]"), function (/** @type {Element} */ e) { e.setAttribute("aria-label", tx(String(e.getAttribute("data-lqux-aria")))); });
   };
   /** @param {string} name @param {any} [detail] */
@@ -213,7 +219,7 @@
     "border:1px solid #e3defa;border-radius:16px;background:#fff;color:#1d1a3a;font:inherit;text-align:left;cursor:pointer;box-shadow:0 2px 8px rgba(29,26,58,.06)}" +
     ".lqux-tile:hover{border-color:#b9adf3}.lqux-tile:focus-visible,.lqux-bar a:focus-visible,.lqux-sheet :focus-visible{outline:3px solid #4b36c9;outline-offset:2px}" +
     ".lqux-ic{display:flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:9px;background:#f1edff;font-size:1.05rem}" +
-    ".lqux-t{font-weight:700;font-size:.95rem;line-height:1.25;overflow-wrap:anywhere;white-space:pre-line}.lqux-s{grid-column:1/-1;font-size:.8rem;line-height:1.35;color:#5a6280}" +
+    ".lqux-t{font-weight:700;font-size:.95rem;line-height:1.25;overflow-wrap:anywhere}.lqux-s{grid-column:1/-1;font-size:.8rem;line-height:1.35;color:#5a6280}" +
     ".lqux-sheet{box-sizing:border-box;width:100%;max-width:560px;max-height:85vh;margin:auto auto 0;padding:8px 18px calc(18px + env(safe-area-inset-bottom));border:0;" +
     "border-radius:20px 20px 0 0;background:#fff;color:#1d1a3a;overflow:auto}.lqux-sheet::backdrop{background:rgba(14,20,48,.45)}" +
     ".lqux-grab{width:40px;height:4px;margin:4px auto 10px;border-radius:2px;background:#d6d1ee}" +
@@ -226,6 +232,7 @@
     ".lqux-row{display:flex;gap:10px;align-items:center;justify-content:space-between}.lqux-row a{color:#4b36c9;font-size:.9rem}" +
     ".lqux-close{min-height:44px;min-width:88px;padding:0 16px;border:1px solid #d6d1ee;border-radius:12px;background:#fff;color:#1d1a3a;font:inherit;cursor:pointer}" +
     ".lqux-sci{margin:8px 0 4px}" +
+    ".lqux-more{display:block;width:100%;min-height:48px;margin:0 0 10px;border:0;border-radius:14px;background:#4b36c9;color:#fff;font:inherit;font-weight:700;cursor:pointer}" +
     ".lqux-bar{display:none}@media(max-width:759.98px){.lqux-bar{position:fixed;left:0;right:0;bottom:0;z-index:58;display:flex;box-sizing:border-box;" +
     "height:calc(60px + env(safe-area-inset-bottom));" +
     "padding:0 4px env(safe-area-inset-bottom);border-top:1px solid #e3defa;background:#fff;box-shadow:0 -2px 10px rgba(29,26,58,.08)}" +
@@ -267,6 +274,11 @@
       li.appendChild(a); ul.appendChild(li);
     });
     s.appendChild(ul);
+    if (t.id === "biz" && W.LQUXBiz) { // S5 (lensiq-ux-biz.js) opens its guide from [data-lqux-open="biz"]; this sheet closes first
+      var more = el("button", "lqux-more", "sheet.biz.more"); more.setAttribute("type", "button"); more.setAttribute("data-lqux-open", "biz");
+      more.addEventListener("click", function () { opener = null; s.close(); });
+      s.appendChild(more);
+    }
     if (t.id === "biz") s.appendChild(el("p", "lqux-fixed", "biz.fixed"));
     var row = el("div", "lqux-row"), all = /** @type {HTMLAnchorElement} */ (el("a", "", "sheet.all"));
     all.href = "#lqUxSci";

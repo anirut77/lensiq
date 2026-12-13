@@ -7,7 +7,7 @@ EN and ZH contain no Thai (checked by the slot's tests). Nothing here is shown t
 ## S1 — hub "วันนี้อยากรู้เรื่องไหน?", bottom sheet, mobile bottom bar (lensiq-ux.js, `LQUX.TEXT`)
 
 Status: DRAFT, not reviewed. Health = self-care, never a diagnosis. Business-investing = points to consider only, no names of
-stocks / coins / gold, no prices, no market direction, no buy / sell; the fixed line `biz.fixed` is always shown in that sheet.
+stocks / coins / gold, no prices, no market direction, no buy / sell; the fixed line `biz.fixed` is always shown in that sheet; when S5's lensiq-ux-biz.js is loaded the sheet also shows `sheet.biz.more` (button `data-lqux-open="biz"`, opens S5's guide).
 Recommended sciences per topic (`LQUX.TOPICS`): life = horoscope, lifegraph, palm · work = iching, faceread, bazi · money = numbers,
 fengshui, zodiac · love = horoscope (pair), tarot, compat · health = luckycolor, lifegraph, taksa · biz = iching, planner, bazi ·
 decide = iching, tarot#siamsee, planner · merit = luckycolor, zodiac, planner. Bottom bar: หน้าแรก fortune.html · ดูดวง
@@ -40,6 +40,7 @@ fortune.html#lqUxHub · วันนี้ fortune.html#lqUxToday (S4's today ca
 | `sheet.health.note` | เป็นแนวทางดูแลตัวเองตามความเชื่อ ไม่ใช่การวินิจฉัย หากไม่สบายควรพบแพทย์ | Self-care ideas based on belief, not a diagnosis. If you feel unwell, please see a doctor. | 依据信仰的自我照顾建议，并非诊断。身体不适请就医。 |
 | `sheet.decide.note` | ใช้ประกอบการคิดเท่านั้น การตัดสินใจเป็นของคุณเสมอ | Use it to help you think. The decision is always yours. | 仅供思考参考，决定始终由你自己做。 |
 | `sheet.biz.note` | แนวทางพิจารณา ไม่ใช่คำทำนาย | Points to consider, not predictions | 参考思路，并非预测 |
+| `sheet.biz.more` | ดูแนวทางธุรกิจ-การลงทุน | See the business & investing guide | 查看经营与投资参考 |
 | `biz.fixed` | ไม่ใช่คำแนะนำทางการเงิน การลงทุนมีความเสี่ยง ควรปรึกษาผู้เชี่ยวชาญ | Not financial advice. Investing carries risk; please consult a qualified professional. | 非理财建议。投资有风险，请咨询专业人士。 |
 | `sci.h` | ดูตามศาสตร์ | Browse by reading | 按占卜浏览 |
 | `sci.lead` | รู้อยู่แล้วว่าอยากดูศาสตร์ไหน เลือกได้เลย | Already know which reading you want? Pick it here | 已经知道想看哪一种？直接选择 |
