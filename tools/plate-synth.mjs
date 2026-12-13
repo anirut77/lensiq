@@ -19,6 +19,8 @@
 //     --styles  subset of STYLES (default all)   --frame  plain-background frame size (default 800x450)
 //     --no-aug  no augmentation                  --python Python with Pillow (default LQ_PYTHON, repo .venv, python3)
 //
+// Folder safety: paths are judged by their real path (symlinks resolved); --out must be absent, empty, or an earlier
+// synthetic output (SYNTHETIC-README.txt), because a re-run clears photos/ blurred/ gt/ dataset/ there.
 // Output (a plate-train-prep compatible folder, tools/plate-train-prep.mjs):
 //   photos/<file>.png  blurred/ (same images: synthetic scenes hold no people)  gt/<file>.json (ground truth per image)
 //   labels/plates-photo-labels.csv (labelling-sheet format of tools/plate-field-eval.mjs, split column "synthetic")
@@ -29,10 +31,10 @@
 // Rendering: tools/plate_synth_render.py (Pillow). Tests: tests/unit/plate-synth.test.js, tests/python/test_plate_synth_render.py.
 import { createHash } from "node:crypto";
 import { execFileSync } from "node:child_process";
-import { closeSync, copyFileSync, existsSync, mkdirSync, openSync, readFileSync, readSync, rmSync, writeFileSync } from "node:fs";
+import { closeSync, copyFileSync, existsSync, mkdirSync, openSync, readdirSync, readFileSync, readSync, realpathSync, rmSync, statSync, writeFileSync } from "node:fs";
 import { createRequire } from "node:module";
 import { homedir } from "node:os";
-import { dirname, isAbsolute, join, relative, resolve } from "node:path";
+import { basename, dirname, isAbsolute, join, relative, resolve } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { parseLabels } from "./plate-field-eval.mjs";
 import { exportDataset, imageSize, parsePrivacy, regionsHash } from "./plate-train-prep.mjs";
@@ -225,8 +227,23 @@ export function labelsCsv(specs) {
   return rows.join("\n") + "\n";
 }
 
+/**
+ * real path of a folder that may not exist yet: realpath of the nearest existing parent + the rest (symlinks resolved, so
+ * a link into the repo or into ~/LENSIQ-field is judged by where it really points; Fable PS-A)
+ * @param {string} p
+ */
+function realOf(p) {
+  let cur = resolve(p);
+  /** @type {string[]} */ const rest = [];
+  for (;;) {
+    try { return join(realpathSync(cur), ...rest); } catch { /* not there yet: go up */ }
+    const up = dirname(cur);
+    if (up === cur) return resolve(p);
+    rest.unshift(basename(cur)); cur = up;
+  }
+}
 /** @param {string} dir @param {string} base */
-const within = (dir, base) => { const rel = relative(resolve(base), resolve(dir)); return rel === "" || (!rel.startsWith("..") && !isAbsolute(rel)); };
+const within = (dir, base) => { const rel = relative(realOf(base), realOf(dir)); return rel === "" || (!rel.startsWith("..") && !isAbsolute(rel)); };
 /** never ~/LENSIQ-field/intake (the owner's real photos are not opened by this tool) @param {string} dir @param {string} home */
 function refuseIntake(dir, home) {
   if (within(dir, join(home, "LENSIQ-field", "intake"))) throw new Error(`refusing ${dir}: ~/LENSIQ-field/intake holds the owner's real photos (never opened here)`);
@@ -241,6 +258,22 @@ export function checkOut(dir, o = {}) {
   refuseIntake(dir, home);
   for (const real of ["plates-train", "plates"]) {
     if (within(dir, join(home, "LENSIQ-field", real))) throw new Error(`refusing ${dir}: ~/LENSIQ-field/${real} is the owner's real photo folder; synthetic data never mixes into it`);
+  }
+  return true;
+}
+
+/**
+ * the tool clears photos/ blurred/ gt/ dataset/ before rendering: only in a folder that is absent, empty, or an earlier
+ * synthetic output (holds SYNTHETIC-README.txt). Anything else (e.g. a real plate-train-prep root) is refused (Fable PS-B).
+ * @param {string} dir
+ */
+export function checkClearable(dir) {
+  if (!existsSync(dir)) return true;
+  if (!statSync(dir).isDirectory()) throw new Error(`the output ${dir} is a file, not a folder`);
+  const have = readdirSync(dir);
+  if (have.length && !have.includes("SYNTHETIC-README.txt")) {
+    throw new Error(`the output folder ${dir} is not empty and is not an earlier synthetic output (no SYNTHETIC-README.txt): ` +
+      "refusing to clear it (nothing deleted); choose an empty or new folder");
   }
   return true;
 }
@@ -365,6 +398,7 @@ export async function main(argv, io = {}) {
     if (!Number.isInteger(a.seed) || a.seed < 0) throw new Error("--seed must be a non-negative integer");
     if (a.frame[0] < 200 || a.frame[1] < 120) throw new Error("--frame must be at least 200x120");
     checkOut(a.out, { repo, home });
+    checkClearable(a.out);
     const scenes = findScenes(a.scenes, { home });
     const specs = makeSpecs({ seed: a.seed, count: a.count, styles: a.styles, frame: a.frame, scenes, aug: a.aug ? AUG_DEFAULT : {} });
     for (const d of ["photos", "blurred", "gt", "dataset"]) rmSync(join(a.out, d), { recursive: true, force: true });
