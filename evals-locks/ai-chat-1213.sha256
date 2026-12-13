@@ -1,0 +1,11 @@
+# locked 2026-12-13T03:34:53Z (tools/eval-guard.mjs lock, 4 files)
+c53e714a8670b9ac45267419048c9efc05f022b97f6ff7a1cdc99eab6ed1da49  backend-ai-chat.test.js
+92c4b4d61ef51df239a49714561abb0296f59557569d1b7fc6cf79c7e0550ac5  ai-chat-client.test.js
+97edbf6acd515774494e3e3e9e4f8b64715a58a18bfef590f6afe84d8c08e0a1  ai-chat-mock-provider.js
+f21cd8c530e2102eb35b3d396f2834882ad5ba09796a7461afc3c9253592032d  NOTE.txt
+c53e714a8670b9ac45267419048c9efc05f022b97f6ff7a1cdc99eab6ed1da49  tests/unit/backend-ai-chat.test.js  # repo file (same commit as lock 2026-12-13T03:34:53Z; field: ~/LENSIQ-field/evals/ai-chat-1213/backend-ai-chat.test.js)
+92c4b4d61ef51df239a49714561abb0296f59557569d1b7fc6cf79c7e0550ac5  tests/unit/ai-chat-client.test.js  # repo file (same commit as lock 2026-12-13T03:34:53Z; field: ~/LENSIQ-field/evals/ai-chat-1213/ai-chat-client.test.js)
+97edbf6acd515774494e3e3e9e4f8b64715a58a18bfef590f6afe84d8c08e0a1  tests/unit/ai-chat-mock-provider.js  # repo file (same commit as lock 2026-12-13T03:34:53Z; field: ~/LENSIQ-field/evals/ai-chat-1213/ai-chat-mock-provider.js)
+# field only NOTE.txt (lock 2026-12-13T03:34:53Z: no repo file uses it)
+# ai-chat-1213 (owner entries 116 + 117, slot S9: real-AI connector on the TEST Worker, inert until the owner sets key, caps and switch): fixed tests locked BEFORE the connector code. Branch ux-s9-1213, base origin/main 600fc2e0. On base 16 of 17 checks fail (module files missing); K2 is a guard that already holds.
+# NEW: tests/unit/backend-ai-chat.test.js (S1 config off / caps 0, S2 switch off = 404 before D1, S3 registry + separate prompts, S4 fail closed, S5 no key = no adapter call, S6 mock path, S7 crisis never sent, S8 validation / size, S9 env caps win, S10 response validation, S11 no text in logs, S12 prompt content + names in one place + lint guard, S13 no caps = refused); tests/unit/ai-chat-client.test.js (K1 inert off, K2 not loaded by any page, K3 crisis first + LQAI path); tests/unit/ai-chat-mock-provider.js (mock provider helper).
