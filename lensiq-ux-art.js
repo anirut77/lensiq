@@ -7,7 +7,8 @@
  *
  * Images: tools/ux-images.py encodes ux/images-in/<CODE>.png into art/ux/<name>-<step>.<avif|webp|png|jpg> + manifest.json;
  * tools/ux-image-status.py checks each original (size / alpha / outline), writes the Thai status report and rewrites the WIRED
- * block below (only codes that pass, have a placement and are approved: tarot faces T never, until the owner approves).
+ * block below (only codes that pass, have a placement and are approved). Tarot faces T (owner entry 123, approved 2026-12-13)
+ * never enter WIRED: they go to the DECK block, which only lensiq-ux-deck.js (slot S10c) uses, through face() / faceSet().
  * Every picture is decorative (alt "", aria-hidden), lazy, AVIF / WebP with a PNG (<= 192 px) or JPEG fallback; a code that
  * is not wired keeps today's emoji / CSS art. Readings stay byte-identical: nothing here reads or writes a reading, a seed,
  * a text or the share card; it only adds <picture> elements next to existing icons and CSS backgrounds.
@@ -33,6 +34,8 @@
     P01: ["mor-hoo-p01", [64, 192, 512], "png"],
     P02: ["mor-hoo-p02", [64, 192, 512], "png"],
     P03: ["mor-hoo-p03", [64, 192, 512], "png"],
+    P04: ["mor-hoo-p04", [64, 192, 512], "png"],
+    P05: ["mor-hoo-p05", [64, 192, 512], "png"],
     P06: ["mor-hoo-p06", [64, 192, 512], "png"],
     P07: ["mor-hoo-p07", [64, 192, 512], "png"],
     P08: ["mor-hoo-p08", [64, 192, 512], "png"],
@@ -87,6 +90,30 @@
   };
   /* WIRED:END */
 
+  /* tarot faces of our own deck — code: [name, size steps (px, longest side), fallback format, widths (px) of the steps];
+   * written by tools/ux-image-status.py --wire; used only by lensiq-ux-deck.js (this file never shows a face) */
+  /* DECK:BEGIN (generated from art/ux/manifest.json; do not edit by hand) */
+  var DECK = {
+    T00: ["fakduang-tarot-t00", [240, 480], "jpg", [144, 288]],
+    T01: ["fakduang-tarot-t01", [240, 480], "jpg", [144, 288]],
+    T02: ["fakduang-tarot-t02", [240, 480], "jpg", [144, 288]],
+    T04: ["fakduang-tarot-t04", [240, 480], "jpg", [144, 288]],
+    T05: ["fakduang-tarot-t05", [240, 480], "jpg", [144, 288]],
+    T06: ["fakduang-tarot-t06", [240, 480], "jpg", [144, 288]],
+    T07: ["fakduang-tarot-t07", [240, 480], "jpg", [144, 288]],
+    T10: ["fakduang-tarot-t10", [240, 480], "jpg", [144, 288]],
+    T11: ["fakduang-tarot-t11", [240, 480], "jpg", [144, 288]],
+    T12: ["fakduang-tarot-t12", [240, 480], "jpg", [144, 288]],
+    T13: ["fakduang-tarot-t13", [240, 480], "jpg", [144, 288]],
+    T14: ["fakduang-tarot-t14", [240, 480], "jpg", [144, 288]],
+    T15: ["fakduang-tarot-t15", [240, 480], "jpg", [144, 288]],
+    T16: ["fakduang-tarot-t16", [240, 480], "jpg", [144, 288]],
+    T17: ["fakduang-tarot-t17", [240, 480], "jpg", [144, 288]],
+    T18: ["fakduang-tarot-t18", [240, 480], "jpg", [144, 288]],
+    T19: ["fakduang-tarot-t19", [240, 480], "jpg", [144, 288]]
+  };
+  /* DECK:END */
+
   var DIR = "art/ux/", PNG_MAX = 192;
   /** topic id of lensiq-ux.js -> pose */
   var TOPIC = { life: "P02", work: "P03", money: "P04", love: "P05", health: "P06", biz: "P07", decide: "P08", merit: "P09" };
@@ -131,6 +158,23 @@
     }
     return out.join(", ");
   };
+  /** @param {any} c */
+  var inDeck = function (c) { return Object.prototype.hasOwnProperty.call(DECK, String(c)); };
+  /** a deck face file: the smallest step whose width >= 2 x cssW (else the largest); "" when not in DECK or a wrong format
+   * @param {any} code @param {any} cssW CSS px width of the card @param {any} fmt */
+  var face = function (code, cssW, fmt) {
+    var c = String(code || "").toUpperCase(), d = /** @type {any} */ (DECK)[c];
+    if (!inDeck(c) || !(fmt === "avif" || fmt === "webp" || fmt === d[2])) return "";
+    var k = d[1].length - 1, want = (Number(cssW) || 0) * 2;
+    for (var j = 0; j < d[1].length; j++) if (d[3][j] >= want) { k = j; break; }
+    return DIR + d[0] + "-" + d[1][k] + "." + fmt;
+  };
+  /** "<file> <width>w, …" over every step of a deck face @param {any} code @param {any} fmt */
+  var faceSet = function (code, fmt) {
+    var c = String(code || "").toUpperCase(), d = /** @type {any} */ (DECK)[c];
+    if (!inDeck(c) || !(fmt === "avif" || fmt === "webp" || fmt === d[2])) return "";
+    return d[1].map(function (/** @type {number} */ st, /** @type {number} */ j) { return DIR + d[0] + "-" + st + "." + fmt + " " + d[3][j] + "w"; }).join(", ");
+  };
   /** science icon of a link (folders, query and hash ignored) @param {any} href */
   var sciCode = function (href) {
     var p = String(href || "").split("#")[0].split("?")[0], f = p.slice(p.lastIndexOf("/") + 1);
@@ -145,8 +189,8 @@
   };
   var on = function () { try { return !!(W.LQUX && typeof W.LQUX.on === "function" && W.LQUX.on() === true); } catch (e) { return false; } };
 
-  W.LQArt = { WIRED: WIRED, TOPIC: TOPIC, SCI: SCI, ZODIAC: ZODIAC, SIGNS: SIGNS, POSE: POSE, PLACE: PLACE,
-    has: has, src: src, srcset: srcset, sciCode: sciCode, allowed: allowed, on: on };
+  W.LQArt = { WIRED: WIRED, TOPIC: TOPIC, SCI: SCI, ZODIAC: ZODIAC, SIGNS: SIGNS, POSE: POSE, PLACE: PLACE, DECK: DECK,
+    has: has, src: src, srcset: srcset, face: face, faceSet: faceSet, sciCode: sciCode, allowed: allowed, on: on };
   if (!D || !on()) return;
   var doc = D, H = doc.documentElement;
   if (!/(^|\s)lq-ft(\s|$)/.test(String(H.className || ""))) return;

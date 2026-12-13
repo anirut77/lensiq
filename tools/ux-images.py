@@ -17,7 +17,8 @@ missing (--force re-encodes all). A code whose file is missing or empty (0 bytes
 
 Names (art/ux/): P -> mor-hoo-pNN (หมอฮู้ poses) · V -> p-hoo-vNN (พี่ฮู้, ฝากใจ) · S -> fakduang-sci-sNN · D -> fakduang-diagram-dNN
 · B -> fakduang-bg-bNN · K -> fakduang-kiosk-kNN · Z -> fakduang-zodiac-zNN · R -> fakduang-sign-rNN · T -> fakduang-tarot-tNN
-(T is encoded but marked "approved": false in the manifest: pages keep the current tarot art until the owner approves).
+(T = our own tarot faces: approved by the owner on 2026-12-13, entry 123; shown only behind the UX switch by lensiq-ux-deck.js,
+slot S10c; steps 240 / 480 so a card on a phone asks for a small file).
 
 Manifest art/ux/manifest.json (sorted keys, no timestamps; the contract for wiring, slot S10):
   { "format": 1, "dir": "art/ux/",
@@ -68,7 +69,7 @@ CLASSES = {
     "K": ("fakduang-kiosk-k", [540, 1080], "kiosk / onboarding / print header"),
     "Z": ("fakduang-zodiac-z", [64, 192], "zodiac animal"),
     "R": ("fakduang-sign-r", [64, 192], "western sign"),
-    "T": ("fakduang-tarot-t", [375, 750], "own tarot face (owner approval needed)"),
+    "T": ("fakduang-tarot-t", [240, 480], "own tarot face (owner entry 123: approved)"),
 }
 FALLBACK_CODES = (["P%02d" % i for i in range(1, 15)] + ["D%02d" % i for i in range(1, 5)] + ["S%02d" % i for i in range(1, 19)]
                   + ["B%02d" % i for i in range(1, 5)] + ["K%02d" % i for i in range(1, 6)] + ["V%02d" % i for i in range(1, 9)]
@@ -228,7 +229,7 @@ def main():
         transparent = J[code]
         name, use, _ = plan(code, transparent, out_root)
         src_px, rows = do_code(code, p, transparent, out_root)
-        man["codes"][code] = {"class": code[0], "name": name, "use": use, "transparent": transparent, "approved": code[0] != "T",
+        man["codes"][code] = {"class": code[0], "name": name, "use": use, "transparent": transparent, "approved": True,
                               "src": {"sha256": h, "px": src_px, "bytes": os.path.getsize(p)},
                               "files": rows, "bytes": sum(r["bytes"] for r in rows)}
         print("%8d  %s (%d files)" % (man["codes"][code]["bytes"], name, len(rows)))

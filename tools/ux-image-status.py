@@ -16,8 +16,13 @@ Checks per file (numbers measured on a 256-px copy, so they are cheap and determ
                       for a thin warm-purple outline (diagrams D and opaque art are not checked)
 
 Wiring: a code is ENCODED (tools/ux-images.py --only) and WIRED (lensiq-ux-art.js, block WIRED) only when it passes (warnings
-allowed), its class has a page placement now (WIRE_CLASSES / WIRE_CODES) and it is approved (T = tarot faces: never, until the
-owner approves). Codes that pass but have no placement yet are listed as "ready" in the report.
+allowed), its class has a page placement now (WIRE_CLASSES / WIRE_CODES) and it is approved. Codes that pass but have no
+placement yet are listed as "ready" in the report.
+Tarot faces T00-T21 (owner entry 123, approved 2026-12-13): a passing T code is encoded and written to the DECK block of
+lensiq-ux-art.js (never to WIRED); lensiq-ux-deck.js (slot S10c) shows it on the tarot cards behind the UX switch. A face that
+fails (e.g. a card ratio other than 3:5) keeps today's card art, like every minor arcana card (no art of ours yet).
+Clean-up (--encode): a manifest code that is neither wired nor in the deck (it fails now, or lost its placement) is dropped
+with its files, and any art/ux/ file the manifest does not list is deleted, so art/ux/ holds only what a page can ask for.
 
 Usage (repo root; Pillow >= 11.3 with AVIF)
   python3 tools/ux-image-status.py                    # checks + Thai report (default ~/Desktop/LENSIQ-review/ux/IMAGE-STATUS-TH.md)
@@ -59,8 +64,10 @@ PLACE = {
     "P05": "หน้าแรก: ไอคอนหัวข้อ ความรัก", "P06": "หน้าแรก: ไอคอนหัวข้อ สุขภาพ", "P07": "หน้าแรก: ไอคอนหัวข้อ ธุรกิจ-การลงทุน",
     "P08": "หน้าแรก: ไอคอนหัวข้อ ตัดสินใจ/ควรระวัง", "P09": "หน้าแรก: ไอคอนหัวข้อ เสริมดวง/ทำบุญ",
     "P10": "พิธีดูไพ่/เซียมซี/ไพ่วันนี้: หมอฮู้สับไพ่", "P11": "พิธีเลข 7 ตัว: หมอฮู้กำลังคิด", "P12": "กล่อง \"พลังของวันนี้\" ท้ายผล: หมอฮู้ดีใจ",
-    "B01": "พื้นหลังหน้าต่างพิธี", "B04": "หลังไพ่ในพิธีและไพ่วันนี้",
+    "B01": "พื้นหลังหน้าต่างพิธี", "B04": "หลังไพ่ในพิธี ไพ่วันนี้ และไพ่ทาโรต์ทุกใบ (tarot.html)",
 }
+DECK_PLACE = "หน้าไพ่ทาโรต์ชุดหมอฮู้: tarot.html (ไพ่ที่เปิด ผลอ่าน หน้าต่างความหมาย ไพ่ประจำวัน) · ไพ่วันนี้บนหน้าแรก (พรีวิว) · การ์ดแชร์ · ใบพิมพ์"
+MINOR_NOTE = "~/Desktop/LENSIQ-review/ux/TAROT-MINOR-MISSING-TH.md"
 
 
 def plan_place(code):
@@ -109,6 +116,8 @@ def check(code, path, job):
         if abs(ra - rb) / rb > 0.03:
             fail = True
             reasons.append("สัดส่วนภาพไม่ตรงที่สั่ง (ได้ %dx%d, สั่ง %dx%d)" % (w, h, want[0], want[1]))
+            if code[0] == "T":
+                reasons.append("ไพ่ต้องเป็นแนวตั้ง 3:5 (เช่น 750x1250) เต็มกรอบ — ถ้าครอปให้พอดีช่องไพ่จะตัดกรอบทอง/ป้ายชื่อ")
         elif max(w, h) < max(want):
             reasons.append("เล็กกว่าที่สั่ง (ได้ %dx%d, สั่ง %dx%d) — พอสำหรับเว็บ" % (w, h, want[0], want[1]))
     if max(w, h) < min(steps):
@@ -159,6 +168,48 @@ def wireable(code, man_codes):
     return (code[0] in WIRE_CLASSES or code in WIRE_CODES) and code[0] != "T" and (c is None or c.get("approved", True))
 
 
+def deckable(code, man_codes):
+    c = man_codes.get(code)
+    return code[0] == "T" and (c is None or c.get("approved", True))
+
+
+def deck_block(man, failing):
+    rows = []
+    for code in sorted(man["codes"]):
+        c = man["codes"][code]
+        if not deckable(code, man["codes"]) or code in failing or not c.get("approved"):
+            continue
+        steps = sorted({f["size"] for f in c["files"]})
+        widths = [next(f["px"][0] for f in c["files"] if f["size"] == st and f["fmt"] == "avif") for st in steps]
+        rows.append('    %s: ["%s", [%s], "jpg", [%s]]' % (code, c["name"], ", ".join(str(x) for x in steps), ", ".join(str(x) for x in widths)))
+    return "  var DECK = {\n" + ",\n".join(rows) + "\n  };\n"
+
+
+def prune(man, keep):
+    """drop manifest codes not in keep (with their files) and art/ux/ files the manifest does not list -> list of removed paths"""
+    gone = []
+    for code in sorted(list(man["codes"])):
+        if code not in keep:
+            for f in man["codes"][code]["files"]:
+                p = os.path.join(REPO, f["path"])
+                if os.path.isfile(p):
+                    os.remove(p)
+                    gone.append(f["path"])
+            del man["codes"][code]
+    listed = {f["path"] for c in man["codes"].values() for f in c["files"]}
+    d = os.path.join(REPO, "art", "ux")
+    for n in sorted(os.listdir(d)):
+        rel = "art/ux/" + n
+        if n != "manifest.json" and rel not in listed and os.path.isfile(os.path.join(d, n)):
+            os.remove(os.path.join(d, n))
+            gone.append(rel)
+    man["total_bytes"] = sum(c["bytes"] for c in man["codes"].values())
+    with open(MAN, "w", encoding="utf-8") as f:
+        json.dump(man, f, ensure_ascii=False, indent=1, sort_keys=True)
+        f.write("\n")
+    return gone
+
+
 def wired_block(man, failing):
     rows = []
     for code in sorted(man["codes"]):
@@ -196,44 +247,54 @@ def main():
         res[code] = check(code, p, J[code])
     failing = {c for c, r in res.items() if r[0] == "fail"}
     good = [c for c, r in res.items() if r[0] in ("ok", "warn")]
-    to_wire = [c for c in good if wireable(c, man["codes"])]
+    to_wire = [c for c in good if wireable(c, man["codes"]) or deckable(c, man["codes"])]
     if a.encode and to_wire:
         subprocess.run([sys.executable, os.path.join(REPO, "tools", "ux-images.py"), "--src", a.src, "--jobs", a.jobs,
                         "--only", ",".join(to_wire)], check=True)
         with open(MAN, encoding="utf-8") as f:
             man = json.load(f)
+    if a.encode:
+        keep = {c for c in man["codes"] if c not in failing and man["codes"][c].get("approved")
+                and (wireable(c, man["codes"]) or deckable(c, man["codes"]))}
+        for p in prune(man, keep):
+            print("ux-image-status: removed stale " + p)
     if a.wire:
         with open(ART_JS, encoding="utf-8") as f:
             js = f.read()
         new = re.sub(r"(/\* WIRED:BEGIN[^\n]*\n)[\s\S]*?(  /\* WIRED:END \*/)", lambda m: m.group(1) + wired_block(man, failing) + m.group(2), js, count=1)
         if new == js and "WIRED:BEGIN" not in js:
             sys.exit("ux-image-status: no WIRED block in lensiq-ux-art.js")
+        if "DECK:BEGIN" not in new:
+            sys.exit("ux-image-status: no DECK block in lensiq-ux-art.js")
+        new = re.sub(r"(/\* DECK:BEGIN[^\n]*\n)[\s\S]*?(  /\* DECK:END \*/)", lambda m: m.group(1) + deck_block(man, failing) + m.group(2), new, count=1)
         if new != js:
             with open(ART_JS, "w", encoding="utf-8") as f:
                 f.write(new)
     wired = sorted(c for c in man["codes"] if wireable(c, man["codes"]) and c not in failing and man["codes"][c].get("approved"))
-    text = report(J, res, wired, man)
+    deck = sorted(c for c in man["codes"] if deckable(c, man["codes"]) and c not in failing and man["codes"][c].get("approved"))
+    text = report(J, res, wired, man, deck)
     if a.stdout:
         sys.stdout.write(text)
     else:
         with open(a.out, "w", encoding="utf-8") as f:
             f.write(text)
-        print("ux-image-status: %d codes · present %d · wired %d · fail %d · missing %d -> %s" % (
-            len(J), len(J) - sum(1 for r in res.values() if r[0] == "missing"), len(wired), len(failing),
+        print("ux-image-status: %d codes · present %d · wired %d · deck %d · fail %d · missing %d -> %s" % (
+            len(J), len(J) - sum(1 for r in res.values() if r[0] == "missing"), len(wired), len(deck), len(failing),
             sum(1 for r in res.values() if r[0] == "missing"), a.out))
 
 
-def report(J, res, wired, man):
+def report(J, res, wired, man, deck=()):
     missing = [c for c in sorted(J) if res[c][0] == "missing"]
     fail = [c for c in sorted(J) if res[c][0] == "fail"]
     warn = [c for c in sorted(J) if res[c][0] == "warn"]
     present = [c for c in sorted(J) if res[c][0] != "missing"]
-    ready = [c for c in present if res[c][0] != "fail" and c not in wired]
+    ready = [c for c in present if res[c][0] != "fail" and c not in wired and c not in deck]
     L = []
     L.append("# สถานะภาพ UX (ฝากดวง / หมอฮู้) — สร้างโดย tools/ux-image-status.py")
     L.append("")
     L.append("ไฟล์นี้เขียนใหม่ทุกครั้งที่รันเครื่องมือ (ไม่มีเวลาในไฟล์ เพื่อให้ผลเหมือนเดิมเมื่อภาพไม่เปลี่ยน)")
     L.append("ภาพทั้งหมดแสดงเฉพาะเมื่อเปิดสวิตช์ UX (โหมดนักพัฒนา) — ลูกค้าตอนนี้ไม่เห็นและไม่โหลดภาพใดเลย")
+    L.append("ไพ่ทาโรต์ชุดหมอฮู้ (เจ้าของอนุมัติ ข้อ 123) แสดงเฉพาะเมื่อเปิดสวิตช์ UX เช่นกัน — ลูกค้ายังเห็นภาพไพ่เดิม")
     L.append("หน้าแรก (fortune.html) แสดงภาพเมื่อเปิดแบบพรีวิวเท่านั้น: fortune.html?dev=1&art=1 (ชุดทดสอบที่ล็อกไว้ของ S7 ยอมให้หน้าแรกโหลดเฉพาะรูปหมอฮู้ชุดแบรนด์ — รอผู้ประสานงาน/เจ้าของตัดสิน)")
     L.append("")
     L.append("## สรุป")
@@ -241,6 +302,9 @@ def report(J, res, wired, man):
     L.append("- ได้รับไฟล์แล้ว: %d · ยังไม่ได้รับ: %d" % (len(present), len(missing)))
     L.append("- บีบอัดและผูกเข้าระบบแล้ว (AVIF/WebP + PNG/JPEG สำรอง): %d (ในนี้ %d รหัสยังไม่มีจุดวางบนหน้า: %s)" % (
         len(wired), sum(1 for c in wired if c[0] == "R"), " ".join(c for c in wired if c[0] == "R") or "-"))
+    tfail = [c for c in fail if c[0] == "T"]
+    L.append("- ไพ่ทาโรต์ชุดหมอฮู้ (T00–T21) ติดตั้งแล้ว: %d ใบ · ไม่ผ่าน ใช้ภาพไพ่เดิมไปก่อน: %d ใบ (%s) · ไพ่ชุดเล็ก 56 ใบยังไม่มีภาพของเรา ใช้ภาพเดิม (รายชื่อ: %s)" % (
+        len(deck), len(tfail), " ".join(tfail) or "-", MINOR_NOTE))
     L.append("- ไม่ผ่าน (ต้องทำใหม่): %d · ผ่านแต่มีข้อสังเกต: %d" % (len(fail), len(warn)))
     L.append("- ผ่านแล้ว รอจุดวางบนหน้า (ยังไม่ติดตั้ง): %d" % len(ready))
     L.append("")
@@ -257,7 +321,7 @@ def report(J, res, wired, man):
     if not missing:
         L.append("- ครบแล้ว")
     for k in sorted(by):
-        note = " — ใช้เมื่อเจ้าของอนุมัติชุดไพ่เท่านั้น (ตอนนี้ใช้ภาพไพ่เดิม)" if k == "T" else ""
+        note = " — ระหว่างนี้ใบนั้นใช้ภาพไพ่เดิม" if k == "T" else ""
         L.append("- %s: %s%s" % (GROUP.get(k, k), " ".join(by[k]), note))
     L.append("")
     L.append("## ผ่านแต่มีข้อสังเกต (ติดตั้งได้ตามปกติ ถ้ามีจุดวาง)")
@@ -274,19 +338,33 @@ def report(J, res, wired, man):
         L.append("- %s → %s · %s" % (c, plan_place(c), ", ".join(sorted({"%d" % f["size"] for f in e["files"]}, key=int)) + " px"))
     L.append("- ขนาดไฟล์ที่บีบแล้วรวม (ทุกขนาด ทุกรูปแบบ): %d ไบต์ — หน้าเว็บโหลดเฉพาะขนาดที่ต้องใช้ แบบ lazy" % total)
     L.append("")
+    L.append("## ไพ่ทาโรต์ชุดหมอฮู้ ติดตั้งแล้ว (%d ใบ)" % len(deck))
+    L.append("- ที่แสดง: " + DECK_PLACE)
+    L.append("- หน้าไพ่โหลดเมื่อไพ่ถูกเปิดเท่านั้น (ไพ่ที่ยังคว่ำไม่โหลดภาพ) · หลังไพ่ใช้ B04 · ชื่อไพ่/ความหมาย/ลำดับไพ่เหมือนเดิมทุกตัวอักษร")
+    dtotal = 0
+    for c in deck:
+        e = man["codes"][c]
+        dtotal += e["bytes"]
+        L.append("- %s → %s · %s" % (c, e["name"], ", ".join(sorted({"%d" % f["size"] for f in e["files"]}, key=int)) + " px"))
+    if tfail:
+        L.append("- ยังใช้ภาพไพ่เดิม (ภาพของเราไม่ผ่าน ดูหัวข้อ \"ไม่ผ่าน\"): " + " ".join(tfail))
+    L.append("- ไพ่ชุดเล็ก (minor arcana) 56 ใบ: ยังไม่มีภาพของเรา ใช้ภาพไพ่เดิม — รายชื่อใน " + MINOR_NOTE)
+    L.append("- ขนาดไฟล์ไพ่รวม (ทุกขนาด ทุกรูปแบบ): %d ไบต์" % dtotal)
+    L.append("")
     L.append("## ผ่านแล้ว รอจุดวางบนหน้า")
     if not ready:
         L.append("- ไม่มี")
     parked = {"D": "ภาพใบหน้า/มือ ต้องวาดชื่อจุด 3 ภาษา + เลขโซนทับภาพ (งานรอบถัดไป)",
               "V": "อยู่ในโมดูลฝากใจ (สวิตช์ของตัวเอง, ไฟล์ของ S8) — ต้องให้ผู้ประสานงานอนุมัติจุดเกี่ยว",
               "K": "หน้าจอตู้/ใบพิมพ์ — รอออกแบบหน้าตู้", "B02": "พื้นหลังใบพิมพ์/ตู้ — รอออกแบบใบพิมพ์",
-              "B03": "พื้นการ์ดแชร์ — การ์ดแชร์ต้องคงเดิมจนเจ้าของตกลง"}
+              "B03": "พื้นการ์ดแชร์ — การ์ดแชร์ต้องคงเดิมจนเจ้าของตกลง",
+              "T": "ยังไม่ได้บีบอัด — รัน --encode --wire"}
     for c in ready:
         L.append("- %s: %s" % (c, parked.get(c, parked.get(c[0], "ยังไม่ได้บีบอัด — รัน --encode --wire"))))
     L.append("")
     L.append("## วิธีอัปเดตเมื่อได้ภาพเพิ่ม")
     L.append("วางไฟล์ใน ux/images-in/<รหัส>.png แล้วรัน (ที่ repo):")
-    L.append("`python3 tools/ux-image-status.py --encode --wire` แล้ว commit art/ux/ + lensiq-ux-art.js")
+    L.append("`python3 tools/ux-image-status.py --encode --wire` แล้ว commit art/ux/ + lensiq-ux-art.js (ไฟล์เก่าที่ไม่ได้ใช้จะถูกลบออกเอง)")
     L.append("")
     return "\n".join(L) + "\n"
 

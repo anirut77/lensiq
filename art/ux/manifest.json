@@ -372,13 +372,209 @@
    "transparent": true,
    "use": "mascot pose (หมอฮู้)"
   },
-  "P06": {
+  "P04": {
    "approved": true,
-   "bytes": 92546,
+   "bytes": 85627,
    "class": "P",
    "files": [
     {
-     "bytes": 2230,
+     "bytes": 2090,
+     "fmt": "avif",
+     "path": "art/ux/mor-hoo-p04-64.avif",
+     "px": [
+      64,
+      64
+     ],
+     "size": 64
+    },
+    {
+     "bytes": 2292,
+     "fmt": "webp",
+     "path": "art/ux/mor-hoo-p04-64.webp",
+     "px": [
+      64,
+      64
+     ],
+     "size": 64
+    },
+    {
+     "bytes": 2205,
+     "fmt": "png",
+     "path": "art/ux/mor-hoo-p04-64.png",
+     "px": [
+      64,
+      64
+     ],
+     "size": 64
+    },
+    {
+     "bytes": 6999,
+     "fmt": "avif",
+     "path": "art/ux/mor-hoo-p04-192.avif",
+     "px": [
+      192,
+      192
+     ],
+     "size": 192
+    },
+    {
+     "bytes": 8868,
+     "fmt": "webp",
+     "path": "art/ux/mor-hoo-p04-192.webp",
+     "px": [
+      192,
+      192
+     ],
+     "size": 192
+    },
+    {
+     "bytes": 10138,
+     "fmt": "png",
+     "path": "art/ux/mor-hoo-p04-192.png",
+     "px": [
+      192,
+      192
+     ],
+     "size": 192
+    },
+    {
+     "bytes": 20331,
+     "fmt": "avif",
+     "path": "art/ux/mor-hoo-p04-512.avif",
+     "px": [
+      512,
+      512
+     ],
+     "size": 512
+    },
+    {
+     "bytes": 32704,
+     "fmt": "webp",
+     "path": "art/ux/mor-hoo-p04-512.webp",
+     "px": [
+      512,
+      512
+     ],
+     "size": 512
+    }
+   ],
+   "name": "mor-hoo-p04",
+   "src": {
+    "bytes": 1292860,
+    "px": [
+     1254,
+     1254
+    ],
+    "sha256": "52f9a11c7be4403b30f7572b5dfef1d589963b61832a22ea57c7f6be1a5211c4"
+   },
+   "transparent": true,
+   "use": "mascot pose (หมอฮู้)"
+  },
+  "P05": {
+   "approved": true,
+   "bytes": 76939,
+   "class": "P",
+   "files": [
+    {
+     "bytes": 2059,
+     "fmt": "avif",
+     "path": "art/ux/mor-hoo-p05-64.avif",
+     "px": [
+      64,
+      64
+     ],
+     "size": 64
+    },
+    {
+     "bytes": 2244,
+     "fmt": "webp",
+     "path": "art/ux/mor-hoo-p05-64.webp",
+     "px": [
+      64,
+      64
+     ],
+     "size": 64
+    },
+    {
+     "bytes": 2113,
+     "fmt": "png",
+     "path": "art/ux/mor-hoo-p05-64.png",
+     "px": [
+      64,
+      64
+     ],
+     "size": 64
+    },
+    {
+     "bytes": 6395,
+     "fmt": "avif",
+     "path": "art/ux/mor-hoo-p05-192.avif",
+     "px": [
+      192,
+      192
+     ],
+     "size": 192
+    },
+    {
+     "bytes": 8424,
+     "fmt": "webp",
+     "path": "art/ux/mor-hoo-p05-192.webp",
+     "px": [
+      192,
+      192
+     ],
+     "size": 192
+    },
+    {
+     "bytes": 9109,
+     "fmt": "png",
+     "path": "art/ux/mor-hoo-p05-192.png",
+     "px": [
+      192,
+      192
+     ],
+     "size": 192
+    },
+    {
+     "bytes": 17847,
+     "fmt": "avif",
+     "path": "art/ux/mor-hoo-p05-512.avif",
+     "px": [
+      512,
+      512
+     ],
+     "size": 512
+    },
+    {
+     "bytes": 28748,
+     "fmt": "webp",
+     "path": "art/ux/mor-hoo-p05-512.webp",
+     "px": [
+      512,
+      512
+     ],
+     "size": 512
+    }
+   ],
+   "name": "mor-hoo-p05",
+   "src": {
+    "bytes": 947407,
+    "px": [
+     1024,
+     1024
+    ],
+    "sha256": "11a583b92925a6eb6e6a040f6ac7fb90a1756825defc867d2a8c0b57188c3b54"
+   },
+   "transparent": true,
+   "use": "mascot pose (หมอฮู้)"
+  },
+  "P06": {
+   "approved": true,
+   "bytes": 87108,
+   "class": "P",
+   "files": [
+    {
+     "bytes": 2066,
      "fmt": "avif",
      "path": "art/ux/mor-hoo-p06-64.avif",
      "px": [
@@ -388,7 +584,7 @@
      "size": 64
     },
     {
-     "bytes": 2668,
+     "bytes": 2200,
      "fmt": "webp",
      "path": "art/ux/mor-hoo-p06-64.webp",
      "px": [
@@ -398,7 +594,7 @@
      "size": 64
     },
     {
-     "bytes": 2510,
+     "bytes": 2234,
      "fmt": "png",
      "path": "art/ux/mor-hoo-p06-64.png",
      "px": [
@@ -408,7 +604,7 @@
      "size": 64
     },
     {
-     "bytes": 7657,
+     "bytes": 7233,
      "fmt": "avif",
      "path": "art/ux/mor-hoo-p06-192.avif",
      "px": [
@@ -418,7 +614,7 @@
      "size": 192
     },
     {
-     "bytes": 9858,
+     "bytes": 8478,
      "fmt": "webp",
      "path": "art/ux/mor-hoo-p06-192.webp",
      "px": [
@@ -428,7 +624,7 @@
      "size": 192
     },
     {
-     "bytes": 11993,
+     "bytes": 10323,
      "fmt": "png",
      "path": "art/ux/mor-hoo-p06-192.png",
      "px": [
@@ -438,7 +634,7 @@
      "size": 192
     },
     {
-     "bytes": 21676,
+     "bytes": 21294,
      "fmt": "avif",
      "path": "art/ux/mor-hoo-p06-512.avif",
      "px": [
@@ -448,7 +644,7 @@
      "size": 512
     },
     {
-     "bytes": 33954,
+     "bytes": 33280,
      "fmt": "webp",
      "path": "art/ux/mor-hoo-p06-512.webp",
      "px": [
@@ -460,12 +656,12 @@
    ],
    "name": "mor-hoo-p06",
    "src": {
-    "bytes": 1092244,
+    "bytes": 941598,
     "px": [
      1024,
      1024
     ],
-    "sha256": "236118bf89be3cdd50e50be576cf08662f715a28e82160a80422b79b44637bc4"
+    "sha256": "db0e1f425ad7015341f45b081fdea4b58f3f80c2d800164c268a28695ac1c369"
    },
    "transparent": true,
    "use": "mascot pose (หมอฮู้)"
@@ -766,11 +962,11 @@
   },
   "P10": {
    "approved": true,
-   "bytes": 113231,
+   "bytes": 122226,
    "class": "P",
    "files": [
     {
-     "bytes": 2458,
+     "bytes": 2662,
      "fmt": "avif",
      "path": "art/ux/mor-hoo-p10-64.avif",
      "px": [
@@ -780,7 +976,7 @@
      "size": 64
     },
     {
-     "bytes": 2876,
+     "bytes": 2892,
      "fmt": "webp",
      "path": "art/ux/mor-hoo-p10-64.webp",
      "px": [
@@ -790,7 +986,7 @@
      "size": 64
     },
     {
-     "bytes": 2704,
+     "bytes": 2526,
      "fmt": "png",
      "path": "art/ux/mor-hoo-p10-64.png",
      "px": [
@@ -800,7 +996,7 @@
      "size": 64
     },
     {
-     "bytes": 9387,
+     "bytes": 10374,
      "fmt": "avif",
      "path": "art/ux/mor-hoo-p10-192.avif",
      "px": [
@@ -810,7 +1006,7 @@
      "size": 192
     },
     {
-     "bytes": 11836,
+     "bytes": 12428,
      "fmt": "webp",
      "path": "art/ux/mor-hoo-p10-192.webp",
      "px": [
@@ -820,7 +1016,7 @@
      "size": 192
     },
     {
-     "bytes": 13652,
+     "bytes": 12654,
      "fmt": "png",
      "path": "art/ux/mor-hoo-p10-192.png",
      "px": [
@@ -830,7 +1026,7 @@
      "size": 192
     },
     {
-     "bytes": 27628,
+     "bytes": 31810,
      "fmt": "avif",
      "path": "art/ux/mor-hoo-p10-512.avif",
      "px": [
@@ -840,7 +1036,7 @@
      "size": 512
     },
     {
-     "bytes": 42690,
+     "bytes": 46880,
      "fmt": "webp",
      "path": "art/ux/mor-hoo-p10-512.webp",
      "px": [
@@ -852,23 +1048,23 @@
    ],
    "name": "mor-hoo-p10",
    "src": {
-    "bytes": 1749030,
+    "bytes": 1530524,
     "px": [
      1254,
      1254
     ],
-    "sha256": "31d60f7616b732ef8e375d7ddbacf76932ef8d3c251085336e13481df9c8e2cb"
+    "sha256": "43483666116fb1c4ac4c93b1c98817ad475dbf1117bf989098bc91e813f299e7"
    },
    "transparent": true,
    "use": "mascot pose (หมอฮู้)"
   },
   "P11": {
    "approved": true,
-   "bytes": 104998,
+   "bytes": 94242,
    "class": "P",
    "files": [
     {
-     "bytes": 2581,
+     "bytes": 2321,
      "fmt": "avif",
      "path": "art/ux/mor-hoo-p11-64.avif",
      "px": [
@@ -878,7 +1074,7 @@
      "size": 64
     },
     {
-     "bytes": 2830,
+     "bytes": 2706,
      "fmt": "webp",
      "path": "art/ux/mor-hoo-p11-64.webp",
      "px": [
@@ -888,7 +1084,7 @@
      "size": 64
     },
     {
-     "bytes": 2515,
+     "bytes": 2278,
      "fmt": "png",
      "path": "art/ux/mor-hoo-p11-64.png",
      "px": [
@@ -898,7 +1094,7 @@
      "size": 64
     },
     {
-     "bytes": 8830,
+     "bytes": 8170,
      "fmt": "avif",
      "path": "art/ux/mor-hoo-p11-192.avif",
      "px": [
@@ -908,7 +1104,7 @@
      "size": 192
     },
     {
-     "bytes": 11194,
+     "bytes": 10228,
      "fmt": "webp",
      "path": "art/ux/mor-hoo-p11-192.webp",
      "px": [
@@ -918,7 +1114,7 @@
      "size": 192
     },
     {
-     "bytes": 12666,
+     "bytes": 10091,
      "fmt": "png",
      "path": "art/ux/mor-hoo-p11-192.png",
      "px": [
@@ -928,7 +1124,7 @@
      "size": 192
     },
     {
-     "bytes": 25536,
+     "bytes": 22884,
      "fmt": "avif",
      "path": "art/ux/mor-hoo-p11-512.avif",
      "px": [
@@ -938,7 +1134,7 @@
      "size": 512
     },
     {
-     "bytes": 38846,
+     "bytes": 35564,
      "fmt": "webp",
      "path": "art/ux/mor-hoo-p11-512.webp",
      "px": [
@@ -950,12 +1146,12 @@
    ],
    "name": "mor-hoo-p11",
    "src": {
-    "bytes": 1112375,
+    "bytes": 1204689,
     "px": [
-     1024,
-     1024
+     1254,
+     1254
     ],
-    "sha256": "de2e57ad67eef1b00482e00a8afecc89f1ea06d4363d466412c334bbebd970d5"
+    "sha256": "113320407ec442c76a8d5522e4ca7d67cc9567b4c1194a012ec3f0a905df812d"
    },
    "transparent": true,
    "use": "mascot pose (หมอฮู้)"
@@ -1158,11 +1354,11 @@
   },
   "P14": {
    "approved": true,
-   "bytes": 92074,
+   "bytes": 69658,
    "class": "P",
    "files": [
     {
-     "bytes": 2240,
+     "bytes": 1916,
      "fmt": "avif",
      "path": "art/ux/mor-hoo-p14-64.avif",
      "px": [
@@ -1172,7 +1368,7 @@
      "size": 64
     },
     {
-     "bytes": 2550,
+     "bytes": 2130,
      "fmt": "webp",
      "path": "art/ux/mor-hoo-p14-64.webp",
      "px": [
@@ -1182,7 +1378,7 @@
      "size": 64
     },
     {
-     "bytes": 2459,
+     "bytes": 1975,
      "fmt": "png",
      "path": "art/ux/mor-hoo-p14-64.png",
      "px": [
@@ -1192,7 +1388,7 @@
      "size": 64
     },
     {
-     "bytes": 7434,
+     "bytes": 5677,
      "fmt": "avif",
      "path": "art/ux/mor-hoo-p14-192.avif",
      "px": [
@@ -1202,7 +1398,7 @@
      "size": 192
     },
     {
-     "bytes": 9812,
+     "bytes": 7698,
      "fmt": "webp",
      "path": "art/ux/mor-hoo-p14-192.webp",
      "px": [
@@ -1212,7 +1408,7 @@
      "size": 192
     },
     {
-     "bytes": 11796,
+     "bytes": 7970,
      "fmt": "png",
      "path": "art/ux/mor-hoo-p14-192.png",
      "px": [
@@ -1222,7 +1418,7 @@
      "size": 192
     },
     {
-     "bytes": 21995,
+     "bytes": 16256,
      "fmt": "avif",
      "path": "art/ux/mor-hoo-p14-512.avif",
      "px": [
@@ -1232,7 +1428,7 @@
      "size": 512
     },
     {
-     "bytes": 33788,
+     "bytes": 26036,
      "fmt": "webp",
      "path": "art/ux/mor-hoo-p14-512.webp",
      "px": [
@@ -1244,12 +1440,12 @@
    ],
    "name": "mor-hoo-p14",
    "src": {
-    "bytes": 1064962,
+    "bytes": 829933,
     "px": [
      1024,
      1024
     ],
-    "sha256": "4c3165deab35be92e804c5bcac50f10563a2509f88a15f51b9924ecf9dc09a58"
+    "sha256": "957d2637db740730202bbcc06a4d9badf057b462c574579b7989dc41434e3d92"
    },
    "transparent": true,
    "use": "mascot pose (หมอฮู้)"
@@ -2486,11 +2682,11 @@
   },
   "S04": {
    "approved": true,
-   "bytes": 109034,
+   "bytes": 109893,
    "class": "S",
    "files": [
     {
-     "bytes": 2368,
+     "bytes": 2361,
      "fmt": "avif",
      "path": "art/ux/fakduang-sci-s04-64.avif",
      "px": [
@@ -2500,7 +2696,7 @@
      "size": 64
     },
     {
-     "bytes": 2678,
+     "bytes": 2632,
      "fmt": "webp",
      "path": "art/ux/fakduang-sci-s04-64.webp",
      "px": [
@@ -2510,7 +2706,7 @@
      "size": 64
     },
     {
-     "bytes": 2675,
+     "bytes": 2402,
      "fmt": "png",
      "path": "art/ux/fakduang-sci-s04-64.png",
      "px": [
@@ -2520,7 +2716,7 @@
      "size": 64
     },
     {
-     "bytes": 8849,
+     "bytes": 9221,
      "fmt": "avif",
      "path": "art/ux/fakduang-sci-s04-192.avif",
      "px": [
@@ -2530,7 +2726,7 @@
      "size": 192
     },
     {
-     "bytes": 10912,
+     "bytes": 10978,
      "fmt": "webp",
      "path": "art/ux/fakduang-sci-s04-192.webp",
      "px": [
@@ -2540,7 +2736,7 @@
      "size": 192
     },
     {
-     "bytes": 13780,
+     "bytes": 11734,
      "fmt": "png",
      "path": "art/ux/fakduang-sci-s04-192.png",
      "px": [
@@ -2550,7 +2746,7 @@
      "size": 192
     },
     {
-     "bytes": 27138,
+     "bytes": 28871,
      "fmt": "avif",
      "path": "art/ux/fakduang-sci-s04-512.avif",
      "px": [
@@ -2560,7 +2756,7 @@
      "size": 512
     },
     {
-     "bytes": 40634,
+     "bytes": 41694,
      "fmt": "webp",
      "path": "art/ux/fakduang-sci-s04-512.webp",
      "px": [
@@ -2572,12 +2768,12 @@
    ],
    "name": "fakduang-sci-s04",
    "src": {
-    "bytes": 1603560,
+    "bytes": 972845,
     "px": [
-     1254,
-     1254
+     1024,
+     1024
     ],
-    "sha256": "8f9b44db7029b34e47eb020e15830d9b23f430f8298dc7fb4b97a2a60d98cfe1"
+    "sha256": "57d2a74056383ef69f33fdf193bf054203389728c962956930cc8f99e6c66ac1"
    },
    "transparent": true,
    "use": "science page icon"
@@ -2682,11 +2878,11 @@
   },
   "S06": {
    "approved": true,
-   "bytes": 107573,
+   "bytes": 86703,
    "class": "S",
    "files": [
     {
-     "bytes": 2364,
+     "bytes": 2096,
      "fmt": "avif",
      "path": "art/ux/fakduang-sci-s06-64.avif",
      "px": [
@@ -2696,7 +2892,7 @@
      "size": 64
     },
     {
-     "bytes": 2506,
+     "bytes": 2294,
      "fmt": "webp",
      "path": "art/ux/fakduang-sci-s06-64.webp",
      "px": [
@@ -2706,7 +2902,7 @@
      "size": 64
     },
     {
-     "bytes": 2652,
+     "bytes": 2210,
      "fmt": "png",
      "path": "art/ux/fakduang-sci-s06-64.png",
      "px": [
@@ -2716,7 +2912,7 @@
      "size": 64
     },
     {
-     "bytes": 8966,
+     "bytes": 6955,
      "fmt": "avif",
      "path": "art/ux/fakduang-sci-s06-192.avif",
      "px": [
@@ -2726,7 +2922,7 @@
      "size": 192
     },
     {
-     "bytes": 10662,
+     "bytes": 9090,
      "fmt": "webp",
      "path": "art/ux/fakduang-sci-s06-192.webp",
      "px": [
@@ -2736,7 +2932,7 @@
      "size": 192
     },
     {
-     "bytes": 13249,
+     "bytes": 10027,
      "fmt": "png",
      "path": "art/ux/fakduang-sci-s06-192.png",
      "px": [
@@ -2746,7 +2942,7 @@
      "size": 192
     },
     {
-     "bytes": 26810,
+     "bytes": 21355,
      "fmt": "avif",
      "path": "art/ux/fakduang-sci-s06-512.avif",
      "px": [
@@ -2756,7 +2952,7 @@
      "size": 512
     },
     {
-     "bytes": 40364,
+     "bytes": 32676,
      "fmt": "webp",
      "path": "art/ux/fakduang-sci-s06-512.webp",
      "px": [
@@ -2768,12 +2964,12 @@
    ],
    "name": "fakduang-sci-s06",
    "src": {
-    "bytes": 1108791,
+    "bytes": 894791,
     "px": [
      1024,
      1024
     ],
-    "sha256": "e0c82cae555233fadd1c9132e5564cfdc52c820845c09214b18515197f182c44"
+    "sha256": "4c05c0f63cd4d2c34c37899c6ff6b83321a578a477a02c5580c99e397a82a196"
    },
    "transparent": true,
    "use": "science page icon"
@@ -2878,11 +3074,11 @@
   },
   "S08": {
    "approved": true,
-   "bytes": 92890,
+   "bytes": 79434,
    "class": "S",
    "files": [
     {
-     "bytes": 2288,
+     "bytes": 2060,
      "fmt": "avif",
      "path": "art/ux/fakduang-sci-s08-64.avif",
      "px": [
@@ -2892,7 +3088,7 @@
      "size": 64
     },
     {
-     "bytes": 2536,
+     "bytes": 2180,
      "fmt": "webp",
      "path": "art/ux/fakduang-sci-s08-64.webp",
      "px": [
@@ -2902,7 +3098,7 @@
      "size": 64
     },
     {
-     "bytes": 2365,
+     "bytes": 2021,
      "fmt": "png",
      "path": "art/ux/fakduang-sci-s08-64.png",
      "px": [
@@ -2912,7 +3108,7 @@
      "size": 64
     },
     {
-     "bytes": 7631,
+     "bytes": 6512,
      "fmt": "avif",
      "path": "art/ux/fakduang-sci-s08-192.avif",
      "px": [
@@ -2922,7 +3118,7 @@
      "size": 192
     },
     {
-     "bytes": 9632,
+     "bytes": 8402,
      "fmt": "webp",
      "path": "art/ux/fakduang-sci-s08-192.webp",
      "px": [
@@ -2932,7 +3128,7 @@
      "size": 192
     },
     {
-     "bytes": 11062,
+     "bytes": 8921,
      "fmt": "png",
      "path": "art/ux/fakduang-sci-s08-192.png",
      "px": [
@@ -2942,7 +3138,7 @@
      "size": 192
     },
     {
-     "bytes": 22556,
+     "bytes": 18418,
      "fmt": "avif",
      "path": "art/ux/fakduang-sci-s08-512.avif",
      "px": [
@@ -2952,7 +3148,7 @@
      "size": 512
     },
     {
-     "bytes": 34820,
+     "bytes": 30920,
      "fmt": "webp",
      "path": "art/ux/fakduang-sci-s08-512.webp",
      "px": [
@@ -2964,23 +3160,23 @@
    ],
    "name": "fakduang-sci-s08",
    "src": {
-    "bytes": 1415565,
+    "bytes": 805560,
     "px": [
-     1254,
-     1254
+     1024,
+     1024
     ],
-    "sha256": "c9eb7bb1b027c152e7fce4e66baddff267c230e49745af316f2963c706eff204"
+    "sha256": "0031659bfa3e804004b9a83870bbb56ad6025df0f8efd12ece1ccfb01972fc71"
    },
    "transparent": true,
    "use": "science page icon"
   },
   "S09": {
    "approved": true,
-   "bytes": 100075,
+   "bytes": 114788,
    "class": "S",
    "files": [
     {
-     "bytes": 2413,
+     "bytes": 2447,
      "fmt": "avif",
      "path": "art/ux/fakduang-sci-s09-64.avif",
      "px": [
@@ -2990,7 +3186,7 @@
      "size": 64
     },
     {
-     "bytes": 2622,
+     "bytes": 2850,
      "fmt": "webp",
      "path": "art/ux/fakduang-sci-s09-64.webp",
      "px": [
@@ -3000,7 +3196,7 @@
      "size": 64
     },
     {
-     "bytes": 2224,
+     "bytes": 2293,
      "fmt": "png",
      "path": "art/ux/fakduang-sci-s09-64.png",
      "px": [
@@ -3010,7 +3206,7 @@
      "size": 64
     },
     {
-     "bytes": 8450,
+     "bytes": 9669,
      "fmt": "avif",
      "path": "art/ux/fakduang-sci-s09-192.avif",
      "px": [
@@ -3020,7 +3216,7 @@
      "size": 192
     },
     {
-     "bytes": 10482,
+     "bytes": 11962,
      "fmt": "webp",
      "path": "art/ux/fakduang-sci-s09-192.webp",
      "px": [
@@ -3030,7 +3226,7 @@
      "size": 192
     },
     {
-     "bytes": 10295,
+     "bytes": 10657,
      "fmt": "png",
      "path": "art/ux/fakduang-sci-s09-192.png",
      "px": [
@@ -3040,7 +3236,7 @@
      "size": 192
     },
     {
-     "bytes": 25133,
+     "bytes": 29302,
      "fmt": "avif",
      "path": "art/ux/fakduang-sci-s09-512.avif",
      "px": [
@@ -3050,7 +3246,7 @@
      "size": 512
     },
     {
-     "bytes": 38456,
+     "bytes": 45608,
      "fmt": "webp",
      "path": "art/ux/fakduang-sci-s09-512.webp",
      "px": [
@@ -3062,12 +3258,12 @@
    ],
    "name": "fakduang-sci-s09",
    "src": {
-    "bytes": 1114076,
+    "bytes": 1286091,
     "px": [
      1254,
      1254
     ],
-    "sha256": "19fc800d808bf7eaf43f4dd22e4e4dc698e87820ddb41a2e5964a2976a7149a6"
+    "sha256": "9fe0622605748918c4dc7a8ff864f031c00ef582324322673d22ff411369a849"
    },
    "transparent": true,
    "use": "science page icon"
@@ -3270,11 +3466,11 @@
   },
   "S12": {
    "approved": true,
-   "bytes": 108272,
+   "bytes": 94447,
    "class": "S",
    "files": [
     {
-     "bytes": 2547,
+     "bytes": 2443,
      "fmt": "avif",
      "path": "art/ux/fakduang-sci-s12-64.avif",
      "px": [
@@ -3284,7 +3480,7 @@
      "size": 64
     },
     {
-     "bytes": 2958,
+     "bytes": 2806,
      "fmt": "webp",
      "path": "art/ux/fakduang-sci-s12-64.webp",
      "px": [
@@ -3294,7 +3490,7 @@
      "size": 64
     },
     {
-     "bytes": 2428,
+     "bytes": 2148,
      "fmt": "png",
      "path": "art/ux/fakduang-sci-s12-64.png",
      "px": [
@@ -3304,7 +3500,7 @@
      "size": 64
     },
     {
-     "bytes": 8819,
+     "bytes": 7968,
      "fmt": "avif",
      "path": "art/ux/fakduang-sci-s12-192.avif",
      "px": [
@@ -3314,7 +3510,7 @@
      "size": 192
     },
     {
-     "bytes": 12116,
+     "bytes": 10646,
      "fmt": "webp",
      "path": "art/ux/fakduang-sci-s12-192.webp",
      "px": [
@@ -3324,7 +3520,7 @@
      "size": 192
     },
     {
-     "bytes": 11618,
+     "bytes": 9587,
      "fmt": "png",
      "path": "art/ux/fakduang-sci-s12-192.png",
      "px": [
@@ -3334,7 +3530,7 @@
      "size": 192
     },
     {
-     "bytes": 25944,
+     "bytes": 22935,
      "fmt": "avif",
      "path": "art/ux/fakduang-sci-s12-512.avif",
      "px": [
@@ -3344,7 +3540,7 @@
      "size": 512
     },
     {
-     "bytes": 41842,
+     "bytes": 35914,
      "fmt": "webp",
      "path": "art/ux/fakduang-sci-s12-512.webp",
      "px": [
@@ -3356,12 +3552,12 @@
    ],
    "name": "fakduang-sci-s12",
    "src": {
-    "bytes": 1546794,
+    "bytes": 835236,
     "px": [
-     1254,
-     1254
+     1024,
+     1024
     ],
-    "sha256": "c62330122e6294e349606623806720b809e42a25aabd39789f86e01bf3ef1d80"
+    "sha256": "45f4ef5c684ee18101d5475dd06f0e06241719666a0bb276c462d507772681c8"
    },
    "transparent": true,
    "use": "science page icon"
@@ -3953,6 +4149,1332 @@
    },
    "transparent": true,
    "use": "science page icon"
+  },
+  "T00": {
+   "approved": true,
+   "bytes": 134717,
+   "class": "T",
+   "files": [
+    {
+     "bytes": 10046,
+     "fmt": "avif",
+     "path": "art/ux/fakduang-tarot-t00-240.avif",
+     "px": [
+      144,
+      240
+     ],
+     "size": 240
+    },
+    {
+     "bytes": 11792,
+     "fmt": "webp",
+     "path": "art/ux/fakduang-tarot-t00-240.webp",
+     "px": [
+      144,
+      240
+     ],
+     "size": 240
+    },
+    {
+     "bytes": 12202,
+     "fmt": "jpg",
+     "path": "art/ux/fakduang-tarot-t00-240.jpg",
+     "px": [
+      144,
+      240
+     ],
+     "size": 240
+    },
+    {
+     "bytes": 27253,
+     "fmt": "avif",
+     "path": "art/ux/fakduang-tarot-t00-480.avif",
+     "px": [
+      288,
+      480
+     ],
+     "size": 480
+    },
+    {
+     "bytes": 34222,
+     "fmt": "webp",
+     "path": "art/ux/fakduang-tarot-t00-480.webp",
+     "px": [
+      288,
+      480
+     ],
+     "size": 480
+    },
+    {
+     "bytes": 39202,
+     "fmt": "jpg",
+     "path": "art/ux/fakduang-tarot-t00-480.jpg",
+     "px": [
+      288,
+      480
+     ],
+     "size": 480
+    }
+   ],
+   "name": "fakduang-tarot-t00",
+   "src": {
+    "bytes": 1565324,
+    "px": [
+     750,
+     1250
+    ],
+    "sha256": "f0faa2e731ff560fe910df8c29eec1999190306e3d066ffa8b14d9d447d71427"
+   },
+   "transparent": false,
+   "use": "own tarot face (owner entry 123: approved)"
+  },
+  "T01": {
+   "approved": true,
+   "bytes": 143375,
+   "class": "T",
+   "files": [
+    {
+     "bytes": 10424,
+     "fmt": "avif",
+     "path": "art/ux/fakduang-tarot-t01-240.avif",
+     "px": [
+      144,
+      240
+     ],
+     "size": 240
+    },
+    {
+     "bytes": 12774,
+     "fmt": "webp",
+     "path": "art/ux/fakduang-tarot-t01-240.webp",
+     "px": [
+      144,
+      240
+     ],
+     "size": 240
+    },
+    {
+     "bytes": 13281,
+     "fmt": "jpg",
+     "path": "art/ux/fakduang-tarot-t01-240.jpg",
+     "px": [
+      144,
+      240
+     ],
+     "size": 240
+    },
+    {
+     "bytes": 28055,
+     "fmt": "avif",
+     "path": "art/ux/fakduang-tarot-t01-480.avif",
+     "px": [
+      288,
+      480
+     ],
+     "size": 480
+    },
+    {
+     "bytes": 36214,
+     "fmt": "webp",
+     "path": "art/ux/fakduang-tarot-t01-480.webp",
+     "px": [
+      288,
+      480
+     ],
+     "size": 480
+    },
+    {
+     "bytes": 42627,
+     "fmt": "jpg",
+     "path": "art/ux/fakduang-tarot-t01-480.jpg",
+     "px": [
+      288,
+      480
+     ],
+     "size": 480
+    }
+   ],
+   "name": "fakduang-tarot-t01",
+   "src": {
+    "bytes": 1783403,
+    "px": [
+     750,
+     1250
+    ],
+    "sha256": "e4560f42f0f9cd85f46934fda36ea7adba07a1e4e769bb7b98ee56df0137bb50"
+   },
+   "transparent": false,
+   "use": "own tarot face (owner entry 123: approved)"
+  },
+  "T02": {
+   "approved": true,
+   "bytes": 142952,
+   "class": "T",
+   "files": [
+    {
+     "bytes": 10399,
+     "fmt": "avif",
+     "path": "art/ux/fakduang-tarot-t02-240.avif",
+     "px": [
+      144,
+      240
+     ],
+     "size": 240
+    },
+    {
+     "bytes": 12628,
+     "fmt": "webp",
+     "path": "art/ux/fakduang-tarot-t02-240.webp",
+     "px": [
+      144,
+      240
+     ],
+     "size": 240
+    },
+    {
+     "bytes": 13269,
+     "fmt": "jpg",
+     "path": "art/ux/fakduang-tarot-t02-240.jpg",
+     "px": [
+      144,
+      240
+     ],
+     "size": 240
+    },
+    {
+     "bytes": 28102,
+     "fmt": "avif",
+     "path": "art/ux/fakduang-tarot-t02-480.avif",
+     "px": [
+      288,
+      480
+     ],
+     "size": 480
+    },
+    {
+     "bytes": 36118,
+     "fmt": "webp",
+     "path": "art/ux/fakduang-tarot-t02-480.webp",
+     "px": [
+      288,
+      480
+     ],
+     "size": 480
+    },
+    {
+     "bytes": 42436,
+     "fmt": "jpg",
+     "path": "art/ux/fakduang-tarot-t02-480.jpg",
+     "px": [
+      288,
+      480
+     ],
+     "size": 480
+    }
+   ],
+   "name": "fakduang-tarot-t02",
+   "src": {
+    "bytes": 2405897,
+    "px": [
+     971,
+     1619
+    ],
+    "sha256": "903f1699b86ed993c48ce95628b2068d74eedb83f69a148e6f58593a3c32026c"
+   },
+   "transparent": false,
+   "use": "own tarot face (owner entry 123: approved)"
+  },
+  "T04": {
+   "approved": true,
+   "bytes": 143549,
+   "class": "T",
+   "files": [
+    {
+     "bytes": 10241,
+     "fmt": "avif",
+     "path": "art/ux/fakduang-tarot-t04-240.avif",
+     "px": [
+      144,
+      240
+     ],
+     "size": 240
+    },
+    {
+     "bytes": 12236,
+     "fmt": "webp",
+     "path": "art/ux/fakduang-tarot-t04-240.webp",
+     "px": [
+      144,
+      240
+     ],
+     "size": 240
+    },
+    {
+     "bytes": 12570,
+     "fmt": "jpg",
+     "path": "art/ux/fakduang-tarot-t04-240.jpg",
+     "px": [
+      144,
+      240
+     ],
+     "size": 240
+    },
+    {
+     "bytes": 29641,
+     "fmt": "avif",
+     "path": "art/ux/fakduang-tarot-t04-480.avif",
+     "px": [
+      288,
+      480
+     ],
+     "size": 480
+    },
+    {
+     "bytes": 36936,
+     "fmt": "webp",
+     "path": "art/ux/fakduang-tarot-t04-480.webp",
+     "px": [
+      288,
+      480
+     ],
+     "size": 480
+    },
+    {
+     "bytes": 41925,
+     "fmt": "jpg",
+     "path": "art/ux/fakduang-tarot-t04-480.jpg",
+     "px": [
+      288,
+      480
+     ],
+     "size": 480
+    }
+   ],
+   "name": "fakduang-tarot-t04",
+   "src": {
+    "bytes": 1734402,
+    "px": [
+     750,
+     1250
+    ],
+    "sha256": "1b05da771e82dc2629fd5bcfa919290a42d23a654e699d9099e759004474a772"
+   },
+   "transparent": false,
+   "use": "own tarot face (owner entry 123: approved)"
+  },
+  "T05": {
+   "approved": true,
+   "bytes": 149361,
+   "class": "T",
+   "files": [
+    {
+     "bytes": 10790,
+     "fmt": "avif",
+     "path": "art/ux/fakduang-tarot-t05-240.avif",
+     "px": [
+      144,
+      240
+     ],
+     "size": 240
+    },
+    {
+     "bytes": 12680,
+     "fmt": "webp",
+     "path": "art/ux/fakduang-tarot-t05-240.webp",
+     "px": [
+      144,
+      240
+     ],
+     "size": 240
+    },
+    {
+     "bytes": 12733,
+     "fmt": "jpg",
+     "path": "art/ux/fakduang-tarot-t05-240.jpg",
+     "px": [
+      144,
+      240
+     ],
+     "size": 240
+    },
+    {
+     "bytes": 30937,
+     "fmt": "avif",
+     "path": "art/ux/fakduang-tarot-t05-480.avif",
+     "px": [
+      288,
+      480
+     ],
+     "size": 480
+    },
+    {
+     "bytes": 39070,
+     "fmt": "webp",
+     "path": "art/ux/fakduang-tarot-t05-480.webp",
+     "px": [
+      288,
+      480
+     ],
+     "size": 480
+    },
+    {
+     "bytes": 43151,
+     "fmt": "jpg",
+     "path": "art/ux/fakduang-tarot-t05-480.jpg",
+     "px": [
+      288,
+      480
+     ],
+     "size": 480
+    }
+   ],
+   "name": "fakduang-tarot-t05",
+   "src": {
+    "bytes": 2819655,
+    "px": [
+     971,
+     1619
+    ],
+    "sha256": "56a8170a079cc8872b28f03474c24deda1dc8651744f7dc21f8d0f9268b2659c"
+   },
+   "transparent": false,
+   "use": "own tarot face (owner entry 123: approved)"
+  },
+  "T06": {
+   "approved": true,
+   "bytes": 121251,
+   "class": "T",
+   "files": [
+    {
+     "bytes": 8324,
+     "fmt": "avif",
+     "path": "art/ux/fakduang-tarot-t06-240.avif",
+     "px": [
+      144,
+      240
+     ],
+     "size": 240
+    },
+    {
+     "bytes": 10000,
+     "fmt": "webp",
+     "path": "art/ux/fakduang-tarot-t06-240.webp",
+     "px": [
+      144,
+      240
+     ],
+     "size": 240
+    },
+    {
+     "bytes": 10616,
+     "fmt": "jpg",
+     "path": "art/ux/fakduang-tarot-t06-240.jpg",
+     "px": [
+      144,
+      240
+     ],
+     "size": 240
+    },
+    {
+     "bytes": 24761,
+     "fmt": "avif",
+     "path": "art/ux/fakduang-tarot-t06-480.avif",
+     "px": [
+      288,
+      480
+     ],
+     "size": 480
+    },
+    {
+     "bytes": 31514,
+     "fmt": "webp",
+     "path": "art/ux/fakduang-tarot-t06-480.webp",
+     "px": [
+      288,
+      480
+     ],
+     "size": 480
+    },
+    {
+     "bytes": 36036,
+     "fmt": "jpg",
+     "path": "art/ux/fakduang-tarot-t06-480.jpg",
+     "px": [
+      288,
+      480
+     ],
+     "size": 480
+    }
+   ],
+   "name": "fakduang-tarot-t06",
+   "src": {
+    "bytes": 1563978,
+    "px": [
+     750,
+     1250
+    ],
+    "sha256": "93f72198f067d425695b33b975e1a803534aa915cf8b1a960143dbc528209c98"
+   },
+   "transparent": false,
+   "use": "own tarot face (owner entry 123: approved)"
+  },
+  "T07": {
+   "approved": true,
+   "bytes": 141353,
+   "class": "T",
+   "files": [
+    {
+     "bytes": 10231,
+     "fmt": "avif",
+     "path": "art/ux/fakduang-tarot-t07-240.avif",
+     "px": [
+      144,
+      240
+     ],
+     "size": 240
+    },
+    {
+     "bytes": 12164,
+     "fmt": "webp",
+     "path": "art/ux/fakduang-tarot-t07-240.webp",
+     "px": [
+      144,
+      240
+     ],
+     "size": 240
+    },
+    {
+     "bytes": 12499,
+     "fmt": "jpg",
+     "path": "art/ux/fakduang-tarot-t07-240.jpg",
+     "px": [
+      144,
+      240
+     ],
+     "size": 240
+    },
+    {
+     "bytes": 28841,
+     "fmt": "avif",
+     "path": "art/ux/fakduang-tarot-t07-480.avif",
+     "px": [
+      288,
+      480
+     ],
+     "size": 480
+    },
+    {
+     "bytes": 36560,
+     "fmt": "webp",
+     "path": "art/ux/fakduang-tarot-t07-480.webp",
+     "px": [
+      288,
+      480
+     ],
+     "size": 480
+    },
+    {
+     "bytes": 41058,
+     "fmt": "jpg",
+     "path": "art/ux/fakduang-tarot-t07-480.jpg",
+     "px": [
+      288,
+      480
+     ],
+     "size": 480
+    }
+   ],
+   "name": "fakduang-tarot-t07",
+   "src": {
+    "bytes": 2753627,
+    "px": [
+     971,
+     1619
+    ],
+    "sha256": "bed1f22fe6ed792eda663ccf0f72fc0bf2cf9706cf025bf0d4dd611b234a2b92"
+   },
+   "transparent": false,
+   "use": "own tarot face (owner entry 123: approved)"
+  },
+  "T10": {
+   "approved": true,
+   "bytes": 156372,
+   "class": "T",
+   "files": [
+    {
+     "bytes": 11131,
+     "fmt": "avif",
+     "path": "art/ux/fakduang-tarot-t10-240.avif",
+     "px": [
+      144,
+      240
+     ],
+     "size": 240
+    },
+    {
+     "bytes": 13434,
+     "fmt": "webp",
+     "path": "art/ux/fakduang-tarot-t10-240.webp",
+     "px": [
+      144,
+      240
+     ],
+     "size": 240
+    },
+    {
+     "bytes": 13568,
+     "fmt": "jpg",
+     "path": "art/ux/fakduang-tarot-t10-240.jpg",
+     "px": [
+      144,
+      240
+     ],
+     "size": 240
+    },
+    {
+     "bytes": 32294,
+     "fmt": "avif",
+     "path": "art/ux/fakduang-tarot-t10-480.avif",
+     "px": [
+      288,
+      480
+     ],
+     "size": 480
+    },
+    {
+     "bytes": 40890,
+     "fmt": "webp",
+     "path": "art/ux/fakduang-tarot-t10-480.webp",
+     "px": [
+      288,
+      480
+     ],
+     "size": 480
+    },
+    {
+     "bytes": 45055,
+     "fmt": "jpg",
+     "path": "art/ux/fakduang-tarot-t10-480.jpg",
+     "px": [
+      288,
+      480
+     ],
+     "size": 480
+    }
+   ],
+   "name": "fakduang-tarot-t10",
+   "src": {
+    "bytes": 2594569,
+    "px": [
+     971,
+     1619
+    ],
+    "sha256": "80eb78e94d3134686daef73745a7e0534e493f03944f74c2c0b75b1f7ef1a5cc"
+   },
+   "transparent": false,
+   "use": "own tarot face (owner entry 123: approved)"
+  },
+  "T11": {
+   "approved": true,
+   "bytes": 118157,
+   "class": "T",
+   "files": [
+    {
+     "bytes": 8396,
+     "fmt": "avif",
+     "path": "art/ux/fakduang-tarot-t11-240.avif",
+     "px": [
+      144,
+      240
+     ],
+     "size": 240
+    },
+    {
+     "bytes": 10166,
+     "fmt": "webp",
+     "path": "art/ux/fakduang-tarot-t11-240.webp",
+     "px": [
+      144,
+      240
+     ],
+     "size": 240
+    },
+    {
+     "bytes": 11793,
+     "fmt": "jpg",
+     "path": "art/ux/fakduang-tarot-t11-240.jpg",
+     "px": [
+      144,
+      240
+     ],
+     "size": 240
+    },
+    {
+     "bytes": 21572,
+     "fmt": "avif",
+     "path": "art/ux/fakduang-tarot-t11-480.avif",
+     "px": [
+      288,
+      480
+     ],
+     "size": 480
+    },
+    {
+     "bytes": 29060,
+     "fmt": "webp",
+     "path": "art/ux/fakduang-tarot-t11-480.webp",
+     "px": [
+      288,
+      480
+     ],
+     "size": 480
+    },
+    {
+     "bytes": 37170,
+     "fmt": "jpg",
+     "path": "art/ux/fakduang-tarot-t11-480.jpg",
+     "px": [
+      288,
+      480
+     ],
+     "size": 480
+    }
+   ],
+   "name": "fakduang-tarot-t11",
+   "src": {
+    "bytes": 1478678,
+    "px": [
+     750,
+     1250
+    ],
+    "sha256": "d8258a2b419a2f94fc9da331f558008bd6aafb44795d51f05e4282302e874b76"
+   },
+   "transparent": false,
+   "use": "own tarot face (owner entry 123: approved)"
+  },
+  "T12": {
+   "approved": true,
+   "bytes": 127099,
+   "class": "T",
+   "files": [
+    {
+     "bytes": 9079,
+     "fmt": "avif",
+     "path": "art/ux/fakduang-tarot-t12-240.avif",
+     "px": [
+      144,
+      240
+     ],
+     "size": 240
+    },
+    {
+     "bytes": 11018,
+     "fmt": "webp",
+     "path": "art/ux/fakduang-tarot-t12-240.webp",
+     "px": [
+      144,
+      240
+     ],
+     "size": 240
+    },
+    {
+     "bytes": 12109,
+     "fmt": "jpg",
+     "path": "art/ux/fakduang-tarot-t12-240.jpg",
+     "px": [
+      144,
+      240
+     ],
+     "size": 240
+    },
+    {
+     "bytes": 25046,
+     "fmt": "avif",
+     "path": "art/ux/fakduang-tarot-t12-480.avif",
+     "px": [
+      288,
+      480
+     ],
+     "size": 480
+    },
+    {
+     "bytes": 31710,
+     "fmt": "webp",
+     "path": "art/ux/fakduang-tarot-t12-480.webp",
+     "px": [
+      288,
+      480
+     ],
+     "size": 480
+    },
+    {
+     "bytes": 38137,
+     "fmt": "jpg",
+     "path": "art/ux/fakduang-tarot-t12-480.jpg",
+     "px": [
+      288,
+      480
+     ],
+     "size": 480
+    }
+   ],
+   "name": "fakduang-tarot-t12",
+   "src": {
+    "bytes": 1563468,
+    "px": [
+     750,
+     1250
+    ],
+    "sha256": "69788cdf5ae40ea58cf28dfd8dda198d9d48e418ef8674e03a32eafe5202006d"
+   },
+   "transparent": false,
+   "use": "own tarot face (owner entry 123: approved)"
+  },
+  "T13": {
+   "approved": true,
+   "bytes": 126508,
+   "class": "T",
+   "files": [
+    {
+     "bytes": 9117,
+     "fmt": "avif",
+     "path": "art/ux/fakduang-tarot-t13-240.avif",
+     "px": [
+      144,
+      240
+     ],
+     "size": 240
+    },
+    {
+     "bytes": 11082,
+     "fmt": "webp",
+     "path": "art/ux/fakduang-tarot-t13-240.webp",
+     "px": [
+      144,
+      240
+     ],
+     "size": 240
+    },
+    {
+     "bytes": 11628,
+     "fmt": "jpg",
+     "path": "art/ux/fakduang-tarot-t13-240.jpg",
+     "px": [
+      144,
+      240
+     ],
+     "size": 240
+    },
+    {
+     "bytes": 25517,
+     "fmt": "avif",
+     "path": "art/ux/fakduang-tarot-t13-480.avif",
+     "px": [
+      288,
+      480
+     ],
+     "size": 480
+    },
+    {
+     "bytes": 31618,
+     "fmt": "webp",
+     "path": "art/ux/fakduang-tarot-t13-480.webp",
+     "px": [
+      288,
+      480
+     ],
+     "size": 480
+    },
+    {
+     "bytes": 37546,
+     "fmt": "jpg",
+     "path": "art/ux/fakduang-tarot-t13-480.jpg",
+     "px": [
+      288,
+      480
+     ],
+     "size": 480
+    }
+   ],
+   "name": "fakduang-tarot-t13",
+   "src": {
+    "bytes": 2210771,
+    "px": [
+     971,
+     1619
+    ],
+    "sha256": "8b3bf92c46b66b1694b84971bc3ce78d94abfab79d2343752af711a265455e2c"
+   },
+   "transparent": false,
+   "use": "own tarot face (owner entry 123: approved)"
+  },
+  "T14": {
+   "approved": true,
+   "bytes": 145470,
+   "class": "T",
+   "files": [
+    {
+     "bytes": 10734,
+     "fmt": "avif",
+     "path": "art/ux/fakduang-tarot-t14-240.avif",
+     "px": [
+      144,
+      240
+     ],
+     "size": 240
+    },
+    {
+     "bytes": 12580,
+     "fmt": "webp",
+     "path": "art/ux/fakduang-tarot-t14-240.webp",
+     "px": [
+      144,
+      240
+     ],
+     "size": 240
+    },
+    {
+     "bytes": 12676,
+     "fmt": "jpg",
+     "path": "art/ux/fakduang-tarot-t14-240.jpg",
+     "px": [
+      144,
+      240
+     ],
+     "size": 240
+    },
+    {
+     "bytes": 30092,
+     "fmt": "avif",
+     "path": "art/ux/fakduang-tarot-t14-480.avif",
+     "px": [
+      288,
+      480
+     ],
+     "size": 480
+    },
+    {
+     "bytes": 38212,
+     "fmt": "webp",
+     "path": "art/ux/fakduang-tarot-t14-480.webp",
+     "px": [
+      288,
+      480
+     ],
+     "size": 480
+    },
+    {
+     "bytes": 41176,
+     "fmt": "jpg",
+     "path": "art/ux/fakduang-tarot-t14-480.jpg",
+     "px": [
+      288,
+      480
+     ],
+     "size": 480
+    }
+   ],
+   "name": "fakduang-tarot-t14",
+   "src": {
+    "bytes": 2422710,
+    "px": [
+     971,
+     1619
+    ],
+    "sha256": "7e64574bbdf4821a5c5ca3e9124dbd062465a14fbff17880cbafbbbdebc484b2"
+   },
+   "transparent": false,
+   "use": "own tarot face (owner entry 123: approved)"
+  },
+  "T15": {
+   "approved": true,
+   "bytes": 145583,
+   "class": "T",
+   "files": [
+    {
+     "bytes": 10821,
+     "fmt": "avif",
+     "path": "art/ux/fakduang-tarot-t15-240.avif",
+     "px": [
+      144,
+      240
+     ],
+     "size": 240
+    },
+    {
+     "bytes": 12946,
+     "fmt": "webp",
+     "path": "art/ux/fakduang-tarot-t15-240.webp",
+     "px": [
+      144,
+      240
+     ],
+     "size": 240
+    },
+    {
+     "bytes": 13377,
+     "fmt": "jpg",
+     "path": "art/ux/fakduang-tarot-t15-240.jpg",
+     "px": [
+      144,
+      240
+     ],
+     "size": 240
+    },
+    {
+     "bytes": 28963,
+     "fmt": "avif",
+     "path": "art/ux/fakduang-tarot-t15-480.avif",
+     "px": [
+      288,
+      480
+     ],
+     "size": 480
+    },
+    {
+     "bytes": 36910,
+     "fmt": "webp",
+     "path": "art/ux/fakduang-tarot-t15-480.webp",
+     "px": [
+      288,
+      480
+     ],
+     "size": 480
+    },
+    {
+     "bytes": 42566,
+     "fmt": "jpg",
+     "path": "art/ux/fakduang-tarot-t15-480.jpg",
+     "px": [
+      288,
+      480
+     ],
+     "size": 480
+    }
+   ],
+   "name": "fakduang-tarot-t15",
+   "src": {
+    "bytes": 1535364,
+    "px": [
+     750,
+     1250
+    ],
+    "sha256": "75123bcf52ae2d26b9c65bf55d812679926b0764377ac4a24b058b5ee93e9217"
+   },
+   "transparent": false,
+   "use": "own tarot face (owner entry 123: approved)"
+  },
+  "T16": {
+   "approved": true,
+   "bytes": 148829,
+   "class": "T",
+   "files": [
+    {
+     "bytes": 10763,
+     "fmt": "avif",
+     "path": "art/ux/fakduang-tarot-t16-240.avif",
+     "px": [
+      144,
+      240
+     ],
+     "size": 240
+    },
+    {
+     "bytes": 13034,
+     "fmt": "webp",
+     "path": "art/ux/fakduang-tarot-t16-240.webp",
+     "px": [
+      144,
+      240
+     ],
+     "size": 240
+    },
+    {
+     "bytes": 13461,
+     "fmt": "jpg",
+     "path": "art/ux/fakduang-tarot-t16-240.jpg",
+     "px": [
+      144,
+      240
+     ],
+     "size": 240
+    },
+    {
+     "bytes": 29811,
+     "fmt": "avif",
+     "path": "art/ux/fakduang-tarot-t16-480.avif",
+     "px": [
+      288,
+      480
+     ],
+     "size": 480
+    },
+    {
+     "bytes": 37788,
+     "fmt": "webp",
+     "path": "art/ux/fakduang-tarot-t16-480.webp",
+     "px": [
+      288,
+      480
+     ],
+     "size": 480
+    },
+    {
+     "bytes": 43972,
+     "fmt": "jpg",
+     "path": "art/ux/fakduang-tarot-t16-480.jpg",
+     "px": [
+      288,
+      480
+     ],
+     "size": 480
+    }
+   ],
+   "name": "fakduang-tarot-t16",
+   "src": {
+    "bytes": 2446052,
+    "px": [
+     971,
+     1619
+    ],
+    "sha256": "ff7eb9a9ec4079451acfee1dbdf58f4ce0ea0bcaae14f3af654874c37c74ce1c"
+   },
+   "transparent": false,
+   "use": "own tarot face (owner entry 123: approved)"
+  },
+  "T17": {
+   "approved": true,
+   "bytes": 134665,
+   "class": "T",
+   "files": [
+    {
+     "bytes": 9819,
+     "fmt": "avif",
+     "path": "art/ux/fakduang-tarot-t17-240.avif",
+     "px": [
+      144,
+      240
+     ],
+     "size": 240
+    },
+    {
+     "bytes": 11956,
+     "fmt": "webp",
+     "path": "art/ux/fakduang-tarot-t17-240.webp",
+     "px": [
+      144,
+      240
+     ],
+     "size": 240
+    },
+    {
+     "bytes": 12545,
+     "fmt": "jpg",
+     "path": "art/ux/fakduang-tarot-t17-240.jpg",
+     "px": [
+      144,
+      240
+     ],
+     "size": 240
+    },
+    {
+     "bytes": 26415,
+     "fmt": "avif",
+     "path": "art/ux/fakduang-tarot-t17-480.avif",
+     "px": [
+      288,
+      480
+     ],
+     "size": 480
+    },
+    {
+     "bytes": 33908,
+     "fmt": "webp",
+     "path": "art/ux/fakduang-tarot-t17-480.webp",
+     "px": [
+      288,
+      480
+     ],
+     "size": 480
+    },
+    {
+     "bytes": 40022,
+     "fmt": "jpg",
+     "path": "art/ux/fakduang-tarot-t17-480.jpg",
+     "px": [
+      288,
+      480
+     ],
+     "size": 480
+    }
+   ],
+   "name": "fakduang-tarot-t17",
+   "src": {
+    "bytes": 1565213,
+    "px": [
+     750,
+     1250
+    ],
+    "sha256": "95b2024589dee912191d6258d645d2e5b8c613f34854807561b4f3e1c95d583c"
+   },
+   "transparent": false,
+   "use": "own tarot face (owner entry 123: approved)"
+  },
+  "T18": {
+   "approved": true,
+   "bytes": 132441,
+   "class": "T",
+   "files": [
+    {
+     "bytes": 9635,
+     "fmt": "avif",
+     "path": "art/ux/fakduang-tarot-t18-240.avif",
+     "px": [
+      144,
+      240
+     ],
+     "size": 240
+    },
+    {
+     "bytes": 11908,
+     "fmt": "webp",
+     "path": "art/ux/fakduang-tarot-t18-240.webp",
+     "px": [
+      144,
+      240
+     ],
+     "size": 240
+    },
+    {
+     "bytes": 12816,
+     "fmt": "jpg",
+     "path": "art/ux/fakduang-tarot-t18-240.jpg",
+     "px": [
+      144,
+      240
+     ],
+     "size": 240
+    },
+    {
+     "bytes": 25469,
+     "fmt": "avif",
+     "path": "art/ux/fakduang-tarot-t18-480.avif",
+     "px": [
+      288,
+      480
+     ],
+     "size": 480
+    },
+    {
+     "bytes": 33114,
+     "fmt": "webp",
+     "path": "art/ux/fakduang-tarot-t18-480.webp",
+     "px": [
+      288,
+      480
+     ],
+     "size": 480
+    },
+    {
+     "bytes": 39499,
+     "fmt": "jpg",
+     "path": "art/ux/fakduang-tarot-t18-480.jpg",
+     "px": [
+      288,
+      480
+     ],
+     "size": 480
+    }
+   ],
+   "name": "fakduang-tarot-t18",
+   "src": {
+    "bytes": 2381251,
+    "px": [
+     972,
+     1619
+    ],
+    "sha256": "dcd90206ea8c4d91383a6376ecf0138cf2321b3878cf334757e6c2290c0e0064"
+   },
+   "transparent": false,
+   "use": "own tarot face (owner entry 123: approved)"
+  },
+  "T19": {
+   "approved": true,
+   "bytes": 137884,
+   "class": "T",
+   "files": [
+    {
+     "bytes": 10137,
+     "fmt": "avif",
+     "path": "art/ux/fakduang-tarot-t19-240.avif",
+     "px": [
+      144,
+      240
+     ],
+     "size": 240
+    },
+    {
+     "bytes": 12424,
+     "fmt": "webp",
+     "path": "art/ux/fakduang-tarot-t19-240.webp",
+     "px": [
+      144,
+      240
+     ],
+     "size": 240
+    },
+    {
+     "bytes": 12792,
+     "fmt": "jpg",
+     "path": "art/ux/fakduang-tarot-t19-240.jpg",
+     "px": [
+      144,
+      240
+     ],
+     "size": 240
+    },
+    {
+     "bytes": 27206,
+     "fmt": "avif",
+     "path": "art/ux/fakduang-tarot-t19-480.avif",
+     "px": [
+      288,
+      480
+     ],
+     "size": 480
+    },
+    {
+     "bytes": 34992,
+     "fmt": "webp",
+     "path": "art/ux/fakduang-tarot-t19-480.webp",
+     "px": [
+      288,
+      480
+     ],
+     "size": 480
+    },
+    {
+     "bytes": 40333,
+     "fmt": "jpg",
+     "path": "art/ux/fakduang-tarot-t19-480.jpg",
+     "px": [
+      288,
+      480
+     ],
+     "size": 480
+    }
+   ],
+   "name": "fakduang-tarot-t19",
+   "src": {
+    "bytes": 1579667,
+    "px": [
+     750,
+     1250
+    ],
+    "sha256": "4aa7d3defdd33be6d0efd1045682367f20eb5e32e5f4ffaef8a0218d0dee5e3b"
+   },
+   "transparent": false,
+   "use": "own tarot face (owner entry 123: approved)"
   },
   "Z01": {
    "approved": true,
@@ -4895,5 +6417,5 @@
  "empty": [],
  "format": 1,
  "missing": [],
- "total_bytes": 4649955
+ "total_bytes": 7099893
 }
