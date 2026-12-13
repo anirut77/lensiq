@@ -62,7 +62,7 @@ const CTRL = /[\u0000-\u0008\u000B-\u001F\u007F-\u009F‪-‮⁦-⁩]/g;
 // zero-width and joiner characters, soft hyphen, CGJ, Mongolian vowel separator, word joiner / invisible operators, BOM, and
 // every bidi mark, embedding, override and isolate (LRM / RLM / ALM, U+202A-U+202E, U+2066-U+2069)
 const SPACE_CTRL = /[\t\n\v\f\r\u0085\u2028\u2029]/g;
-const HIDDEN = /[\u0000-\u001F\u007F-\u009F\u00AD\u034F\u061C\u180E\u200B-\u200F\u202A-\u202E\u2060-\u2069\uFEFF]/g;
+const HIDDEN = /[\u0000-\u001F\u007F-\u009F\u00AD\u061C\u180E\u200B-\u200F\u202A-\u202E\u2060-\u2069\uFEFF]|\u034F/g; // CGJ outside the class (a combining mark)
 /** decimal digits of other scripts folded to 0-9 before matching (Thai, Arabic-Indic, extended Arabic-Indic; NFKC already
  *  folds full-width digits) */
 const DIGITS = /[๐-๙٠-٩۰-۹]/g;
