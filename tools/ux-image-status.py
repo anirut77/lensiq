@@ -57,7 +57,8 @@ MANUAL = {
     "V06": "มีพี่ฮู้ตัวใหญ่กลางภาพ (สั่งไว้ว่าเว้นกลางว่าง) — ใช้เป็นพื้นหลังห้องแชตไม่ได้",
 }
 GROUP = {"P": "หมอฮู้ท่าต่างๆ", "D": "ภาพอธิบายใบหน้า/มือ", "B": "ฉาก/พื้นหลัง", "V": "ฝากใจ (พี่ฮู้)", "S": "ไอคอนประจำศาสตร์",
-         "Z": "นักษัตร 12 ตัว", "R": "ราศีตะวันตก 12 ราศี", "T": "ไพ่ทาโรต์ชุดของเรา", "K": "ตู้/เริ่มต้นใช้งาน"}
+         "Z": "นักษัตร 12 ตัว", "R": "ราศีตะวันตก 12 ราศี", "T": "ไพ่ทาโรต์ชุดของเรา", "K": "ตู้/เริ่มต้นใช้งาน",
+         "G": "ภาพหน้าหมวดธุรกิจ (B2B)"}
 PLACE = {
     "P01": "หน้าแรก: หมอฮู้ต้อนรับบนกล่อง \"วันนี้อยากรู้เรื่องไหน?\" (แทนรูปหมอฮู้เดิม)",
     "P02": "หน้าแรก: ไอคอนหัวข้อ ภาพรวมชีวิต", "P03": "หน้าแรก: ไอคอนหัวข้อ การงาน", "P04": "หน้าแรก: ไอคอนหัวข้อ การเงิน",
@@ -84,11 +85,11 @@ def plan_place(code):
 
 def jobs_full(path):
     out = {}
-    if os.path.isfile(path):
-        with open(path, encoding="utf-8") as f:
+    for jf in UXI.job_files(path):
+        with open(jf, encoding="utf-8") as f:
             for line in f:
                 p = line.rstrip("\n").split("\t")
-                if len(p) >= 3 and re.fullmatch(r"[A-Z]\d{2}", p[0]):
+                if len(p) >= 3 and re.fullmatch(UXI.CODE_RE, p[0]) and p[0] not in out:
                     m = re.fullmatch(r"(\d+)x(\d+)", p[1].strip())
                     out[p[0]] = {"wh": (int(m.group(1)), int(m.group(2))) if m else None, "transparent": p[2].strip().lower() == "yes"}
     return out
@@ -109,6 +110,8 @@ def check(code, path, job):
         return "fail", ["อ่านไฟล์ไม่ได้"], {}
     w, h = src.size
     info = {"px": [w, h], "bytes": os.path.getsize(path)}
+    if code[0] not in UXI.CLASSES:
+        return "warn", ["ยังไม่มีขั้นตอนบีบอัด/จุดวางสำหรับกลุ่ม %s ในรอบนี้ (ไฟล์ได้รับแล้ว)" % code[0]], info
     steps = UXI.CLASSES[code[0]][1]
     want = job.get("wh")
     if want:
@@ -278,6 +281,8 @@ def main():
     else:
         with open(a.out, "w", encoding="utf-8") as f:
             f.write(text)
+        tf = ";".join("%s=%s" % (c, " / ".join(res[c][1])) for c in sorted(failing) if c[0] == "T")
+        subprocess.run([sys.executable, os.path.join(REPO, "tools", "tarot-missing.py"), "--src", a.src, "--fail", tf], check=False)
         print("ux-image-status: %d codes · present %d · wired %d · deck %d · fail %d · missing %d -> %s" % (
             len(J), len(J) - sum(1 for r in res.values() if r[0] == "missing"), len(wired), len(deck), len(failing),
             sum(1 for r in res.values() if r[0] == "missing"), a.out))
@@ -303,8 +308,9 @@ def report(J, res, wired, man, deck=()):
     L.append("- บีบอัดและผูกเข้าระบบแล้ว (AVIF/WebP + PNG/JPEG สำรอง): %d (ในนี้ %d รหัสยังไม่มีจุดวางบนหน้า: %s)" % (
         len(wired), sum(1 for c in wired if c[0] == "R"), " ".join(c for c in wired if c[0] == "R") or "-"))
     tfail = [c for c in fail if c[0] == "T"]
-    L.append("- ไพ่ทาโรต์ชุดหมอฮู้ (T00–T21) ติดตั้งแล้ว: %d ใบ · ไม่ผ่าน ใช้ภาพไพ่เดิมไปก่อน: %d ใบ (%s) · ไพ่ชุดเล็ก 56 ใบยังไม่มีภาพของเรา ใช้ภาพเดิม (รายชื่อ: %s)" % (
-        len(deck), len(tfail), " ".join(tfail) or "-", MINOR_NOTE))
+    dmaj = [c for c in deck if re.fullmatch(r"T\d\d", c)]
+    L.append("- ไพ่ทาโรต์ชุดหมอฮู้ติดตั้งแล้ว: %d จาก 78 ใบ (ชุดใหญ่ %d/22 · ชุดเล็ก %d/56) · ไม่ผ่าน ใช้ภาพไพ่เดิมไปก่อน: %d ใบ (%s) · ใบที่ยังไม่มีภาพของเราใช้ภาพเดิม (รายชื่อ: %s)" % (
+        len(deck), len(dmaj), len(deck) - len(dmaj), len(tfail), " ".join(tfail) or "-", MINOR_NOTE))
     L.append("- ไม่ผ่าน (ต้องทำใหม่): %d · ผ่านแต่มีข้อสังเกต: %d" % (len(fail), len(warn)))
     L.append("- ผ่านแล้ว รอจุดวางบนหน้า (ยังไม่ติดตั้ง): %d" % len(ready))
     L.append("")
@@ -348,7 +354,7 @@ def report(J, res, wired, man, deck=()):
         L.append("- %s → %s · %s" % (c, e["name"], ", ".join(sorted({"%d" % f["size"] for f in e["files"]}, key=int)) + " px"))
     if tfail:
         L.append("- ยังใช้ภาพไพ่เดิม (ภาพของเราไม่ผ่าน ดูหัวข้อ \"ไม่ผ่าน\"): " + " ".join(tfail))
-    L.append("- ไพ่ชุดเล็ก (minor arcana) 56 ใบ: ยังไม่มีภาพของเรา ใช้ภาพไพ่เดิม — รายชื่อใน " + MINOR_NOTE)
+    L.append("- ใบที่ยังไม่มีภาพของเรา (ชุดเล็ก TW/TC/TS/TP ที่ยังไม่มาถึง) ใช้ภาพไพ่เดิม — รายชื่อใน " + MINOR_NOTE + " (สร้างด้วย tools/tarot-missing.py)")
     L.append("- ขนาดไฟล์ไพ่รวม (ทุกขนาด ทุกรูปแบบ): %d ไบต์" % dtotal)
     L.append("")
     L.append("## ผ่านแล้ว รอจุดวางบนหน้า")
@@ -358,7 +364,8 @@ def report(J, res, wired, man, deck=()):
               "V": "อยู่ในโมดูลฝากใจ (สวิตช์ของตัวเอง, ไฟล์ของ S8) — ต้องให้ผู้ประสานงานอนุมัติจุดเกี่ยว",
               "K": "หน้าจอตู้/ใบพิมพ์ — รอออกแบบหน้าตู้", "B02": "พื้นหลังใบพิมพ์/ตู้ — รอออกแบบใบพิมพ์",
               "B03": "พื้นการ์ดแชร์ — การ์ดแชร์ต้องคงเดิมจนเจ้าของตกลง",
-              "T": "ยังไม่ได้บีบอัด — รัน --encode --wire"}
+              "T": "ยังไม่ได้บีบอัด — รัน --encode --wire",
+              "G": "ภาพหน้าหมวด B2B (cat-*.html) — โมดูล UX ยังไม่มีจุดวางบนหน้า cat-* (หน้า B2B ไม่อยู่หลังสวิตช์ฝากดวง); รอรอบถัดไป"}
     for c in ready:
         L.append("- %s: %s" % (c, parked.get(c, parked.get(c[0], "ยังไม่ได้บีบอัด — รัน --encode --wire"))))
     L.append("")

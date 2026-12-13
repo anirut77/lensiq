@@ -56,6 +56,17 @@ REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 REVIEW = os.path.join(HOME, "Desktop", "LENSIQ-review")
 SRC = os.path.join(REVIEW, "ux", "images-in")
 JOBS = os.path.join(REVIEW, "ux", "image-jobs.tsv")
+# later job lists in the same folder (owner entry 124: own minor arcana TW / TC / TS / TP 01-14 + B2B heroes G05-G11)
+JOBS_MORE = ["image-jobs-3.tsv"]
+CODE_RE = r"(?:T[WCSP]|[A-Z])\d{2}"
+
+
+def job_files(path):
+    """the job list plus the later lists next to it (only when it is the default image-jobs.tsv)"""
+    out = [path]
+    if os.path.basename(path) == "image-jobs.tsv":
+        out += [os.path.join(os.path.dirname(path), n) for n in JOBS_MORE]
+    return [f for f in out if os.path.isfile(f)]
 BRAND_SRC = os.path.join(REVIEW, "brand")
 PNG_MAX = 192  # a PNG fallback is never larger than this (px, longest side)
 
@@ -79,12 +90,12 @@ FALLBACK_CODES = (["P%02d" % i for i in range(1, 15)] + ["D%02d" % i for i in ra
 def jobs(path):
     """code -> transparent (bool) from ux/image-jobs.tsv (code, WxH, yes/no, prompt); fallback list if absent"""
     out = {}
-    if os.path.isfile(path):
-        with open(path, encoding="utf-8") as f:
+    for jf in job_files(path):
+        with open(jf, encoding="utf-8") as f:
             for line in f:
                 p = line.rstrip("\n").split("\t")
-                if len(p) >= 3 and re.fullmatch(r"[A-Z]\d{2}", p[0]):
-                    out[p[0]] = p[2].strip().lower() == "yes"
+                if len(p) >= 3 and re.fullmatch(CODE_RE, p[0]):
+                    out.setdefault(p[0], p[2].strip().lower() == "yes")
     if not out:
         out = {c: c[0] not in "BKT" and c != "V06" for c in FALLBACK_CODES}
     return out

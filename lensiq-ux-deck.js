@@ -1,26 +1,29 @@
-/* lensiq-ux-deck.js — UX round slot S10c (owner entry 123, 2026-12-13 16:30 "tarot art swap APPROVED"): our own Master Hoo
- * tarot deck (ux/images-in/T00-T21) and card back (B04) instead of today's card art, behind the ONE UX switch of owner
- * entry 113 (window.LQUX.on(), lensiq-config.js / lensiq-ux.js). Only the pictures change: card names, meanings, order, seeds and
- * every reading stay byte-identical (this file never reads or writes window.TAROT_KB, tarot.js state, a reading or a seed).
+/* lensiq-ux-deck.js — UX round slot S10c (owner entries 123 + 124, 2026-12-13): our own Master Hoo tarot deck (images
+ * T00-T21 = major arcana, TW / TC / TS / TP 01-14 = wands / cups / swords / pentacles, 01 Ace ... 10, 11 Page, 12 Knight,
+ * 13 Queen, 14 King) and card back (B04) instead of today's card art, behind the ONE UX switch of owner entry 113
+ * (window.LQUX.on(), lensiq-config.js / lensiq-ux.js). Only the pictures change: card names, meanings, order, seeds and every
+ * reading stay byte-identical (this file never reads or writes window.TAROT_KB, tarot.js state, a reading or a seed).
  *
  * Loaded only when the switch is on: no page names this file; lensiq-ux.js (S1) appends it from its MODULES list after
- * slot S10's art module, whose LQArt.DECK / face() / faceSet() name the files (AVIF / WebP + JPEG fallback,
- * steps 240 / 480 px, tools/ux-image-status.py). Switch OFF = never fetched; no request, no DOM. If it runs anyway while
- * LQUX.on() is false it only defines window.LQDeck (pure functions) and touches nothing.
+ * slot S10's art module, whose LQArt.DECK / face() / faceSet() name the files (AVIF / WebP + JPEG fallback, steps 240 / 480 px,
+ * tools/ux-image-status.py). Switch OFF = never fetched; no request, no DOM. If it runs anyway while LQUX.on() is false it
+ * only defines window.LQDeck (pure functions) and touches nothing.
  *
- * Where (fortune pages, <html class="lq-ft">; the hub fortune.html only with S10's preview flag ?art=1, LQArt.allowed()):
- *   tarot.html — card faces in the spread, the reading list, the full-meaning window and the daily card (#trDailyImg); card
- *     backs (.tc-back, the fan .fcard, the deck .tr-deck i) = B04
- *   fortune.html?art=1 — S4's daily card (.lqt-img; its back .lqt-back is already B04 by slot S10's art module)
+ * A card whose own art exists uses it; every other card keeps today's vendor file (the vendor deck is NOT removed: the owner
+ * retires it once all 78 own cards exist). Where (fortune pages, <html class="lq-ft">; the hub fortune.html only with S10's
+ * preview flag ?art=1, LQArt.allowed()):
+ *   tarot.html cards (tarot.js buttons .tcard: spread, reading list, daily card) — CSS only: a stylesheet rule per own card
+ *     paints our face over the page's <img> (CSS content image) once the card is turned over (.flip), and the card's numeral on
+ *     the blank banner (::after). The markup inside #trResult stays byte-identical (locked ux-s3-result X2 compares it ON / OFF);
+ *     a face-down card matches no rule, so its face of ours is never asked for (lazy). Backs (.tc-back, fan, deck) = B04
+ *   the full-meaning window (.md) and S4's hub daily card (.lqt-card) — the page's own <img> (alt kept) moves into a <picture>
  *   share card — fortune-share-card.js (bytes unchanged, 1080 x 1350) draws a page's art in its art box; this file lends the
- *     open cards through window.LQShareArt("#trResult" / "#trDailyText"), the page-art hook of fortune-share.js. It does not
- *     touch canvas toBlob or LQShare.model: S7's one-shot wrapper in its brand module stays the only one
- *   print — the print copy (fortune-share.js) clones the result with our <picture>s; nothing here hides them in print
- * Lazy: the page's own <img> is reused (its alt text stays); a face of ours is asked for only when its card is shown (turned
- * over, or outside a card button): a face-down card holds no src at all (no request) until tarot.js turns it over. A card
- * without art of ours (all 56 minor arcana; a major whose file failed the checks) keeps today's file untouched. The blank
- * banner of our faces carries the card's own roman numeral (the same as tarot-kb.js); names stay where the page writes them.
- * Tests: tests/unit/ux-s10c-deck-1213.test.js. Missing art list (Thai): ~/Desktop/LENSIQ-review/ux/TAROT-MINOR-MISSING-TH.md. */
+ *     open cards through window.LQShareArt("#trResult" / "#trDailyText"), the page-art hook of fortune-share.js, with the same
+ *     files the page already shows (no extra request). It does not touch canvas toBlob or LQShare.model: S7's one-shot wrapper
+ *     in its brand module stays the only one
+ *   print — page print uses the same CSS (no print rule hides it)
+ * Tests: tests/unit/ux-s10c-deck-1213.test.js. Missing art list (Thai, tools/tarot-missing.py):
+ * ~/Desktop/LENSIQ-review/ux/TAROT-MINOR-MISSING-TH.md. */
 (function (root) {
   "use strict";
   var W = /** @type {any} */ (root);
@@ -29,6 +32,9 @@
     "XIX", "XX", "XXI"];
   /** a major arcana file of today's deck: vendor/tarot/mNN.jpg (tarot-kb.js) */
   var MAJOR = /(?:^|\/)vendor\/tarot\/m(\d\d)\.jpg(?:[?#]|$)/;
+  /** a minor arcana file: vendor/tarot/<suit>NN.jpg, NN 01 Ace ... 14 King (tarot-kb.js) -> TW / TC / TS / TP NN */
+  var MINOR = /(?:^|\/)vendor\/tarot\/(wands|cups|swords|pentacles)(\d\d)\.jpg(?:[?#]|$)/;
+  var SUIT = { wands: "W", cups: "C", swords: "S", pentacles: "P" }, FILE = { W: "wands", C: "cups", S: "swords", P: "pentacles" };
 
   var art = function () { return W.LQArt && W.LQArt.DECK ? W.LQArt : null; };
   /** "T05" for vendor/tarot/m05.jpg (00-21), else "" @param {any} s */
@@ -36,17 +42,34 @@
     var m = MAJOR.exec(String(s || "")), n = m ? Number(m[1]) : -1;
     return n >= 0 && n < 22 ? "T" + m[1] : "";
   };
+  /** the own-art code of any card file: T05 (major) or TW01 / TC14 / TS07 / TP10 (minor), else "" @param {any} s */
+  var cardOf = function (s) {
+    var c = codeOf(s);
+    if (c) return c;
+    var m = MINOR.exec(String(s || "")), n = m ? Number(m[2]) : 0;
+    return n >= 1 && n <= 14 ? "T" + SUIT[/** @type {string} */ (m[1])] + m[2] : "";
+  };
+  /** today's vendor file name of a code: T05 -> m05.jpg, TW01 -> wands01.jpg @param {string} c */
+  var fileOf = function (c) {
+    var m = /^T(?:(\d\d)|([WCSP])(\d\d))$/.exec(String(c || ""));
+    return !m ? "" : m[1] ? "m" + m[1] + ".jpg" : FILE[/** @type {string} */ (m[2])] + m[3] + ".jpg";
+  };
   /** is there a face of ours for this code? @param {any} c */
   var has = function (c) { var a = art(); return !!(a && Object.prototype.hasOwnProperty.call(a.DECK, String(c))); };
   /** "keep" = today's art (no face of ours) · "wait" = ours, card face down (no request) · "show" = ours, swap now
    * @param {any} s the img src @param {boolean} inCard inside a card button (.tcard / .lqt-card) @param {boolean} flipped turned over */
   var decide = function (s, inCard, flipped) {
-    var c = codeOf(s);
+    var c = cardOf(s);
     if (!c || !has(c)) return "keep";
     return inCard && !flipped ? "wait" : "show";
   };
   /** @param {any} c */
-  var numeral = function (c) { var m = /^T(\d\d)$/.exec(String(c || "")), n = m ? Number(m[1]) : -1; return n >= 0 && n < 22 ? ROMAN[n] : ""; };
+  var numeral = function (c) {
+    var m = /^T(\d\d)$/.exec(String(c || "")), n = m ? Number(m[1]) : -1;
+    if (n >= 0 && n < 22) return ROMAN[n];
+    var k = /^T[WCSP](\d\d)$/.exec(String(c || "")), p = k ? Number(k[1]) : 0;
+    return p >= 2 && p <= 10 ? ROMAN[p] : ""; // pips 2-10 carry their numeral; Ace and court cards none (no words on the card)
+  };
   /** sources of a face for a card cssW px wide @param {any} c @param {any} cssW */
   var sources = function (c, cssW) {
     var a = art();
@@ -83,7 +106,7 @@
     "html.lqd-on .lqd-rev{transform:rotate(180deg)}html.lqd-on .tcard.rev .lqd-face img,html.lqd-on .lqd-rev img{transform:none}" +
     "@media print{.lqd-face,.lqd-pic,.lqd-pic img{-webkit-print-color-adjust:exact;print-color-adjust:exact}}";
 
-  var LQDeck = { ROMAN: ROMAN, CSS: CSS, codeOf: codeOf, has: has, decide: decide, numeral: numeral, sources: sources, layout: layout,
+  var LQDeck = { ROMAN: ROMAN, CSS: CSS, codeOf: codeOf, cardOf: cardOf, fileOf: fileOf, has: has, decide: decide, numeral: numeral, sources: sources, layout: layout,
     back: back, on: on };
   W.LQDeck = LQDeck;
   if (!D || !on() || !art()) return;
@@ -95,22 +118,40 @@
   if (!art().allowed(loc.pathname, loc.search, stored)) return;
 
   /* ---------- the page (switch on, art allowed) ---------- */
-  var CARD = ".tcard,.lqt-card";
+  var A = /** @type {any} */ (art());
+  /** CSS content image of a face at a step (240 small cards, 480 the big daily card) @param {string} c @param {number} px */
+  var content = function (c, px) {
+    var u = function (/** @type {string} */ f) { return 'url("' + A.face(c, px, f) + '")'; };
+    return "content:" + u("jpg") + ";content:image-set(" + u("avif") + ' type("image/avif"),' + u("webp") + ' type("image/webp"),' + u("jpg") + ' type("image/jpeg"))';
+  };
+  var faceCss = function () {
+    var t = "html.lqd-on .tcard .tc-face{container-type:inline-size}" +
+      "html.lqd-on .tcard .tc-face::after{position:absolute;left:20%;right:20%;bottom:9.4%;height:6.4%;display:flex;align-items:center;" +
+      "justify-content:center;font:700 10px/1 Georgia,'Times New Roman',serif;font-size:7.5cqw;letter-spacing:.04em;color:#4b2a7a;pointer-events:none}" +
+      "html.lqd-on .tcard.rev .tc-face::after{bottom:auto;top:9.4%;transform:rotate(180deg)}";
+    Object.keys(A.DECK).sort().forEach(function (c) {
+      var f = '[src$="tarot/' + fileOf(c) + '"]', n = numeral(c);
+      t += "html.lqd-on .tcard.flip .tc-face img" + f + "{" + content(c, 60) + "}";
+      t += "html.lqd-on #trDailyCard.flip .tc-face img" + f + "{" + content(c, 200) + "}";
+      if (n) t += "html.lqd-on .tcard.flip .tc-face:has(> img" + f + ')::after{content:"' + n + '"}';
+    });
+    return t;
+  };
   var style = function () {
     if (doc.getElementById("lqdCss") || !doc.head) return;
-    var b = back(), t = CSS;
+    var b = back(), t = CSS + faceCss();
     if (b) t += "html.lqd-on .tc-back,html.lqd-on .fcard,html.lqd-on .tr-deck i{" + b + "}";
     var s = doc.createElement("style"); s.id = "lqdCss"; s.appendChild(doc.createTextNode(t)); doc.head.appendChild(s);
     H.classList.add("lqd-on");
   };
-  /** CSS px width of the card that holds img @param {Element} img */
+  /** CSS px width of the box that holds img @param {Element} img */
   var widthOf = function (img) {
-    var host = img.closest(CARD + ",.md") || img;
+    var host = img.closest(".md,.lqt-card") || img;
     try { var r = host.getBoundingClientRect(); return r && r.width > 0 ? r.width : 0; } catch (e) { return 0; }
   };
-  /** put our face on img (the page's own element, alt kept) @param {any} img @param {string} code */
+  /** the full-meaning window / the hub daily card: put our face on the page's own img (alt kept) @param {any} img @param {string} code */
   var show = function (img, code) {
-    var card = img.closest(CARD), s = sources(code, widthOf(img));
+    var s = sources(code, widthOf(img));
     if (!s) return;
     var wrap = img.parentElement && img.parentElement.classList.contains("lqd-pic") ? img.parentElement.parentElement : null;
     if (!wrap) {
@@ -125,93 +166,94 @@
     so2[0].setAttribute("srcset", s.avif); so2[0].setAttribute("sizes", s.sizes);
     so2[1].setAttribute("srcset", s.webp); so2[1].setAttribute("sizes", s.sizes);
     img.setAttribute("loading", "lazy"); img.setAttribute("decoding", "async");
-    img.setAttribute("sizes", s.sizes); img.setAttribute("srcset", W.LQArt.faceSet(code, "jpg"));
+    img.setAttribute("sizes", s.sizes); img.setAttribute("srcset", A.faceSet(code, "jpg"));
     img.setAttribute("src", s.fallback);
-    img.removeAttribute("data-lqd-src");
     var n = wrap.querySelector(".lqd-num");
-    if (n && n.firstChild === null) n.appendChild(doc.createTextNode(numeral(code)));
-    wrap.classList.toggle("lqd-rev", card ? card.classList.contains("rev") : img.classList.contains("rev"));
+    if (n && n.firstChild === null && numeral(code)) n.appendChild(doc.createTextNode(numeral(code)));
+    wrap.classList.toggle("lqd-rev", img.classList.contains("rev"));
     wrap.setAttribute("data-lqd", code);
     img.setAttribute("data-lqd", code);
   };
-  /** one <img> of the page @param {any} img */
+  /** @param {any} img */
   var one = function (img) {
-    var cur = img.getAttribute("data-lqd-src") || img.getAttribute("src") || "";
-    if (img.hasAttribute("data-lqd") && !img.hasAttribute("data-lqd-src")) return; // ours already
-    var card = img.closest(CARD);
-    var flipped = !!card && (card.classList.contains("flip") || card.classList.contains("open"));
-    var what = decide(cur, !!card && card.classList.contains("tcard"), flipped);
-    if (what === "keep") return;
-    if (what === "wait") {
-      if (img.hasAttribute("src")) { img.setAttribute("data-lqd-src", cur); img.removeAttribute("src"); }
-      return;
-    }
-    show(img, codeOf(cur));
-  };
-  var scan = function (/** @type {any} */ from) {
-    try {
-      var r = from && from.querySelectorAll ? from : doc;
-      [].forEach.call(r.querySelectorAll('img[src*="vendor/tarot/m"],img[data-lqd-src],img[data-lqd]'), one);
-      if (r.matches && r.matches("img")) one(r);
-    } catch (e) { /* the deck layer must never break a page */ }
+    if (img.hasAttribute("data-lqd")) return; // ours already
+    var cur = img.getAttribute("src") || "";
+    if (decide(cur, false, true) === "show") show(img, cardOf(cur));
   };
 
-  /* share card: the open cards of the tarot result / the daily card, drawn in the art box of fortune-share-card.js */
-  /** @param {string} sel */
-  var lend = function (sel) {
+  /* the share card draws the same files the page shows (CSS face of a turned-over card: already fetched -> cache) */
+  var cache = /** @type {any} */ ({});
+  /** @param {string} code @param {number} px */
+  var faceImage = function (code, px) {
+    var key = code + "@" + px;
+    if (cache[key]) return cache[key];
+    var fmts = ["avif", "webp", "jpg"], i = new W.Image();
+    i.decoding = "async";
+    i.onerror = function () { fmts.shift(); if (fmts.length) i.src = A.face(code, px, fmts[0]); };
+    i.src = A.face(code, px, fmts[0]);
+    cache[key] = i; return i;
+  };
+  /** turned-over cards of the page: their own face images, ready for the share card */
+  var prime = function () {
+    [].forEach.call(doc.querySelectorAll(".tcard.flip .tc-face img[src]"), function (/** @type {any} */ im) {
+      var c = cardOf(im.getAttribute("src"));
+      if (c && has(c)) faceImage(c, im.closest("#trDailyCard") ? 200 : 60);
+    });
+  };
+  /** @param {string} sel @param {number} px */
+  var lend = function (sel, px) {
     /** @param {any} c @param {number} x @param {number} y @param {number} w @param {number} h */
     return function (c, x, y, w, h) {
-      var list = [].filter.call(doc.querySelectorAll(sel), function (/** @type {any} */ im) {
-        return im.complete && im.naturalWidth > 0 && !im.hasAttribute("data-lqd-src");
+      var list = [];
+      [].forEach.call(doc.querySelectorAll(sel), function (/** @type {any} */ im) {
+        var code = cardOf(im.getAttribute("src")), own = code && has(code) ? faceImage(code, px) : null, pic = own && own.complete && own.naturalWidth > 0 ? own : im;
+        if (pic.complete && pic.naturalWidth > 0) list.push({ pic: pic, code: pic === own ? code : "", rev: !!(im.closest(".tcard.rev")) });
       });
-      var boxes = layout(Math.min(list.length, 10), x, y, w, h);
-      boxes.forEach(function (b, i) {
-        var im = /** @type {any} */ (list[i]), card = im.closest(".tcard"), rev = card ? card.classList.contains("rev") : im.classList.contains("rev");
-        // cover the 3:5 box with the whole picture (5-argument drawImage: an <img> with srcset reports density-corrected natural
-        // sizes, which the source-rectangle form of some browsers does not apply)
-        var code = im.getAttribute("data-lqd") || "", k = Math.max(b.w / im.naturalWidth, b.h / im.naturalHeight);
-        var dw = im.naturalWidth * k, dh = im.naturalHeight * k;
-        c.save();
-        c.beginPath(); if (c.roundRect) c.roundRect(b.x, b.y, b.w, b.h, Math.max(4, b.w * 0.05)); else c.rect(b.x, b.y, b.w, b.h); c.clip();
-        if (rev) { c.translate(b.x + b.w / 2, b.y + b.h / 2); c.rotate(Math.PI); c.translate(-(b.x + b.w / 2), -(b.y + b.h / 2)); }
-        c.drawImage(im, b.x + (b.w - dw) / 2, b.y + (b.h - dh) / 2, dw, dh);
-        if (code && numeral(code)) {
+      layout(Math.min(list.length, 10), x, y, w, h).forEach(function (b, i) {
+        var it = list[i], k = Math.max(b.w / it.pic.naturalWidth, b.h / it.pic.naturalHeight), dw = it.pic.naturalWidth * k, dh = it.pic.naturalHeight * k;
+        var r = Math.max(4, b.w * 0.05), box = function () { c.beginPath(); if (c.roundRect) c.roundRect(b.x, b.y, b.w, b.h, r); else c.rect(b.x, b.y, b.w, b.h); };
+        c.save(); box(); c.clip();
+        if (it.rev) { c.translate(b.x + b.w / 2, b.y + b.h / 2); c.rotate(Math.PI); c.translate(-(b.x + b.w / 2), -(b.y + b.h / 2)); }
+        c.drawImage(it.pic, b.x + (b.w - dw) / 2, b.y + (b.h - dh) / 2, dw, dh); // 5-argument form: covers the 3:5 box
+        if (it.code && numeral(it.code)) {
           c.fillStyle = "#4b2a7a"; c.textAlign = "center"; c.textBaseline = "middle";
           c.font = "700 " + Math.round(b.w * 0.075) + "px Georgia, 'Times New Roman', serif";
-          c.fillText(numeral(code), b.x + b.w / 2, b.y + b.h * (1 - 0.094 - 0.032));
+          c.fillText(numeral(it.code), b.x + b.w / 2, b.y + b.h * (1 - 0.094 - 0.032));
         }
         c.restore();
-        c.save(); c.beginPath(); if (c.roundRect) c.roundRect(b.x, b.y, b.w, b.h, Math.max(4, b.w * 0.05)); else c.rect(b.x, b.y, b.w, b.h);
-        c.strokeStyle = "rgba(255,255,255,.35)"; c.lineWidth = 2; c.stroke(); c.restore();
+        c.save(); box(); c.strokeStyle = "rgba(255,255,255,.35)"; c.lineWidth = 2; c.stroke(); c.restore();
       });
     };
   };
   var lendAll = function () {
     try {
       if (typeof W.LQShareArt !== "function") return;
-      W.LQShareArt("#trResult", lend("#trResult .tr-read .tcard img"));
-      W.LQShareArt("#trDailyText", lend("#trDailyCard img"));
+      W.LQShareArt("#trResult", lend("#trResult .tr-read .tcard img", 60));
+      W.LQShareArt("#trDailyText", lend("#trDailyCard img", 200));
     } catch (e) { /* no share art: the card stays as today */ }
   };
 
+  var scan = function () {
+    try {
+      [].forEach.call(doc.querySelectorAll('.md img[src*="vendor/tarot/"],.lqt-card img[src*="vendor/tarot/"]'), one);
+      prime();
+    } catch (e) { /* the deck layer must never break a page */ }
+  };
   /** @param {any} n */
   var mine = function (n) {
     var e = n && (n.nodeType === 1 ? n : n.parentElement);
     return !!(e && e.closest && e.closest(".lqd-face"));
   };
+  var timer = 0;
+  var later = function () { if (!timer) timer = setTimeout(function () { timer = 0; scan(); }, 30); };
   var start = function () {
     try {
       if (!doc.body) return;
-      style(); scan(doc); lendAll();
+      style(); scan(); lendAll();
       new W.MutationObserver(function (/** @type {MutationRecord[]} */ list) {
-        list.forEach(function (r) {
-          if (r.type === "attributes") {
-            var t = /** @type {any} */ (r.target);
-            if (t.matches && t.matches(CARD)) scan(t);
-            return;
-          }
-          [].forEach.call(r.addedNodes, function (/** @type {any} */ n) { if (n.nodeType === 1 && !mine(n)) scan(n); });
-        });
+        // the hub card / full-meaning window: swap at once (before the browser fetches today's file); turned-over cards: prime
+        if (list.some(function (r) { return r.type === "childList" && [].some.call(r.addedNodes, function (/** @type {any} */ n) { return n.nodeType === 1 && !mine(n); }); })) scan();
+        else if (list.some(function (r) { var t = /** @type {any} */ (r.target); return r.type === "attributes" && t.classList && t.classList.contains("tcard"); })) later();
       }).observe(doc.body, { childList: true, subtree: true, attributes: true, attributeFilter: ["class"] });
     } catch (e) { /* the deck layer must never break a page */ }
   };
