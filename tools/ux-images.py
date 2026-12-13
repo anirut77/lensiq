@@ -19,7 +19,9 @@ Names (art/ux/): P -> mor-hoo-pNN (หมอฮู้ poses) · V -> p-hoo-vNN (
 · B -> fakduang-bg-bNN · K -> fakduang-kiosk-kNN · Z -> fakduang-zodiac-zNN · R -> fakduang-sign-rNN · T -> fakduang-tarot-tNN
 · G -> lensiq-cat-gNN (B2B category heroes G05-G11, owner entry 124; slot S10d encodes them, no page asks for them yet)
 (T = our own tarot faces: approved by the owner on 2026-12-13, entry 123; shown only behind the UX switch by lensiq-ux-deck.js,
-slot S10c; steps 240 / 480 so a card on a phone asks for a small file).
+slot S10c; steps 240 / 480 so a card on a phone asks for a small file; every card is normalized to ONE 3:5 size, 750x1250,
+CARD_NORM, slot S10e: each step is its exact 3:5 box, 144x240 / 288x480, and the manifest records "norm": [750, 1250]).
+Codes of image set 4 (SKIP_PREFIXES: AP LK FS EB SM DY BD, entries 126-127) are ignored here; a later slot wires them.
 
 Manifest art/ux/manifest.json (sorted keys, no timestamps; the contract for wiring, slot S10):
   { "format": 1, "dir": "art/ux/",
@@ -60,6 +62,22 @@ JOBS = os.path.join(REVIEW, "ux", "image-jobs.tsv")
 # later job lists in the same folder (owner entry 124: own minor arcana TW / TC / TS / TP 01-14 + B2B heroes G05-G11)
 JOBS_MORE = ["image-jobs-3.tsv"]
 CODE_RE = r"(?:T[WCSP]|[A-Z])\d{2}"
+# image set 4 (owner entries 126-127: AP app icons, LK look cards, FS face shapes, EB brows, SM siamsi, DY day deities, BD
+# พระประจำวัน; ux/image-jobs-4.tsv) belongs to a later slot (S10f): these codes are skipped by every reader of the job lists and
+# of images-in/, so their files may sit in images-in/ without being checked, encoded, wired or reported as failing.
+SKIP_PREFIXES = ("AP", "LK", "FS", "EB", "SM", "DY", "BD")
+# ONE 3:5 size per own tarot card (slot S10e, owner entry 125): originals come as 750x1250 or 971x1619 / 972x1619. Every card
+# that passed the 3:5 check (within 3 %) is normalized to the 750x1250 geometry: each web step is the exact 3:5 box of that size
+# (240 -> 144x240, 480 -> 288x480), resampled ONCE from the original straight into the box (LANCZOS; a plain resize, never a crop
+# and never bars, so the gold frame and the banner stay whole). Same pixels as "resize to 750x1250, then scale", with one
+# resample instead of two (sharper; a card already exact keeps byte-identical files). 750x1250 = the ordered size
+# (image-jobs-3.tsv) and the smallest original (no card is enlarged); 3:5 boxes of it are whole pixels at both steps.
+CARD_NORM = {"T": (750, 1250)}
+
+
+def skipped(code):
+    """a code of a later image set (SKIP_PREFIXES): ignored here, handled by its own slot"""
+    return code.startswith(SKIP_PREFIXES)
 
 
 def job_files(path):
@@ -101,7 +119,7 @@ def jobs(path):
         with open(jf, encoding="utf-8") as f:
             for line in f:
                 p = line.rstrip("\n").split("\t")
-                if len(p) >= 3 and re.fullmatch(CODE_RE, p[0]):
+                if len(p) >= 3 and not skipped(p[0]) and re.fullmatch(CODE_RE, p[0]):
                     out.setdefault(p[0], p[2].strip().lower() == "yes")
     if not out:
         out = {c: c[0] not in "BKT" and c != "V06" for c in FALLBACK_CODES}
@@ -136,6 +154,18 @@ def encode(im, out_base, opaque, png_ok, avif_cap=0):
     return out
 
 
+def norm_box(code, im, longest):
+    """the exact box of the class's one normalized size (CARD_NORM) at this step, or None for classes without one"""
+    norm = CARD_NORM.get(code[0])
+    if not norm:
+        return None
+    w, h = im.size
+    if abs((w / float(h)) / (norm[0] / float(norm[1])) - 1) > 0.03:
+        raise ValueError("%s: %dx%d is not within 3 %% of %dx%d (would need a crop or bars)" % (code, w, h, norm[0], norm[1]))
+    k = longest / float(max(norm))
+    return (round(norm[0] * k), round(norm[1] * k))
+
+
 def scaled(im, longest):
     w, h = im.size
     if max(w, h) <= longest:
@@ -163,7 +193,8 @@ def do_code(code, path, transparent, out_root):
     os.makedirs(os.path.join(out_root, "art", "ux"), exist_ok=True)
     rows = []
     for n in sorted({f[2] for f in files}):
-        small = scaled(im, n)
+        box = norm_box(code, im, n)
+        small = scaled(im, n) if box is None else im.copy() if im.size == box else im.resize(box, Image.LANCZOS)
         cap = AVIF_CAP.get(code[0], {}).get(n, 0)
         for p, f in encode(small, os.path.join(out_root, "art", "ux", "%s-%d" % (name, n)), not transparent, n <= PNG_MAX, cap):
             rel = os.path.relpath(p, out_root).replace(os.sep, "/")
@@ -238,7 +269,8 @@ def main():
             continue
         h = sha256(p)
         old = man["codes"].get(code)
-        fresh = old and old.get("src", {}).get("sha256") == h and all(os.path.isfile(os.path.join(out_root, x["path"])) for x in old.get("files", []))
+        norm = list(CARD_NORM[code[0]]) if code[0] in CARD_NORM else None
+        fresh = old and old.get("src", {}).get("sha256") == h and old.get("norm") == norm and all(os.path.isfile(os.path.join(out_root, x["path"])) for x in old.get("files", []))
         if fresh and not a.force:
             same += 1
             continue
@@ -254,6 +286,8 @@ def main():
         man["codes"][code] = {"class": code[0], "name": name, "use": use, "transparent": transparent, "approved": True,
                               "src": {"sha256": h, "px": src_px, "bytes": os.path.getsize(p)},
                               "files": rows, "bytes": sum(r["bytes"] for r in rows)}
+        if code[0] in CARD_NORM:
+            man["codes"][code]["norm"] = list(CARD_NORM[code[0]])
         print("%8d  %s (%d files)" % (man["codes"][code]["bytes"], name, len(rows)))
     man["missing"], man["empty"] = missing, empty
     man["total_bytes"] = sum(c["bytes"] for c in man["codes"].values())

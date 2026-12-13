@@ -4763,6 +4763,10 @@
     }
    ],
    "name": "fakduang-tarot-t00",
+   "norm": [
+    750,
+    1250
+   ],
    "src": {
     "bytes": 1565324,
     "px": [
@@ -4841,6 +4845,10 @@
     }
    ],
    "name": "fakduang-tarot-t01",
+   "norm": [
+    750,
+    1250
+   ],
    "src": {
     "bytes": 1783403,
     "px": [
@@ -4919,6 +4927,10 @@
     }
    ],
    "name": "fakduang-tarot-t02",
+   "norm": [
+    750,
+    1250
+   ],
    "src": {
     "bytes": 2405897,
     "px": [
@@ -4997,6 +5009,10 @@
     }
    ],
    "name": "fakduang-tarot-t04",
+   "norm": [
+    750,
+    1250
+   ],
    "src": {
     "bytes": 1734402,
     "px": [
@@ -5075,6 +5091,10 @@
     }
    ],
    "name": "fakduang-tarot-t05",
+   "norm": [
+    750,
+    1250
+   ],
    "src": {
     "bytes": 2819655,
     "px": [
@@ -5153,6 +5173,10 @@
     }
    ],
    "name": "fakduang-tarot-t06",
+   "norm": [
+    750,
+    1250
+   ],
    "src": {
     "bytes": 1563978,
     "px": [
@@ -5231,6 +5255,10 @@
     }
    ],
    "name": "fakduang-tarot-t07",
+   "norm": [
+    750,
+    1250
+   ],
    "src": {
     "bytes": 2753627,
     "px": [
@@ -5309,6 +5337,10 @@
     }
    ],
    "name": "fakduang-tarot-t10",
+   "norm": [
+    750,
+    1250
+   ],
    "src": {
     "bytes": 2594569,
     "px": [
@@ -5387,6 +5419,10 @@
     }
    ],
    "name": "fakduang-tarot-t11",
+   "norm": [
+    750,
+    1250
+   ],
    "src": {
     "bytes": 1478678,
     "px": [
@@ -5465,6 +5501,10 @@
     }
    ],
    "name": "fakduang-tarot-t12",
+   "norm": [
+    750,
+    1250
+   ],
    "src": {
     "bytes": 1563468,
     "px": [
@@ -5543,6 +5583,10 @@
     }
    ],
    "name": "fakduang-tarot-t13",
+   "norm": [
+    750,
+    1250
+   ],
    "src": {
     "bytes": 2210771,
     "px": [
@@ -5621,6 +5665,10 @@
     }
    ],
    "name": "fakduang-tarot-t14",
+   "norm": [
+    750,
+    1250
+   ],
    "src": {
     "bytes": 2422710,
     "px": [
@@ -5699,6 +5747,10 @@
     }
    ],
    "name": "fakduang-tarot-t15",
+   "norm": [
+    750,
+    1250
+   ],
    "src": {
     "bytes": 1535364,
     "px": [
@@ -5777,6 +5829,10 @@
     }
    ],
    "name": "fakduang-tarot-t16",
+   "norm": [
+    750,
+    1250
+   ],
    "src": {
     "bytes": 2446052,
     "px": [
@@ -5855,6 +5911,10 @@
     }
    ],
    "name": "fakduang-tarot-t17",
+   "norm": [
+    750,
+    1250
+   ],
    "src": {
     "bytes": 1565213,
     "px": [
@@ -5933,6 +5993,10 @@
     }
    ],
    "name": "fakduang-tarot-t18",
+   "norm": [
+    750,
+    1250
+   ],
    "src": {
     "bytes": 2381251,
     "px": [
@@ -6011,6 +6075,10 @@
     }
    ],
    "name": "fakduang-tarot-t19",
+   "norm": [
+    750,
+    1250
+   ],
    "src": {
     "bytes": 1579667,
     "px": [
@@ -6089,6 +6157,10 @@
     }
    ],
    "name": "fakduang-tarot-tc01",
+   "norm": [
+    750,
+    1250
+   ],
    "src": {
     "bytes": 1496160,
     "px": [
@@ -6167,6 +6239,10 @@
     }
    ],
    "name": "fakduang-tarot-tc02",
+   "norm": [
+    750,
+    1250
+   ],
    "src": {
     "bytes": 1665769,
     "px": [
@@ -6245,6 +6321,10 @@
     }
    ],
    "name": "fakduang-tarot-tc03",
+   "norm": [
+    750,
+    1250
+   ],
    "src": {
     "bytes": 2555175,
     "px": [
@@ -6323,6 +6403,10 @@
     }
    ],
    "name": "fakduang-tarot-tc04",
+   "norm": [
+    750,
+    1250
+   ],
    "src": {
     "bytes": 2412753,
     "px": [
@@ -6401,6 +6485,10 @@
     }
    ],
    "name": "fakduang-tarot-tc05",
+   "norm": [
+    750,
+    1250
+   ],
    "src": {
     "bytes": 2556344,
     "px": [
@@ -6479,6 +6567,10 @@
     }
    ],
    "name": "fakduang-tarot-tc06",
+   "norm": [
+    750,
+    1250
+   ],
    "src": {
     "bytes": 2507048,
     "px": [
@@ -6557,6 +6649,10 @@
     }
    ],
    "name": "fakduang-tarot-tc07",
+   "norm": [
+    750,
+    1250
+   ],
    "src": {
     "bytes": 2429086,
     "px": [
@@ -6635,6 +6731,10 @@
     }
    ],
    "name": "fakduang-tarot-tc08",
+   "norm": [
+    750,
+    1250
+   ],
    "src": {
     "bytes": 1674175,
     "px": [
@@ -6713,6 +6813,10 @@
     }
    ],
    "name": "fakduang-tarot-tc09",
+   "norm": [
+    750,
+    1250
+   ],
    "src": {
     "bytes": 1513387,
     "px": [
@@ -6791,6 +6895,10 @@
     }
    ],
    "name": "fakduang-tarot-tc10",
+   "norm": [
+    750,
+    1250
+   ],
    "src": {
     "bytes": 2859880,
     "px": [
@@ -6869,6 +6977,10 @@
     }
    ],
    "name": "fakduang-tarot-tc11",
+   "norm": [
+    750,
+    1250
+   ],
    "src": {
     "bytes": 1426510,
     "px": [
@@ -6947,6 +7059,10 @@
     }
    ],
    "name": "fakduang-tarot-tc12",
+   "norm": [
+    750,
+    1250
+   ],
    "src": {
     "bytes": 1719844,
     "px": [
@@ -7025,6 +7141,10 @@
     }
    ],
    "name": "fakduang-tarot-tc13",
+   "norm": [
+    750,
+    1250
+   ],
    "src": {
     "bytes": 2581121,
     "px": [
@@ -7103,6 +7223,10 @@
     }
    ],
    "name": "fakduang-tarot-tc14",
+   "norm": [
+    750,
+    1250
+   ],
    "src": {
     "bytes": 2283408,
     "px": [
@@ -7181,6 +7305,10 @@
     }
    ],
    "name": "fakduang-tarot-tp02",
+   "norm": [
+    750,
+    1250
+   ],
    "src": {
     "bytes": 1425606,
     "px": [
@@ -7259,6 +7387,10 @@
     }
    ],
    "name": "fakduang-tarot-tp03",
+   "norm": [
+    750,
+    1250
+   ],
    "src": {
     "bytes": 1628265,
     "px": [
@@ -7337,6 +7469,10 @@
     }
    ],
    "name": "fakduang-tarot-tp04",
+   "norm": [
+    750,
+    1250
+   ],
    "src": {
     "bytes": 2288679,
     "px": [
@@ -7415,6 +7551,10 @@
     }
    ],
    "name": "fakduang-tarot-tp05",
+   "norm": [
+    750,
+    1250
+   ],
    "src": {
     "bytes": 2759579,
     "px": [
@@ -7493,6 +7633,10 @@
     }
    ],
    "name": "fakduang-tarot-tp06",
+   "norm": [
+    750,
+    1250
+   ],
    "src": {
     "bytes": 1651329,
     "px": [
@@ -7571,6 +7715,10 @@
     }
    ],
    "name": "fakduang-tarot-tp07",
+   "norm": [
+    750,
+    1250
+   ],
    "src": {
     "bytes": 1706259,
     "px": [
@@ -7649,6 +7797,10 @@
     }
    ],
    "name": "fakduang-tarot-tp08",
+   "norm": [
+    750,
+    1250
+   ],
    "src": {
     "bytes": 2533275,
     "px": [
@@ -7727,6 +7879,10 @@
     }
    ],
    "name": "fakduang-tarot-tp09",
+   "norm": [
+    750,
+    1250
+   ],
    "src": {
     "bytes": 2542004,
     "px": [
@@ -7805,6 +7961,10 @@
     }
    ],
    "name": "fakduang-tarot-tp11",
+   "norm": [
+    750,
+    1250
+   ],
    "src": {
     "bytes": 2433440,
     "px": [
@@ -7883,6 +8043,10 @@
     }
    ],
    "name": "fakduang-tarot-tp12",
+   "norm": [
+    750,
+    1250
+   ],
    "src": {
     "bytes": 1735914,
     "px": [
@@ -7961,6 +8125,10 @@
     }
    ],
    "name": "fakduang-tarot-tp13",
+   "norm": [
+    750,
+    1250
+   ],
    "src": {
     "bytes": 2633610,
     "px": [
@@ -8039,6 +8207,10 @@
     }
    ],
    "name": "fakduang-tarot-ts01",
+   "norm": [
+    750,
+    1250
+   ],
    "src": {
     "bytes": 1554331,
     "px": [
@@ -8117,6 +8289,10 @@
     }
    ],
    "name": "fakduang-tarot-ts02",
+   "norm": [
+    750,
+    1250
+   ],
    "src": {
     "bytes": 1544777,
     "px": [
@@ -8195,6 +8371,10 @@
     }
    ],
    "name": "fakduang-tarot-ts03",
+   "norm": [
+    750,
+    1250
+   ],
    "src": {
     "bytes": 2393235,
     "px": [
@@ -8273,6 +8453,10 @@
     }
    ],
    "name": "fakduang-tarot-ts04",
+   "norm": [
+    750,
+    1250
+   ],
    "src": {
     "bytes": 1535194,
     "px": [
@@ -8351,6 +8535,10 @@
     }
    ],
    "name": "fakduang-tarot-ts06",
+   "norm": [
+    750,
+    1250
+   ],
    "src": {
     "bytes": 1610402,
     "px": [
@@ -8429,6 +8617,10 @@
     }
    ],
    "name": "fakduang-tarot-ts07",
+   "norm": [
+    750,
+    1250
+   ],
    "src": {
     "bytes": 1481496,
     "px": [
@@ -8507,6 +8699,10 @@
     }
    ],
    "name": "fakduang-tarot-ts08",
+   "norm": [
+    750,
+    1250
+   ],
    "src": {
     "bytes": 2723482,
     "px": [
@@ -8585,6 +8781,10 @@
     }
    ],
    "name": "fakduang-tarot-ts09",
+   "norm": [
+    750,
+    1250
+   ],
    "src": {
     "bytes": 1566192,
     "px": [
@@ -8663,6 +8863,10 @@
     }
    ],
    "name": "fakduang-tarot-ts10",
+   "norm": [
+    750,
+    1250
+   ],
    "src": {
     "bytes": 2549605,
     "px": [
@@ -8741,6 +8945,10 @@
     }
    ],
    "name": "fakduang-tarot-ts11",
+   "norm": [
+    750,
+    1250
+   ],
    "src": {
     "bytes": 1519677,
     "px": [
@@ -8819,6 +9027,10 @@
     }
    ],
    "name": "fakduang-tarot-ts12",
+   "norm": [
+    750,
+    1250
+   ],
    "src": {
     "bytes": 2464240,
     "px": [
@@ -8897,6 +9109,10 @@
     }
    ],
    "name": "fakduang-tarot-ts13",
+   "norm": [
+    750,
+    1250
+   ],
    "src": {
     "bytes": 1516232,
     "px": [
@@ -8975,6 +9191,10 @@
     }
    ],
    "name": "fakduang-tarot-ts14",
+   "norm": [
+    750,
+    1250
+   ],
    "src": {
     "bytes": 2444802,
     "px": [
@@ -9053,6 +9273,10 @@
     }
    ],
    "name": "fakduang-tarot-tw01",
+   "norm": [
+    750,
+    1250
+   ],
    "src": {
     "bytes": 1535537,
     "px": [
@@ -9131,6 +9355,10 @@
     }
    ],
    "name": "fakduang-tarot-tw02",
+   "norm": [
+    750,
+    1250
+   ],
    "src": {
     "bytes": 1490338,
     "px": [
@@ -9209,6 +9437,10 @@
     }
    ],
    "name": "fakduang-tarot-tw03",
+   "norm": [
+    750,
+    1250
+   ],
    "src": {
     "bytes": 2400040,
     "px": [
@@ -9287,6 +9519,10 @@
     }
    ],
    "name": "fakduang-tarot-tw04",
+   "norm": [
+    750,
+    1250
+   ],
    "src": {
     "bytes": 1713927,
     "px": [
@@ -9365,6 +9601,10 @@
     }
    ],
    "name": "fakduang-tarot-tw05",
+   "norm": [
+    750,
+    1250
+   ],
    "src": {
     "bytes": 1681845,
     "px": [
@@ -9443,6 +9683,10 @@
     }
    ],
    "name": "fakduang-tarot-tw06",
+   "norm": [
+    750,
+    1250
+   ],
    "src": {
     "bytes": 2676187,
     "px": [
@@ -9521,6 +9765,10 @@
     }
    ],
    "name": "fakduang-tarot-tw07",
+   "norm": [
+    750,
+    1250
+   ],
    "src": {
     "bytes": 1519434,
     "px": [
@@ -9599,6 +9847,10 @@
     }
    ],
    "name": "fakduang-tarot-tw08",
+   "norm": [
+    750,
+    1250
+   ],
    "src": {
     "bytes": 1518204,
     "px": [
@@ -9677,6 +9929,10 @@
     }
    ],
    "name": "fakduang-tarot-tw09",
+   "norm": [
+    750,
+    1250
+   ],
    "src": {
     "bytes": 1612310,
     "px": [
@@ -9755,6 +10011,10 @@
     }
    ],
    "name": "fakduang-tarot-tw10",
+   "norm": [
+    750,
+    1250
+   ],
    "src": {
     "bytes": 2577644,
     "px": [
@@ -9833,6 +10093,10 @@
     }
    ],
    "name": "fakduang-tarot-tw11",
+   "norm": [
+    750,
+    1250
+   ],
    "src": {
     "bytes": 1475766,
     "px": [
@@ -9911,6 +10175,10 @@
     }
    ],
    "name": "fakduang-tarot-tw12",
+   "norm": [
+    750,
+    1250
+   ],
    "src": {
     "bytes": 2666256,
     "px": [
@@ -9989,6 +10257,10 @@
     }
    ],
    "name": "fakduang-tarot-tw13",
+   "norm": [
+    750,
+    1250
+   ],
    "src": {
     "bytes": 1852646,
     "px": [
@@ -10067,6 +10339,10 @@
     }
    ],
    "name": "fakduang-tarot-tw14",
+   "norm": [
+    750,
+    1250
+   ],
    "src": {
     "bytes": 1651854,
     "px": [

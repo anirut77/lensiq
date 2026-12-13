@@ -92,7 +92,7 @@ def jobs_full(path):
         with open(jf, encoding="utf-8") as f:
             for line in f:
                 p = line.rstrip("\n").split("\t")
-                if len(p) >= 3 and re.fullmatch(UXI.CODE_RE, p[0]) and p[0] not in out:
+                if len(p) >= 3 and not UXI.skipped(p[0]) and re.fullmatch(UXI.CODE_RE, p[0]) and p[0] not in out:
                     m = re.fullmatch(r"(\d+)x(\d+)", p[1].strip())
                     out[p[0]] = {"wh": (int(m.group(1)), int(m.group(2))) if m else None, "transparent": p[2].strip().lower() == "yes"}
     return out
@@ -121,9 +121,10 @@ def check(code, path, job):
         ra, rb = w / float(h), want[0] / float(want[1])
         if abs(ra - rb) / rb > 0.03:
             fail = True
-            reasons.append("สัดส่วนภาพไม่ตรงที่สั่ง (ได้ %dx%d, สั่ง %dx%d)" % (w, h, want[0], want[1]))
+            reasons.append("สัดส่วนภาพไม่ตรงที่สั่ง (ได้ %dx%d = กว้าง/สูง %.3f, สั่ง %dx%d = %.3f, ต่างกัน %.0f%%)" % (
+                w, h, ra, want[0], want[1], rb, abs(ra - rb) / rb * 100))
             if code[0] == "T":
-                reasons.append("ไพ่ต้องเป็นแนวตั้ง 3:5 (เช่น 750x1250) เต็มกรอบ — ถ้าครอปให้พอดีช่องไพ่จะตัดกรอบทอง/ป้ายชื่อ")
+                reasons.append("ไพ่ต้องเป็นแนวตั้ง 3:5 (750x1250 หรือ 971x1619 ก็ได้) เต็มกรอบ — ปรับเป็น 3:5 ไม่ได้ถ้าไม่ครอป (ตัดกรอบทอง/ป้ายชื่อ) หรือเติมแถบ หรือบีบภาพเพี้ยน")
         elif max(w, h) < max(want):
             reasons.append("เล็กกว่าที่สั่ง (ได้ %dx%d, สั่ง %dx%d) — พอสำหรับเว็บ" % (w, h, want[0], want[1]))
     if max(w, h) < min(steps):
@@ -323,6 +324,18 @@ def report(J, res, wired, man, deck=(), parked=()):
     L.append("- ไม่ผ่าน (ต้องทำใหม่): %d · ผ่านแต่มีข้อสังเกต: %d" % (len(fail), len(warn)))
     L.append("- บีบอัดแล้ว รอจุดวางบนหน้า (ยังไม่ผูกกับหน้าใด): %d (%s)" % (len(parked), " ".join(parked) or "-"))
     L.append("- ผ่านแล้ว รอจุดวางบนหน้า (ยังไม่ติดตั้ง): %d" % len(ready))
+    L.append("- ชุดภาพที่ 4 (AP LK FS EB SM DY BD, ข้อ 126-127): ไม่อยู่ในรอบนี้ — เครื่องมือนี้ข้ามไว้ (ไม่ตรวจ ไม่บีบ ไม่ผูก) รอรอบ S10f")
+    L.append("")
+    L.append("## รายชื่อที่ต้องทำใหม่ (ส่งเข้าคิวทำใหม่รอบเดียวได้เลย)")
+    if not fail:
+        L.append("- ไม่มี")
+    else:
+        L.append("- " + " ".join(fail))
+        for c in fail:
+            info = res[c][2]
+            px = info.get("px")
+            L.append("  - %s: ขนาดที่วัดได้ %s · ไฟล์ %s ไบต์ · %s" % (c, "%dx%d" % tuple(px) if px else "-",
+                     info.get("bytes", "-"), "; ".join(res[c][1]) or "-"))
     L.append("")
     L.append("## ไม่ผ่าน — ขอทำใหม่ (ยังไม่ติดตั้ง หน้าเว็บใช้ไอคอนเดิมแทน)")
     if not fail:
@@ -357,6 +370,10 @@ def report(J, res, wired, man, deck=(), parked=()):
     L.append("## ไพ่ทาโรต์ชุดหมอฮู้ ติดตั้งแล้ว (%d ใบ)" % len(deck))
     L.append("- ที่แสดง: " + DECK_PLACE)
     L.append("- หน้าไพ่โหลดเมื่อไพ่ถูกเปิดเท่านั้น (ไพ่ที่ยังคว่ำไม่โหลดภาพ) · หลังไพ่ใช้ B04 · ชื่อไพ่/ความหมาย/ลำดับไพ่เหมือนเดิมทุกตัวอักษร")
+    norm = UXI.CARD_NORM.get("T")
+    srcs = sorted({"%dx%d" % tuple(man["codes"][c]["src"]["px"]) for c in deck})
+    L.append("- ขนาดต้นฉบับที่ได้รับ: %s → ตอนบีบอัดปรับทุกใบเป็นขนาดมาตรฐานเดียว %dx%d (3:5): ย่อจากต้นฉบับครั้งเดียวลงช่อง 3:5 พอดี ไม่ครอป ไม่เติมแถบ (กรอบทองและป้ายอยู่ครบ) · ไฟล์บนเว็บทุกใบ 144x240 และ 288x480 เท่ากันหมด" % (
+        ", ".join(srcs) or "-", norm[0], norm[1]))
     dtotal = 0
     for c in deck:
         e = man["codes"][c]
