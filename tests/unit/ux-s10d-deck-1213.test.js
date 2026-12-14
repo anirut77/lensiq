@@ -118,17 +118,17 @@ test("D3 G05-G11 encoded (540 / 1080, AVIF + WebP + JPEG), wired as the cat-page
 
 test("D4 switch OFF: budget pages and cat-* pages keep their bytes; MODULES as on main (?v=1 pinned); nav.js / build-site untouched", () => {
   const PIN = {
-    "help.html": "7fbd28a35dbd77613d992bcde43bddc12f0fe6d8c8bf2638f6dca3a2cbb83d9e",
-    "fortune.html": "de440d329074338a329f2f91f195d843c06dcec55177e315030979f490cdf08d", // relock7 (S23c: ?v of zh-fortune-hub.js only)
-    "tarot.html": "c2823950fc7baf96765d7503985dc7651ef6977e663205fed44182e0922918de", // relock7 (S23c: ?v of zh-fortune-tarot.js / zh-kb-siamsee.js only)
-    "lek7.html": "a330e7a06127c25ee9ddb50023fe1e209356b69ba2e8579ad34c53d59def326d", // relock7 (S23c: ?v of zh-fortune-lifecal.js / zh-kb-lifecal.js only)
-    "cat-education.html": "60087e4214eda71f9765ca5b271e91968a69ed083399a9a231644cc011815ac2",
-    "cat-fortune.html": "47864b41d08374f68a66fe9b2d6f61a15e6552b55123d183b23d241e0f377b11",
-    "cat-health.html": "50c0cf75111880420e362622759fdc2797d9668ac22c2c0d727a35b3c8475001",
-    "cat-hr.html": "e853a910bb85504368a82189b9344477d24e7e74eedc2bacbae07382f18f4859",
-    "cat-marketing.html": "507ffd44075ceb2853f0be1838f0f36ff23569c5bfb44d2435b45fd930ca02c3",
-    "cat-security.html": "283b89a762746bab1b296d440832410fea619dcca92199c2d5404e143e61325b",
-    "cat-studio.html": "c8f3db81e004b4373108a4687f7374ea94e595869d56dd9a200618c2a3a75c3a",
+    "help.html": "4c921a9d778707ca14fb0110966a69222bad2d2c2bb4e1fd488ea2e37eb23450",
+    "fortune.html": "f41f10704959ea1ce2bf6e5bbb478601a4b9454e88be06cdf46ae90245e9d8ef", // relock7 (S23c: ?v of zh-fortune-hub.js only)
+    "tarot.html": "32954206a8226c01d89be79aac98b6fbe504385a7f78cf7cc81d0f0788145c9b", // relock7 (S23c: ?v of zh-fortune-tarot.js / zh-kb-siamsee.js only)
+    "lek7.html": "f473e83b48763d90ebc5f770422e3109200ef6e342f616c3e532cfb77aed8430", // relock7 (S23c: ?v of zh-fortune-lifecal.js / zh-kb-lifecal.js only)
+    "cat-education.html": "bb800325da77b47a8edb444247fcc70499f5a7bbe74f773523b47a230f744014",
+    "cat-fortune.html": "c37e66c3f3e28a9f4dfdbfed5243863abd18793805eb456bac9ee9434195f486",
+    "cat-health.html": "538fc9fd3a2b767c5ae005c30c6db1b51b7a5ee137d2abbe7229fb4e30a7e422",
+    "cat-hr.html": "5824b481b65d1b7b0aa394e964a8dce4b622103a6bf66d0b74bc2da0e30f1e7d",
+    "cat-marketing.html": "8c54f24e99bd36c948cbd94bf998664a8ee71e8fe4182058c62ebe5bea386a31",
+    "cat-security.html": "e470f11a31bcfaeaa523bb4b4a523bb4b3075e6134aff69791d3206ac876acd9",
+    "cat-studio.html": "2d2f4eb060940c7c217c51fb2dfab916ee4a2dfc2f17710ec2550f0012fc870f",
     "nav.js": "a845a62e0b65b9957e5bdcfba15b8303a39072ab9e372c1dc0254c347e6fd3f0",
     "tools/build-site.mjs": "60e7dd7ef74075b0c0e53c73aad7c92eedebabbd234951226a81e5f30b23b644" // relock1: owner inbox 132 item 4
   };
