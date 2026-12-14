@@ -3,3 +3,8 @@
 dd94f8bc9d6213e1f8855435c3cd1ca1fd3a4dbdee81d3d13b9a84b216381d99  NOTE.txt
 1db5871d18a8a8208326bb44ac7e535c91d08bfd42458054ef3af641e0fac800  tests/unit/fakjai-history-s16-1214.test.js  # repo file (same commit as lock 2026-12-14T11:33:31Z; field: ~/LENSIQ-field/evals/fakjai-history-s16-1214/fakjai-history-s16-1214.test.js)
 # field only NOTE.txt (lock 2026-12-14T11:33:31Z: no repo file uses it)
+# locked 2026-12-14T13:42:22Z (tools/eval-guard.mjs lock, 2 files)
+0ae63cda9d017db41bc1f8350ce21affa3d58b4b9e65bd33d8f5864216dbbd24  relock1/fakjai-history-s16-1214.test.js
+05ade512d610d7935793b55d1d306b66381761a998f1429d4c4f50215b605ee8  relock1/REASON.txt
+0ae63cda9d017db41bc1f8350ce21affa3d58b4b9e65bd33d8f5864216dbbd24  tests/unit/fakjai-history-s16-1214.test.js  # repo file (same commit as lock 2026-12-14T13:42:22Z; field: ~/LENSIQ-field/evals/fakjai-history-s16-1214/relock1/fakjai-history-s16-1214.test.js)
+# RE-LOCK 1 2026-12-14 (slot S24, Fable review S16-A: no fj-history device copy while the crisis net is not ready): S8 fakjai-store.js?v=2 -> ?v=3 and fakjai-config.js?v=2 -> ?v=3 only (cache bumps for the changed module files); no assertion weakened. REASON.txt in ~/LENSIQ-field/evals/fakjai-history-s16-1214/relock1/.
