@@ -3,23 +3,24 @@
 // The chat page has connect-src 'none' and the module has no network code, so a v2 bank reaches the browser only as a script file that
 // sets window.LQHooBankV2 = {topics, intents, answers} (parsed, checked), loaded before hoochat-core.js. This tool writes that file.
 //   node tools/hoochat-bank-v2-build.mjs <file.jsonl | folder>... --out <file.js> [--drafts]
-//   - every row is checked by hoochat/hoochat-match.js parseBank (the S28 schema + hoochat-bank.js's text rules, rule #7 included);
+//   - every row is checked by the module's hoochat-match.js parseBank (the S28 schema + hoochat-bank.js's text rules, rule #7 included);
 //     any refused row stops the build (exit 1, ids and reasons only, never text);
 //   - default: APPROVED answers only, and only the intents (and topics) that have one: a customer bank. Today no row is approved
 //     (the owner / expert approves; the builder never does), so the default output is an empty bank;
 //   - --drafts: also "draft" and "needs-expert-review" rows, for the owner's dev-mode try-out (hoochat-core.js shows non-approved rows
 //     in dev mode only).
-// DORMANT: no page and not the module's own script list (hoochat/hoochat-config.js SCRIPTS) loads the output; the module switch
-// (HOOCHAT_ON) stays false and tools/build-site.mjs never publishes hoochat/. Nothing is sent anywhere. "<" is escaped in the output.
+// DORMANT: no page and not the module's own script list (hoochat-config.js SCRIPTS) loads the output; the module switch
+// (HOOCHAT_ON) stays false and tools/build-site.mjs never publishes the module folder. Nothing is sent anywhere. "<" is escaped in the output.
 // Tests: tests/unit/hoochat-s29-1214.test.js (G1).
 import { readFileSync, writeFileSync } from "node:fs";
-import { basename, resolve } from "node:path";
+import { basename, join, resolve } from "node:path";
 import { createRequire } from "node:module";
 import { pathToFileURL } from "node:url";
 import { allowedPath, bankFiles } from "./hoochat-eval.mjs";
+import { REPO } from "./eval-guard.mjs";
 
 const require = createRequire(import.meta.url);
-const M = require("../hoochat/hoochat-match.js");
+const M = require(join(REPO, "hoochat", "hoochat-match.js"));
 
 /** the texts of bank files / folders (testset*, _bad and _redo-* never read) @param {string[]} paths */
 export function readBank(paths) {

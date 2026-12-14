@@ -23,8 +23,11 @@
   var BK = function () { return root.LQHooBank || (isNode ? require("./hoochat-bank.js") : null); };
 
   /** decision thresholds (set with leave-one-out on the bank's own phrasings, never on a testset) */
-  var THRESHOLDS = { answer: 0.45, margin: 0.10, clarify: 0.30, sensitive: { answer: 0.60, margin: 0.20 }, chipMin: 0.12 };
+  var THRESHOLDS = { answer: 0.20, margin: 0.03, clarify: 0.15, sensitive: { answer: 0.35, margin: 0.10 }, chipMin: 0.08, multiMargin: 0.15 };
   var KW_LIFT = 0.55, TOPIC_LIFT = 0.10, SIM_DICE = 0.5;
+  /** S29: the phrasing score mixes the intent CENTROID (cosine of idf-weighted word + character features over all its phrasings) with
+   *  the best single phrasing; set with leave-one-out on the real bank's own phrasings (never on a testset) */
+  var MIX = { centroid: 1, best: 0, kw: KW_LIFT, topic: TOPIC_LIFT };
   var CTX_MS = 30 * 60 * 1000;
 
   var HIDDEN = /[\u0000-\u001F\u007F-\u009F\u00AD\u061C\u180E\u200B-\u200F\u202A-\u202E\u2060-\u2069\uFEFF]|\u034F/g;
@@ -98,6 +101,19 @@
     for (var k = 2; k <= 3; k++) for (var i = 0; i + k <= s.length; i++) out[s.slice(i, i + k)] = 1;
     return out;
   }
+
+  /** Thai / Latin words of a normalized text (Intl.Segmenter when the browser has it; otherwise none and the characters carry it)
+   *  @param {string} n @returns {Object<string, number>} */
+  var SEG = (function () { try { return typeof Intl !== "undefined" && Intl.Segmenter ? new Intl.Segmenter("th", { granularity: "word" }) : null; } catch (e) { return null; } })();
+  function words(n) {
+    var out = {}, s = n.replace(TIME, "").replace(TONES, "");
+    if (!SEG || !s) return out;
+    var it = SEG.segment(s)[Symbol.iterator](), x;
+    while (!(x = it.next()).done) if (x.value.isWordLike && x.value.segment.length >= 2) out["\u0001" + x.value.segment] = 1;
+    return out;
+  }
+  /** the features of a normalized text: character 2- and 3-grams + words @param {string} n */
+  function feats(n) { return Object.assign(grams(n), words(n)); }
 
   // ---- the v2 bank ----
   var ID_RE = /^[a-z0-9][a-z0-9_-]{0,31}(?:\.[a-z0-9][a-z0-9_-]{0,31}){0,2}$/;
@@ -203,7 +219,7 @@
     var df = {};
     (bank.intents || []).forEach(function (x) {
       if (!ix.topics[x.topic]) return;
-      var ph = (x.phrasings[lang] || []).map(function (p) { var n = normalize(p); return { n: n, g: grams(n) }; }).filter(function (p) { return p.n; });
+      var ph = (x.phrasings[lang] || []).map(function (p) { var n = normalize(p); return { n: n, g: feats(n) }; }).filter(function (p) { return p.n; });
       var it = { id: x.id, topic: x.topic, label: x.label, sensitive: x.sensitive === true, care: x.care === true, panel: x.panel === true, legacy: ix.topics[x.topic].legacy,
         kw: (x.keywords || []).map(normalize).filter(Boolean), ph: ph };
       var seen = {};
@@ -226,17 +242,51 @@
     if (!wq || !wp) return 0;
     return SIM_DICE * (2 * shared / (wq + wp)) + (1 - SIM_DICE) * (shared / wp);
   }
+  /** the unit idf vector of a feature set @param {any} ix @param {Object<string, number>} g */
+  function unit(ix, g) {
+    var v = {}, s = 0;
+    Object.keys(g).forEach(function (k) { var w = has(ix.idf, k) ? ix.idf[k] : ix.unseen; v[k] = w; s += w * w; });
+    s = Math.sqrt(s) || 1;
+    Object.keys(v).forEach(function (k) { v[k] /= s; });
+    return v;
+  }
+  /** cosine of a query unit vector with an intent's centroid (the normalized sum of its phrasings' unit vectors) @param {any} ix @param {any} it @param {any} qv */
+  function centroidSim(ix, it, qv) {
+    if (!it.cen) {
+      var c = {}, s = 0;
+      it.ph.forEach(function (p) { var v = unit(ix, p.g); Object.keys(v).forEach(function (k) { c[k] = (c[k] || 0) + v[k]; }); });
+      Object.keys(c).forEach(function (k) { s += c[k] * c[k]; });
+      s = Math.sqrt(s) || 1;
+      Object.keys(c).forEach(function (k) { c[k] /= s; });
+      it.cen = c; it.cenOf = it.ph.length;
+    }
+    var dot = 0;
+    Object.keys(qv).forEach(function (k) { if (it.cen[k]) dot += qv[k] * it.cen[k]; });
+    return dot;
+  }
   /** every intent's score for a normalized text, best first @param {any} ix @param {string} n */
   function scoreAll(ix, n) {
-    var q = grams(n), topicHit = {};
+    var q = feats(n), qv = unit(ix, q), topicHit = {};
     Object.keys(ix.topics).forEach(function (t) { if (ix.topics[t].kw.some(function (k) { return n.indexOf(k) >= 0; })) topicHit[t] = true; });
+    // intent keyword spans; a hit lying wholly inside another intent's LONGER hit does not count ("ฤกษ์" inside "ฤกษ์แต่ง")
+    var spans = [];
+    ix.list.forEach(function (it) {
+      it.kw.forEach(function (k) { for (var at = n.indexOf(k); at >= 0; at = n.indexOf(k, at + 1)) spans.push({ id: it.id, a: at, b: at + k.length }); });
+    });
+    var kwOk = {};
+    spans.forEach(function (x) {
+      var inside = spans.some(function (y) { return y.id !== x.id && y.b - y.a > x.b - x.a && y.a <= x.a && y.b >= x.b; });
+      if (!inside) kwOk[x.id] = true;
+    });
     var out = ix.list.map(function (it) {
       var s = 0;
-      it.ph.forEach(function (p) { var v = sim(ix, q, p.g); if (v > s) s = v; });
-      var kw = it.kw.some(function (k) { return n.indexOf(k) >= 0; });
+      if (MIX.best > 0) it.ph.forEach(function (p) { var v = sim(ix, q, p.g); if (v > s) s = v; });
+      if (it.cen && it.cenOf !== it.ph.length) it.cen = null; // the phrasings changed (leave-one-out)
+      s = MIX.centroid * centroidSim(ix, it, qv) + MIX.best * s;
+      var kw = kwOk[it.id] === true;
       var tk = ix.topics[it.topic].kw.some(function (k) { return n.indexOf(k) >= 0; });
-      if (kw) { s += (1 - s) * KW_LIFT; topicHit[it.topic] = true; }
-      if (tk) s += (1 - s) * TOPIC_LIFT;
+      if (kw) { s += (1 - s) * MIX.kw; topicHit[it.topic] = true; }
+      if (tk) s += (1 - s) * MIX.topic;
       return { intent: it.id, topic: it.topic, score: Math.round(Math.min(1, s) * 1000) / 1000, kw: kw };
     });
     out.sort(function (a, b) { return b.score - a.score || (a.intent < b.intent ? -1 : 1); });
@@ -256,7 +306,9 @@
     var it = ix.intents[top.intent], margin = top.score - (second ? second.score : 0);
     var need = it.sensitive ? T.sensitive : T;
     // a topic the person named (a keyword) wins over a look-alike of another topic: "ดวงการงาน" is never answered as money
+    // S29: two or more topics named ("เรื่องเงินกับเรื่องแฟน"): answer only with a wide margin, else ask which one
     var named = !S.topics.length || S.topics.indexOf(top.topic) >= 0;
+    if (S.topics.length >= 2) need = { answer: need.answer, margin: Math.max(need.margin, T.multiMargin) };
     if (named && top.score >= need.answer && margin >= need.margin) return result(ix, "answer", it, { confidence: top.score, band: "high", month: month, candidates: cands });
     // one clarifying question: the best intent of each topic named, else the best intents
     var picks = [];
@@ -374,7 +426,7 @@
     return missing ? null : { bubbles: bubbles, ask: ask };
   }
 
-  var api = { THRESHOLDS: THRESHOLDS, normalize: normalize, monthOf: monthOf, isFollowUp: isFollowUp, grams: grams, validateAnswer: validateAnswer,
+  var api = { THRESHOLDS: THRESHOLDS, MIX: MIX, feats: feats, normalize: normalize, monthOf: monthOf, isFollowUp: isFollowUp, grams: grams, validateAnswer: validateAnswer,
     parseBank: parseBank, buildIndex: buildIndex, scoreAll: scoreAll, match: match, route: route, evaluate: evaluate, pickAnswer: pickAnswer,
     fillBubbles: fillBubbles, MARKS: MARKS };
   if (isNode) module.exports = api; else root.LQHooMatch = api;
