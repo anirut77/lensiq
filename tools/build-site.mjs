@@ -3,6 +3,7 @@
 //
 // Only what the browser needs is published: the *.html pages, the root page scripts/styles they load (*.js, *.css,
 // including sw.js), i18n/*.js, vendor/** (models, WASM runtimes, self-hosted fonts), art/fortune/*.svg, .nojekyll and the licence notices.
+// Public TEST site only (isDevOnly: never in a --customer bundle): dev-updates/, fakjai/ and the art/ux/ + art/brand/ images.
 // Server code (server.py, tryon.py, pdfconvert.py, the API Worker in backend/), tests/, tools/, docs/, types/, package*.json, configs, certs/,
 // logs/ and data/ are never copied. Files come from `git ls-files` (tracked files only, so git-ignored local files such
 // as the non-commercial vendor/models/faceparse-*.onnx are never published), read from the working tree.
@@ -44,11 +45,13 @@ export const ALLOW = [
   /^(404\.html|sitemap\.xml|robots\.txt)$/, // promotion basics (tools/promo-meta.mjs)
   /^share\/og-[a-z]+\.png$/,     // share preview images, one per category (tools/share-src/)
   /^LICENSE$/, /^LICENSES\/[^/]+$/, // attribution notices for the bundled third-party models/libraries
-  /^dev-updates\/[\w-]+\.(html|js|css|json)$/ // dev-only "updated" dots (owner inbox 91/92): public test site only, never a customer bundle
+  /^dev-updates\/[\w-]+\.(html|js|css|json)$/, // dev-only "updated" dots (owner inbox 91/92): public test site only, never a customer bundle
+  // owner inbox 132.4: the venting module and the new art on the public TEST site only (dev-only below: never a customer bundle)
+  /^fakjai\/[\w-]+\.(html|js|css)$/, /^art\/(ux|brand)\/[\w-]+\.(avif|webp|png|jpg)$/
 ];
 
-/** The dev-only files (dev-updates/index.html, its scripts, the generated manifest): left out of every customer bundle. */
-export const isDevOnly = rel => /^dev-updates\//.test(rel);
+/** The dev-only files (dev-updates/, and since owner inbox 132.4 fakjai/, art/ux/, art/brand/): left out of every customer bundle. */
+export const isDevOnly = rel => /^(dev-updates|fakjai|art\/ux|art\/brand)\//.test(rel);
 /** files of a customer bundle: the published list without the dev-only files */
 export const customerFiles = files => files.filter(f => !isDevOnly(f));
 /** the manifest of the dots: written into the built site by the Pages workflow (node tools/dev-updates.mjs --out

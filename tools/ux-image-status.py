@@ -51,13 +51,13 @@ _spec.loader.exec_module(UXI)
 OUT = os.path.join(UXI.REVIEW, "ux", "IMAGE-STATUS-TH.md")
 MAN = os.path.join(REPO, "art", "ux", "manifest.json")
 ART_JS = os.path.join(REPO, "lensiq-ux-art.js")
-WIRE_CLASSES = {"P", "S", "Z", "R", "AP", "LK", "FS", "EB", "SM", "DY", "BD"}
+WIRE_CLASSES = {"P", "S", "Z", "R", "AP", "LK", "FS", "EB", "SM", "DY", "BD", "G"}
 # passes but has no page placement (never encoded, listed as "ready" with the reason)
 NO_PLACE = {"EB4": "คิ้วหนาเต็ม — หน้าอ่านโหงวเฮ้งวัดความหนาคิ้วจากจุด 68 จุดไม่ได้ จึงไม่มีผลชนิดนี้ให้แสดงภาพ"}
 WIRE_CODES = {"B01", "B04"}
-# encoded and kept in art/ux/ but wired nowhere yet (slot S10d, owner entry 124): the B2B category heroes G05-G11 for the
-# cat-*.html pages, where no UX module has a placement (no new page hook: the off state of those pages must not change)
-PARK_CLASSES = {"G"}
+# encoded but wired nowhere (slot S10d parked the B2B heroes G05-G11 here; owner entry 132.7 placed them at the top of the
+# cat-*.html pages behind the UX switch, slot S15, so G is wired now and nothing is parked)
+PARK_CLASSES = set()
 OUTLINE_CLASSES = set("PSVZK") | {"SM"}
 # looked at by eye (things a pixel check cannot see); a code here FAILS until the owner sends a new file (remove the line then)
 MANUAL = {

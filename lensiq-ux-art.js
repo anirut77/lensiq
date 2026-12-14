@@ -35,6 +35,9 @@
  *     buddha / buddhaNote text of the Thai tab (#pn-th), whole (object-fit contain), no radius, no overlay, never a
  *     background, never on a share card (the share canvas of horoscope.js is not touched)
  *   a code that is not wired (failed check, not landed) keeps today's dot / SVG / nothing
+ * B2B category heroes (slot S15, owner entry 132.7): the seven cat-*.html pages (main.cat[data-cat]) get their hero G05-G11 at
+ *   the top of the page hero (section.pd-hero, before the eyebrow): whole picture (contain, 16:9 box, no crop), lazy,
+ *   decorative (alt "", aria-hidden: the page heading names the category), hidden in crisis / calm / print like every picture
  * Tests: tests/unit/ux-s10-images-1213.test.js, tests/unit/ux-s10f-art4-1213.test.js. Status: ~/Desktop/LENSIQ-review/ux/IMAGE-STATUS-TH.md (tools/ux-image-status.py). */
 (function (root) {
   "use strict";
@@ -99,6 +102,13 @@
     FS3: ["fakduang-face-fs3", [160, 320], "jpg"],
     FS4: ["fakduang-face-fs4", [160, 320], "jpg"],
     FS5: ["fakduang-face-fs5", [160, 320], "jpg"],
+    G05: ["lensiq-cat-g05", [540, 1080], "jpg"],
+    G06: ["lensiq-cat-g06", [540, 1080], "jpg"],
+    G07: ["lensiq-cat-g07", [540, 1080], "jpg"],
+    G08: ["lensiq-cat-g08", [540, 1080], "jpg"],
+    G09: ["lensiq-cat-g09", [540, 1080], "jpg"],
+    G10: ["lensiq-cat-g10", [540, 1080], "jpg"],
+    G11: ["lensiq-cat-g11", [540, 1080], "jpg"],
     LK01: ["lensiq-look-lk01", [128, 256], "jpg"],
     LK02: ["lensiq-look-lk02", [128, 256], "jpg"],
     LK03: ["lensiq-look-lk03", [128, 256], "jpg"],
@@ -335,6 +345,15 @@
   /** placement -> [CSS width, CSS height] (px); the file is picked for 2x screens on the longest side */
   var PLACE4 = { app: [40, 40], appcard: [44, 44], look: [64, 64], face: [72, 90], brow: [96, 72], siamsi: [88, 88], slip: [72, 72],
     deity: [84, 105], buddha: [96, 120] };
+  /** cat-*.html (main.cat data-cat) -> its category hero (owner entry 124 order); HERO = CSS box (px) of the hero, 16:9 */
+  var CAT = { education: "G05", fortune: "G06", health: "G07", hr: "G08", marketing: "G09", security: "G10", studio: "G11" };
+  var HERO = [540, 304];
+  /** picture data of the hero of a category, or null: every step of the manifest (540 / 1080), JPEG fallback at 540 @param {any} cat */
+  var heroPic = function (cat) {
+    var c = Object.prototype.hasOwnProperty.call(CAT, String(cat)) ? /** @type {any} */ (CAT)[String(cat)] : "";
+    if (!c || !has(c)) return null;
+    return { code: c, w: HERO[0], h: HERO[1], avif: srcset(c, HERO[0], "avif"), webp: srcset(c, HERO[0], "webp"), src: src(c, HERO[0] / 2, /** @type {any} */ (WIRED)[c][2]) };
+  };
   /** app icon of a link or path (folders, query and hash ignored) @param {any} href */
   var appCode = function (href) {
     var p = String(href || "").split("#")[0].split("?")[0], f = p.slice(p.lastIndexOf("/") + 1);
@@ -366,7 +385,8 @@
     ".lqa-siamsi{width:88px;height:88px}.lqa-slip{width:72px;height:72px}" +
     ".lqa-deity{width:84px;height:105px;border-radius:10px;overflow:hidden;box-shadow:0 0 0 3px #fff,0 0 0 5px var(--c,#674ff2)}" +
     "@media (max-width:600px){.lqa-deity{width:56px;height:70px}}" +
-    "dd.lqa-has{display:flow-root}.lqa-buddha{float:right;width:96px;height:120px;margin:0 0 8px 12px}.lqa-buddha img{object-fit:contain}";
+    "dd.lqa-has{display:flow-root}.lqa-buddha{float:right;width:96px;height:120px;margin:0 0 8px 12px}.lqa-buddha img{object-fit:contain}" +
+    ".lqa-pic.lqa-hero{display:block;width:100%;max-width:540px;height:auto;aspect-ratio:540/304;margin:0 auto 14px;border-radius:14px;overflow:hidden}";
   /** @param {any} c */
   var inDeck = function (c) { return Object.prototype.hasOwnProperty.call(DECK, String(c)); };
   /** a deck face file: the smallest step whose width >= 2 x cssW (else the largest); "" when not in DECK or a wrong format
@@ -401,7 +421,7 @@
   W.LQArt = { WIRED: WIRED, TOPIC: TOPIC, SCI: SCI, ZODIAC: ZODIAC, SIGNS: SIGNS, POSE: POSE, PLACE: PLACE, DECK: DECK,
     has: has, src: src, srcset: srcset, face: face, faceSet: faceSet, sciCode: sciCode, allowed: allowed, on: on,
     APP: APP, LOOK: LOOK, FACE: FACE, BROW: BROW, DAY: DAY, BUDDHA: BUDDHA, SIAMSI: SIAMSI, BG4: BG4, PLACE4: PLACE4, CSS4: CSS4,
-    appCode: appCode, dayIndex: dayIndex, pic4: pic4 };
+    appCode: appCode, dayIndex: dayIndex, pic4: pic4, CAT: CAT, HERO: HERO, heroPic: heroPic };
   if (!D || !on()) return;
   var doc = D, H = doc.documentElement;
   var loc = W.location || {};
@@ -457,6 +477,31 @@
     return true;
   };
 
+  /** the category hero at the top of a cat-*.html page (first child of its section.pd-hero), once; on error it goes and the
+   * page stays as it is today (data-lqa-x: never asked for again on this page); true when it is there */
+  var setHero = function () {
+    var main = doc.querySelector("main.cat[data-cat]"), box = main && main.querySelector(":scope > section.pd-hero");
+    var d = box ? heroPic(main.getAttribute("data-cat")) : null;
+    if (!box || !d) return false;
+    if (box.querySelector(":scope > .lqa-hero")) return true;
+    if (box.getAttribute("data-lqa-x") === d.code) return false;
+    var p = doc.createElement("picture");
+    p.className = "lqa-pic lqa-hero"; p.setAttribute("data-lqa", d.code); p.setAttribute("aria-hidden", "true");
+    ["avif", "webp"].forEach(function (f) {
+      var s = doc.createElement("source");
+      s.setAttribute("type", "image/" + f); s.setAttribute("srcset", d[f]); s.setAttribute("sizes", "(max-width: 572px) calc(100vw - 32px), 540px");
+      p.appendChild(s);
+    });
+    var im = doc.createElement("img");
+    im.setAttribute("width", String(d.w)); im.setAttribute("height", String(d.h));
+    im.setAttribute("alt", ""); im.setAttribute("loading", "lazy"); im.setAttribute("decoding", "async");
+    im.addEventListener("error", function () { box.setAttribute("data-lqa-x", d.code); if (p.parentNode === box) box.removeChild(p); });
+    im.setAttribute("src", d.src);
+    p.appendChild(im);
+    box.insertBefore(p, box.firstChild);
+    return true;
+  };
+
   if (!/(^|\s)lq-ft(\s|$)/.test(String(H.className || ""))) {
     /* a system page (no lq-ft): only the app icon of the page title and of the cat-*.html cards. A page with no such target
      * gets nothing at all: no style, no element, no observer */
@@ -469,6 +514,7 @@
           var a = card.querySelector("a.sl-go[href]"), top = card.querySelector(".cat-top"), c = a ? appCode(a.getAttribute("href")) : "";
           if (top && has(c)) { css4(true); if (set4(top, c, "appcard", top.firstChild)) n++; }
         });
+        if (doc.querySelector("main.cat[data-cat] > section.pd-hero")) { css4(true); if (setHero()) n++; }
       } catch (e) { /* the art layer must never break a page */ }
       return n;
     };
@@ -562,6 +608,7 @@
   var scan4 = function () {
     var t = doc.querySelector("h1"), ac = appCode(loc.pathname);
     if (t && has(ac)) set4(t, ac, "app", t.firstChild);
+    setHero(); // cat-fortune.html is a fortune page (lq-ft): its category hero comes here
     // faceread: illustrated look cards over the SVG (the card id comes from the suggestion rule of lensiq-look.js)
     var LQL = W.LQLook, rules = (LQL && LQL.RULES) || [];
     [].forEach.call(doc.querySelectorAll(".lq-look-item[data-look-id] > .lq-look-card"), function (/** @type {any} */ box) {
