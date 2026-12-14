@@ -26,6 +26,11 @@
 // RE-LOCK relock2 (2026-12-14, slot S17b, owner entries 130 + 134 under 132-5 'relock the ?v pins of lensiq-ux-art.js'):
 // lensiq-ux-art.js bytes change again (mascot animations; X2 had already changed them at ?v=2), so its one MODULES entry is
 // "lensiq-ux-art.js?v=3" (was ?v=2). Only the ?v literal in D4 changed; nothing else.
+// RE-LOCK relock7 (2026-12-14, slot S23c, OWNER-APPROVED: owner inbox entry 132 item 5, "relocks approved (X2 and the ?v pins)"; on integ-train-1214c 5593958c = main 45277179 + S24c + S26): D4 re-pins fortune.html,
+//      tarot.html and lek7.html, whose only change is i18n ?v literals for the S23 EN / ZH language fixes. Every other pin
+//      (lensiq-ux.js / MODULES as S17b set them) and assertion unchanged.
+//      (Numbered after every repo and field folder: S23 / S23b used unmerged numbers with other bytes, S25b holds the next ones.
+//      S25b relocks the same pins for lensiq-busy.js ?v=5; whichever merges second re-takes these hashes on top of the other.)
 "use strict";
 const test = require("node:test");
 const assert = require("node:assert/strict");
@@ -114,9 +119,9 @@ test("D3 G05-G11 encoded (540 / 1080, AVIF + WebP + JPEG), wired as the cat-page
 test("D4 switch OFF: budget pages and cat-* pages keep their bytes; MODULES as on main (?v=1 pinned); nav.js / build-site untouched", () => {
   const PIN = {
     "help.html": "7fbd28a35dbd77613d992bcde43bddc12f0fe6d8c8bf2638f6dca3a2cbb83d9e",
-    "fortune.html": "1a17840ead1c208c93df2ca725c3358dd03de24c55df72f470b790768812fe81",
-    "tarot.html": "844dc7ffd74f04fae0d2b1b79793ceb80138a7287578584f1e3f1b11e4a1d3bb",
-    "lek7.html": "6afa10a7101e9c9e94505c31144d92bf6141ac44895ebe1cab1958af4f49500b",
+    "fortune.html": "de440d329074338a329f2f91f195d843c06dcec55177e315030979f490cdf08d", // relock7 (S23c: ?v of zh-fortune-hub.js only)
+    "tarot.html": "c2823950fc7baf96765d7503985dc7651ef6977e663205fed44182e0922918de", // relock7 (S23c: ?v of zh-fortune-tarot.js / zh-kb-siamsee.js only)
+    "lek7.html": "a330e7a06127c25ee9ddb50023fe1e209356b69ba2e8579ad34c53d59def326d", // relock7 (S23c: ?v of zh-fortune-lifecal.js / zh-kb-lifecal.js only)
     "cat-education.html": "60087e4214eda71f9765ca5b271e91968a69ed083399a9a231644cc011815ac2",
     "cat-fortune.html": "47864b41d08374f68a66fe9b2d6f61a15e6552b55123d183b23d241e0f377b11",
     "cat-health.html": "50c0cf75111880420e362622759fdc2797d9668ac22c2c0d727a35b3c8475001",

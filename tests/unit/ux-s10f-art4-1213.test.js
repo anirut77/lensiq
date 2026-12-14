@@ -39,6 +39,12 @@
 // RE-LOCK relock6 (2026-12-14, slot S17b, owner entries 130 + 134 under 132-5 'relock the ?v pins of lensiq-ux-art.js'):
 // lensiq-ux-art.js bytes change again (mascot animations; X2 had already changed them at ?v=2), so its one MODULES entry is
 // "lensiq-ux-art.js?v=3" (was ?v=2). F6's digest is re-taken with exactly one changed file, lensiq-ux.js (that ?v only). Only the ?v literal and the one digest in F6 changed; nothing else.
+// RE-LOCK relock11 (2026-12-14, slot S23c, OWNER-APPROVED: owner inbox entry 132 item 5, "relocks approved (X2 and the ?v pins)"; on integ-train-1214c 5593958c = main 45277179 + S24c + S26): F6's one digest is re-taken
+//      on top of S17b's relock6 with exactly three pages changed, each only in i18n ?v literals for the S23 EN / ZH language
+//      fixes: tarot.html (zh-fortune-tarot.js?v=9, zh-kb-siamsee.js?v=6), horoscope.html (zh-fortune-horoscope.js?v=11) and
+//      booth.html (zh-rt-booth.js?v=5). faceread.html / teamface.html and every script in the digest keep their bytes.
+//      (Numbered after every repo and field folder: S23 / S23b used unmerged numbers with other bytes, S25b holds the next ones.
+//      S25b relocks the same pins for lensiq-busy.js ?v=5; whichever merges second re-takes these hashes on top of the other.)
 "use strict";
 const test = require("node:test");
 const assert = require("node:assert/strict");
@@ -224,7 +230,7 @@ test("F6 switch OFF: zero byte change; inert when off on a system page", () => {
     "cat-health.html", "cat-hr.html", "cat-marketing.html", "cat-security.html", "cat-studio.html"].concat(PAGES.map(p => p + ".html"));
   const d = crypto.createHash("sha256");
   for (const f of FILES) d.update(f + "\0" + sha(f) + "\n");
-  assert.equal(d.digest("hex"), "87d5e9cea48623d4bd6326f78ea8a4eba9daf328b36ee4569cdfb3bf4c8b7794", "pages + scripts as on main (S15 relock2: build-site, lensiq-ux.js; S21 relock3: booth / faceread / teamface .html, owner entry 140; S20 relock5: lensiq-facevault.js ?v=2 on attendance / booth / customers / exam / exam-hall / exam-lab)");
+  assert.equal(d.digest("hex"), "4f8e59fecb9a1b7f1bbdd12e7dcee8fac9c314083a506a0e9b27dcf34aa07b11", "pages + scripts as on main (S23c relock11: i18n ?v on tarot / horoscope / booth .html; S15 relock2: build-site, lensiq-ux.js; S21 relock3: booth / faceread / teamface .html, owner entry 140; S20 relock5: lensiq-facevault.js ?v=2 on attendance / booth / customers / exam / exam-hall / exam-lab)");
   const mods = /var MODULES = \[([^\]]*)\]/.exec(read("lensiq-ux.js"));
   assert.deepEqual([...mods[1].matchAll(/"([^"]+)"/g)].map(x => x[1]), ["lensiq-ux-brand.js?v=1", "lensiq-ux-result.js?v=1",
     "lensiq-ux-ritual.js?v=1", "lensiq-ux-today.js?v=1", "lensiq-ux-biz.js?v=1", "lensiq-ux-art.js?v=3", "lensiq-ux-deck.js?v=1"]);
