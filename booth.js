@@ -240,6 +240,22 @@ function hitBox(frame, fx, fy, slack = 0.08) {
   for (const r of frame) { const b = r.box, d = Math.hypot(fx - Math.max(b.x, Math.min(fx, b.x + b.w)), fy - Math.max(b.y, Math.min(fy, b.y + b.h))); if (d <= bd) { bd = d; best = r; } }
   return best;
 }
+/* แป้นพิมพ์แทนการแตะกรอบ (owner inbox 140, a11y): รหัสที่ระบบจำได้ในภาพ ไม่ซ้ำ ตามลำดับกรอบ = กรอบที่แตะเลือกได้ */
+function joinChoices(frame) { const out = []; for (const r of frame || []) if (r && r.id && !out.includes(r.id)) out.push(r.id); return out; }
+/* ปุ่มเลือกผู้เข้าร่วม: ปุ่มจริง (Tab / Enter / Space) กดแล้วเหมือนแตะกรอบใบหน้าของคนนั้น ข้อความบนปุ่ม = รหัสบนกรอบ */
+const JOIN_PICK_CAP = "หรือเลือกรหัสผู้เข้าร่วม";
+function joinPickEl(doc, ids, onPick) {
+  const g = doc.createElement("div"), cap = doc.createElement("span");
+  g.id = "joinPick"; g.className = "join-pick"; g.setAttribute("role", "group"); g.setAttribute("aria-labelledby", "joinPickCap");
+  cap.id = "joinPickCap"; cap.className = "hint"; cap.textContent = JOIN_PICK_CAP; g.appendChild(cap);
+  for (const id of ids) {
+    const b = doc.createElement("button");
+    b.type = "button"; b.className = "btn ghost"; b.textContent = id;
+    b.addEventListener("click", () => onPick(id));
+    g.appendChild(b);
+  }
+  return g;
+}
 
 function visitorStats(v) {
   const emoAvg = v.emo.map(x => v.frames ? x / v.frames : 0);
@@ -663,7 +679,7 @@ if (typeof document !== "undefined" && typeof faceapi !== "undefined" && typeof 
     else {
       if (UA) UA.stop();
       if (SCB) scbFinish();
-      sched.stop(); frames.clear();
+      sched.stop(); frames.clear(); clearJoinPick();
       hub.cams.forEach(c => c.overlay.getContext("2d").clearRect(0, 0, c.overlay.width, c.overlay.height));
       persist(); render(0); $("#fps").textContent = "หยุดแล้ว";
     }
@@ -776,7 +792,13 @@ if (typeof document !== "undefined" && typeof faceapi !== "undefined" && typeof 
 
   // ---------- กิจกรรม: แตะกรอบใบหน้าบนภาพเพื่อเลือกผู้เข้าร่วม ----------
   const joinMsg = (t, c) => { const msg = $("#joinMsg"); msg.textContent = t; msg.className = "form-msg " + c; };
+  function clearJoinPick() {
+    const g = document.getElementById("joinPick"); if (!g) return;
+    const had = g.contains(document.activeElement); g.remove(); if (had) $("#join").focus(); // โฟกัสไม่หลุดหาย
+  }
+  function showJoinPick(ids) { clearJoinPick(); $("#joinMsg").after(joinPickEl(document, ids, markJoin)); }
   function markJoin(id) {
+    clearJoinPick();
     const act = $("#activity").value.trim() || "กิจกรรม";
     const r = markActivity(S, id, act);
     picked = { id, at: performance.now() };
@@ -784,10 +806,11 @@ if (typeof document !== "undefined" && typeof faceapi !== "undefined" && typeof 
     persist(); render(inFrameNow());
   }
   function join() {
+    clearJoinPick();
     if (!running) return joinMsg("กรุณากดเริ่มนับผู้เข้าชมก่อน", "err");
-    const known = [...new Set(lastFrameAll().filter(r => r.id).map(r => r.id))];
+    const known = joinChoices(lastFrameAll());
     if (!known.length) return joinMsg("ยังไม่พบใบหน้าที่ระบบจำได้ ให้ผู้เข้าร่วมหันหน้าเข้ากล้อง 1-2 วินาที", "err");
-    if (known.length > 1) return joinMsg(`มี ${known.length} คนในกล้อง แตะกรอบใบหน้าของผู้เข้าร่วมบนภาพ`, "");
+    if (known.length > 1) { joinMsg(`มี ${known.length} คนในกล้อง แตะกรอบใบหน้าของผู้เข้าร่วมบนภาพ`, ""); return showJoinPick(known); }
     markJoin(known[0]);
   }
   function tapBox(c, ev) {
@@ -1007,3 +1030,4 @@ if (typeof document !== "undefined" && typeof faceapi !== "undefined" && typeof 
 })();
 
 if (typeof module !== "undefined" && module.exports) module.exports = { CFG, EMO, qualityFlags, dayKey, dist, blend, newState, newRuntime, runtime, dropRuntime, nearest, nearestCand, observe, noteTimeline, inFrameCount, inFrameUnion, normalizeRoles, camStats, hourlyByCam, buildStatsCsv, touchVisitor, hitBox, visitorStats, aggregate, markActivity, purgeFaces, autoPurge, serializeState, restoreState };
+if (typeof module !== "undefined" && module.exports) Object.assign(module.exports, { joinChoices, joinPickEl });
