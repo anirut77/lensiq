@@ -26,6 +26,31 @@ const DEFAULT_PRODUCTS = [
   { id: "d-tumbler", name: "แก้วเก็บความเย็น LENSIQ", sku: "MRC-TMB-01", price: 290, barcode: "" },
   { id: "d-tee", name: "เสื้อยืด LENSIQ", sku: "MRC-TEE-01", price: 350, barcode: "" }
 ];
+/* S20 (Codex security/client.md): the thumbnail kept with a product in IndexedDB is a small icon, not the 224 px camera
+   crop (the row shows it at 56 / 44 CSS px; 96 px is enough for a 2x screen and keeps less of the scene) */
+const THUMB_PX = 96;
+/* S20: "delete all checkout data on this device" — the run-time texts (translated by i18n/*-rt-checkout.js) */
+const CLEAR_ALL_TEXT = Object.freeze({
+  confirm: "ลบข้อมูลสแกนสินค้าทั้งหมดในเครื่องนี้? (สินค้า ตัวอย่างภาพ รูปย่อ ตะกร้า สต็อก ประวัติการขาย และการตั้งค่า) การลบนี้ย้อนกลับไม่ได้",
+  done: "ลบข้อมูลสแกนสินค้าในเครื่องนี้แล้ว",
+  failed: "ลบข้อมูลสินค้าที่สอนไว้ไม่สำเร็จ กรุณาปิดแท็บอื่นของหน้านี้แล้วลองใหม่"
+});
+/** S20: remove every co-* localStorage key and the co-checkout IndexedDB (products, samples, thumbnails); nothing else.
+ *  Resolves {keys, db}: db false when the database could not be deleted (blocked / error / no IndexedDB). Never throws.
+ *  @param {any} ls localStorage @param {any} idb indexedDB */
+function clearLocalData(ls, idb, name = "co-checkout") {
+  const keys = [];
+  try { for (let i = 0; ls && i < ls.length; i++) { const k = ls.key(i); if (typeof k === "string" && k.indexOf("co-") === 0) keys.push(k); } } catch { /* blocked */ }
+  keys.forEach(k => { try { ls.removeItem(k); } catch { /* ignore */ } });
+  return new Promise(res => {
+    if (!idb || typeof idb.deleteDatabase !== "function") return res({ keys, db: false });
+    try {
+      const r = idb.deleteDatabase(name);
+      r.onsuccess = () => res({ keys, db: true });
+      r.onerror = r.onblocked = () => res({ keys, db: false });
+    } catch { res({ keys, db: false }); }
+  });
+}
 /* สินค้าเริ่มต้นชุดเก่า (ก่อนเปลี่ยนแบรนด์) — ถ้ายังไม่ถูกแก้ไขและไม่มีตัวอย่างภาพ จะถูกแทนด้วยชุดใหม่ */
 const LEGACY_DEFAULT_IDS = ["p-350", "p-600", "p-1500", "p-alk", "p-spk"];
 function isUntouchedLegacy(p, sampleCount = 0) {
@@ -741,11 +766,20 @@ if (typeof document !== "undefined") (() => {
   });
 
   // ---------- สอนสินค้า ----------
+  /** S20: the stored thumbnail is a THUMB_PX icon drawn from the crop (never the 224 px crop itself) */
+  const thumbCv = document.createElement("canvas");
+  thumbCv.width = thumbCv.height = THUMB_PX;
+  function smallThumb() {
+    const c = thumbCv.getContext("2d");
+    c.clearRect(0, 0, THUMB_PX, THUMB_PX);
+    c.drawImage(crop, 0, 0, THUMB_PX, THUMB_PX);
+    return thumbCv.toDataURL("image/jpeg", 0.7);
+  }
   async function addSample(label, emb) {
     const s = { label, emb, fx: fx.id };
     samples.push(s); allSamples.push(s);
     const p = pById(label);
-    if (p && !p.thumb) { p.thumb = crop.toDataURL("image/jpeg", 0.7); saveProduct(p); }
+    if (p && !p.thumb) { p.thumb = smallThumb(); saveProduct(p); }
     updateCount(label);
     addSampleDB(s);
   }
@@ -878,6 +912,17 @@ if (typeof document !== "undefined") (() => {
       }).catch(dbErr);
       renderAll(); trainMsg(`นำเข้าแล้ว: ${products.length} สินค้า ${samples.length} ตัวอย่าง (รูปย่อจะสร้างใหม่เมื่อเก็บภาพเพิ่ม)`, "ok");
     } catch (err) { console.error(err); trainMsg("นำเข้าไม่สำเร็จ: " + (err instanceof SyntaxError ? "ไฟล์ JSON ไม่ถูกต้อง" : err.message), "err"); }
+  };
+  // S20: one action for every piece of checkout data on this device (products, samples, thumbnails, cart, stock, sales,
+  // settings). The open database is closed first so the delete is not blocked; the page then starts again clean.
+  if ($("#clearAllLocal")) $("#clearAllLocal").onclick = async () => {
+    if (!confirm(CLEAR_ALL_TEXT.confirm)) return;
+    stopCapture();
+    try { if (db) db.close(); } catch { /* already closed */ }
+    db = null;
+    const r = await clearLocalData(localStorage, window.indexedDB);
+    trainMsg(r.db ? CLEAR_ALL_TEXT.done : CLEAR_ALL_TEXT.failed, r.db ? "ok" : "err");
+    if (r.db) setTimeout(() => location.reload(), 600);
   };
   $("#runEval").onclick = () => {
     const out = $("#evalOut");
@@ -1131,5 +1176,5 @@ if (typeof document !== "undefined") (() => {
 if (typeof module !== "undefined" && module.exports) module.exports = {
   BG, CFG, DEFAULT_PRODUCTS, LEGACY_DEFAULT_IDS, isUntouchedLegacy, MODEL_FORMAT, MODEL_FORMATS_OK, BASIC_DIM, basicFeatures, cosine, knnPredict, decide, gateInit, gateStep, createCodeGates, looEval,
   cartAdd, cartSetQty, cartTotals, orderNo, nextSeq, dayKey, salesByProduct, findByBarcode, normBarcode,
-  stockRows, toCSV, csvCell, serializeModel, parseModel
+  stockRows, toCSV, csvCell, serializeModel, parseModel, THUMB_PX, CLEAR_ALL_TEXT, clearLocalData
 };

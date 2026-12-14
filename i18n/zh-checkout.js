@@ -88,5 +88,6 @@
   "checkout.s86": "单号",
   "checkout.s87": "感谢惠顾",
   "checkout.s88": "打印收据",
-  "checkout.s89": "完成 / 下一位顾客"
+  "checkout.s89": "完成 / 下一位顾客",
+  "checkout.s90": "删除本设备上的全部数据"
 } });

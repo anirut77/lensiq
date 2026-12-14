@@ -170,5 +170,8 @@
   "บัตร": "Card",
   "โอนเงิน": "Bank transfer",
   "ตะกร้าว่าง — วางสินค้าในกรอบกล้อง สแกนบาร์โค้ด หรือเพิ่มเอง": "Cart is empty — place a product in the camera box, scan a barcode or add manually",
-  "ไปที่แท็บ \"สอนสินค้า\" แล้วเก็บตัวอย่างภาพ": "Go to the \"Train products\" tab and capture sample images"
+  "ไปที่แท็บ \"สอนสินค้า\" แล้วเก็บตัวอย่างภาพ": "Go to the \"Train products\" tab and capture sample images",
+  "ลบข้อมูลสแกนสินค้าทั้งหมดในเครื่องนี้? (สินค้า ตัวอย่างภาพ รูปย่อ ตะกร้า สต็อก ประวัติการขาย และการตั้งค่า) การลบนี้ย้อนกลับไม่ได้": "Delete all checkout data on this device? (products, sample images, thumbnails, cart, stock, sales history and settings) This cannot be undone",
+  "ลบข้อมูลสแกนสินค้าในเครื่องนี้แล้ว": "Checkout data on this device deleted",
+  "ลบข้อมูลสินค้าที่สอนไว้ไม่สำเร็จ กรุณาปิดแท็บอื่นของหน้านี้แล้วลองใหม่": "Could not delete the trained products. Close other tabs of this page and try again"
 });
