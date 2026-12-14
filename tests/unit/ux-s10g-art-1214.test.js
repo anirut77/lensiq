@@ -18,6 +18,10 @@
 // only — NO_PLACE missed S01, the science icon of fortune.html itself: it is wired on main, but no a.ft-card / a.pd-card and no
 // hub sheet link points at fortune.html (the hub does not link to itself), so the real wiring puts it on no page (the S10
 // status report line "S01 -> hub card" was never true). Nothing else changed; no assertion removed or loosened elsewhere.
+// RELOCK 2 (2026-12-14, slot S17, owner entries 130 + 134; ~/LENSIQ-field/evals/ux-s10g-art-1214/relock2/): a NEW asset family,
+// the mascot animations (class AN, codes AN02-AN05, one animated WebP each), gets its own cap in its own lock
+// (tests/unit/ux-s17-anim-1214.test.js A2: <= 28 000 bytes per file, AN total <= 100 000). G4 keeps its 60 000-byte cap on
+// every code that is NOT an animation (same MAIN_BYTES, same bound); only the AN codes are left to the S17 cap. Nothing else changed.
 "use strict";
 const test = require("node:test");
 const assert = require("node:assert/strict");
@@ -117,8 +121,9 @@ test("G3 still failing codes stay unwired; EB4 no placement; deck 69/78", () => 
 
 test("G4 modest growth", () => {
   const m = MAN();
-  const total = Object.values(m.codes).reduce((s, e) => s + e.bytes, 0);
-  assert.ok(total <= MAIN_BYTES + 60000, "manifest bytes " + total);
+  // relock 2: the animations (class AN) are capped by ux-s17-anim-1214 A2; every other code keeps this cap
+  const total = Object.entries(m.codes).filter(([c]) => !/^AN\d\d$/.test(c)).reduce((s, [, e]) => s + e.bytes, 0);
+  assert.ok(total <= MAIN_BYTES + 60000, "manifest bytes without the animations " + total);
   const CAP = { AP: 8000, BD: 40000 };
   for (const c of ["AP19", "AP31", "BD8"]) for (const f of m.codes[c].files) assert.ok(f.bytes <= CAP[c.slice(0, 2)], f.path + " " + f.bytes);
 });
