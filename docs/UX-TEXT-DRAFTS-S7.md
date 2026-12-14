@@ -111,6 +111,15 @@ Print and kiosk use the cream icon (`<source media="print">`; kiosk = cream only
    board table `~/Desktop/LENSIQ-review/ux/PAGES-USING-CODES-TH.md` (which page uses which code) from the real wiring
    (lensiq-ux-art.js tables + the page hooks in the HTML + the S1 / S2 / S3 page tables). Lock:
    `tests/unit/ux-s10g-art-1214.test.js` (relock1: test fault, S01 has no page placement).
+- Slot S17 (owner entries 130 + 134, 2026-12-14): mascot animations. `--anim` encodes `ux/gif/<name>-f1..f6.png` (6 frames,
+   512 px, 120 ms) into ONE animated WebP each, `art/ux/mor-hoo-anNN-128.webp` (128 px = 2 x the 56 px mascot box, lossy q50,
+   finite loop count), class AN, and rewrites the ANIM block of `lensiq-ux-art.js` (byte-identical on re-run). AN02 cheer
+   23 328 B (ritual step "open"), AN03 shuffle 23 622 B (ritual shuffle step, tarot / daily), AN04 think 25 366 B (ritual focus
+   step, lek7 number steps), AN05 wave 23 978 B (hub hello, art preview only); 96 294 B in all (sources: GIF ~380-750 KB,
+   WebP ~1-1.3 MB each). Not encoded: AN01 breathe (shows พี่ฮู้, the ฝากใจ mascot) and AN06 siamsi (the GIF decodes to black
+   silhouettes). Played only while the state lasts (2.2-2.9 s, then the still), never with reduced motion, on a hidden tab, in
+   crisis / calm / print; asked for only when the state starts; switch OFF = nothing. No new text. Lock:
+   `tests/unit/ux-s17-anim-1214.test.js`; `ux-s10g-art-1214` relock2 (G4 cap excludes the AN family, capped by S17 A2).
 `--brand` rebuilds `art/brand/` from `brand/` (byte-identical on re-run). Needs Pillow >= 11 with AVIF
 (`python3 -m pip install --user "pillow>=11.3"`). No network.
 

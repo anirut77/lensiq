@@ -28,6 +28,14 @@ fallback) · FS -> fakduang-face-fsN (five-element face shapes) · EB -> fakduan
 fakduang-buddha-bdN (พระประจำวัน, owner entry 127: shown beside the buddha / buddhaNote text only; never on a share card or as a
 background). SKIP_PREFIXES is empty since S10f (kept for a later set).
 
+Mascot animations (owner entries 130 + 134, slot S17; --anim): ~/Desktop/LENSIQ-review/ux/gif/<name>-f1..f6.png (6 frames, 512 px,
+120 ms) -> ONE animated WebP per animation, art/ux/mor-hoo-anNN-128.webp (128 px = 2 x the 56 px ritual / hub mascot box; lossy
+q50, alpha q50, method 6; a FINITE loop count, ANIM_LOOP, so nothing loops forever on an idle kiosk screen), class AN, manifest
+keys frames / frame_ms / loop, src.sha256 = sha256 of the six frame files concatenated in order. Animated WebP beat animated AVIF
+and a CSS sprite at this size (measured), and plays in every supported browser (Safari 14+); the still pose already on the page
+is the fallback (lensiq-ux-art.js hides it only once the animation has loaded). --anim also rewrites the ANIM block of
+lensiq-ux-art.js. ANIM_SKIP: codes not encoded, with the reason.
+
 Manifest art/ux/manifest.json (sorted keys, no timestamps; the contract for wiring, slot S10):
   { "format": 1, "dir": "art/ux/",
     "codes": { "P01": { "class": "P", "name": "mor-hoo-p01", "use": "mascot pose", "transparent": true, "approved": true,
@@ -44,7 +52,8 @@ Usage (repo root; Pillow >= 11 with AVIF: python3 -m pip install --user "pillow>
   python3 tools/ux-images.py --only P01,V01  # only these codes
   python3 tools/ux-images.py --report        # write nothing; counts of present / missing / empty / to do
   python3 tools/ux-images.py --brand         # rebuild art/brand/ from brand/ (byte-identical on re-run)
-  options: --src DIR --jobs TSV --brand-src DIR --out-root DIR --force
+  python3 tools/ux-images.py --anim          # mascot animations from ux/gif/ (byte-identical on re-run) + ANIM block
+  options: --src DIR --jobs TSV --brand-src DIR --anim-src DIR --out-root DIR --force
 Docs: docs/UX-TEXT-DRAFTS-S7.md ("Image pipeline").
 """
 import argparse
@@ -87,8 +96,9 @@ def skipped(code):
 
 
 def klass(code):
-    """class of a code: the two-letter prefix of image set 4 (SM1 is siamsi, not a science icon S), else the first letter"""
-    return code[:2] if code[:2] in SET4 else code[:1]
+    """class of a code: the two-letter prefix of image set 4 (SM1 is siamsi, not a science icon S) or of the mascot animations
+    ("AN", slot S17), else the first letter"""
+    return code[:2] if code[:2] in SET4 or code[:2] == "AN" else code[:1]
 
 
 def job_files(path):
@@ -98,6 +108,20 @@ def job_files(path):
         out += [os.path.join(os.path.dirname(path), n) for n in JOBS_MORE]
     return [f for f in out if os.path.isfile(f)]
 BRAND_SRC = os.path.join(REVIEW, "brand")
+# mascot animations (owner entries 130 + 134, slot S17): code -> source name in ux/gif/ (owner's order)
+ANIM_SRC = os.path.join(REVIEW, "ux", "gif")
+ANIM = {"AN01": "breathe", "AN02": "cheer", "AN03": "shuffle", "AN04": "think", "AN05": "wave", "AN06": "siamsi"}
+ANIM_STEP = 128
+ANIM_FRAMES = 6
+ANIM_MS = 120
+ANIM_LOOP = {"AN02": 3, "AN03": 4, "AN04": 4, "AN05": 3}
+ANIM_USE = {"AN02": "mascot animation (หมอฮู้ cheer): ritual step IV open (ritual done)",
+            "AN03": "mascot animation (หมอฮู้ shuffle): ritual shuffle step (tarot / daily card)",
+            "AN04": "mascot animation (หมอฮู้ think): ritual focus step, lek7 number steps",
+            "AN05": "mascot animation (หมอฮู้ wave): hub hello (fortune.html art preview)"}
+# not encoded (decided by eye; a new export from the owner + a line removed here brings a code in)
+ANIM_SKIP = {"AN01": "breathe shows พี่ฮู้ / P'Hoo (hoodie, no glasses), the ฝากใจ mascot; fortune pages show หมอฮู้ only (owner decision)",
+             "AN06": "siamsi.gif decodes to black silhouettes in all 6 frames and has no frame PNGs (owner re-export needed)"}
 PNG_MAX = 192  # a PNG fallback is never larger than this (px, longest side)
 # AVIF byte targets per class and step (slot S10d): the tarot page can ask for ten small and two large faces at once (locked
 # budget: ux-s10c-deck K3 <= 220 000 bytes with the card back), so a face whose AVIF is above its target is re-encoded at a
@@ -245,6 +269,72 @@ def do_brand(src, out_root):
     print("%8d  total (%d files)" % (total, len(written)))
 
 
+def anim_block(man):
+    """the ANIM table of lensiq-ux-art.js: code: [name, step, frames, frame ms, loops]"""
+    rows = []
+    for code in sorted(c for c in man["codes"] if klass(c) == "AN"):
+        e = man["codes"][code]
+        rows.append('    %s: ["%s", %d, %d, %d, %d]' % (code, e["name"], e["files"][0]["size"], e["frames"], e["frame_ms"], e["loop"]))
+    return "  var ANIM = {\n" + ",\n".join(rows) + "\n  };\n"
+
+
+def do_anim(src, out_root, force):
+    """mascot animations: one animated WebP per code (deterministic), manifest entries, the ANIM block of lensiq-ux-art.js"""
+    man_path = os.path.join(out_root, "art", "ux", "manifest.json")
+    with open(man_path, encoding="utf-8") as f:
+        man = json.load(f)
+    os.makedirs(os.path.join(out_root, "art", "ux"), exist_ok=True)
+    for code, name in sorted(ANIM.items()):
+        if code in ANIM_SKIP:
+            print("    skip  %s %s: %s" % (code, name, ANIM_SKIP[code]))
+            continue
+        paths = [os.path.join(src, "%s-f%d.png" % (name, i)) for i in range(1, ANIM_FRAMES + 1)]
+        missing = [p for p in paths if not os.path.isfile(p) or os.path.getsize(p) == 0]
+        if missing:
+            print("    miss  %s %s: %s" % (code, name, ", ".join(os.path.basename(p) for p in missing)))
+            continue
+        h = hashlib.sha256()
+        for p in paths:
+            with open(p, "rb") as f:
+                h.update(f.read())
+        sha = h.hexdigest()
+        rel = "art/ux/mor-hoo-%s-%d.webp" % (code.lower(), ANIM_STEP)
+        out = os.path.join(out_root, rel)
+        old = man["codes"].get(code)
+        if (not force and old and old.get("src", {}).get("sha256") == sha and old.get("loop") == ANIM_LOOP[code]
+                and os.path.isfile(out)):
+            print("%8d  %s (unchanged)" % (old["bytes"], rel))
+            continue
+        ims = [Image.open(p) for p in paths]
+        px = list(ims[0].size)
+        fr = [im.convert("RGBA").resize((ANIM_STEP, ANIM_STEP), Image.LANCZOS) for im in ims]
+        fr[0].save(out, "WEBP", save_all=True, append_images=fr[1:], duration=ANIM_MS, loop=ANIM_LOOP[code], quality=50,
+                   alpha_quality=50, method=6, minimize_size=True)
+        n = os.path.getsize(out)
+        man["codes"][code] = {"class": "AN", "name": "mor-hoo-" + code.lower(), "use": ANIM_USE[code], "transparent": True,
+                              "approved": True, "frames": ANIM_FRAMES, "frame_ms": ANIM_MS, "loop": ANIM_LOOP[code],
+                              "src": {"sha256": sha, "px": px, "bytes": sum(os.path.getsize(p) for p in paths)},
+                              "files": [{"path": rel, "fmt": "webp", "size": ANIM_STEP, "px": [ANIM_STEP, ANIM_STEP], "bytes": n}],
+                              "bytes": n}
+        print("%8d  %s" % (n, rel))
+    man["total_bytes"] = sum(c["bytes"] for c in man["codes"].values())
+    with open(man_path, "w", encoding="utf-8") as f:
+        json.dump(man, f, ensure_ascii=False, indent=1, sort_keys=True)
+        f.write("\n")
+    art_js = os.path.join(out_root, "lensiq-ux-art.js")
+    if os.path.isfile(art_js):
+        with open(art_js, encoding="utf-8") as f:
+            js = f.read()
+        if "ANIM:BEGIN" not in js:
+            sys.exit("ux-images: no ANIM block in lensiq-ux-art.js")
+        new = re.sub(r"(/\* ANIM:BEGIN[^\n]*\n)[\s\S]*?(  /\* ANIM:END \*/)", lambda m: m.group(1) + anim_block(man) + m.group(2), js, count=1)
+        if new != js:
+            with open(art_js, "w", encoding="utf-8") as f:
+                f.write(new)
+    an = sum(c["bytes"] for k, c in man["codes"].items() if klass(k) == "AN")
+    print("%8d  animations (AN) · %d total in manifest" % (an, man["total_bytes"]))
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("--src", default=SRC)
@@ -253,6 +343,8 @@ def main():
     ap.add_argument("--out-root", default=REPO)
     ap.add_argument("--only", default="")
     ap.add_argument("--brand", action="store_true")
+    ap.add_argument("--anim", action="store_true")
+    ap.add_argument("--anim-src", default=ANIM_SRC)
     ap.add_argument("--report", action="store_true")
     ap.add_argument("--force", action="store_true")
     a = ap.parse_args()
@@ -264,6 +356,10 @@ def main():
     if a.brand:
         if not a.report:
             do_brand(a.brand_src, out_root)
+        return
+    if a.anim:
+        if not a.report:
+            do_anim(a.anim_src, out_root, a.force)
         return
 
     J = jobs(a.jobs)

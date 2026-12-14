@@ -58,6 +58,9 @@ WIRE_CODES = {"B01", "B04"}
 # encoded and kept in art/ux/ but wired nowhere yet (slot S10d, owner entry 124): the B2B category heroes G05-G11 for the
 # cat-*.html pages, where no UX module has a placement (no new page hook: the off state of those pages must not change)
 PARK_CLASSES = {"G"}
+# mascot animations (slot S17, owner entries 130 + 134): encoded by tools/ux-images.py --anim from ux/gif/ (not from a job list),
+# played by lensiq-ux-art.js (ANIM block, written by --anim); never wired here, never pruned
+ANIM_CLASSES = {"AN"}
 OUTLINE_CLASSES = set("PSVZK") | {"SM"}
 # looked at by eye (things a pixel check cannot see); a code here FAILS until the owner sends a new file (remove the line then)
 MANUAL = {
@@ -195,6 +198,11 @@ def deckable(code, man_codes):
     return code[0] == "T" and (c is None or c.get("approved", True))
 
 
+def animable(code, man_codes):
+    c = man_codes.get(code)
+    return UXI.klass(code) in ANIM_CLASSES and (c is None or c.get("approved", True))
+
+
 def parkable(code, man_codes):
     c = man_codes.get(code)
     return UXI.klass(code) in PARK_CLASSES and (c is None or c.get("approved", True))
@@ -282,7 +290,7 @@ def main():
             man = json.load(f)
     if a.encode:
         keep = {c for c in man["codes"] if c not in failing and man["codes"][c].get("approved")
-                and (wireable(c, man["codes"]) or deckable(c, man["codes"]) or parkable(c, man["codes"]))}
+                and (wireable(c, man["codes"]) or deckable(c, man["codes"]) or parkable(c, man["codes"]) or animable(c, man["codes"]))}
         for p in prune(man, keep):
             print("ux-image-status: removed stale " + p)
     if a.wire:
