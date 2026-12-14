@@ -7,7 +7,9 @@
 //   rate-limit windows          1 day
 //   admin sessions              at expiry; trusted admin devices 90 days
 //   usage counters              35 days
-//   webhook raw payloads        WEBHOOK_PAYLOAD_DAYS (90); the event row (id, status) is kept with the payment
+//   webhook payload summaries   WEBHOOK_PAYLOAD_DAYS (90); the event row (id, status) is kept with the payment. Since S20
+//                               only an allowlisted summary is stored (billing.js webhookSummary), never the raw payload,
+//                               and erasing an account empties the summaries of that member's charges (members.js)
 //   audit log                   AUDIT_DAYS (400)
 //   member sessions             at expiry (30 days absolute / 14 days idle); sign-in nonces after 10 min
 //   member ledger (usage rows)  MEMBER_LEDGER_DAYS (400); payment + refund rows kept with the payment; accounts until deletion
