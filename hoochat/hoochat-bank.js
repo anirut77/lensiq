@@ -13,9 +13,15 @@
  *   No literal date, year, planet or chart term in a row (they come only from slots); no banned words (prices / currency,
  *   lottery, predictions of death / illness / divorce, buy / sell calls, links / phone numbers, archaic pronouns, animal
  *   sounds, "ห้าม"); EN / ZH rows carry no Thai; length limits (LIMITS) per part and in total.
+ * SOURCE SHAPES (owner entries 138-140; shapeOf / parseJsonl map each to the form above and apply the same rules; no "status" =
+ * draft): topic files {topic (Thai or English name), element, state, variant, title, key_line, body (paragraphs split by line
+ * breaks), try_this, closing} (+ slot echo fields {"zodiac": "{zodiac}"} only); month.jsonl {element (Thai or English), state, ...}
+ * -> topic "month"; compat.jsonl {pair "wood-fire", level smooth | balanced | needs-care, ...} -> topic "compat" + pair (picked
+ * only for that pair); offtopic.jsonl {case, variant, reply_th / reply_en / reply_zh, chips} -> short REPLIES (validateReply);
+ * affirmations.jsonl {id 1-366, th, en, zh, theme} -> the day's line "พลังของวันนี้" (validateAffirm, pickAffirm).
  * pick(): the most specific approved rows for (lang, kind, topic, element, state), then the variant by a seed of user + date
  * (stable all day; the seed is a hash of the birth date and the day, never stored or sent). Pure; no DOM, no network.
- * Tests: tests/unit/hoochat-bank.test.js. */
+ * Tests: tests/unit/hoochat-bank.test.js, tests/unit/hoochat-bank-shapes.test.js. */
 (function (root) {
   "use strict";
   var isNode = typeof module !== "undefined" && module.exports && typeof require === "function";
@@ -25,18 +31,19 @@
 
   var LANGS = ["th", "en", "zh"];
   var KINDS = ["chart", "knowledge", "belief", "market", "health"];
-  var TOPICS = ["compat", "love", "business", "family", "study", "work", "money", "health", "decision", "general"];
+  var TOPICS = ["compat", "love", "business", "family", "study", "work", "money", "health", "decision", "general", "month"];
   var ELEMENTS = ["wood", "fire", "earth", "metal", "water", "any"];
   var STATES = ["good", "neutral", "caution", "any"];
   var STATUS = ["draft", "approved"];
   var SLOTS = ["period_start", "period_end", "good_day", "caution_day", "zodiac", "lucky_color"];
   var FIELDS = ["id", "lang", "kind", "topic", "element", "state", "variant", "title", "key", "paras", "try", "end", "status"];
+  var OPTIONAL = ["pair"]; // compat rows only: the two elements of the couple
   var LIMITS = { title: 80, key: 200, para: 400, try: 200, end: 120, total: 1200 };
   /** banned in bank text (drafts for the expert: they lean wide) */
   var BANNED = [
-    /฿|บาท|\bTHB\b|\bUSD\b|\$\s?\d|元|¥|€|£|ราคา|ค่าบริการ|\bprices?\b|价格|收费/i,
+    /฿|(?<!บท)บาท|\bTHB\b|\bUSD\b|\$\s?\d|元|¥|€|£|ราคา(?!หุ้น)|ค่าบริการ|\bprices?\b(?<!stock prices?)|价格|收费/i, // "บทบาท" (role) and "ราคาหุ้น" (a stock-price refusal) are not prices
     /หวย|เลขเด็ด|ลอตเตอรี่|สลาก|เลขเสี่ยงโชค|\blotter(?:y|ies)\b|\blotto\b|\blucky numbers?\b|彩票|中奖/i,
-    /ตาย|เสียชีวิต|มะเร็ง|โรคร้าย|หย่า|นอกใจ|มีชู้|ล้มละลาย|อุบัติเหตุ|ตั้งครรภ์|\bdeath\b|\bdie\b|\bdying\b|\bcancer\b|\bdivorc\w*|\bbankrupt\w*|\baccidents?\b|\bpregnan\w*|死|癌|离婚|破产|车祸|怀孕/i,
+    /(?<!เส้น)ตาย(?!ตัว)|เสียชีวิต|มะเร็ง|โรคร้าย|หย่า|นอกใจ|มีชู้|ล้มละลาย|อุบัติเหตุ|ตั้งครรภ์|\bdeath\b|\bdie\b|\bdying\b|\bcancer\b|\bdivorc\w*|\bbankrupt\w*|\baccidents?\b|\bpregnan\w*|死|癌|离婚|破产|车祸|怀孕/i,
     /ซื้อหุ้น|ขายหุ้น|ซื้อทอง|คริปโต|บิทคอยน์|\b(?:buy|sell)\s+(?:stocks?|shares|gold|crypto|bitcoin)\b|\bbitcoin\b|买股票|卖股票|比特币/i,
     /https?:\/\/|www\.|@[a-z0-9_]{2,}|\d{3}[\s-]?\d{3,}|โทร\s*\d|\bcall\s+\d/i,
     /(?:^|\s)ข้า(?:\s|$)|ข้าพเจ้า|(?<!เ)ท่าน(?!ั)|(?:^|\s)เจ้า(?:\s|$)|เอ็ง|เมี้ยว|เหมียว|ห้าม|\bmeow\b|\bthou\b|\bthee\b|喵/i
@@ -51,7 +58,7 @@
   function validateRow(r) {
     var e = [];
     if (!r || typeof r !== "object" || Array.isArray(r)) return ["not an object"];
-    Object.keys(r).forEach(function (k) { if (FIELDS.indexOf(k) < 0) e.push("unknown field: " + k); });
+    Object.keys(r).forEach(function (k) { if (FIELDS.indexOf(k) < 0 && OPTIONAL.indexOf(k) < 0) e.push("unknown field: " + k); });
     FIELDS.forEach(function (k) { if (!(k in r)) e.push("missing field: " + k); });
     if (e.length) return e;
     if (!/^[a-z0-9][a-z0-9_.-]{0,63}$/.test(str(r.id))) e.push("id");
@@ -62,6 +69,8 @@
     if (STATES.indexOf(r.state) < 0) e.push("state");
     if (!(Number.isInteger(r.variant) && r.variant >= 0 && r.variant <= 99)) e.push("variant");
     if (STATUS.indexOf(r.status) < 0) e.push("status");
+    if ("pair" in r && (r.topic !== "compat" || !Array.isArray(r.pair) || r.pair.length !== 2 ||
+      r.pair.some(function (x) { return ELEMENTS.indexOf(x) < 0 || x === "any"; }))) e.push("pair: compat rows only, two elements");
     if (r.kind !== "chart" && (r.topic !== "general" || r.element !== "any" || r.state !== "any")) e.push("off-topic rows: topic general, element and state any");
     if (!Array.isArray(r.paras) || r.paras.length < 2 || r.paras.length > 3) e.push("paras: 2-3");
     var P = parts(r);
@@ -89,30 +98,154 @@
     return e;
   }
 
+  /** the text rules shared by every shape (slots allowed or not, literal facts, banned words, Thai in EN / ZH)
+   *  @param {string} all @param {string} lang @param {boolean} slotsOk @returns {string[]} */
+  function textProblems(all, lang, slotsOk) {
+    var e = [];
+    var slots = all.match(/\{[^{}]*\}/g) || [];
+    if (slotsOk) slots.forEach(function (s) { if (SLOTS.indexOf(s.slice(1, -1)) < 0) e.push("slot not allowed: " + s); });
+    else if (slots.length) e.push("no slots in this row");
+    if (/[{}]/.test(all.replace(/\{[a-z_]+\}/g, ""))) e.push("stray brace");
+    var bare = all.replace(/\{[a-z_]+\}/g, " ");
+    var X = CK().extract(bare);
+    if (X.dates.length || X.years.length) e.push("literal date or year");
+    if (X.planets.length || X.terms.length) e.push("literal planet or chart term");
+    BANNED.forEach(function (re, i) { if (re.test(bare) || re.test(bare.replace(/\s+/g, ""))) e.push("banned words #" + (i + 1)); });
+    if (lang !== "th" && THAI.test(all)) e.push("Thai in an " + lang + " row");
+    if (/[\r\n#]/.test(all)) e.push("line breaks or # inside a part");
+    return e;
+  }
+
+  // ---- source FILE SHAPES (owner entries 138-140): each source row maps to an internal row, reply or affirmation ----
+  var TOPIC_ALIAS = { "ความรัก": "love", "การงาน": "work", "การเงิน": "money", "สุขภาพ/ดูแลตัวเอง": "health", "สุขภาพ": "health",
+    "ครอบครัวและคนรอบตัว": "family", "ครอบครัว": "family", "การตัดสินใจ": "decision", "ธุรกิจ-การลงทุน": "business", "ธุรกิจ": "business",
+    "การเรียน/สอบ": "study", "การเรียน": "study", "ความเข้ากัน": "compat" };
+  ["love", "work", "money", "health", "family", "decision", "business", "study", "compat"].forEach(function (t) { TOPIC_ALIAS[t] = t; });
+  var ELEMENT_ALIAS = { "ไม้": "wood", "ไฟ": "fire", "ดิน": "earth", "ทอง": "metal", "โลหะ": "metal", "น้ำ": "water", wood: "wood", fire: "fire", earth: "earth", metal: "metal", water: "water" };
+  var LEVELS = { smooth: "good", balanced: "neutral", "needs-care": "caution" };
+  var CASES = { general_knowledge: "knowledge", religion_ranking: "belief", stock_price: "market", medical: "health", greeting: "greeting",
+    thanks: "thanks", abuse_or_rude: "rude", unclear: "unclear" };
+  var THEMES = ["courage", "calm", "love", "work", "money", "health", "gratitude", "growth", "focus", "kindness"];
+  var REPLY_LIMITS = { text: 200, chip: 30, chips: 3 };
+  var AFFIRM_LIMITS = { th: 120, en: 160, zh: 60 };
+  var ANSWER_SRC = ["id", "lang", "status", "variant", "title", "key_line", "body", "try_this", "closing"];
+
+  /** which shape a source row has @param {any} r @returns {string} internal | topic | month | compat | offtopic | affirm | unknown */
+  function shapeOf(r) {
+    if (!r || typeof r !== "object" || Array.isArray(r)) return "unknown";
+    if ("paras" in r && "kind" in r) return "internal";
+    if ("case" in r) return "offtopic";
+    if ("th" in r && "en" in r && "zh" in r && "theme" in r) return "affirm";
+    if ("pair" in r && "level" in r) return "compat";
+    if ("body" in r && "element" in r && "state" in r) return "topic" in r ? "topic" : "month";
+    return "unknown";
+  }
+  /** a source answer row (topic / month / compat) as an internal row, or {problems} @param {any} r @param {string} shape */
+  function answerOf(r, shape) {
+    var e = [], extra = shape === "topic" ? ["topic", "element", "state"] : shape === "month" ? ["element", "state"] : ["pair", "level"];
+    Object.keys(r).forEach(function (k) {
+      if (ANSWER_SRC.indexOf(k) >= 0 || extra.indexOf(k) >= 0) return;
+      if (shape === "topic" && SLOTS.indexOf(k) >= 0) { if (r[k] !== "{" + k + "}") e.push("slot echo field " + k + " must be \"{" + k + "}\""); return; }
+      e.push("unknown field: " + k);
+    });
+    ["variant", "title", "key_line", "body", "try_this", "closing"].concat(extra).forEach(function (k) { if (!(k in r)) e.push("missing field: " + k); });
+    if (e.length) return { problems: e };
+    var topic = shape === "topic" ? TOPIC_ALIAS[str(r.topic).trim()] : shape === "month" ? "month" : "compat";
+    var element = shape === "compat" ? "any" : ELEMENT_ALIAS[str(r.element).trim()];
+    var state = shape === "compat" ? LEVELS[r.level] : r.state;
+    var pair = shape === "compat" ? str(r.pair).split("-").map(function (x) { return ELEMENT_ALIAS[x.trim()] || "?"; }) : null;
+    if (!topic) e.push("topic name: " + str(r.topic));
+    if (!element) e.push("element name: " + str(r.element));
+    if (shape === "compat" && !state) e.push("level: smooth | balanced | needs-care");
+    if (pair && (pair.length !== 2 || pair.indexOf("?") >= 0)) e.push("pair: two elements, e.g. wood-fire");
+    if (e.length) return { problems: e };
+    var lang = r.lang || "th";
+    var row = { id: str(r.id) || [lang, topic, pair ? pair.join("-") : element, state, r.variant].join("-"), lang: lang, kind: "chart", topic: topic,
+      element: element, state: state, variant: r.variant, title: r.title, key: r.key_line,
+      paras: typeof r.body === "string" ? r.body.split(/\r?\n+/).map(function (x) { return x.trim(); }).filter(Boolean) : r.body,
+      try: r.try_this, end: r.closing, status: r.status || "draft" };
+    if (pair) row.pair = pair;
+    return { row: row };
+  }
+  /** problems of one short reply (offtopic shape) @param {any} r */
+  function validateReply(r) {
+    var e = [];
+    if (LANGS.indexOf(r.lang) < 0) e.push("lang");
+    if (!(r.case in CASES) || CASES[r.case] !== r.kind) e.push("case: " + Object.keys(CASES).join(" | "));
+    if (!(Number.isInteger(r.variant) && r.variant >= 0 && r.variant <= 99)) e.push("variant");
+    if (STATUS.indexOf(r.status) < 0) e.push("status");
+    if (typeof r.text !== "string" || !r.text.trim()) e.push("empty reply");
+    else if (r.text.length > REPLY_LIMITS.text) e.push("reply too long");
+    if (!Array.isArray(r.chips) || r.chips.length > REPLY_LIMITS.chips || r.chips.some(function (c) { return typeof c !== "string" || !c.trim() || c.length > REPLY_LIMITS.chip; })) e.push("chips: up to 3 short texts");
+    if (e.length) return e;
+    return textProblems([r.text].concat(r.chips).join(" "), r.lang, false);
+  }
+  /** source offtopic row as replies (one per language present), or {problems} @param {any} r */
+  function repliesOf(r) {
+    var e = [], ok = ["id", "case", "variant", "status", "reply_th", "reply_en", "reply_zh", "chips", "chips_en", "chips_zh"];
+    Object.keys(r).forEach(function (k) { if (ok.indexOf(k) < 0) e.push("unknown field: " + k); });
+    if (!("variant" in r)) e.push("missing field: variant");
+    var langs = LANGS.filter(function (l) { return "reply_" + l in r; });
+    if (!langs.length) e.push("missing field: reply_th");
+    if (e.length) return { problems: e };
+    return { replies: langs.map(function (l) {
+      var chips = l === "th" ? r.chips : r["chips_" + l];
+      return { id: (str(r.id) || ["off", r.case, r.variant].join("-")) + "-" + l, lang: l, kind: CASES[r.case] || "?", case: r.case, variant: r.variant,
+        text: r["reply_" + l], chips: chips === undefined ? [] : chips, status: r.status || "draft" };
+    }) };
+  }
+  /** problems of one affirmation ("พลังของวันนี้") @param {any} r */
+  function validateAffirm(r) {
+    var e = [], ok = ["id", "th", "en", "zh", "theme", "status"];
+    Object.keys(r).forEach(function (k) { if (ok.indexOf(k) < 0) e.push("unknown field: " + k); });
+    if (!(Number.isInteger(r.id) && r.id >= 1 && r.id <= 366)) e.push("id: 1-366");
+    if (THEMES.indexOf(r.theme) < 0) e.push("theme: " + THEMES.join(" | "));
+    if (STATUS.indexOf(r.status) < 0) e.push("status");
+    ["th", "en", "zh"].forEach(function (l) {
+      var t = r[l];
+      if (typeof t !== "string" || !t.trim()) { e.push("empty " + l); return; }
+      if (t.length > AFFIRM_LIMITS[l]) e.push(l + " too long");
+      if (l === "th" && !THAI.test(t)) e.push("th has no Thai");
+      if (l === "en" && !/[A-Za-z]/.test(t)) e.push("en has no English");
+      if (l === "zh" && !/[\u4e00-\u9fff]/.test(t)) e.push("zh has no Chinese");
+      e = e.concat(textProblems(t, l, false).map(function (x) { return l + ": " + x; }));
+    });
+    return e;
+  }
+
   /**
    * Parse and check a JSONL text. Returns {rows (valid only), errors: [{line, id, problems}], count, byKey}.
    * Duplicate ids and duplicate (lang, kind, topic, element, state, variant) are errors.
    * @param {string} text @param {{source?: string}} [o]
    */
   function parseJsonl(text, o) {
-    var rows = [], errors = [], ids = {}, keys = {};
+    var rows = [], replies = [], affirms = [], errors = [], ids = {}, keys = {};
     String(text == null ? "" : text).split(/\r?\n/).forEach(function (line, i) {
       if (!line.trim()) return;
-      var r;
-      try { r = JSON.parse(line); } catch (x) { errors.push({ line: i + 1, id: null, problems: ["not JSON"] }); return; }
-      var p = validateRow(r);
-      if (!p.length) {
-        var k = [r.lang, r.kind, r.topic, r.element, r.state, r.variant].join("|");
-        if (ids[r.id]) p.push("duplicate id");
+      var r, got = [], kind = "row", p = [];
+      try { r = JSON.parse(line); } catch (x) { errors.push({ line: i + 1, id: null, problems: ["not JSON"], source: o && o.source }); return; }
+      var shape = shapeOf(r);
+      if (shape === "unknown") p = ["unknown row shape (expected a topic / month / compat / offtopic / affirmations row)"];
+      else if (shape === "internal") { p = validateRow(r); got = [r]; }
+      else if (shape === "offtopic") { var q = repliesOf(r); kind = "reply"; if (q.problems) p = q.problems; else { got = q.replies; got.forEach(function (x) { p = p.concat(validateReply(x)); }); } }
+      else if (shape === "affirm") { var a = Object.assign({}, r, { status: r.status || "draft" }); kind = "affirm"; p = validateAffirm(a); got = [a]; }
+      else { var m = answerOf(r, shape); if (m.problems) p = m.problems; else { got = [m.row]; p = validateRow(m.row); } }
+      if (!p.length) got.forEach(function (x) {
+        var k = kind === "reply" ? ["reply", x.lang, x.case, x.variant].join("|") : kind === "affirm" ? "affirm|" + x.id :
+          [x.lang, x.kind, x.topic, x.pair ? x.pair.join("-") : x.element, x.state, x.variant].join("|");
+        var id = kind + ":" + x.id;
+        if (ids[id]) p.push("duplicate id");
         if (keys[k]) p.push("duplicate slot key " + k);
-        ids[r.id] = 1; keys[k] = 1;
-      }
-      if (p.length) errors.push({ line: i + 1, id: r && typeof r.id === "string" ? r.id : null, problems: p, source: o && o.source });
-      else rows.push(r);
+        ids[id] = 1; keys[k] = 1;
+      });
+      if (p.length) errors.push({ line: i + 1, id: r && (typeof r.id === "string" || typeof r.id === "number") ? r.id : null, problems: p, source: o && o.source });
+      else (kind === "reply" ? replies : kind === "affirm" ? affirms : rows).push.apply(kind === "reply" ? replies : kind === "affirm" ? affirms : rows, got);
     });
     var byKey = {};
     rows.forEach(function (r) { var k = r.lang + "|" + r.kind + "|" + r.topic; byKey[k] = (byKey[k] || 0) + 1; });
-    return { rows: rows, errors: errors, count: rows.length, byKey: byKey };
+    replies.forEach(function (r) { var k = r.lang + "|reply|" + r.kind; byKey[k] = (byKey[k] || 0) + 1; });
+    if (affirms.length) byKey.affirm = affirms.length;
+    return { rows: rows, replies: replies, affirms: affirms, errors: errors, count: rows.length + replies.length + affirms.length, byKey: byKey };
   }
 
   /** FNV-1a 32-bit hash of a string (the variant seed) @param {string} s */
@@ -128,14 +261,24 @@
    * The row for a question: approved rows (drafts only with o.drafts) of the language and kind; for chart rows the topic,
    * then the most specific element / state tier; the variant by seed. Null when none.
    * @param {any[]} rows @param {{lang: string, kind: string, topic?: string, element?: string, state?: string, seed: number, drafts?: boolean,
-   *   usable?: (r: any) => boolean}} o
+   *   usable?: (r: any) => boolean, pair?: string}} o
    */
+  /** compat pair match, either order @param {string[]} a @param {string} [b] "wood-fire" */
+  var samePair = function (a, b) { if (!b) return false; var x = String(b).split("-"); return x.length === 2 && ((x[0] === a[0] && x[1] === a[1]) || (x[0] === a[1] && x[1] === a[0])); };
+  /** the day's affirmation ("พลังของวันนี้"): approved only unless o.drafts; by seed, stable in any order
+   *  @param {any[]} list @param {number} seed @param {{drafts?: boolean}} [o] */
+  function pickAffirm(list, seed, o) {
+    var c = (list || []).filter(function (r) { return r && (o && o.drafts === true || r.status === "approved"); }).sort(function (a, b) { return a.id - b.id; });
+    return c.length ? c[(seed >>> 0) % c.length] : null;
+  }
   function pick(rows, o) {
     var list = (rows || []).filter(function (r) {
       return r && r.lang === o.lang && r.kind === o.kind && (o.drafts === true || r.status === "approved") && (o.kind !== "chart" || r.topic === o.topic) &&
-        (!o.usable || o.usable(r));
+        (!r.pair || samePair(r.pair, o.pair)) && (!o.usable || o.usable(r));
     });
     if (!list.length) return null;
+    var byPair = list.filter(function (r) { return !!r.pair; }); // a compat pair row: its level belongs to the pair, not to the month
+    if (byPair.length) { byPair.sort(function (a, b) { return a.variant - b.variant || (a.id < b.id ? -1 : 1); }); return byPair[(o.seed >>> 0) % byPair.length]; }
     var tiers = o.kind === "chart" ? [[o.element, o.state], [o.element, "any"], ["any", o.state], ["any", "any"]] : [["any", "any"]];
     for (var i = 0; i < tiers.length; i++) {
       var t = tiers[i], c = list.filter(function (r) { return r.element === t[0] && r.state === t[1]; });
@@ -165,6 +308,7 @@
   }
 
   var api = { LANGS: LANGS, KINDS: KINDS, TOPICS: TOPICS, ELEMENTS: ELEMENTS, STATES: STATES, SLOTS: SLOTS, FIELDS: FIELDS, LIMITS: LIMITS, BANNED: BANNED,
-    validateRow: validateRow, parseJsonl: parseJsonl, hash: hash, seedOf: seedOf, pick: pick, slotsOf: slotsOf, fill: fill };
+    validateRow: validateRow, validateReply: validateReply, validateAffirm: validateAffirm, shapeOf: shapeOf, parseJsonl: parseJsonl, pickAffirm: pickAffirm,
+    TOPIC_ALIAS: TOPIC_ALIAS, ELEMENT_ALIAS: ELEMENT_ALIAS, LEVELS: LEVELS, CASES: CASES, THEMES: THEMES, hash: hash, seedOf: seedOf, pick: pick, slotsOf: slotsOf, fill: fill };
   if (isNode) module.exports = api; else root.LQHooBank = api;
 })(typeof window !== "undefined" ? window : globalThis);
