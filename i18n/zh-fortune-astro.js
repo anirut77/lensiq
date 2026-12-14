@@ -3,9 +3,9 @@
 (function (root) {
   "use strict";
   var dict = { zh: {
-    "astro.metaDesc": "按西洋占星（回归黄道）根据出生日期、时间和省份计算太阳、月亮与上升星座，并附基于月亮的每日运势",
+    "astro.metaDesc": "按西洋占星（回归黄道）根据出生日期、时间和地点计算太阳、月亮与上升星座，并附基于月亮的每日运势",
     /* 静态文字 */
-    "astro.discNote": "回归黄道（西洋）星座与「生辰八字与泰国占星」页面使用的泰式恒星黄道相差约 24°，所以得到的星座可能不同",
+    "astro.discNote": "回归黄道（西洋）星座与「出生日期占卜」页面使用的恒星黄道约相差 24°，因此你的星座可能不同。",
     "astro.tabsAria": "选择模式",
     "astro.lblDay": "日",
     "astro.lblMonth": "月",
@@ -15,18 +15,18 @@
     "astro.eraBE": " 佛历",
     "astro.eraCE": " 公历",
     "astro.lblTime": "出生时间",
-    "astro.lblProv": "出生府（省）",
+    "astro.lblProv": "出生地点",
     "astro.lblTz": "时区",
     "astro.tzThai": "泰国（UTC+7）",
-    "astro.noTime": " 不知道出生时间（不计算上升星座）",
+    "astro.noTime": " 我不知道出生时间（不计算上升星座）",
     "astro.lblLat": "纬度（北为 +）",
     "astro.lblLon": "经度（东为 +）",
     "astro.privacy": "在本机计算，不上传也不保存生日",
     "astro.cardAlt": "可分享的西洋星座卡片",
-    "astro.signsNote": "日期范围为大致区间（每年可能相差一天），想要精确请使用「出生星盘」",
+    "astro.signsNote": "日期范围仅供参考（每年可能前后相差一天）；如需更准确的结果，请使用「出生星盘图」。",
     "astro.statsOn": " 在本机统计次数和星座（不保存生日）",
     "astro.method": "太阳和月亮位置采用低精度天文公式计算（误差约 0.01–0.02°，相当于几分钟的时间），上升星座由当地恒星时计算；不支持纬度超过 ±66° 的地点",
-    "astro.principle": "原则：选择“直说”（并确认已满 18 岁）后，会按命理规则直接说明不利的结果；否则使用较温和的措辞。不预言死亡、绝症或确定、指定日期的意外；不叫你停止治疗、投资或结束一段关系；不提供彩票号码；不推销付费化解",
+    "astro.principle": "关于解读：选择‘直说’并确认已满 18 岁后，会依照占星传统如实说明不利的提示；否则措辞会更温和。本解读不会预言死亡、绝症或某日必然发生的意外，也不会建议你停止治疗、投资或结束关系；不提供彩票号码，也不售卖付费化解服务。",
     /* 星座名称与属性 */
     "astro.signName": "{s}",
     "astro.sign.0": "白羊座", "astro.sign.1": "金牛座", "astro.sign.2": "双子座", "astro.sign.3": "巨蟹座",
@@ -44,7 +44,7 @@
     "astro.ruler.4": "太阳", "astro.ruler.5": "水星", "astro.ruler.6": "金星", "astro.ruler.7": "火星和冥王星",
     "astro.ruler.8": "木星", "astro.ruler.9": "土星", "astro.ruler.10": "土星和天王星", "astro.ruler.11": "木星和海王星",
     "astro.rulerLabel": "守护星：{r}",
-    "astro.el.fire": "火象", "astro.el.earth": "土象", "astro.el.air": "风象", "astro.el.water": "水象",
+    "astro.el.fire": "火元素", "astro.el.earth": "土元素", "astro.el.air": "风元素", "astro.el.water": "水元素",
     "astro.elkw.fire": "活力、热情", "astro.elkw.earth": "稳定、务实", "astro.elkw.air": "思考、沟通", "astro.elkw.water": "感受、直觉",
     "astro.mode.cardinal": "基本宫（开创型）", "astro.mode.fixed": "固定宫（守成型）", "astro.mode.mutable": "变动宫（适应型）",
     /* 表单下拉 */
@@ -78,8 +78,8 @@
     "astro.rdTitle": "出生星盘解读",
     "astro.dailyH": "{sign}今日运势",
     "astro.dailyMoon1": "今天月亮位于",
-    "astro.dailyMoon2": "，从你的星座算起正经过",
-    "astro.dailyMoon3": "",
+    "astro.dailyMoon2": "，按你的太阳星座起算，月亮正经过",
+    "astro.dailyMoon3": "（以你的太阳星座为第一宫）",
     "astro.dailyNote": "月亮每两三天换一个星座，所以每日运势也会跟着变化",
     "astro.dailyRdTitle": "今日运势解读",
     "astro.statSun": "太阳星座",
@@ -89,7 +89,7 @@
     "astro.cardSub": "太阳 · 月亮",
     "astro.cardSubAsc": " · 上升",
     "astro.cardDom": "主导元素：{el} — {kw}",
-    "astro.cardFoot": "基于命理学原则，属个人信仰，请自行判断。 · 回归黄道（Tropical）",
+    "astro.cardFoot": "占星属于个人信念，请自行判断；重要的健康、财务、工作或关系决定不应依赖本解读。· 回归黄道",
     "astro.shareTitle": "西洋星座 — LENSIQ",
     /* 参考资料 */
     "astro.src.0": "Jean Meeus, Astronomical Algorithms 2nd ed. — 第 13/14 章（上升点）、第 22 章（章动）、第 25 章（太阳）、第 47 章（月亮）",

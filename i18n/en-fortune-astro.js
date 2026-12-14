@@ -2,9 +2,9 @@
 (function (root) {
   "use strict";
   var dict = { en: {
-    "astro.metaDesc": "Your Sun, Moon and rising signs in Western (tropical) astrology from your birth date, time and province, plus a daily reading from the Moon",
+    "astro.metaDesc": "Your Sun, Moon and rising signs in Western (tropical) astrology from your birth date, time, and location, plus a daily reading from the Moon",
     /* Static text */
-    "astro.discNote": "Tropical (Western) signs differ by about 24° from the Thai sidereal zodiac used on the Birth-date Horoscope page, so your sign may differ",
+    "astro.discNote": "Tropical (Western) signs differ by about 24° from the sidereal zodiac used on the Birth-date Horoscope page, so your sign may be different.",
     "astro.tabsAria": "Choose mode",
     "astro.lblDay": "Day",
     "astro.lblMonth": "Month",
@@ -14,10 +14,10 @@
     "astro.eraBE": " BE",
     "astro.eraCE": " CE",
     "astro.lblTime": "Birth time",
-    "astro.lblProv": "Birth province",
+    "astro.lblProv": "Birth location",
     "astro.lblTz": "Time zone",
     "astro.tzThai": "Thailand (UTC+7)",
-    "astro.noTime": " Birth time unknown (ascendant not calculated)",
+    "astro.noTime": " I don’t know my birth time (don’t calculate my ascendant)",
     "astro.lblLat": "Latitude (north +)",
     "astro.lblLon": "Longitude (east +)",
     "astro.privacy": "Calculated on this device; birth dates are not uploaded or saved",
@@ -25,7 +25,7 @@
     "astro.signsNote": "Date ranges are approximate (may shift by a day each year); use Birth chart for precision",
     "astro.statsOn": " Count sessions and signs on this device (birth dates are not saved)",
     "astro.method": "Sun and Moon positions use low-precision astronomical formulas (error about 0.01–0.02°, a few minutes of time); the ascendant is computed from local sidereal time. Latitudes beyond ±66° are not supported",
-    "astro.principle": "Principle: when you choose \"Read it straight\" (after confirming you are 18 or older), unfavourable results are stated plainly as the tradition's rules give them; otherwise the wording stays gentle. No predictions of death, terminal illness or an accident stated as certain or dated; no instructions to stop treatment, invest or end a relationship; no lottery numbers; no paid rituals",
+    "astro.principle": "About this reading: If you choose ‘Read it straight’ after confirming you’re 18 or older, the reading describes unfavourable indications plainly within the tradition; otherwise, it uses gentler wording. It does not predict death, terminal illness, or a definite accident on a specific date, or tell you to stop treatment, invest, or end a relationship. It does not provide lottery numbers or sell paid rituals.",
     /* Sign names and attributes */
     "astro.signName": "{s}",
     "astro.sign.0": "Aries", "astro.sign.1": "Taurus", "astro.sign.2": "Gemini", "astro.sign.3": "Cancer",
@@ -45,7 +45,7 @@
     "astro.rulerLabel": "Ruling planet: {r}",
     "astro.el.fire": "Fire", "astro.el.earth": "Earth", "astro.el.air": "Air", "astro.el.water": "Water",
     "astro.elkw.fire": "Energy, passion", "astro.elkw.earth": "Stability, practicality", "astro.elkw.air": "Thinking, communication", "astro.elkw.water": "Feeling, intuition",
-    "astro.mode.cardinal": "Cardinal (initiating)", "astro.mode.fixed": "Fixed (sustaining)", "astro.mode.mutable": "Mutable (adapting)",
+    "astro.mode.cardinal": "Cardinal (initiating)", "astro.mode.fixed": "Fixed (steady)", "astro.mode.mutable": "Mutable (adaptable)",
     /* Form dropdowns */
     "astro.optDay": "Day", "astro.dayN": "{d}", "astro.optMonth": "Month",
     "astro.month.1": "January", "astro.month.2": "February", "astro.month.3": "March", "astro.month.4": "April", "astro.month.5": "May", "astro.month.6": "June",
@@ -77,7 +77,7 @@
     "astro.rdTitle": "Birth chart reading",
     "astro.dailyH": "Today's outlook for {sign}",
     "astro.dailyMoon1": "Today the Moon is in ",
-    "astro.dailyMoon2": "— passing through your ",
+    "astro.dailyMoon2": "— moving through your ",
     "astro.dailyMoon3": " counted from your sign",
     "astro.dailyNote": "The Moon changes signs every two to three days, so the daily outlook changes with it",
     "astro.dailyRdTitle": "Today's reading",
@@ -88,7 +88,7 @@
     "astro.cardSub": "Sun · Moon",
     "astro.cardSubAsc": " · Ascendant",
     "astro.cardDom": "Dominant element: {el} — {kw}",
-    "astro.cardFoot": "Based on astrological principles, which are a matter of personal belief. Please use your own judgement. · Tropical zodiac",
+    "astro.cardFoot": "Astrology is a matter of personal belief. Use your own judgment, and don’t rely on this reading for important health, financial, work, or relationship decisions. · Tropical zodiac",
     "astro.shareTitle": "Western Astrology — LENSIQ",
     /* References */
     "astro.src.0": "Jean Meeus, Astronomical Algorithms 2nd ed. — ch. 13/14 (ascendant), ch. 22 (nutation), ch. 25 (Sun), ch. 47 (Moon)",
