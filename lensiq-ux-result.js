@@ -188,6 +188,70 @@
     return Object.assign({}, m, { lines, text, energy: line });
   }
 
+  /* ---------- read aloud "ฟังหมอฮู้อ่าน" (slot S13, owner entry 131 phase 1) — pure parts ----------
+   * The browser's own speech (speechSynthesis) with a voice that is ON THE DEVICE only (voice.localService === true): no network
+   * voice, no request, nothing leaves the device. Words are DRAFTS (docs/UX-TEXT-DRAFTS-S13.md). Tests: tests/unit/ux-s13-say-1214.test.js */
+  const SAY = {
+    th: { play: "ฟังหมอฮู้อ่าน", pause: "พักก่อน", resume: "อ่านต่อ", stop: "หยุด", speed: "ความเร็ว", personal: "อ่านชื่อและข้อมูลที่กรอกด้วย",
+      speaker: "เปิดเสียงอ่าน (คนรอบข้างจะได้ยิน)", now: "กำลังอ่าน {n} / {of}", box: "ฟังผลการดู" },
+    en: { play: "Listen to Master Hoo read it", pause: "Pause", resume: "Resume", stop: "Stop", speed: "Speed",
+      personal: "Also read my name and the details I entered", speaker: "Turn on the speaker (people nearby will hear)", now: "Reading {n} of {of}",
+      box: "Listen to the reading" },
+    zh: { play: "听胡大师朗读", pause: "暂停", resume: "继续", stop: "停止", speed: "语速", personal: "也读出我的名字和填写的资料",
+      speaker: "打开扬声器（周围的人会听到）", now: "正在朗读 {n} / {of}", box: "收听解读" },
+  };
+  const RATES = [0.8, 0.9, 1, 1.1, 1.2];
+  /** voice language order per page language (first match wins; among matches the device default first) */
+  const VOICE_LANG = { th: [/^th(?:[-_]|$)/i], en: [/^en[-_]us\b/i, /^en[-_]gb\b/i, /^en(?:[-_]|$)/i],
+    zh: [/^zh[-_](?:cn|hans|sg)\b/i, /^cmn/i, /^zh[-_](?:tw|hant)\b/i, /^zh(?:[-_]|$)/i] };
+  /** novelty / character voices some systems list first (macOS): used only when nothing plainer exists */
+  const ODD_VOICE = new RegExp("^(?:" + ["Albert", "Bad News", "Bahh", "Bells", "Boing", "Bubbles", "Cellos", "Good News", "Jester", "Pipe Organ", "Organ",
+    "Superstar", "Trinoids", "Whisper", "Wobble", "Zarvox", "Deranged", "Hysterical", "Eddy", "Flo", "Grandma", "Grandpa", "Reed", "Rocko", "Sandy",
+    "Shelley", "Fred", "Junior", "Ralph", "Kathy"].join("|") + ")\\b", "i");
+  /** a voice for the page language, from the device's own voices only (localService === true), else null */
+  function pickVoice(voices, lang) {
+    const list = Array.prototype.filter.call(voices || [], v => !!v && v.localService === true && typeof v.lang === "string");
+    for (const re of VOICE_LANG[langOf(lang)]) {
+      const m = list.filter(v => re.test(v.lang));
+      if (!m.length) continue;
+      const plain = m.filter(v => !ODD_VOICE.test(String(v.name || ""))), pool = plain.length ? plain : m;
+      return pool.find(v => v.default === true) || pool[0];
+    }
+    return null;
+  }
+  /** one long text -> pieces of at most max characters, cut at a sentence end, else a space, else hard */
+  function splitLong(t, max) {
+    const out = []; let rest = t;
+    while (rest.length > max) {
+      let cut = -1;
+      for (let i = max; i > max * 0.4 && cut < 0; i--) { const c = rest[i - 1]; if ("。！？".includes(c) || (".!?".includes(c) && /\s/.test(rest[i] || " "))) cut = i; }
+      if (cut < 0) { const sp = rest.lastIndexOf(" ", max); cut = sp > max * 0.4 ? sp : max; }
+      const piece = rest.slice(0, cut).trim(); if (piece) out.push(piece);
+      rest = rest.slice(cut).trim();
+    }
+    if (rest) out.push(rest);
+    return out;
+  }
+  /**
+   * What is read (pure). blocks = [{ text, personal }] from the result, in page order; opt.personal = what the user typed (name,
+   * birth date / year / time, numbers, question); opt.withPersonal = the explicit toggle (default off). Off: a block marked
+   * personal, or holding any typed entry (letters case-free; 4+ digits also as digits only), is left out. -> [{ i, text }]
+   */
+  function sayParts(blocks, opt) {
+    opt = opt || {};
+    const withP = opt.withPersonal === true, max = opt.max || 220;
+    const low = s => s.toLowerCase(), dig = s => s.replace(/\D+/g, "");
+    const toks = (opt.personal || []).map(clean).filter(k => k.length >= 2).map(k => ({ k: low(k), d: dig(k) }));
+    const hit = t => { const l = low(t), d = dig(t); return toks.some(x => l.includes(x.k) || (x.d.length >= 4 && d.includes(x.d))); };
+    const out = [];
+    Array.prototype.forEach.call(blocks || [], (b, i) => {
+      const t = clean(b && b.text);
+      if (!t || (!withP && (b.personal === true || hit(t)))) return;
+      for (const piece of splitLong(t, max)) out.push({ i, text: piece });
+    });
+    return out;
+  }
+
   /* ---------- symbols (our own simple drawings, inline SVG, decorative) ---------- */
   const SVG = {
     card: '<rect x="14" y="6" width="36" height="52" rx="5"/><path d="M32 18l3.5 8 8.5.7-6.5 5.6 2 8.3L32 36l-7.5 4.6 2-8.3-6.5-5.6 8.5-.7z"/>',
@@ -202,7 +266,8 @@
   };
   const svgOf = k => '<svg viewBox="0 0 64 64" width="56" height="56" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">' + (SVG[k] || SVG.card) + "</svg>";
 
-  const api = { L, SCI, PAGES, PAGE_OF, ADVICE_FALLBACK, LIMIT, dayKey, hash, energyIndex, energy, cutText, frameModel, withEnergy, sciName, svgOf };
+  const api = { L, SCI, PAGES, PAGE_OF, ADVICE_FALLBACK, LIMIT, dayKey, hash, energyIndex, energy, cutText, frameModel, withEnergy, sciName, svgOf,
+    SAY, RATES, pickVoice, sayParts, splitLong };
 
   /* ================================ browser ================================ */
   if (NODE && !root.document) { module.exports = api; return; }
@@ -275,6 +340,14 @@
     ".lqux-res :focus-visible{outline:3px solid var(--lqux-accent);outline-offset:2px}" +
     "@media (prefers-reduced-motion:no-preference){.lqux-res{animation:lqux-in .35s ease-out}@keyframes lqux-in{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}}" +
     "@media (prefers-color-scheme:dark){.lqux-res{--lqux-ink:#eef1ff;--lqux-soft:#b8b5d8;--lqux-bg:#161b36;--lqux-line:rgba(185,171,255,.28);--lqux-accent:#b9abff;--lqux-energy:#2a2440}.lqux-energy b{color:#f3c969}}" +
+    // read aloud (S13)
+    ".lqux-say{grid-column:1/-1;display:grid;gap:.5rem;margin-top:.5rem;padding-top:.7rem;border-top:1px dashed var(--lqux-line)}" +
+    ".lqux-say-row{display:flex;flex-wrap:wrap;gap:.5rem}.lqux-say-row .btn{min-height:44px;display:inline-flex;align-items:center;gap:.4rem}" +
+    ".lqux-say-opts{display:flex;flex-wrap:wrap;gap:.4rem 1rem;align-items:center;font-size:.9rem;color:var(--lqux-soft)}" +
+    ".lqux-say-opts label,.lqux-say-spk{display:inline-flex;align-items:center;gap:.35rem;min-height:44px}" +
+    ".lqux-say-opts select{min-height:36px;min-width:6.5rem;width:auto;font:inherit}.lqux-say-spk{font-weight:600}" +
+    ".lqux-say input[type=checkbox]{width:1.2rem;height:1.2rem}.lqux-say-now{margin:0;font-size:.85rem;color:var(--lqux-soft)}" +
+    "::highlight(lqux-say){background-color:#ffe48a;color:#1d1a3a}" +
     "@media print{.lqux-res{display:none!important}.lqux-top+*{max-height:none!important;overflow:visible!important;-webkit-mask-image:none!important;mask-image:none!important}}";
   function ensureStyle() {
     if (doc.getElementById("lqux-res-style") || !doc.head) return;
@@ -284,6 +357,8 @@
   /* ---------- build ---------- */
   const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
   const ICON_TIP = '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-4 10.5c.8.8 1 1.5 1 2.5h6c0-1 .2-1.7 1-2.5A6 6 0 0 0 12 3z"/></svg>';
+  const ICON_SPK = '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" ' +
+    'stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg>';
   const state = new Map(); // root selector -> { top, bot, key, fold }
   function render(r, el) {
     const m = frameModel({ sci: r.sci, lang: lang(), title: titleOf(r, el), summary: summaryOf(r, el), advice: adviceOf(r, el), date: new Date(),
@@ -308,6 +383,7 @@
     }
     // a new reading folds again
     const t = txt(el); if (!fresh && t !== st.text && r.fold !== false) st.fold = true;
+    if (!fresh && t !== st.text && SPK.r === r.root) sayStop(); // a new reading: stop reading the old one
     st.text = t;
     if (el.previousElementSibling !== st.top) el.before(st.top);
     const after = (() => { let a = el; for (let n = el.nextElementSibling; n && n.matches('[data-lq-sp-bar][data-lq-sp-for="' + r.root + '"]'); n = n.nextElementSibling) a = n; return a; })();
@@ -327,6 +403,7 @@
         (acts ? '<div class="lqux-acts">' + acts + "</div>" : "") +
         (m.deeper ? '<p class="lqux-deep"><b>' + esc(m.words.deeper) + '</b><a href="' + esc(m.deeper.href) + '" data-lqux-act="deeper">' + esc(m.deeper.label) + " →</a></p>" : "");
     }
+    sayBox(r, st);
     setFold(r, st.fold);
   }
   function setFold(r, v) {
@@ -336,7 +413,7 @@
     const b = st.bot.querySelector('[data-lqux-act="fold"]');
     if (b) { const W = L[lang()]; b.textContent = st.fold ? W.open : W.fold; b.setAttribute("aria-expanded", st.fold ? "false" : "true"); }
   }
-  function hide(r) { const st = state.get(r.root); if (st) { st.top.hidden = true; st.bot.hidden = true; st.top.removeAttribute("data-fold"); } }
+  function hide(r) { if (SPK.r === r.root) sayStop(); const st = state.get(r.root); if (st) { st.top.hidden = true; st.bot.hidden = true; st.top.removeAttribute("data-fold"); } }
   function act(r, ev) {
     const t = ev.target && ev.target.closest ? ev.target.closest("[data-lqux-act]") : null; if (!t) return;
     const k = t.getAttribute("data-lqux-act");
@@ -365,8 +442,194 @@
     };
   }
 
+  /* ---------- read aloud "ฟังหมอฮู้อ่าน" (slot S13): the device's own voice, only after a tap ----------
+   * Shown at the end of the top part when the device has a LOCAL voice for the page language (else nothing is shown); kiosk
+   * (LQUX.kiosk = fortune-ai.js sharedDevice rule, or this file's kiosk()): a clear speaker toggle, off by default, comes first.
+   * Reads the result's visible blocks only (never the frame, buttons, form fields); the name / birth data / typed entries only
+   * when the user ticks that box. The block being read is highlighted with the CSS Custom Highlight API (no change to the result's
+   * markup: readings byte-identical); "reading n / m" is shown either way. Stops on page leave, language switch, crisis, a new
+   * reading and the switch going off. Nothing here runs before a tap except reading the voice list. */
+  const RW = /** @type {any} */ (root);
+  const SPK = { gen: 0, state: "idle", r: "", parts: /** @type {any[]} */ ([]), blocks: /** @type {any[]} */ ([]), idx: 0, rate: 1,
+    voice: /** @type {any} */ (null), lang: "", personal: false, speaker: false, hooked: false, leaving: false };
+  const sayBoxes = new Map(); // root selector -> { box, lang, kiosk, els }
+  const SAY_BLOCK = "h1,h2,h3,h4,h5,h6,p,li,dt,dd,blockquote,figcaption,caption,td,th";
+  const SAY_SKIP = 'button,label,form,select,textarea,input,script,style,noscript,template,svg,[aria-hidden="true"],.sr-only,.lqux-res,[data-lq-sp-bar]';
+  const SAY_PERSONAL = "#hsResSub,#hsNameOut,#hsNameNum,[data-lq-personal]";
+  const kioskSay = () => {
+    try {
+      const U = RW.LQUX;
+      if (U && typeof U.kiosk === "function" && U.kiosk(root.location.search, RW.LENSIQ_SHARED_DEVICE === true, doc.body ? doc.body.className : "")) return true;
+    } catch (e) { /* own rule below */ }
+    return kiosk();
+  };
+  const synth = () => {
+    try { const s = RW.speechSynthesis; return s && typeof s.speak === "function" && typeof s.cancel === "function" && typeof RW.SpeechSynthesisUtterance === "function" ? s : null; }
+    catch (e) { return null; }
+  };
+  function sayVoice() {
+    const s = synth(); if (!s) return null;
+    if (!SPK.hooked) {
+      SPK.hooked = true;
+      try { if (typeof s.addEventListener === "function") s.addEventListener("voiceschanged", later); else s.onvoiceschanged = later; } catch (e) { /* the list as it is */ }
+    }
+    let list = []; try { list = s.getVoices() || []; } catch (e) { list = []; }
+    const v = pickVoice(list, lang());
+    return v && v.localService === true ? v : null;
+  }
+  /** the result's visible leaf blocks, in page order (read only) */
+  function sayBlocks(el) {
+    const out = [];
+    let list = []; try { list = [...el.querySelectorAll(SAY_BLOCK)]; } catch (e) { list = []; }
+    for (const b of list) {
+      if (b.querySelector(SAY_BLOCK)) continue;
+      const sk = b.closest(SAY_SKIP); if (sk && el.contains(sk)) continue;
+      if (!vis(b)) continue;
+      const text = txt(b); if (!text) continue;
+      const pe = b.closest(SAY_PERSONAL);
+      out.push({ text, personal: !!(pe && el.contains(pe)), el: b });
+    }
+    if (!out.length && txt(el)) out.push({ text: txt(el), personal: false, el });
+    return out;
+  }
+  /** what the user typed on this page (never read by default) */
+  function sayPersonal() {
+    const out = [];
+    for (const e of /** @type {any[]} */ ([...doc.querySelectorAll("input,textarea")])) {
+      const ty = String(e.type || "text").toLowerCase();
+      if (/^(checkbox|radio|hidden|submit|button|reset|image|file|range|color)$/.test(ty)) continue;
+      const v = clean(e.value); if (v.length < 2) continue;
+      out.push(v);
+      if (/name/i.test(String(e.id || "") + " " + String(e.name || ""))) for (const w of v.split(" ")) if (w.length >= 2) out.push(w);
+    }
+    return out;
+  }
+  function sayMark(p) {
+    const b = p ? SPK.blocks[p.i] : null;
+    try {
+      const H = RW.CSS && RW.CSS.highlights;
+      if (H) {
+        if (b && b.el && typeof RW.Highlight === "function") { const rg = doc.createRange(); rg.selectNodeContents(b.el); H.set("lqux-say", new RW.Highlight(rg)); }
+        else H.delete("lqux-say");
+      }
+    } catch (e) { /* no highlight: the "reading n / m" line still shows */ }
+    if (b && b.el && typeof b.el.scrollIntoView === "function") { try { b.el.scrollIntoView({ block: "nearest" }); } catch (e) { /* fine */ } }
+    sayPaint();
+  }
+  const sayLeave = () => sayStop();
+  function sayStop() {
+    const was = SPK.state !== "idle";
+    SPK.gen++; SPK.state = "idle"; SPK.parts = []; SPK.idx = 0; SPK.r = "";
+    if (was) {
+      const s = synth(); try { if (s) s.cancel(); } catch (e) { /* gone */ }
+      try { root.removeEventListener("beforeunload", sayLeave); } catch (e) { /* fine */ }
+    }
+    sayMark(null); SPK.blocks = [];
+  }
+  function sayNext(gen) {
+    if (gen !== SPK.gen || SPK.state === "idle") return;
+    const p = SPK.parts[SPK.idx], s = synth(), v = SPK.voice;
+    if (!p || !s || !v || v.localService !== true || crisis() || !on()) { sayStop(); return; }
+    let u; try { u = new RW.SpeechSynthesisUtterance(p.text); } catch (e) { sayStop(); return; }
+    u.voice = v; u.lang = v.lang; u.rate = SPK.rate;
+    u.onend = () => { if (gen !== SPK.gen) return; SPK.idx++; sayNext(gen); };
+    u.onerror = () => { if (gen === SPK.gen) sayStop(); };
+    sayMark(p);
+    try { s.speak(u); } catch (e) { sayStop(); }
+  }
+  /** a tap on play (or resume) */
+  function sayPlay(r) {
+    const s = synth(), v = sayVoice(), el = q(r.root);
+    if (!s || !v || !el || crisis() || !on() || (kioskSay() && !SPK.speaker)) { sayStop(); later(); return; }
+    if (SPK.state === "paused" && SPK.r === r.root) { try { s.resume(); } catch (e) { /* fine */ } SPK.state = "playing"; sayPaint(); return; }
+    sayStop();
+    const blocks = sayBlocks(el), parts = sayParts(blocks, { personal: sayPersonal(), withPersonal: SPK.personal });
+    if (!parts.length) return;
+    Object.assign(SPK, { r: r.root, blocks, parts, idx: 0, voice: v, lang: lang(), state: "playing" });
+    try { root.addEventListener("beforeunload", sayLeave); } catch (e) { /* pagehide covers it */ }
+    setFold(r, false);
+    sayNext(++SPK.gen);
+  }
+  function sayPause() {
+    const s = synth(); if (!s || SPK.state !== "playing") return;
+    try { s.pause(); } catch (e) { /* fine */ }
+    SPK.state = "paused"; sayPaint();
+  }
+  function sayRate(v) {
+    const n = Number(v); if (!RATES.includes(n)) return;
+    SPK.rate = n;
+    if (SPK.state === "playing") { const s = synth(), g = ++SPK.gen; try { if (s) s.cancel(); } catch (e) { /* fine */ } sayNext(g); } // the same piece again at the new speed
+    else sayPaint();
+  }
+  function sayBuild(r, L2, k) {
+    const W = SAY[L2];
+    const mk = (tag, attrs, text) => { const e = doc.createElement(tag); for (const a of Object.keys(attrs || {})) e.setAttribute(a, attrs[a]); if (text) e.textContent = text; return e; };
+    const box = mk("div", { class: "lqux-say", role: "group", "aria-label": W.box });
+    const els = /** @type {any} */ ({});
+    if (k) {
+      const lab = mk("label", { class: "lqux-say-spk" }), cb = /** @type {any} */ (mk("input", { type: "checkbox", "data-lqux-say": "speaker" }));
+      lab.appendChild(cb); lab.appendChild(doc.createTextNode(" " + W.speaker)); box.appendChild(lab); els.speaker = cb;
+      cb.addEventListener("change", () => { SPK.speaker = !!cb.checked; if (!SPK.speaker) sayStop(); else sayPaint(); });
+    }
+    const row = mk("div", { class: "lqux-say-row" });
+    const btn = (key, label, cls, f) => {
+      const e = mk("button", { type: "button", class: "btn " + cls, "data-lqux-say": key });
+      e.innerHTML = (key === "play" ? ICON_SPK : "") + "<span>" + esc(label) + "</span>";
+      e.addEventListener("click", ev => { if (ev && ev.preventDefault) ev.preventDefault(); f(); });
+      row.appendChild(e); els[key] = e; return e;
+    };
+    btn("play", W.play, "primary", () => sayPlay(r));
+    btn("resume", W.resume, "primary", () => sayPlay(r));
+    btn("pause", W.pause, "ghost", sayPause);
+    btn("stop", W.stop, "ghost", sayStop);
+    box.appendChild(row);
+    const opts = mk("div", { class: "lqux-say-opts" });
+    const rl = mk("label", {}), sel = /** @type {any} */ (mk("select", { "data-lqux-say": "rate" }));
+    for (const n of RATES) { const o = mk("option", { value: String(n) }, n.toFixed(1) + "×"); if (n === 1) o.setAttribute("selected", ""); sel.appendChild(o); }
+    rl.appendChild(doc.createTextNode(W.speed + " ")); rl.appendChild(sel); opts.appendChild(rl);
+    sel.addEventListener("change", () => sayRate(sel.value));
+    const pl = mk("label", {}), pc = /** @type {any} */ (mk("input", { type: "checkbox", "data-lqux-say": "personal" }));
+    pl.appendChild(pc); pl.appendChild(doc.createTextNode(" " + W.personal)); opts.appendChild(pl);
+    pc.addEventListener("change", () => { SPK.personal = !!pc.checked; if (SPK.state !== "idle") sayStop(); });
+    els.rate = sel; els.personal = pc; els.opts = opts;
+    box.appendChild(opts);
+    els.now = mk("p", { class: "lqux-say-now" }); box.appendChild(els.now);
+    return { box, lang: L2, kiosk: k, els };
+  }
+  /** the box for this result (called on every render of its top part) */
+  function sayBox(r, st) {
+    const v = sayVoice(), k = kioskSay(), L2 = lang();
+    let b = sayBoxes.get(r.root);
+    if (!v) { if (b) setProp(b.box, "hidden", true); if (SPK.r === r.root) sayStop(); return; }
+    if (!b || b.lang !== L2 || b.kiosk !== k) {
+      if (SPK.r === r.root) sayStop();
+      if (b) b.box.remove();
+      b = sayBuild(r, L2, k); sayBoxes.set(r.root, b);
+    }
+    setProp(b.box, "hidden", false);
+    sayPaint(); // painted before it is placed: no attribute change on the page once it is there
+    if (b.box.parentElement !== st.top) st.top.appendChild(b.box);
+  }
+  /** writes only a changed value: other modules watch hidden / class (S2's step bar), so a same-value write must not happen */
+  function setProp(e, k, v) { if (e[k] !== v) e[k] = v; }
+  function sayPaint() {
+    const ids = [...new Set(SPK.parts.map(p => p.i))], cur = SPK.parts[SPK.idx];
+    for (const [rk, b] of sayBoxes) {
+      const E = b.els, st = SPK.r === rk ? SPK.state : "idle", ok = !b.kiosk || SPK.speaker;
+      if (E.speaker) setProp(E.speaker, "checked", SPK.speaker);
+      setProp(E.play, "hidden", !ok || st !== "idle"); setProp(E.resume, "hidden", !ok || st !== "paused");
+      setProp(E.pause, "hidden", !ok || st !== "playing"); setProp(E.stop, "hidden", !ok || st === "idle");
+      setProp(E.opts, "hidden", !ok);
+      setProp(E.rate, "value", String(SPK.rate)); setProp(E.personal, "checked", SPK.personal);
+      const n = st !== "idle" && cur ? ids.indexOf(cur.i) + 1 : 0;
+      setProp(E.now, "textContent", n ? SAY[b.lang].now.replace("{n}", String(n)).replace("{of}", String(ids.length)) : "");
+      setProp(E.now, "hidden", !n);
+    }
+  }
+
   /* ---------- watch ---------- */
   function sync() {
+    if (SPK.state !== "idle" && (!on() || crisis() || SPK.lang !== lang())) sayStop();
     if (!on()) { for (const r of CONF) hide(r); return; }
     wrapShare();
     for (const r of CONF) {
@@ -387,6 +650,11 @@
     } catch (e) { /* old browser */ }
     root.addEventListener("lq-lang", later);
     root.addEventListener("lq-crisis", later);
+    // read aloud: stop on page leave, language switch, crisis (beforeunload is added only while speaking, see sayPlay)
+    root.addEventListener("pagehide", sayLeave);
+    root.addEventListener("lq-lang", sayLeave);
+    root.addEventListener("lq-crisis", sayLeave);
+    doc.addEventListener("visibilitychange", () => { if (doc.visibilityState === "hidden") sayStop(); });
   }
   if (doc.readyState === "loading") doc.addEventListener("DOMContentLoaded", start); else start();
 })(typeof window !== "undefined" ? window : globalThis);
