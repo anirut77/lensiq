@@ -120,3 +120,16 @@ describes (the code on the same line, or the next code line). New notes for the 
 ```js
 // the browser answers (permission prompt, camera warm-up), so a second tap cannot open a second camera
 ```
+
+## S25 (2026-12-14): `var STALL_MS = 150, beat = 0, …` / `pulse` / `watch` and `if (rec && rec.shown) { var m = … }`
+
+```js
+// WebKit stamps a tap that was queued while the main thread was blocked with its DELIVERY time, not the time it was made
+// (Chrome stamps the time it was made). So on a page that stalls right after the first tap was shown, a second tap made
+// ~120 ms after the first arrived with made - shown >= GUARD_MS and ran twice (CI flake buttons-webkit-2 medicine.html,
+// run 49240870032; reproduced 5/5 in Playwright WebKit with a 600 ms stall). After each shown tap a 50 ms beat runs for
+// GUARD_MS; a beat more than STALL_MS late marks a stall [gapA, gapB]. A tap that arrives while the beat is overdue (the
+// page is still blocked) counts as made at the last beat; a tap stamped within 50 ms after a stall the beat saw counts as
+// made when the stall began. Only ever moves "made" EARLIER and never before the shown time, so the window never grows
+// for a page that is not blocked. Locked: tests/unit/ux-s25-1214.test.js (evals-locks/ux-s25-1214.sha256).
+```
