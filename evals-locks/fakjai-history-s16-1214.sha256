@@ -1,0 +1,5 @@
+# locked 2026-12-14T11:33:31Z (tools/eval-guard.mjs lock, 2 files)
+1db5871d18a8a8208326bb44ac7e535c91d08bfd42458054ef3af641e0fac800  fakjai-history-s16-1214.test.js
+dd94f8bc9d6213e1f8855435c3cd1ca1fd3a4dbdee81d3d13b9a84b216381d99  NOTE.txt
+1db5871d18a8a8208326bb44ac7e535c91d08bfd42458054ef3af641e0fac800  tests/unit/fakjai-history-s16-1214.test.js  # repo file (same commit as lock 2026-12-14T11:33:31Z; field: ~/LENSIQ-field/evals/fakjai-history-s16-1214/fakjai-history-s16-1214.test.js)
+# field only NOTE.txt (lock 2026-12-14T11:33:31Z: no repo file uses it)
