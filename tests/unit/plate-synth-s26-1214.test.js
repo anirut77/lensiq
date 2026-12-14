@@ -231,7 +231,8 @@ test("S6 deterministic seeds: the earlier default stream is byte-identical; the 
   // hashes of the plate-synth-v1 default output on origin/main eb85f8e6 (before S26): the existing synthetic set is reproducible
   assert.equal(sha(S.makeSpecs({ seed: 1213, count: 60 })), "44d7816e852f19ca5f842c3b94ab9e2982a2f6b756dd448d81c0e0a061d59dfc");
   assert.equal(sha(S.makeSpecs({ seed: 20261213, count: 200 })), "6c24b7bef2771445e50bc0af55cdb3649bd0ad2f75ed26cd17d1a9b87ae2463c");
-  assert.equal(sha(S.labelsCsv(S.makeSpecs({ seed: 5, count: 30 }))), "ea001c07a861663a883d9cc9aba79d9a86c8dc03d950a7e72a7238606fd16bbd");
+  // relock1: sha256 of the raw CSV text (the lock had sha256 of its JSON-quoted form, a slip in deriving the constant)
+  assert.equal(sha(S.labelsCsv(S.makeSpecs({ seed: 5, count: 30 }))), "b20c9597b3788ea4eaf4008ce138d25bf2755066ab5499de369ee2491b752aa5");
   const o = { count: 40, styles: Object.keys(EXTRA), allowUnconfirmed: true };
   const x = S.makeSpecs({ seed: 1214, ...o }), y = S.makeSpecs({ seed: 1214, ...o }), z = S.makeSpecs({ seed: 1215, ...o });
   assert.equal(JSON.stringify(x), JSON.stringify(y)); assert.notEqual(JSON.stringify(x), JSON.stringify(z));
