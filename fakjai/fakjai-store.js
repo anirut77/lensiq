@@ -8,10 +8,14 @@
  *                  fj-history  the same record as fj-chat, on this device only, so a new tab continues the conversation;
  *                              NEVER written for a conversation that had a crisis signal (flag or a crisis / imminent reply):
  *                              that conversation stays in this tab only and any device copy is removed
+ *                              S24: also NEVER written while the crisis net is not ready (fortune-crisis-net.js failed to
+ *                              load, so nothing could mark the conversation as a crisis): tab only, the device copy is
+ *                              left as it was (neither overwritten nor removed) and the screen says "this tab only"
  *   setKeep(false) removes fj-keep and fj-history (back to tab-only).
  * deleteAll() removes every fj-* key from both stores (the "ลบข้อมูลของฉัน" and "ลบประวัติทั้งหมด" buttons). Withdrawing the
  * stats consent removes fj-stats. Nothing is sent anywhere. Tests: tests/unit/fakjai-logic.test.js (isolation, delete,
- * consent), tests/unit/fakjai-history-s16-1214.test.js (the history choice, crisis never on the device). */
+ * consent), tests/unit/fakjai-history-s16-1214.test.js (the history choice, crisis never on the device),
+ * tests/unit/fakjai-s24-1214.test.js (no device copy without the crisis net). */
 (function (root) {
   "use strict";
   const PREFIX = "fj-";
@@ -33,13 +37,22 @@
     }
   };
 
+  const NETMOD = typeof module !== "undefined" && module.exports && typeof require === "function" ? require("../fortune-crisis-net.js") : null;
+  /** the site's crisis net (fortune-crisis-net.js, loaded before this file), looked up at call time @returns {any} */
+  const pageNet = () => NETMOD || /** @type {any} */ (root).LQCrisisNet || null;
+  /** @param {any} n */
+  const netReady = n => !!(n && typeof n.check === "function");
   /** a conversation with a crisis signal: the flag, or any crisis / imminent reply @param {any} c */
-  const isCrisis = c => !!(c && (c.crisis || (Array.isArray(c.msgs) && c.msgs.some((/** @type {any} */ m) => m && (m.s === "crisis" || m.s === "imminent")))));
+  const hasSignal = c => !!(c && (c.crisis || (Array.isArray(c.msgs) && c.msgs.some((/** @type {any} */ m) => m && (m.s === "crisis" || m.s === "imminent")))));
+  /** a conversation that stays off the device: a crisis signal, or no crisis net on the page to look for one (S24) @param {any} c */
+  const isCrisis = c => hasSignal(c) || !netReady(pageNet());
 
-  /** @param {{local?: any, session?: any}} [o] */
+  /** @param {{local?: any, session?: any, crisisNet?: any}} [o] crisisNet: the net to require (tests); default the page's */
   function create(o) {
     const local = o && "local" in o ? o.local : (() => { try { return root.localStorage; } catch (e) { return null; } })();
     const session = o && "session" in o ? o.session : (() => { try { return root.sessionStorage; } catch (e) { return null; } })();
+    /** can a crisis be seen? (without the net nothing marks a conversation as a crisis) */
+    const ready = () => netReady(o && "crisisNet" in o ? o.crisisNet : pageNet());
 
     function getConsent() {
       const c = get(local, KEYS.consent);
@@ -77,7 +90,7 @@
     function getChat() {
       const c = get(session, KEYS.chat);
       if (validChat(c)) return c;
-      if (getKeep()) { const h = get(local, KEYS.history); if (validChat(h) && !isCrisis(h)) return h; }
+      if (getKeep()) { const h = get(local, KEYS.history); if (validChat(h) && !hasSignal(h)) return h; }
       return { v: 1, cid: newCid(), turn: 0, crisis: false, cn: 0, msgs: [] };
     }
     /** @param {any} chat */
@@ -85,10 +98,11 @@
       const msgs = (chat.msgs || []).slice(-MAX_MSGS).map((/** @type {any} */ m) => ({ r: m.r === "u" ? "u" : "b", t: String(m.t || ""), s: m.s ? String(m.s) : "" }));
       return { v: 1, cid: String(chat.cid || newCid()), turn: Number(chat.turn) || 0, crisis: !!chat.crisis, cn: Number(chat.cn) || 0, msgs };
     }
-    /** the device copy follows the choice; a crisis conversation is never on the device @param {any} rec */
+    /** the device copy follows the choice; a crisis conversation is never on the device; without the crisis net nothing is
+     *  written (tab only) and an earlier copy is left as it was @param {any} rec */
     function syncHistory(rec) {
-      if (!getKeep()) return;
-      if (isCrisis(rec)) del(local, KEYS.history);
+      if (!getKeep() || !ready()) return;
+      if (hasSignal(rec)) del(local, KEYS.history);
       else put(local, KEYS.history, rec);
     }
     /** @param {{cid: string, turn: number, crisis: boolean, cn?: number, msgs: any[]}} chat */
