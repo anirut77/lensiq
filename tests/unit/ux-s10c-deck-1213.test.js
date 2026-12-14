@@ -47,6 +47,10 @@
 // RE-LOCK relock7 (2026-12-14, slot S17b, owner entries 130 + 134 under 132-5 'relock the ?v pins of lensiq-ux-art.js'):
 // lensiq-ux-art.js bytes change again (mascot animations; X2 had already changed them at ?v=2), so its one MODULES entry is
 // "lensiq-ux-art.js?v=3" (was ?v=2). Only the ?v literal in K7 (same order rule) changed; nothing else.
+// RE-LOCK relock9 (2026-12-14, slot S23b, OWNER-APPROVED: owner inbox entry 132 item 5, "relocks approved (X2 and the ?v pins)"; on main 45277179): K9's tarot.html pin is re-taken
+//      because the page's only change is two ?v literals (i18n/zh-fortune-tarot.js?v=9, i18n/zh-kb-siamsee.js?v=6) for the S23
+//      EN / ZH language fixes. Every other pin (as S17b relock7 set them) keeps its value. Nothing else changed.
+//      (Supersedes the unmerged relock numbers of branch lang-s23-1214, whose field folders hold the pre-S17 bytes.)
 "use strict";
 const test = require("node:test");
 const assert = require("node:assert/strict");
@@ -258,7 +262,7 @@ test("K8 inert when off; nothing on the hub without the preview flag", () => {
 test("K9 readings byte-identical: tarot / share / brand / switch files unchanged; TAROT_KB untouched when on", () => {
   const sha = f => crypto.createHash("sha256").update(fs.readFileSync(path.join(ROOT, f))).digest("hex");
   const PIN = {
-    "tarot.html": "844dc7ffd74f04fae0d2b1b79793ceb80138a7287578584f1e3f1b11e4a1d3bb",
+    "tarot.html": "c2823950fc7baf96765d7503985dc7651ef6977e663205fed44182e0922918de", // relock9 (S23b: ?v of zh-fortune-tarot.js / zh-kb-siamsee.js only)
     "tarot.js": "d1f0cbb6185cc98c5b4a840142c929b09247163e223733716acce4b4cc90bb4c",
     "tarot-kb.js": "2925fc289569f90a2673bc57c606ddbbee58bba890b610fd3832bab121a3d308",
     "tarot.css": "65447dfa300dfc78cbe884bfe6bf39fa19e44d5050dc14e731218c0ae18c33ad",

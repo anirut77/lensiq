@@ -1,6 +1,10 @@
 // RE-LOCK relock4 (2026-12-14, slot S17b, owner entries 130 + 134 under 132-5 'relock the ?v pins of lensiq-ux-art.js'):
 // lensiq-ux-art.js bytes change again (mascot animations; X2 had already changed them at ?v=2), so its one MODULES entry is
 // "lensiq-ux-art.js?v=3" (was ?v=2). A8 re-pins the lensiq-ux.js hash (its only change is that ?v). Only the ?v literal and the lensiq-ux.js hash in A8 changed; nothing else.
+// RE-LOCK relock6 (2026-12-14, slot S23b, OWNER-APPROVED: owner inbox entry 132 item 5, "relocks approved (X2 and the ?v pins)"; on main 45277179): A8 re-pins tarot.html,
+//      horoscope.html, numbers.html and fortune.html, whose only change is i18n ?v literals for the S23 EN / ZH language fixes.
+//      Every other A8 pin (lensiq-ux.js as S17b relock4 set it) and assertion unchanged.
+//      (Supersedes the unmerged relock numbers of branch lang-s23-1214, whose field folders hold the pre-S17 bytes.)
 "use strict";
 // tests/unit/ux-s13-say-1214.test.js — UX slot S13 (owner inbox entry 131, phase 1): "ฟังหมอฮู้อ่าน", read the fortune result
 // aloud with the browser's own speech (window.speechSynthesis), inside S3's result frame (lensiq-ux-result.js), behind the ONE
@@ -450,14 +454,14 @@ test("A8 switch OFF: zero bytes, zero requests; speech never touched", () => {
     assert.deepEqual(touched, [], "nothing touched with LQUX " + (LQUX ? "off" : "missing"));
   }
   const PIN = {
-    "tarot.html": "844dc7ffd74f04fae0d2b1b79793ceb80138a7287578584f1e3f1b11e4a1d3bb",
+    "tarot.html": "c2823950fc7baf96765d7503985dc7651ef6977e663205fed44182e0922918de",
     "zodiac.html": "54f7d939d4c0709ee8e9cae69176d939a199281623834b2918013f157c51bee2",
-    "horoscope.html": "cf59d1ea598dd513f7508dfce6765cc3f2fce02ed0f33795f306fe44d6d5c8a7",
-    "numbers.html": "d4c1d9d4c93d160be307435603d8bc2bef288a85452cfca2a31187b67f2b938c",
+    "horoscope.html": "6fe6f9b5c1e1bb08a28c84d7158dcd15a419579e891e3125c930b14d7bc1170c",
+    "numbers.html": "f4297423f99cbae183f8373775e1182905ddaff2851fd783d7890e508d301b99",
     "iching.html": "aab762b89c1fb9a934dc471c51e9d6f6565954a7f8c3b832f0424326f87b7f2f",
     "dream.html": "c85ca20e2bf27752e833d4c04cdfa4efce3552c642a9298e0c505a4a0f705347",
     "luckycolor.html": "5de052e1a9005750e543a7aee45fe8d61b2bf35e6d9581b02e1c7efd48c8218a",
-    "fortune.html": "1a17840ead1c208c93df2ca725c3358dd03de24c55df72f470b790768812fe81",
+    "fortune.html": "de440d329074338a329f2f91f195d843c06dcec55177e315030979f490cdf08d",
     "lensiq-ux.js": "cd03cfb9fb9fb8140e8404ddd3bdf6822da396855836e9df6456ae92ea19a8f8",
     "lensiq-config.js": "c81d8b570eae828ca331e4e6b450da6da4602ec092b63cbb897e5f9cd0b91d5d",
     "nav.js": "a845a62e0b65b9957e5bdcfba15b8303a39072ab9e372c1dc0254c347e6fd3f0",
