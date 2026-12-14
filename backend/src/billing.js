@@ -543,6 +543,23 @@ export async function paymentQr(env, id, deps = {}) {
 }
 
 /**
+ * S20 (Codex security/backend.md, owner inbox 137): what is kept of a verified webhook event. The raw provider payload can
+ * carry payment / customer metadata (description, source, card holder, metadata); only this allowlisted summary of
+ * scalars is stored (support + idempotency), never the raw body. Strings are cut short; anything else becomes null.
+ * @param {any} ev parsed event
+ */
+export function webhookSummary(ev) {
+  const str = (/** @type {any} */ v, /** @type {number} */ n) => (typeof v === "string" ? v.slice(0, n) : "");
+  const scalar = (/** @type {any} */ v, /** @type {number} */ n) => (typeof v === "string" ? v.slice(0, n) : typeof v === "number" && Number.isFinite(v) ? v : typeof v === "boolean" ? v : null);
+  const o = ev && typeof ev === "object" ? ev : {};
+  const d = o.data && typeof o.data === "object" && !Array.isArray(o.data) ? o.data : null;
+  return {
+    id: str(o.id, 60), key: str(o.key, 60), created_at: str(o.created_at, 40), livemode: o.livemode === true,
+    data: d ? { object: scalar(d.object, 20), id: scalar(d.id, 60), status: scalar(d.status, 30), amount: scalar(d.amount, 20), currency: scalar(d.currency, 8) } : null
+  };
+}
+
+/**
  * POST /v1/billing/webhook/opn. Signature verified over the RAW body; the charge is then re-fetched from the Opn API —
  * the webhook payload itself is never trusted for the payment state. An event counts as a duplicate only once it was
  * PROCESSED (processed_at set): if processing fails (e.g. Opn API 503) the row stays unprocessed, we answer 5xx and
@@ -562,7 +579,7 @@ export async function handleWebhook(env, request, rawBody, deps = {}) {
   const key = String(ev.key || "").slice(0, 60);
   const chargeId = ev.data && ev.data.object === "charge" ? String(ev.data.id || "") : null;
   await env.DB.prepare("INSERT OR IGNORE INTO webhooks (provider, event_id, event_key, charge_id, signature_ok, payload, received_at) VALUES ('opn', ?1, ?2, ?3, 1, ?4, ?5)")
-    .bind(eventId, key, chargeId, rawBody.slice(0, 16000), now()).run();
+    .bind(eventId, key, chargeId, JSON.stringify(webhookSummary(ev)), now()).run(); // S20: a summary, never the raw payload
   const row = await env.DB.prepare("SELECT processed_at FROM webhooks WHERE provider = 'opn' AND event_id = ?1").bind(eventId).first();
   if (row && row.processed_at) return { ok: true, duplicate: true };
   let result = "ignored";

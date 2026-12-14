@@ -32,10 +32,18 @@ export async function reserveBudget(db, month, feature, micros, capMicros) {
   return r ? { ok: true, n: Number(r.n) } : { ok: false, n: null };
 }
 
-/** Settles a reservation: adds `delta` micro-USD (negative = refund). Never below 0, never refused (already spent). */
-export async function adjustBudget(db, month, feature, delta) {
+/** Settles a reservation: adds `delta` micro-USD (negative = refund). Never below 0, never refused (already spent).
+ *  capMicros (S20): when given, the counter never goes past the cap — a real cost above the reservation is charged up to
+ *  the cap, so the overrun uses up the rest of the month's budget and the next reservation is refused. */
+export async function adjustBudget(db, month, feature, delta, capMicros) {
   const d = Math.trunc(delta);
   if (!d) return;
+  if (d > 0 && capMicros != null && Number.isFinite(Number(capMicros))) { // a refund (d < 0) is never clamped
+    const cap = Math.max(0, Math.floor(Number(capMicros)));
+    await db.prepare("UPDATE usage_counters SET n = CASE WHEN n + ?4 <= ?5 THEN n + ?4 WHEN n > ?5 THEN n ELSE ?5 END WHERE day = ?1 AND subject = ?2 AND feature = ?3")
+      .bind(month, BUDGET_SUBJECT, feature, d, cap).run();
+    return;
+  }
   await db.prepare("UPDATE usage_counters SET n = CASE WHEN n + ?4 < 0 THEN 0 ELSE n + ?4 END WHERE day = ?1 AND subject = ?2 AND feature = ?3")
     .bind(month, BUDGET_SUBJECT, feature, d).run();
 }

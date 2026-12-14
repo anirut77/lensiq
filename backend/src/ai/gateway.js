@@ -214,9 +214,11 @@ export async function runFeature(env, featureId, req0, opts = {}) {
         else await alertConfig(env, featureId, entry.provider, "reported_cost_out_of_range", deps.fetch);
       }
       if (capMicros != null) {
-        // the budget counter never moves past the reservation (so never past the cap); a higher real cost is an alert
-        const charged = Math.min(cost, Math.ceil(est));
-        await adjustBudget(env.DB, month, featureId, charged - Math.ceil(est));
+        // S20 (Codex security/backend.md): the REAL cost is charged to the counter, but never past the cap — an overrun
+        // uses up the rest of the month's budget so the next call is refused (main charged only the estimate, so real
+        // spend could pass the cap call after call). A higher real cost is still an alert. The cap bounds what this
+        // Worker reserves; one call's overrun can still pass it: set the provider-side hard limit too (owner).
+        await adjustBudget(env.DB, month, featureId, cost - Math.ceil(est), capMicros);
         if (cost > Math.ceil(est)) await alertConfig(env, featureId, entry.provider, "cost_over_reservation", deps.fetch);
       }
       const u = r.usage || {};
