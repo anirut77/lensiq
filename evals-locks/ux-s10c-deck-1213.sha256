@@ -26,3 +26,9 @@
 3dada555adaa20d9fdd41765cd8a5bac67b67854f1c749522d86212c4417f082  tests/unit/ux-s10c-deck-1213.test.js  # repo file (same commit as lock 2026-12-14T03:20:52Z; field: ~/LENSIQ-field/evals/ux-s10c-deck-1213/relock5/ux-s10c-deck-1213.test.js)
 # field only relock5/REASON.txt (lock 2026-12-14T03:20:52Z: no repo file uses it)
 # RE-LOCK 5 2026-12-14 (slot S15, OWNER-APPROVED inbox 132 items 4 / 5 / 7; on top of S14 relock3): K7 wants lensiq-ux-art.js?v=2; K9 = relock3 brand.js / today.js pins + new tools/build-site.mjs sha256. REASON.txt in ~/LENSIQ-field/evals/ux-s10c-deck-1213/relock5/.
+# locked 2026-12-14T10:07:00Z (tools/eval-guard.mjs lock, 2 files)
+cc818cefcc75ed744a4e181479927b2aac23a06f37041d92a2c48ad7712c1595  relock6/ux-s10c-deck-1213.test.js
+e3f14723a10ad38dc7e048d997670dfcd71e0d16824570d9050fa8839a554182  relock6/REASON.txt
+cc818cefcc75ed744a4e181479927b2aac23a06f37041d92a2c48ad7712c1595  tests/unit/ux-s10c-deck-1213.test.js  # repo file (same commit as lock 2026-12-14T10:07:00Z; field: ~/LENSIQ-field/evals/ux-s10c-deck-1213/relock6/ux-s10c-deck-1213.test.js)
+# field only relock6/REASON.txt (lock 2026-12-14T10:07:00Z: no repo file uses it)
+# RE-LOCK 6 2026-12-14 (item K8, OWNER-APPROVED inbox 132 item 5, decision 132-5; on top of relock5): K8 hub-inert run uses ?dev=1&art=0 (the hub now accepts art by default). REASON.txt in ~/LENSIQ-field/evals/ux-s10c-deck-1213/relock6/.

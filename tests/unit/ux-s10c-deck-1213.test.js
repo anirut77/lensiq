@@ -21,6 +21,8 @@
 //      lensiq-ux-art.js; the deck module never names art/ux/ (paths come from LQArt)
 //   K8 inert when off (LQUX.on() false or missing): no element, no listener, no observer, no class, no LQShareArt call; on the hub
 //      (fortune.html) without the S10 preview flag ?art=1 the same (S7 X2 allows only art/brand/ files on the dev hub)
+// RE-LOCK 6 (2026-12-14, owner inbox entry 132 item 5 / decision 132-5, with S10 I7 relock2 and S7 X2 relock2): the hub accepts
+//      the art/ux codes by default, so K8's "nothing on the hub" run uses the opt-out ?art=0 instead of "no flag". Nothing else.
 //   K9 readings byte-identical: tarot-kb.js / tarot.js / tarot.html / tarot.css / the tarot i18n files / fortune-share.js /
 //      fortune-share-card.js / lensiq-ux-brand.js / lensiq-ux-today.js / lensiq-config.js / nav.js / tools/build-site.mjs keep their
 //      bytes (sha256 as on main 029139dc); running the module with the switch on leaves window.TAROT_KB deep-equal
@@ -238,8 +240,8 @@ test("K8 inert when off; nothing on the hub without the preview flag", () => {
     assert.equal(win.shareArt.length, 0, "no share art with on=" + on);
   }
   const rec = { make: 0, add: 0, listen: 0, cls: 0 };
-  const { win } = load({ on: true, doc: fakeDoc(rec, "lq-ft lq-ft-menu"), pathname: "/fortune.html", search: "?dev=1" });
-  assert.equal(rec.make + rec.add + rec.cls + rec.listen + win.observers + win.shareArt.length, 0, "hub without ?art=1: " + JSON.stringify(rec));
+  const { win } = load({ on: true, doc: fakeDoc(rec, "lq-ft lq-ft-menu"), pathname: "/fortune.html", search: "?dev=1&art=0" });
+  assert.equal(rec.make + rec.add + rec.cls + rec.listen + win.observers + win.shareArt.length, 0, "hub with ?art=0: " + JSON.stringify(rec));
   const rec2 = { make: 0, add: 0, listen: 0, cls: 0 };
   const r2 = load({ on: true, doc: fakeDoc(rec2, "fk"), pathname: "/omr.html" });
   assert.equal(rec2.make + rec2.add + rec2.cls + rec2.listen + r2.win.shareArt.length, 0, "B2B page: nothing");

@@ -10,3 +10,9 @@ a1c72e21b9403b8dfe634773060b774f9c08e6497cbb9b3c9fc163564997a97a  tests/e2e/ux-s
 9d20948fccbd52df79f8d95c86e340e8eb4556d818a7f29b16a81ea21f5c37e0  relock1/NOTE.txt
 87e044d8021097f2b1994cbedbe34526dd25a5153c3da1702448655954d7e407  tests/e2e/ux-s7-brand-1213.e2e.mjs  # repo file (same commit as lock 2026-12-13T03:38:15Z; field: ~/LENSIQ-field/evals/ux-s7-brand-1213/relock1/ux-s7-brand-1213.e2e.mjs)
 # field only relock1/NOTE.txt (lock 2026-12-13T03:38:15Z: no repo file uses it)
+# locked 2026-12-14T10:07:00Z (tools/eval-guard.mjs lock, 2 files)
+679d61b2a78d2d3da3e72a9efd5f6e966a0d59e4805c3e50d148931aecaa947d  relock2/ux-s7-brand-1213.e2e.mjs
+be9ad506cf4dd76b305ccdb15edfa267fc3d1c6e6c582295b02e03f4189dc29f  relock2/REASON.txt
+679d61b2a78d2d3da3e72a9efd5f6e966a0d59e4805c3e50d148931aecaa947d  tests/e2e/ux-s7-brand-1213.e2e.mjs  # repo file (same commit as lock 2026-12-14T10:07:00Z; field: ~/LENSIQ-field/evals/ux-s7-brand-1213/relock2/ux-s7-brand-1213.e2e.mjs)
+# field only relock2/REASON.txt (lock 2026-12-14T10:07:00Z: no repo file uses it)
+# RE-LOCK 2 2026-12-14 (item X2, OWNER-APPROVED inbox 132 item 5 "relocks approved (X2 and the ?v pins)", decision 132-5): tests/e2e edit approved for this one file and this one rule only: X2 also accepts the art/ux hub codes (HUB_UX: P01-P09, S01-S18, B04); same 6 checks, same steps, no added time. REASON.txt in ~/LENSIQ-field/evals/ux-s7-brand-1213/relock2/.

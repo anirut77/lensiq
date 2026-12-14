@@ -24,6 +24,10 @@
 //      with the explicit preview flag (?art=1 or localStorage "lq-ux-art" = "1"; ?art=0 wins): allowed(path, search, stored)
 //      is false on fortune.html without it, true with it, true on the other fortune pages; a run on /fortune.html with the
 //      switch on and no flag makes no element, no listener, no observer
+// RE-LOCK 2 (2026-12-14, owner inbox entry 132 item 5, "relocks approved (X2 and the ?v pins)"; owner decision 132-5: the new
+//      image set is the standard and art/ux is on the TEST site only): the hub's art/ux codes are ACCEPTED, so allowed() is true
+//      on fortune.html by default; ?art=0 (or localStorage "lq-ux-art" = "0") still turns it off there. Same test, same steps:
+//      the default expectations flip, the "no element / listener / observer" run now uses ?art=0. S7 X2 relock2 accepts them.
 //   I8 mappings: TOPIC covers every topic id of lensiq-ux.js (P02-P09 in the prompt order), SCI the 18 pages of the prompt
 //      list (S01 fortune … S18 petread), ZODIAC = Z01-Z12, SIGNS = R01-R12, POSE hub P01 / shuffle P10 / think P11 /
 //      result P12; sciCode() ignores folders, query and hash; an unknown page -> ""
@@ -194,18 +198,18 @@ test("I6 inert when off: no element, no append, no listener, no observer, no cla
   }
 });
 
-test("I7 fortune.html only with the preview flag (keeps S7 X2: only art/brand/ mascot files on the hub)", () => {
+test("I7 fortune.html art by default, ?art=0 turns it off (relock2: S7 X2 accepts the art/ux hub codes)", () => {
   const a = A();
-  assert.equal(a.allowed("/fortune.html", "", null), false);
-  assert.equal(a.allowed("/fortune.html", "?dev=1", null), false);
+  assert.equal(a.allowed("/fortune.html", "", null), true);
+  assert.equal(a.allowed("/fortune.html", "?dev=1", null), true);
   assert.equal(a.allowed("/lensiq/fortune.html", "?dev=1&art=1", null), true);
   assert.equal(a.allowed("/fortune.html", "", "1"), true);
   assert.equal(a.allowed("/fortune.html", "?art=0", "1"), false);
   for (const p of ["/tarot.html", "/lek7.html", "/zodiac.html", "/lensiq/astro.html"]) assert.equal(a.allowed(p, "", null), true, p);
   const rec = { make: 0, add: 0, listen: 0, cls: 0 };
-  const win = load({ on: true, doc: fakeDoc(rec, "lq-ft lq-ft-menu"), pathname: "/fortune.html", search: "?dev=1" });
-  assert.equal(rec.make + rec.add + rec.cls, 0, "fortune.html without the flag: DOM touched " + JSON.stringify(rec));
-  assert.equal(rec.listen + win.listeners + win.observers, 0, "fortune.html without the flag: listeners / observers");
+  const win = load({ on: true, doc: fakeDoc(rec, "lq-ft lq-ft-menu"), pathname: "/fortune.html", search: "?dev=1&art=0" });
+  assert.equal(rec.make + rec.add + rec.cls, 0, "fortune.html with ?art=0: DOM touched " + JSON.stringify(rec));
+  assert.equal(rec.listen + win.listeners + win.observers, 0, "fortune.html with ?art=0: listeners / observers");
   const rec2 = { make: 0, add: 0, listen: 0, cls: 0 };
   load({ on: true, doc: fakeDoc(rec2, "fk"), pathname: "/omr.html", search: "?art=1" });
   assert.equal(rec2.make + rec2.add + rec2.cls + rec2.listen, 0, "B2B page (no lq-ft): nothing");

@@ -9,3 +9,9 @@ c7d747b4402ea660af4d2ac965634e465583ab5305fb05c8a4fd12bca8d23978  relock1/REASON
 317d3e78a97291029dcac6168726d145902bdfbda0bfd5d5ef766367497a7256  tests/unit/ux-s10-images-1213.test.js  # repo file (same commit as lock 2026-12-14T02:05:01Z; field: ~/LENSIQ-field/evals/ux-s10-images-1213/relock1/ux-s10-images-1213.test.js)
 # field only relock1/REASON.txt (lock 2026-12-14T02:05:01Z: no repo file uses it)
 # RE-LOCK 1 2026-12-14 (slot S15, OWNER-APPROVED inbox 132 item 5: ?v pins I5/K7): I5 wants "lensiq-ux-art.js?v=2" (was ?v=1); nothing else. REASON.txt in ~/LENSIQ-field/evals/ux-s10-images-1213/relock1/.
+# locked 2026-12-14T10:07:00Z (tools/eval-guard.mjs lock, 2 files)
+41a4919ee87ada88332465424103d7bf7fa32dde3f6156f674efd921103f1537  relock2/ux-s10-images-1213.test.js
+d580c0de2795ac72a94fc2c61c1f54e0d5db43b4181d186a4a1b8f9e9e908426  relock2/REASON.txt
+41a4919ee87ada88332465424103d7bf7fa32dde3f6156f674efd921103f1537  tests/unit/ux-s10-images-1213.test.js  # repo file (same commit as lock 2026-12-14T10:07:00Z; field: ~/LENSIQ-field/evals/ux-s10-images-1213/relock2/ux-s10-images-1213.test.js)
+# field only relock2/REASON.txt (lock 2026-12-14T10:07:00Z: no repo file uses it)
+# RE-LOCK 2 2026-12-14 (item I7, OWNER-APPROVED inbox 132 item 5, decision 132-5): allowed() true on fortune.html by default (art/ux hub codes accepted, TEST site only); ?art=0 still off; the inert run uses ?art=0. REASON.txt in ~/LENSIQ-field/evals/ux-s10-images-1213/relock2/.
