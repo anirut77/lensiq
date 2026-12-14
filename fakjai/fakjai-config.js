@@ -15,7 +15,7 @@
   const HOME = "หน้าแรก · Home · 首页";
   /** loaded in this order, only when the module is on (the three shared files are the site's own crisis helpers) */
   const SCRIPTS = ["../lensiq-thai-canon.js?v=3", "../fortune-crisis-net.js?v=1", "../lensiq-helpline.js?v=2",
-    "fakjai-i18n.js?v=3", "fakjai-lines.js?v=1", "fakjai-stats.js?v=2", "fakjai-store.js?v=2", "fakjai-crisis.js?v=1",
+    "fakjai-i18n.js?v=3", "fakjai-lines.js?v=1", "fakjai-stats.js?v=2", "fakjai-store.js?v=3", "fakjai-crisis.js?v=1",
     "fakjai-chat.js?v=1", "fakjai-ai-stub.js?v=1", "fakjai-exercises.js?v=1", "fakjai-ui.js?v=2"];
   const STYLE = "fakjai.css?v=1";
 
