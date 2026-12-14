@@ -37,7 +37,7 @@
     1: { n: "the One White star", nm: "One White",
       o: "the One White star stands for career progress, good news and new openings for you, and it is the rising star of the future in Period Nine",
       t: "this is a good time for you to push work and plans forward and watch for new openings",
-      a: "add a round metal piece in white or silver, or a picture of still water, and use this area for work or planning" },
+      a: "add a round metal accent in white or silver, or a picture of still water; this area can also work well for work or planning" },
     2: { n: "the Two Black star", nm: "Two Black",
       o: "the Two Black star carries a tiring kind of energy, so tradition keeps the area it visits calm and quiet for you",
       t: "this is a time to watch your daily rhythm and give yourself plenty of rest",
@@ -52,8 +52,8 @@
       a: "turn this area into a reading corner with a small plant, a vase of fresh water or a bookshelf" },
     5: { n: "the Five Yellow star", nm: "Five Yellow",
       o: "the Five Yellow star marks the area that tradition asks you to keep the quietest all year",
-      t: "this is a time to leave that area free of digging or building work if you can, and keep it neat and settled",
-      a: "if it can wait, skip renovating, hammering or moving heavy furniture in this area, and brighten it with white or gold accents" },
+      t: "if you can postpone it, avoid digging or building work in that area for now, and keep it neat and settled",
+      a: "if possible, postpone renovation, hammering or moving heavy furniture there, and brighten it with white or gold accents" },
     6: { n: "the Six White star", nm: "Six White",
       o: "the Six White star stands for helpful mentors, leadership and a good reputation for you",
       t: "this is a time when senior people and mentors are likely to back you",
@@ -79,7 +79,7 @@
     w: ["when your desk faces your Sheng Qi direction, you tend to work with more energy", "planning your work or holding important meetings toward Sheng Qi helps your thinking stay clear"],
     m: ["a front door or work corner that opens toward your Sheng Qi direction is traditionally said to welcome new opportunities", "you can set up a money-planning corner facing Sheng Qi and pick a few small goals you can really reach"],
     x: "in Eight Mansions feng shui, Sheng Qi (life-giving energy) is the best of your four favorable directions, linked to growth and success" };
-  items["dir.tianyi"] = { n: "your Tian Yi direction (restoring energy)", s: "your Tian Yi direction",
+  items["dir.tianyi"] = { n: "your Tian Yi direction (restorative energy)", s: "your Tian Yi direction",
     o: "Tian Yi is your restoring direction, linked to rest and getting your energy back",
     a: ["point your headboard toward Tian Yi so you can sleep more soundly", "place your rest corner or dining table in your Tian Yi direction"],
     x: "Tian Yi (the restoring direction) is the Eight Mansions direction for rest, recovery and renewed energy" };
