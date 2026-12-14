@@ -14,3 +14,36 @@ c90bcd9e4fd36ac2775b71061d9c8a68237b7c595cc32b269f0dee7a69e2cf80  tests/unit/hoo
 7b3930dd53cab8cd3d991340041ac7c5450677dbef883336973917bf581105bf  relock1/REASON.txt
 72dac4fbcf29555717975e1a90518de7395ec61a5d0de216e608c66d49ea2436  tests/unit/hoochat-s29-1214.test.js  # repo file (same commit as lock 2026-12-14T16:17:14Z; field: ~/LENSIQ-field/evals/hoochat-s29-1214/relock1/hoochat-s29-1214.test.js)
 # field only relock1/REASON.txt (lock 2026-12-14T16:17:14Z: no repo file uses it)
+# locked 2026-12-14T16:32:42Z (tools/eval-guard.mjs lock, 16 files)
+c20ae04e7036b48017407571014ef9326c3c11906cfe3b3f5bdfdf56778eb085  bank-r1/business.jsonl
+07257c49ce8790486c928b1361b823d28c6734ea1d76e95b6131c369aa4ffbf4  bank-r1/family.jsonl
+ceb1d0eed89b4d5246d304168a74ec6fc46eacb76f6afe9fff9dc37137e8fa0b  bank-r1/health.jsonl
+adb2389d7bd55fb4ed057c8d8af6c4b29584d529f34b1de0c85cc0335b0a6fdb  bank-r1/love.jsonl
+9823da0e089161b86711d1e1507cebd6a6f381d310ac6b4e31000e703a1eaf0d  bank-r1/luck_merit.jsonl
+955b8199d0c617c40e0f7eecff0862c1a73ab83225b681a53b2679e089ca8bba  bank-r1/marriage.jsonl
+3d905fe48152488bbfebb20240ae82b0e1c98991cde2f168a87249b8e9eb756a  bank-r1/meta.jsonl
+b86c8911ba6b3a2b5fb0cc7e1187821df9822c26b65c6696aabc86c64459481a  bank-r1/money.jsonl
+097293cdee5bc45f019f16395c1420f837d508f82b34e1e366c2bea32b5ff0d9  bank-r1/property.jsonl
+28c4c70b410dd7e84ae0e173f7b16b8caf170c64c72f855c3cfa7d3355e4e2f4  bank-r1/self.jsonl
+e89df75443dce68b058ae53f231b1670f5b79bbf7c49e8bc276ccbbd2cc2d0a7  bank-r1/sensitive.jsonl
+4bc3faadc38998e7bea81420ffb55e9e98af25497649a47620668d45b68e0c2c  bank-r1/study.jsonl
+5b457fbfa02dbcb149eaa120be11a91eb92a97071514a77e9765536dfd825ed9  bank-r1/timing.jsonl
+069ee67e79407925cc9c2b3fdf2d4957a4d4077e25a7b5c4db3dd95ee9e89e92  bank-r1/topics.jsonl
+1fbad13acba1da68eb939a902413e32cb690c69a2718b03d6679f6c924bbc8b4  bank-r1/travel_move.jsonl
+0fe6e2991817811abe73509f3029fd83d54df61d2b303909e5bf1c76df157b01  bank-r1/work.jsonl
+c20ae04e7036b48017407571014ef9326c3c11906cfe3b3f5bdfdf56778eb085  hoochat/bank-v2/business.jsonl  # repo file (same commit as lock 2026-12-14T16:32:42Z; field: ~/LENSIQ-field/evals/hoochat-s29-1214/bank-r1/business.jsonl)
+07257c49ce8790486c928b1361b823d28c6734ea1d76e95b6131c369aa4ffbf4  hoochat/bank-v2/family.jsonl  # repo file (same commit as lock 2026-12-14T16:32:42Z; field: ~/LENSIQ-field/evals/hoochat-s29-1214/bank-r1/family.jsonl)
+ceb1d0eed89b4d5246d304168a74ec6fc46eacb76f6afe9fff9dc37137e8fa0b  hoochat/bank-v2/health.jsonl  # repo file (same commit as lock 2026-12-14T16:32:42Z; field: ~/LENSIQ-field/evals/hoochat-s29-1214/bank-r1/health.jsonl)
+adb2389d7bd55fb4ed057c8d8af6c4b29584d529f34b1de0c85cc0335b0a6fdb  hoochat/bank-v2/love.jsonl  # repo file (same commit as lock 2026-12-14T16:32:42Z; field: ~/LENSIQ-field/evals/hoochat-s29-1214/bank-r1/love.jsonl)
+9823da0e089161b86711d1e1507cebd6a6f381d310ac6b4e31000e703a1eaf0d  hoochat/bank-v2/luck_merit.jsonl  # repo file (same commit as lock 2026-12-14T16:32:42Z; field: ~/LENSIQ-field/evals/hoochat-s29-1214/bank-r1/luck_merit.jsonl)
+955b8199d0c617c40e0f7eecff0862c1a73ab83225b681a53b2679e089ca8bba  hoochat/bank-v2/marriage.jsonl  # repo file (same commit as lock 2026-12-14T16:32:42Z; field: ~/LENSIQ-field/evals/hoochat-s29-1214/bank-r1/marriage.jsonl)
+3d905fe48152488bbfebb20240ae82b0e1c98991cde2f168a87249b8e9eb756a  hoochat/bank-v2/meta.jsonl  # repo file (same commit as lock 2026-12-14T16:32:42Z; field: ~/LENSIQ-field/evals/hoochat-s29-1214/bank-r1/meta.jsonl)
+b86c8911ba6b3a2b5fb0cc7e1187821df9822c26b65c6696aabc86c64459481a  hoochat/bank-v2/money.jsonl  # repo file (same commit as lock 2026-12-14T16:32:42Z; field: ~/LENSIQ-field/evals/hoochat-s29-1214/bank-r1/money.jsonl)
+097293cdee5bc45f019f16395c1420f837d508f82b34e1e366c2bea32b5ff0d9  hoochat/bank-v2/property.jsonl  # repo file (same commit as lock 2026-12-14T16:32:42Z; field: ~/LENSIQ-field/evals/hoochat-s29-1214/bank-r1/property.jsonl)
+28c4c70b410dd7e84ae0e173f7b16b8caf170c64c72f855c3cfa7d3355e4e2f4  hoochat/bank-v2/self.jsonl  # repo file (same commit as lock 2026-12-14T16:32:42Z; field: ~/LENSIQ-field/evals/hoochat-s29-1214/bank-r1/self.jsonl)
+e89df75443dce68b058ae53f231b1670f5b79bbf7c49e8bc276ccbbd2cc2d0a7  hoochat/bank-v2/sensitive.jsonl  # repo file (same commit as lock 2026-12-14T16:32:42Z; field: ~/LENSIQ-field/evals/hoochat-s29-1214/bank-r1/sensitive.jsonl)
+4bc3faadc38998e7bea81420ffb55e9e98af25497649a47620668d45b68e0c2c  hoochat/bank-v2/study.jsonl  # repo file (same commit as lock 2026-12-14T16:32:42Z; field: ~/LENSIQ-field/evals/hoochat-s29-1214/bank-r1/study.jsonl)
+5b457fbfa02dbcb149eaa120be11a91eb92a97071514a77e9765536dfd825ed9  hoochat/bank-v2/timing.jsonl  # repo file (same commit as lock 2026-12-14T16:32:42Z; field: ~/LENSIQ-field/evals/hoochat-s29-1214/bank-r1/timing.jsonl)
+069ee67e79407925cc9c2b3fdf2d4957a4d4077e25a7b5c4db3dd95ee9e89e92  hoochat/bank-v2/topics.jsonl  # repo file (same commit as lock 2026-12-14T16:32:42Z; field: ~/LENSIQ-field/evals/hoochat-s29-1214/bank-r1/topics.jsonl)
+1fbad13acba1da68eb939a902413e32cb690c69a2718b03d6679f6c924bbc8b4  hoochat/bank-v2/travel_move.jsonl  # repo file (same commit as lock 2026-12-14T16:32:42Z; field: ~/LENSIQ-field/evals/hoochat-s29-1214/bank-r1/travel_move.jsonl)
+0fe6e2991817811abe73509f3029fd83d54df61d2b303909e5bf1c76df157b01  hoochat/bank-v2/work.jsonl  # repo file (same commit as lock 2026-12-14T16:32:42Z; field: ~/LENSIQ-field/evals/hoochat-s29-1214/bank-r1/work.jsonl)
