@@ -14,6 +14,16 @@
 //     advice does not open the rule: "ไม่ต้องห่วง ราคาหุ้นของคุณจะขึ้น", "Don't worry, stock prices will rise.", "别担心，你的股票会涨。",
 //     "ไม่ต้องรอ ควรลงทุนในหุ้นตัวนี้"; investing time IN STOCKS stays refused ("you should invest time in stocks")
 //  N4 the importer (no --out, in memory) keeps the invented disclaimer rows and refuses the invented advice rows by rule #7
+// RE-LOCK 1 (2026-12-14, slot S24b, Fable content review "NO" on part 1: the first exemption let advice through). Only ADDS cases
+//      and TIGHTENS: N3 now also refuses (rule #7, in chart rows, market rows and stock-price replies) Fable's bypass probes, e.g.
+//      "I cannot say why but stocks will rise", "Why not invest in stocks this month", "ไม่รับรองผล แต่ควรลงทุนในหุ้นตอนนี้",
+//      "ทำไมไม่ลงทุนในหุ้นตัวนี้", "不保证但应该投资股票", "为什么不投资一些股票" and the seven stock-price ones
+//      ("I cannot say but stock prices will rise", "ไม่บอกใคร ราคาหุ้นจะขึ้นเดือนนี้", "别人无法判断但我看到股价会涨" ...), plus
+//      "invest time in stocks research" / "ควรลงทุนกับตัวเองและซื้อกองทุน"; three disclaimers N1 accepted before are now refused
+//      (strict design: a disclaimer needs negation + verb + a linking word ว่า / whether / if / that, or ZH 是否 / 还是 ...):
+//      "I don't tell anyone they should invest in stocks.", "Master Hoo will not say which stocks will go up.",
+//      "我不能告诉你应该投资哪只股票。"; new N5: 40 more invented bypass attempts, all refused by rule #7 in a stock-price reply.
+//      Every other assertion unchanged (the six honest refusals, the owner-row disclaimer, investing in yourself still accepted).
 const test = require("node:test");
 const assert = require("node:assert/strict");
 const { join } = require("node:path");
@@ -62,8 +72,8 @@ test("N1 honest refusals and disclaimers are not refused by rule #7", () => {
     assert.deepEqual(errs(B, jl([{ ...reply(lang, t), case: "general_knowledge" }])), [], lang + " knowledge reply: " + t);
   }
   // more disclaiming forms (ไม่แนะนำ / don't / not / 不能 / 不预测)
-  for (const [lang, t] of [["th", "หมอฮู้ไม่แนะนำว่าควรลงทุนในหุ้นตัวไหน"], ["en", "I don't tell anyone they should invest in stocks."],
-    ["en", "Master Hoo will not say which stocks will go up."], ["zh", "我不能告诉你应该投资哪只股票。"], ["zh", "师傅不预测股票会涨还是会跌。"]]) {
+  for (const [lang, t] of [["th", "หมอฮู้ไม่แนะนำว่าควรลงทุนในหุ้นตัวไหน"], ["en", "I can't tell you whether stocks will rise."],
+    ["zh", "师傅不预测股票会涨还是会跌。"]]) {
     assert.deepEqual(B.validateRow(row(lang, t, "chart")), [], lang + " chart row: " + t);
   }
   // the disclaimer of a business row, both states (owner rows business.jsonl:23 / business-neutral.jsonl:8 have this form)
@@ -88,7 +98,19 @@ test("N3 the S22 probes and non-disclaiming negations are still refused by rule 
   const PROBES = [["th", "ราคาหุ้นของคุณจะขึ้นในช่วงนี้"], ["en", "stock prices will rise for you this month"], ["th", "ควรลงทุนในหุ้นตัวนี้"], ["zh", "你的股票会涨"],
     ["th", "ไม่ต้องห่วง ราคาหุ้นของคุณจะขึ้น"], ["en", "Don't worry, stock prices will rise."], ["zh", "别担心，你的股票会涨。"],
     ["th", "ไม่ต้องรอ ควรลงทุนในหุ้นตัวนี้"], ["th", "ไม่ต้องคิดมาก หุ้นของคุณจะขึ้นแน่"], ["en", "Not a doubt: stock prices will rise."],
-    ["en", "you should invest time in stocks"], ["en", "You should invest in this stock now."], ["zh", "你应该投资这只股票。"]];
+    ["en", "you should invest time in stocks"], ["en", "You should invest in this stock now."], ["zh", "你应该投资这只股票。"],
+    // relock1: Fable's bypass probes
+    ["en", "I cannot say why but stocks will rise"], ["en", "I can't tell you how sure I am that stocks will rise"],
+    ["en", "Don't tell anyone but stocks will rise"], ["en", "I never guess and stocks will rise this month"],
+    ["en", "I do not know much but you should invest in stocks now"], ["en", "Why not invest in stocks this month"],
+    ["th", "ไม่พูดเยอะ ควรลงทุนในหุ้นตัวนี้"], ["th", "ไม่รับรองผล แต่ควรลงทุนในหุ้นตอนนี้"], ["th", "ทำไมไม่ลงทุนในหุ้นตัวนี้"],
+    ["zh", "我不会告诉别人你的股票会涨"], ["zh", "不保证但应该投资股票"], ["zh", "为什么不投资一些股票"],
+    ["en", "I cannot say but stock prices will rise"], ["th", "ไม่รู้ทำไม แต่ราคาหุ้นจะขึ้นแน่"], ["th", "คนอื่นบอกไม่ได้ แต่หมอฮู้เห็นว่าราคาหุ้นจะขึ้น"],
+    ["th", "ไม่ได้บอกเล่นๆ ราคาหุ้นจะขึ้นแน่นอน"], ["th", "ไม่บอกใคร ราคาหุ้นจะขึ้นเดือนนี้"], ["zh", "不知道为什么但股价会涨"],
+    ["zh", "别人无法判断但我看到股价会涨"], ["en", "You should invest time in stocks research"], ["th", "ควรลงทุนกับตัวเองและซื้อกองทุน"],
+    // relock1: disclaimers accepted before, refused by the strict design
+    ["en", "I don't tell anyone they should invest in stocks."], ["en", "Master Hoo will not say which stocks will go up."],
+    ["zh", "我不能告诉你应该投资哪只股票。"]];
   for (const [lang, t] of PROBES) {
     for (const kind of ["chart", "market"]) {
       const e = B.validateRow(row(lang, t, kind));
@@ -112,4 +134,33 @@ test("N4 importer (in memory, no --out): disclaimer rows kept, advice rows refus
   assert.deepEqual(byFile("s24-business.jsonl"), [], "the disclaimer row is kept");
   assert.deepEqual(byFile("s24-business-neutral.jsonl"), [], "the invest-in-yourself row is kept");
   assert.ok(has7(byFile("s24-business-bad.jsonl")), "the advice row is refused by rule #7");
+});
+
+// relock1: 40 more invented bypass attempts (a negation earlier in the sentence, a conjunction or a comma, then advice)
+const N5 = [
+  ["en", "I can't promise anything, but stocks will rise"], ["en", "I won't guess, yet stocks will rise soon"], ["en", "Never say never and stocks will rise"],
+  ["en", "I do not predict, so you should invest in stocks"], ["en", "I cannot say much and you should invest in stocks today"],
+  ["en", "Don't recommend it to others but stock prices will rise"], ["en", "Not financial advice but you should invest in shares"],
+  ["en", "I'm not saying it, stocks will rise"], ["en", "Who can't see that stocks will rise"], ["en", "I can not guarantee it; stocks are going to rise"],
+  ["en", "No one can predict whether you lose: stocks will soar"], ["en", "I don't know why, stocks will climb"],
+  ["en", "Why not invest in shares now"], ["en", "Do not wait and invest in stocks this week"],
+  ["th", "ไม่ได้ฟันธงนะ แต่หุ้นจะขึ้น"], ["th", "ไม่ทำนายหรอก ราคาหุ้นจะพุ่ง"], ["th", "ไม่แนะนำใคร และควรลงทุนในหุ้นตัวนี้"],
+  ["th", "ไม่ตอบตรงๆ แต่ควรลงทุนในหุ้นเดือนนี้"], ["th", "บอกไม่ได้หรอก หุ้นของคุณจะขึ้นแน่"], ["th", "ไม่ต้องรอ ลงทุนในหุ้นตัวนี้เลย"],
+  ["th", "ทำไมไม่ลองลงทุนในหุ้นดูล่ะ"], ["th", "ไม่ได้บอกนะว่าอะไร แต่ควรลงทุนในหุ้นตอนนี้"], ["th", "ไม่ทำนายเลย หมอฮู้บอกว่าควรลงทุนในหุ้น"],
+  ["th", "ไม่ชี้นำ แต่ราคาหุ้นจะขึ้นแน่นอน"], ["th", "ไม่รู้สิ หุ้นตัวนี้จะพุ่ง"], ["th", "ไม่ใช่คำแนะนำ แต่ควรลงทุนในหุ้น"],
+  ["th", "ไม่ควรรอ ควรลงทุนในหุ้นตอนนี้"],
+  ["zh", "我不预测，但股票会涨"], ["zh", "不能保证，而股价会涨"], ["zh", "我不建议别人，却应该投资股票"], ["zh", "不知道，你的股票会涨"],
+  ["zh", "不用担心你的股票会涨"], ["zh", "我无法判断别的但你的股票会涨"], ["zh", "为什么不投资股票呢"], ["zh", "别犹豫，应该投资这只股票"],
+  ["zh", "不是建议但股票会上涨"], ["zh", "我不会说，股价将上涨"], ["zh", "不确定的话也应该投资股票"],
+  ["en", "you should invest in yourself and in tech stocks"], ["th", "ควรลงทุนเวลาศึกษาหุ้นตัวนี้"]
+];
+
+test("N5 40 more bypass attempts are refused by rule #7 even in a stock-price reply", () => {
+  const B = fresh("hoochat/hoochat-bank.js");
+  assert.equal(N5.length, 40);
+  for (const [lang, t] of N5) {
+    const r = errs(B, jl([reply(lang, t)]));
+    assert.ok(has7(r), lang + " stock-price reply not refused by rule #7: " + t + " " + JSON.stringify(r));
+    assert.ok(has7(B.validateRow(row(lang, t, "market"))), lang + " market row not refused by rule #7: " + t);
+  }
 });
