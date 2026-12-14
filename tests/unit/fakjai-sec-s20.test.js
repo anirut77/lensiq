@@ -1,5 +1,5 @@
 "use strict";
-// tests/unit/sec-s20-fakjai.test.js — S20 security triage (owner inbox 137; Codex security/fakjai.md, advisory): the
+// tests/unit/fakjai-sec-s20.test.js — S20 security triage (owner inbox 137; Codex security/fakjai.md, advisory): the
 // ฝากใจ consent screen promises that messages never leave the device, so NO AI connection may be possible until the
 // OWNER has approved a new, separate AI consent text (and the privacy-notice entry) and recorded its version. The text
 // itself is owner-only; this locks the CODE gate. Locked in evals-locks/sec-s20-1214.sha256 BEFORE the code. No network.

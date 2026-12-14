@@ -216,7 +216,7 @@ test("F6 switch OFF: zero byte change; inert when off on a system page", () => {
     "cat-health.html", "cat-hr.html", "cat-marketing.html", "cat-security.html", "cat-studio.html"].concat(PAGES.map(p => p + ".html"));
   const d = crypto.createHash("sha256");
   for (const f of FILES) d.update(f + "\0" + sha(f) + "\n");
-  assert.equal(d.digest("hex"), "851f3f8d64ebeeee77e45440ff55dcc31ebe100ff180b9a3ca90bbe5a7012ce2", "pages + scripts as on main (S15 relock2: build-site, lensiq-ux.js)");
+  assert.equal(d.digest("hex"), "f113073712b3665e146e508230c36f99d48f5cfaf5f33863b49cb303f849303a", "pages + scripts as on main (S15 relock2: build-site, lensiq-ux.js; S20 relock4: lensiq-facevault.js ?v=2 on attendance/booth/customers/exam/exam-hall/exam-lab)");
   const mods = /var MODULES = \[([^\]]*)\]/.exec(read("lensiq-ux.js"));
   assert.deepEqual([...mods[1].matchAll(/"([^"]+)"/g)].map(x => x[1]), ["lensiq-ux-brand.js?v=1", "lensiq-ux-result.js?v=1",
     "lensiq-ux-ritual.js?v=1", "lensiq-ux-today.js?v=1", "lensiq-ux-biz.js?v=1", "lensiq-ux-art.js?v=2", "lensiq-ux-deck.js?v=1"]);

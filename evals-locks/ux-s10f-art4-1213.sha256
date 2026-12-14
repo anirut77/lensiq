@@ -14,3 +14,8 @@ eb76465b34d4ed853ec7e08b8d6d97bd61f67ea7ecf13ef2cafd95b04e6490da  relock2/REASON
 95154ddec9de55219b06a67c00ea38cb509b1fd7adde685524e713f3067be389  tests/unit/ux-s10f-art4-1213.test.js  # repo file (same commit as lock 2026-12-14T02:05:03Z; field: ~/LENSIQ-field/evals/ux-s10f-art4-1213/relock2/ux-s10f-art4-1213.test.js)
 # field only relock2/REASON.txt (lock 2026-12-14T02:05:03Z: no repo file uses it)
 # RE-LOCK 2 2026-12-14 (slot S15, OWNER-APPROVED inbox 132 items 4 + 5): F6 digest re-taken with exactly tools/build-site.mjs and lensiq-ux.js changed; wants art ?v=2. REASON.txt in ~/LENSIQ-field/evals/ux-s10f-art4-1213/relock2/.
+# locked 2026-12-14T07:55:18Z (tools/eval-guard.mjs lock, 2 files)
+1619f2807a374c9cf954d7645fe7724301167f77b2af3d5e9d1b2823054a451e  relock4/ux-s10f-art4-1213.test.js
+33eaf5deac3807bfba470c59faccb4f6369c09dd2470477ca424da962393bfa2  relock4/REASON.txt
+1619f2807a374c9cf954d7645fe7724301167f77b2af3d5e9d1b2823054a451e  tests/unit/ux-s10f-art4-1213.test.js  # repo file (same commit as lock 2026-12-14T07:55:18Z; field: ~/LENSIQ-field/evals/ux-s10f-art4-1213/relock4/ux-s10f-art4-1213.test.js)
+# RE-LOCK 4 2026-12-14 (builder S20, FOR FABLE): F6 digest re-taken with exactly six system pages changed by lensiq-facevault.js ?v=1 -> 2 (security fix, owner inbox 137). REASON.txt in ~/LENSIQ-field/evals/ux-s10f-art4-1213/relock4/.
