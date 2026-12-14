@@ -120,7 +120,7 @@
     "fengshui.s8.shengqi.meaning": "The growth direction, suited to career, goals and starting new things",
     "fengshui.s8.shengqi.uses": "Face it while working or studying · front door or room door · headboard (for drive)",
     "fengshui.s8.tianyi.th": "Tian Yi", "fengshui.s8.tianyi.name": "Direction of renewal",
-    "fengshui.s8.tianyi.meaning": "The healing direction, for good rest and recovery, often linked to warmth at home",
+    "fengshui.s8.tianyi.meaning": "Traditionally associated with feeling rested and refreshed, and with warmth at home",
     "fengshui.s8.tianyi.uses": "Headboard · rest corner · dining table/kitchen (stove facing)",
     "fengshui.s8.yannian.th": "Yan Nian", "fengshui.s8.yannian.name": "Direction of relationships",
     "fengshui.s8.yannian.meaning": "The direction of harmony, love and lasting friendship",
