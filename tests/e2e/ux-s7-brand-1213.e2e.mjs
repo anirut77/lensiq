@@ -21,6 +21,8 @@ const THAI = /[฀-๿]/;
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 const exceptions = page => page.consoleErrors.filter(e => e.kind === "exception").map(e => String(e.text).slice(0, 200));
 const path = u => { try { return new URL(u).pathname; } catch { return ""; } };
+// relock2 (owner inbox 132 item 5): the art/ux hub codes P01-P09 / S01-S18 / B04 are accepted on the hub (TEST site only)
+const HUB_UX = /^\/art\/ux\/(mor-hoo-p0[1-9]|fakduang-sci-s(0[1-9]|1[0-8])|fakduang-bg-b04)-\d+\.(png|webp|avif)$/;
 const brandReqs = page => page.requests.map(r => r.url).filter(u => /\/art\/brand\/|\/lensiq-ux-brand\.js/.test(path(u)));
 
 async function open(browser, base, url, { width = 390, store = {} } = {}) {
@@ -82,7 +84,7 @@ export default async function ({ base, launch, check }) {
         const imgs = page.requests.map(r => path(r.url)).filter(p => /\.(png|webp|avif)$/.test(p) && /brand|hoo|fakduang/.test(p));
         assert(imgs.length > 0, "brand images asked for");
         for (const p of imgs) {
-          assert(/^\/art\/brand\/(mor-hoo|fakduang-icon-(night|cream))-(64|192)\.(png|webp|avif)$/.test(p), "only small brand images: " + p);
+          assert(/^\/art\/brand\/(mor-hoo|fakduang-icon-(night|cream))-(64|192)\.(png|webp|avif)$/.test(p) || HUB_UX.test(p), "only small brand images: " + p);
         }
         const bytes = await page.evaluate(`performance.getEntriesByType("resource").filter(e => /\\/art\\/brand\\//.test(e.name)).reduce((a, e) => a + (e.encodedBodySize || e.transferSize || 0), 0)`);
         assert(bytes > 0 && bytes <= 30000, "brand bytes " + bytes);
