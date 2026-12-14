@@ -36,7 +36,7 @@
     "33": { name: "double drive", o: "you are hardworking and capable, and once you start you hardly stop", w: "competitive, athletic or high-energy work suits you", p: "you can be quick-tempered, and slowing your words a little wins people over", a: "when an argument heats up, stop for a moment and soften your tone before you go on" },
     "34": { name: "the sharp talker", o: "you work fast, think fast and speak your mind directly", w: "work that calls for quick decisions and on-the-spot problem solving suits you", c: "a slightly softer tone makes your negotiations go even better" },
     "35": { name: "the skilled worker", o: "you are diligent and capable, quick and precise in what you do", w: "your real skill earns you respect, and technical or professional work suits you" },
-    "36": { name: "earning through effort", o: "you are willing to work hard, and your effort turns into income you can see", m: "business and sales go smoothly for you, and this pair suits sales work and small businesses", l: "you are charming and expressive, so your love life is rich and colorful" },
+    "36": { name: "earning through effort", o: "you are willing to work hard, and your effort turns into income you can see", m: "Business and sales may suit you; this pair is often favoured by small business owners.", l: "you are charming and expressive, so your love life is rich and colorful" },
     "37": { name: "rising to the challenge", o: "you handle pressure well and always find a way through tough stretches", w: "you treat obstacles as tests, and they make you stronger", a: "when pressure builds, make sure you rest enough and take your time when you are out and about" },
     "38": { name: "the bold pioneer", o: "you are willing to take on big ventures and to roll up your sleeves", m: "before you commit large sums, you think your financial plan through carefully", w: "you have strong drive and suit pioneering work" },
     "39": { name: "hard work and vision", o: "you are diligent and forward-looking, and you love learning new technology", w: "international and online work tends to bring you good openings", p: "your intuition helps you make decisions at the right moment" },
@@ -49,7 +49,7 @@
     "55": { name: "solid wisdom", o: "you are calm and wise, someone the people around you can lean on", p: "you are grounded and reliable, and doing good work steadily keeps your life on track", w: "you are trustworthy, and elders and managers feel at ease with you" },
     "56": { name: "wealth and good fortune", o: "you know how to handle money, so everyday expenses rarely worry you", m: "you combine wisdom with joy, keeping both work and finances in good order", l: "your love life is steady and warm, and it puts people at ease" },
     "57": { name: "principled persistence", o: "you are responsible and principled, and you pay close attention to detail", w: "work that demands a high level of accuracy suits you", p: "you can be too hard on yourself at times, and relaxing now and then does you good" },
-    "58": { name: "the wise planner", o: "you look at investments from every angle and adapt well on the spot", m: "you build assets through long-term planning, and letting knowledge lead keeps your gains steadier" },
+    "58": { name: "the wise planner", o: "You tend to consider things from different angles and adapt well when plans change.", m: "you build assets through long-term planning, and letting knowledge lead keeps your gains steadier" },
     "59": { name: "wisdom and achievement", o: "you have both wisdom and intuition, and you grow at a steady pace", w: "academic, research and consulting work suits you, and you achieve through learning and skill", p: "you keep learning all the time, and your path grows steadier as you go" },
     "66": { name: "double love", o: "you love beautiful things and have plenty of charm", l: "your love life is sweet, and you know how to keep romance alive", m: "work related to the arts or beauty suits you, and spending to a plan gives you more freedom" },
     "67": { name: "caring for love", o: "you have a good heart and care deeply about every important person in your life", l: "you and your partner talk openly, so many things get worked out smoothly", m: "if you lend money, keep an eye on how repayment is going, as clear records bring peace of mind", a: "talk things through with your partner often and keep clear records of any money you lend" },
@@ -84,7 +84,7 @@
       x: "in Thai number reading each digit is tied to a planet, and six belongs to Venus" },
     { name: "Saturn", o: "this digit stands for your patience, sense of responsibility and stability",
       x: "in Thai number reading each digit is tied to a planet, and seven belongs to Saturn" },
-    { name: "Rahu", o: "this digit stands for your ambition and the boldness to take on big opportunities",
+    { name: "Rahu", o: "This digit is associated in Thai number lore with ambition and opportunities involving substantial resources.",
       x: "Rahu is one of the two shadow planets of Thai and Indian astrology, the Moon's north node, linked with ambition" },
     { name: "Ketu", o: "this digit stands for your intuition, faith and steady growth",
       x: "Ketu is one of the two shadow planets of Thai and Indian astrology, the Moon's south node, linked with intuition" }
@@ -117,7 +117,7 @@
     p: "your life has a steady beat without ever feeling monotonous", c: ["you know when to speak and when to listen, so you get along with all kinds of people", "you and your friends help each other out, and no one is always the only one giving"] };
   items["pattern.aabb"] = { n: "the double-pair ending {d}", s: "the double-pair ending", o: "the two doubled pairs at the end have a catchy ring that makes your number easy to remember",
     p: "you speak plainly and decide quickly, so talking with you is easy", w: ["a memorable number really helps in work where clients need to remember how to reach you, such as sales, service or an online shop", "clients and colleagues can easily pass your number along, which makes keeping in touch for work simpler"] };
-  items["pattern.nozero"] = { n: "a number with no zeros", s: "the zero-free number", o: "number lore treats zero as a gap in the energy, so with no zeros in your number the energy of each pair flows straight into the next",
+  items["pattern.nozero"] = { n: "a number with no zeros", s: "the zero-free number", o: "In some number traditions, zero is treated as a pause; without zeros, the pairs are read as flowing continuously.",
     p: ["you finish what you start and stay with it to the end", "you rarely give up halfway"], w: "work that needs long-term commitment, such as long projects or looking after loyal clients, is your strong suit" };
 
   // Letters that some traditions say to watch in names and plates, based on birth weekday
@@ -152,7 +152,7 @@
     "root.5":"The digits add down to 5, which belongs to Jupiter. The tradition calls it the number of wisdom and senior backing, so the overall tone leans towards trust, learning and friends who point out the way.",
     "root.6":"The digits add down to 6, Venus's number. The tradition links it with beauty, love and a sense of taste, so the overall tone is warm and friendly and fits work about keeping people pleased and comfortable.",
     "root.7":"The digits add down to 7, which belongs to Saturn. The tradition calls it the number of discipline and stability built slowly, so the overall tone suits patient people who work in systems and lay long-term foundations.",
-    "root.8":"The digits add down to 8, the number of Rahu. The tradition points to ambition and change that arrives quickly, so the overall tone is colourful, invites big thinking and does best when guided by discipline.",
+    "root.8":"The digits add down to 8, the number of Rahu. Traditionally, 8 is associated with ambition and rapid change; take it as a cultural interpretation, not a forecast.",
     "root.9":"The digits add down to 9, which belongs to Ketu. The tradition calls it the number of closing a cycle and opening a new view, so the overall tone leans towards intuition, compassion and seeing the wider picture.",
     "last4":"The tradition gives the last four digits, {P}, the most weight, because they are what people remember, say aloud and dial last. A reader looks at each position's planet first, then at how neighbouring pairs strengthen or soften one another.",
     "zero":{"t":"When a number holds zeros, the tradition says a zero has no power of its own but can amplify or blank its neighbours. Beside a strong digit it adds weight, while several together may thin the meaning out, so read it alongside the digits around it.",
