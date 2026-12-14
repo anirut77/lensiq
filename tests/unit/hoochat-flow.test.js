@@ -243,7 +243,7 @@ test("W7 memory: profile where the person chose; conversation this tab only; hc-
   const Store = fresh("hoochat/hoochat-store.js");
   assert.equal(Store.HISTORY_PERSIST, false, "the persistent history toggle is S16's: off here");
   const llog = [], slog = [], local = fakeStorage(llog), session = fakeStorage(slog);
-  local.setItem("lq-lang", "th"); local.setItem("fj-consent", "{}"); local.setItem("lq-ux-today", "{}"); session.setItem("fj-chat", "{}");
+  local.setItem("lq-lang", "th"); local.setItem("zz-consent", "{}"); local.setItem("lq-ux-today", "{}"); session.setItem("zz-chat", "{}");
   llog.length = 0; slog.length = 0;
   const st = Store.create({ local, session });
   assert.equal(st.setProfile(P1, { consent: false, remember: false }), null, "no consent, nothing kept");
@@ -267,7 +267,7 @@ test("W7 memory: profile where the person chose; conversation this tab only; hc-
   assert.ok([...llog, ...slog].every(([, k]) => k.startsWith("hc-")), "only hc-* keys: " + JSON.stringify([...llog, ...slog]));
   st.deleteAll();
   assert.ok(![...local.m.keys(), ...session.m.keys()].some(k => k.startsWith("hc-")), "every hc-* key gone");
-  assert.ok(local.m.has("lq-lang") && local.m.has("fj-consent") && local.m.has("lq-ux-today") && session.m.has("fj-chat"), "other keys untouched");
+  assert.ok(local.m.has("lq-lang") && local.m.has("zz-consent") && local.m.has("lq-ux-today") && session.m.has("zz-chat"), "other keys untouched");
   assert.equal(st.getProfile(), null);
   for (const f of MODULE_FILES()) assert.doesNotMatch(read("hoochat/" + f), /["'`](?:fj|lq)-(?!lang|dev)/, f + " uses no other module's keys");
 });
