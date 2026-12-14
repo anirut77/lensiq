@@ -5,12 +5,12 @@
 (function (root) {
   "use strict";
   var dict = { zh: {
-    "fortune.disc.line": "基于命理学原则，属个人信仰，请自行判断。",
+    "fortune.disc.line": "本解读依据占星学原理，属于个人信念，请自行判断。",
     "pd.notAssess": "不是评估",
-    "astro.asResTitle": "你的 Big Three",
+    "astro.asResTitle": "你的三大星座（太阳、月亮、上升）",
     "astro.button1": "计算星盘",
     "astro.eyebrow": "西洋星座",
-    "astro.h1": "西洋星座：太阳 · 月亮 · 上升",
+    "astro.h1": "西洋占星：太阳 · 月亮 · 上升",
     "astro.h21": "选择你的太阳星座",
     "astro.h31": "计算方法",
     "astro.lead": "填写出生日期、时间和地点，查看太阳、月亮、上升星座与每日运势。",
@@ -140,7 +140,7 @@
     "fortune.hub.card.dream.name": "解梦",
     "fortune.hub.card.dream.org": "泰国 · 民间信仰",
     "fortune.hub.card.compat.org": "泰国 · 中国 · 吠陀 · 西方",
-    "fortune.hub.card.compat.name": "合婚合盘",
+    "fortune.hub.card.compat.name": "关系契合度",
     "fortune.hub.card.compat.go": "看合婚 →",
     "fortune.hub.card.planner.org": "泰国 · 吉日",
     "fortune.hub.card.planner.name": "吉日规划",
@@ -278,7 +278,7 @@
     "tarot.eyebrow": "塔罗牌与求签",
     "tarot.h1": "塔罗牌 & 求签",
     "tarot.h21": "今日之牌",
-    "tarot.lead": "提出问题，亲手抽塔罗牌或摇签，获得你的解读。",
+    "tarot.lead": "提出问题，亲手抽塔罗牌或摇动泰式签筒，看看签文如何解读。",
     "tarot.legend1": "牌阵",
     "tarot.ssAgain": "再求一签",
     "tarot.ssDraw": "摇签",
@@ -297,7 +297,7 @@
     "zodiac.button2": "查看契合度",
     "zodiac.eyebrow": "十二生肖",
     "zodiac.h1": "十二生肖 · 犯太岁 · 生肖配对",
-    "zodiac.lead": "选择你的生肖，查看年度运势、犯太岁及开运颜色与方位。",
+    "zodiac.lead": "选择你的生肖，看看年度运势、需要留意的太岁影响，以及传统吉色与方位。",
     "zodiac.legend1": "选择你的生肖",
     "zodiac.legend2": "你的生肖",
     "zodiac.legend3": "对方的生肖（恋人、朋友或合伙人）",
@@ -314,7 +314,7 @@
     "horoscope.disclaimer": "基于命理学原则，属个人信仰，请自行判断。",
     "numbers.disclaimer": "基于命理学原则，属个人信仰，请自行判断。",
     "palm.disclaimer": "基于命理学原则，属个人信仰，请自行判断。",
-    "fortune.en.note": "本页的解读与参考资料为泰文或中文。"
+    "fortune.en.note": "本页的解读与参考资料目前为泰文或中文。切换语言即可查看完整内容："
   } };
   // lensiq-i18n.js: ถ้าโหลดแล้วใช้ LQI18N.add ทันที ถ้ายังไม่โหลด push เข้าคิว LQI18N_Q (ไฟล์หลักจะดึงไปเองตอนโหลด)
   if (root.LQI18N && typeof root.LQI18N.add === "function") root.LQI18N.add(dict);
