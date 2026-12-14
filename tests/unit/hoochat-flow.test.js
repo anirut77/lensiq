@@ -128,7 +128,8 @@ test("W2 switch off = zero bytes: off sentence only, unreachable from every page
   const files = execFileSync("git", ["ls-files", "--cached", "--others", "--exclude-standard"], { cwd: ROOT, encoding: "utf8" }).split("\n").filter(Boolean);
   const ALLOWED = f => f.startsWith("hoochat/") || f.startsWith("docs/") || f.startsWith("evals-locks/") || f.startsWith("lock-records/") ||
     /^tests\/unit\/hoochat-[\w-]+\.test\.js$/.test(f) || f === "backend/src/ai/chat.js" ||
-    f === "tools/hoochat-bank-import.mjs"; // the owner's bank importer (never published: tools/)
+    f === "tools/hoochat-bank-import.mjs" || // the owner's bank importer (never published: tools/)
+    f === "tools/hoochat-eval.mjs"; // the v2 matcher's measuring tool (S28b, entry 146; never published: tools/)
   const hits = [];
   for (const f of files) {
     if (ALLOWED(f) || !/\.(html|js|mjs|cjs|css|json|xml|txt|ya?ml|py|sh|toml)$/.test(f) || f.startsWith("vendor/")) continue;

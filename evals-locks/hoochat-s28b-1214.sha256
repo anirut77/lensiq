@@ -1,0 +1,9 @@
+# locked 2026-12-14T16:08:14Z (tools/eval-guard.mjs lock, 4 files)
+f0eeca312d7001a485192b7ee371b69b756ba1a333c74a187ad764372c654e66  hoochat-s28b-1214.test.js
+92bff601e41a54e3ff47514ec05b40811fd78002e93b3c923f5706930ff48335  fixtures/bank.jsonl
+21f0f4edda44ec471ffe28cdf32f177d47a94a8ef30155f7048ce7acb61226d2  fixtures/testset.jsonl
+101e5e0973057e6e040026eab4731f34227caf94d9224ef2df59c9cba55bdf98  NOTE.txt
+f0eeca312d7001a485192b7ee371b69b756ba1a333c74a187ad764372c654e66  tests/unit/hoochat-s28b-1214.test.js  # repo file (same commit as lock 2026-12-14T16:08:14Z; field: ~/LENSIQ-field/evals/hoochat-s28b-1214/hoochat-s28b-1214.test.js)
+92bff601e41a54e3ff47514ec05b40811fd78002e93b3c923f5706930ff48335  tests/fixtures/hoochat-v2/bank.jsonl  # repo file (same commit as lock 2026-12-14T16:08:14Z; field: ~/LENSIQ-field/evals/hoochat-s28b-1214/fixtures/bank.jsonl)
+21f0f4edda44ec471ffe28cdf32f177d47a94a8ef30155f7048ce7acb61226d2  tests/fixtures/hoochat-v2/testset.jsonl  # repo file (same commit as lock 2026-12-14T16:08:14Z; field: ~/LENSIQ-field/evals/hoochat-s28b-1214/fixtures/testset.jsonl)
+# field only NOTE.txt (lock 2026-12-14T16:08:14Z: no repo file uses it)

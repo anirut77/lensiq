@@ -12,3 +12,8 @@
 e0278fdafcb0aec8d2945fa0509febd5c22ecd26c715f4d0c91d7e91cf56f142  relock1/hoochat-flow.test.js
 33555ac298ea658ba0f674ef1a0cc6502883e95ee9c105d08813c4a2aa0684c1  relock1/REASON.txt
 e0278fdafcb0aec8d2945fa0509febd5c22ecd26c715f4d0c91d7e91cf56f142  tests/unit/hoochat-flow.test.js  # repo file (same commit as lock 2026-12-14T03:51:15Z; field: ~/LENSIQ-field/evals/hoochat-1214/relock1/hoochat-flow.test.js)
+# locked 2026-12-14T16:08:14Z (tools/eval-guard.mjs lock, 2 files)
+5baf3e53c86b16b5756f7411181b6497c259e3454de842d3a949aff1b5772501  relock2/hoochat-flow.test.js
+982a74625e932b11c5fda278ff8f1b9865f483f72f99e91b9faf76683d9ee7fd  relock2/REASON.txt
+5baf3e53c86b16b5756f7411181b6497c259e3454de842d3a949aff1b5772501  tests/unit/hoochat-flow.test.js  # repo file (same commit as lock 2026-12-14T16:08:14Z; field: ~/LENSIQ-field/evals/hoochat-1214/relock2/hoochat-flow.test.js)
+# field only relock2/REASON.txt (lock 2026-12-14T16:08:14Z: no repo file uses it)
