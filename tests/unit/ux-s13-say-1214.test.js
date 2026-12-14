@@ -22,7 +22,8 @@
 //   A7 kiosk (existing detection: ?kiosk / ?booth, body.fk-kiosk): the speaker is OFF by default (no play button) until the
 //      clear speaker toggle is switched on
 //   A8 switch OFF: zero bytes / zero requests — the module touches neither the document nor speechSynthesis; the fortune
-//      result pages, lensiq-ux.js (MODULES), lensiq-config.js, nav.js and tools/build-site.mjs keep main's bytes; no page names
+//      result pages, lensiq-ux.js (MODULES), lensiq-config.js, nav.js and tools/build-site.mjs keep main's bytes (relock2: as on
+//      main b2137093 — S15 changed lensiq-ux.js to lensiq-ux-art.js?v=2 and the build-site allowlist); no page names
 //      lensiq-ux-result.js; the read-aloud code lives only in lensiq-ux-result.js and calls no network API
 const test = require("node:test");
 const assert = require("node:assert/strict");
@@ -454,16 +455,16 @@ test("A8 switch OFF: zero bytes, zero requests; speech never touched", () => {
     "dream.html": "523fbf67b59d087bd5eb584d9581882a33aa1227a07c1792d9edd622ea3ce989",
     "luckycolor.html": "5de052e1a9005750e543a7aee45fe8d61b2bf35e6d9581b02e1c7efd48c8218a",
     "fortune.html": "1a17840ead1c208c93df2ca725c3358dd03de24c55df72f470b790768812fe81",
-    "lensiq-ux.js": "3bbd4adc9aac474940d4c7dc809c4daa1d35b2c29f94cabb6d49b69149316e28",
+    "lensiq-ux.js": "3abbc5f305bfa743ee94b29b89c0fe7243e4836fd0664445a2151596e10bb402",
     "lensiq-config.js": "c81d8b570eae828ca331e4e6b450da6da4602ec092b63cbb897e5f9cd0b91d5d",
     "nav.js": "a845a62e0b65b9957e5bdcfba15b8303a39072ab9e372c1dc0254c347e6fd3f0",
-    "tools/build-site.mjs": "64a7fc11c47949ab2ffb97d2e90e40158cbd77dcdb063cc694245c874694ba8e",
+    "tools/build-site.mjs": "60e7dd7ef74075b0c0e53c73aad7c92eedebabbd234951226a81e5f30b23b644",
   };
-  for (const [f, h] of Object.entries(PIN)) assert.equal(sha(f), h, f + " bytes as on main f1a6ebfa");
+  for (const [f, h] of Object.entries(PIN)) assert.equal(sha(f), h, f + " bytes as on main b2137093");
   const mods = /var MODULES = \[([^\]]*)\]/.exec(read("lensiq-ux.js"));
   assert.ok(mods, "MODULES list");
   assert.deepEqual([...mods[1].matchAll(/"([^"]+)"/g)].map(x => x[1]), ["lensiq-ux-brand.js?v=1", "lensiq-ux-result.js?v=1",
-    "lensiq-ux-ritual.js?v=1", "lensiq-ux-today.js?v=1", "lensiq-ux-biz.js?v=1", "lensiq-ux-art.js?v=1", "lensiq-ux-deck.js?v=1"], "no new module");
+    "lensiq-ux-ritual.js?v=1", "lensiq-ux-today.js?v=1", "lensiq-ux-biz.js?v=1", "lensiq-ux-art.js?v=2", "lensiq-ux-deck.js?v=1"], "no new module");
   const rootFiles = fs.readdirSync(ROOT);
   for (const f of rootFiles.filter(n => /\.html$/.test(n))) {
     const h = read(f);
