@@ -63,7 +63,7 @@
     "tarot.posLead.celtic.1": "What stands in front of you and also helps you grow",
     "tarot.pos.celtic.2": "3 · Foundation",
     "tarot.posLead.celtic.2": "The foundation or deeper motive behind this matter",
-    "tarot.pos.celtic.3": "4 · Passing away",
+    "tarot.pos.celtic.3": "4 · What is passing",
     "tarot.posLead.celtic.3": "Past influences that are fading",
     "tarot.pos.celtic.4": "5 · Goal",
     "tarot.posLead.celtic.4": "What you hope for, or the best possible outcome",
