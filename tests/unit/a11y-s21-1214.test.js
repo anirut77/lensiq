@@ -22,6 +22,9 @@
 //      ?v of the page dictionaries bumped on every page that loads them (one ?v per script)
 //   L1 booth.html language: the shared core (lensiq-i18n.js, loaded by nav.js) sets document.documentElement.lang on switch and on
 //      the first load from the stored language (th / en / zh-Hans); no booth script writes <html lang>
+// RELOCK relock1 (2026-12-14, same slot, before the code commit; ~/LENSIQ-field/evals/a11y-s21-1214/relock1/): test fault only —
+//      eslint no-regex-spaces in B3 ("\n  \}" written as the equal "\n {2}\}") and one P1 line over the 200-character format
+//      limit wrapped. Same assertions, same expected values; nothing loosened.
 const test = require("node:test");
 const assert = require("node:assert/strict");
 const fs = require("node:fs");
@@ -88,10 +91,10 @@ test("B2 booth joinPickEl: a named group of real buttons; a click picks that id 
 
 test("B3 booth wiring, texts, ?v, focus and target size", () => {
   const js = read("booth.js");
-  const join = /function join\(\) \{[\s\S]*?\n  \}/.exec(js);
+  const join = /function join\(\) \{[\s\S]*?\n {2}\}/.exec(js);
   assert.ok(join, "join()");
   assert.match(join[0], /known\.length > 1\)[^\n]*showJoinPick\(known\)/, "more than one face: show the buttons");
-  const mark = /function markJoin\(id\) \{[\s\S]*?\n  \}/.exec(js);
+  const mark = /function markJoin\(id\) \{[\s\S]*?\n {2}\}/.exec(js);
   assert.ok(mark && /clearJoinPick\(\)/.test(mark[0]), "markJoin clears the buttons");
   assert.match(js, /function showJoinPick\(ids\) \{[^\n]*joinPickEl\(document, ids, markJoin\)/, "buttons call markJoin (same as a tap)");
   const cap = /const JOIN_PICK_CAP = "([^"]+)"/.exec(js);
@@ -116,7 +119,10 @@ test("P1 palm / faceread: every canvas is hidden from AT or a named image", () =
     const html = read(f);
     for (const a of canvases(f)) {
       if (a["aria-hidden"] === "true" || a.hidden === "") continue;
-      if (f === "palm.html" && a.id === "pv2Canvas") { assert.match(read("palm-v2-ui.js"), /\$\("#pv2Canvas"\)\.setAttribute\("aria-label", L\("canvasAria"\)\)/); assert.equal(a["aria-labelledby"], undefined); continue; }
+      if (f === "palm.html" && a.id === "pv2Canvas") {
+        assert.match(read("palm-v2-ui.js"), /\$\("#pv2Canvas"\)\.setAttribute\("aria-label", L\("canvasAria"\)\)/);
+        assert.equal(a["aria-labelledby"], undefined); continue;
+      }
       assert.equal(a.role, "img", `${f} #${a.id} role="img"`);
       if (a["aria-labelledby"]) { for (const id of a["aria-labelledby"].split(/\s+/)) assert.match(html, new RegExp(`id="${id}"`), `${f} #${a.id} label ${id}`); continue; }
       assert.ok(a["aria-label"] && TH.test(a["aria-label"]), `${f} #${a.id} Thai aria-label`);

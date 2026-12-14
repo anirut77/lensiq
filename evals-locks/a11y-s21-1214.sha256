@@ -3,3 +3,9 @@
 5e38a4f6bd31f28afee54918969085a7ca4c877ef2187a923a6e7f8e5c9686f0  NOTE.txt
 84119226a97dd1c09f1e44d4f9846ceb58cf4f3c975b5dafe78f5a2c41fbacf9  tests/unit/a11y-s21-1214.test.js  # repo file (same commit as lock 2026-12-14T06:16:30Z; field: ~/LENSIQ-field/evals/a11y-s21-1214/a11y-s21-1214.test.js)
 # field only NOTE.txt (lock 2026-12-14T06:16:30Z: no repo file uses it)
+# locked 2026-12-14T06:18:09Z (tools/eval-guard.mjs lock, 2 files)
+246fb55d063290ffcf079d23bd7b817fd8172db703967fc9124b1d21f52d213e  relock1/a11y-s21-1214.test.js
+9de085d89420edfad9e1579a20dbd4265af9a969aec31cf7b571af7753c05faa  relock1/REASON.txt
+246fb55d063290ffcf079d23bd7b817fd8172db703967fc9124b1d21f52d213e  tests/unit/a11y-s21-1214.test.js  # repo file (same commit as lock 2026-12-14T06:18:09Z; field: ~/LENSIQ-field/evals/a11y-s21-1214/relock1/a11y-s21-1214.test.js)
+# field only relock1/REASON.txt (lock 2026-12-14T06:18:09Z: no repo file uses it)
+# RE-LOCK 1 2026-12-14 (slot S21, owner inbox entry 140): test fault only (eslint no-regex-spaces, one line over 200 chars); same assertions. REASON.txt in ~/LENSIQ-field/evals/a11y-s21-1214/relock1/.
