@@ -44,6 +44,9 @@
 // tools/build-site.mjs to its new bytes (fakjai/ + art/ux/ + art/brand/ on the public test site only, never a customer bundle).
 // The brand.js / today.js pins stay exactly as relock3 set them. (relock4 was the same change made on main before relock3;
 // superseded.) Same assertions otherwise; every pin stays an exact sha256.
+// RE-LOCK relock7 (2026-12-14, slot S17b, owner entries 130 + 134 under 132-5 'relock the ?v pins of lensiq-ux-art.js'):
+// lensiq-ux-art.js bytes change again (mascot animations; X2 had already changed them at ?v=2), so its one MODULES entry is
+// "lensiq-ux-art.js?v=3" (was ?v=2). Only the ?v literal in K7 (same order rule) changed; nothing else.
 "use strict";
 const test = require("node:test");
 const assert = require("node:assert/strict");
@@ -227,7 +230,7 @@ test("K7 OFF = zero requests: only lensiq-ux.js MODULES loads lensiq-ux-deck.js 
   const names = [...mods[1].matchAll(/"([^"]+)"/g)].map(x => x[1]);
   assert.equal(names.filter(n => /^lensiq-ux-deck\.js/.test(n)).length, 1, "one entry: " + names);
   // RE-LOCK 5: lensiq-ux-art.js?v=2 (owner inbox 132 item 5); the order rule is unchanged
-  assert.ok(names.indexOf("lensiq-ux-deck.js?v=1") > names.indexOf("lensiq-ux-art.js?v=2") && names.indexOf("lensiq-ux-art.js?v=2") >= 0, "after the art module: " + names);
+  assert.ok(names.indexOf("lensiq-ux-deck.js?v=1") > names.indexOf("lensiq-ux-art.js?v=3") && names.indexOf("lensiq-ux-art.js?v=3") >= 0, "after the art module: " + names);
   assert.doesNotMatch(read(FILE), /art\/ux\//, "paths come from LQArt");
 });
 

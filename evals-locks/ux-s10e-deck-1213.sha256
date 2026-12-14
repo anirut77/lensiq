@@ -17,3 +17,8 @@ f6854e60c785c8912abebbdc12f59dcd33df56385b244bd75e2e84b2d8a91bc1  tests/unit/ux-
 8b6d59c35c7a92e035817b16cbb6239603e41ebd2206cfcb7bf56f163afaa84c  tests/unit/ux-s10e-deck-1213.test.js  # repo file (same commit as lock 2026-12-14T02:05:02Z; field: ~/LENSIQ-field/evals/ux-s10e-deck-1213/relock2/ux-s10e-deck-1213.test.js)
 # field only relock2/REASON.txt (lock 2026-12-14T02:05:02Z: no repo file uses it)
 # RE-LOCK 2 2026-12-14 (slot S15, OWNER-APPROVED inbox 132 items 4 + 5): E5 re-pins tools/build-site.mjs and lensiq-ux.js (only MODULES art ?v=2) and wants ?v=2; other pins unchanged. REASON.txt in ~/LENSIQ-field/evals/ux-s10e-deck-1213/relock2/.
+# locked 2026-12-14T12:53:12Z (tools/eval-guard.mjs lock, 2 files)
+971bb5ab76e7d307e965fd371292d0b06e56bdc2a70770ea9f344d3f30975661  relock3/ux-s10e-deck-1213.test.js
+af75b6b76756a8cfd64386c9bacc53bad9ea39107188b39ee072f4e1af654b21  relock3/REASON.txt
+971bb5ab76e7d307e965fd371292d0b06e56bdc2a70770ea9f344d3f30975661  tests/unit/ux-s10e-deck-1213.test.js  # repo file (same commit as lock 2026-12-14T12:53:12Z; field: ~/LENSIQ-field/evals/ux-s10e-deck-1213/relock3/ux-s10e-deck-1213.test.js)
+# field only relock3/REASON.txt (lock 2026-12-14T12:53:12Z: no repo file uses it)
