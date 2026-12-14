@@ -27,7 +27,7 @@
   "zodiac.bd.chinese": "Chinese New Year (most common)",
   "zodiac.bd.lichun": "Lichun, about Feb 4 (BaZi)",
   "zodiac.bd.thai": "1st of the 5th Thai lunar month (old Thai method)",
-  "zodiac.yearName": "{gz} year (Year of the {zan}, {zel})",
+  "zodiac.yearName": "Year of the {zan}",
   "zodiac.yearOpt": "{name} · {y} CE",
   "zodiac.yearOf": "Year of the {a}",
 
@@ -42,8 +42,8 @@
   "zodiac.traits.9": "Diligent|Meticulous|Punctual", "zodiac.traits.10": "Loyal|Sincere|Fair", "zodiac.traits.11": "Generous|Sincere|Charitable",
   "zodiac.color.wood": "Green|Light green", "zodiac.color.fire": "Red|Pink|Orange", "zodiac.color.earth": "Yellow|Brown|Beige",
   "zodiac.color.metal": "White|Silver|Gold", "zodiac.color.water": "Blue|Black|Dark gray",
-  "zodiac.badge.clash": "Direct clash · Chong Tai Sui", "zodiac.badge.same": "Partial clash · Zhi Tai Sui (own year)", "zodiac.badge.harm": "Partial clash · Hai Tai Sui",
-  "zodiac.badge.punish": "Partial clash · Xing Tai Sui", "zodiac.badge.break": "Partial clash · Po Tai Sui", "zodiac.badge.harmony": "Supportive year · Six Harmony",
+  "zodiac.badge.clash": "Direct clash · Chong Tai Sui", "zodiac.badge.same": "Own zodiac year · Zhi Tai Sui", "zodiac.badge.harm": "Harm relation · Hai Tai Sui",
+  "zodiac.badge.punish": "Punishment relation · Xing Tai Sui", "zodiac.badge.break": "Break relation · Po Tai Sui", "zodiac.badge.harmony": "Supportive year · Six Harmony",
   "zodiac.badge.trine": "Supportive year · Three Harmony", "zodiac.badge.neutral": "Ordinary year · Follow your plan",
 
   /* Prompts and errors (Thai source text as keys) */

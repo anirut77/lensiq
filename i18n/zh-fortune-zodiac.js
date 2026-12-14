@@ -43,8 +43,8 @@
   "zodiac.traits.9": "勤快|细心|守时", "zodiac.traits.10": "忠诚|真诚|公正", "zodiac.traits.11": "大方|真诚|乐善好施",
   "zodiac.color.wood": "绿色|浅绿色", "zodiac.color.fire": "红色|粉色|橙色", "zodiac.color.earth": "黄色|棕色|米色",
   "zodiac.color.metal": "白色|银色|金色", "zodiac.color.water": "蓝色|黑色|深灰色",
-  "zodiac.badge.clash": "正冲 · 冲太岁", "zodiac.badge.same": "偏冲 · 值太岁（本命年）", "zodiac.badge.harm": "偏冲 · 害太岁",
-  "zodiac.badge.punish": "偏冲 · 刑太岁", "zodiac.badge.break": "偏冲 · 破太岁", "zodiac.badge.harmony": "助运年 · 六合",
+  "zodiac.badge.clash": "正冲 · 冲太岁", "zodiac.badge.same": "本命年 · 值太岁", "zodiac.badge.harm": "相害 · 害太岁",
+  "zodiac.badge.punish": "相刑 · 刑太岁", "zodiac.badge.break": "相破 · 破太岁", "zodiac.badge.harmony": "助运年 · 六合",
   "zodiac.badge.trine": "助运年 · 三合", "zodiac.badge.neutral": "平常年 · 按计划前进",
 
   /* 提示与错误（泰文原句作为键） */
