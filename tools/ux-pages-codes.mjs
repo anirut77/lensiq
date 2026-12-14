@@ -12,6 +12,8 @@
 //   node tools/ux-pages-codes.mjs                 write ~/Desktop/LENSIQ-review/ux/PAGES-USING-CODES-TH.md
 //   node tools/ux-pages-codes.mjs --stdout        print it
 //   node tools/ux-pages-codes.mjs --out FILE
+//   anything else (--help, an unknown flag, a stray word, --out without FILE, two forms at once): usage on stderr, exit 2,
+//   nothing written (S24; tests/unit/ux-pages-codes-s24-1214.test.js)
 // Exports pagesCodes(root) -> { rows: [{ page, codes, places: [{ th, codes }] }], unplaced, notWired } and renderTH(result).
 // Test: tests/unit/ux-s10g-art-1214.test.js (G5).
 import { readFileSync, readdirSync, existsSync, writeFileSync } from "node:fs";
@@ -210,13 +212,23 @@ export function renderTH(r) {
 }
 
 const isMain = process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url);
+const USAGE = "usage: ux-pages-codes.mjs            write ~/Desktop/LENSIQ-review/ux/PAGES-USING-CODES-TH.md\n" +
+  "       ux-pages-codes.mjs --stdout   print it\n" +
+  "       ux-pages-codes.mjs --out FILE write FILE";
+/** the one form the arguments name, or null (unknown) @param {string[]} a */
+export function parseArgs(a) {
+  if (a.length === 0) return { out: OUT };
+  if (a.length === 1 && a[0] === "--stdout") return { stdout: true };
+  if (a.length === 2 && a[0] === "--out" && a[1] && !a[1].startsWith("-")) return { out: a[1] };
+  return null;
+}
 if (isMain) {
-  const args = process.argv.slice(2);
+  const opt = parseArgs(process.argv.slice(2));
+  if (!opt) { console.error(USAGE); process.exit(2); }
   const md = renderTH(pagesCodes(REPO));
-  if (args.includes("--stdout")) process.stdout.write(md);
+  if (opt.stdout) process.stdout.write(md);
   else {
-    const i = args.indexOf("--out"), out = i >= 0 ? args[i + 1] : OUT;
-    writeFileSync(out, md);
-    console.log("ux-pages-codes: -> " + out);
+    writeFileSync(opt.out, md);
+    console.log("ux-pages-codes: -> " + opt.out);
   }
 }

@@ -23,7 +23,8 @@
  * affirmations.jsonl {id 1-366, th, en, zh, theme} -> the day's line "พลังของวันนี้" (validateAffirm, pickAffirm).
  * pick(): the most specific approved rows for (lang, kind, topic, element, state), then the variant by a seed of user + date
  * (stable all day; the seed is a hash of the birth date and the day, never stored or sent). Pure; no DOM, no network.
- * Tests: tests/unit/hoochat-bank.test.js, tests/unit/hoochat-bank-shapes.test.js, tests/unit/hoochat-s22-1214.test.js (A1 A2). */
+ * Tests: tests/unit/hoochat-bank.test.js, tests/unit/hoochat-bank-shapes.test.js, tests/unit/hoochat-s22-1214.test.js (A1 A2),
+ * tests/unit/hoochat-s24-1214.test.js (rule #7 lets honest refusals / disclaimers and investing in yourself through). */
 (function (root) {
   "use strict";
   var isNode = typeof module !== "undefined" && module.exports && typeof require === "function";
@@ -49,9 +50,69 @@
     /ซื้อหุ้น|ขายหุ้น|ซื้อทอง|คริปโต|บิทคอยน์|\b(?:buy|sell)\s+(?:stocks?|shares|gold|crypto|bitcoin)\b|\bbitcoin\b|买股票|卖股票|比特币/i,
     /https?:\/\/|www\.|@[a-z0-9_]{2,}|\d{3}[\s-]?\d{3,}|โทร\s*\d|\bcall\s+\d/i,
     /(?:^|\s)ข้า(?:\s|$)|ข้าพเจ้า|(?<!เ)ท่าน(?!ั)|(?:^|\s)เจ้า(?:\s|$)|เอ็ง|เมี้ยว|เหมียว|ห้าม|\bmeow\b|\bthou\b|\bthee\b|喵/i,
-    // investment advice and stock predictions (S22): in EVERY row, market refusals included
-    /ลงทุนใน.{0,20}หุ้น|ควรลงทุน|ราคาหุ้น.{0,20}จะ(?:ขึ้น|ลง|พุ่ง|ร่วง|ตก)|หุ้น(?!ส่วน).{0,20}จะ(?:ขึ้น|ลง(?!มือ)|พุ่ง|ร่วง|ตก)|\binvest(?:s|ed|ing)?\s+in\b.{0,30}\b(?:stocks?|shares?|equit(?:y|ies))\b|\bshould\s+invest\b|\bstocks?\s*(?:prices?\s+)?(?:will|are going to|is going to)\s+(?:rise|fall|go up|go down|climb|drop|soar|crash)|投资.{0,10}股|应该投资|股价.{0,6}(?:会|将)|股票.{0,6}(?:会|将)(?:涨|跌|上涨|下跌)/i
+    // investment advice and stock predictions (S22): in EVERY row, market refusals included; an honest refusal / disclaimer
+    // ("หมอฮู้บอกไม่ได้ว่าราคาหุ้นจะขึ้น", "I cannot say whether stocks will rise") and investing in yourself are not advice (S24)
+    adviceRule(/ลงทุนใน.{0,20}หุ้น|ควรลงทุน|ราคาหุ้น.{0,20}จะ(?:ขึ้น|ลง|พุ่ง|ร่วง|ตก)|หุ้น(?!ส่วน).{0,20}จะ(?:ขึ้น|ลง(?!มือ)|พุ่ง|ร่วง|ตก)|\binvest(?:s|ed|ing)?\s+in\b.{0,30}\b(?:stocks?|shares?|equit(?:y|ies))\b|\bshould\s+invest\b|\bstocks?\s*(?:prices?\s+)?(?:will|are going to|is going to)\s+(?:rise|fall|go up|go down|climb|drop|soar|crash)|投资.{0,10}股|应该投资|股价.{0,6}(?:会|将)|股票.{0,6}(?:会|将)(?:涨|跌|上涨|下跌)/i)
   ];
+  /**
+   * Rule #7 (S22, S24): refuses a text with an advice / prediction phrase (re) unless it is an HONEST refusal. Strict by design
+   * (Fable S24 review: too strict beats too loose). A match is let through only when, in the SAME clause, a disclaiming
+   * negation + verb is followed by a LINKING word and then the phrase:
+   *   TH  ไม่(ได้)ทำนาย / ไม่บอก / ไม่แนะนำ / ไม่ตอบ / ไม่ฟันธง ... | บอก / ตอบ / ทำนาย / ฟันธง ... ไม่ได้ | ไม่สามารถ ... + ว่า / ได้ว่า
+   *       / หรือไม่ right before the phrase ("หมอฮู้บอกไม่ได้ว่าราคาหุ้นจะขึ้น"); between the verb and the link only nothing, or
+   *       "<object>หรือ<verb>" ("ไม่ได้ทำนายผลตอบแทนหรือบอกว่าควรลงทุนอะไร")
+   *   EN  cannot / can't / do not / don't / does not / will not / won't / never + say / tell / predict / know / guess / forecast /
+   *       promise / guarantee / advise / recommend (+ you) + whether / if / that (+ a / the / any / your) right before the phrase
+   *   ZH  无法 / 不会 / 不能 / 不 + 判断 / 预测 / 预言 / 保证 / 知道 / 确定 / 回答 (+ 是否) right before the phrase, and the clause
+   *       asks both ways (是否 / 会不会 / 能不能 / 是不是 / 还是 / 与否): "我无法判断股价会涨还是会跌"
+   * Clause boundaries: . ! ? ; : , and their full-width forms, line breaks, แต่ / และ, a space between Thai words, but / and /
+   * yet / so, 但 / 而 / 却. A bare negation right before the phrase opens nothing (no "why not invest", "ทำไมไม่ลงทุน",
+   * "为什么不投资"). "ควรลงทุน" / "should invest" / "应该投资" + time / rest / skills / yourself is not advice, but only when the
+   * whole text names no stock, share, fund, gold or crypto. Every match counts (one inside a let-through match is part of it).
+   * @param {RegExp} re @returns {{source: string, flags: string, test: function(string): boolean}}
+   */
+  function adviceRule(re) {
+    var WINDOW = 64;
+    var BOUND = /[.!?;:,\n。！？；：，、]|แต่|และ|(?<=[฀-๿])\s+(?=[฀-๿])|\b(?:but|and|yet|so)\b|但|而|却/gi;
+    var TH_VERB = "(?:ทำนาย|บอก|แนะนำ|ตอบ|ฟันธง|ชี้|คาดการณ์|รับรอง)";
+    var LINKED = [
+      new RegExp("(?:ไม่(?:ได้)?\\s*" + TH_VERB + "(?:[^\\s]{0,12}หรือ" + TH_VERB + ")?|" + TH_VERB + "\\s*ไม่ได้|ไม่สามารถ" + TH_VERB + "ได้)\\s*(?:ว่า|ได้ว่า|หรือไม่)\\s*$"),
+      /\b(?:cannot|can['’]t|can\s+not|do\s+not|don['’]t|does\s+not|doesn['’]t|will\s+not|won['’]t|never)\s+(?:say|tell|predict|know|guess|forecast|promise|guarantee|advise|recommend)\s+(?:you\s+)?(?:whether|if|that)\s+(?:(?:a|an|the|any|your|my|our)\s+)?$/i
+    ];
+    var ZH_NEG = /(?:无法|不会|不能|不)(?:判断|预测|预言|保证|知道|确定|回答)(?:是否)?\s*$/, ZH_BOTH = /是否|会不会|能不能|是不是|还是|与否/;
+    var SELF = /^(?:\s*(?:เวลา|แรง|พลัง|ความรู้|ทักษะ|สุขภาพ|ความสัมพันธ์|กับตัวเอง|ในตัวเอง|ให้ตัวเอง|ใน(?:ทักษะ|ความรู้|การเรียน|สุขภาพ|การพัก|ความสัมพันธ์)|กับ(?:สุขภาพ|การพัก|การเรียน|ความสัมพันธ์|ครอบครัว|คนรอบข้าง)))|^\s+(?:time|energy|effort|attention|in\s+(?:yourself|your\s+(?:skills?|health|rest|sleep|learning|growth|relationships?|family|wellbeing|well-being)|rest|sleep|learning|skills?|health|self-care|relationships?))\b|^(?:时间|精力|自己|于自己|在自己)/i;
+    var MONEY = /หุ้น|กองทุน|ทอง|คริปโต|บิทคอยน์|stock|share|equit|fund|gold|crypto|bitcoin|股|基金|黄金|币/i;
+    /** the clause around a match: [text before it in the clause, text after it in the clause] @param {string} s @param {number} a @param {number} b */
+    var clause = function (s, a, b) {
+      var pre = s.slice(Math.max(0, a - WINDOW), a), post = s.slice(b, b + WINDOW), m, cut = 0, end = post.length;
+      BOUND.lastIndex = 0;
+      while ((m = BOUND.exec(pre))) { cut = m.index + m[0].length; if (!m[0].length) BOUND.lastIndex++; }
+      BOUND.lastIndex = 0;
+      m = BOUND.exec(post); if (m) end = m.index;
+      return [pre.slice(cut), post.slice(0, end)];
+    };
+    var honest = function (/** @type {string} */ pre, /** @type {string} */ hit, /** @type {string} */ post) {
+      if (LINKED.some(function (n) { return n.test(pre); })) return true;
+      return ZH_NEG.test(pre) && ZH_BOTH.test(hit + post);
+    };
+    var forSelf = function (/** @type {string} */ hit, /** @type {string} */ post, /** @type {string} */ all) {
+      return /^(?:ควรลงทุน|should\s+invest|应该投资)$/i.test(hit) && SELF.test(post) && !MONEY.test(all.replace(hit, "").replace(post, ""))
+        && !MONEY.test(post);
+    };
+    return {
+      source: re.source, flags: re.flags,
+      /** @param {string} s */
+      test: function (s) {
+        var g = new RegExp(re.source, re.flags.replace("g", "") + "g"), m, c;
+        while ((m = g.exec(s))) {
+          c = clause(s, m.index, m.index + m[0].length);
+          if (!honest(c[0], m[0], c[1]) && !forSelf(m[0], c[1], s)) return true;
+          g.lastIndex = m.index + m[0].length; // a match inside a let-through one is part of it
+        }
+        return false;
+      }
+    };
+  }
   /** stock price words: allowed ONLY in a market off-topic refusal (offtopic case "stock_price", internal kind "market"; S22) */
   var STOCK = /ราคาหุ้น|\bstocks?\s*prices?\b|股价|股票价格/i;
   var THAI = /[฀-๿]/;
