@@ -232,7 +232,7 @@ body.tr-kiosk .tr-tab{min-height:56px;font-size:1.1rem}
   .tr-kiosk-exit{top:auto;bottom:16px;right:16px}
 }
 @media(prefers-reduced-motion:reduce){
-  .tc-in,.fcard{transition:none!important}
+  .tc-in,.fcard,.tr-deck.go i,.slot .tcard.land,.ss-cup.shaking,.ss-cup.shaking .ss-sticks,.ss-fall{transition:none!important;animation:none!important}
 }
 @media print{
   .nav,.tr-head,.tr-disclaimer,.tr-tabs,.tr-steps,.tr-setup,.tr-pick,.tr-foot,.tr-res-actions,.tr-cardimg,.toast,.tr-idle,.tr-kiosk-exit{display:none!important}
