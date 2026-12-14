@@ -14,7 +14,7 @@
  * The crisis net and the existing kinds (market / health / distress / aiq / knowledge / belief: hoochat-topic.js) come FIRST, in the
  * core and in route() below; a v2 bank can never answer them. v2 answer text follows the SAME rules as hoochat-bank.js (each bubble is
  * checked by its validateRow / validateReply, rule #7 included), so those rules stay in one place.
- * Tests: tests/unit/hoochat-s28-1214.test.js (M1-M7, E1). Measuring: tools/hoochat-eval.mjs. */
+ * Tests: tests/unit/hoochat-s28b-1214.test.js (M1-M7, E1). Measuring: tools/hoochat-eval.mjs. */
 (function (root) {
   "use strict";
   var isNode = typeof module !== "undefined" && module.exports && typeof require === "function";

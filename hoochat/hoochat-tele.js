@@ -5,7 +5,7 @@
  *   can slip in through a field. The message text itself is kept ONLY when the person opted in ("hc-tele-text" = "1"; no screen
  *   offers that yet: the wording is an owner decision). Nothing is ever sent: no network code here, and the page's CSP has
  *   connect-src 'none'. deleteAll() (hoochat-store.js) removes both keys with every other hc-* key.
- * Tests: tests/unit/hoochat-s28-1214.test.js (P1). */
+ * Tests: tests/unit/hoochat-s28b-1214.test.js (P1). */
 (function (root) {
   "use strict";
   var TELE_ON = false;

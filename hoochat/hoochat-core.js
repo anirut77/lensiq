@@ -27,7 +27,7 @@
  * plausible = the old path below, unchanged. The crisis net and the other kinds keep coming first. The optional local log
  * (hoochat-tele.js, off by default) gets {topic, intent, matched, band} only.
  * Tests: tests/unit/hoochat-flow.test.js, tests/unit/hoochat-check.test.js, tests/unit/hoochat-bank.test.js, tests/unit/hoochat-s22-1214.test.js (C1),
- * tests/unit/hoochat-s28-1214.test.js (M6). */
+ * tests/unit/hoochat-s28b-1214.test.js (M6). */
 (function (root) {
   "use strict";
   var isNode = typeof module !== "undefined" && module.exports && typeof require === "function";

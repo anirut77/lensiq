@@ -1,8 +1,8 @@
-# หมอฮู้ bank v2: schema, on-device matcher, delivery, measuring (owner entry 146, slot S28)
+# หมอฮู้ bank v2: schema, on-device matcher, delivery, measuring (owner entry 146, slot S28 / S28b)
 
 Status: dormant. The module stays behind its own switch (`hoochat/hoochat-config.js`, `HOOCHAT_ON = false`), unpublished,
 mock only. No bank content ships in the repo; the only v2 data in the repo is a tiny SYNTHETIC fixture for the unit tests
-(`tests/fixtures/hoochat-v2/`, invented by the builder, locked in `evals-locks/hoochat-s28-1214.sha256`).
+(`tests/fixtures/hoochat-v2/`, invented by the builder, locked in `evals-locks/hoochat-s28b-1214.sha256`).
 
 ## 1. Files (chat-bank/v2/, drafted by Codex)
 

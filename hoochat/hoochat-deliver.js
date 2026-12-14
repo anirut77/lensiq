@@ -5,7 +5,7 @@
  *   the whole reply capped at 7 s (then the rest at once); a tap shows everything; prefers-reduced-motion = everything at once.
  * plan() and frame() are PURE (randomness injected: o.rand); player() drives frames with an injected clock {now, setTimeout,
  * clearTimeout}, so the unit tests are deterministic. No DOM here (hoochat-ui.js draws the frames), no network.
- * Tests: tests/unit/hoochat-s28-1214.test.js (D1-D3). */
+ * Tests: tests/unit/hoochat-s28b-1214.test.js (D1-D3). */
 (function (root) {
   "use strict";
   var TIMING = { typing: [600, 1000], cps: [35, 45], gap: [400, 800], cap: 7000, tick: 40 };

@@ -7,7 +7,7 @@
 // A folder is read for *.jsonl except testset*.jsonl; nothing under a "_bad" folder or named "_redo-*" is ever read.
 // The route is the core's: the crisis net (fortune-crisis-net.js) first, then the existing kinds (the module's topic classifier),
 // then the matcher. Pure Node: no network, nothing leaves the machine; the report names row ids only, never message text.
-// Bank schema: docs/HOOCHAT-BANK-V2.md. Tests: tests/unit/hoochat-s28-1214.test.js (M7, E1).
+// Bank schema: docs/HOOCHAT-BANK-V2.md. Tests: tests/unit/hoochat-s28b-1214.test.js (M7, E1).
 import { readFileSync, readdirSync, statSync } from "node:fs";
 import { basename, join, resolve, sep } from "node:path";
 import { createRequire } from "node:module";
