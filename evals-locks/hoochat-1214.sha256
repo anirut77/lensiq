@@ -1,0 +1,10 @@
+# locked 2026-12-14T03:04:39Z (tools/eval-guard.mjs lock, 5 files)
+648287aba2451013a1b1d6150662f573f02417f9a09f56774ff89fba1d3238e8  hoochat-facts.test.js
+446bf3e7c9b260388794118afe9f62b125558c77efffb1f9953126d973a4b6f7  hoochat-check.test.js
+8ffedeb847b2f886f224ace328b00ed38d0ec3909aacf49a1c228f25134bf8ec  hoochat-flow.test.js
+8a54378b14087519a9c710be10eabfebc7b3c6e117509052d5f97ba4c77c6456  hoochat-bank.test.js
+2742a1f805047cb91fb76a206334deb710376e35e01e1d1332f6510c5d3c920c  NOTE.txt
+648287aba2451013a1b1d6150662f573f02417f9a09f56774ff89fba1d3238e8  tests/unit/hoochat-facts.test.js  # repo file (same commit as lock 2026-12-14T03:04:39Z; field: ~/LENSIQ-field/evals/hoochat-1214/hoochat-facts.test.js)
+446bf3e7c9b260388794118afe9f62b125558c77efffb1f9953126d973a4b6f7  tests/unit/hoochat-check.test.js  # repo file (same commit as lock 2026-12-14T03:04:39Z; field: ~/LENSIQ-field/evals/hoochat-1214/hoochat-check.test.js)
+8ffedeb847b2f886f224ace328b00ed38d0ec3909aacf49a1c228f25134bf8ec  tests/unit/hoochat-flow.test.js  # repo file (same commit as lock 2026-12-14T03:04:39Z; field: ~/LENSIQ-field/evals/hoochat-1214/hoochat-flow.test.js)
+8a54378b14087519a9c710be10eabfebc7b3c6e117509052d5f97ba4c77c6456  tests/unit/hoochat-bank.test.js  # repo file (same commit as lock 2026-12-14T03:04:39Z; field: ~/LENSIQ-field/evals/hoochat-1214/hoochat-bank.test.js)
