@@ -37,7 +37,7 @@
     "fortune.hub.new": "New",
     "fortune.hub.card.faceread.desc": "Reads facial features with the camera and interprets them by face-reading tradition",
     "fortune.hub.card.faceread.li1": "Face-shape elements, three facial zones",
-    "fortune.hub.card.faceread.li2": "Facial features, 12 palaces, age points",
+    "fortune.hub.card.faceread.li2": "Five features, 12 palaces, age points",
     "fortune.hub.card.palm.desc": "Photograph your palm; the main lines appear on the photo, and you can move them",
     "fortune.hub.card.palm.li1": "Life, head, heart and fate lines",
     "fortune.hub.card.palm.li2": "Hand type by element, finger ratios",
