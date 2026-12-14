@@ -34,6 +34,10 @@
 // has no art of ours yet instead of the fixed cups03 (the same assertion, it only stays true as files land); new K11: cardOf()
 // maps every card of tarot-kb.js to its own-art code, fileOf() back to its vendor file, and decide() uses our face exactly for
 // the cards in DECK. K1-K10 otherwise unchanged.
+// RE-LOCK relock3 (2026-12-14, slot S15, owner inbox entry 132 items 4 + 5): K7 now wants "lensiq-ux-art.js?v=2" (the art
+// module's bytes change; owner approved relocking the ?v pins I5 / K7); K9 pins tools/build-site.mjs to its new bytes (owner
+// approved the build-site change: fakjai/ + art/ux/ + art/brand/ on the public test site only, never in a customer bundle).
+// Same assertions otherwise; the pin stays an exact sha256 (not looser).
 "use strict";
 const test = require("node:test");
 const assert = require("node:assert/strict");
@@ -216,7 +220,8 @@ test("K7 OFF = zero requests: only lensiq-ux.js MODULES loads lensiq-ux-deck.js 
   assert.ok(mods, "MODULES list");
   const names = [...mods[1].matchAll(/"([^"]+)"/g)].map(x => x[1]);
   assert.equal(names.filter(n => /^lensiq-ux-deck\.js/.test(n)).length, 1, "one entry: " + names);
-  assert.ok(names.indexOf("lensiq-ux-deck.js?v=1") > names.indexOf("lensiq-ux-art.js?v=1") && names.indexOf("lensiq-ux-art.js?v=1") >= 0, "after the art module: " + names);
+  // RE-LOCK 3: lensiq-ux-art.js?v=2 (owner inbox 132 item 5); the order rule is unchanged
+  assert.ok(names.indexOf("lensiq-ux-deck.js?v=1") > names.indexOf("lensiq-ux-art.js?v=2") && names.indexOf("lensiq-ux-art.js?v=2") >= 0, "after the art module: " + names);
   assert.doesNotMatch(read(FILE), /art\/ux\//, "paths come from LQArt");
 });
 
@@ -258,9 +263,10 @@ test("K9 readings byte-identical: tarot / share / brand / switch files unchanged
     "lensiq-ux-today.js": "78e0d57234255f418d4a37642d5491f2e021b2d85730fdfb383dca2517df8d8c",
     "lensiq-config.js": "c81d8b570eae828ca331e4e6b450da6da4602ec092b63cbb897e5f9cd0b91d5d",
     "nav.js": "a845a62e0b65b9957e5bdcfba15b8303a39072ab9e372c1dc0254c347e6fd3f0",
-    "tools/build-site.mjs": "64a7fc11c47949ab2ffb97d2e90e40158cbd77dcdb063cc694245c874694ba8e"
+    // RE-LOCK 3: build-site.mjs re-pinned to its owner-approved bytes (inbox 132 item 4: fakjai/ + art/ on the test site only)
+    "tools/build-site.mjs": "60e7dd7ef74075b0c0e53c73aad7c92eedebabbd234951226a81e5f30b23b644"
   };
-  for (const [f, h] of Object.entries(PIN)) assert.equal(sha(f), h, f + " bytes as on main 029139dc");
+  for (const [f, h] of Object.entries(PIN)) assert.equal(sha(f), h, f + " bytes as on main 029139dc (build-site: S15 relock3)");
   const plain = v => JSON.stringify(v, (k, x) => (typeof x === "function" ? "fn:" + x.length : x));
   const rec = { make: 0, add: 0, listen: 0, cls: 0 };
   const off = load({ on: false, kb: true }).win, onr = load({ on: true, kb: true, doc: fakeDoc(rec), pathname: "/tarot.html" }).win;

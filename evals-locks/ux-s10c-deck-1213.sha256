@@ -9,3 +9,9 @@
 # locked 2026-12-13T10:22:26Z (tools/eval-guard.mjs lock, 1 file)
 79b4c8f2f8fffa985e971d9fbfe2eeef3e536ce0b2a3d9dc663f2c6364b6871e  relock2/ux-s10c-deck-1213.test.js
 79b4c8f2f8fffa985e971d9fbfe2eeef3e536ce0b2a3d9dc663f2c6364b6871e  tests/unit/ux-s10c-deck-1213.test.js  # repo file (same commit as lock 2026-12-13T10:22:26Z; field: ~/LENSIQ-field/evals/ux-s10c-deck-1213/relock2/ux-s10c-deck-1213.test.js)
+# locked 2026-12-14T02:05:02Z (tools/eval-guard.mjs lock, 2 files)
+52ff6d79b57b4fc3b23feace2390e96c164e86e64c3d5c370c229f7190838eed  relock4/ux-s10c-deck-1213.test.js
+02cf32c3c94c0a4e7d38eba617adf89466d0cfc154036a13319b0d298d283e2a  relock4/REASON.txt
+52ff6d79b57b4fc3b23feace2390e96c164e86e64c3d5c370c229f7190838eed  tests/unit/ux-s10c-deck-1213.test.js  # repo file (same commit as lock 2026-12-14T02:05:02Z; field: ~/LENSIQ-field/evals/ux-s10c-deck-1213/relock4/ux-s10c-deck-1213.test.js)
+# field only relock4/REASON.txt (lock 2026-12-14T02:05:02Z: no repo file uses it)
+# RE-LOCK 4 2026-12-14 (slot S15, OWNER-APPROVED inbox 132 items 4 + 5): K7 wants lensiq-ux-art.js?v=2; K9 pins tools/build-site.mjs to its new sha256. Based on main WITHOUT S14 relock3 (other branch): stacking needs one combined K9 PIN. REASON.txt in ~/LENSIQ-field/evals/ux-s10c-deck-1213/relock4/.

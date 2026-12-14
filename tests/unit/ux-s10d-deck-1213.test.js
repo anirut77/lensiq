@@ -18,6 +18,11 @@
 //      stays unpublished)
 //   D5 the vendor RWS deck and its CREDITS stay (the owner retires them after confirming 78 own cards): 78 vendor/tarot/*.jpg
 //      files of tarot-kb.js exist, CREDITS.txt keeps its bytes
+// RE-LOCK relock1 (2026-12-14, slot S15, owner inbox entry 132): item 7 puts G05-G11 at the top of the cat-*.html pages behind
+//      the UX switch, so D3 now wants them WIRED (rows [lensiq-cat-gNN, [540, 1080], "jpg"]), still not in DECK, and named by
+//      lensiq-ux-art.js only (no page, no other script / stylesheet / json); item 5 (?v pins) makes D4's MODULES entry
+//      "lensiq-ux-art.js?v=2"; item 4 re-pins tools/build-site.mjs to its new bytes. D4 still pins the bytes of the budget pages
+//      and of all seven cat-*.html pages (the hero comes from the module, no page hook) and nav.js. D1 D2 D5 unchanged.
 "use strict";
 const test = require("node:test");
 const assert = require("node:assert/strict");
@@ -77,7 +82,7 @@ test("D2 every face AVIF under its target: the tarot on-state art stays <= 220 0
   assert.ok(back + 10 * CAP[240] + 2 * CAP[480] <= 220000, "worst case " + (back + 10 * CAP[240] + 2 * CAP[480]));
 });
 
-test("D3 G05-G11 encoded (540 / 1080, AVIF + WebP + JPEG), wired nowhere, named by no page", () => {
+test("D3 G05-G11 encoded (540 / 1080, AVIF + WebP + JPEG), wired as the cat-page heroes (relock1), named by no page", () => {
   const a = art(), m = MAN();
   for (const [code, page] of Object.entries(G)) {
     const e = m.codes[code];
@@ -95,10 +100,10 @@ test("D3 G05-G11 encoded (540 / 1080, AVIF + WebP + JPEG), wired nowhere, named 
       assert.equal(fs.statSync(path.join(ROOT, x.path)).size, x.bytes, x.path + " bytes as in the manifest");
     }
     assert.equal(e.files.length, 6, code + " six files");
-    assert.ok(!Object.prototype.hasOwnProperty.call(a.WIRED, code), code + " not wired");
+    assert.deepEqual(JSON.parse(JSON.stringify(a.WIRED[code] || null)), [e.name, [540, 1080], "jpg"], code + " wired (relock1)");
     assert.ok(!Object.prototype.hasOwnProperty.call(a.DECK, code), code + " not in the deck");
   }
-  for (const f of fs.readdirSync(ROOT).filter(n => /\.(html|js|css|json|webmanifest)$/.test(n))) {
+  for (const f of fs.readdirSync(ROOT).filter(n => /\.(html|js|css|json|webmanifest)$/.test(n) && n !== "lensiq-ux-art.js")) {
     assert.doesNotMatch(read(f), /lensiq-cat-g\d/, f + " names a G file");
   }
 });
@@ -117,13 +122,13 @@ test("D4 switch OFF: budget pages and cat-* pages keep their bytes; MODULES as o
     "cat-security.html": "283b89a762746bab1b296d440832410fea619dcca92199c2d5404e143e61325b",
     "cat-studio.html": "c8f3db81e004b4373108a4687f7374ea94e595869d56dd9a200618c2a3a75c3a",
     "nav.js": "a845a62e0b65b9957e5bdcfba15b8303a39072ab9e372c1dc0254c347e6fd3f0",
-    "tools/build-site.mjs": "64a7fc11c47949ab2ffb97d2e90e40158cbd77dcdb063cc694245c874694ba8e"
+    "tools/build-site.mjs": "60e7dd7ef74075b0c0e53c73aad7c92eedebabbd234951226a81e5f30b23b644" // relock1: owner inbox 132 item 4
   };
-  for (const [f, h] of Object.entries(PIN)) assert.equal(sha(f), h, f + " bytes as on main 41d0baae");
+  for (const [f, h] of Object.entries(PIN)) assert.equal(sha(f), h, f + " bytes as on main 41d0baae (build-site: S15 relock1)");
   const mods = /var MODULES = \[([^\]]*)\]/.exec(read("lensiq-ux.js"));
   assert.ok(mods, "MODULES list");
   assert.deepEqual([...mods[1].matchAll(/"([^"]+)"/g)].map(x => x[1]), ["lensiq-ux-brand.js?v=1", "lensiq-ux-result.js?v=1",
-    "lensiq-ux-ritual.js?v=1", "lensiq-ux-today.js?v=1", "lensiq-ux-biz.js?v=1", "lensiq-ux-art.js?v=1", "lensiq-ux-deck.js?v=1"]);
+    "lensiq-ux-ritual.js?v=1", "lensiq-ux-today.js?v=1", "lensiq-ux-biz.js?v=1", "lensiq-ux-art.js?v=2", "lensiq-ux-deck.js?v=1"]); // relock1
   for (const f of fs.readdirSync(ROOT).filter(n => /\.html$/.test(n))) {
     const t = read(f);
     assert.doesNotMatch(t, /art\/ux\//, f + " names art/ux/");

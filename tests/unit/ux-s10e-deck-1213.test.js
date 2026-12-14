@@ -25,6 +25,9 @@
 //      pinned by S10 I5 / S10c K7); no page names art/ux/ or an art module; vendor deck + CREDITS stay
 //   E6 modest repo growth: art/ux/ total WITHOUT set 4 <= main's 15 821 706 + 250 000 bytes (relock 1; set 4 capped by
 //      ux-s10f F7), tarot faces <= main's 9 814 010 x 1.03; no T step above 480 (no unused 512 / 1080 card files)
+// RE-LOCK relock2 (2026-12-14, slot S15, owner inbox entry 132 items 4 + 5): E5 re-pins tools/build-site.mjs (fakjai/ + art/ on
+//      the public test site only, approved) and lensiq-ux.js (its only change: MODULES "lensiq-ux-art.js?v=2", the ?v pin the
+//      owner approved relocking) to their new exact bytes, and wants that ?v=2 entry. Every other pin and assertion unchanged.
 "use strict";
 const test = require("node:test");
 const assert = require("node:assert/strict");
@@ -134,17 +137,17 @@ test("E5 switch OFF: zero new requests and zero byte change on the pages; readin
     "tarot.html": "844dc7ffd74f04fae0d2b1b79793ceb80138a7287578584f1e3f1b11e4a1d3bb",
     "lek7.html": "6afa10a7101e9c9e94505c31144d92bf6141ac44895ebe1cab1958af4f49500b",
     "nav.js": "a845a62e0b65b9957e5bdcfba15b8303a39072ab9e372c1dc0254c347e6fd3f0",
-    "tools/build-site.mjs": "64a7fc11c47949ab2ffb97d2e90e40158cbd77dcdb063cc694245c874694ba8e",
-    "lensiq-ux.js": "3bbd4adc9aac474940d4c7dc809c4daa1d35b2c29f94cabb6d49b69149316e28",
+    "tools/build-site.mjs": "60e7dd7ef74075b0c0e53c73aad7c92eedebabbd234951226a81e5f30b23b644", // relock2 (owner inbox 132.4)
+    "lensiq-ux.js": "3abbc5f305bfa743ee94b29b89c0fe7243e4836fd0664445a2151596e10bb402", // relock2 (132.5: art ?v=2 only)
     "lensiq-config.js": "c81d8b570eae828ca331e4e6b450da6da4602ec092b63cbb897e5f9cd0b91d5d",
     "tarot-kb.js": "2925fc289569f90a2673bc57c606ddbbee58bba890b610fd3832bab121a3d308",
     "tarot.js": "d1f0cbb6185cc98c5b4a840142c929b09247163e223733716acce4b4cc90bb4c",
     "vendor/tarot/CREDITS.txt": "bd29004c1689ba6a0ae03babacd5271f76fbafd5aa2c3aac4c6dabb632fd1b24"
   };
-  for (const [f, h] of Object.entries(PIN)) assert.equal(sha(f), h, f + " bytes as on main c69e3235");
+  for (const [f, h] of Object.entries(PIN)) assert.equal(sha(f), h, f + " bytes as on main c69e3235 (build-site / lensiq-ux.js: S15 relock2)");
   const mods = /var MODULES = \[([^\]]*)\]/.exec(read("lensiq-ux.js"));
   assert.deepEqual([...mods[1].matchAll(/"([^"]+)"/g)].map(x => x[1]), ["lensiq-ux-brand.js?v=1", "lensiq-ux-result.js?v=1",
-    "lensiq-ux-ritual.js?v=1", "lensiq-ux-today.js?v=1", "lensiq-ux-biz.js?v=1", "lensiq-ux-art.js?v=1", "lensiq-ux-deck.js?v=1"]);
+    "lensiq-ux-ritual.js?v=1", "lensiq-ux-today.js?v=1", "lensiq-ux-biz.js?v=1", "lensiq-ux-art.js?v=2", "lensiq-ux-deck.js?v=1"]);
   for (const f of fs.readdirSync(ROOT).filter(n => /\.html$/.test(n))) {
     const t = read(f);
     assert.doesNotMatch(t, /art\/ux\//, f + " names art/ux/");

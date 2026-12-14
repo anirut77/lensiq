@@ -25,3 +25,9 @@ a614e7446b26d7e3b2568c6b12105e208b89c8323b84b0fbe974e2fc4be158b9  relock3/NOTE.t
 bcf4bc77165c65988ef424c79a929d657ed9e3e6a6e1b40374c98d74cabb633a  tests/unit/fakjai-stats-s11.test.js  # repo file (same commit as lock 2026-12-13T07:13:23Z; field: ~/LENSIQ-field/evals/fakjai-1213/relock3/fakjai-stats-s11.test.js)
 # field only relock3/NOTE.txt (lock 2026-12-13T07:13:23Z: no repo file uses it)
 # relock3 (slot S11, PARKED-FOR-OWNER item 71 finding S8-A): NEW tests/unit/fakjai-stats-s11.test.js locked BEFORE the code (keyword counts with complementary suppression: with AND without each 0 or >= K). Branch ux-s11-1213, base origin/main 9c1ae196. On base K1 and K2 fail; K3 is a guard that already holds. Stricter only.
+# locked 2026-12-14T02:05:01Z (tools/eval-guard.mjs lock, 2 files)
+275551a8a1238baaeea28dcbeaa94b63329dc750cd720634e372c5ac89f00c6e  relock4/fakjai-off.test.js
+1a358dbddac6eee9c3384e3e4904a9dcdb50d118852f30e4c014daef15914bae  relock4/REASON.txt
+275551a8a1238baaeea28dcbeaa94b63329dc750cd720634e372c5ac89f00c6e  tests/unit/fakjai-off.test.js  # repo file (same commit as lock 2026-12-14T02:05:01Z; field: ~/LENSIQ-field/evals/fakjai-1213/relock4/fakjai-off.test.js)
+# field only relock4/REASON.txt (lock 2026-12-14T02:05:01Z: no repo file uses it)
+# RE-LOCK 4 2026-12-14 (slot S15, OWNER-APPROVED inbox 132 item 4: fakjai/ on the TEST site only): O2 cuts exactly the one fakjai/ allowlist line and the one isDevOnly line out of tools/build-site.mjs before scanning it (both must exist); published fakjai/ files must be dev-only; customer-bundle assertion unchanged. REASON.txt in ~/LENSIQ-field/evals/fakjai-1213/relock4/.

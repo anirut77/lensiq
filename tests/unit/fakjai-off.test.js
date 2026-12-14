@@ -13,6 +13,11 @@
 //      although none can load fakjai/ into a page. O2 now matches PATH references (the real property), with negative
 //      controls proving a page that adds <script src="fakjai/fakjai-config.js"> (and other path forms) still fails, and an
 //      explicit check that those name-only files hold no path reference. Every other assertion is unchanged.
+// RE-LOCK 4 (2026-12-14, slot S15, owner inbox entry 132 item 4 "publish ฝากใจ to the TEST site only, customer bundle unchanged;
+//      update build-site + relock the prod-tooling locks needed"): tools/build-site.mjs may now name the module's path, but ONLY
+//      in its allowlist entry and its dev-only rule — every other line of that file is still scanned (the two lines are cut out
+//      first, one each, and must be there); every fakjai/ file that is published is dev-only (isDevOnly), so the customer bundle
+//      never holds one (that assertion is unchanged). Every other file and every other assertion is unchanged.
 //  O3  the module page itself, switch OFF (no dev): boot() writes no storage, loads no stylesheet and no script, and shows
 //      only the site's off sentence (word for word nav.js OFF_SENTENCE) with a home link
 //  O4  dev mode: boot() loads the stylesheet and the scripts in order (the site's thai-canon, crisis net and help-line
@@ -95,6 +100,16 @@ test("O2 negative controls: path references are caught, names alone are not", ()
   for (const t of OK) assert.equal(refsModule(t), false, "name only, not a path: " + t);
 });
 
+/** RE-LOCK 4: tools/build-site.mjs without its one allowlist line for fakjai/ and its one dev-only line (both must exist) */
+const BUILD = "tools/build-site.mjs";
+const ALLOW_LINE = /^ {2}\/\^fakjai\\\/\[\\w-\]\+\\\.\(html\|js\|css\)\$\/, \/\^art\\\/\(ux\|brand\)\\\/\[\\w-\]\+\\\.\(avif\|webp\|png\|jpg\)\$\/\n/m;
+const DEV_LINE = /^export const isDevOnly = rel => \/\^\(dev-updates\|fakjai\|art\\\/ux\|art\\\/brand\)\\\/\/\.test\(rel\);\n/m;
+function buildSiteRest(src) {
+  assert.ok(ALLOW_LINE.test(src), BUILD + ": the fakjai/ allowlist line");
+  assert.ok(DEV_LINE.test(src), BUILD + ": the dev-only line");
+  return src.replace(ALLOW_LINE, "").replace(DEV_LINE, "");
+}
+
 test("O2 switch OFF: no existing page can request, render or store anything of the module", async () => {
   const files = execFileSync("git", ["ls-files"], { cwd: ROOT, encoding: "utf8" }).split("\n").filter(Boolean);
   const ALLOWED = f => f.startsWith("fakjai/") || f.startsWith("docs/") || f.startsWith("evals-locks/") || f.startsWith("lock-records/") ||
@@ -104,6 +119,7 @@ test("O2 switch OFF: no existing page can request, render or store anything of t
   for (const f of files) {
     if (ALLOWED(f) || !TEXT.test(f) || f.startsWith("vendor/")) continue;
     let s; try { s = read(f); } catch { continue; }
+    if (f === BUILD) s = buildSiteRest(s);
     if (!f.startsWith("tests/") && refsModule(codeOnly(s, f))) hits.push(f);
     if (/\.(html|js|mjs)$/.test(f) && /["'`]fj-/.test(s)) keys.push(f);
   }
@@ -130,7 +146,8 @@ test("O2 switch OFF: no existing page can request, render or store anything of t
   const B = await import(pathToFileURL(join(ROOT, "tools", "build-site.mjs")).href);
   const mods = files.filter(f => f.startsWith("fakjai/"));
   assert.ok(mods.length >= 10, "module files are tracked");
-  for (const f of mods) assert.ok(!B.ALLOW.some(re => re.test(f)), "published: " + f);
+  // RE-LOCK 4: published on the public test site only — every published module file is dev-only (never a customer bundle)
+  for (const f of mods) if (B.ALLOW.some(re => re.test(f))) assert.equal(B.isDevOnly(f), true, "published but not dev-only: " + f);
   assert.deepEqual(B.customerFiles(files.filter(f => B.ALLOW.some(re => re.test(f)))).filter(f => f.startsWith("fakjai/")), []);
 });
 
