@@ -13,7 +13,11 @@
 //   G4 modest growth: manifest bytes <= main + 60 000; the redone codes within the S10f per-class caps
 //   G5 tools/ux-pages-codes.mjs: rows per page from the real wiring (system page titles, cat-*.html cards, faceread, horoscope,
 //      siamsi, tarot deck, ritual / result frame pages, hub preview); every listed code is wired or in the deck; every wired code
-//      appears on a page except the ones with no placement (R01-R12, P13, P14); deterministic Thai markdown
+//      appears on a page except the ones with no placement (R01-R12, P13, P14, S01); deterministic Thai markdown
+// RELOCK 1 (2026-12-14, found on the first run against the code; ~/LENSIQ-field/evals/ux-s10g-art-1214/relock1/): test fault
+// only — NO_PLACE missed S01, the science icon of fortune.html itself: it is wired on main, but no a.ft-card / a.pd-card and no
+// hub sheet link points at fortune.html (the hub does not link to itself), so the real wiring puts it on no page (the S10
+// status report line "S01 -> hub card" was never true). Nothing else changed; no assertion removed or loosened elsewhere.
 "use strict";
 const test = require("node:test");
 const assert = require("node:assert/strict");
@@ -68,7 +72,7 @@ const CARDS_FAILING = {
   TS05: "24851e3818b58f1938179e73cbbb0f2158a2730aa99d0dccf3819f0c1fc3e6d7",
 };
 const MAIN_BYTES = 18562400; // art/ux/manifest.json total on origin/main f1a6ebfa (218 codes)
-const NO_PLACE = ["R01", "R02", "R03", "R04", "R05", "R06", "R07", "R08", "R09", "R10", "R11", "R12", "P13", "P14"];
+const NO_PLACE = ["R01", "R02", "R03", "R04", "R05", "R06", "R07", "R08", "R09", "R10", "R11", "R12", "P13", "P14", "S01"];
 
 test("G1 AP19 (neuro) encoded from the landed original and wired", () => {
   const a = art(), m = MAN();
