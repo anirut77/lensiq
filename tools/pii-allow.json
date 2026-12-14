@@ -1172,6 +1172,14 @@
    },
    "kind": "false-positive",
    "reason": "false positive: compressed JPEG bytes of an illustrated look card (no text, no person data) happen to form an e-mail shape; encoded by tools/ux-images.py, deterministic"
+  },
+  {
+   "path": "tests/unit/ux-s13-say-1214.test.js",
+   "types": {
+    "phone": 2
+   },
+   "kind": "synthetic",
+   "reason": "one made-up Thai-format mobile number, written twice (spaced and dashed), in the read-aloud test: proves typed numbers are never read aloud; no real number"
   }
  ]
 }
