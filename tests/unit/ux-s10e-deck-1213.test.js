@@ -31,6 +31,11 @@
 // RE-LOCK relock3 (2026-12-14, slot S17b, owner entries 130 + 134 under 132-5 'relock the ?v pins of lensiq-ux-art.js'):
 // lensiq-ux-art.js bytes change again (mascot animations; X2 had already changed them at ?v=2), so its one MODULES entry is
 // "lensiq-ux-art.js?v=3" (was ?v=2). E5 re-pins the lensiq-ux.js hash (its only change is that ?v). Only the ?v literal and the lensiq-ux.js hash in E5 changed; nothing else.
+// RE-LOCK relock8 (2026-12-14, slot S23c, OWNER-APPROVED: owner inbox entry 132 item 5, "relocks approved (X2 and the ?v pins)"; on integ-train-1214c 5593958c = main 45277179 + S24c + S26): E5 re-pins fortune.html,
+//      tarot.html and lek7.html, whose only change is i18n ?v literals for the S23 EN / ZH language fixes. Every other pin
+//      (lensiq-ux.js / MODULES as S17b set them) and assertion unchanged.
+//      (Numbered after every repo and field folder: S23 / S23b used unmerged numbers with other bytes, S25b holds the next ones.
+//      S25b relocks the same pins for lensiq-busy.js ?v=5; whichever merges second re-takes these hashes on top of the other.)
 "use strict";
 const test = require("node:test");
 const assert = require("node:assert/strict");
@@ -136,9 +141,9 @@ test("E4 image set 4 (AP LK FS EB SM DY BD) never touches the deck (relock 1: wi
 test("E5 switch OFF: zero new requests and zero byte change on the pages; readings untouched", () => {
   const PIN = {
     "help.html": "7fbd28a35dbd77613d992bcde43bddc12f0fe6d8c8bf2638f6dca3a2cbb83d9e",
-    "fortune.html": "1a17840ead1c208c93df2ca725c3358dd03de24c55df72f470b790768812fe81",
-    "tarot.html": "844dc7ffd74f04fae0d2b1b79793ceb80138a7287578584f1e3f1b11e4a1d3bb",
-    "lek7.html": "6afa10a7101e9c9e94505c31144d92bf6141ac44895ebe1cab1958af4f49500b",
+    "fortune.html": "de440d329074338a329f2f91f195d843c06dcec55177e315030979f490cdf08d", // relock8 (S23c: ?v of zh-fortune-hub.js only)
+    "tarot.html": "c2823950fc7baf96765d7503985dc7651ef6977e663205fed44182e0922918de", // relock8 (S23c: ?v of zh-fortune-tarot.js / zh-kb-siamsee.js only)
+    "lek7.html": "a330e7a06127c25ee9ddb50023fe1e209356b69ba2e8579ad34c53d59def326d", // relock8 (S23c: ?v of zh-fortune-lifecal.js / zh-kb-lifecal.js only)
     "nav.js": "a845a62e0b65b9957e5bdcfba15b8303a39072ab9e372c1dc0254c347e6fd3f0",
     "tools/build-site.mjs": "60e7dd7ef74075b0c0e53c73aad7c92eedebabbd234951226a81e5f30b23b644", // relock2 (owner inbox 132.4)
     "lensiq-ux.js": "cd03cfb9fb9fb8140e8404ddd3bdf6822da396855836e9df6456ae92ea19a8f8", // relock2 (132.5: art ?v=2 only)
