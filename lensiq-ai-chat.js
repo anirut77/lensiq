@@ -50,12 +50,13 @@
     } else if (userTexts(input).some(function (t) { return !!net.check(t); })) {
       return Promise.resolve({ ok: false, crisis: true, panel: "crisis" });
     }
-    // S20: the venting room's own AI consent gate (fakjai/fakjai-ai-stub.js aiAllowed: closed until the owner approves a
-    // new AI consent text). Where the module is loaded (window.LQFakjaiAI) a closed, throwing or odd gate sends nothing.
-    var FJ = W.LQFakjaiAI;
-    if (room === "fakjai" && FJ && typeof FJ.aiAllowed === "function") {
-      var g = null;
-      try { var st = null; try { st = W.localStorage; } catch (e) { st = null; } g = FJ.aiAllowed(st); } catch (e) { g = null; }
+    // S20 / S20-A: the venting room's own AI consent gate (fakjai/fakjai-ai-stub.js aiAllowed: closed until the owner approves
+    // a new AI consent text). FAIL-CLOSED: no gate loaded, a broken gate, a throwing gate or any answer but ok === true sends nothing.
+    if (room === "fakjai") {
+      var FJ = W.LQFakjaiAI, g = null;
+      if (FJ && typeof FJ.aiAllowed === "function") {
+        try { var st = null; try { st = W.localStorage; } catch (e) { st = null; } g = FJ.aiAllowed(st); } catch (e) { g = null; }
+      }
       if (!g || g.ok !== true) return Promise.resolve({ ok: false, fallback: true, reason: (g && typeof g.reason === "string") ? g.reason : "consent_text_unset" });
     }
     var AI = W.LQAI;
