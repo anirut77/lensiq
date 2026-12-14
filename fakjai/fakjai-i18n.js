@@ -1,5 +1,5 @@
 /* fakjai/fakjai-i18n.js — ฝากใจ screen text, TH / EN / ZH (EN / ZH contain no Thai). DRAFT for the expert and the owner:
- * every key is listed in docs/UX-TEXT-DRAFTS-S8.md.
+ * every key is listed in docs/UX-TEXT-DRAFTS-S8.md (S16 history keys h.* and d.pKeep: docs/UX-TEXT-DRAFTS-S16.md).
  * NAMES is the ONE place for the module's and the mascot's names (owner entry 116: working names ฝากใจ / พี่ฮู้; EN / ZH are
  * drafts): text uses {name} and {mascot}, so a rename is one change here. */
 (function (root) {
@@ -53,6 +53,12 @@
       "d.yes": "ลบเลย", "d.no": "ยกเลิก", "d.done": "ลบแล้ว ไม่มีข้อมูลของห้องนี้เหลือในเครื่องนี้",
       "d.stOff": "หยุดนับสถิติและลบสถิติที่นับไว้", "d.stOffDone": "หยุดนับและลบสถิติแล้ว",
       "d.back": "กลับไปคุยต่อ",
+      "h.keep": "จำบทสนทนาไว้คุยต่อ", "h.del": "ลบประวัติทั้งหมด",
+      "h.off": "ตอนนี้บทสนทนาอยู่ในแท็บนี้เท่านั้น ปิดแท็บแล้วจะหายไป",
+      "h.on": "บทสนทนาเก็บไว้ในเครื่องนี้เท่านั้น เพื่อกลับมาคุยต่อได้ ไม่ส่งออกไปที่ใด ปิดได้ทุกเมื่อ",
+      "h.cr": "บทสนทนานี้จะอยู่ในแท็บนี้เท่านั้น และไม่ถูกเก็บไว้ในเครื่อง",
+      "h.done": "ลบประวัติทั้งหมดแล้ว ไม่มีข้อมูลของห้องนี้เหลือในเครื่องนี้",
+      "d.pKeep": "บทสนทนาเก็บไว้ในเครื่องนี้เพื่อคุยต่อ (เลิกเก็บได้ที่ \"จำบทสนทนาไว้คุยต่อ\") ความยินยอมและสถิติ (ถ้ายินยอม) อยู่ในเครื่องนี้เท่านั้น",
     },
     en: {
       "title": "{name}", "sub": "A place to let it out, not a clinic", "lang": "Language",
@@ -96,6 +102,12 @@
       "d.yes": "Delete", "d.no": "Cancel", "d.done": "Deleted. Nothing from this room is left on this device.",
       "d.stOff": "Stop counting and delete the totals", "d.stOffDone": "Counting stopped and totals deleted.",
       "d.back": "Back to the conversation",
+      "h.keep": "Keep this conversation to continue later", "h.del": "Delete all history",
+      "h.off": "Right now the conversation stays in this tab only and is gone when you close it.",
+      "h.on": "The conversation is kept on this device only so you can continue later. It is not sent anywhere. You can turn this off at any time.",
+      "h.cr": "This conversation stays in this tab only and is not kept on this device.",
+      "h.done": "All history deleted. Nothing from this room is left on this device.",
+      "d.pKeep": "The conversation is kept on this device so you can continue later (untick \"Keep this conversation to continue later\" to stop). Consent and totals (if you agreed) stay on this device only.",
     },
     zh: {
       "title": "{name}", "sub": "倾诉的地方，不是治疗机构", "lang": "语言",
@@ -139,6 +151,12 @@
       "d.yes": "删除", "d.no": "取消", "d.done": "已删除。这台设备上不再保留这个房间的任何数据。",
       "d.stOff": "停止统计并删除已统计的数据", "d.stOffDone": "已停止统计并删除数据。",
       "d.back": "回到对话",
+      "h.keep": "保留对话以便继续", "h.del": "删除全部记录",
+      "h.off": "目前对话只保存在这个标签页中，关闭后就会消失。",
+      "h.on": "对话只保存在这台设备上，方便以后继续，不会发送到任何地方。可以随时关闭。",
+      "h.cr": "这段对话只保留在这个标签页中，不会保存在这台设备上。",
+      "h.done": "已删除全部记录。这台设备上不再保留这个房间的任何数据。",
+      "d.pKeep": "对话保存在这台设备上，方便以后继续（取消勾选“保留对话以便继续”即可停止）。同意记录和统计（如已同意）只保存在这台设备上。",
     },
   };
   /** @param {string} lang @param {string} key @param {Record<string, any>} [vars] */

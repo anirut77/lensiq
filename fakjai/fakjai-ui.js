@@ -3,6 +3,9 @@
  *   -> 3 the chat shell. The crisis panel (1323 / 1669 call buttons from the site's lensiq-helpline.js) opens INSIDE the
  *   conversation, stays while the conversation lasts, and never closes the chat or the input. Short activities and
  *   "my data" (delete everything of this room on this device; stop the stats) are panels of the same page.
+ * S16 (owner decision 132-8): the conversation is kept for THIS TAB ONLY unless the person ticks "จำบทสนทนาไว้คุยต่อ"
+ *   (this device only, fakjai-store.js; never a crisis conversation); "ลบประวัติทั้งหมด" wipes every fj-* key and the screen
+ *   in one tap (the same reach as "ลบข้อมูลของฉัน"), then the consent screen.
  * Text only through textContent and createElement. No network code: replies come from fakjai-ai-stub.js (fixed lines). */
 (function (root) {
   "use strict";
@@ -135,6 +138,28 @@
       if (rec) Store.putStatsRecord(chat.cid, rec);
     }
   }
+  /** everything of this room on this device and on the screen (both buttons); then the consent screen @param {string} msg */
+  function wipe(msg) {
+    Store.deleteAll();
+    chat = Store.getChat(); state = Chat.create(); lastStage = "";
+    Object.assign(draft, { age: false, agree: false, stats: false, ageBand: "unspecified", gender: "unspecified", confirm: false });
+    flash = msg; go("consent");
+  }
+  /** the history choice: the toggle (tab only by default), what it means now, and the one-tap delete */
+  function historyBox() {
+    const keep = Store.getKeep();
+    const cb = h("input", { type: "checkbox", id: "fjKeep", checked: keep, on: { change: (/** @type {any} */ e) => {
+      Store.setKeep(!!e.target.checked, chat); render(false);
+      const n = d.getElementById("fjKeep"); if (n) n.focus();
+    } } });
+    return h("div", { class: "fj-hist" }, [
+      h("div", { class: "fj-tools" }, [
+        h("label", { class: "fj-check", for: "fjKeep" }, [cb, h("span", { text: T("h.keep") })]),
+        h("button", { type: "button", class: "fj-danger", text: T("h.del"), on: { click: () => wipe(T("h.done")) } }),
+      ]),
+      h("p", { class: "fj-note", role: "status", text: T(!keep ? "h.off" : W.LQFakjaiStore.isCrisis(chat) ? "h.cr" : "h.on") }),
+    ]);
+  }
   function chatView() {
     const box = h("section", { class: "fj-chat", "aria-labelledby": "fjH" });
     const hd = heading("title"); hd.id = "fjH"; hd.classList.add("fj-vh"); box.appendChild(hd);
@@ -143,6 +168,7 @@
       h("button", { type: "button", class: "fj-ghost", text: T("ch.ex"), on: { click: () => go("ex") } }),
       h("button", { type: "button", class: "fj-ghost", text: T("ch.data"), on: { click: () => { draft.confirm = false; go("data"); } } }),
     ]));
+    box.appendChild(historyBox());
     const log = h("div", { class: "fj-log", id: "fjLog", role: "log", "aria-live": "polite", "aria-label": T("ch.log") });
     log.appendChild(bubble("b", Lines.get(lang, "greet")[0]));
     chat.msgs.forEach((/** @type {any} */ m) => log.appendChild(bubble(m.r, m.t)));
@@ -215,18 +241,13 @@
   function dataView() {
     const box = h("section", { class: "fj-card", "aria-labelledby": "fjH" });
     const hd = heading("d.h"); hd.id = "fjH"; box.appendChild(hd);
-    box.appendChild(h("p", { text: T("d.p") }));
+    box.appendChild(h("p", { text: T(Store.getKeep() ? "d.pKeep" : "d.p") }));
     if (flash) box.appendChild(h("p", { class: "fj-flash", role: "status", text: flash }));
     if (!draft.confirm) box.appendChild(h("button", { type: "button", class: "fj-danger", text: T("d.del"), on: { click: () => { draft.confirm = true; flash = ""; render(true); } } }));
     else {
       box.appendChild(h("p", { class: "fj-q", text: T("d.q") }));
       box.appendChild(h("div", { class: "fj-tools" }, [
-        h("button", { type: "button", class: "fj-danger", text: T("d.yes"), on: { click: () => {
-          Store.deleteAll();
-          chat = Store.getChat(); state = Chat.create(); lastStage = "";
-          Object.assign(draft, { age: false, agree: false, stats: false, ageBand: "unspecified", gender: "unspecified", confirm: false });
-          flash = T("d.done"); go("consent");
-        } } }),
+        h("button", { type: "button", class: "fj-danger", text: T("d.yes"), on: { click: () => wipe(T("d.done")) } }),
         h("button", { type: "button", class: "fj-ghost", text: T("d.no"), on: { click: () => { draft.confirm = false; render(true); } } }),
       ]));
     }
