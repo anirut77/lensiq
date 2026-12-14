@@ -51,7 +51,7 @@
   "rp.toRefund": "报告的退款规则",
   "rp.part.bazi": "八字 · 日主与五行",
   "rp.part.taksa": "塔克萨（泰式）· 出生星与八宫",
-  "rp.part.lek7": "七数九宫 · 总宫",
+  "rp.part.lek7": "七数九基 · 总基",
   "rp.el.0": "木",
   "rp.el.1": "火",
   "rp.el.2": "土",
