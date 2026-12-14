@@ -7,7 +7,10 @@
 // A folder is read for *.jsonl except testset*.jsonl; nothing under a "_bad" folder or named "_redo-*" is ever read.
 // The route is the core's: the crisis net (fortune-crisis-net.js) first, then the existing kinds (the module's topic classifier),
 // then the matcher. Pure Node: no network, nothing leaves the machine; the report names row ids only, never message text.
-// Bank schema: docs/HOOCHAT-BANK-V2.md. Tests: tests/unit/hoochat-s28-1214.test.js (M7, E1).
+// S29: per-topic figures and the worst confusions (ids only); --loo = leave-one-out on the bank's OWN phrasings (no testset: the way
+// thresholds / slang / keywords are tuned, never on a testset).
+//   node tools/hoochat-eval.mjs --phase <phase> --bank <...> --loo [--json]
+// Bank schema: docs/HOOCHAT-BANK-V2.md. Tests: tests/unit/hoochat-s28-1214.test.js (M7, E1), tests/unit/hoochat-s29-1214.test.js (E2).
 import { readFileSync, readdirSync, statSync } from "node:fs";
 import { basename, join, resolve, sep } from "node:path";
 import { createRequire } from "node:module";
@@ -50,14 +53,66 @@ export function measure(o) {
   const rows = readFileSync(o.testset, "utf8").split(/\r?\n/).filter(l => l.trim()).map((l, i) => {
     try { return JSON.parse(l); } catch { throw new Error(`testset line ${i + 1}: not JSON`); }
   });
-  const report = M.evaluate(ix, rows, { classify: T.classify, crisis: t => !!NET.check(t) });
-  return { report, bankErrors: bank.errors.map(e => ({ file: e.file >= 0 ? basename(o.bank[e.file]) : "-", line: e.line, id: e.id, problems: e.problems })),
+  const report = M.evaluate(ix, rows, { classify: T.classify, crisis: t => !!NET.check(t), detail: true });
+  const sum = summarize(report.detail);
+  delete report.detail;
+  return { report, perTopic: sum.perTopic, confusions: sum.confusions, bankErrors: bank.errors.map(e => ({ file: e.file >= 0 ? basename(o.bank[e.file]) : "-", line: e.line, id: e.id, problems: e.problems })),
     intents: Object.keys(ix.intents).length, answers: bank.answers.length };
+}
+
+/** per-topic counts and confusions of detail rows {id, gold, got, action, ok} (ids only) @param {any[]} detail */
+export function summarize(detail) {
+  const perTopic = {}, conf = new Map();
+  for (const d of detail || []) {
+    const t = d.gold.startsWith("@") ? d.gold : d.gold.split(".")[0];
+    const p = perTopic[t] = perTopic[t] || { n: 0, correct: 0, clarify: 0, wrong: 0, none: 0 };
+    p.n++;
+    if (d.ok) p.correct++;
+    else if (d.action === "clarify") p.clarify++;
+    else if (d.got && d.got !== d.gold) { p.wrong++; const k = d.gold + " -> " + d.got; conf.set(k, (conf.get(k) || 0) + 1); }
+    else p.none++;
+  }
+  const confusions = [...conf].map(([k, n]) => { const [gold, got] = k.split(" -> "); return { gold, got, n }; })
+    .sort((a, b) => b.n - a.n || (a.gold + a.got < b.gold + b.got ? -1 : 1));
+  return { perTopic, confusions };
+}
+
+/** leave-one-out on the bank's own phrasings: each phrasing is matched against the bank without it @param {any} bank parsed @param {{lang?: string}} [o] */
+export function looBank(bank, o = {}) {
+  const M = require(join(MODULE, "hoochat-match.js"));
+  const lang = o.lang || "th", detail = [];
+  const out = { total: 0, correct: 0, clarify: 0, wrong: 0, none: 0 };
+  for (const it of bank.intents) {
+    const list = it.phrasings[lang] || [];
+    list.forEach((p, i) => {
+      const intents = bank.intents.map(x => x.id !== it.id ? x : Object.assign({}, x, { phrasings: Object.assign({}, x.phrasings, { [lang]: list.filter((_, k) => k !== i) }) }));
+      const ix = M.buildIndex({ topics: bank.topics, intents, answers: [] }, { lang });
+      const r = M.match(ix, p, {});
+      out.total++;
+      const ok = r.action === "answer" && r.intent === it.id;
+      if (ok) out.correct++; else if (r.action === "clarify") out.clarify++; else if (r.action === "answer") out.wrong++; else out.none++;
+      detail.push({ id: it.id + "#" + i, gold: it.id, got: r.intent || null, action: r.action, ok });
+    });
+  }
+  const s = summarize(detail);
+  return Object.assign(out, { accuracy: out.total ? Math.round(out.correct / out.total * 1000) / 1000 : 0, perTopic: s.perTopic, confusions: s.confusions,
+    wrongIds: detail.filter(d => !d.ok && d.action === "answer").map(d => d.id) });
 }
 
 function main(argv) {
   const arg = k => { const i = argv.indexOf("--" + k); return i >= 0 ? argv[i + 1] : undefined; };
   const phase = arg("phase"), testset = arg("testset");
+  if (argv.includes("--loo") && phase && arg("bank")) {
+    let files;
+    try { files = bankFiles(arg("bank")); assertLocked(phase, files); } catch (e) { console.error(String(e && e.message || e)); process.exit(2); }
+    const M = require(join(MODULE, "hoochat-match.js"));
+    const L = looBank(M.parseBank(files.map(f => readFileSync(f, "utf8"))), { lang: arg("lang") });
+    if (argv.includes("--json")) { console.log(JSON.stringify({ phase, source: "leave-one-out on bank phrasings", ...L }, null, 1)); return; }
+    console.log(`leave-one-out · phase ${phase} · ${L.total} phrasings: right ${L.correct} (${(L.accuracy * 100).toFixed(1)} %), clarify ${L.clarify}, wrong ${L.wrong}, none ${L.none}`);
+    for (const [t, p] of Object.entries(L.perTopic)) console.log(`  ${t.padEnd(12)} n ${p.n}  right ${p.correct}  clarify ${p.clarify}  wrong ${p.wrong}  none ${p.none}`);
+    for (const c of L.confusions.slice(0, 10)) console.log(`  confusion ${c.gold} -> ${c.got} x${c.n}`);
+    return;
+  }
   if (!phase || !arg("bank") || !testset) {
     console.error("usage: node tools/hoochat-eval.mjs --phase <phase> --bank <file|folder>[,...] --testset <testset.jsonl> [--lang th] [--json]");
     process.exit(2);
@@ -79,6 +134,8 @@ function main(argv) {
   console.log(`clarify rate      ${pct(R.clarifyRate)} (${R.clarify}/${R.total})   target <= ${pct(TARGETS.clarifyRate)}   ${pass.clarifyRate ? "MET" : "MISSED"}`);
   console.log(`wrong on sensitive ${R.wrongSensitive}   target 0   ${pass.wrongSensitive ? "MET" : "MISSED"}${R.wrongSensitive ? "  ids: " + R.wrongSensitiveIds.join(", ") : ""}`);
   console.log(`wrong answers ${R.wrong}${R.wrong ? " (ids: " + R.wrongIds.join(", ") + ")" : ""} · old-path fallback ${R.fallback} · out of scope answered ${R.oosAnswered} · month wrong ${R.monthWrong}`);
+  for (const [t, p] of Object.entries(out.perTopic)) console.log(`  ${t.padEnd(12)} n ${p.n}  right ${p.correct}  clarify ${p.clarify}  wrong ${p.wrong}  none ${p.none}`);
+  for (const c of out.confusions.slice(0, 10)) console.log(`  confusion ${c.gold} -> ${c.got} x${c.n}`);
   for (const e of out.bankErrors.slice(0, 20)) console.log(`bank error ${e.file}:${e.line} ${e.id ?? ""} ${e.problems.join("; ")}`);
 }
 
