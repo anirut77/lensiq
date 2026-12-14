@@ -12,6 +12,11 @@ the name, birth date / time and anything the user typed are read only when the u
 the speaker is off until the "speaker" box is ticked. Hidden in the crisis / calm state. Phase 2 (paid neural / brand voice for หมอฮู้)
 waits for the owner.
 
+Name / birth data (S13b, Fable finding S13-A): every value the user entered on the page counts: typed text / numbers / dates /
+times, and the chosen option of a birth / name select (day, month, province, the other person's date; not a topic or "year to
+look at" select). A result paragraph holding any of them, in any form (the other era BE / CE, Thai numerals, spaced or dashed
+digits, day + month name, a one-letter name standing as a word or after "คุณ"), is skipped unless the "personal" box is ticked.
+
 | key | TH | EN | ZH | where |
 |---|---|---|---|---|
 | `play` | ฟังหมอฮู้อ่าน | Listen to Master Hoo read it | 听胡大师朗读 | main button (speaker icon) |

@@ -232,21 +232,97 @@
     if (rest) out.push(rest);
     return out;
   }
+  /* what the user entered (pure; S13b, Fable finding S13-A): never read by default, in whatever form the result shows it */
+  const MONTHS = {
+    th: ["มกราคม", "กุมภาพันธ์", "มีนาคม", "เมษายน", "พฤษภาคม", "มิถุนายน", "กรกฎาคม", "สิงหาคม", "กันยายน", "ตุลาคม", "พฤศจิกายน", "ธันวาคม"],
+    en: ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"],
+  };
+  /** a select whose choice is the user's own data (birth day / month / place, the other person's date, …), told by its label / id */
+  const SEL_PERSONAL = /เกิด|วันที่|เดือน|จังหวัด|อีกคน|ชื่อ|birth|born|\bdob\b|\bday\b|\bmonth\b|province|\bname\b|出生|生日|日期|月份|名字|姓名/i;
+  const SEL_ID = /(?:day|month|prov|birth|dob|bday|name)$/i;
+  const SKIP_TYPE = /^(?:checkbox|radio|hidden|submit|button|reset|image|file|range|color)$/;
+  const thDigits = s => String(s).replace(/[๐-๙]/g, c => String(c.charCodeAt(0) - 0x0E50));
+  const pnorm = s => thDigits(clean(s)).toLowerCase();
+  const joinNum = s => s.replace(/(\d)[\s\-–./:,]+(?=\d)/g, "$1");
+  const reEsc = s => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  /** the other era of every 4-digit year in a token (BE = CE + 543) */
+  function eraVariants(tok) {
+    const out = [];
+    for (const m of thDigits(tok).matchAll(/(?<!\d)(\d{4})(?!\d)/g)) {
+      const n = Number(m[1]);
+      if (n >= 2343 && n <= 2743) out.push(String(n - 543));
+      else if (n >= 1800 && n <= 2200) out.push(String(n + 543));
+    }
+    return out;
+  }
   /**
-   * What is read (pure). blocks = [{ text, personal }] from the result, in page order; opt.personal = what the user typed (name,
-   * birth date / year / time, numbers, question); opt.withPersonal = the explicit toggle (default off). Off: a block marked
-   * personal, or holding any typed entry (letters case-free; 4+ digits also as digits only), is left out. -> [{ i, text }]
+   * controls = [{ tag: "input"|"select"|"textarea", type, value, text (chosen option), label, id, name }] -> tokens (strings).
+   * Typed values (any length; a name also word by word), the chosen option of a personal select (its text; also its value when the
+   * text has no letters), a date input's year (both eras) and day + month name, a time's other spellings, every year's other era.
+   */
+  function personalTokens(controls) {
+    const out = [];
+    const add = v => { v = clean(v); if (v && !out.includes(v)) out.push(v); };
+    for (const c of Array.prototype.slice.call(controls || [])) {
+      if (!c) continue;
+      const tag = String(c.tag || "input").toLowerCase(), type = String(c.type || "text").toLowerCase();
+      const value = clean(c.value), text = clean(c.text), who = [c.label, c.id, c.name].map(clean).join(" ");
+      if (tag === "select") {
+        if (!value || value === "auto" || !(SEL_PERSONAL.test(who) || SEL_ID.test(clean(c.id)) || SEL_ID.test(clean(c.name)))) continue;
+        if (text && /[^\d\s.,:/\-]/.test(text)) add(text); else { add(text); add(value); }
+        continue;
+      }
+      if (SKIP_TYPE.test(type) || !value) continue;
+      add(value);
+      const d = /^(\d{4})-(\d{1,2})-(\d{1,2})/.exec(value);
+      if (d) {
+        const y = d[1], mo = Number(d[2]), da = Number(d[3]);
+        add(y);
+        if (mo >= 1 && mo <= 12) {
+          add(da + " " + MONTHS.th[mo - 1]); add(da + " " + MONTHS.en[mo - 1]); add(MONTHS.en[mo - 1] + " " + da); add(mo + "月" + da + "日");
+          add(da + "/" + mo); add(String(da).padStart(2, "0") + "/" + String(mo).padStart(2, "0"));
+        }
+      }
+      const t = /^(\d{1,2}):(\d{2})/.exec(value);
+      if (t) { add(t[1] + "." + t[2]); add(Number(t[1]) + ":" + t[2]); }
+      if (/name|ชื่อ|名/i.test(who)) for (const w of value.split(" ")) add(w);
+    }
+    for (const v of out.slice()) for (const e of eraVariants(v)) add(e);
+    return out;
+  }
+  /** does this text hold an entered value? numbers: standalone, or (4+ digits) inside spaced / dashed digits; Thai numerals read as
+   *  digits; words of 3+ letters anywhere; shorter words (a 1-2 letter name) only standing alone or right after "คุณ" */
+  function personalHit(text, tokens) {
+    const t = pnorm(text); if (!t) return false;
+    const j = joinNum(t);
+    const list = [];
+    for (const k of Array.prototype.slice.call(tokens || [])) { const n = pnorm(k); if (n) { list.push(n); for (const e of eraVariants(n)) list.push(e); } }
+    for (const k of list) {
+      const kd = k.replace(/\D+/g, "");
+      if (/^[\d\s\-–./:,]+$/.test(k)) {
+        if (!kd) continue;
+        if (new RegExp("(?<!\\d)" + reEsc(k) + "(?!\\d)").test(t) || new RegExp("(?<!\\d)" + kd + "(?!\\d)").test(j)) return true;
+        if (kd.length >= 4 && j.includes(kd)) return true;
+        continue;
+      }
+      if (k.length >= 3 ? t.includes(k) : new RegExp("(?:^|[^\\p{L}\\p{M}\\p{N}]|คุณ)" + reEsc(k) + "(?=$|[^\\p{L}\\p{M}\\p{N}])", "u").test(t)) return true;
+      if (kd.length >= 4 && j.includes(kd)) return true;
+    }
+    return false;
+  }
+  /**
+   * What is read (pure). blocks = [{ text, personal }] from the result, in page order; opt.tokens = personalTokens() of the page;
+   * opt.personal = plain typed values (entries under 2 characters ignored there); opt.withPersonal = the explicit tick box (default
+   * off). Off: a block marked personal, or holding any entered value in any form (personalHit), is left out. -> [{ i, text }]
    */
   function sayParts(blocks, opt) {
     opt = opt || {};
     const withP = opt.withPersonal === true, max = opt.max || 220;
-    const low = s => s.toLowerCase(), dig = s => s.replace(/\D+/g, "");
-    const toks = (opt.personal || []).map(clean).filter(k => k.length >= 2).map(k => ({ k: low(k), d: dig(k) }));
-    const hit = t => { const l = low(t), d = dig(t); return toks.some(x => l.includes(x.k) || (x.d.length >= 4 && d.includes(x.d))); };
+    const toks = (opt.personal || []).map(clean).filter(k => k.length >= 2).concat(Array.prototype.slice.call(opt.tokens || []));
     const out = [];
     Array.prototype.forEach.call(blocks || [], (b, i) => {
       const t = clean(b && b.text);
-      if (!t || (!withP && (b.personal === true || hit(t)))) return;
+      if (!t || (!withP && (b.personal === true || personalHit(t, toks)))) return;
       for (const piece of splitLong(t, max)) out.push({ i, text: piece });
     });
     return out;
@@ -267,7 +343,7 @@
   const svgOf = k => '<svg viewBox="0 0 64 64" width="56" height="56" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">' + (SVG[k] || SVG.card) + "</svg>";
 
   const api = { L, SCI, PAGES, PAGE_OF, ADVICE_FALLBACK, LIMIT, dayKey, hash, energyIndex, energy, cutText, frameModel, withEnergy, sciName, svgOf,
-    SAY, RATES, pickVoice, sayParts, splitLong };
+    SAY, RATES, pickVoice, sayParts, splitLong, personalTokens, personalHit };
 
   /* ================================ browser ================================ */
   if (NODE && !root.document) { module.exports = api; return; }
@@ -493,16 +569,22 @@
     return out;
   }
   /** what the user typed on this page (never read by default) */
+  /** every form control on the page as plain data for personalTokens (the read-aloud box's own controls left out) */
   function sayPersonal() {
     const out = [];
-    for (const e of /** @type {any[]} */ ([...doc.querySelectorAll("input,textarea")])) {
-      const ty = String(e.type || "text").toLowerCase();
-      if (/^(checkbox|radio|hidden|submit|button|reset|image|file|range|color)$/.test(ty)) continue;
-      const v = clean(e.value); if (v.length < 2) continue;
-      out.push(v);
-      if (/name/i.test(String(e.id || "") + " " + String(e.name || ""))) for (const w of v.split(" ")) if (w.length >= 2) out.push(w);
+    for (const e of /** @type {any[]} */ ([...doc.querySelectorAll("input,select,textarea")])) {
+      if (e.closest && e.closest(".lqux-res")) continue;
+      const tag = String(e.tagName || "input").toLowerCase();
+      let text = "";
+      if (tag === "select") { const o = e.options && e.options[e.selectedIndex]; text = o ? clean(o.text || o.textContent) : ""; }
+      const lab = e.closest ? e.closest("label") : null, fs = e.closest ? e.closest("fieldset") : null, lg = fs ? fs.querySelector("legend") : null;
+      let label = lab ? txt(lab) : "";
+      if (tag === "select" && label) label = label.replace(txt(e), " ");
+      label = [label, e.getAttribute ? e.getAttribute("aria-label") || "" : "", lg ? txt(lg) : ""].join(" ");
+      out.push({ tag, type: String(e.type || (tag === "select" ? "select-one" : "text")), value: String(e.value == null ? "" : e.value), text, label,
+        id: String(e.id || ""), name: String((e.getAttribute && e.getAttribute("name")) || "") });
     }
-    return out;
+    return personalTokens(out);
   }
   function sayMark(p) {
     const b = p ? SPK.blocks[p.i] : null;
@@ -543,7 +625,7 @@
     if (!s || !v || !el || crisis() || !on() || (kioskSay() && !SPK.speaker)) { sayStop(); later(); return; }
     if (SPK.state === "paused" && SPK.r === r.root) { try { s.resume(); } catch (e) { /* fine */ } SPK.state = "playing"; sayPaint(); return; }
     sayStop();
-    const blocks = sayBlocks(el), parts = sayParts(blocks, { personal: sayPersonal(), withPersonal: SPK.personal });
+    const blocks = sayBlocks(el), parts = sayParts(blocks, { tokens: sayPersonal(), withPersonal: SPK.personal });
     if (!parts.length) return;
     Object.assign(SPK, { r: r.root, blocks, parts, idx: 0, voice: v, lang: lang(), state: "playing" });
     try { root.addEventListener("beforeunload", sayLeave); } catch (e) { /* pagehide covers it */ }
