@@ -2,8 +2,8 @@
 (window.LQI18N_Q = window.LQI18N_Q || []).push({ en: {
   "iching.metaDesc": "I Ching (易經) divination: toss 3 coins 6 times to get 1 of the 64 hexagrams, with the changing lines and the hexagram it turns into",
   /* Static page */
-  "iching.desc": "Toss three coins six times to cast one of the 64 hexagrams, with changing lines and the relating hexagram; based on traditional belief",
-  "iching.disclaimerRest": "Do not use it for decisions about health, finances, legal matters or important relationships",
+  "iching.desc": "Cast a hexagram by tossing three coins six times. See the changing lines and the resulting hexagram. This is a traditional belief-based practice.",
+  "iching.disclaimerRest": "Please don’t rely on this reading when making decisions about health, money, legal matters, or important relationships.",
   "iching.modeLabel": "Choose a mode",
   "iching.qLabel": "Your question (optional · never saved or sent)",
   "iching.qPh": "e.g. Is now a good time to start a new project?",
@@ -13,7 +13,7 @@
   "iching.gridHint": "Tap a hexagram to see its meaning",
   "iching.statsOn": "Count casts, topics and hexagrams on this device",
   "iching.lineNote": "Changing-line meanings are general interpretations by line position, not full line-by-line translations",
-  "iching.principle": "Principle: when you choose \"Read it straight\" (after confirming you are 18 or older), unfavourable results are stated plainly as the tradition's rules give them; otherwise the wording stays gentle. No predictions of death, terminal illness or an accident stated as certain or dated; no instructions to stop treatment, invest or end a relationship; no lottery numbers; no paid rituals; your question is not saved",
+  "iching.principle": "Principle: If you choose ‘Read it straight’ after confirming you are 18 or older, unfavourable results are stated plainly according to the tradition; otherwise, the wording stays gentle. The reading won’t predict death, terminal illness, or a certain accident on a specific date, or tell you to stop treatment, invest, or end a relationship. It won’t provide lottery numbers or promote paid remedies. Your question isn’t saved.",
 
   /* Topics */
   "iching.topic.overall": "Overall",
@@ -83,7 +83,7 @@
   "iching.cardTitle": "Hexagram {n} {zh} · {th}",
   "iching.cardSub": "Changing to hexagram {n} · {th}",
   "iching.cardAdvice": "Advice: {a}",
-  "iching.cardFoot": "Based on astrological principles, which are a matter of personal belief. Please use your own judgement. · the I Ching text is in the public domain",
+  "iching.cardFoot": "Based on traditional I Ching principles, a matter of personal belief. Please use your own judgement. · The I Ching text is in the public domain",
 
   /* Sources */
   "iching.src.0": "James Legge (1882), The I Ching — Sacred Books of the East, vol. 16 (public domain, sacred-texts.com)",

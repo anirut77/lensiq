@@ -3,8 +3,8 @@
 (window.LQI18N_Q = window.LQI18N_Q || []).push({ zh: {
   "iching.metaDesc": "易经占卜：三枚硬币掷六次，得出六十四卦之一，并显示变爻与之卦",
   /* 静态页面 */
-  "iching.desc": "用三枚硬币掷六次起卦，得出六十四卦之一，附变爻与之卦，依据传统信仰",
-  "iching.disclaimerRest": "请勿用于健康、财务、法律或重要感情方面的决定",
+  "iching.desc": "用三枚硬币掷六次起卦，得出六十四卦之一，并查看变爻和之卦。这是一种基于传统信仰的解读方式。",
+  "iching.disclaimerRest": "健康、财务、法律或重要感情方面的决定，建议不要只依赖这份解读。",
   "iching.modeLabel": "选择模式",
   "iching.qLabel": "你的问题（选填 · 不会被保存或发送）",
   "iching.qPh": "例如：最近适合开始新项目吗",
@@ -14,7 +14,7 @@
   "iching.gridHint": "点一下卦象查看含义",
   "iching.statsOn": "在本机统计次数、主题和出现的卦",
   "iching.lineNote": "变爻含义为按爻位的通用解释，并非逐爻全文翻译",
-  "iching.principle": "原则：选择“直说”（并确认已满 18 岁）后，会按命理规则直接说明不利的结果；否则使用较温和的措辞。不预言死亡、绝症或确定、指定日期的意外；不叫你停止治疗、投资或结束一段关系；不提供彩票号码；不推销付费化解；不保存你的问题",
+  "iching.principle": "原则：选择“直说”并确认已满18岁后，会依照传统解读如实说明不利之处；否则措辞会更温和。本解读不会预言死亡、绝症或某个确定日期发生的意外，也不会建议你停止治疗、投资或结束关系；不会提供彩票号码或推销付费改运服务。你的问题不会被保存。",
 
   /* 主题 */
   "iching.topic.overall": "综合",
@@ -84,7 +84,7 @@
   "iching.cardTitle": "第 {n} 卦 {zh} · {th}",
   "iching.cardSub": "正在变为第 {n} 卦 · {th}",
   "iching.cardAdvice": "建议：{a}",
-  "iching.cardFoot": "基于命理学原则，属个人信仰，请自行判断。 · 易经经文属于公有领域",
+  "iching.cardFoot": "基于传统易经解读原则，属于个人信仰，请自行判断。 · 易经经文属于公有领域",
 
   /* 参考资料 */
   "iching.src.0": "James Legge（1882），The I Ching — Sacred Books of the East 第16卷（公有领域，sacred-texts.com）",
