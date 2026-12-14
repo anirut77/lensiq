@@ -133,3 +133,15 @@ describes (the code on the same line, or the next code line). New notes for the 
 // made when the stall began. Only ever moves "made" EARLIER and never before the shown time, so the window never grows
 // for a page that is not blocked. Locked: tests/unit/ux-s25-1214.test.js (evals-locks/ux-s25-1214.sha256).
 ```
+
+## S25-A (2026-12-14, Fable review): `if (rec && rec.shown && now - made < 30) {`
+
+```js
+// The stall rule only replaces the tap time when event.timeStamp looks like a DELIVERY stamp (WebKit: within 30 ms of
+// the moment this listener runs). A stamp clearly older than now is the true time the tap was made (Chrome) and is
+// trusted, so a deliberate tap made after the window but delivered late by a stall still runs (stall 300 -> 520 ms, tap at
+// 480 ms; stall 300 -> 2300 ms, tap at 1800 ms; stall 390 -> 1000 ms, tap at 900 ms). Locked: tests/unit/ux-s25b-1214.test.js.
+// Known residual: a TRUE stamp that is also within 30 ms of delivery and falls within 50 ms after a stall the beat saw
+// (e.g. stall 300 -> 520 ms, tap really made at 540 ms, delivered at 545 ms) cannot be told from a WebKit delivery stamp
+// and is still treated as made when the stall began (dropped inside the window; the user taps again).
+```

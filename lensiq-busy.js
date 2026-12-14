@@ -79,7 +79,7 @@
       if (b.matches(NO_TIME_GUARD) && b.form) return;
       var now = clock(), made = typeof ev.timeStamp === "number" && ev.timeStamp > 0 && HR ? ev.timeStamp : now;
       var rec = last.get(b);
-      if (rec && rec.shown) {
+      if (rec && rec.shown && now - made < 30) {
         var m = now - beat > STALL_MS ? beat : made >= gapB && made - gapB < 50 ? gapA : made;
         if (m >= rec.t && m < made) made = m;
       }
