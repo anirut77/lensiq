@@ -5,6 +5,8 @@
  * - ซองข้อมูลใน localStorage: {"enc":"lq1","iv":"<base64 12 ไบต์>","ct":"<base64>"} ; ชื่อคีย์ localStorage ใช้เป็น AAD
  *   (ย้ายซองไปคีย์อื่นจะถอดไม่ได้)
  * - ข้อมูลเดิมที่เป็นข้อความธรรมดา (ก่อนมีระบบนี้) อ่านได้ และถูกเข้ารหัสใหม่อัตโนมัติเมื่อบันทึก (splitLoad)
+ *   S20: ทุกหน้าที่โหลดไฟล์นี้ย้ายข้อมูลเดิมของทุกระบบที่รู้จัก (LEGACY_PAIRS) ในครั้งเดียวทันที (migrateLegacyAll,
+ *   LQVault.legacyMigration / legacyMigrationReport) — ย้ายไม่ได้ (ไม่มี secure context / กุญแจหาย) = รายงาน ไม่ลบ ไม่เขียนแบบไม่เข้ารหัส
  * - ไม่มี crypto.subtle / IndexedDB / secure context (เช่นเปิดผ่าน http:// บนเครื่องอื่น, private mode บางแบบ):
  *   ค่าเริ่มต้น = "ปฏิเสธการเขียน" (โยน VaultInsecureError, state "insecure") — ไม่มีการเก็บค่าใบหน้าแบบไม่เข้ารหัส
  *   หน้าเว็บเรียก LQVault.enrollBlockReason() ก่อนเริ่มลงทะเบียนใบหน้า แล้วแสดงข้อความนั้นแทนปุ่มลงทะเบียน
@@ -261,6 +263,41 @@
     return [...names];
   }
 
+  /** S20 (Codex security/client.md): the known record stores whose OLD versions kept face descriptors in plaintext,
+   *  with the encrypted key each one migrates into (attendance.js, customers.js). */
+  const LEGACY_PAIRS = Object.freeze([Object.freeze({ meta: "att-people", vault: "lqv-att-faces" }), Object.freeze({ meta: "cx-members", vault: "lqv-cx-faces" })]);
+  /** does this store still hold a plaintext face copy (a descriptor in its records, or an old unencrypted vault wrapper)?
+   *  @param {any} ls @param {{meta: string, vault: string}} pair @param {string} field */
+  function legacyIn(ls, pair, field) {
+    let recs = null, vault = null;
+    try { recs = JSON.parse(ls.getItem(pair.meta)); } catch { recs = null; }
+    const inMeta = Array.isArray(recs) && recs.some(r => r && typeof r === "object" && Array.isArray(r[field]));
+    try { vault = ls.getItem(pair.vault); } catch { vault = null; }
+    let plainVault = false;
+    if (vault != null) { try { const o = JSON.parse(vault); plainVault = !!o && typeof o === "object" && !isEnvelope(o); } catch { plainVault = false; } }
+    return inMeta || plainVault;
+  }
+  /**
+   * S20: migrate EVERY known legacy plaintext face store now (not only when its own page is next opened). Same rules as
+   * splitLoad: encrypted copy written first, then the meta without descriptors; no plaintext is ever written; a store that
+   * cannot be migrated (no secure context / key lost) is left as it is and REPORTED (pages: LQVault.legacyMigrationReport).
+   * @returns {Promise<{migrated: string[], failed: {key: string, reason: string}[]}>}
+   */
+  async function migrateLegacyAll(ls = storage(), field = "descriptor") {
+    const out = { migrated: /** @type {string[]} */ ([]), failed: /** @type {{key: string, reason: string}[]} */ ([]) };
+    if (!ls) return out;
+    for (const pair of LEGACY_PAIRS) {
+      if (!legacyIn(ls, pair, field)) continue;
+      try {
+        await splitLoad(pair.meta, pair.vault, field, ls, { stamp: true });
+        if (!legacyIn(ls, pair, field)) out.migrated.push(pair.meta);
+        else out.failed.push({ key: pair.meta, reason: locked.has(pair.vault) ? "locked" : !(supported() || cfg.allowPlaintext) ? "insecure" : "write-failed" });
+      } catch (e) { out.failed.push({ key: pair.meta, reason: "error" }); }
+    }
+    if (out.failed.length) console.warn("LQVault: legacy face data not migrated", out.failed);
+    return out;
+  }
+
   const RETENTION_CHOICES = [30, 90, 180, 365, 730];
   const STATE_TH = {
     enc: "ข้อมูลใบหน้าเข้ารหัส (AES-GCM) ด้วยกุญแจที่อยู่ในเบราว์เซอร์นี้เท่านั้น",
@@ -270,8 +307,14 @@
   };
 
   const api = { supported, insecureReason, enrollBlockReason, configure, read, write, wipe, wipeAll, splitLoad, splitSave, queue, expired, expiringSoon, isEnvelope, BIOMETRIC_KEYS,
+    LEGACY_PAIRS, migrateLegacyAll,
     VaultLockedError, VaultInsecureError, RETENTION_CHOICES, STATE_TH, DAY,
     _setKeyStore(ks) { keyStore = ks; keyP.clear(); }, _reset() { keyP.clear(); locked.clear(); cfg.allowPlaintext = false; } };
   root.LQVault = api;
+  // S20: on a page, the one-pass legacy migration runs by itself (idempotent; same writes as the page's own splitLoad)
+  if (root.document) {
+    /** @type {any} */ (api).legacyMigration = migrateLegacyAll().then(r => { /** @type {any} */ (api).legacyMigrationReport = r; return r; },
+      () => { const r = { migrated: [], failed: [{ key: "*", reason: "error" }] }; /** @type {any} */ (api).legacyMigrationReport = r; return r; });
+  }
   if (typeof module !== "undefined" && module.exports) module.exports = api;
 })(typeof window !== "undefined" ? window : globalThis);

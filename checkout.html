@@ -26,10 +26,10 @@
 <body>
 <header class="nav" id="siteNav"></header>
 <script src="nav.js?v=47"></script>
-<script src="i18n/zh-checkout.js?v=2"></script>
+<script src="i18n/zh-checkout.js?v=3"></script>
 <script src="lensiq-i18n-rt.js?v=2"></script>
 <script src="i18n/zh-rt-common.js?v=7"></script>
-<script src="i18n/zh-rt-checkout.js?v=4"></script>
+<script src="i18n/zh-rt-checkout.js?v=5"></script>
 
 <main class="co">
   <h1 data-i18n="checkout.s2">สแกนสินค้าด้วยกล้อง</h1>
@@ -88,6 +88,7 @@
           <button class="btn ghost" id="runEval" type="button" data-i18n="checkout.s32">ทดสอบหน้างาน</button>
           <button class="btn ghost" id="exportModel" type="button" data-i18n="checkout.s33">ส่งออกโมเดล (JSON)</button>
           <button class="btn ghost" id="importModel" type="button" data-i18n="checkout.s34">นำเข้าโมเดล</button>
+          <button class="btn ghost danger" id="clearAllLocal" type="button" data-i18n="checkout.s90">ลบข้อมูลทั้งหมดในเครื่องนี้</button>
           <input type="file" id="modelFile" accept="application/json,.json" hidden>
         </div>
         <p class="hint" data-i18n="checkout.s35">ข้อมูลการสอนเก็บในเบราว์เซอร์นี้ (IndexedDB) ส่งออกไฟล์เพื่อสำรองหรือนำไปใช้กับเครื่องคิดเงินเครื่องอื่น</p>
@@ -203,7 +204,7 @@
 </dialog>
 
 <script src="vendor/face-api.js"></script>
-<script src="checkout.js?v=13"></script>
+<script src="checkout.js?v=14"></script>
 <script src="lensiq-config.js?v=32"></script>
 </body>
 </html>
