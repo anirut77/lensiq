@@ -87,5 +87,5 @@
   "checkout.s87": "Thank you",
   "checkout.s88": "Print receipt",
   "checkout.s89": "Done / next customer",
-  "checkout.s90": "Delete all data on this device"
+  "checkout.s90": "Delete all checkout data on this device"
 } });
