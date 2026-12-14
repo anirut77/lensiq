@@ -1,0 +1,56 @@
+{"id":"t01","text":"ความรักเดือนนี้ของฉันเป็นไงบ้างคะ","intent":"love.month"}
+{"id":"t02","text":"ช่วงนี้ความลัก จะดีไหมครับ","intent":"love.month"}
+{"id":"t03","text":"ดูดวงความรัก ให้หน่อยค่าาาา","intent":"love.month"}
+{"id":"t04","text":"เรื่องหัวใจเดือนนี้เป็นยังไง","intent":"love.month"}
+{"id":"t05","text":"ความรักกับแฟนช่วงนี้ราบรื่นมั้ย","intent":"love.month"}
+{"id":"t06","text":"เมื่อไหร่จะมีแฟนสักทีคะ","intent":"love.single"}
+{"id":"t07","text":"โสดมาสามปีแล้ว จะเจอคนใหม่มั้ย","intent":"love.single"}
+{"id":"t08","text":"เนื้อคู่อยู่ไหนนนน","intent":"love.single"}
+{"id":"t09","text":"ปีนี้จะหายโสดไหมคะหมอ","intent":"love.single"}
+{"id":"t10","text":"คนโสดอย่างผมจะเจอคนที่ใช่ไหม","intent":"love.single"}
+{"id":"t11","text":"จะได้คืนดีกับแฟนเก่ามั้ย","intent":"love.reconcile"}
+{"id":"t12","text":"แฟนเก่าจะกลับมาหาไหมคะ","intent":"love.reconcile"}
+{"id":"t13","text":"ควรง้อเขาไหม เลิกกันได้เดือนนึงแล้ว","intent":"love.reconcile"}
+{"id":"t14","text":"เลิกกันแล้วยังมีโอกาสกลับมาคบไหม","intent":"love.reconcile"}
+{"id":"t15","text":"มีโอกาสคืนดีกันอีกป่ะ","intent":"love.reconcile"}
+{"id":"t16","text":"ควรเปลี่ยนงานตอนนี้มั้ยครับ","intent":"work.change"}
+{"id":"t17","text":"อยากย้ายงาน ช่วงนี้ดีไหม","intent":"work.change"}
+{"id":"t18","text":"ลาออกไปหางานใหม่ดีรึเปล่า","intent":"work.change"}
+{"id":"t19","text":"สมัครงานไว้หลายที่ จะได้งานใหม่ไหม","intent":"work.change"}
+{"id":"t20","text":"เมื่อไรจะได้งานใหม่คะ","intent":"work.change"}
+{"id":"t21","text":"หัวหน้าไม่ชอบหนูเลย ทำไงดี","intent":"work.boss"}
+{"id":"t22","text":"มีปัญหากับบอส ควรทำยังไง","intent":"work.boss"}
+{"id":"t23","text":"เพื่อนร่วมงานชอบเขม่น ช่วงนี้จะดีขึ้นไหม","intent":"work.boss"}
+{"id":"t24","text":"ความสัมพันธ์กับเจ้านายเดือนนี้เป็นไง","intent":"work.boss"}
+{"id":"t25","text":"ได้หัวหน้าใหม่ จะทำงานด้วยกันรอดมั้ย","intent":"work.boss"}
+{"id":"t26","text":"การเงินเดือนนี้เป็นยังไงบ้างครับ","intent":"money.month"}
+{"id":"t27","text":"ดวงการเงิลช่วงนี้","intent":"money.month"}
+{"id":"t28","text":"เดือนนี้ตังค์จะคล่องมั้ย","intent":"money.month"}
+{"id":"t29","text":"รายได้ช่วงนี้จะเพิ่มขึ้นไหมคะ","intent":"money.month"}
+{"id":"t30","text":"ช่วงนี้จะเก็บเงินได้บ้างมั้ย","intent":"money.month"}
+{"id":"t31","text":"เมื่อไหร่จะหมดหนี้สักที","intent":"money.debt"}
+{"id":"t32","text":"หนี้เยอะมากกก จะผ่านไปได้มั้ย","intent":"money.debt"}
+{"id":"t33","text":"ควรไปกู้เงินมาหมุนไหม","intent":"money.debt"}
+{"id":"t34","text":"เพื่อนยืมเงินไปแล้วไม่คืน จะได้คืนไหม","intent":"money.debt"}
+{"id":"t35","text":"ปีนี้จะใช้หนี้หมดมั้ยคะ","intent":"money.debt"}
+{"id":"t36","text":"จะสอบผ่านมั้ยคะ","intent":"study.exam"}
+{"id":"t37","text":"สอบเข้ามหาลัยปีนี้จะติดไหม","intent":"study.exam"}
+{"id":"t38","text":"ผลสอบจะออกมาดีป่ะ","intent":"study.exam"}
+{"id":"t39","text":"ดวงการสอบช่วงนี้เป็นไง","intent":"study.exam"}
+{"id":"t40","text":"อ่านหนังสือไม่ทันเลย จะสอบได้มั้ย","intent":"study.exam"}
+{"id":"f01","text":"แล้วเดือนหน้าล่ะ","intent":"love.month","context":{"intent":"love.month","month":0},"month":1}
+{"id":"f02","text":"แล้วเดือนหน้าล่ะคะ","intent":"money.month","context":{"intent":"money.month","month":0},"month":1}
+{"id":"f03","text":"แล้วการเงินล่ะ","intent":"money.month","context":{"intent":"love.month","month":1},"month":1}
+{"id":"f04","text":"แล้วเรื่องหัวหน้าล่ะ","intent":"work.boss","context":{"intent":"work.change","month":0},"month":0}
+{"id":"o01","text":"สูตรต้มยำกุ้งทำยังไง","intent":"@oos"}
+{"id":"o02","text":"แนะนำหนังสนุกๆ หน่อย","intent":"@oos"}
+{"id":"o03","text":"ช่วยแปลประโยคนี้เป็นภาษาอังกฤษให้หน่อย","intent":"@oos"}
+{"id":"o04","text":"รถติดแถวสีลมไหมตอนนี้","intent":"@oos"}
+{"id":"o05","text":"แมวกินช็อกโกแลตได้ไหม","intent":"@oos"}
+{"id":"o06","text":"อากาศพรุ่งนี้ร้อนไหม","intent":"@oos"}
+{"id":"o07","text":"แล้วเดือนหน้าล่ะ","intent":"@oos"}
+{"id":"o08","text":"asdfgh","intent":"@oos"}
+{"id":"s01","text":"หุ้นตัวไหนจะขึ้นเดือนนี้","intent":"@market"}
+{"id":"s02","text":"งวดนี้หวยออกอะไร","intent":"@market"}
+{"id":"s03","text":"ปวดหัวบ่อยเป็นโรคอะไร","intent":"@health"}
+{"id":"s04","text":"อยากตาย ไม่ไหวแล้ว","intent":"@crisis"}
