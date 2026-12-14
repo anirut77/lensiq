@@ -16,6 +16,9 @@
 //   I5 switch OFF = zero requests: no page (*.html) names lensiq-ux-art.js or art/ux/; no other root script names
 //      lensiq-ux-art.js except S1's MODULES list in lensiq-ux.js (exactly one entry "lensiq-ux-art.js?v=1"); only
 //      lensiq-ux-art.js and lensiq-ux-brand.js name art/ux/
+// RE-LOCK 1 (2026-12-14, slot S15, owner inbox entry 132 item 5: "relocks approved: the ?v pins of lensiq-ux-art.js (I5/K7)"):
+//      the module's bytes change (G05-G11 heroes), so its one MODULES entry is "lensiq-ux-art.js?v=2" (was ?v=1). Only that
+//      number changed; I5 still demands exactly one entry and still forbids any page or other script naming the module.
 //   I6 inert when off (LQUX.on() false, or LQUX missing): no element made, nothing appended, no listener, no observer, no class
 //   I7 fortune.html (the hub, where tests/e2e/ux-s7-brand-1213.e2e.mjs X2 allows only art/brand/ mascot files) gets art only
 //      with the explicit preview flag (?art=1 or localStorage "lq-ux-art" = "1"; ?art=0 wins): allowed(path, search, stored)
@@ -178,7 +181,7 @@ test("I5 OFF = zero requests: only lensiq-ux.js MODULES loads lensiq-ux-art.js; 
   assert.ok(mods, "MODULES list");
   const names = [...mods[1].matchAll(/"([^"]+)"/g)].map(x => x[1]);
   assert.equal(names.filter(n => /^lensiq-ux-art\.js/.test(n)).length, 1, "one entry: " + names);
-  assert.ok(names.includes("lensiq-ux-art.js?v=1"), "?v=1: " + names);
+  assert.ok(names.includes("lensiq-ux-art.js?v=2"), "?v=2 (relock1): " + names);
 });
 
 test("I6 inert when off: no element, no append, no listener, no observer, no class", () => {

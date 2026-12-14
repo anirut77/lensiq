@@ -14,3 +14,15 @@
 8d24916c4a215a879c4c5c340e1f7441b95568b7e6bf956fe2efd94d75ac578a  relock3/REASON.txt
 36f688f8a45c802845a52c1f1a06f87c5489d3fc46a720c7571b2d91636a9ae5  tests/unit/ux-s10c-deck-1213.test.js  # repo file (same commit as lock 2026-12-14T01:59:25Z; field: ~/LENSIQ-field/evals/ux-s10c-deck-1213/relock3/ux-s10c-deck-1213.test.js)
 # field only relock3/REASON.txt (lock 2026-12-14T01:59:25Z: no repo file uses it)
+# locked 2026-12-14T02:05:02Z (tools/eval-guard.mjs lock, 2 files)
+52ff6d79b57b4fc3b23feace2390e96c164e86e64c3d5c370c229f7190838eed  relock4/ux-s10c-deck-1213.test.js
+02cf32c3c94c0a4e7d38eba617adf89466d0cfc154036a13319b0d298d283e2a  relock4/REASON.txt
+52ff6d79b57b4fc3b23feace2390e96c164e86e64c3d5c370c229f7190838eed  tests/unit/ux-s10c-deck-1213.test.js  # repo file (same commit as lock 2026-12-14T02:05:02Z; field: ~/LENSIQ-field/evals/ux-s10c-deck-1213/relock4/ux-s10c-deck-1213.test.js)
+# field only relock4/REASON.txt (lock 2026-12-14T02:05:02Z: no repo file uses it)
+# RE-LOCK 4 2026-12-14 (slot S15, OWNER-APPROVED inbox 132 items 4 + 5): K7 wants lensiq-ux-art.js?v=2; K9 pins tools/build-site.mjs to its new sha256. Superseded by relock5 on top of S14 relock3 (rebuilt branch ux-s15b-1214). REASON.txt in ~/LENSIQ-field/evals/ux-s10c-deck-1213/relock4/.
+# locked 2026-12-14T03:20:52Z (tools/eval-guard.mjs lock, 2 files)
+3dada555adaa20d9fdd41765cd8a5bac67b67854f1c749522d86212c4417f082  relock5/ux-s10c-deck-1213.test.js
+2f263a4fea5e088bab2df71d9e1c8fb21b2ff49eccede0b8cd486ad058355ba1  relock5/REASON.txt
+3dada555adaa20d9fdd41765cd8a5bac67b67854f1c749522d86212c4417f082  tests/unit/ux-s10c-deck-1213.test.js  # repo file (same commit as lock 2026-12-14T03:20:52Z; field: ~/LENSIQ-field/evals/ux-s10c-deck-1213/relock5/ux-s10c-deck-1213.test.js)
+# field only relock5/REASON.txt (lock 2026-12-14T03:20:52Z: no repo file uses it)
+# RE-LOCK 5 2026-12-14 (slot S15, OWNER-APPROVED inbox 132 items 4 / 5 / 7; on top of S14 relock3): K7 wants lensiq-ux-art.js?v=2; K9 = relock3 brand.js / today.js pins + new tools/build-site.mjs sha256. REASON.txt in ~/LENSIQ-field/evals/ux-s10c-deck-1213/relock5/.

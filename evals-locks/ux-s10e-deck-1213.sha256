@@ -11,3 +11,9 @@ f6854e60c785c8912abebbdc12f59dcd33df56385b244bd75e2e84b2d8a91bc1  tests/unit/ux-
 # locked 2026-12-14T02:00:04Z (tools/eval-guard.mjs lock, 1 file)
 3c014e21bfd14b9e6fbb1914758951ba323725a04dc10c3af1a51ad7238198d4  relock1/OWNER-APPROVAL-133.txt
 # field only relock1/OWNER-APPROVAL-133.txt (lock 2026-12-14T02:00:04Z: no repo file uses it)
+# locked 2026-12-14T02:05:02Z (tools/eval-guard.mjs lock, 2 files)
+8b6d59c35c7a92e035817b16cbb6239603e41ebd2206cfcb7bf56f163afaa84c  relock2/ux-s10e-deck-1213.test.js
+4aa96356adeaee857c98f2770afb530b5df803f72852bd2d30ecd0ff5f30d7aa  relock2/REASON.txt
+8b6d59c35c7a92e035817b16cbb6239603e41ebd2206cfcb7bf56f163afaa84c  tests/unit/ux-s10e-deck-1213.test.js  # repo file (same commit as lock 2026-12-14T02:05:02Z; field: ~/LENSIQ-field/evals/ux-s10e-deck-1213/relock2/ux-s10e-deck-1213.test.js)
+# field only relock2/REASON.txt (lock 2026-12-14T02:05:02Z: no repo file uses it)
+# RE-LOCK 2 2026-12-14 (slot S15, OWNER-APPROVED inbox 132 items 4 + 5): E5 re-pins tools/build-site.mjs and lensiq-ux.js (only MODULES art ?v=2) and wants ?v=2; other pins unchanged. REASON.txt in ~/LENSIQ-field/evals/ux-s10e-deck-1213/relock2/.

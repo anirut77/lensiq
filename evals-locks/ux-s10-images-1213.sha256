@@ -3,3 +3,9 @@ f8f654444407a8c2a75657f8fefd8ae95ba4305cb10de76d700ea72aab3a3f6a  ux-s10-images-
 3a11296fdb6853ebba6dc24141a463eefba79c1cd74edaeaf52d088ee359b435  NOTE.txt
 f8f654444407a8c2a75657f8fefd8ae95ba4305cb10de76d700ea72aab3a3f6a  tests/unit/ux-s10-images-1213.test.js  # repo file (same commit as lock 2026-12-13T07:11:04Z; field: ~/LENSIQ-field/evals/ux-s10-images-1213/ux-s10-images-1213.test.js)
 # field only NOTE.txt (lock 2026-12-13T07:11:04Z: no repo file uses it)
+# locked 2026-12-14T02:05:01Z (tools/eval-guard.mjs lock, 2 files)
+317d3e78a97291029dcac6168726d145902bdfbda0bfd5d5ef766367497a7256  relock1/ux-s10-images-1213.test.js
+c7d747b4402ea660af4d2ac965634e465583ab5305fb05c8a4fd12bca8d23978  relock1/REASON.txt
+317d3e78a97291029dcac6168726d145902bdfbda0bfd5d5ef766367497a7256  tests/unit/ux-s10-images-1213.test.js  # repo file (same commit as lock 2026-12-14T02:05:01Z; field: ~/LENSIQ-field/evals/ux-s10-images-1213/relock1/ux-s10-images-1213.test.js)
+# field only relock1/REASON.txt (lock 2026-12-14T02:05:01Z: no repo file uses it)
+# RE-LOCK 1 2026-12-14 (slot S15, OWNER-APPROVED inbox 132 item 5: ?v pins I5/K7): I5 wants "lensiq-ux-art.js?v=2" (was ?v=1); nothing else. REASON.txt in ~/LENSIQ-field/evals/ux-s10-images-1213/relock1/.

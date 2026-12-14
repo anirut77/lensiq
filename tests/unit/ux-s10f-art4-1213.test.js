@@ -27,6 +27,10 @@
 //      art/ux/; inert when off on a system page (no element, no listener, no observer)
 //   F7 modest growth and on-state budgets: set-4 bytes <= 3 200 000; worst AVIF a page can ask for when on: system page <= 40 000,
 //      faceread <= 120 000, horoscope <= 80 000, siamsi <= 100 000
+// RE-LOCK relock2 (2026-12-14, slot S15, owner inbox entry 132 items 4 + 5): F6's one digest is re-taken with exactly two files
+//      changed — tools/build-site.mjs (fakjai/ + art/ on the public test site only, approved) and lensiq-ux.js (only MODULES
+//      "lensiq-ux-art.js?v=2", the ?v pin the owner approved relocking); every page and the other scripts in the digest keep
+//      their bytes. F6 wants the ?v=2 entry. Nothing else changed.
 "use strict";
 const test = require("node:test");
 const assert = require("node:assert/strict");
@@ -212,10 +216,10 @@ test("F6 switch OFF: zero byte change; inert when off on a system page", () => {
     "cat-health.html", "cat-hr.html", "cat-marketing.html", "cat-security.html", "cat-studio.html"].concat(PAGES.map(p => p + ".html"));
   const d = crypto.createHash("sha256");
   for (const f of FILES) d.update(f + "\0" + sha(f) + "\n");
-  assert.equal(d.digest("hex"), "2de2d9b9f1def09d4c8c2efde9a0ec8508c1195b41bd0a4ec23ac285f2f51148", "pages + scripts as on main");
+  assert.equal(d.digest("hex"), "851f3f8d64ebeeee77e45440ff55dcc31ebe100ff180b9a3ca90bbe5a7012ce2", "pages + scripts as on main (S15 relock2: build-site, lensiq-ux.js)");
   const mods = /var MODULES = \[([^\]]*)\]/.exec(read("lensiq-ux.js"));
   assert.deepEqual([...mods[1].matchAll(/"([^"]+)"/g)].map(x => x[1]), ["lensiq-ux-brand.js?v=1", "lensiq-ux-result.js?v=1",
-    "lensiq-ux-ritual.js?v=1", "lensiq-ux-today.js?v=1", "lensiq-ux-biz.js?v=1", "lensiq-ux-art.js?v=1", "lensiq-ux-deck.js?v=1"]);
+    "lensiq-ux-ritual.js?v=1", "lensiq-ux-today.js?v=1", "lensiq-ux-biz.js?v=1", "lensiq-ux-art.js?v=2", "lensiq-ux-deck.js?v=1"]);
   for (const f of fs.readdirSync(ROOT).filter(n => /\.html$/.test(n))) assert.doesNotMatch(read(f), /art\/ux\/|lensiq-ux-art/, f);
   for (const on of [false, undefined]) {
     const rec = { make: 0, add: 0, listen: 0, cls: 0 };

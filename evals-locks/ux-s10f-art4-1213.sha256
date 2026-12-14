@@ -8,3 +8,9 @@
 83931f5b0da08fba364a019832630a2eafd41d18f6ae43646e8d5bee5207b05b  relock1/REASON.txt
 1cbeb36e1cfa288b32d193ebf689b663a00ff93dc5bc9d2f5df25be3bba54451  tests/unit/ux-s10f-art4-1213.test.js  # repo file (same commit as lock 2026-12-13T16:28:49Z; field: ~/LENSIQ-field/evals/ux-s10f-art4-1213/relock1/ux-s10f-art4-1213.test.js)
 # field only relock1/REASON.txt (lock 2026-12-13T16:28:49Z: no repo file uses it)
+# locked 2026-12-14T02:05:03Z (tools/eval-guard.mjs lock, 2 files)
+95154ddec9de55219b06a67c00ea38cb509b1fd7adde685524e713f3067be389  relock2/ux-s10f-art4-1213.test.js
+eb76465b34d4ed853ec7e08b8d6d97bd61f67ea7ecf13ef2cafd95b04e6490da  relock2/REASON.txt
+95154ddec9de55219b06a67c00ea38cb509b1fd7adde685524e713f3067be389  tests/unit/ux-s10f-art4-1213.test.js  # repo file (same commit as lock 2026-12-14T02:05:03Z; field: ~/LENSIQ-field/evals/ux-s10f-art4-1213/relock2/ux-s10f-art4-1213.test.js)
+# field only relock2/REASON.txt (lock 2026-12-14T02:05:03Z: no repo file uses it)
+# RE-LOCK 2 2026-12-14 (slot S15, OWNER-APPROVED inbox 132 items 4 + 5): F6 digest re-taken with exactly tools/build-site.mjs and lensiq-ux.js changed; wants art ?v=2. REASON.txt in ~/LENSIQ-field/evals/ux-s10f-art4-1213/relock2/.

@@ -1,0 +1,275 @@
+// tests/unit/ux-s15-site-1214.test.js — UX round slot S15 (owner inbox entry 132, 2026-12-14 08:45, items 4, 5 and 7):
+//   item 4  ฝากใจ (fakjai/) and the new art (art/ux/, art/brand/) are published to the public TEST site only; the customer
+//           bundle (tools/build-site.mjs --customer, the production input) stays exactly as before
+//   item 5  ?v of lensiq-ux-art.js is bumped (its bytes change) — relock of the S10 I5 / S10c K7 pins approved by the owner
+//   item 7  the B2B category heroes G05-G11 at the top of the seven cat-*.html pages, behind the SAME OFF UX switch
+// Written and locked BEFORE the code (~/LENSIQ-field/evals/ux-s15-site-1214/). Unit tests only (no new e2e file: Chrome shards
+// are near their 50-min ceiling). Fails on origin/main cf462fc3: H1 H4 H5 H6 H8; H2 H3 H7 H9 are guards that already hold.
+//   H1 build-site ALLOW: compared with main's allowlist (frozen copy below) the public site gains EXACTLY the tracked
+//      fakjai/*.html|js|css files and the art/ux/ + art/brand/ images (avif / webp / png / jpg; art/ux/manifest.json stays out);
+//      every one of them is dev-only (isDevOnly), nothing else is added or dropped
+//   H2 the customer file list is byte-for-byte the list main's rules give (main ALLOW minus dev-updates/): no fakjai/, art/ux/,
+//      art/brand/ file can reach a customer
+//   H3 a real customer build (--customer --out tmp): exactly that list; every file a byte copy of the repo file except
+//      lensiq-config.js (customer lock) and nav.js (dev hook stripped), which equal the exported transforms of the repo file;
+//      nav.js repo bytes keep the K3P pin (untouched)
+//   H4 lensiq-ux.js MODULES = main's list with lensiq-ux-art.js?v=2 (one entry, the only change); lensiq-config.js still
+//      loads lensiq-ux.js?v=1 and no page names lensiq-ux-art.js or art/ux/ (switch OFF = zero requests, as before)
+//   H5 G05-G11 wired: WIRED rows [lensiq-cat-gNN, [540, 1080], "jpg"]; LQArt.CAT maps the data-cat of each cat-*.html page to
+//      its code; heroPic(): srcsets of manifest files only (540w + 1080w), JPEG fallback at 540, box HERO 540 x 304 = the
+//      encoded aspect within 1 % (whole image: object-fit contain, no crop); unknown category -> null; the largest AVIF the
+//      hero can ask for (1080) <= 40 000 bytes, the 540 AVIF <= 20 000 (on-state cost of a cat page: one hero)
+//   H6 DOM, switch ON (fake document): on a system cat page (cat-education.html) and on cat-fortune.html (a fortune page,
+//      lq-ft) exactly one <picture class="lqa-pic lqa-hero"> becomes the FIRST child of main.cat > section.pd-hero;
+//      aria-hidden, img alt "", loading lazy, decoding async, width 540 / height 304; a second scan adds nothing; the style
+//      hides .lqa-pic in crisis / calm / print and boxes .lqa-hero (contain, aspect-ratio 540/304, no cover); an image error
+//      removes it and marks the box (never asked for again)
+//   H7 DOM, switch OFF (LQUX.on() false or missing) on the same pages: no element, no append, no listener, no observer
+//   H8 tools/ux-pages-codes.mjs lists G05-G11 on their cat-*.html rows; no wired G code is left unplaced
+//   H9 the cat-*.html pages, fakjai/fakjai.html and nav.js keep their bytes (no new page hook; the hero comes from the module)
+"use strict";
+const test = require("node:test");
+const assert = require("node:assert/strict");
+const fs = require("node:fs");
+const os = require("node:os");
+const path = require("node:path");
+const vm = require("node:vm");
+const crypto = require("node:crypto");
+const { spawnSync, execFileSync } = require("node:child_process");
+const { pathToFileURL } = require("node:url");
+
+const ROOT = path.join(__dirname, "..", "..");
+const read = f => fs.readFileSync(path.join(ROOT, f), "utf8");
+const shaB = b => crypto.createHash("sha256").update(b).digest("hex");
+const sha = f => shaB(fs.readFileSync(path.join(ROOT, f)));
+const MAN = () => JSON.parse(read("art/ux/manifest.json"));
+const B = () => import(pathToFileURL(path.join(ROOT, "tools", "build-site.mjs")).href);
+const tracked = () => execFileSync("git", ["ls-files", "-z", "--cached"], { cwd: ROOT, encoding: "utf8", maxBuffer: 64 << 20 }).split("\0").filter(Boolean)
+  .filter(f => { try { return fs.statSync(path.join(ROOT, f)).isFile(); } catch { return false; } });
+
+/** tools/build-site.mjs ALLOW at origin/main cf462fc3 (frozen copy: CI has no main ref) */
+const MAIN_ALLOW = [/^[^/]+\.html$/, /^[^/]+\.(js|css)$/, /^i18n\/[^/]+\.js$/, /^vendor\//, /^art\/fortune\/[^/]+\.svg$/, /^\.nojekyll$/,
+  /^(404\.html|sitemap\.xml|robots\.txt)$/, /^share\/og-[a-z]+\.png$/, /^LICENSE$/, /^LICENSES\/[^/]+$/, /^dev-updates\/[\w-]+\.(html|js|css|json)$/];
+const MAIN_DEV = f => /^dev-updates\//.test(f);
+const NEW_DIRS = /^(fakjai\/[\w-]+\.(html|js|css)|art\/(ux|brand)\/[\w-]+\.(avif|webp|png|jpg))$/;
+const CATS = { "cat-education.html": ["education", "G05"], "cat-fortune.html": ["fortune", "G06"], "cat-health.html": ["health", "G07"],
+  "cat-hr.html": ["hr", "G08"], "cat-marketing.html": ["marketing", "G09"], "cat-security.html": ["security", "G10"], "cat-studio.html": ["studio", "G11"] };
+const MAIN_MODULES = ["lensiq-ux-brand.js?v=1", "lensiq-ux-result.js?v=1", "lensiq-ux-ritual.js?v=1", "lensiq-ux-today.js?v=1",
+  "lensiq-ux-biz.js?v=1", "lensiq-ux-art.js?v=1", "lensiq-ux-deck.js?v=1"];
+
+test("H1 the public test site gains exactly fakjai/ and the art/ux + art/brand images, all dev-only", async () => {
+  const b = await B(), files = tracked();
+  const now = files.filter(f => b.ALLOW.some(re => re.test(f))), was = new Set(files.filter(f => MAIN_ALLOW.some(re => re.test(f))));
+  const added = now.filter(f => !was.has(f)), dropped = [...was].filter(f => !now.includes(f));
+  assert.deepEqual(dropped, [], "dropped from the site");
+  assert.ok(added.length > 0, "nothing added");
+  for (const f of added) assert.match(f, NEW_DIRS, "added outside the approved folders: " + f);
+  const want = files.filter(f => NEW_DIRS.test(f));
+  assert.deepEqual(added.sort(), want.sort(), "every fakjai / art file of those kinds is published");
+  assert.ok(want.some(f => f === "fakjai/fakjai.html") && want.some(f => /^art\/brand\/mor-hoo-192\.png$/.test(f)) && want.some(f => /^art\/ux\/lensiq-cat-g05-540\.avif$/.test(f)));
+  assert.ok(!now.includes("art/ux/manifest.json"), "the encoder manifest is not published");
+  for (const f of added) assert.equal(b.isDevOnly(f), true, "not dev-only: " + f);
+  for (const f of [...was]) assert.equal(b.isDevOnly(f), MAIN_DEV(f), "dev-only status changed: " + f);
+  for (const f of added) assert.equal(b.forbiddenReason(f), null, f);
+});
+
+test("H2 the customer file list is exactly what main's rules give", async () => {
+  const b = await B(), files = tracked();
+  const cust = b.customerFiles(files.filter(f => b.ALLOW.some(re => re.test(f)))).sort();
+  const mainCust = files.filter(f => MAIN_ALLOW.some(re => re.test(f)) && !MAIN_DEV(f)).sort();
+  assert.deepEqual(cust, mainCust);
+  assert.deepEqual(cust.filter(f => /^(fakjai|art\/ux|art\/brand|dev-updates)\//.test(f)), []);
+});
+
+test("H3 a real customer build: same files, byte copies (config lock / dev-hook strip only); nav.js pinned", async () => {
+  const b = await B();
+  assert.equal(sha("nav.js"), "a845a62e0b65b9957e5bdcfba15b8303a39072ab9e372c1dc0254c347e6fd3f0", "nav.js untouched (K3P pin)");
+  const d = fs.mkdtempSync(path.join(os.tmpdir(), "lq-s15-cust-"));
+  try {
+    const out = path.join(d, "site");
+    const r = spawnSync(process.execPath, [path.join(ROOT, "tools", "build-site.mjs"), "--customer", "--out", out], { cwd: ROOT, encoding: "utf8" });
+    assert.equal(r.status, 0, r.stdout + r.stderr);
+    const files = tracked(), want = files.filter(f => MAIN_ALLOW.some(re => re.test(f)) && !MAIN_DEV(f)).sort();
+    assert.deepEqual(b.listTree(out), want, "exactly main's customer files");
+    for (const f of want) {
+      const got = fs.readFileSync(path.join(out, f));
+      if (f === "lensiq-config.js") assert.equal(shaB(got), shaB(b.lockCustomerConfig(read(f))), f);
+      else if (f === "nav.js") assert.equal(shaB(got), shaB(b.stripDevHook(read(f))), f);
+      else assert.equal(shaB(got), sha(f), f + " is a byte copy");
+    }
+  } finally { fs.rmSync(d, { recursive: true, force: true }); }
+});
+
+test("H4 ?v of lensiq-ux-art.js bumped to 2 (the only MODULES change); switch OFF still names nothing", () => {
+  const mods = /var MODULES = \[([^\]]*)\]/.exec(read("lensiq-ux.js"));
+  assert.ok(mods, "MODULES list");
+  const names = [...mods[1].matchAll(/"([^"]+)"/g)].map(x => x[1]);
+  assert.deepEqual(names, MAIN_MODULES.map(n => (n === "lensiq-ux-art.js?v=1" ? "lensiq-ux-art.js?v=2" : n)));
+  assert.match(read("lensiq-config.js"), /"lensiq-ux\.js\?v=1"/);
+  for (const f of fs.readdirSync(ROOT).filter(n => /\.html$/.test(n))) {
+    const t = read(f);
+    assert.doesNotMatch(t, /art\/ux\/|lensiq-ux-art|lensiq-cat-g\d/, f);
+  }
+});
+
+/** run lensiq-ux-art.js in a fresh realm with a small fake DOM of a cat page */
+function run({ on, page, ft = false, imgError = false } = {}) {
+  const rec = { make: 0, add: 0, listen: 0, observers: 0, styles: [], watch: [] };
+  const el = (tag, attrs = {}) => {
+    const e = { tagName: tag.toUpperCase(), attrs: { ...attrs }, children: [], parentNode: null, listeners: {}, className: attrs.class || "",
+      classList: {
+        add(c) { if (!e.className.split(" ").includes(c)) e.className = (e.className + " " + c).trim(); },
+        remove(c) { e.className = e.className.split(" ").filter(x => x !== c).join(" "); },
+        contains(c) { return e.className.split(" ").includes(c); } },
+      setAttribute(k, v) { if (k === "class") e.className = String(v); else e.attrs[k] = String(v); },
+      getAttribute(k) { return k === "class" ? e.className : (k in e.attrs ? e.attrs[k] : null); },
+      hasAttribute(k) { return k in e.attrs; },
+      addEventListener(t, fn) { rec.listen++; (e.listeners[t] = e.listeners[t] || []).push(fn); },
+      appendChild(c) { rec.add++; c.parentNode = e; e.children.push(c); return c; },
+      insertBefore(c, ref) { rec.add++; c.parentNode = e; const i = ref ? e.children.indexOf(ref) : -1; if (i < 0) e.children.push(c); else e.children.splice(i, 0, c); return c; },
+      removeChild(c) { e.children = e.children.filter(x => x !== c); c.parentNode = null; return c; },
+      get firstChild() { return e.children[0] || null; },
+      querySelector(s) { return query(e, s)[0] || null; }, querySelectorAll(s) { return query(e, s); },
+      style: { getPropertyValue: () => "" } };
+    return e;
+  };
+  const cls = (e, c) => String(e.className || "").split(" ").includes(c);
+  /** the selectors the module uses on a cat page; anything else matches nothing */
+  function query(scope, s) {
+    const kids = scope.children || [];
+    if (s === ":scope > section.pd-hero") return kids.filter(k => k.tagName === "SECTION" && cls(k, "pd-hero"));
+    if (s === ":scope > .lqa-hero") return kids.filter(k => cls(k, "lqa-hero"));
+    if (s === ":scope > .lqa-p4") return kids.filter(k => cls(k, "lqa-p4"));
+    if (scope === docEl || scope === body) {
+      if (s === "main.cat[data-cat]") return main ? [main] : [];
+      if (s === "main.cat[data-cat] > section.pd-hero") return main ? kids0(main).filter(k => k.tagName === "SECTION" && cls(k, "pd-hero")) : [];
+      if (s === "h1") return [h1];
+    }
+    return [];
+  }
+  const kids0 = e => e.children;
+  const html = el("html", { class: ft ? "lq-ft lq-ft-menu" : "" });
+  const docEl = html, head = el("head"), body = el("body");
+  const [cat] = CATS[page];
+  const main = el("main", { class: "pd cat", "data-cat": cat });
+  const hero = el("section", { class: "pd-hero" }), eyebrow = el("span", { class: "eyebrow" }), h1 = el("h1");
+  hero.children.push(eyebrow, h1); eyebrow.parentNode = hero; h1.parentNode = hero;
+  main.children.push(hero); body.children.push(main);
+  rec.add = 0; rec.listen = 0;
+  const doc = { readyState: "complete", documentElement: html, head, body,
+    createElement(t) { rec.make++; return el(t); }, createTextNode(t) { return { text: String(t) }; },
+    addEventListener() { rec.listen++; }, querySelector: s => query(docEl, s)[0] || null, querySelectorAll: s => query(docEl, s),
+    getElementById: id => head.children.find(c => c.attrs.id === id || c.id === id) || null };
+  const origAppend = head.appendChild;
+  head.appendChild = c => { if (c.children) rec.styles.push(c.children.map(x => x.text).join("")); return origAppend(c); };
+  const win = { addEventListener() { rec.listen++; } };
+  if (on !== undefined) win.LQUX = { on: () => on };
+  const ctx = { window: win, document: doc, console, setTimeout: fn => { fn(); return 0; }, clearTimeout() {}, Promise,
+    location: { pathname: "/" + page, search: "", hostname: "localhost" },
+    localStorage: { getItem: () => null, setItem() { throw new Error("no storage write"); }, removeItem() {} } };
+  ctx.MutationObserver = function (fn) { rec.observers++; rec.watch.push(fn); this.observe = () => {}; this.disconnect = () => {}; };
+  Object.assign(win, { document: doc, location: ctx.location, localStorage: ctx.localStorage, MutationObserver: ctx.MutationObserver });
+  vm.createContext(ctx);
+  vm.runInContext(read("lensiq-ux-art.js"), ctx);
+  return { win, rec, hero, h1, eyebrow, A: win.LQArt };
+}
+
+test("H5 G05-G11 wired; CAT maps every cat page; heroPic = manifest files, whole 16:9 image", () => {
+  const { A } = run({ on: false, page: "cat-education.html" }), m = MAN();
+  assert.equal(typeof A.heroPic, "function", "LQArt.heroPic");
+  for (const [page, [cat, code]] of Object.entries(CATS)) {
+    assert.match(read(page), new RegExp('<main\\b[^>]*\\bclass="[^"]*\\bcat\\b[^"]*"[^>]*\\bdata-cat="' + cat + '"'), page + " data-cat");
+    assert.equal(A.CAT[cat], code, "CAT." + cat);
+    assert.deepEqual(JSON.parse(JSON.stringify(A.WIRED[code] || null)), ["lensiq-cat-" + code.toLowerCase(), [540, 1080], "jpg"], code + " wired");
+    const p = A.heroPic(cat), e = m.codes[code], files = new Set(e.files.map(f => f.path));
+    assert.ok(p && p.code === code, cat);
+    for (const f of ["avif", "webp"]) {
+      const parts = p[f].split(",").map(x => x.trim().split(" "));
+      assert.deepEqual(parts.map(x => x[1]), ["540w", "1080w"], code + " " + f);
+      for (const [u] of parts) assert.ok(files.has(u), "manifest file " + u);
+    }
+    assert.equal(p.src, "art/ux/lensiq-cat-" + code.toLowerCase() + "-540.jpg");
+    assert.ok(files.has(p.src));
+    const px = e.files.find(f => f.size === 540).px;
+    assert.deepEqual([p.w, p.h], Array.from(A.HERO));
+    assert.ok(Math.abs(px[0] / px[1] - p.w / p.h) / (px[0] / px[1]) <= 0.01, code + " box aspect vs encoded " + px);
+    const av = s => e.files.find(f => f.size === s && f.fmt === "avif").bytes;
+    assert.ok(av(1080) <= 40000 && av(540) <= 20000, code + " hero AVIF bytes " + av(540) + " / " + av(1080));
+  }
+  assert.equal(Object.keys(A.CAT).length, 7);
+  assert.equal(A.heroPic("nope"), null);
+  assert.equal(A.heroPic(""), null);
+});
+
+test("H6 switch ON: one decorative lazy hero first in the page hero; idempotent; hidden in crisis / calm / print; error removes it", () => {
+  for (const [page, ft] of [["cat-education.html", false], ["cat-security.html", false], ["cat-fortune.html", true]]) {
+    const r = run({ on: true, page, ft }), code = CATS[page][1];
+    const first = r.hero.children[0];
+    assert.ok(first && first.tagName === "PICTURE", page + ": first child is the picture");
+    assert.equal(r.hero.children.filter(c => String(c.className).includes("lqa-hero")).length, 1, page + " one hero");
+    assert.ok(/(^| )lqa-pic( |$)/.test(first.className) && /(^| )lqa-hero( |$)/.test(first.className), first.className);
+    assert.equal(first.getAttribute("aria-hidden"), "true");
+    assert.equal(first.getAttribute("data-lqa"), code);
+    assert.equal(r.hero.children[1], r.eyebrow, page + ": the eyebrow and heading stay after it");
+    const srcs = first.children.filter(c => c.tagName === "SOURCE"), img = first.children.find(c => c.tagName === "IMG");
+    assert.deepEqual(srcs.map(s => s.getAttribute("type")), ["image/avif", "image/webp"]);
+    assert.ok(img, "img");
+    assert.equal(img.getAttribute("alt"), ""); assert.equal(img.getAttribute("loading"), "lazy"); assert.equal(img.getAttribute("decoding"), "async");
+    assert.equal(img.getAttribute("width"), "540"); assert.equal(img.getAttribute("height"), "304");
+    assert.match(img.getAttribute("src"), /^art\/ux\/lensiq-cat-g\d\d-540\.jpg$/);
+    const css = r.rec.styles.join("\n");
+    assert.match(css, /html\[data-lq-crisis\] \.lqa-pic,html\[data-lq-calm\] \.lqa-pic\{display:none!important\}/, page + " crisis / calm");
+    assert.match(css, /@media print\{\.lqa-pic\{display:none!important\}\}/, page + " print");
+    const rule = /\.lqa-hero\{[^}]*\}/.exec(css);
+    assert.ok(rule, page + " hero rule");
+    assert.match(rule[0], /aspect-ratio:540\/304/); assert.doesNotMatch(rule[0], /cover|object-position|clip|transform/);
+    assert.match(css, /\.lqa-pic img\{[^}]*object-fit:contain/, "whole picture");
+    // a re-scan (the module's own observer firing on a page change) adds nothing
+    const rescan = () => r.rec.watch.forEach(fn => fn([{ type: "childList", target: r.h1, addedNodes: [{ nodeType: 1, parentElement: null }] }]));
+    assert.ok(r.rec.watch.length >= 1, page + " observer");
+    const before = r.hero.children.length;
+    rescan();
+    assert.equal(r.hero.children.length, before, page + " idempotent");
+    // image error: gone, marked, never asked for again
+    assert.ok((img.listeners.error || []).length >= 1, "error handler");
+    img.listeners.error.forEach(fn => fn());
+    assert.equal(r.hero.children.filter(c => String(c.className).includes("lqa-hero")).length, 0, page + " removed on error");
+    assert.equal(r.hero.getAttribute("data-lqa-x"), code);
+    rescan();
+    assert.equal(r.hero.children.filter(c => String(c.className).includes("lqa-hero")).length, 0, page + " not asked for again");
+  }
+});
+
+test("H7 switch OFF (false or missing): nothing on the cat pages", () => {
+  for (const on of [false, undefined]) for (const [page, ft] of [["cat-education.html", false], ["cat-fortune.html", true]]) {
+    const r = run({ on, page, ft });
+    assert.equal(r.rec.make + r.rec.add + r.rec.listen + r.rec.observers, 0, page + " on=" + on + " " + JSON.stringify(r.rec));
+    assert.equal(r.hero.children.length, 2);
+  }
+});
+
+test("H8 tools/ux-pages-codes.mjs: G05-G11 on their cat-*.html rows, none unplaced", async () => {
+  const P = await import(pathToFileURL(path.join(ROOT, "tools", "ux-pages-codes.mjs")).href);
+  const r = P.pagesCodes(ROOT);
+  for (const [page, [, code]] of Object.entries(CATS)) {
+    const row = r.rows.find(x => x.page === page);
+    assert.ok(row && row.codes.includes(code), page + " lists " + code);
+  }
+  assert.deepEqual(r.unplaced.filter(c => /^G/.test(c)), []);
+});
+
+test("H9 no new page hook: cat pages, fakjai.html, nav.js keep their main bytes", () => {
+  const PIN = {
+    "cat-education.html": "60087e4214eda71f9765ca5b271e91968a69ed083399a9a231644cc011815ac2",
+    "cat-fortune.html": "47864b41d08374f68a66fe9b2d6f61a15e6552b55123d183b23d241e0f377b11",
+    "cat-health.html": "50c0cf75111880420e362622759fdc2797d9668ac22c2c0d727a35b3c8475001",
+    "cat-hr.html": "e853a910bb85504368a82189b9344477d24e7e74eedc2bacbae07382f18f4859",
+    "cat-marketing.html": "507ffd44075ceb2853f0be1838f0f36ff23569c5bfb44d2435b45fd930ca02c3",
+    "cat-security.html": "283b89a762746bab1b296d440832410fea619dcca92199c2d5404e143e61325b",
+    "cat-studio.html": "c8f3db81e004b4373108a4687f7374ea94e595869d56dd9a200618c2a3a75c3a",
+    "nav.js": "a845a62e0b65b9957e5bdcfba15b8303a39072ab9e372c1dc0254c347e6fd3f0"
+  };
+  for (const [f, h] of Object.entries(PIN)) assert.equal(sha(f), h, f);
+  assert.equal(sha("fakjai/fakjai.html"), shaB(execFileSync("git", ["show", "HEAD:fakjai/fakjai.html"], { cwd: ROOT })), "fakjai.html as committed");
+  assert.match(read("fakjai/fakjai.html"), /<meta name="robots" content="noindex, nofollow">/);
+});
