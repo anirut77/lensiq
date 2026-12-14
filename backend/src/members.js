@@ -609,6 +609,9 @@ export async function deleteAccount(env, m, body, deps = {}) {
     db.prepare("DELETE FROM member_sessions WHERE user_id = ?1").bind(id),
     db.prepare("DELETE FROM saved_readings WHERE user_id = ?1").bind(id),
     db.prepare("DELETE FROM member_ledger WHERE user_id = ?1").bind(id),
+    // S20 (PDPA audit, payments row): the stored webhook copies of this member's charges must not re-link the kept,
+    // unlinked payment rows; emptied BEFORE payments.user_id is cleared below (the event rows stay for idempotency)
+    db.prepare("UPDATE webhooks SET payload = NULL WHERE payload IS NOT NULL AND charge_id IN (SELECT provider_charge_id FROM payments WHERE user_id = ?1 AND provider_charge_id IS NOT NULL)").bind(id),
     db.prepare("DELETE FROM usage_counters WHERE subject = ?1").bind(userSubject(id)),
     db.prepare("UPDATE payments SET user_id = NULL, buyer_email = NULL WHERE user_id = ?1").bind(id),
     db.prepare("UPDATE subscriptions SET user_id = NULL, status = CASE WHEN status = 'active' THEN 'cancelled' ELSE status END, updated_at = ?2 WHERE user_id = ?1").bind(id, now()),
