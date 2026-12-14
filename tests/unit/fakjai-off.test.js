@@ -18,6 +18,9 @@
 //      in its allowlist entry and its dev-only rule — every other line of that file is still scanned (the two lines are cut out
 //      first, one each, and must be there); every fakjai/ file that is published is dev-only (isDevOnly), so the customer bundle
 //      never holds one (that assertion is unchanged). Every other file and every other assertion is unchanged.
+// RE-LOCK 5 (2026-12-14, slot S16, owner decision 132-8 "chat history is user-chosen" in fakjai/): the shell's store / i18n /
+//      ui files change, so their cache versions go up: O3 expects fakjai.html to load "fakjai-config.js?v=2" (was ?v=1) and O4
+//      expects the last script "fakjai-ui.js?v=2" (was ?v=1). Only those two literals changed; every assertion is as strict.
 //  O3  the module page itself, switch OFF (no dev): boot() writes no storage, loads no stylesheet and no script, and shows
 //      only the site's off sentence (word for word nav.js OFF_SENTENCE) with a home link
 //  O4  dev mode: boot() loads the stylesheet and the scripts in order (the site's thai-canon, crisis net and help-line
@@ -171,7 +174,7 @@ test("O3 the module page with the switch OFF: only the off sentence; no storage,
   // the page loads only the switch file; nothing else is referenced by the HTML
   const html = read("fakjai/fakjai.html");
   const srcs = [...html.matchAll(/<(?:script|link)\b[^>]*(?:src|href)="([^"]+)"/g)].map(m => m[1]);
-  assert.deepEqual(srcs, ["fakjai-config.js?v=1"]);
+  assert.deepEqual(srcs, ["fakjai-config.js?v=2"]);
   assert.match(html, /<meta name="robots" content="noindex, nofollow">/);
   assert.match(html, /<main id="fjApp" hidden>/);
 });
@@ -187,7 +190,7 @@ test("O4 dev mode: stylesheet + scripts in order, the site's crisis helpers firs
   assert.deepEqual(srcs, C.SCRIPTS);
   assert.ok(w.body.every(e => e.async === false), "scripts keep their order");
   assert.deepEqual(srcs.slice(0, 3), ["../lensiq-thai-canon.js?v=3", "../fortune-crisis-net.js?v=1", "../lensiq-helpline.js?v=2"]);
-  assert.equal(srcs[srcs.length - 1], "fakjai-ui.js?v=1");
+  assert.equal(srcs[srcs.length - 1], "fakjai-ui.js?v=2");
   // one ?v per shared script: the same number the site's pages use
   const pages = execFileSync("git", ["ls-files", "*.html"], { cwd: ROOT, encoding: "utf8" }).split("\n").filter(f => f && !f.includes("/"));
   for (const s of srcs.slice(0, 3)) {
