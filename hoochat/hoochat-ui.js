@@ -1,15 +1,18 @@
 /* hoochat/hoochat-ui.js — the screen of "คุยกับหมอฮู้" (owner entry 135, ux/CHAT-SPEC-TH.md sections 1, 2, 5). Loaded only when the module
  * is on (hoochat-config.js). Text through textContent only (no HTML from any answer). Phone width first, keyboard operable, no
- * animation. Answer layout (section 2): category label -> one-line title -> one bold key sentence -> 2-3 short paragraphs ->
+ * CSS animation (the typing out is timed text, hoochat-deliver.js). Answer layout (section 2): category label -> one-line title -> one bold key sentence -> 2-3 short paragraphs ->
  * "ลองทำ" -> a short closing line; under it "ข้อมูลที่ใช้: เกิด … (แก้ไข)" and 2-3 follow-up buttons. The cost of a question is shown
  * before sending (a count of questions only: no prices). The help panel uses the site's one help-line component. The speaker
- * label is "หมอฮู้ตอบ" (entry 136 honesty floor: no claim that every reply is live AI). */
+ * label is "หมอฮู้ตอบ" (entry 136 honesty floor: no claim that every reply is live AI).
+ * S28 (entry 146): every reply, bank / v2 / mock / AI / fixed / the clarifying question, reaches the screen through deliver(): the typing
+ * line, then bubbles typed out (hoochat-deliver.js), a tap anywhere shows all, prefers-reduced-motion shows all at once; a reply with
+ * the help panel shows at once with the panel first. Chips of a clarifying question carry the intent (the matcher answers it). */
 (function (root) {
   "use strict";
   var d = root.document;
   var app = d && d.getElementById("hcApp");
-  if (!app || !root.LQHooCore) return;
-  var I = root.LQHooI18n, H = root.LQHelpline;
+  if (!app || !root.LQHooCore || !root.LQHooDeliver) return;
+  var I = root.LQHooI18n, H = root.LQHelpline, D = root.LQHooDeliver;
   var q = String(root.location && root.location.search || "");
   var lm = /[?&]lang=(th|en|zh)\b/.exec(q);
   var lang = lm ? lm[1] : (function () { try { var l = root.localStorage.getItem("lq-lang"); return I.LANGS.indexOf(l) >= 0 ? l : "th"; } catch (e) { return "th"; } })();
@@ -74,29 +77,71 @@
     return f;
   }
 
-  function answerCard(r) {
-    var L = r.layout, c = el("article", "hc-ans");
+  /** prefers-reduced-motion: every reply at once, no typing line */
+  var reduced = function () { try { return !!(root.matchMedia && root.matchMedia("(prefers-reduced-motion: reduce)").matches); } catch (e) { return false; } };
+  /** the reply being typed out (one at a time); a tap anywhere shows all of it */
+  var playing = null;
+  d.addEventListener("click", function () { if (playing) playing.skip(); }, true);
+  d.addEventListener("keydown", function (e) { if (playing && e.key === "Escape") playing.skip(); });
+
+  /** chips under a reply @param {{label: string, run: () => void}[]} list */
+  function chipRow(list) {
+    var g = el("div", "hc-chips"); g.setAttribute("role", "group"); g.setAttribute("aria-label", T("a.chips"));
+    list.forEach(function (ch) { var b = el("button", "hc-chip", ch.label); b.type = "button"; b.addEventListener("click", function () { ch.run(); }); g.appendChild(b); });
+    return g;
+  }
+  /**
+   * The ONE way a reply reaches the screen (bank, v2, mock, AI, fixed text and the clarifying question alike): the typing line
+   * "หมอฮู้กำลังดูดวง…", then the bubbles typed out (hoochat-deliver.js timing), then the notes, the data line and the chips.
+   * A reply with the help panel shows at once (the panel first), and so does every reply under prefers-reduced-motion.
+   * @param {any} r a result of core.ask() of type "answer" or "clarify"
+   */
+  function deliver(r) {
+    if (playing) playing.skip();
+    var row = el("div", "hc-msg hc-b"), c = el("article", "hc-ans");
+    row.appendChild(el("span", "hc-who", T("c.bot"))); row.appendChild(c); row.title = T("t.all");
+    var L = r.layout || {};
     if (L.cat) c.appendChild(el("span", "hc-cat", L.cat));
     if (L.title) c.appendChild(el("h3", "hc-title", L.title));
-    if (L.key) { var k = el("p", "hc-key"); k.appendChild(el("strong", null, L.key)); c.appendChild(k); }
-    L.paras.forEach(function (p) { c.appendChild(el("p", null, p)); });
-    if (L.tryThis) { var t = el("p", "hc-try"); t.appendChild(el("b", null, T("a.try") + ": ")); t.appendChild(d.createTextNode(L.tryThis)); c.appendChild(t); }
-    if (L.end) c.appendChild(el("p", "hc-end", L.end));
-    if (L.note) c.appendChild(el("p", "hc-note", L.note));
-    if (r.refundNote) c.appendChild(el("p", "hc-small", r.refundNote));
-    if (r.used) {
-      var u = el("p", "hc-used", r.used + " ");
-      var e = el("button", "hc-link", "(" + T("a.edit") + ")"); e.type = "button";
-      e.addEventListener("click", function () { editing = true; render(); });
-      u.appendChild(e); c.appendChild(u);
-    }
-    if (r.chips && r.chips.length) {
-      var g = el("div", "hc-chips"); g.setAttribute("role", "group"); g.setAttribute("aria-label", T("a.chips"));
-      r.chips.forEach(function (ch) { var b = el("button", "hc-chip", ch.label); b.type = "button"; b.addEventListener("click", function () { send(ch.q, ch.key); }); g.appendChild(b); });
-      c.appendChild(g);
-    }
     if (r.panel) c.appendChild(helpPanel(false));
-    return c;
+    var B = r.type === "clarify" ? [{ text: r.question, kind: "ask", chips: [] }] : D.splitBubbles(L, { tryLabel: T("a.try") });
+    var parts = B.map(function (b) { return D.clusters(b.text); }), nodes = B.map(function () { return null; });
+    var typing = el("p", "hc-typing", T("t.typing")); typing.setAttribute("aria-hidden", "true");
+    row.setAttribute("aria-busy", "true");
+    log.appendChild(row);
+    var finish = function () {
+      if (typing.parentNode) typing.parentNode.removeChild(typing);
+      var ask = B.length && B[B.length - 1].kind === "ask" ? B[B.length - 1] : null;
+      if (r.type === "clarify") c.appendChild(chipRow(r.chips.map(function (x) { return { label: x.label, run: function () { send(x.label, { intent: x.intent }); } }; })));
+      else if (ask && ask.chips && ask.chips.length) c.appendChild(chipRow(ask.chips.map(function (x) { return { label: x, run: function () { send(x); } }; })));
+      if (L.note) c.appendChild(el("p", "hc-note", L.note));
+      if (r.refundNote) c.appendChild(el("p", "hc-small", r.refundNote));
+      if (r.used) {
+        var u = el("p", "hc-used", r.used + " ");
+        var e = el("button", "hc-link", "(" + T("a.edit") + ")"); e.type = "button";
+        e.addEventListener("click", function () { editing = true; render(); });
+        u.appendChild(e); c.appendChild(u);
+      }
+      if (r.chips && r.chips.length && r.type !== "clarify") c.appendChild(chipRow(r.chips.map(function (x) { return { label: x.label, run: function () { send(x.q, { chip: x.key }); } }; })));
+      row.setAttribute("aria-busy", "false");
+      try { row.scrollIntoView({ block: "nearest" }); } catch (e2) { /* old browser */ }
+    };
+    playing = D.player({ bubbles: B, plan: D.plan(B, { reduced: reduced() || r.panel === true }), onFrame: function (f) {
+      f.shown.forEach(function (n, i) {
+        if (!n) return;
+        if (!nodes[i]) {
+          var k = B[i].kind;
+          nodes[i] = el("p", "hc-bubble" + (k === "key" ? " hc-key" : k === "try" ? " hc-try" : k === "end" ? " hc-end" : k === "ask" ? " hc-ask" : ""));
+          c.appendChild(nodes[i]);
+          try { nodes[i].scrollIntoView({ block: "nearest" }); } catch (e3) { /* old browser */ }
+        }
+        var t = n >= parts[i].length ? B[i].text : parts[i].slice(0, n).join("");
+        if (nodes[i].textContent !== t) nodes[i].textContent = t;
+      });
+      if (f.typing && !f.done) { if (typing.parentNode !== c) c.appendChild(typing); else if (c.lastChild !== typing) c.appendChild(typing); }
+      else if (typing.parentNode) typing.parentNode.removeChild(typing);
+      if (f.done) { playing = null; finish(); }
+    } });
   }
 
   function helpPanel(crisis) {
@@ -117,18 +162,20 @@
     try { row.scrollIntoView({ block: "nearest" }); } catch (e) { /* old browser */ }
   }
   function updateQuote() { var v = input.value.trim(); quoteLine.textContent = v ? core.quote(v).label : ""; }
-  /** @param {string} text @param {string} [chip] the chip tapped (sets the intent on the device, entry 136) */
-  function send(text, chip) {
+  /** @param {string} text @param {{chip?: string, intent?: string}} [opt] the chip tapped: an old chip key (entry 136) or a v2 intent (entry 146) */
+  function send(text, opt) {
     var t = String(text || "").trim();
     if (!t) return;
     input.value = ""; updateQuote();
     addMsg("u", el("p", null, t));
     var chat = store.getChat(); chat.msgs.push({ r: "u", t: t }); store.saveChat(chat);
-    core.ask(t, chip ? { chip: chip } : undefined).then(function (r) {
+    if (playing) playing.skip();
+    core.ask(t, opt).then(function (r) {
       if (r.type === "crisis") { addMsg("b", helpPanel(true)); return; }
       if (r.type === "blocked") { addMsg("b", el("p", "hc-small", r.message || "")); if (r.why === "need-profile") { editing = true; render(); } return; }
-      addMsg("b", answerCard(r));
-      var c2 = store.getChat(); c2.msgs.push({ r: "b", t: [r.layout.title, r.layout.key].filter(Boolean).join(" · ") }); store.saveChat(c2);
+      deliver(r);
+      var said = r.type === "clarify" ? r.question : [r.layout.title, r.layout.key].filter(Boolean).join(" · ");
+      var c2 = store.getChat(); c2.msgs.push({ r: "b", t: said }); store.saveChat(c2);
     });
   }
 
