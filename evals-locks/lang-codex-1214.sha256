@@ -1,0 +1,5 @@
+# locked 2026-12-14T04:05:13Z (tools/eval-guard.mjs lock, 2 files)
+87b9765a63b86efedee12b0e2919602cd6dbda3ed308139dcc6764751de7a937  lang-codex-1214.test.js
+45ba00a28d39d6eda81c3fcb74b3f55671e9822c4d4d98fe2df05c6f35ad1987  NOTE.txt
+87b9765a63b86efedee12b0e2919602cd6dbda3ed308139dcc6764751de7a937  tests/unit/lang-codex-1214.test.js  # repo file (same commit as lock 2026-12-14T04:05:13Z; field: ~/LENSIQ-field/evals/lang-codex-1214/lang-codex-1214.test.js)
+# field only NOTE.txt (lock 2026-12-14T04:05:13Z: no repo file uses it)
