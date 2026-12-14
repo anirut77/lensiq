@@ -20,6 +20,9 @@
 //      connect-src 'none', no network API in the module; every store key is an fj- key
 //  S8  cache versions bumped (fakjai-store.js?v=2, fakjai-i18n.js?v=3, fakjai-ui.js?v=2, fakjai-config.js?v=2); the new
 //      strings are listed as DRAFTS in docs/UX-TEXT-DRAFTS-S16.md; EN / ZH screen text has no Thai
+// RE-LOCK 1 (2026-12-14, slot S24, Fable review S16-A "no device copy without the crisis net"): fakjai-store.js changes, so S8
+//      expects "fakjai-store.js?v=3" (was ?v=2) and fakjai.html to load "fakjai-config.js?v=3" (was ?v=2). Only those two
+//      literals changed; every assertion is as strict.
 // The chat screen is run in a vm with a tiny fake DOM (no browser, no network): the real module files, in load order.
 const test = require("node:test");
 const assert = require("node:assert/strict");
@@ -329,8 +332,8 @@ test("S7 nothing leaves the device: AI gate closed, CSP connect-src 'none', no n
 
 test("S8 versions bumped, drafts listed, EN / ZH have no Thai", () => {
   const C = mod("fakjai-config.js");
-  for (const want of ["fakjai-i18n.js?v=3", "fakjai-store.js?v=2", "fakjai-ui.js?v=2"]) assert.ok(C.SCRIPTS.includes(want), "missing " + want);
-  assert.match(read("fakjai/fakjai.html"), /<script src="fakjai-config\.js\?v=2"><\/script>/);
+  for (const want of ["fakjai-i18n.js?v=3", "fakjai-store.js?v=3", "fakjai-ui.js?v=2"]) assert.ok(C.SCRIPTS.includes(want), "missing " + want);
+  assert.match(read("fakjai/fakjai.html"), /<script src="fakjai-config\.js\?v=3"><\/script>/);
   const doc = join(ROOT, "docs", "UX-TEXT-DRAFTS-S16.md");
   assert.ok(existsSync(doc), "docs/UX-TEXT-DRAFTS-S16.md");
   const md = readFileSync(doc, "utf8");

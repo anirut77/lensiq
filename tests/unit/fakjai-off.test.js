@@ -21,6 +21,9 @@
 // RE-LOCK 5 (2026-12-14, slot S16, owner decision 132-8 "chat history is user-chosen" in fakjai/): the shell's store / i18n /
 //      ui files change, so their cache versions go up: O3 expects fakjai.html to load "fakjai-config.js?v=2" (was ?v=1) and O4
 //      expects the last script "fakjai-ui.js?v=2" (was ?v=1). Only those two literals changed; every assertion is as strict.
+// RE-LOCK 6 (2026-12-14, slot S24, Fable review S16-A "no device copy without the crisis net"): fakjai-store.js changes, so its
+//      version and the version of fakjai-config.js (which lists it) go up: O3 expects fakjai.html to load "fakjai-config.js?v=3"
+//      (was ?v=2). Only that literal changed; every assertion is as strict.
 //  O3  the module page itself, switch OFF (no dev): boot() writes no storage, loads no stylesheet and no script, and shows
 //      only the site's off sentence (word for word nav.js OFF_SENTENCE) with a home link
 //  O4  dev mode: boot() loads the stylesheet and the scripts in order (the site's thai-canon, crisis net and help-line
@@ -174,7 +177,7 @@ test("O3 the module page with the switch OFF: only the off sentence; no storage,
   // the page loads only the switch file; nothing else is referenced by the HTML
   const html = read("fakjai/fakjai.html");
   const srcs = [...html.matchAll(/<(?:script|link)\b[^>]*(?:src|href)="([^"]+)"/g)].map(m => m[1]);
-  assert.deepEqual(srcs, ["fakjai-config.js?v=2"]);
+  assert.deepEqual(srcs, ["fakjai-config.js?v=3"]);
   assert.match(html, /<meta name="robots" content="noindex, nofollow">/);
   assert.match(html, /<main id="fjApp" hidden>/);
 });
