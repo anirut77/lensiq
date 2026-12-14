@@ -176,7 +176,7 @@ test("M7 v2 answers follow the bank rules; the eval tool never reads _bad or _re
   const base = { type: "answer", intent: "love.month", lang: "th", element: "any", state: "any", variant: 1, status: "approved" };
   assert.deepEqual(M.validateAnswer(Object.assign({}, base, { bubbles: ["ช่วงนี้ใจเปิดกว้าง", "ลองคุยกันในวัน {good_day} นะ"] })), []);
   for (const bad of [["ควรลงทุนในหุ้นตัวนี้", "ข"], ["ราคา 500 บาท", "ข"], ["วันที่ 3 ม.ค. 2027 ดีมาก", "ข"], ["ลอง {foo} นะ", "ข"], ["หนึ่งเดียว"],
-    ["ก", "ข", "ค", "ง", "จ"], ["โทร 0812345678", "ข"]]) {
+    ["ก", "ข", "ค", "ง", "จ"], ["โทร 0 ได้เลย", "ข"]]) {
     assert.ok(M.validateAnswer(Object.assign({}, base, { bubbles: bad })).length > 0, "refused: " + bad.join(" | "));
   }
   const b = M.parseBank(FIX("bank.jsonl") + "\n" + JSON.stringify(Object.assign({}, base, { variant: 2, bubbles: ["ควรลงทุนในหุ้นตัวนี้", "ข"] })));
