@@ -38,6 +38,14 @@
  * B2B category heroes (slot S15, owner entry 132.7): the seven cat-*.html pages (main.cat[data-cat]) get their hero G05-G11 at
  *   the top of the page hero (section.pd-hero, before the eyebrow): whole picture (contain, 16:9 box, no crop), lazy,
  *   decorative (alt "", aria-hidden: the page heading names the category), hidden in crisis / calm / print like every picture
+ * Mascot animations (slot S17, owner entries 130 + 134; table ANIM, written by tools/ux-images.py --anim): one small animated
+ *   WebP per state (128 px, finite loop count), played as the background of the mascot <picture> that is already there, ONLY
+ *   while its state lasts, and asked for only when that state starts: ritual step art (dialog.lqr) glow = think AN04, cards =
+ *   shuffle AN03, tiles / grid = think AN04, open = cheer AN02 (ANIM_STEP; cup / stick / card stay still: no usable siamsi
+ *   file); the hub mascot waves once, AN05 (fortune.html, only with an explicit ?art=1 / stored "1": the locked S7 e2e X2
+ *   accepts only the hub codes P01-P09 / S01-S18 / B04 on the default hub). The still pose stays underneath and is
+ *   hidden only once the animation has loaded; it comes back after animMs(), on the next step, when the tab is hidden, with
+ *   reduced motion (never animated), in crisis / calm and in print. Decorative like the picture it sits on (aria-hidden).
  * Tests: tests/unit/ux-s10-images-1213.test.js, tests/unit/ux-s10f-art4-1213.test.js. Status: ~/Desktop/LENSIQ-review/ux/IMAGE-STATUS-TH.md (tools/ux-image-status.py). */
 (function (root) {
   "use strict";
@@ -276,6 +284,16 @@
   };
   /* DECK:END */
 
+  /* mascot animations — code: [name, step (px), frames, frame ms, loops]; written by tools/ux-images.py --anim */
+  /* ANIM:BEGIN (generated from art/ux/manifest.json; do not edit by hand) */
+  var ANIM = {
+    AN02: ["mor-hoo-an02", 128, 6, 120, 3],
+    AN03: ["mor-hoo-an03", 128, 6, 120, 4],
+    AN04: ["mor-hoo-an04", 128, 6, 120, 4],
+    AN05: ["mor-hoo-an05", 128, 6, 120, 3]
+  };
+  /* ANIM:END */
+
   var DIR = "art/ux/", PNG_MAX = 192;
   /** topic id of lensiq-ux.js -> pose */
   var TOPIC = { life: "P02", work: "P03", money: "P04", love: "P05", health: "P06", biz: "P07", decide: "P08", merit: "P09" };
@@ -417,11 +435,36 @@
     return m ? m[1] === "1" : stored !== "0";
   };
   var on = function () { try { return !!(W.LQUX && typeof W.LQUX.on === "function" && W.LQUX.on() === true); } catch (e) { return false; } };
+  /* ---------- mascot animations (slot S17): pure tables ---------- */
+  /** ritual step art class (lensiq-ux-ritual.js "lqr-" + art) -> animation; the hub hello */
+  var ANIM_STEP = { "lqr-glow": "AN04", "lqr-cards": "AN03", "lqr-tiles": "AN04", "lqr-grid": "AN04", "lqr-open": "AN02" };
+  var ANIM_HUB = "AN05";
+  /** @param {any} c */
+  var inAnim = function (c) { return Object.prototype.hasOwnProperty.call(ANIM, String(c)); };
+  /** art/ux/<name>-<step>.webp of an animation, "" when there is none @param {any} code */
+  var animSrc = function (code) {
+    var c = String(code || "").toUpperCase(), r = /** @type {any} */ (ANIM)[c];
+    return inAnim(c) ? DIR + r[0] + "-" + r[1] + ".webp" : "";
+  };
+  /** how long it plays (frames x frame ms x loops), 0 when there is none @param {any} code */
+  var animMs = function (code) {
+    var c = String(code || "").toUpperCase(), r = /** @type {any} */ (ANIM)[c];
+    return inAnim(c) ? r[2] * r[3] * r[4] : 0;
+  };
+  /** the animation of a ritual step art (its class list), "" when the step stays still @param {any} cls */
+  var animFor = function (cls) {
+    var l = String(cls || "").split(/\s+/);
+    for (var k = 0; k < l.length; k++) if (Object.prototype.hasOwnProperty.call(ANIM_STEP, l[k]) && inAnim(/** @type {any} */ (ANIM_STEP)[l[k]])) return /** @type {any} */ (ANIM_STEP)[l[k]];
+    return "";
+  };
+  /** may anything move now? never with reduced motion, on a hidden tab, in crisis or calm @param {any} e */
+  var animOk = function (e) { return !!e && !e.reduced && !e.hidden && !e.crisis && !e.calm; };
 
   W.LQArt = { WIRED: WIRED, TOPIC: TOPIC, SCI: SCI, ZODIAC: ZODIAC, SIGNS: SIGNS, POSE: POSE, PLACE: PLACE, DECK: DECK,
     has: has, src: src, srcset: srcset, face: face, faceSet: faceSet, sciCode: sciCode, allowed: allowed, on: on,
     APP: APP, LOOK: LOOK, FACE: FACE, BROW: BROW, DAY: DAY, BUDDHA: BUDDHA, SIAMSI: SIAMSI, BG4: BG4, PLACE4: PLACE4, CSS4: CSS4,
-    appCode: appCode, dayIndex: dayIndex, pic4: pic4, CAT: CAT, HERO: HERO, heroPic: heroPic };
+    appCode: appCode, dayIndex: dayIndex, pic4: pic4, CAT: CAT, HERO: HERO, heroPic: heroPic,
+    ANIM: ANIM, ANIM_STEP: ANIM_STEP, ANIM_HUB: ANIM_HUB, animSrc: animSrc, animMs: animMs, animFor: animFor, animOk: animOk };
   if (!D || !on()) return;
   var doc = D, H = doc.documentElement;
   var loc = W.location || {};
@@ -587,7 +630,12 @@
       "@media screen{html:not([data-lq-crisis]):not([data-lq-calm]) .lqa-has>.lqux-ic,html:not([data-lq-crisis]):not([data-lq-calm]) .lqa-has>.ft-ic," +
       "html:not([data-lq-crisis]):not([data-lq-calm]) .lqa-has>.pd-ic,html:not([data-lq-crisis]):not([data-lq-calm]) .lqa-has>.ft-ill," +
       "html:not([data-lq-crisis]):not([data-lq-calm]) .lqa-has>.zd-emo{display:none}}" +
-      "html[data-lq-crisis] .lqa-pic,html[data-lq-calm] .lqa-pic{display:none!important}@media print{.lqa-pic{display:none!important}}";
+      "html[data-lq-crisis] .lqa-pic,html[data-lq-calm] .lqa-pic{display:none!important}@media print{.lqa-pic{display:none!important}}" +
+      ".lqa-anim{background-size:contain;background-repeat:no-repeat;background-position:center}.lqa-anim img{opacity:0}" +
+      "html[data-lq-crisis] .lqa-anim,html[data-lq-calm] .lqa-anim{background-image:none!important}" +
+      "html[data-lq-crisis] .lqa-anim img,html[data-lq-calm] .lqa-anim img{opacity:1}" +
+      "@media print{.lqa-anim{background-image:none!important}.lqa-anim img{opacity:1}}" +
+      "@media (prefers-reduced-motion:reduce){.lqa-anim{background-image:none!important}.lqa-anim img{opacity:1}}";
     if (back) t += "html.lqa-on dialog.lqr .lqr-cards i,html.lqa-on dialog.lqr .lqr-card,html.lqa-on .lqt-back{" + back + "}";
     if (sky) t += "html.lqa-on dialog.lqr:not(.lqa-plain){" + sky.replace(/background-image:/g, "background-image:linear-gradient(#0e1430cc,#0e1430cc),") + "}";
     var stage = bg4(SIAMSI.bg);
@@ -653,12 +701,64 @@
     }
   };
 
+  /* ---------- mascot animations on the page (slot S17) ---------- */
+  /** the hub hello only with an explicit art flag (S7 X2 accepts no animation file on the default hub) */
+  var wave = /[?&]art=1\b/.test(String(loc.search || "")) || stored === "1";
+  var RM = null;
+  try { RM = W.matchMedia ? W.matchMedia("(prefers-reduced-motion: reduce)") : null; } catch (e) { RM = null; }
+  /** no matchMedia = treated as reduced motion (never animate when unsure) */
+  var env = function () {
+    return { reduced: !RM || !!RM.matches, hidden: doc.hidden === true || doc.visibilityState === "hidden",
+      crisis: H.hasAttribute("data-lq-crisis"), calm: H.hasAttribute("data-lq-calm") };
+  };
+  /** @type {Array<any>} */
+  var playing = [];
+  /** back to the still pose @param {any} job */
+  var endAnim = function (job) {
+    job.off = true; clearTimeout(job.t);
+    job.pic.classList.remove("lqa-anim"); job.pic.style.removeProperty("background-image");
+    playing = playing.filter(function (j) { return j !== job; });
+  };
+  /** @param {any} pic */
+  var stopAnim = function (pic) { playing.filter(function (j) { return j.pic === pic; }).forEach(endAnim); };
+  var stopAll = function () { playing.slice().forEach(endAnim); };
+  /** play an animation over a mascot picture: the file is asked for now (the state has just started); the still is hidden
+   * only once it has loaded; it ends by itself after animMs() @param {any} pic @param {string} code */
+  var playAnim = function (pic, code) {
+    var u = animSrc(code);
+    if (!pic || !u || !animOk(env())) return;
+    stopAnim(pic);
+    pic.setAttribute("data-lqa-anim", code);
+    var job = { pic: pic, t: 0, off: false }, probe = new W.Image();
+    playing.push(job);
+    probe.decoding = "async";
+    probe.onload = function () {
+      if (job.off) return;
+      if (!animOk(env())) { endAnim(job); return; }
+      pic.style.setProperty("background-image", 'url("' + u + '")');
+      pic.classList.add("lqa-anim");
+      job.t = setTimeout(function () { endAnim(job); }, animMs(code));
+    };
+    probe.onerror = function () { if (!job.off) endAnim(job); };
+    probe.src = u;
+  };
+  /** a ritual step starts: its animation (or the still) @param {any} pic @param {any} art the step art element */
+  var stepAnim = function (pic, art) {
+    if (!pic || !art || art.hasAttribute("data-lqa-step")) return;
+    art.setAttribute("data-lqa-step", "");
+    stopAnim(pic);
+    var c = animFor(art.className);
+    if (c) playAnim(pic, c);
+  };
+
   var scan = function () {
     try {
+      if (playing.length && !animOk(env())) stopAll();
       var hub = doc.getElementById("lqUxHub");
       if (hub) {
         var hp = hub.querySelector('[data-lqb="hub"] picture');
         if (hp) repoint(hp, POSE.hub, "hub");
+        if (hp && wave && !hp.hasAttribute("data-lqa-anim")) playAnim(hp, ANIM_HUB);
         [].forEach.call(hub.querySelectorAll(".lqux-tile[data-topic]"), function (/** @type {Element} */ b) {
           add(b, /** @type {any} */ (TOPIC)[String(b.getAttribute("data-topic"))] || "", "tile", b.querySelector(".lqux-ic"));
         });
@@ -670,6 +770,7 @@
       [].forEach.call(doc.querySelectorAll("dialog.lqr"), function (/** @type {Element} */ d) {
         var m = d.querySelector(".lqb-ritual");
         if (m) repoint(m, d.querySelector(".lqr-cards,.lqr-card") ? POSE.shuffle : POSE.think, "ritual");
+        if (m) stepAnim(m, d.querySelector(".lqr-art > div"));
       });
       [].forEach.call(doc.querySelectorAll(".lqux-energy .lqb-result"), function (/** @type {Element} */ m) { repoint(m, POSE.result, "result"); });
       [].forEach.call(doc.querySelectorAll(".zd-an"), function (/** @type {Element} */ l) {
@@ -698,6 +799,9 @@
       }).observe(doc.body, { childList: true, subtree: true, attributes: true, attributeFilter: ["hidden"] });
       W.addEventListener("lqux:hub", later);
       W.addEventListener("lqux:sheet", later);
+      // a hidden tab or reduced motion turned on: every animation goes back to its still at once (no resume)
+      doc.addEventListener("visibilitychange", function () { if (!animOk(env())) stopAll(); });
+      if (RM && typeof RM.addEventListener === "function") RM.addEventListener("change", function (/** @type {any} */ e) { if ((e && e.matches) || !animOk(env())) stopAll(); });
     } catch (e) { /* the art layer must never break a page */ }
   };
   if (doc.readyState === "loading") doc.addEventListener("DOMContentLoaded", start); else start();

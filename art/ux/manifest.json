@@ -1,5 +1,129 @@
 {
  "codes": {
+  "AN02": {
+   "approved": true,
+   "bytes": 23328,
+   "class": "AN",
+   "files": [
+    {
+     "bytes": 23328,
+     "fmt": "webp",
+     "path": "art/ux/mor-hoo-an02-128.webp",
+     "px": [
+      128,
+      128
+     ],
+     "size": 128
+    }
+   ],
+   "frame_ms": 120,
+   "frames": 6,
+   "loop": 3,
+   "name": "mor-hoo-an02",
+   "src": {
+    "bytes": 1474435,
+    "px": [
+     512,
+     512
+    ],
+    "sha256": "c51dff46a4b35020ef5004a73ffee14b7a4fb14de1bfb6320361a2f294ad514f"
+   },
+   "transparent": true,
+   "use": "mascot animation (หมอฮู้ cheer): ritual step IV open (ritual done)"
+  },
+  "AN03": {
+   "approved": true,
+   "bytes": 23622,
+   "class": "AN",
+   "files": [
+    {
+     "bytes": 23622,
+     "fmt": "webp",
+     "path": "art/ux/mor-hoo-an03-128.webp",
+     "px": [
+      128,
+      128
+     ],
+     "size": 128
+    }
+   ],
+   "frame_ms": 120,
+   "frames": 6,
+   "loop": 4,
+   "name": "mor-hoo-an03",
+   "src": {
+    "bytes": 2460216,
+    "px": [
+     512,
+     512
+    ],
+    "sha256": "e5644feab14718cabba1e378090be59d7fd584d92a80f037399116d96f76947a"
+   },
+   "transparent": true,
+   "use": "mascot animation (หมอฮู้ shuffle): ritual shuffle step (tarot / daily card)"
+  },
+  "AN04": {
+   "approved": true,
+   "bytes": 25366,
+   "class": "AN",
+   "files": [
+    {
+     "bytes": 25366,
+     "fmt": "webp",
+     "path": "art/ux/mor-hoo-an04-128.webp",
+     "px": [
+      128,
+      128
+     ],
+     "size": 128
+    }
+   ],
+   "frame_ms": 120,
+   "frames": 6,
+   "loop": 4,
+   "name": "mor-hoo-an04",
+   "src": {
+    "bytes": 2211582,
+    "px": [
+     512,
+     512
+    ],
+    "sha256": "f97631f8a7bec5a7d96ecb7e97bcbb0463f3ec947cb4867e13a4a0fafa14eb52"
+   },
+   "transparent": true,
+   "use": "mascot animation (หมอฮู้ think): ritual focus step, lek7 number steps"
+  },
+  "AN05": {
+   "approved": true,
+   "bytes": 23978,
+   "class": "AN",
+   "files": [
+    {
+     "bytes": 23978,
+     "fmt": "webp",
+     "path": "art/ux/mor-hoo-an05-128.webp",
+     "px": [
+      128,
+      128
+     ],
+     "size": 128
+    }
+   ],
+   "frame_ms": 120,
+   "frames": 6,
+   "loop": 3,
+   "name": "mor-hoo-an05",
+   "src": {
+    "bytes": 2422605,
+    "px": [
+     512,
+     512
+    ],
+    "sha256": "f928b3cdf75b56ad771e57e7765995219c4d17b4f76b769252fd0c9797d5da25"
+   },
+   "transparent": true,
+   "use": "mascot animation (หมอฮู้ wave): hub hello (fortune.html art preview)"
+  },
   "AP01": {
    "approved": true,
    "bytes": 14009,
@@ -17943,5 +18067,5 @@
  "empty": [],
  "format": 1,
  "missing": [],
- "total_bytes": 18568893
+ "total_bytes": 18665187
 }
