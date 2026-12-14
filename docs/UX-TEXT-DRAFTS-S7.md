@@ -14,7 +14,7 @@ Every name lives in ONE place: `NAMES` at the top of `lensiq-ux-brand.js`. A ren
 | `brand` | ฝากดวง | FakDuang | FakDuang | fortune pages only |
 | `fakjai` | ฝากใจ | FakJai | FakJai | venting room (S8 module), working name |
 | `mor-hoo` | หมอฮู้ | Master Hoo | 胡大师 | fortune mascot (entry 116/117: not "Doctor Hoo") |
-| `p-hoo` | พี่ฮู้ | Brother Hoo | 胡哥 | ฝากใจ mascot (same owl, hoodie, no glasses); art = หมอฮู้ files until V01 lands |
+| `p-hoo` | พี่ฮู้ | P'Hoo | 胡哥 | ฝากใจ mascot (same owl, hoodie, no glasses); art = หมอฮู้ files until V01 lands |
 
 API: `LQBrand.name([lang])`, `LQBrand.name("fakjai", [lang])`, `LQBrand.mascotName([lang])`,
 `LQBrand.mascotName("p-hoo" | "mor-hoo", [lang])`. `LQBrand.DRAFT = {th: false, en: true, zh: true}`.
@@ -102,6 +102,7 @@ Print and kiosk use the cream icon (`<source media="print">`; kiosk = cream only
      placement only) floats beside the buddha / buddhaNote text in the Thai tab (`#pn-th dl.kv` dd): whole picture (contain),
      no radius, no overlay, never a background, never on the share card (horoscope.js / fortune-share-card.js untouched).
    Lock: `tests/unit/ux-s10f-art4-1213.test.js` (+ relock1 of ux-s10e-deck-1213 E4 / E6).
+   Owner entry 133 (2026-12-14 08:50, "ไม่ต้องล็อค ทำเลย"): the owner APPROVED the S10e / S10f relock as Fable re-scoped it (S10e E4 deck-only; set 4 has its own 3.2 MB cap in S10f F7); no test logic changed (note: ~/LENSIQ-field/evals/ux-s10e-deck-1213/relock1/).
 8. Slot S10g (owner entries 128-129, all four image sets final = 279 files): AP19 (neuro) landed and is wired; AP31 (tables)
    and BD8 (Pa Lelai, seated) are re-encoded from the redone originals (same names, same steps). Every other code that failed
    keeps the same original and still fails (cards T03 T08 T09 T20 T21 TP01 TP10 TP14 TS05: not 3:5; B01 V06 by eye; K05 EB2

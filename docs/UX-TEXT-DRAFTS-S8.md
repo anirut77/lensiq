@@ -9,7 +9,7 @@ from any page, and is not in the published site (tools/build-site.mjs publishes 
 | | TH | EN (draft) | ZH (draft) |
 |---|---|---|---|
 | module (working name) | ฝากใจ | FakJai | FakJai |
-| mascot (owner entry 116) | พี่ฮู้ | P'Hoo | 阿胡哥 |
+| mascot (owner entry 116; EN / ZH owner entry 132) | พี่ฮู้ | P'Hoo | 胡哥 |
 
 Text uses `{name}` and `{mascot}`; a rename is one change in `NAMES`. The mascot art comes later (ux/images-in/ V-codes);
 the shell shows a plain CSS circle placeholder (no image, no emoji).

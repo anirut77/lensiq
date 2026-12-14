@@ -10,10 +10,13 @@
  *      device only (localStorage "lq-ux-today" = {d, id, open}); reopening the page the same day shows the same, opened card.
  *      No data leaves the device.
  *   2. One line for today from the existing auspicious-day logic (lensiq-planner.js LQPlanner.plan, no birth data): a day that
- *      qualifies for any of the three general occasions is "วันดี" with those occasions; any other day is a plain day. The
- *      planner rules (round-14 S2-E2) forbid a "bad day" label, so no day is called unlucky here either.
- *   3. Calendar teaser: the next 7 days with the general good days marked (same LQPlanner.plan), a link to planner.html, and the
- *      locked "ของดวงคุณ" slot: dashed border, lock icon, "เร็วๆ นี้". No prices, no payment, no accounts.
+ *      qualifies for any of the three general occasions is "วันดี" with those occasions; any other day is labelled
+ *      "วันควรระวัง" (EN "A day to take care", ZH "宜谨慎日"; owner entry 132: replaces the planner's no-bad-day rule for this
+ *      label only, calm wording, no fear words; which days are good is unchanged).
+ *   3. Calendar teaser: the next 7 days with the general good days marked (same LQPlanner.plan; the other days carry the same
+ *      "วันควรระวัง" label for screen readers), a link to planner.html, and the locked "ของดวงคุณ" slot: dashed border, lock
+ *      icon, "เร็วๆ นี้" (EN "Coming soon", ZH "即将推出"; owner entry 132 overrides decision 226 for this slot only).
+ *      No prices, no payment, no accounts.
  *
  * Hooks (coordinator contract):
  *   LQUX.mountToday(el)   render the card into el; auto-mounts into S1's hub slot #lqUxToday (fortune.html; on load and on window
@@ -45,7 +48,7 @@
     "uxt.advice": "คำแนะนำวันนี้",
     "uxt.more": "ดูความหมายเต็ม",
     "uxt.good": "วันดีของวันนี้: ตามตำรานิยม{ev}",
-    "uxt.plain": "วันนี้เป็นวันธรรมดา ทำเรื่องประจำได้ตามปกติ ถ้ามีงานสำคัญ ลองดูวันดีในปฏิทิน",
+    "uxt.plain": "วันควรระวัง: ทำเรื่องประจำได้ตามปกติ ถ้ามีงานสำคัญ ลองดูวันดีในปฏิทิน",
     "uxt.phra": "วันพระ",
     "uxt.evSep": " · ",
     "uxt.ev.work": "เริ่มงานใหม่",
@@ -54,6 +57,7 @@
     "uxt.cal.h": "ปฏิทินวันดีทั่วไป",
     "uxt.cal.sub": "7 วันข้างหน้า จุดสีทองคือวันดีสำหรับงานมงคลทั่วไป (วันจันทรคติโดยประมาณ ±1 วัน)",
     "uxt.cal.good": "วันดี",
+    "uxt.cal.care": "วันควรระวัง",
     "uxt.cal.open": "เปิดปฏิทินวันดี",
     "uxt.lock.h": "ของดวงคุณ",
     "uxt.lock.soon": "เร็วๆ นี้",
@@ -72,7 +76,7 @@
       "uxt.advice": "Today's advice",
       "uxt.more": "See the full meaning",
       "uxt.good": "A good day today: by tradition, favoured for {ev}",
-      "uxt.plain": "An ordinary day: go about your usual things. For an important event, look for a good day in the calendar",
+      "uxt.plain": "A day to take care: go about your usual things. For an important event, look for a good day in the calendar",
       "uxt.phra": "Buddhist holy day",
       "uxt.evSep": " · ",
       "uxt.ev.work": "starting new work",
@@ -81,10 +85,11 @@
       "uxt.cal.h": "General good-day calendar",
       "uxt.cal.sub": "The next 7 days; a gold dot marks a good day for common ceremonies (lunar dates approximate, ±1 day)",
       "uxt.cal.good": "Good day",
+      "uxt.cal.care": "A day to take care",
       "uxt.cal.open": "Open the good-day calendar",
       "uxt.lock.h": "For your own chart",
-      "uxt.lock.soon": "Not available yet",
-      "uxt.lock.aria": "For your own chart: not available yet",
+      "uxt.lock.soon": "Coming soon",
+      "uxt.lock.aria": "For your own chart: Coming soon",
       "uxt.loading": "Preparing today's card…",
       "uxt.note": "Based on traditional beliefs; please use your own judgement"
     },
@@ -97,7 +102,7 @@
       "uxt.advice": "今日建议",
       "uxt.more": "查看完整含义",
       "uxt.good": "今日是好日子：按传统适合{ev}",
-      "uxt.plain": "今日是平常日，照常处理日常事务即可。如有重要事项，可在日历中查看好日子",
+      "uxt.plain": "宜谨慎日：照常处理日常事务即可。如有重要事项，可在日历中查看好日子",
       "uxt.phra": "佛日",
       "uxt.evSep": " · ",
       "uxt.ev.work": "开始新工作",
@@ -106,10 +111,11 @@
       "uxt.cal.h": "通用好日子日历",
       "uxt.cal.sub": "未来 7 天，金色圆点表示适合一般吉事的好日子（农历日期为近似值，±1 天）",
       "uxt.cal.good": "好日子",
+      "uxt.cal.care": "宜谨慎日",
       "uxt.cal.open": "打开好日子日历",
       "uxt.lock.h": "你的专属运势",
-      "uxt.lock.soon": "暂未开放",
-      "uxt.lock.aria": "你的专属运势：暂未开放",
+      "uxt.lock.soon": "即将推出",
+      "uxt.lock.aria": "你的专属运势：即将推出",
       "uxt.loading": "正在准备今日之牌…",
       "uxt.note": "依据传统信仰，请自行判断"
     }
@@ -198,7 +204,7 @@
       : '<p class="lqt-hint">' + esc(t("uxt.tap")) + "</p>";
     var strip = m.week.map(function (x, i) {
       return '<li class="lqt-d' + (x.good ? " good" : "") + (i === 0 ? " now" : "") + '"><span class="lqt-wd">' + esc(WD[L] ? WD[L][x.wd] : WD.th[x.wd]) + '</span><span class="lqt-dn">' + x.d +
-        '</span><span class="lqt-dot"' + (x.good ? ' role="img" aria-label="' + esc(t("uxt.cal.good")) + '"' : ' aria-hidden="true"') + "></span></li>";
+        '</span><span class="lqt-dot" role="img" aria-label="' + esc(t(x.good ? "uxt.cal.good" : "uxt.cal.care")) + '"></span></li>';
     }).join("");
     return '<section class="lqt" data-i18n-skip="" aria-labelledby="lqtH" data-day="' + esc(m.day) + '" data-card="' + esc(m.id) + '">' +
       '<div class="lqt-top"><h2 class="lqt-h" id="lqtH">' + esc(t("uxt.h")) + '</h2><span class="lqt-date">' + esc(m.dateText) + "</span></div>" +

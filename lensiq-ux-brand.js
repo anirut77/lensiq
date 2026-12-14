@@ -42,7 +42,7 @@
     brand: { th: "ฝากดวง", en: "FakDuang", zh: "FakDuang" },            // consumer fortune brand (B2B products stay LENSIQ)
     fakjai: { th: "ฝากใจ", en: "FakJai", zh: "FakJai" },                // venting room (S8 module), working name
     "mor-hoo": { th: "หมอฮู้", en: "Master Hoo", zh: "胡大师" },         // fortune mascot (owner entry 116/117)
-    "p-hoo": { th: "พี่ฮู้", en: "Brother Hoo", zh: "胡哥" }             // ฝากใจ mascot: same owl, hoodie, no glasses
+    "p-hoo": { th: "พี่ฮู้", en: "P'Hoo", zh: "胡哥" }                  // ฝากใจ mascot: same owl, hoodie, no glasses (EN / ZH: owner entry 132)
   };
   /** which names are still drafts, per language */
   var DRAFT = { th: false, en: true, zh: true };

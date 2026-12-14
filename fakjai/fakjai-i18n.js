@@ -7,7 +7,7 @@
   const NAMES = {
     th: { name: "ฝากใจ", mascot: "พี่ฮู้" },
     en: { name: "FakJai", mascot: "P'Hoo" },
-    zh: { name: "FakJai", mascot: "阿胡哥" },
+    zh: { name: "FakJai", mascot: "胡哥" },
   };
   /** @type {Record<string, Record<string, string>>} */
   const STR = {
