@@ -77,22 +77,23 @@ export function summarize(detail) {
   return { perTopic, confusions };
 }
 
-/** leave-one-out on the bank's own phrasings: each phrasing is matched against the bank without it @param {any} bank parsed @param {{lang?: string}} [o] */
+/** leave-one-out on the bank's own phrasings: each phrasing is matched with itself taken out of its intent (the index is built once;
+ *  the word / character weights (idf) stay those of the whole bank) @param {any} bank parsed @param {{lang?: string}} [o] */
 export function looBank(bank, o = {}) {
   const M = require(join(MODULE, "hoochat-match.js"));
   const lang = o.lang || "th", detail = [];
   const out = { total: 0, correct: 0, clarify: 0, wrong: 0, none: 0 };
-  for (const it of bank.intents) {
-    const list = it.phrasings[lang] || [];
-    list.forEach((p, i) => {
-      const intents = bank.intents.map(x => x.id !== it.id ? x : Object.assign({}, x, { phrasings: Object.assign({}, x.phrasings, { [lang]: list.filter((_, k) => k !== i) }) }));
-      const ix = M.buildIndex({ topics: bank.topics, intents, answers: [] }, { lang });
-      const r = M.match(ix, p, {});
+  const ix = M.buildIndex({ topics: bank.topics, intents: bank.intents, answers: [] }, { lang });
+  for (const it of ix.list) {
+    for (let i = 0; i < it.ph.length; i++) {
+      const p = it.ph.splice(i, 1)[0];
+      const r = M.match(ix, p.n, {});
+      it.ph.splice(i, 0, p);
       out.total++;
       const ok = r.action === "answer" && r.intent === it.id;
       if (ok) out.correct++; else if (r.action === "clarify") out.clarify++; else if (r.action === "answer") out.wrong++; else out.none++;
       detail.push({ id: it.id + "#" + i, gold: it.id, got: r.intent || null, action: r.action, ok });
-    });
+    }
   }
   const s = summarize(detail);
   return Object.assign(out, { accuracy: out.total ? Math.round(out.correct / out.total * 1000) / 1000 : 0, perTopic: s.perTopic, confusions: s.confusions,

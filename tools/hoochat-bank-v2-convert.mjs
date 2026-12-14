@@ -15,7 +15,7 @@
 //     accept: the fixed paths that answer an intent first BY DESIGN (docs/HOOCHAT-BANK-V2.md section 2) count as right for it:
 //     heavy distress -> the crisis net / the distress kind (ฝากใจ + help panel); "are you an AI" -> the truthful fixed answer.
 // The text is NOT edited here: the hand edits (owner entry 147: sensitive rewrite, 3rd-bubble de-duplication, rule fixes) live in the
-// repo copy hoochat/bank-v2/*.jsonl and are reviewed as diffs. Never reads _bad/ or _redo-*; no network; prints ids and counts only.
+// repo copy (the module's bank-v2 folder, *.jsonl) and are reviewed as diffs. Never reads _bad/ or _redo-*; no network; prints ids and counts only.
 //   node tools/hoochat-bank-v2-convert.mjs --src <draft folder> --out <folder>                     bank files (one per topic + topics.jsonl)
 //   node tools/hoochat-bank-v2-convert.mjs --testset <testset.jsonl> --src <draft folder> --out <file.jsonl> [--strip-tags]
 // Tests: tests/unit/hoochat-s29-1214.test.js (C1).

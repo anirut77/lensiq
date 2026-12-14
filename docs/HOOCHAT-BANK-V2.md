@@ -82,17 +82,23 @@ answer), unchanged.
    เยอะ ชนะ), common typos (ความลัก การเงิล อาชีบ สุขภาบ เปน มหาลัย …), a small slang list (ตังค์ -> เงิน, บอส / เจ้านาย ->
    หัวหน้า, เดือนถัดไป -> เดือนหน้า …), question tails (มั้ย ป่ะ รึเปล่า หรือเปล่า -> ไหม; ยังไง เป็นไง -> อย่างไร). ไม่ is
    never changed.
-2. Score each intent: character 2- and 3-grams (tone marks and month words left out), idf-weighted, best phrasing by
-   (Dice + phrasing cover) / 2; an intent keyword lifts the score (x + (1 - x) * 0.55), a topic keyword a little (0.10).
+2. Score each intent (S29): cosine of the message with the intent CENTROID (the normalised sum of its phrasings), features =
+   character 2- and 3-grams + words (Intl.Segmenter "th"; tone marks and month words left out), idf-weighted over intents
+   (`MIX` in the code; the S28 best-phrasing score is kept behind `MIX.best`, now 0). An intent keyword lifts the score
+   (x + (1 - x) * 0.55), a topic keyword a little (0.10); a keyword hit lying wholly inside another intent's longer hit
+   ("ฤกษ์" inside "ฤกษ์แต่ง") does not count.
 3. Context (memory of the page only, 30 minutes, kept only by a v2 answer): "แล้ว…ล่ะ / what about… / 那…呢" with nothing else
    = the same intent (month moved if said); with a new topic = that topic, the month kept.
-4. Decide: answer when the top score >= 0.45 and leads by >= 0.10 (sensitive intents: >= 0.60 and >= 0.20) AND, if the
-   person named a topic, the top intent is in that topic. Otherwise ONE clarifying question ("ขอถามก่อนนิดนึง คุณอยากรู้
+4. Decide: answer when the top score >= 0.20 and leads by >= 0.03 (sensitive intents: >= 0.35 and >= 0.10; two or more topics
+   named: a lead of >= 0.15) AND, if the person named a topic, the top intent is in that topic (S29 values; S28 had 0.45 / 0.10,
+   0.60 / 0.20 on the n-gram scale). Otherwise ONE clarifying question ("ขอถามก่อนนิดนึง คุณอยากรู้
    เรื่องไหนมากกว่ากัน") with 2-3 chips: the best intent of each named topic, or the named topic's intents, or the best
    intents; a chip carries its intent id and is answered directly. Otherwise "none" -> the old path. A clarify is free.
 
-Thresholds were set with leave-one-out on the fixture bank's own phrasings (45 / 48 right, 2 asked back, 0 wrong), never on
-a testset; they must be re-checked the same way on the real bank before the testset is measured.
+S28 thresholds were set with leave-one-out on the fixture bank's own phrasings, never on a testset. S29 re-set the scorer and
+thresholds with leave-one-out on the REAL bank's own phrasings (`node tools/hoochat-eval.mjs --phase <p> --bank <folder> --loo`),
+plus a builder-written list of off-topic probes kept out of the repo; never on testset rows. Intent keywords (S29, hand-written
+from INTENTS-TH.md and the bank's phrasings) make that leave-one-out figure somewhat optimistic.
 
 ## 3. Delivery (`hoochat/hoochat-deliver.js`, for bank, v2, mock AND AI replies)
 
@@ -124,9 +130,24 @@ Synthetic fixture result (source: synthetic, `tests/fixtures/hoochat-v2/`, 56 ro
 0 %, 0 wrong on sensitive, 0 out-of-scope answered. The fixture is small and written by the builder, so this only shows the
 pipeline works; the real figure comes from Codex's testset (600 + 60 rows) against the real bank.
 
-## 6. Loading a v2 bank in the browser (not built)
+## 6. S29 additions (owner entries 146 / 147)
+
+- **Data**: `hoochat/bank-v2/*.jsonl` = Codex's v2 drafts converted to this schema by `tools/hoochat-bank-v2-convert.mjs`
+  (mechanical: ids `<topic>.<intent>`, th / en / zh labels, `ask` from `ask_back` + `chips`; 189 drafts with chips but no
+  question got a plain question), then edited by hand (reviewed as diffs): the four sensitive intents rewritten, 3rd bubbles
+  de-duplicated per topic, rule fixes, intent keywords. Status: every row `draft`, the sensitive rewrites `needs-expert-review`;
+  none approved (the owner / expert approves). The Desktop originals are untouched. Not loaded by any page.
+- **status** `needs-expert-review`: valid, shown only in dev mode (like a draft), never to customers.
+- **care / panel** (intent): a care intent (the sensitive ones) is answered before the birth-data and credit steps, free, with
+  no slot and no fortune wording, and keeps no follow-up context; `panel: true` adds the help panel (ฝากใจ room + 1323 / 1669).
+  With no usable answer (customers, nothing approved) the fixed distress answer + panel is shown, never a fortune.
+- **testset**: `accept` = fixed paths that answer the intent first by design (heavy distress -> `@crisis` / `@distress`;
+  "are you an AI" -> `@aiq`), counted right. The eval also prints per-topic figures and the worst confusions (ids only).
+
+## 7. Loading a v2 bank in the browser
 
 The page has `connect-src 'none'` and the module has no network code, so a bank must arrive as a script file that sets
-`window.LQHooBankV2` (the parsed `{topics, intents, answers}` or the raw JSONL text) loaded before `hoochat-core.js`. That
-file is generated from APPROVED rows only after the owner's review, the same way as the old bank (`tools/hoochat-bank-import.mjs`);
-the generator is not built yet.
+`window.LQHooBankV2` (the parsed `{topics, intents, answers}` or the raw JSONL text) loaded before `hoochat-core.js`.
+Generator (S29): `node tools/hoochat-bank-v2-build.mjs hoochat/bank-v2 --out <file.js> [--drafts]`: every row checked, APPROVED
+rows only by default (today: an empty bank), `--drafts` adds draft / needs-expert-review rows for the owner's dev-mode try-out.
+The output is not committed and no page or script list loads it: dormant until the owner approves rows and asks to wire it.
