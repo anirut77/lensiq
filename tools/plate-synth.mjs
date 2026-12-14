@@ -4,12 +4,23 @@
 //   SYNTHETIC PLATES ARE FOR TRAINING / ROBUSTNESS ONLY. Accuracy is measured ONLY on the owner's real photos
 //   (intake/plates, tools/plate-field-eval.mjs); a number measured on these images is never reported as product accuracy.
 //
-// Everything runs on this machine: no network, no downloads; the only font is Prompt (SIL OFL 1.1) already in the repo
-// (vendor/fonts/prompt). The output goes OUTSIDE the repo (default ~/Desktop/LENSIQ-review/plates/synth) and is never
+// Everything runs on this machine: no network, no downloads. The plate font is TH Sarabun New (owner decision 132-6, SIPA
+// licence: training-only use, never redistributed): the font file is NEVER in the repo and never fetched by this tool; it
+// is found by --font PATH, the LQ_PLATE_FONT environment variable, or the usual font folders (~/Library/Fonts ...), and the
+// tool stops with a clear error when it is missing. Prompt (SIL OFL 1.1, vendor/fonts/prompt in the repo) is only an
+// explicit fallback (--font-fallback prompt), marked in every ground-truth file.
+// The output goes OUTSIDE the repo (default ~/Desktop/LENSIQ-review/plates/synth) and is never
 // committed. It never reads ~/LENSIQ-field/intake and never writes into the owner's real photo / training folders.
 //
 //   node tools/plate-synth.mjs [--count N] [--seed N] [--out DIR] [--scenes DIR] [--styles a,b] [--frame WxH]
-//                              [--no-aug] [--python PATH]
+//                              [--no-aug] [--python PATH] [--font PATH | --font-fallback prompt]
+//                              [--allow-unconfirmed] [--skip-letters ฬฮ] [--taxi-series ทก,ทข]
+//     --font    the TH Sarabun New file (default: LQ_PLATE_FONT, then THSarabunNew Bold.ttf / THSarabunNew.ttf in the font
+//               folders, PLATE_FONT.defaultDirs)        --font-fallback prompt  render with the in-repo Prompt instead
+//     --allow-unconfirmed  allow the parked-74 plate types (EXTRA_STYLES) in --styles: their colours / layouts are NOT
+//               confirmed by the owner, so they are never in the default set and every row / gt file says UNCONFIRMED
+//     --skip-letters  consonants never used (letters the DLT skips; default none)
+//     --taxi-series   letter pairs taxi plates use (default: any two consonants)
 //     --count   images (default 200)          --seed  deterministic seed (default 20261213)
 //     --out     output folder (default ~/Desktop/LENSIQ-review/plates/synth)
 //     --scenes  folder with blank-plate scenes L01.png ... L04.png (default ~/Desktop/LENSIQ-review/ux/images-in);
@@ -49,13 +60,26 @@ export const SYNTHETIC_NOTE = "SYNTHETIC plate image, for training / robustness 
 export const DEFAULT_OUT = join(homedir(), "Desktop", "LENSIQ-review", "plates", "synth");
 export const DEFAULT_SCENES = join(homedir(), "Desktop", "LENSIQ-review", "ux", "images-in");
 export const SCENE_CODES = Object.freeze(["L01", "L02", "L03", "L04"]);
-/** the only font: Prompt (Cadson Demak, SIL OFL 1.1), Thai + Latin subsets already shipped in the repo */
+/** the explicit fallback font: Prompt (Cadson Demak, SIL OFL 1.1), Thai + Latin subsets already shipped in the repo */
 export const FONT = Object.freeze({
   name: "Prompt", weight: 600, thai: "vendor/fonts/prompt/prompt-600-thai.woff2", latin: "vendor/fonts/prompt/prompt-600-latin.woff2",
   licence: "vendor/fonts/prompt/OFL.txt"
 });
+/**
+ * the plate font (owner decision 132-6): TH Sarabun New, Thai letters with heads like the real plates. SIPA licence:
+ * training-only use here, not redistributed; the file stays outside the repo (.gitignore) and is never downloaded.
+ */
+export const PLATE_FONT = Object.freeze({
+  name: "TH Sarabun New",
+  files: Object.freeze(["THSarabunNew Bold.ttf", "THSarabunNew-Bold.ttf", "TH Sarabun New Bold.ttf", "THSarabunNew.ttf", "TH Sarabun New.ttf"]),
+  env: "LQ_PLATE_FONT",
+  licence: "SIPA national font licence (TH Sarabun New); training-only use, not redistributed, never committed to the repo",
+  /** @param {string} home */
+  defaultDirs: home => [join(home, "Library", "Fonts"), "/Library/Fonts", join(home, ".local", "share", "fonts"), join(home, ".fonts"),
+    "/usr/share/fonts/truetype/thai", "/usr/share/fonts/truetype", "/usr/local/share/fonts"]
+});
 
-const C = { white: "#fbfbf7", black: "#111111", blue: "#1b3fa0", green: "#1f7a3a", yellow: "#f5c400" };
+const C = { white: "#fbfbf7", black: "#111111", blue: "#1b3fa0", green: "#1f7a3a", yellow: "#f5c400", red: "#c8102e" };
 /**
  * Plate styles generated. Only colour classes we are confident about are here; unsure ones (red dealer plates, green
  * background, small four-wheel / tuk-tuk for hire, numeric commercial plates, graphic auction plates) are listed in
@@ -75,6 +99,47 @@ export const STYLES = Object.freeze({
   moto_hire: Object.freeze({ kind: "moto", bgName: "yellow", fgName: "black", bg: C.yellow, fg: C.black, category: "moto", weight: 0.08,
     rule: "รถจักรยานยนต์สาธารณะ (วินมอเตอร์ไซค์รับจ้าง): พื้นเหลือง ตัวอักษรดำ 3 บรรทัด" })
 });
+/**
+ * The plate types parked item 74 lists as not built yet (owner decision 132-6: "add them when sure of colours").
+ * NONE is confirmed by the owner: colours / layouts below are the builder's best reading, so they are never in the default
+ * set, need allowUnconfirmed (--allow-unconfirmed), and every spec / gt file / label row says UNCONFIRMED. When the owner
+ * confirms a type, it moves to STYLES (with a relock of the plate-synth tests). Not generated at all (no layout to go on):
+ * diplomatic / government / military plates.
+ */
+const X = (/** @type {Record<string, any>} */ o) => Object.freeze({ kind: "car", layout: "car", confirmed: false, source: "parked 74 (owner decision 132-6)", weight: 0.125, ...o });
+export const EXTRA_STYLES = Object.freeze({
+  red_dealer: X({ bgName: "red", fgName: "black", bg: C.red, fg: C.black, category: "red",
+    rule: "ป้ายแดง (รถใหม่ยังไม่จดทะเบียน, ผู้จำหน่าย): พื้นแดง ตัวอักษรดำ — ยังไม่ยืนยันสีและรูปแบบตัวอักษร" }),
+  green_white: X({ bgName: "green", fgName: "white", bg: C.green, fg: C.white, category: "green",
+    rule: "ป้ายพื้นเขียว ตัวอักษรขาว — ยังไม่ยืนยันว่าเป็นรถประเภทใด" }),
+  white_red: X({ bgName: "white", fgName: "red", bg: C.white, fg: C.red, category: "red",
+    rule: "ป้ายพื้นขาว ตัวอักษรแดง — ยังไม่ยืนยันว่าเป็นรถประเภทใด" }),
+  small_hire: X({ bgName: "yellow", fgName: "blue", bg: C.yellow, fg: C.blue, category: "yellow",
+    rule: "รถยนต์สี่ล้อเล็กรับจ้าง: พื้นเหลือง ตัวอักษรน้ำเงิน — ยังไม่ยืนยัน (รายงาน S12 เดาว่าตัวเขียว)" }),
+  tuktuk: X({ bgName: "yellow", fgName: "green", bg: C.yellow, fg: C.green, category: "yellow",
+    rule: "รถยนต์สามล้อรับจ้าง (ตุ๊กตุ๊ก): พื้นเหลือง ตัวอักษรเขียว — ยังไม่ยืนยัน (รายงาน S12 เดาว่าตัวน้ำเงิน); ขนาดป้ายใช้ของรถยนต์" }),
+  numeric: X({ layout: "numeric", bgName: "white", fgName: "black", bg: C.white, fg: C.black, category: "white",
+    rule: "ป้ายเลขล้วน (รถตาม พ.ร.บ.การขนส่งทางบก เช่น 71-2345): พื้นขาว ตัวอักษรดำ — ยังไม่ยืนยันสีตามประเภทรถ" }),
+  auction: X({ bgName: "white", fgName: "black", bg: C.white, fg: C.black, category: "white",
+    rule: "ป้ายประมูล (พื้นลายกราฟิก ตัวอักษรดำ): ลายเป็นลายนามธรรม ไม่ใช่ลายจริงของจังหวัดใด — ยังไม่ยืนยัน" }),
+  betong: X({ bgName: "white", fgName: "black", bg: C.white, fg: C.black, category: "white",
+    rule: "ป้ายเบตง (บรรทัดล่าง \"เบตง\" แทนชื่อจังหวัด) รถยนต์ส่วนบุคคล: พื้นขาว ตัวอักษรดำ — ยังไม่ยืนยันรูปแบบ" })
+});
+/** @param {string} id @returns {any} */
+const styleOf = id => (Object.prototype.hasOwnProperty.call(STYLES, id) ? STYLES[/** @type {keyof typeof STYLES} */ (id)]
+  : Object.prototype.hasOwnProperty.call(EXTRA_STYLES, id) ? EXTRA_STYLES[/** @type {keyof typeof EXTRA_STYLES} */ (id)] : null);
+const ALL_IDS = () => [...Object.keys(STYLES), ...Object.keys(EXTRA_STYLES)].join(", ");
+/** @param {string[]} styles @param {boolean} [allowUnconfirmed] */
+function checkStyles(styles, allowUnconfirmed) {
+  for (const s of styles) {
+    const st = styleOf(s);
+    if (!st) throw new Error(`unknown plate style "${s}" (use ${ALL_IDS()})`);
+    if (st.confirmed === false && !allowUnconfirmed) {
+      throw new Error(`plate style "${s}" is UNCONFIRMED (parked item 74: the owner has not confirmed its colours / layout), so it is ` +
+        "never in the default set; pass --allow-unconfirmed (allowUnconfirmed: true) to generate it, labelled UNCONFIRMED");
+    }
+  }
+}
 /** plate sizes in mm (car 340 x 150, motorcycle 172 x 122): the renderer draws at this aspect */
 const PLATE_MM = Object.freeze({ car: [340, 150], moto: [172, 122] });
 export const AUG_KINDS = Object.freeze(["angle", "perspective", "blur", "night", "rain", "glare", "dirt", "lowres"]);
@@ -83,6 +148,7 @@ const CONS = [..."กขคฆงจฉชซฌญฎฏฐฑฒณดตถ�
 const PROVS = LQ.PROVINCES.filter((/** @type {{id: string}} */ p) => p.id !== "betong"); // Betong has its own special plate
 const GROUNDS = ["#4b5263", "#5a5f66", "#3d4148", "#6b6f73", "#7a7466"];
 const BODIES = ["#e8e8e8", "#b9bec6", "#2a2d33", "#8e1b1b", "#24477a", "#6d737f", "#c9b48a"];
+const PASTELS = ["#f7d9e3", "#d9ecf7", "#fff4c2", "#dff5dc", "#efe0f7", "#fde3cf", "#d6f2ef"];
 
 /** @typedef {{code: string, file: string, width: number, height: number, quad: number[][] | null}} Scene */
 
@@ -97,22 +163,47 @@ const tools = R => {
 const r2 = (/** @type {number} */ v) => Math.round(v * 100) / 100;
 
 /**
- * exact plate text for a style: car "1กข 2345" (optional leading digit, two consonants, 1-4 digits) + province line;
- * motorcycle line 1 "1กข" / "กขค" / "กข", line 2 province, line 3 1-3 digits (labelling sheet: line 1 + line 3)
- * @param {string} style @param {() => number} R
+ * character-set options: skipLetters (consonants never used, e.g. letters the DLT skips), taxiSeries (letter pairs taxi
+ * plates use). Defaults: none -> exactly the plate-synth-v1 stream.
+ * @param {{skipLetters?: string[], taxiSeries?: string[]}} [o]
  */
-export function plateText(style, R) {
-  const st = STYLES[/** @type {keyof typeof STYLES} */ (style)];
-  if (!st) throw new Error(`unknown plate style "${style}" (use ${Object.keys(STYLES).join(", ")})`);
+function charset(o = {}) {
+  const skip = o.skipLetters || [], series = o.taxiSeries || [];
+  for (const c of skip) if (typeof c !== "string" || c.length !== 1 || !CONS.includes(c)) throw new Error(`skip letter "${c}" is not a plate consonant (${CONS.join("")})`);
+  for (const p of series) {
+    if (typeof p !== "string" || p.length !== 2 || ![...p].every(c => CONS.includes(c))) throw new Error(`taxi series "${p}" must be two plate consonants`);
+    if ([...p].some(c => skip.includes(c))) throw new Error(`taxi series "${p}" uses a skipped letter`);
+  }
+  const cons = skip.length ? CONS.filter(c => !skip.includes(c)) : CONS;
+  if (cons.length < 2) throw new Error("skip letters leave fewer than 2 consonants");
+  return { cons, series };
+}
+
+/**
+ * exact plate text for a style: car "1กข 2345" (optional leading digit, two consonants, 1-4 digits) + province line;
+ * motorcycle line 1 "1กข" / "กขค" / "กข", line 2 province, line 3 1-3 digits (labelling sheet: line 1 + line 3);
+ * numbers-only "71-2345" (group 10-99 + 0001-9999) + province line; Betong: car text + "เบตง"
+ * @param {string} style @param {() => number} R @param {{skipLetters?: string[], taxiSeries?: string[]}} [o]
+ */
+export function plateText(style, R, o = {}) {
+  const st = styleOf(style);
+  if (!st) throw new Error(`unknown plate style "${style}" (use ${ALL_IDS()})`);
+  const { cons, series } = charset(o);
   const { pick, weighted, digits } = tools(R);
-  const prov = R() < 0.3 ? PROVS.find((/** @type {{id: string}} */ p) => p.id === "bangkok") : pick(PROVS);
+  const prov = style === "betong" ? LQ.PROVINCES.find((/** @type {{id: string}} */ p) => p.id === "betong")
+    : R() < 0.3 ? PROVS.find((/** @type {{id: string}} */ p) => p.id === "bangkok") : pick(PROVS);
+  if (st.layout === "numeric") {
+    const line1 = `${10 + Math.floor(R() * 90)}-${String(1 + Math.floor(R() * 9999)).padStart(4, "0")}`;
+    return { plate: line1, key: line1.replace("-", ""), line1, line2: prov.th, line3: "", province: prov.id };
+  }
   if (st.kind === "car") {
     const pre = R() < 0.5 ? String(1 + Math.floor(R() * 9)) : "";
-    const line1 = `${pre}${pick(CONS)}${pick(CONS)} ${digits(1 + weighted([0.1, 0.15, 0.25, 0.5]))}`;
+    const letters = style === "taxi" && series.length ? pick(series) : pick(cons) + pick(cons);
+    const line1 = `${pre}${letters} ${digits(1 + weighted([0.1, 0.15, 0.25, 0.5]))}`;
     return { plate: line1, key: line1.replace(" ", ""), line1, line2: prov.th, line3: "", province: prov.id };
   }
   const form = weighted([0.4, 0.3, 0.3]);
-  const line1 = form === 0 ? String(1 + Math.floor(R() * 9)) + pick(CONS) + pick(CONS) : form === 1 ? pick(CONS) + pick(CONS) + pick(CONS) : pick(CONS) + pick(CONS);
+  const line1 = form === 0 ? String(1 + Math.floor(R() * 9)) + pick(cons) + pick(cons) : form === 1 ? pick(cons) + pick(cons) + pick(cons) : pick(cons) + pick(cons);
   const line3 = digits(1 + weighted([0.1, 0.2, 0.7]));
   return { plate: `${line1} ${line3}`, key: line1 + line3, line1, line2: prov.th, line3, province: prov.id };
 }
@@ -152,20 +243,27 @@ const bounds = q => [Math.min(...q.map(p => p[0])), Math.min(...q.map(p => p[1])
 
 /**
  * deterministic specs (one plate per image)
- * @param {{seed?: number, count?: number, styles?: string[], frame?: number[], scenes?: Scene[], aug?: Record<string, number>}} [o]
+ * (the default styles are STYLES; EXTRA_STYLES only with allowUnconfirmed; font = the font NAME recorded per spec, fontFile =
+ * its file name only, never a path)
+ * @param {{seed?: number, count?: number, styles?: string[], frame?: number[], scenes?: Scene[], aug?: Record<string, number>,
+ *   allowUnconfirmed?: boolean, skipLetters?: string[], taxiSeries?: string[], font?: string, fontFile?: string}} [o]
  */
 export function makeSpecs(o = {}) {
   const seed = o.seed == null ? 20261213 : o.seed, count = o.count == null ? 200 : o.count;
   const styles = o.styles && o.styles.length ? o.styles : Object.keys(STYLES);
-  for (const s of styles) if (!(s in STYLES)) throw new Error(`unknown plate style "${s}" (use ${Object.keys(STYLES).join(", ")})`);
+  checkStyles(styles, o.allowUnconfirmed);
+  const chars = { skipLetters: o.skipLetters || [], taxiSeries: o.taxiSeries || [] };
+  charset(chars); // validate once, before anything is drawn
   const probs = o.aug || AUG_DEFAULT, frame0 = o.frame || [800, 450], scenes = o.scenes || [];
   const master = LQ.rng(seed), out = [];
-  const weights = styles.map(s => STYLES[/** @type {keyof typeof STYLES} */ (s)].weight);
+  const weights = styles.map(s => styleOf(s).weight);
   for (let i = 0; i < count; i++) {
     const sseed = Math.floor(master() * 4294967296);
     const R = LQ.rng(sseed || 1), T = tools(R);
-    const style = styles[T.weighted(weights)], st = STYLES[/** @type {keyof typeof STYLES} */ (style)];
-    const text = plateText(style, R);
+    const style = styles[T.weighted(weights)], st = styleOf(style);
+    const text = plateText(style, R, chars);
+    // auction plates: an abstract pastel graphic (not any province's real design), drawn from the same seeded stream
+    const graphic = style === "auction" ? { stops: [0, 1, 2].map(() => T.pick(PASTELS)), angle: r2(T.U(-35, 35)), waves: Math.round(T.U(2, 6)) } : null;
     const aug = sampleAug(probs, R);
     const scene = scenes.length ? T.pick(scenes) : null;
     const [W, H] = scene ? [scene.width, scene.height] : frame0;
@@ -199,7 +297,10 @@ export function makeSpecs(o = {}) {
       i, file: `syn-${String(seed)}-${String(i).padStart(6, "0")}.png`, seed: sseed, style, kind: st.kind,
       category: aug.night && st.kind === "car" ? "night" : st.category, bg: st.bg, fg: st.fg, ...text,
       frame: [W, H], scene: scene ? scene.code : null, sceneFile: scene ? scene.file : null, plainBg,
-      plateSize: [...mm], quad, box, aug, synthetic: true, version: SPEC_VERSION
+      plateSize: [...mm], quad, box, aug, synthetic: true, version: SPEC_VERSION,
+      // only the new, unconfirmed types and an explicit font add fields: the default plate-synth-v1 specs stay byte-identical
+      ...(st.confirmed === false ? { colourConfirmed: false } : {}), ...(graphic ? { graphic } : {}),
+      ...(o.font ? { font: o.font } : {}), ...(o.fontFile ? { fontFile: basename(o.fontFile) } : {})
     });
   }
   return out;
@@ -211,8 +312,16 @@ export function groundTruth(s) {
   return {
     file: s.file, synthetic: true, version: s.version, seed: s.seed, style: s.style, kind: s.kind, category: s.category, bg: s.bg, fg: s.fg,
     plate: s.plate, key: s.key, line1: s.line1, line2: s.line2, line3: s.line3, province: s.province, provinceEn: prov ? prov.en : "",
-    frame: s.frame, box: s.box, quad: s.quad, scene: s.scene, aug: s.aug, font: `${FONT.name} ${FONT.weight} (SIL OFL 1.1)`, note: SYNTHETIC_NOTE
+    frame: s.frame, box: s.box, quad: s.quad, scene: s.scene, aug: s.aug, font: fontLabel(s.font),
+    ...(s.fontFile ? { fontFile: s.fontFile } : {}), ...(s.colourConfirmed === false ? { colourConfirmed: false, unconfirmed: UNCONFIRMED_NOTE } : {}),
+    ...(s.graphic ? { graphic: s.graphic } : {}), note: SYNTHETIC_NOTE
   };
+}
+const UNCONFIRMED_NOTE = "UNCONFIRMED plate type (parked item 74): colours / layout not confirmed by the owner yet";
+/** @param {string} [name] */
+function fontLabel(name) {
+  if (name === PLATE_FONT.name) return `${PLATE_FONT.name} (${PLATE_FONT.licence})`;
+  return `${FONT.name} ${FONT.weight} (SIL OFL 1.1)${name === FONT.name ? ", fallback instead of TH Sarabun New" : ""}`;
 }
 
 const csvCell = (/** @type {any} */ v) => { const t = v == null ? "" : String(v); return /[",\r\n]/.test(t) ? `"${t.replace(/"/g, '""')}"` : t; };
@@ -222,7 +331,8 @@ export function labelsCsv(specs) {
   for (const s of specs) {
     const kinds = AUG_KINDS.filter(k => s.aug[k]);
     rows.push([s.file, s.category, s.plate, s.province, ...s.box, "synthetic", "y",
-      `SYNTHETIC training/robustness only; style=${s.style}; scene=${s.scene || "plain"}; aug=${kinds.join("+") || "none"}`].map(csvCell).join(","));
+      `SYNTHETIC training/robustness only; style=${s.style}; scene=${s.scene || "plain"}; aug=${kinds.join("+") || "none"}` +
+      (s.colourConfirmed === false ? "; UNCONFIRMED colours/layout (parked 74)" : "")].map(csvCell).join(","));
   }
   return rows.join("\n") + "\n";
 }
@@ -283,6 +393,47 @@ function head(f) {
   const fd = openSync(f, "r");
   try { const b = Buffer.alloc(64); const n = readSync(fd, b, 0, 64, 0); return b.subarray(0, n); } finally { closeSync(fd); }
 }
+
+/** TrueType, "true", OpenType CFF, collection, WOFF, WOFF2 */
+const FONT_MAGIC = ["00010000", "74727565", "4f54544f", "74746366", "774f4646", "774f4632"];
+/** @param {string} p @param {string} how @param {string} repo */
+function fontFile(p, how, repo) {
+  if (!existsSync(p)) throw new Error(`${how}: the plate font file ${p} does not exist (${PLATE_FONT.name} is never downloaded by this tool: place the file and pass its path)`);
+  const real = realpathSync(p);
+  if (!statSync(real).isFile()) throw new Error(`${how}: ${p} is not a file`);
+  if (within(real, repo)) {
+    throw new Error(`${how}: refusing the font ${p}: it is inside the repo. ${PLATE_FONT.name} (${PLATE_FONT.licence}) and any other font for ` +
+      "this tool stay outside the repo (e.g. ~/Library/Fonts); use --font-fallback prompt for the repo's own OFL font");
+  }
+  if (!FONT_MAGIC.includes(head(real).subarray(0, 4).toString("hex"))) throw new Error(`${how}: ${p} is not a font file (TrueType / OpenType / WOFF expected)`);
+  return real;
+}
+/**
+ * the plate font: --font PATH, else LQ_PLATE_FONT, else the first PLATE_FONT.files name found in the search folders; or the
+ * in-repo Prompt when fallback "prompt" is asked for explicitly. A configured path that is missing / not a font is an error,
+ * never silently replaced. Not found: a clear error (nothing is downloaded).
+ * @param {{font?: string, fallback?: string, env?: Record<string, string | undefined>, dirs?: string[], repo?: string, home?: string}} [o]
+ * @returns {{name: string, file: string, source: string, fallback: boolean}}
+ */
+export function findPlateFont(o = {}) {
+  const repo = o.repo || REPO, env = o.env || process.env, dirs = o.dirs || PLATE_FONT.defaultDirs(o.home || homedir());
+  if (o.font && o.fallback) throw new Error("use --font PATH or --font-fallback prompt, not both");
+  if (o.fallback) {
+    if (o.fallback !== "prompt") throw new Error(`--font-fallback "${o.fallback}": the only fallback is "prompt" (the repo's OFL Prompt font)`);
+    return { name: FONT.name, file: join(repo, FONT.thai), source: "--font-fallback", fallback: true };
+  }
+  if (o.font) return { name: PLATE_FONT.name, file: fontFile(resolve(o.font), "--font", repo), source: "--font", fallback: false };
+  const ev = env[PLATE_FONT.env];
+  if (ev) return { name: PLATE_FONT.name, file: fontFile(resolve(ev), PLATE_FONT.env, repo), source: PLATE_FONT.env, fallback: false };
+  for (const d of dirs) for (const n of PLATE_FONT.files) {
+    const f = join(d, n);
+    if (existsSync(f)) return { name: PLATE_FONT.name, file: fontFile(f, "font search", repo), source: "search", fallback: false };
+  }
+  throw new Error(`${PLATE_FONT.name} not found (owner decision 132-6: the synthetic plates are drawn with it). Place the font file ` +
+    `(e.g. "${PLATE_FONT.files[0]}" or "${PLATE_FONT.files[3]}") in ~/Library/Fonts, or pass --font PATH, or set ${PLATE_FONT.env}=PATH. ` +
+    `Searched: ${dirs.join(", ") || "(no folders)"}. This tool does not download fonts; the file is never put in the repo ` +
+    `(${PLATE_FONT.licence}). For the repo's OFL Prompt approximation pass --font-fallback prompt.`);
+}
 /**
  * the blank-plate scenes L01-L04 that exist (PNG), with their size and optional quad from L0x.json; [] when none
  * @param {string} dir @param {{home?: string}} [o] @returns {Scene[]}
@@ -323,15 +474,22 @@ export function syntheticSplit(specs) {
   return { rule: "synthetic-v1", synthetic: true, files, counts, sha256 };
 }
 
-const README = `SYNTHETIC Thai licence-plate images (tools/plate-synth.mjs, ${SPEC_VERSION}).
+/** @param {any[]} specs */
+const readme = specs => {
+  const f = specs.length ? specs[0].font : undefined;
+  const fontLine = f === PLATE_FONT.name ? `${PLATE_FONT.name} (${PLATE_FONT.licence}); the font file is not part of this folder`
+    : `${FONT.name} 600 (SIL OFL 1.1, vendor/fonts/prompt)${f === FONT.name ? ", explicit fallback instead of TH Sarabun New" : ""}, an approximation of the real plate typeface`;
+  const unconf = [...new Set(specs.filter(s => s.colourConfirmed === false).map(s => s.style))];
+  return `SYNTHETIC Thai licence-plate images (tools/plate-synth.mjs, ${SPEC_VERSION}).
 ${SYNTHETIC_NOTE}
 
 - For training / robustness only. Accuracy is measured ONLY on the owner's real photos (intake/plates).
 - Do NOT run "node tools/plate-train-prep.mjs split" on this folder: plate-split-v1 is the locked held-out rule for real photos.
   dataset/ here was written with the rule "synthetic-v1" (train / val only, never test).
-- Font: Prompt 600 (SIL OFL 1.1, vendor/fonts/prompt), an approximation of the real plate typeface (see SYNTH-REPORT-TH.md).
-- Do not publish or upload these images; they stay on this machine.
+- Font: ${fontLine} (see SYNTH-REPORT-TH.md).
+${unconf.length ? `- UNCONFIRMED plate types in this set (parked item 74, colours / layout not confirmed by the owner): ${unconf.join(", ")}.\n` : ""}- Do not publish or upload these images; they stay on this machine.
 `;
+};
 
 /**
  * plate-train-prep layout around the rendered photos/: blurred/ copies, gt/*.json, labelling sheet, privacy.json,
@@ -355,7 +513,7 @@ export function writeTrainRoot(root, specs) {
   writeFileSync(join(root, "labels", "privacy.json"), privacyText);
   writeFileSync(join(root, "labels", "blurred-index.json"), JSON.stringify({ files: idx }, null, 1));
   writeFileSync(join(root, "CONSENT.md"), "# Synthetic set: no real vehicles, no people (tools/plate-synth.mjs)\n\n" + SYNTHETIC_NOTE + "\n");
-  writeFileSync(join(root, "SYNTHETIC-README.txt"), README);
+  writeFileSync(join(root, "SYNTHETIC-README.txt"), readme(specs));
   const lab = parseLabels(csv);
   if (lab.errors.length) throw new Error("labelling sheet: " + lab.errors.join("; "));
   const split = syntheticSplit(specs);
@@ -366,21 +524,33 @@ export function writeTrainRoot(root, specs) {
   return { counts: r.counts, refused: r.refused, split: split.counts };
 }
 
-/** @param {string} specFile @param {string} out @param {{python?: string, repo?: string}} o */
+/**
+ * arguments of the Pillow renderer: the plate font path (--font), or --font-fallback prompt
+ * @param {string} specFile @param {string} out @param {{repo?: string, font?: {file: string, fallback: boolean} | null}} o
+ */
+export function renderArgs(specFile, out, o) {
+  const repo = o.repo || REPO, f = o.font;
+  return [join(repo, "tools", "plate_synth_render.py"), "--specs", specFile, "--out", out, "--repo", repo,
+    ...(f && !f.fallback ? ["--font", f.file] : ["--font-fallback", "prompt"])];
+}
+/** @param {string} specFile @param {string} out @param {{python?: string, repo?: string, font?: {file: string, fallback: boolean} | null}} o */
 function pythonRender(specFile, out, o) {
   const repo = o.repo || REPO, venv = join(repo, ".venv", "bin", "python");
   const py = o.python || process.env.LQ_PYTHON || (existsSync(venv) ? venv : "python3");
-  execFileSync(py, [join(repo, "tools", "plate_synth_render.py"), "--specs", specFile, "--out", out, "--repo", repo], { stdio: "inherit" });
+  execFileSync(py, renderArgs(specFile, out, o), { stdio: "inherit" });
 }
 
 /**
  * @param {string[]} argv
- * @param {{render?: (specFile: string, out: string) => Promise<void> | void, log?: (m: string) => void, err?: (m: string) => void,
- *   home?: string, repo?: string}} [io]
+ * @param {{render?: (specFile: string, out: string, opts: {font: {name: string, file: string, source: string, fallback: boolean} | null}) => Promise<void> | void,
+ *   log?: (m: string) => void, err?: (m: string) => void, home?: string, repo?: string, env?: Record<string, string | undefined>, fontDirs?: string[]}} [io]
+ *   (an injected renderer, used by tests, gets font null when no font is configured or found; the real Pillow renderer never runs without one)
  */
 export async function main(argv, io = {}) {
   const log = io.log || console.log, err = io.err || console.error, home = io.home || homedir(), repo = io.repo || REPO;
-  const a = { count: 200, seed: 20261213, out: DEFAULT_OUT, scenes: DEFAULT_SCENES, styles: /** @type {string[]} */ ([]), frame: [800, 450], aug: true, python: "" };
+  const env = io.env || process.env;
+  const a = { count: 200, seed: 20261213, out: DEFAULT_OUT, scenes: DEFAULT_SCENES, styles: /** @type {string[]} */ ([]), frame: [800, 450], aug: true, python: "",
+    font: "", fontFallback: "", allowUnconfirmed: false, skipLetters: /** @type {string[]} */ ([]), taxiSeries: /** @type {string[]} */ ([]) };
   try {
     for (let i = 0; i < argv.length; i++) {
       const k = argv[i], v = () => { const x = argv[++i]; if (x == null || x.startsWith("--")) throw new Error(`${k} needs a value`); return x; };
@@ -392,24 +562,42 @@ export async function main(argv, io = {}) {
       else if (k === "--frame") { const m = /^(\d+)x(\d+)$/.exec(v()); if (!m) throw new Error("--frame must be WxH"); a.frame = [Number(m[1]), Number(m[2])]; }
       else if (k === "--no-aug") a.aug = false;
       else if (k === "--python") a.python = v();
+      else if (k === "--font") a.font = v();
+      else if (k === "--font-fallback") a.fontFallback = v();
+      else if (k === "--allow-unconfirmed") a.allowUnconfirmed = true;
+      else if (k === "--skip-letters") a.skipLetters = [...v().replace(/[\s,]+/g, "")];
+      else if (k === "--taxi-series") a.taxiSeries = v().split(",").map(x => x.trim()).filter(Boolean);
       else throw new Error(`unknown argument ${k}`);
     }
     if (!(a.count > 0)) throw new Error("--count must be a positive integer");
     if (!Number.isInteger(a.seed) || a.seed < 0) throw new Error("--seed must be a non-negative integer");
     if (a.frame[0] < 200 || a.frame[1] < 120) throw new Error("--frame must be at least 200x120");
+    checkStyles(a.styles, a.allowUnconfirmed);
+    charset({ skipLetters: a.skipLetters, taxiSeries: a.taxiSeries });
     checkOut(a.out, { repo, home });
     checkClearable(a.out);
+    /** @type {{name: string, file: string, source: string, fallback: boolean} | null} */ let font = null;
+    try {
+      font = findPlateFont({ font: a.font, fallback: a.fontFallback, env, dirs: io.fontDirs || PLATE_FONT.defaultDirs(home), repo });
+    } catch (e) {
+      // a configured font that is wrong is always an error; "not found" is an error unless an injected renderer (tests) draws
+      if (a.font || a.fontFallback || env[PLATE_FONT.env] || !io.render) throw e;
+    }
     const scenes = findScenes(a.scenes, { home });
-    const specs = makeSpecs({ seed: a.seed, count: a.count, styles: a.styles, frame: a.frame, scenes, aug: a.aug ? AUG_DEFAULT : {} });
+    const specs = makeSpecs({ seed: a.seed, count: a.count, styles: a.styles, frame: a.frame, scenes, aug: a.aug ? AUG_DEFAULT : {},
+      allowUnconfirmed: a.allowUnconfirmed, skipLetters: a.skipLetters, taxiSeries: a.taxiSeries,
+      ...(font ? { font: font.name } : {}), ...(font && !font.fallback ? { fontFile: font.file } : {}) });
     for (const d of ["photos", "blurred", "gt", "dataset"]) rmSync(join(a.out, d), { recursive: true, force: true });
     mkdirSync(a.out, { recursive: true });
     const specFile = join(a.out, "specs.json");
     writeFileSync(specFile, JSON.stringify(specs, null, 1));
-    await (io.render ? io.render(specFile, a.out) : pythonRender(specFile, a.out, { python: a.python, repo }));
+    await (io.render ? io.render(specFile, a.out, { font }) : pythonRender(specFile, a.out, { python: a.python, repo, font }));
     const r = writeTrainRoot(a.out, specs);
     const by = (/** @type {string} */ k) => specs.reduce((/** @type {Record<string, number>} */ m, s) => { m[s[k]] = (m[s[k]] || 0) + 1; return m; }, {});
     log(`plate-synth: ${specs.length} synthetic images (seed ${a.seed}) -> ${a.out}\n  styles ${JSON.stringify(by("style"))}\n  categories ${JSON.stringify(by("category"))}` +
       `\n  scenes: ${scenes.length ? scenes.map(s => s.code + (s.quad ? "+quad" : "")).join(", ") : "none found (plain backgrounds)"}` +
+      `\n  font: ${font ? `${font.name}${font.fallback ? " (fallback)" : ` (${basename(font.file)}, via ${font.source})`}` : "none (injected renderer)"}` +
+      (specs.some(s => s.colourConfirmed === false) ? "\n  includes UNCONFIRMED plate types (parked 74): not for the default training set until the owner confirms" : "") +
       `\n  dataset (synthetic-v1, never test): ${JSON.stringify(r.counts)}\n  ${SYNTHETIC_NOTE}`);
     return 0;
   } catch (e) {
