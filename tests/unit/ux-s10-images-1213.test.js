@@ -34,6 +34,9 @@
 //   I9 decorative and display only: every image lazy (no eager), alt "", aria-hidden; no request API, no storage write, no
 //      random, no reading / share function touched; the module holds no user-facing text (no Thai, no CJK)
 //   I10 art/ux/manifest.json is deterministic: sorted keys, one-space indent, trailing newline, no time stamp
+// RE-LOCK relock3 (2026-12-14, slot S17b, owner entries 130 + 134 under 132-5 'relock the ?v pins of lensiq-ux-art.js'):
+// lensiq-ux-art.js bytes change again (mascot animations; X2 had already changed them at ?v=2), so its one MODULES entry is
+// "lensiq-ux-art.js?v=3" (was ?v=2). Only the ?v literal in I5 changed; nothing else.
 "use strict";
 const test = require("node:test");
 const assert = require("node:assert/strict");
@@ -185,7 +188,7 @@ test("I5 OFF = zero requests: only lensiq-ux.js MODULES loads lensiq-ux-art.js; 
   assert.ok(mods, "MODULES list");
   const names = [...mods[1].matchAll(/"([^"]+)"/g)].map(x => x[1]);
   assert.equal(names.filter(n => /^lensiq-ux-art\.js/.test(n)).length, 1, "one entry: " + names);
-  assert.ok(names.includes("lensiq-ux-art.js?v=2"), "?v=2 (relock1): " + names);
+  assert.ok(names.includes("lensiq-ux-art.js?v=3"), "?v=3 (relock3): " + names);
 });
 
 test("I6 inert when off: no element, no append, no listener, no observer, no class", () => {

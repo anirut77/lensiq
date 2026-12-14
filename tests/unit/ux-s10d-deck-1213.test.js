@@ -23,6 +23,9 @@
 //      lensiq-ux-art.js only (no page, no other script / stylesheet / json); item 5 (?v pins) makes D4's MODULES entry
 //      "lensiq-ux-art.js?v=2"; item 4 re-pins tools/build-site.mjs to its new bytes. D4 still pins the bytes of the budget pages
 //      and of all seven cat-*.html pages (the hero comes from the module, no page hook) and nav.js. D1 D2 D5 unchanged.
+// RE-LOCK relock2 (2026-12-14, slot S17b, owner entries 130 + 134 under 132-5 'relock the ?v pins of lensiq-ux-art.js'):
+// lensiq-ux-art.js bytes change again (mascot animations; X2 had already changed them at ?v=2), so its one MODULES entry is
+// "lensiq-ux-art.js?v=3" (was ?v=2). Only the ?v literal in D4 changed; nothing else.
 "use strict";
 const test = require("node:test");
 const assert = require("node:assert/strict");
@@ -128,7 +131,7 @@ test("D4 switch OFF: budget pages and cat-* pages keep their bytes; MODULES as o
   const mods = /var MODULES = \[([^\]]*)\]/.exec(read("lensiq-ux.js"));
   assert.ok(mods, "MODULES list");
   assert.deepEqual([...mods[1].matchAll(/"([^"]+)"/g)].map(x => x[1]), ["lensiq-ux-brand.js?v=1", "lensiq-ux-result.js?v=1",
-    "lensiq-ux-ritual.js?v=1", "lensiq-ux-today.js?v=1", "lensiq-ux-biz.js?v=1", "lensiq-ux-art.js?v=2", "lensiq-ux-deck.js?v=1"]); // relock1
+    "lensiq-ux-ritual.js?v=1", "lensiq-ux-today.js?v=1", "lensiq-ux-biz.js?v=1", "lensiq-ux-art.js?v=3", "lensiq-ux-deck.js?v=1"]); // relock1, relock2 (?v=3)
   for (const f of fs.readdirSync(ROOT).filter(n => /\.html$/.test(n))) {
     const t = read(f);
     assert.doesNotMatch(t, /art\/ux\//, f + " names art/ux/");

@@ -27,6 +27,9 @@
 //   H7 DOM, switch OFF (LQUX.on() false or missing) on the same pages: no element, no append, no listener, no observer
 //   H8 tools/ux-pages-codes.mjs lists G05-G11 on their cat-*.html rows; no wired G code is left unplaced
 //   H9 the cat-*.html pages, fakjai/fakjai.html and nav.js keep their bytes (no new page hook; the hero comes from the module)
+// RE-LOCK relock1 (2026-12-14, slot S17b, owner entries 130 + 134 under 132-5 'relock the ?v pins of lensiq-ux-art.js'):
+// lensiq-ux-art.js bytes change again (mascot animations; X2 had already changed them at ?v=2), so its one MODULES entry is
+// "lensiq-ux-art.js?v=3" (was ?v=2). Only the ?v literal in H4 (still the only MODULES change vs the pre-S15 list) changed; nothing else.
 "use strict";
 const test = require("node:test");
 const assert = require("node:assert/strict");
@@ -104,7 +107,7 @@ test("H4 ?v of lensiq-ux-art.js bumped to 2 (the only MODULES change); switch OF
   const mods = /var MODULES = \[([^\]]*)\]/.exec(read("lensiq-ux.js"));
   assert.ok(mods, "MODULES list");
   const names = [...mods[1].matchAll(/"([^"]+)"/g)].map(x => x[1]);
-  assert.deepEqual(names, MAIN_MODULES.map(n => (n === "lensiq-ux-art.js?v=1" ? "lensiq-ux-art.js?v=2" : n)));
+  assert.deepEqual(names, MAIN_MODULES.map(n => (n === "lensiq-ux-art.js?v=1" ? "lensiq-ux-art.js?v=3" : n)));
   assert.match(read("lensiq-config.js"), /"lensiq-ux\.js\?v=1"/);
   for (const f of fs.readdirSync(ROOT).filter(n => /\.html$/.test(n))) {
     const t = read(f);

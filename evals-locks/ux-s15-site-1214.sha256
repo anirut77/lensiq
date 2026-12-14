@@ -4,3 +4,8 @@
 9c82b53f411922a95dc1bb73fb55b02f1e846b365ae6d834582d4d7ed0b9ab8a  tests/unit/ux-s15-site-1214.test.js  # repo file (same commit as lock 2026-12-14T02:05:00Z; field: ~/LENSIQ-field/evals/ux-s15-site-1214/ux-s15-site-1214.test.js)
 # field only NOTE.txt (lock 2026-12-14T02:05:00Z: no repo file uses it)
 # LOCK 2026-12-14 (slot S15, owner inbox entry 132 items 4 / 5 / 7; branch ux-s15-1214, base origin/main cf462fc3): NEW tests/unit/ux-s15-site-1214.test.js (H1-H9) BEFORE the code. On main H1 H4 H5 H6 H8 fail; H2 H3 H7 H9 are guards. NOTE.txt in ~/LENSIQ-field/evals/ux-s15-site-1214/.
+# locked 2026-12-14T12:53:12Z (tools/eval-guard.mjs lock, 2 files)
+fc6659b588d9067864a2d3965ef7fe10af3b5b72e170fc999c1959376b3be94d  relock1/ux-s15-site-1214.test.js
+04f565663ac0caaf828b5cdf1cf2b97c87b995d3f1c9c5e9ca1e99e443537cd3  relock1/REASON.txt
+fc6659b588d9067864a2d3965ef7fe10af3b5b72e170fc999c1959376b3be94d  tests/unit/ux-s15-site-1214.test.js  # repo file (same commit as lock 2026-12-14T12:53:12Z; field: ~/LENSIQ-field/evals/ux-s15-site-1214/relock1/ux-s15-site-1214.test.js)
+# field only relock1/REASON.txt (lock 2026-12-14T12:53:12Z: no repo file uses it)
