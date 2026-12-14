@@ -4,6 +4,7 @@
  * หมอฮู้ = Master Hoo / 胡大师 (entry 116); the venting room ฝากใจ and its mascot พี่ฮู้ = P'Hoo / 胡哥 (entry 132).
  * Text uses {mor}, {room}, {roomMascot}: a rename is one change here and one in chat-prompts.js.
  * Entry 136 honesty floor: the speaker label is "หมอฮู้ตอบ" (c.bot): no claim that every reply is live AI.
+ * S28 (entry 146): t.typing (the typing line), t.all (tap hint), m.clarify (the one clarifying question).
  * No prices anywhere (owner rule): credits are shown as a count of questions only; buying credits is "เร็วๆ นี้". */
 (function (root) {
   "use strict";
@@ -66,7 +67,9 @@
       "net": "ตอนนี้ส่งคำถามไม่ได้ ลองโหลดหน้านี้ใหม่อีกครั้ง",
       "d.h": "ข้อมูลของฉัน", "d.p": "บทสนทนาอยู่ในแท็บนี้เท่านั้น ข้อมูลวันเกิดอยู่ตามที่คุณเลือก",
       "d.del": "ลบข้อมูลทั้งหมดของห้องนี้", "d.done": "ลบแล้ว ไม่มีข้อมูลของห้องนี้เหลือในเครื่องนี้",
-      "coming": "เร็วๆ นี้"
+      "coming": "เร็วๆ นี้",
+      "t.typing": "{mor}กำลังดูดวง…", "t.all": "แตะเพื่อดูทั้งหมด",
+      "m.clarify": "ขอถามก่อนนิดนึง คุณอยากรู้เรื่องไหนมากกว่ากัน"
     },
     en: {
       "title": "Talk with {mor}", "sub": "Ask about your chart; {mor} explains the chart worked out on this device", "lang": "Language",
@@ -98,7 +101,9 @@
       "net": "The question could not be sent right now. Please reload this page.",
       "d.h": "My data", "d.p": "The conversation stays in this tab only. Your birth details are kept the way you chose.",
       "d.del": "Delete all data of this room", "d.done": "Deleted. Nothing of this room is left on this device.",
-      "coming": "Coming soon"
+      "coming": "Coming soon",
+      "t.typing": "{mor} is reading your chart…", "t.all": "Tap to see it all",
+      "m.clarify": "Quick question first: which of these do you mean?"
     },
     zh: {
       "title": "和{mor}聊聊", "sub": "问问你的命盘，{mor}根据本机计算的命盘为你解释", "lang": "语言",
@@ -130,7 +135,9 @@
       "net": "现在无法发送问题，请重新加载本页。",
       "d.h": "我的资料", "d.p": "对话只保存在此标签页。出生资料按你的选择保存。",
       "d.del": "删除本房间的全部资料", "d.done": "已删除，本机不再保留本房间的任何资料。",
-      "coming": "即将推出"
+      "coming": "即将推出",
+      "t.typing": "{mor}正在看你的运势…", "t.all": "点一下查看全部",
+      "m.clarify": "先确认一下：你想问的是哪一个？"
     }
   };
 

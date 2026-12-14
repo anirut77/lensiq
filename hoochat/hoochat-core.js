@@ -20,7 +20,14 @@
  *      safe answer built from the sheet alone (type "fallback"). A failure, a time-out or a used-up budget falls back the same.
  *   8. the free question / credit is used only after a real answer; a fallback uses nothing (the refund).
  * Market answers always carry the fixed "not financial advice" line; health answers the "no diagnosis" line.
- * Tests: tests/unit/hoochat-flow.test.js, tests/unit/hoochat-check.test.js, tests/unit/hoochat-bank.test.js, tests/unit/hoochat-s22-1214.test.js (C1). */
+ * BANK V2 (owner entry 146, S28; dormant until a v2 bank is loaded as window.LQHooBankV2 or o.bankV2): after step 2, a CHART question
+ * goes through the on-device matcher (hoochat-match.js) with the conversation context of this page (the last v2 intent and month,
+ * memory only, 30 minutes): high confidence = that intent's answer bubbles (slots filled from the sheet, the 135 post-check, credit
+ * as any chart answer); low confidence = ONE clarifying question with 2-3 chips ({type: "clarify"}: free, no provider); nothing
+ * plausible = the old path below, unchanged. The crisis net and the other kinds keep coming first. The optional local log
+ * (hoochat-tele.js, off by default) gets {topic, intent, matched, band} only.
+ * Tests: tests/unit/hoochat-flow.test.js, tests/unit/hoochat-check.test.js, tests/unit/hoochat-bank.test.js, tests/unit/hoochat-s22-1214.test.js (C1),
+ * tests/unit/hoochat-s28-1214.test.js (M6). */
 (function (root) {
   "use strict";
   var isNode = typeof module !== "undefined" && module.exports && typeof require === "function";
@@ -75,7 +82,7 @@
   /**
    * @param {{lang?: string, dev?: boolean, now?: () => number, today?: () => string, store?: any, credit?: any, provider?: any,
    *          crisisNet?: any, facts?: any, check?: any, topic?: any, i18n?: any, mock?: any, bank?: any[], bankLib?: any, win?: any,
-   *          timeoutMs?: number}} [o]
+   *          timeoutMs?: number, bankV2?: any, match?: any, tele?: any}} [o]
    */
   function create(o) {
     o = o || {};
@@ -83,6 +90,7 @@
     var I = o.i18n || req("./hoochat-i18n.js", "LQHooI18n"), Fx = o.facts || req("./hoochat-facts.js", "LQHooFacts");
     var Ck = o.check || req("./hoochat-check.js", "LQHooCheck"), Tp = o.topic || req("./hoochat-topic.js", "LQHooTopic");
     var Mk = o.mock || req("./hoochat-mock.js", "LQHooMock"), Bk = o.bankLib || req("./hoochat-bank.js", "LQHooBank");
+    var Mt = o.match || req("./hoochat-match.js", "LQHooMatch");
     var store = o.store || req("./hoochat-store.js", "LQHooStore").create();
     var credit = o.credit || req("./hoochat-credit.js", "LQHooCredit").create({ store: store, dev: o.dev === true });
     var now = o.now || function () { return Date.now(); };
@@ -104,6 +112,27 @@
     /** empty the cache when the profile is not the one its answers were made for @param {any} p */
     var claimCache = function (p) { var w = ownerOf(p); if (w !== cacheOwner) { cache = {}; cacheOwner = w; } };
 
+    /** the v2 index (built once per bank object; null without a v2 bank) */
+    var v2 = { raw: null, ix: null };
+    function v2index() {
+      var raw = o.bankV2 || W.LQHooBankV2;
+      if (!raw || !Mt) return null;
+      if (v2.raw !== raw) v2 = { raw: raw, ix: Mt.buildIndex(typeof raw === "string" || Array.isArray(raw) ? Mt.parseBank(raw) : raw, { lang: lang }) };
+      return v2.ix;
+    }
+    /** the last v2 answer of this page {intent, month, at} (memory only; the matcher's context for follow-ups) */
+    var convo = null;
+    var tele = o.tele || (W.LQHooTele && typeof W.LQHooTele.create === "function" ? W.LQHooTele.create() : null);
+    /** v2 bubbles for a matched intent from the sheet; null when no usable answer @param {any} ix @param {any} m @param {any} sheet @param {any} profile */
+    function v2Answer(ix, m, sheet, profile) {
+      if (!sheet || !Bk) return null;
+      var p = profile ? Fx.cleanProfile(profile) : null;
+      var a = Mt.pickAnswer(ix, m.intent, { element: sheet.f.element, state: sheet.f.state, drafts: o.dev === true,
+        seed: Bk.seedOf(p ? p.y + "-" + p.m + "-" + p.d : "", today(), "v2:" + m.intent) });
+      var f = a && Mt.fillBubbles(a, Bk.slotsOf(sheet));
+      if (!f || !Ck.check(f.bubbles.concat(f.ask ? [f.ask.q].concat(f.ask.chips) : []).join("\n"), sheet).ok) return null;
+      return f;
+    }
     /** the crisis net on the text and on its folded copy; null = the net is missing @param {string} t */
     function crisis(t) {
       var n = net();
@@ -144,7 +173,7 @@
         function (e) { clearTimeout(timer); throw e; });
     }
 
-    /** @param {string} question @param {{chip?: string}} [opt] @returns {Promise<any>} */
+    /** @param {string} question @param {{chip?: string, intent?: string}} [opt] @returns {Promise<any>} */
     function ask(question, opt) {
       var text = String(question == null ? "" : question).trim();
       if (!text) return Promise.resolve({ type: "blocked", why: "empty" });
@@ -158,6 +187,20 @@
       }
       if (cls.kind === "aiq") {
         return Promise.resolve({ type: "answer", source: "fixed", kind: cls.kind, cls: cls, layout: parseLayout(Mk.aiq(lang, provider().id === "ai")), quote: free });
+      }
+      // v2: the on-device matcher for chart questions (only with a v2 bank); the context is taken and given back only by a v2 answer
+      var ix = cls.kind === "chart" ? v2index() : null, mres = null, ctx = convo;
+      convo = null;
+      if (ix) {
+        mres = Mt.match(ix, text, { ctx: ctx, intent: opt && opt.intent, now: now() });
+        if (opt && opt.chip && mres.action !== "answer") mres = null; // an old chip keeps its own path
+        if (tele && mres) tele.log({ topic: mres.topic || cls.topic, intent: mres.intent || "none", matched: mres.action === "answer", band: mres.band });
+        if (mres && mres.action === "clarify") {
+          convo = ctx;
+          return Promise.resolve({ type: "clarify", source: "v2", kind: cls.kind, cls: cls, question: I.t("m.clarify", lang), chips: mres.clarify.chips, quote: free });
+        }
+        if (mres && mres.action === "answer") cls = Object.assign({}, cls, { topic: mres.legacy || cls.topic, month: mres.month, matched: true, intent: mres.intent });
+        else mres = null;
       }
       var profile = store.getProfile();
       claimCache(profile);
@@ -178,6 +221,17 @@
       };
       // the silent fallback: a bank row (any intent tier), else the safe answer from the sheet / the fixed text
       var fallback = function () { var b = bankText(cls, sheet, profile); return finish("fallback", b || Mk.safe(sheet, cls, lang), b ? "bank" : "safe"); };
+      // v2 answer bubbles for a matched intent (else the old path below)
+      var vb = mres ? v2Answer(ix, mres, sheet, profile) : null;
+      if (vb) {
+        var vs = credit.settle(q, day, true), topicDef = ix.topics[mres.topic];
+        var vl = { cat: topicDef ? topicDef.label[lang] || topicDef.label.th : "", title: "", key: vb.bubbles[0], paras: vb.bubbles.slice(1), tryThis: "", end: "",
+          bubbles: vb.bubbles, ask: vb.ask };
+        convo = { intent: mres.intent, month: mres.month, at: now() };
+        var vr = { type: "answer", source: "v2", intent: mres.intent, kind: cls.kind, cls: cls, layout: vl, quote: qd, settle: vs, refunded: vs.refunded,
+          used: I.t("a.used", lang, { date: I.fmtDate(sheet.birth.iso, lang) }), chips: vb.ask ? [] : chips() };
+        return Promise.resolve(vr);
+      }
       // 5. bank first: common chart questions (chip / matched intent) and every off-topic question
       if (cls.kind !== "chart" || cls.matched) {
         var b = bankText(cls, sheet, profile);
@@ -200,7 +254,8 @@
       return attempt();
     }
 
-    return { ask: ask, quote: quote, crisis: crisis, store: store, credit: credit, provider: provider, lang: lang, cacheKeys: function () { return Object.keys(cache); } };
+    return { ask: ask, quote: quote, crisis: crisis, store: store, credit: credit, provider: provider, lang: lang, cacheKeys: function () { return Object.keys(cache); },
+      context: function () { return convo ? { intent: convo.intent, month: convo.month } : null; } };
   }
 
   var api = { create: create, cacheKey: cacheKey, parseLayout: parseLayout, aiProvider: aiProvider, pickProvider: pickProvider, localIso: localIso };

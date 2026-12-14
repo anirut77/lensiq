@@ -1,4 +1,5 @@
-/* hoochat/hoochat.css — "คุยกับหมอฮู้" (owner entry 135). Phone width first (390 px), calm contrast, no animation. */
+/* hoochat/hoochat.css — "คุยกับหมอฮู้" (owner entry 135). Phone width first (390 px), calm contrast, no animation.
+   S28 (entry 146): reply bubbles and the typing line (text typed out by hoochat-deliver.js; no CSS animation). */
 :root { --hc-bg: #faf6ef; --hc-ink: #2b2620; --hc-soft: #6b6157; --hc-card: #fff; --hc-line: #e3dacd; --hc-acc: #6a4c93; --hc-acc-ink: #fff; }
 * { box-sizing: border-box; }
 body { margin: 0; background: var(--hc-bg); color: var(--hc-ink); font: 16px/1.6 system-ui, -apple-system, "Segoe UI", "Noto Sans Thai", sans-serif; }
@@ -47,5 +48,9 @@ body { margin: 0; background: var(--hc-bg); color: var(--hc-ink); font: 16px/1.6
 .hc-input { font: inherit; width: 100%; padding: 8px 10px; border: 1px solid var(--hc-line); border-radius: 10px; resize: vertical; }
 .hc-quote { font-size: .85rem; color: var(--hc-soft); margin: 0; min-height: 1.2em; }
 .hc-data { margin: 16px 0; }
+.hc-bubble { background: #f3efe6; border-radius: 4px 14px 14px 14px; padding: 8px 12px; margin: 6px 0; width: fit-content; max-width: 100%; }
+.hc-bubble.hc-key { font-weight: 600; }
+.hc-bubble.hc-ask { background: #ece4f5; }
+.hc-typing { color: var(--hc-soft); font-size: .9rem; margin: 6px 0; }
 :focus-visible { outline: 3px solid var(--hc-acc); outline-offset: 2px; }
 @media (prefers-reduced-motion: reduce) { * { scroll-behavior: auto !important; transition: none !important; animation: none !important; } }

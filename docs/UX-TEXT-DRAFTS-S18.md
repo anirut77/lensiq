@@ -99,3 +99,6 @@ Replies are mock replies built only from the facts sheet; no AI provider is call
 | d.del | ลบข้อมูลทั้งหมดของห้องนี้ | Delete all data of this room | 删除本房间的全部资料 |
 | d.done | ลบแล้ว ไม่มีข้อมูลของห้องนี้เหลือในเครื่องนี้ | Deleted. Nothing of this room is left on this device. | 已删除，本机不再保留本房间的任何资料。 |
 | coming | เร็วๆ นี้ | Coming soon | 即将推出 |
+| t.typing (S28, entry 146) | {mor}กำลังดูดวง… | {mor} is reading your chart… | {mor}正在看你的运势… |
+| t.all (S28; tooltip of a reply being typed) | แตะเพื่อดูทั้งหมด | Tap to see it all | 点一下查看全部 |
+| m.clarify (S28; the one clarifying question, chips under it) | ขอถามก่อนนิดนึง คุณอยากรู้เรื่องไหนมากกว่ากัน | Quick question first: which of these do you mean? | 先确认一下：你想问的是哪一个？ |

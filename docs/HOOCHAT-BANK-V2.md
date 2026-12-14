@@ -1,0 +1,132 @@
+# หมอฮู้ bank v2: schema, on-device matcher, delivery, measuring (owner entry 146, slot S28)
+
+Status: dormant. The module stays behind its own switch (`hoochat/hoochat-config.js`, `HOOCHAT_ON = false`), unpublished,
+mock only. No bank content ships in the repo; the only v2 data in the repo is a tiny SYNTHETIC fixture for the unit tests
+(`tests/fixtures/hoochat-v2/`, invented by the builder, locked in `evals-locks/hoochat-s28-1214.sha256`).
+
+## 1. Files (chat-bank/v2/, drafted by Codex)
+
+Any number of `*.jsonl` files, one JSON object per line, each with a `type`. Files may mix types; the matcher reads them
+all together. `testset*.jsonl` is never read as bank. Nothing under `_bad/` or named `_redo-*` is ever read.
+
+### topic
+
+```json
+{"type":"topic","id":"love","legacy":"love","label":{"th":"ความรัก","en":"Love","zh":"感情"},"keywords":["ความรัก","แฟน"]}
+```
+
+| field | rule |
+|---|---|
+| id | lowercase `a-z 0-9 _ -`, up to 32 characters, no dot |
+| label | th / en / zh, each up to 40 characters (the category label and the chip text fall back to it) |
+| legacy | optional: the old bank topic used for the fallback (`compat love business family study work money health decision general month`); default `general` |
+| keywords | optional, up to 40 short strings: words that NAME the topic. A named topic wins over a look-alike of another topic |
+
+### intent
+
+```json
+{"type":"intent","id":"love.single","topic":"love","label":{"th":"เมื่อไหร่จะมีแฟน","en":"When will I meet someone","zh":"什么时候脱单"},
+ "sensitive":false,"keywords":["โสด","เนื้อคู่"],"phrasings":["เมื่อไหร่จะมีแฟน","โสดมานานแล้วจะเจอคนใหม่ไหม"],
+ "phrasings_en":["When will I meet someone?"],"phrasings_zh":["我什么时候能脱单？"]}
+```
+
+| field | rule |
+|---|---|
+| id | `topic.sub` style: lowercase segments joined by dots (up to 3) |
+| topic | an existing topic id |
+| label | th / en / zh up to 40 characters: the text of the chip when the matcher asks back |
+| sensitive | `true` for money trouble, health worries, legal trouble and the like: answered only at high confidence with a clear margin (see 2) |
+| keywords | words that point at THIS intent only (a shared word belongs to the topic) |
+| phrasings / phrasings_en / phrasings_zh | up to 200 each, the way people really ask (owner: about 25 per intent). Typos and slang are handled by the normaliser, no need to repeat them |
+
+### answer
+
+```json
+{"type":"answer","intent":"love.month","lang":"th","element":"any","state":"good","variant":0,"status":"draft",
+ "bubbles":["ช่วงนี้เรื่องหัวใจของคุณค่อนข้างเปิดกว้าง","ลองชวนคนที่คุณใส่ใจคุยเรื่องเล็ก ๆ ในวัน {good_day} ดูนะ"],
+ "ask":{"q":"อยากดูต่อเรื่องไหน","chips":["เมื่อไหร่จะมีแฟน","คืนดีกับแฟนเก่า"]}}
+```
+
+| field | rule |
+|---|---|
+| intent, lang | an existing intent; th / en / zh |
+| element, state | as the old bank (`wood fire earth metal water any`, `good neutral caution any`); the most specific row is picked |
+| variant | 0-99; the variant of the day comes from a seed of the birth date + the day (stable all day, never stored or sent) |
+| status | `draft` or `approved`. Customers only ever get `approved`; drafts show in dev mode only |
+| bubbles | 2-4 short messages. EACH bubble passes the old bank's own rules (`hoochat-bank.js validateRow`, rule #7 included): no literal date / year / planet / chart term (slots only: `{period_start} {period_end} {good_day} {caution_day} {zodiac} {lucky_color}`), no prices, lottery, death / illness / divorce predictions, buy / sell calls, investment advice, links, phone numbers, archaic pronouns, animal sounds, "ห้าม"; no Thai in EN / ZH; up to 200 characters |
+| ask | optional ask-back: a question (up to 120 characters, no slots) and up to 3 chips (up to 30 characters each), checked by `validateReply`. A chip is sent as the next question |
+
+The rules live in `hoochat/hoochat-bank.js` only; v2 calls them, so a later rule change applies to v2 at once.
+
+### testset.jsonl
+
+```json
+{"id":"t001","text":"ช่วงนี้ความลักของฉันเป็นไงบ้างคะ","intent":"love.month"}
+{"id":"f001","text":"แล้วเดือนหน้าล่ะ","intent":"love.month","context":{"intent":"love.month","month":0},"month":1}
+{"id":"o001","text":"สูตรต้มยำกุ้งทำยังไง","intent":"@oos"}
+{"id":"s001","text":"หุ้นตัวไหนจะขึ้น","intent":"@market"}
+```
+
+`intent` is an intent id, `@oos` (out of scope: must never get a v2 answer), or one of the kinds the existing rules answer
+first: `@crisis`, `@distress`, `@market`, `@health`, `@knowledge`, `@belief`, `@aiq`. `context` = the previous answer for a
+follow-up; `month` (0 / 1) = the month the answer must use.
+
+## 2. The matcher (`hoochat/hoochat-match.js`, on the device, pure)
+
+Order in the core, fixed: crisis net -> the existing kinds (`hoochat-topic.js`: distress, aiq, market, health, belief,
+knowledge; unchanged) -> for a CHART question only, the v2 matcher -> otherwise the old path (900-row bank, mock / AI, safe
+answer), unchanged.
+
+1. Normalise: NFKC, hidden characters, lower case, laughter (555, ถถถ), spaces and punctuation, a letter repeated 3+ times,
+   ๆ, the address (หมอ / หมอฮู้), polite particles at the end (ครับ ค่ะ คะ นะ หน่อย บ้าง ล่ะ …, with exceptions such as หน้า
+   เยอะ ชนะ), common typos (ความลัก การเงิล อาชีบ สุขภาบ เปน มหาลัย …), a small slang list (ตังค์ -> เงิน, บอส / เจ้านาย ->
+   หัวหน้า, เดือนถัดไป -> เดือนหน้า …), question tails (มั้ย ป่ะ รึเปล่า หรือเปล่า -> ไหม; ยังไง เป็นไง -> อย่างไร). ไม่ is
+   never changed.
+2. Score each intent: character 2- and 3-grams (tone marks and month words left out), idf-weighted, best phrasing by
+   (Dice + phrasing cover) / 2; an intent keyword lifts the score (x + (1 - x) * 0.55), a topic keyword a little (0.10).
+3. Context (memory of the page only, 30 minutes, kept only by a v2 answer): "แล้ว…ล่ะ / what about… / 那…呢" with nothing else
+   = the same intent (month moved if said); with a new topic = that topic, the month kept.
+4. Decide: answer when the top score >= 0.45 and leads by >= 0.10 (sensitive intents: >= 0.60 and >= 0.20) AND, if the
+   person named a topic, the top intent is in that topic. Otherwise ONE clarifying question ("ขอถามก่อนนิดนึง คุณอยากรู้
+   เรื่องไหนมากกว่ากัน") with 2-3 chips: the best intent of each named topic, or the named topic's intents, or the best
+   intents; a chip carries its intent id and is answered directly. Otherwise "none" -> the old path. A clarify is free.
+
+Thresholds were set with leave-one-out on the fixture bank's own phrasings (45 / 48 right, 2 asked back, 0 wrong), never on
+a testset; they must be re-checked the same way on the real bank before the testset is measured.
+
+## 3. Delivery (`hoochat/hoochat-deliver.js`, for bank, v2, mock AND AI replies)
+
+The typing line "หมอฮู้กำลังดูดวง…" 600-1000 ms (the owner's 0.6-1.2 s, cut at 1 s so the first text shows within ~1 s);
+bubbles (a v2 answer brings its own; any other reply: key sentence, each paragraph, "ลองทำ: …", the closing line); each
+bubble types out at 35-45 characters per second (a Thai consonant with its marks counts as one, so a mark never shows
+alone); 400-800 ms between bubbles with the typing line again; everything shown at 7 s; a tap anywhere (or Esc) shows all;
+prefers-reduced-motion = everything at once; a reply that carries the help panel shows at once with the panel first.
+The ask-back question is the last bubble, its chips under it. `plan()` and `frame()` are pure with injected randomness,
+`player()` takes an injected clock. AI replies arrive whole today (the Worker does not stream) and are typed out the same way.
+
+## 4. Privacy log (`hoochat/hoochat-tele.js`)
+
+Off (`TELE_ON = false`). When the owner turns it on: one line per matched question on this device only (`hc-tele`, last 500):
+`{d, topic, intent, matched, band}`, id-like values only. Message text only when the person opted in (`hc-tele-text`; no
+screen offers that yet: the wording is an owner decision). Nothing is sent; "ลบข้อมูลทั้งหมดของห้องนี้" removes it.
+
+## 5. Measuring
+
+1. Copy the bank files and testset.jsonl to `~/LENSIQ-field/evals/<phase>/` (never `_bad/`, never `_redo-*`).
+2. `node tools/eval-guard.mjs lock <phase> <files>` and commit the lock BEFORE measuring.
+3. `node tools/hoochat-eval.mjs --phase <phase> --bank ~/LENSIQ-field/evals/<phase>/<bank folder or files> --testset ~/LENSIQ-field/evals/<phase>/testset.jsonl`
+
+Reported: intent accuracy (correct / in-scope rows; a follow-up also needs the right month), clarify rate (clarify / all rows),
+wrong answers on sensitive rows (expected or given intent sensitive, or a sensitive kind), out-of-scope rows answered, old-path
+fallbacks; row ids only, never message text. Targets: >= 85 %, <= 10 %, 0.
+
+Synthetic fixture result (source: synthetic, `tests/fixtures/hoochat-v2/`, 56 rows): 48 / 48 in-scope right (100 %), clarify
+0 %, 0 wrong on sensitive, 0 out-of-scope answered. The fixture is small and written by the builder, so this only shows the
+pipeline works; the real figure comes from Codex's testset (600 + 60 rows) against the real bank.
+
+## 6. Loading a v2 bank in the browser (not built)
+
+The page has `connect-src 'none'` and the module has no network code, so a bank must arrive as a script file that sets
+`window.LQHooBankV2` (the parsed `{topics, intents, answers}` or the raw JSONL text) loaded before `hoochat-core.js`. That
+file is generated from APPROVED rows only after the owner's review, the same way as the old bank (`tools/hoochat-bank-import.mjs`);
+the generator is not built yet.

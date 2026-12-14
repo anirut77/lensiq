@@ -20,9 +20,10 @@
   var SCRIPTS = ["../lensiq-thai-canon.js?v=3", "../fortune-crisis-net.js?v=1", "../lensiq-helpline.js?v=2",
     "../horoscope-kb.js?v=6", "../horoscope.js?v=34", "../lifecal.js?v=7", "../astro-kb.js?v=3", "../astro.js?v=19", "../zodiac-kb.js?v=3",
     "../zodiac.js?v=20", "../lensiq-planner.js?v=4", "../fortune-period.js?v=6",
-    "hoochat-i18n.js?v=1", "hoochat-facts.js?v=1", "hoochat-check.js?v=1", "hoochat-topic.js?v=1", "hoochat-store.js?v=1",
-    "hoochat-credit.js?v=1", "hoochat-mock.js?v=1", "hoochat-bank.js?v=1", "hoochat-core.js?v=1", "hoochat-ui.js?v=1"];
-  var STYLE = "hoochat.css?v=1";
+    "hoochat-i18n.js?v=2", "hoochat-facts.js?v=1", "hoochat-check.js?v=1", "hoochat-topic.js?v=1", "hoochat-store.js?v=1",
+    "hoochat-credit.js?v=1", "hoochat-mock.js?v=1", "hoochat-bank.js?v=1", "hoochat-match.js?v=1", "hoochat-deliver.js?v=1", "hoochat-tele.js?v=1",
+    "hoochat-core.js?v=2", "hoochat-ui.js?v=2"];
+  var STYLE = "hoochat.css?v=2";
 
   /** dev mode for this load: ?dev=1, or the device flag "lq-dev" (read only); ?dev=0 turns it off for this load
    *  @param {{search?: string, storage?: any}} [env] */
