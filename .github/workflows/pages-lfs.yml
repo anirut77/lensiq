@@ -73,7 +73,7 @@ jobs:
           if [ -s .lfs-assets-id ]; then git lfs pull; else echo "no LFS objects tracked — nothing to pull"; fi
       - name: refuse to publish LFS pointer files
         run: node tools/check-lfs.mjs
-      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: 22
       - name: assemble _site from the allowlist (fails on server.py / tests / tools / docs / package.json / *.py)
