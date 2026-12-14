@@ -126,7 +126,7 @@
       row.setAttribute("aria-busy", "false");
       try { row.scrollIntoView({ block: "nearest" }); } catch (e2) { /* old browser */ }
     };
-    playing = D.player({ bubbles: B, plan: D.plan(B, { reduced: reduced() || r.panel === true }), onFrame: function (f) {
+    var pl = D.player({ bubbles: B, plan: D.plan(B, { reduced: reduced() || r.panel === true }), onFrame: function (f) {
       f.shown.forEach(function (n, i) {
         if (!n) return;
         if (!nodes[i]) {
@@ -142,6 +142,7 @@
       else if (typing.parentNode) typing.parentNode.removeChild(typing);
       if (f.done) { playing = null; finish(); }
     } });
+    playing = pl.isDone() ? null : pl; // reduced motion / help panel: already finished on the first frame
   }
 
   function helpPanel(crisis) {
