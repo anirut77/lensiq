@@ -244,7 +244,7 @@
     "faceread.m.foreheadH": "Forehead height ÷ middle zone (Career palace)", "faceread.m.foreheadH.p": "Hairline→brow line ÷ brow line→33",
     "faceread.m.templeW": "Outer eye corner→face edge, IPD (Spouse palace)", "faceread.m.templeW.p": "x(36)−x(0), x(16)−x(45)",
     "faceread.m.underEye": "Under-eye→nostril wing, IPD (Children palace)", "faceread.m.underEye.p": "Lower eyelid 40/41/46/47 → 31/35",
-    "faceread.m.noseBridge": "Nose bridge (Shan Gen) ÷ middle zone (Health palace)", "faceread.m.noseBridge.p": "27→30 ÷ brow→33",
+    "faceread.m.noseBridge": "Nose bridge (Shan Gen) ÷ middle zone (Energy palace)", "faceread.m.noseBridge.p": "27→30 ÷ brow→33",
     "faceread.m.templeSpan": "Brow span ÷ face width (Fortune palace)", "faceread.m.templeSpan.p": "(17–26) ÷ (0–16)",
     "faceread.m.jawLowW": "Lower jaw sides ÷ cheekbones (Friends palace)", "faceread.m.jawLowW.p": "(5–11) ÷ (1–15)",
     "faceread.m.browAsym": "Left/right brow height difference, IPD (Parents palace)", "faceread.m.browAsym.p": "|y(19,20) − y(23,24)|",
@@ -363,7 +363,7 @@
         normal: "Eyes set a medium distance apart: tradition sees someone who balances the big picture and the details"
       }, tip: "rest your eyes often and smile with your eyes; tradition says this invites good chances" },
       nose: { th: "Nose", cats: {
-        gall:     { label: "Hanging-gallbladder nose", how: "full nostril wings and a longer bridge", meaning: "tradition sees a 'treasury' nose: good at saving, with steady wealth" },
+        gall:     { label: "Rose-apple nose", how: "full nostril wings and a longer bridge", meaning: "tradition sees a 'treasury' nose: good at saving, with steady wealth" },
         lion:     { label: "Lion nose", how: "broad, prominent nostril wings", meaning: "tradition sees a strong drive to earn, the nerve to seize chances and generosity" },
         tube:     { label: "Straight-tube nose", how: "a long, straight bridge", meaning: "tradition sees principles, long-term planning and steady standards at work" },
         refined:  { label: "Refined nose", how: "nostril wings narrower than the median", meaning: "tradition sees care, thoughtful spending and selective investing" },

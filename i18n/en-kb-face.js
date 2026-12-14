@@ -1,7 +1,7 @@
 /* i18n/en-kb-face.js — English reading data (face reading) for fortune-ai.js (English mode). Mirrors i18n/zh-kb-face.js key for key.
    Keys = fact ids from FRCore.buildFacts (element.* zone.* brow.* eye.* nose.* mouth.* yintang.* philtrum.* chin.*
    palace.<palace>.<high|mid|low> mountain.lead.* mountain.level.* river.level.* age.<starting age>).
-   Positive meanings only; the Health palace (Shan Gen) speaks only about energy, rest and self-care. Never judges appearance.
+   Positive meanings only; the Energy palace (Shan Gen) speaks only about energy, rest and self-care. Never judges appearance.
    Based on traditional beliefs; readers use their own judgement. */
 (function (root) {
   "use strict";
@@ -37,7 +37,7 @@
         t: "launching a new project or stepping onto a stage is when your energy burns brightest" },
       "element.earth": { n: "an Earth-type face", s: "the Earth type", x: X_EL,
         o: ["your full face and broad chin place you in the Earth type", "you are as steady as the ground itself, someone the people around you can lean on"],
-        p: "you are grounded and patient, and you see through what you promise",
+        p: "you are grounded and patient, and you follow through on what you promise",
         w: "work built on trust and consistency suits you, such as management, finance and service",
         m: "you are good at building up savings, and long-term plans with steady saving suit you well",
         l: "in love you are warm and caring, quietly staying by your partner's side",
@@ -180,7 +180,7 @@
         w: "on a team you can both suggest ideas and fill in the details, which makes you a key member" },
 
       /* ---------- nose ---------- */
-      "nose.gall": { n: "a hanging-gallbladder nose (a full, rounded tip)", s: "your nose",
+      "nose.gall": { n: "a rose-apple nose (a full, rounded tip)", s: "your nose",
         x: "the name comes from classic Chinese face reading, where a straight bridge with a full, rounded tip is linked with a well-kept store of wealth",
         m: "traditionally your nose shape is seen as a full treasury, a sign that you save well and keep hold of what you earn",
         w: "you do well in roles that manage resources and budgets",
@@ -364,15 +364,15 @@
         c: "your Children palace, just below the eyes, is fine and delicate, a sign that you pass on knowledge carefully and in depth",
         l: "in love you are devoted and want to truly understand your partner",
         a: "turn your expertise into a few simple tips and share them with younger people" },
-      "palace.jie.high": { n: "a high Health palace (Shan Gen, the bridge between the eyes)", s: "your Health palace", x: "Shan Gen, the bridge of the nose between the eyes, is the palace face reading uses to talk about your energy, rest and daily rhythm",
+      "palace.jie.high": { n: "a high Energy palace (Shan Gen, the bridge between the eyes)", s: "your Energy palace", x: "Shan Gen, the bridge of the nose between the eyes, is the palace face reading uses to talk about your energy, rest and daily rhythm",
         p: "the bridge between your eyes is prominent, a sign of plenty of energy and vitality",
         w: "you can stay with your work for long stretches, which suits tasks that need stamina",
         a: "move your body a little each day, drink plenty of water and get enough sleep to keep your energy up" },
-      "palace.jie.mid": { n: "a balanced Health palace (Shan Gen, the bridge between the eyes)", s: "your Health palace", x: "Shan Gen, the bridge of the nose between the eyes, is the palace face reading uses to talk about your energy, rest and daily rhythm",
+      "palace.jie.mid": { n: "a balanced Energy palace (Shan Gen, the bridge between the eyes)", s: "your Energy palace", x: "Shan Gen, the bridge of the nose between the eyes, is the palace face reading uses to talk about your energy, rest and daily rhythm",
         p: "the bridge between your eyes is balanced, a sign that you know how to balance work and rest",
         w: "you keep a steady pace at work and can perform well over the long run",
         a: "stand up and walk around after each short block of work to keep a good rhythm" },
-      "palace.jie.low": { n: "a fine Health palace (Shan Gen, the bridge between the eyes)", s: "your Health palace", x: "Shan Gen, the bridge of the nose between the eyes, is the palace face reading uses to talk about your energy, rest and daily rhythm",
+      "palace.jie.low": { n: "a fine Energy palace (Shan Gen, the bridge between the eyes)", s: "your Energy palace", x: "Shan Gen, the bridge of the nose between the eyes, is the palace face reading uses to talk about your energy, rest and daily rhythm",
         p: "the bridge between your eyes is fine and neat, a sign that you are quick to react and quick to recharge",
         w: "work that calls for fast thinking and quick adjustments suits you",
         a: "break big tasks into small pieces and give yourself a small reward after each one" },
