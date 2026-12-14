@@ -203,8 +203,8 @@
       t: "yin Water is strongest in cool, peaceful times, and plenty of sleep and rest is your secret to staying sharp" }
   ];
   DM.forEach(function (x, i) {
-    x.n = "your Day Master " + DM_N[i][0] + " (" + DM_N[i][1] + ")"; x.s = DM_N[i][0];
-    x.o = "the Day Master is the character in your BaZi chart that stands for you yourself, and yours is " + DM_N[i][0];
+    x.n = "your Day Master (日主) " + DM_N[i][0] + " (" + DM_N[i][1] + ")"; x.s = DM_N[i][0];
+    x.o = "the Day Master (日主) is the character in your BaZi chart that represents you, and yours is " + DM_N[i][0];
     x.x = "BaZi, the Chinese Four Pillars, reads your birth year, month, day and hour as eight characters, and the Day Master is the heavenly stem of your birth day";
     I["bazi.dm." + i] = x;
   });
@@ -350,11 +350,11 @@
     boriwan: ["today's Boriwan house (retinue)", "the Boriwan house", { o: "by the Thai Taksa houses, your family, friends and team are especially behind you today", w: "your teamwork goes smoothly today, so ask for help instead of pushing on alone",
       m: "today suits talking money over with your family or planning spending together", l: "simple time with your partner or family is enough to leave your heart content today", a: "get in touch with a friend you have not talked to in a while, because your relationships are your source of strength today" }],
     ayu: ["today's Ayu house (well-being)", "the Ayu house", { o: "by the Thai Taksa houses, you feel lighter and fresher than usual today", w: "plan today's work around your energy and take it one task at a time for better quality",
-      m: "spending a little today on something that lifts your mood is money well spent", l: "the easy mood today makes it simpler for you both to open up and talk", a: "make time for a walk, a stretch and plenty of water, so today stays fresh and bright" }],
+      m: "A small, affordable treat may lift your mood today.", l: "the easy mood today makes it simpler for you both to open up and talk", a: "make time for a walk, a stretch and plenty of water, so today stays fresh and bright" }],
     dech: ["today's Dech house (authority)", "the Dech house", { o: "by the Thai Taksa houses, your standing and credibility stand out today", w: "today suits you for giving presentations, negotiating or handling matters that need a final call",
       m: "money matters where you need to negotiate or set new terms have a good chance of going smoothly today", l: "your confidence is very attractive today, so remember to listen as well", a: "speak clearly and stick to what you have prepared, because people are ready to hear you today" }],
     sri: ["today's Sri house (fortune)", "the Sri house", { o: "by the Thai Taksa houses, you are full of charm today and small pleasant surprises are likely", w: "your service, sales and client visits go better than expected today",
-      m: "you may hear good news today about money or a deal you have been planning", l: "your charm is especially bright today, making it a good day for a date or for sharing your feelings", a: "wear something you love and go out to meet people, because good things tend to find those who reach out today" }],
+      m: "you may hear good news today about money or a deal you have been planning", l: "your charm is especially bright today, making it a good day for a date or for sharing your feelings", a: "Today may be a good time to wear something you love and reach out to people." }],
     mula: ["today's Mula house (foundation)", "the Mula house", { o: "by the Thai Taksa houses, today suits you for laying foundations and doing things that pay off in the long run", w: "today is a good day for streamlining your workflow, filing documents or planning long-term projects",
       m: "today suits checking your accounts, setting a savings goal or looking after what you already have", l: "an honest talk about your shared future will make your relationship stronger", a: "start one small good habit today and keep it up every day" }],
     utsaha: ["today's Utsaha house (effort)", "the Utsaha house", { o: "by the Thai Taksa houses, you are full of drive today and your backlog can move fast", w: "pull out the hard task you have been putting off, because today's effort will show results",
