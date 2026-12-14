@@ -61,6 +61,7 @@
     AP16: ["lensiq-app-ap16", [64, 128], "jpg"],
     AP17: ["lensiq-app-ap17", [64, 128], "jpg"],
     AP18: ["lensiq-app-ap18", [64, 128], "jpg"],
+    AP19: ["lensiq-app-ap19", [64, 128], "jpg"],
     AP20: ["lensiq-app-ap20", [64, 128], "jpg"],
     AP21: ["lensiq-app-ap21", [64, 128], "jpg"],
     AP22: ["lensiq-app-ap22", [64, 128], "jpg"],

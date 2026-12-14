@@ -1326,6 +1326,84 @@
    "transparent": false,
    "use": "app icon of a system page (page title + cat-*.html card)"
   },
+  "AP19": {
+   "approved": true,
+   "bytes": 14298,
+   "class": "AP",
+   "files": [
+    {
+     "bytes": 1157,
+     "fmt": "avif",
+     "path": "art/ux/lensiq-app-ap19-64.avif",
+     "px": [
+      64,
+      64
+     ],
+     "size": 64
+    },
+    {
+     "bytes": 1394,
+     "fmt": "webp",
+     "path": "art/ux/lensiq-app-ap19-64.webp",
+     "px": [
+      64,
+      64
+     ],
+     "size": 64
+    },
+    {
+     "bytes": 2076,
+     "fmt": "jpg",
+     "path": "art/ux/lensiq-app-ap19-64.jpg",
+     "px": [
+      64,
+      64
+     ],
+     "size": 64
+    },
+    {
+     "bytes": 2077,
+     "fmt": "avif",
+     "path": "art/ux/lensiq-app-ap19-128.avif",
+     "px": [
+      128,
+      128
+     ],
+     "size": 128
+    },
+    {
+     "bytes": 2940,
+     "fmt": "webp",
+     "path": "art/ux/lensiq-app-ap19-128.webp",
+     "px": [
+      128,
+      128
+     ],
+     "size": 128
+    },
+    {
+     "bytes": 4654,
+     "fmt": "jpg",
+     "path": "art/ux/lensiq-app-ap19-128.jpg",
+     "px": [
+      128,
+      128
+     ],
+     "size": 128
+    }
+   ],
+   "name": "lensiq-app-ap19",
+   "src": {
+    "bytes": 1404272,
+    "px": [
+     1254,
+     1254
+    ],
+    "sha256": "aebdf952c0377937285def7cea09236a118ea50e48dd03bb353caf183ff61727"
+   },
+   "transparent": false,
+   "use": "app icon of a system page (page title + cat-*.html card)"
+  },
   "AP20": {
    "approved": true,
    "bytes": 16407,
@@ -2186,11 +2264,11 @@
   },
   "AP31": {
    "approved": true,
-   "bytes": 11276,
+   "bytes": 12060,
    "class": "AP",
    "files": [
     {
-     "bytes": 953,
+     "bytes": 1015,
      "fmt": "avif",
      "path": "art/ux/lensiq-app-ap31-64.avif",
      "px": [
@@ -2200,7 +2278,7 @@
      "size": 64
     },
     {
-     "bytes": 1052,
+     "bytes": 1148,
      "fmt": "webp",
      "path": "art/ux/lensiq-app-ap31-64.webp",
      "px": [
@@ -2210,7 +2288,7 @@
      "size": 64
     },
     {
-     "bytes": 1692,
+     "bytes": 1759,
      "fmt": "jpg",
      "path": "art/ux/lensiq-app-ap31-64.jpg",
      "px": [
@@ -2220,7 +2298,7 @@
      "size": 64
     },
     {
-     "bytes": 1615,
+     "bytes": 1765,
      "fmt": "avif",
      "path": "art/ux/lensiq-app-ap31-128.avif",
      "px": [
@@ -2230,7 +2308,7 @@
      "size": 128
     },
     {
-     "bytes": 2282,
+     "bytes": 2640,
      "fmt": "webp",
      "path": "art/ux/lensiq-app-ap31-128.webp",
      "px": [
@@ -2240,7 +2318,7 @@
      "size": 128
     },
     {
-     "bytes": 3682,
+     "bytes": 3733,
      "fmt": "jpg",
      "path": "art/ux/lensiq-app-ap31-128.jpg",
      "px": [
@@ -2252,12 +2330,12 @@
    ],
    "name": "lensiq-app-ap31",
    "src": {
-    "bytes": 1362486,
+    "bytes": 1236543,
     "px": [
      1254,
      1254
     ],
-    "sha256": "5c625685e975765f5825f955e2c21ec733768f0470f17455b714eb5b72d559ab"
+    "sha256": "a37a146c69d37ed1d1d36c9beffbf161c3b5473d954252bc8a8341d52ac42146"
    },
    "transparent": false,
    "use": "app icon of a system page (page title + cat-*.html card)"
@@ -3278,11 +3356,11 @@
   },
   "BD8": {
    "approved": true,
-   "bytes": 80248,
+   "bytes": 71659,
    "class": "BD",
    "files": [
     {
-     "bytes": 4746,
+     "bytes": 4451,
      "fmt": "avif",
      "path": "art/ux/fakduang-buddha-bd8-160.avif",
      "px": [
@@ -3292,7 +3370,7 @@
      "size": 160
     },
     {
-     "bytes": 6076,
+     "bytes": 5552,
      "fmt": "webp",
      "path": "art/ux/fakduang-buddha-bd8-160.webp",
      "px": [
@@ -3302,7 +3380,7 @@
      "size": 160
     },
     {
-     "bytes": 6119,
+     "bytes": 5963,
      "fmt": "jpg",
      "path": "art/ux/fakduang-buddha-bd8-160.jpg",
      "px": [
@@ -3312,7 +3390,7 @@
      "size": 160
     },
     {
-     "bytes": 17708,
+     "bytes": 15075,
      "fmt": "avif",
      "path": "art/ux/fakduang-buddha-bd8-320.avif",
      "px": [
@@ -3322,7 +3400,7 @@
      "size": 320
     },
     {
-     "bytes": 23288,
+     "bytes": 20102,
      "fmt": "webp",
      "path": "art/ux/fakduang-buddha-bd8-320.webp",
      "px": [
@@ -3332,7 +3410,7 @@
      "size": 320
     },
     {
-     "bytes": 22311,
+     "bytes": 20516,
      "fmt": "jpg",
      "path": "art/ux/fakduang-buddha-bd8-320.jpg",
      "px": [
@@ -3344,12 +3422,12 @@
    ],
    "name": "fakduang-buddha-bd8",
    "src": {
-    "bytes": 3652249,
+    "bytes": 3589531,
     "px": [
      1122,
      1402
     ],
-    "sha256": "eaab6b1bcd1d8223d26c87b71da9181951bcb76b3a22945371b4924e4f2e0476"
+    "sha256": "a817bdf5d352df43914db92b66f22640b392295a0afd1aa2c033ab4533ea75bd"
    },
    "transparent": false,
    "use": "พระประจำวัน (horoscope, beside the buddha / buddhaNote text only; owner entry 127)"
@@ -17864,8 +17942,6 @@
  "dir": "art/ux/",
  "empty": [],
  "format": 1,
- "missing": [
-  "AP19"
- ],
- "total_bytes": 18562400
+ "missing": [],
+ "total_bytes": 18568893
 }

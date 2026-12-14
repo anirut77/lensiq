@@ -102,6 +102,14 @@ Print and kiosk use the cream icon (`<source media="print">`; kiosk = cream only
      placement only) floats beside the buddha / buddhaNote text in the Thai tab (`#pn-th dl.kv` dd): whole picture (contain),
      no radius, no overlay, never a background, never on the share card (horoscope.js / fortune-share-card.js untouched).
    Lock: `tests/unit/ux-s10f-art4-1213.test.js` (+ relock1 of ux-s10e-deck-1213 E4 / E6).
+8. Slot S10g (owner entries 128-129, all four image sets final = 279 files): AP19 (neuro) landed and is wired; AP31 (tables)
+   and BD8 (Pa Lelai, seated) are re-encoded from the redone originals (same names, same steps). Every other code that failed
+   keeps the same original and still fails (cards T03 T08 T09 T20 T21 TP01 TP10 TP14 TS05: not 3:5; B01 V06 by eye; K05 EB2
+   EB3 EB6 DY2 DY6 DY8 FS1 aspect; AP06 by eye), so the own deck stays 69/78. FS1 is not wired: the locked S10f F2 / F3
+   allow no set-4 original more than 3 % off its ordered aspect, even letterboxed. `tools/ux-pages-codes.mjs` writes the Thai
+   board table `~/Desktop/LENSIQ-review/ux/PAGES-USING-CODES-TH.md` (which page uses which code) from the real wiring
+   (lensiq-ux-art.js tables + the page hooks in the HTML + the S1 / S2 / S3 page tables). Lock:
+   `tests/unit/ux-s10g-art-1214.test.js` (relock1: test fault, S01 has no page placement).
 `--brand` rebuilds `art/brand/` from `brand/` (byte-identical on re-run). Needs Pillow >= 11 with AVIF
 (`python3 -m pip install --user "pillow>=11.3"`). No network.
 
