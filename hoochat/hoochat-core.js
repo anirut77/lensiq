@@ -13,13 +13,14 @@
  *   6. otherwise the provider: the MOCK (hoochat-mock.js) unless the owner's AI switch is on (window.LQAIChat.on():
  *      lensiq-ai-chat.js, which no page of this module loads today). The real path is aiProvider(): POST /v1/ai/fortune_chat
  *      through LQAI.run (consent screen, Worker crisis check again, caps fail closed, the same post-check). An AI answer may
- *      be CACHED in memory by (topic, element, state, month) only: no personal text in the key (cacheKey()).
+ *      be CACHED in memory by (topic, element, state, month) only: no personal text in the key (cacheKey()); the cache is
+ *      emptied whenever the profile changes, so one person's answer is never shown to another person on the same page (S22).
  *   7. POST-CHECK (hoochat-check.js) of every chart answer (bank, cache, mock or AI) against its sheet: a failed reply is never
  *      shown; the provider is asked once more; then the answer falls back SILENTLY in the same layout: a bank row, else the
  *      safe answer built from the sheet alone (type "fallback"). A failure, a time-out or a used-up budget falls back the same.
  *   8. the free question / credit is used only after a real answer; a fallback uses nothing (the refund).
  * Market answers always carry the fixed "not financial advice" line; health answers the "no diagnosis" line.
- * Tests: tests/unit/hoochat-flow.test.js, tests/unit/hoochat-check.test.js, tests/unit/hoochat-bank.test.js. */
+ * Tests: tests/unit/hoochat-flow.test.js, tests/unit/hoochat-check.test.js, tests/unit/hoochat-bank.test.js, tests/unit/hoochat-s22-1214.test.js (C1). */
 (function (root) {
   "use strict";
   var isNode = typeof module !== "undefined" && module.exports && typeof require === "function";
@@ -91,8 +92,17 @@
     var bank = function () { return Array.isArray(o.bank) ? o.bank : Array.isArray(W.LQHooBankData) ? W.LQHooBankData : []; };
     var timeoutMs = o.timeoutMs > 0 ? o.timeoutMs : 20000;
     var lang = I.langOf(o.lang);
-    /** AI answers by cacheKey (memory of this page only) */
+    /** AI answers by cacheKey (memory of this page only); emptied whenever the profile changes (S22: never another person's answer) */
     var cache = {};
+    /** a hash of the profile the cache belongs to (memory only, never a key, never stored or sent) */
+    var cacheOwner = null;
+    var ownerOf = function (/** @type {any} */ p) {
+      var s = p ? JSON.stringify(p) : "", h = 0x811c9dc5;
+      for (var i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 0x01000193) >>> 0; }
+      return (h >>> 0) + ":" + s.length;
+    };
+    /** empty the cache when the profile is not the one its answers were made for @param {any} p */
+    var claimCache = function (p) { var w = ownerOf(p); if (w !== cacheOwner) { cache = {}; cacheOwner = w; } };
 
     /** the crisis net on the text and on its folded copy; null = the net is missing @param {string} t */
     function crisis(t) {
@@ -150,6 +160,7 @@
         return Promise.resolve({ type: "answer", source: "fixed", kind: cls.kind, cls: cls, layout: parseLayout(Mk.aiq(lang, provider().id === "ai")), quote: free });
       }
       var profile = store.getProfile();
+      claimCache(profile);
       if (cls.kind === "chart" && !profile) return Promise.resolve({ type: "blocked", why: "need-profile", message: I.t("need", lang) });
       var day = today(), q = credit.quote(cls, day);
       var qd = Object.assign({}, q, { label: I.t(q.key, lang) });

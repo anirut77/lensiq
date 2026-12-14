@@ -12,7 +12,9 @@
  *   filling). Off-topic rows (knowledge / belief / market / health): topic "general", element and state "any", no slots.
  *   No literal date, year, planet or chart term in a row (they come only from slots); no banned words (prices / currency,
  *   lottery, predictions of death / illness / divorce, buy / sell calls, links / phone numbers, archaic pronouns, animal
- *   sounds, "ห้าม"); EN / ZH rows carry no Thai; length limits (LIMITS) per part and in total.
+ *   sounds, "ห้าม", investment advice / stock predictions such as ลงทุนใน…หุ้น / invest in … stocks / 投资…股); stock price words
+ *   (ราคาหุ้น / stock price / 股价, STOCK) only in a market refusal (internal kind "market", offtopic case "stock_price"); EN / ZH
+ *   rows carry no Thai; length limits (LIMITS) per part and in total.
  * SOURCE SHAPES (owner entries 138-140; shapeOf / parseJsonl map each to the form above and apply the same rules; no "status" =
  * draft): topic files {topic (Thai or English name), element, state, variant, title, key_line, body (paragraphs split by line
  * breaks), try_this, closing} (+ slot echo fields {"zodiac": "{zodiac}"} only); month.jsonl {element (Thai or English), state, ...}
@@ -21,7 +23,7 @@
  * affirmations.jsonl {id 1-366, th, en, zh, theme} -> the day's line "พลังของวันนี้" (validateAffirm, pickAffirm).
  * pick(): the most specific approved rows for (lang, kind, topic, element, state), then the variant by a seed of user + date
  * (stable all day; the seed is a hash of the birth date and the day, never stored or sent). Pure; no DOM, no network.
- * Tests: tests/unit/hoochat-bank.test.js, tests/unit/hoochat-bank-shapes.test.js. */
+ * Tests: tests/unit/hoochat-bank.test.js, tests/unit/hoochat-bank-shapes.test.js, tests/unit/hoochat-s22-1214.test.js (A1 A2). */
 (function (root) {
   "use strict";
   var isNode = typeof module !== "undefined" && module.exports && typeof require === "function";
@@ -46,8 +48,12 @@
     /(?<!เส้น)ตาย(?!ตัว)|เสียชีวิต|มะเร็ง|โรคร้าย|หย่า|นอกใจ|มีชู้|ล้มละลาย|อุบัติเหตุ|ตั้งครรภ์|\bdeath\b|\bdie\b|\bdying\b|\bcancer\b|\bdivorc\w*|\bbankrupt\w*|\baccidents?\b|\bpregnan\w*|死|癌|离婚|破产|车祸|怀孕/i,
     /ซื้อหุ้น|ขายหุ้น|ซื้อทอง|คริปโต|บิทคอยน์|\b(?:buy|sell)\s+(?:stocks?|shares|gold|crypto|bitcoin)\b|\bbitcoin\b|买股票|卖股票|比特币/i,
     /https?:\/\/|www\.|@[a-z0-9_]{2,}|\d{3}[\s-]?\d{3,}|โทร\s*\d|\bcall\s+\d/i,
-    /(?:^|\s)ข้า(?:\s|$)|ข้าพเจ้า|(?<!เ)ท่าน(?!ั)|(?:^|\s)เจ้า(?:\s|$)|เอ็ง|เมี้ยว|เหมียว|ห้าม|\bmeow\b|\bthou\b|\bthee\b|喵/i
+    /(?:^|\s)ข้า(?:\s|$)|ข้าพเจ้า|(?<!เ)ท่าน(?!ั)|(?:^|\s)เจ้า(?:\s|$)|เอ็ง|เมี้ยว|เหมียว|ห้าม|\bmeow\b|\bthou\b|\bthee\b|喵/i,
+    // investment advice and stock predictions (S22): in EVERY row, market refusals included
+    /ลงทุนใน.{0,20}หุ้น|ควรลงทุน|ราคาหุ้น.{0,20}จะ(?:ขึ้น|ลง|พุ่ง|ร่วง|ตก)|หุ้น(?!ส่วน).{0,20}จะ(?:ขึ้น|ลง(?!มือ)|พุ่ง|ร่วง|ตก)|\binvest(?:s|ed|ing)?\s+in\b.{0,30}\b(?:stocks?|shares?|equit(?:y|ies))\b|\bshould\s+invest\b|\bstocks?\s*(?:prices?\s+)?(?:will|are going to|is going to)\s+(?:rise|fall|go up|go down|climb|drop|soar|crash)|投资.{0,10}股|应该投资|股价.{0,6}(?:会|将)|股票.{0,6}(?:会|将)(?:涨|跌|上涨|下跌)/i
   ];
+  /** stock price words: allowed ONLY in a market off-topic refusal (offtopic case "stock_price", internal kind "market"; S22) */
+  var STOCK = /ราคาหุ้น|\bstocks?\s*prices?\b|股价|股票价格/i;
   var THAI = /[฀-๿]/;
 
   var str = function (v) { return typeof v === "string" ? v : ""; };
@@ -93,14 +99,21 @@
     var X = CK().extract(bare);
     if (X.dates.length || X.years.length) e.push("literal date or year (dates come only from slots)");
     if (X.planets.length || X.terms.length) e.push("literal planet or chart term (they come only from slots)");
-    BANNED.forEach(function (re, i) { if (re.test(bare) || re.test(bare.replace(/\s+/g, ""))) e.push("banned words #" + (i + 1)); });
+    e = e.concat(bannedProblems(bare, r.kind === "market"));
     if (r.lang !== "th" && THAI.test(all)) e.push("Thai in an " + r.lang + " row");
+    return e;
+  }
+  /** banned words of a text; stock price words only when market is true (a stock-price refusal) @param {string} bare @param {boolean} market */
+  function bannedProblems(bare, market) {
+    var e = [], tight = bare.replace(/\s+/g, "");
+    BANNED.forEach(function (re, i) { if (re.test(bare) || re.test(tight)) e.push("banned words #" + (i + 1)); });
+    if (!market && (STOCK.test(bare) || STOCK.test(tight))) e.push("stock price words outside a stock-price refusal");
     return e;
   }
 
   /** the text rules shared by every shape (slots allowed or not, literal facts, banned words, Thai in EN / ZH)
-   *  @param {string} all @param {string} lang @param {boolean} slotsOk @returns {string[]} */
-  function textProblems(all, lang, slotsOk) {
+   *  @param {string} all @param {string} lang @param {boolean} slotsOk @param {boolean} [market] a stock-price refusal @returns {string[]} */
+  function textProblems(all, lang, slotsOk, market) {
     var e = [];
     var slots = all.match(/\{[^{}]*\}/g) || [];
     if (slotsOk) slots.forEach(function (s) { if (SLOTS.indexOf(s.slice(1, -1)) < 0) e.push("slot not allowed: " + s); });
@@ -110,7 +123,7 @@
     var X = CK().extract(bare);
     if (X.dates.length || X.years.length) e.push("literal date or year");
     if (X.planets.length || X.terms.length) e.push("literal planet or chart term");
-    BANNED.forEach(function (re, i) { if (re.test(bare) || re.test(bare.replace(/\s+/g, ""))) e.push("banned words #" + (i + 1)); });
+    e = e.concat(bannedProblems(bare, market === true));
     if (lang !== "th" && THAI.test(all)) e.push("Thai in an " + lang + " row");
     if (/[\r\n#]/.test(all)) e.push("line breaks or # inside a part");
     return e;
@@ -178,7 +191,7 @@
     else if (r.text.length > REPLY_LIMITS.text) e.push("reply too long");
     if (!Array.isArray(r.chips) || r.chips.length > REPLY_LIMITS.chips || r.chips.some(function (c) { return typeof c !== "string" || !c.trim() || c.length > REPLY_LIMITS.chip; })) e.push("chips: up to 3 short texts");
     if (e.length) return e;
-    return textProblems([r.text].concat(r.chips).join(" "), r.lang, false);
+    return textProblems([r.text].concat(r.chips).join(" "), r.lang, false, r.case === "stock_price" && r.kind === "market");
   }
   /** source offtopic row as replies (one per language present), or {problems} @param {any} r */
   function repliesOf(r) {
@@ -307,7 +320,7 @@
     return missing ? null : lines.join("\n");
   }
 
-  var api = { LANGS: LANGS, KINDS: KINDS, TOPICS: TOPICS, ELEMENTS: ELEMENTS, STATES: STATES, SLOTS: SLOTS, FIELDS: FIELDS, LIMITS: LIMITS, BANNED: BANNED,
+  var api = { LANGS: LANGS, KINDS: KINDS, TOPICS: TOPICS, ELEMENTS: ELEMENTS, STATES: STATES, SLOTS: SLOTS, FIELDS: FIELDS, LIMITS: LIMITS, BANNED: BANNED, STOCK: STOCK,
     validateRow: validateRow, validateReply: validateReply, validateAffirm: validateAffirm, shapeOf: shapeOf, parseJsonl: parseJsonl, pickAffirm: pickAffirm,
     TOPIC_ALIAS: TOPIC_ALIAS, ELEMENT_ALIAS: ELEMENT_ALIAS, LEVELS: LEVELS, CASES: CASES, THEMES: THEMES, hash: hash, seedOf: seedOf, pick: pick, slotsOf: slotsOf, fill: fill };
   if (isNode) module.exports = api; else root.LQHooBank = api;
