@@ -306,7 +306,7 @@
 
     "palm.kb.lines.life.th": "Life line",
     "palm.kb.lines.life.where": "Starts between the thumb and index finger and curves around the Mount of Venus toward the wrist",
-    "palm.kb.lines.life.about": "Reflects vitality, enthusiasm and pace of life",
+    "palm.kb.lines.life.about": "Reflects inner strength, enthusiasm and pace of life",
     "palm.kb.lines.life.cats.wide": "Wide arc reaching into the palm",
     "palm.kb.lines.life.cats.close": "Arc close to the thumb base",
     "palm.kb.lines.life.cats.deep": "Deep and clear",
