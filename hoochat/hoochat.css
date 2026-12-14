@@ -1,0 +1,51 @@
+/* hoochat/hoochat.css — "คุยกับหมอฮู้" (owner entry 135). Phone width first (390 px), calm contrast, no animation. */
+:root { --hc-bg: #faf6ef; --hc-ink: #2b2620; --hc-soft: #6b6157; --hc-card: #fff; --hc-line: #e3dacd; --hc-acc: #6a4c93; --hc-acc-ink: #fff; }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--hc-bg); color: var(--hc-ink); font: 16px/1.6 system-ui, -apple-system, "Segoe UI", "Noto Sans Thai", sans-serif; }
+#hcApp, #lqOff { max-width: 640px; margin: 0 auto; padding: 16px; }
+.hc-head { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
+.hc-head-t { flex: 1 1 200px; }
+.hc-head h1 { font-size: 1.3rem; margin: 0; }
+.hc-sub, .hc-small { color: var(--hc-soft); font-size: .9rem; margin: .25rem 0; }
+.hc-mascot { border-radius: 50%; background: var(--hc-card); }
+.hc-langs { display: flex; gap: 4px; }
+.hc-lang, .hc-btn, .hc-chip, .hc-link { font: inherit; min-height: 44px; cursor: pointer; }
+.hc-lang { padding: 0 10px; border: 1px solid var(--hc-line); background: var(--hc-card); border-radius: 8px; }
+.hc-lang[aria-pressed="true"] { border-color: var(--hc-acc); font-weight: 600; }
+.hc-mock { background: #fff7d6; border: 1px solid #ecd98a; border-radius: 10px; padding: 8px 12px; font-size: .9rem; }
+.hc-card, .hc-ans, .hc-help { background: var(--hc-card); border: 1px solid var(--hc-line); border-radius: 14px; padding: 14px 16px; margin: 12px 0; }
+.hc-card h2 { font-size: 1.05rem; margin: 0 0 .5rem; }
+.hc-field { display: grid; gap: 4px; margin: 10px 0; }
+.hc-field input { font: inherit; min-height: 44px; padding: 6px 10px; border: 1px solid var(--hc-line); border-radius: 8px; }
+.hc-check { display: flex; gap: 8px; align-items: flex-start; margin: 8px 0; }
+.hc-check input { width: 22px; height: 22px; margin-top: 2px; }
+.hc-mem { border: 1px solid var(--hc-line); border-radius: 10px; margin: 10px 0; }
+.hc-btn { padding: 0 18px; border: 0; border-radius: 10px; background: var(--hc-acc); color: var(--hc-acc-ink); }
+.hc-btn-2 { background: var(--hc-card); color: var(--hc-ink); border: 1px solid var(--hc-line); }
+.hc-err { color: #a3261b; min-height: 1.2em; }
+.hc-log { margin: 12px 0; }
+.hc-msg { margin: 10px 0; }
+.hc-who { display: block; font-size: .8rem; color: var(--hc-soft); }
+.hc-u p { background: #ece4f5; border-radius: 12px; padding: 8px 12px; margin: 0; display: inline-block; }
+.hc-cat { display: inline-block; font-size: .8rem; padding: 2px 10px; border-radius: 999px; background: #ece4f5; color: var(--hc-acc); }
+.hc-title { font-size: 1.1rem; margin: .4rem 0; }
+.hc-key { margin: .4rem 0 .6rem; }
+.hc-try { background: #f3efe6; border-radius: 10px; padding: 8px 12px; }
+.hc-end { color: var(--hc-soft); }
+.hc-note { font-size: .9rem; border-top: 1px solid var(--hc-line); padding-top: 8px; }
+.hc-used { font-size: .9rem; color: var(--hc-soft); }
+.hc-link { background: none; border: 0; color: var(--hc-acc); text-decoration: underline; padding: 0 4px; min-height: 32px; }
+.hc-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+.hc-chip { padding: 0 14px; border: 1px solid var(--hc-acc); background: var(--hc-card); color: var(--hc-acc); border-radius: 999px; }
+.hc-help h3 { font-size: 1rem; margin: 0 0 .4rem; }
+.hc-help .lq-call { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 8px 0; }
+.hc-help .lq-call-btn { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 14px; border-radius: 10px; background: var(--hc-acc); color: var(--hc-acc-ink); text-decoration: none; }
+.hc-help .lq-call-ico { width: 18px; height: 18px; fill: currentColor; }
+.hc-help .lq-call-num, .hc-help .lq-call-org { display: none; }
+.hc-help .lq-call-sub { flex-basis: 100%; font-size: .85rem; color: var(--hc-soft); }
+.hc-compose { display: grid; gap: 6px; position: sticky; bottom: 0; background: var(--hc-bg); padding: 8px 0; }
+.hc-input { font: inherit; width: 100%; padding: 8px 10px; border: 1px solid var(--hc-line); border-radius: 10px; resize: vertical; }
+.hc-quote { font-size: .85rem; color: var(--hc-soft); margin: 0; min-height: 1.2em; }
+.hc-data { margin: 16px 0; }
+:focus-visible { outline: 3px solid var(--hc-acc); outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) { * { scroll-behavior: auto !important; transition: none !important; animation: none !important; } }
