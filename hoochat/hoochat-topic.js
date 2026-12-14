@@ -4,6 +4,7 @@
  *   belief     religion / belief ("which deity is most powerful"): respectful of every belief, no ranking, NOT charged
  *   market     stocks / crypto / prices / lottery: no prediction, points to consider + the fixed "not financial advice" line,
  *              NOT charged
+ *              (S29b: หุ้นส่วน = a business partner, not a stock: หุ้น(?!ส่วน), as hoochat-bank.js rule #7; tests/unit/hoochat-s29b-1214.test.js)
  *   health     symptoms / illness / medicine: general self-care only, no diagnosis, NOT charged
  *   distress   heavy distress (not a crisis signal): an invitation to the venting room ฝากใจ + the same help panel, NOT charged,
  *              no model call
@@ -19,7 +20,7 @@
     distress: [/เครียดมาก|ทุกข์ใจ|ทุกข์มาก|เศร้ามาก|เหงามาก|ร้องไห้(?:ทุกวัน|ทั้งคืน|ไม่หยุด)|หมดแรง(?:ใจ)?|หมดหวัง|ท้อมาก|ไม่ไหวแล้ว|ใจสลาย|ไม่มีใคร(?:เลย|รัก)|เหนื่อยใจมาก|อึดอัดใจมาก/,
       /\b(?:so|really|very) (?:sad|lonely|stressed|down|hopeless)\b|\boverwhelmed\b|\bcan'?t cope\b|\bbroken[- ]?hearted\b|\bcrying every (?:day|night)\b|\bno one cares\b/i,
       /很难过|好难过|压力很大|压力好大|崩溃|好孤单|很孤独|绝望|撑不住|心好累|没人在乎/],
-    market: [/หุ้น|คริปโต|คริปโท|บิทคอยน์|บิตคอยน์|เหรียญดิจิทัล|ราคาทอง|ทองคำ|ลงทุน|เทรด|กองทุน|ค่าเงิน|หวย|เลขเด็ด|ลอตเตอรี่|สลากกินแบ่ง|เลขเสี่ยงโชค|ราคา.{0,8}(?:ขึ้น|ลง)/,
+    market: [/หุ้น(?!ส่วน)|คริปโต|คริปโท|บิทคอยน์|บิตคอยน์|เหรียญดิจิทัล|ราคาทอง|ทองคำ|ลงทุน|เทรด|กองทุน|ค่าเงิน|หวย|เลขเด็ด|ลอตเตอรี่|สลากกินแบ่ง|เลขเสี่ยงโชค|ราคา.{0,8}(?:ขึ้น|ลง)/,
       /\b(?:stocks?|shares?|crypto\w*|bitcoin|btc|eth|gold price|invest\w*|trading|forex|fund|lottery|lotto|lucky numbers?|tickers?)\b|\bprice\b.{0,20}\b(?:rise|go up|fall|drop)\b/i,
       /股票|股市|比特币|加密货币|投资|黄金价格|金价|基金|外汇|彩票|中奖号码|幸运号码/],
     health: [/อาการ|ปวด(?:หัว|ท้อง|หลัง)|เป็นโรค|โรคอะไร|ป่วย|ไม่สบาย|กินยา|ยาอะไร|รักษา|วินิจฉัย|มะเร็ง|เบาหวาน|ความดัน/,
