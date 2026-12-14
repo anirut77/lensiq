@@ -14,7 +14,7 @@
     ["this hexagram carries the strength of heaven, and your drive is running high right now", "this is a good stretch for you to lead, and the more initiative you take, the smoother things go"],
     "love asks for sincerity, so you can gently be the one who takes the first step",
     "work that needs someone to lead lets you shine, so share your ideas with confidence",
-    "your income grows through your own abilities, and long-range planning makes it steadier",
+    "This reading points to building financial stability through your skills and thoughtful long-term planning.",
     "keep a steady daily rhythm, the way the heavens keep turning",
     "more chances to lead are heading your way, along with a new role to grow into");
   H(2, "the Receptive", "Kun", "the Receptive",
@@ -28,7 +28,7 @@
     ["like a sprout just breaking through the soil, your start takes a little extra effort", "you are laying foundations now, and if you keep going your roots will hold firm"],
     "a new connection is forming around you, so take your time getting to know each other",
     "a new project needs a clear structure from day one, so find reliable partners to build it with you",
-    "at the starting stage it helps to spend your money in small steps and learn as you go",
+    "At the start, take time to understand the financial commitment before making decisions.",
     "ask for help out loud instead of carrying everything on your own shoulders",
     "things are moving from a bumpy start onto a steadier track");
   H(4, "Youthful Folly", "Meng", "Youthful Folly",
@@ -72,8 +72,8 @@
     "your work moves forward steadily, so just finish one thing at a time with care",
     "your habit of saving small amounts gives you more security than you might expect",
     "value every small step, since each one brings you closer to your goal",
-    "progress builds up gradually from here, and small gains turn into real change");
-  H(10, "Treading", "Lü", "the Treading hexagram",
+    "Steady saving and small steps can support gradual progress.");
+  H(10, "Treading", "Lü", "Treading Carefully",
     ["even where care is needed, you move ahead calmly and courteously, and the road keeps widening", "courtesy and attention to detail are your best protection right now"],
     "even when you know each other well, your relationship still needs tact and good manners",
     "carrying yourself well around senior people earns you their trust",
@@ -105,7 +105,7 @@
     ["the sun stands high in the sky, and your hard work is starting to bear fruit", "harvest and sharing are your themes right now"],
     "your relationship is full of warmth, and you feel proud of each other",
     "your results stand out and get noticed, a good time for you to show what you can do",
-    "your finances look healthy with room to grow, so set a little aside to help others too",
+    "This reading suggests a constructive time to review your finances and plan for gradual growth; consider setting a little aside to help others too.",
     "stay modest and generous the more you have, so the abundance can last",
     "your effort turns into visible results from here, and the rewards keep growing");
   H(15, "Modesty", "Qian", "the Modesty hexagram",
@@ -140,7 +140,7 @@
     ["like spring drawing near, good energy is building around you", "a rising period is arriving for you, so it is time to get ready for new opportunities"],
     "your relationship is warming up, and genuine care moves it forward",
     "work opportunities are drawing closer, so lead your team with warmth and care",
-    "your finances are improving, so plan from now on to make the most of the chances ahead",
+    "This reading invites you to review your finances and consider how to prepare for opportunities ahead",
     "use the upswing wisely while you prepare for what comes later",
     "this is a rising season, and good opportunities draw near one after another");
   H(20, "Contemplation", "Guan", "the Contemplation hexagram",
@@ -175,7 +175,7 @@
     ["after a long night the first light returns, and a new cycle is beginning for you", "a fresh start is your theme right now"],
     "your relationship has a chance to begin again in a better way",
     "work that was on hold starts moving again, and you can pick up the pace gradually",
-    "your finances recover bit by bit, so start a good new habit today",
+    "This reading invites you to reflect on your finances and build a helpful habit at your own pace",
     "get back on the right track, then move forward one step at a time",
     "a new cycle is arriving, and your energy steadily picks up again");
   H(25, "Innocence", "Wu Wang", "the Innocence hexagram",
@@ -301,7 +301,7 @@
     ["wind and thunder strengthen each other, and this is a time of growth for you", "helping each other doubles what you gain, and whatever you do tends to pick up"],
     "your relationship is growing, and helping each other makes you both better people",
     "this is a good time for you to start a new project or expand, and people are ready to back you",
-    "your finances are trending upward, and sharing a little with others doubles the joy",
+    "This reading invites you to reflect on your finances and consider sharing what feels comfortable with others",
     "help others whenever you can, and the good comes back to you",
     "this is a stage of growth, and what you give comes back to you");
   H(43, "Breakthrough", "Guai", "the Breakthrough hexagram",
@@ -329,7 +329,7 @@
     ["a tree growing up out of the earth, your steady and grounded growth is underway", "climbing step by step is your theme right now"],
     "your relationship is growing steadily, and small daily efforts really count",
     "you are moving up step by step, and senior people have noticed your effort",
-    "your income grows slowly, so keep your patience and your saving discipline",
+    "This reading points to patience and a steady saving habit as ways to reflect on your financial goals",
     "keep climbing one step at a time, and one day you stand higher than you imagined",
     "the direction ahead is a steady rise, and patient effort shows real progress");
   H(47, "Oppression", "Kun", "the Oppression hexagram",
@@ -343,7 +343,7 @@
     ["a well nourishes the whole village, and you have knowledge worth sharing with others", "wisdom that keeps flowing is your theme right now"],
     "your relationship deepens when you share your real thoughts and feelings",
     "your knowledge and skills are in demand, a good time for you to teach or advise",
-    "money you spend on knowledge and skills feeds a source that never runs dry for you",
+    "Learning and developing skills can be a lasting resource",
     "keep the well inside you clear through learning and rest",
     "your expertise is needed by more and more people");
   H(49, "Revolution", "Ge", "the Revolution hexagram",
@@ -392,7 +392,7 @@
     ["thunder and lightning arrive together, and this is your fullest, most brilliant moment", "a sense of rich abundance is your theme right now"],
     "your relationship is at its brightest, so treasure these good times as memories",
     "your results are peaking, so take on big things now while you also build solid foundations",
-    "your finances look very good, so remember to keep a share for later",
+    "This reading invites you to review your finances and consider setting something aside for later",
     "make the most of this good time and shine fully, like the midday sun",
     "a season of harvest is coming, so remember to prepare for the days ahead");
   H(56, "the Wanderer", "Lü", "the Wanderer",
@@ -474,7 +474,7 @@
   T("zhen", "Thunder", "Zhen", "a trigram is a three-line figure, and Thunder, with one solid line beneath two broken ones, stands for awakening and first steps",
     "this trigram is about your awakening and taking the first step",
     ["you feel a fresh urge inside to get up and start doing", "you are becoming alert to something and ready to move before anyone else"],
-    ["there is lively movement around you, and new news gives you a boost", "things around you are changing fast, which favors you if you move quickly"]);
+    ["there is lively movement around you, and new news gives you a boost", "Things around you may be changing quickly; take a moment to see which new developments are useful before acting."]);
   T("xun", "Wind", "Xun", "a trigram is a three-line figure, and Wind, with one broken line beneath two solid ones, stands for gentle influence that reaches everywhere",
     "this trigram is about your gentle influence that reaches everywhere",
     ["inside you are gentle and perceptive, and you read people well", "like a breeze you change things around you slowly and without strain"],
@@ -486,7 +486,7 @@
   T("li", "Fire", "Li", "a trigram is a three-line figure, and Fire, with one broken line between two solid ones, stands for light and clarity",
     "this trigram is about your light and clarity",
     ["inside you are bright and passionate, and you see things clearly", "you have creativity and a warmth that draws people to you"],
-    ["the light around you lets your work be seen, a good time for you to show it", "the situation around you is growing clearer, and unclear matters find answers"]);
+    ["the light around you lets your work be seen, a good time for you to show it", "The situation around you may be becoming clearer, helping you see some matters in a new light."]);
   T("gen", "Mountain", "Gen", "a trigram is a three-line figure, and Mountain, with one solid line above two broken ones, stands for steadiness and knowing when to stop",
     "this trigram is about your steadiness and knowing when to pause",
     ["inside you are steady as a mountain, and you know to stop and think before deciding", "you are focused and have your own mind, so outside voices do not easily sway you"],
@@ -547,9 +547,9 @@
     "rel.same":"{L} and {U} share one element, so inner and outer support each other through the same nature. The tradition reads your intention and your situation as moving together, and a few differing views would round the picture out.",
     "rel.lowerFeeds":"{L} produces {U} in the cycle of the elements, meaning what lies within nourishes what appears outside. The tradition reads your effort finding its way into results others can see, though it draws on your own strength.",
     "rel.upperFeeds":"{U} produces {L} in the cycle of the elements, meaning outer circumstances are feeding what lives in your heart. The tradition reads support arriving from people and timing around you, worth accepting and repaying as you can.",
-    "rel.lowerRules":{"t":"{L} controls {U} in the cycle of the elements, meaning inner force presses on the outer situation. The tradition reads progress as possible but costly, with some risk of pushing out of step, so ease off and listen to the surroundings.",
+    "rel.lowerRules":{"t":"In the five-element cycle, {L} restrains {U}, meaning inner force presses on the outer situation. The tradition reads progress as possible but costly, with some risk of pushing out of step, so ease off and listen to the surroundings.",
     "c":true},
-    "rel.upperRules":{"t":"{U} controls {L} in the cycle of the elements, meaning outer circumstances press on what lives in your heart. The tradition reads your own strength as limited for now, so pick your contests with care and bend rather than push the old way.",
+    "rel.upperRules":{"t":"In the five-element cycle, {U} restrains {L}, meaning outer circumstances press on what lives in your heart. The tradition reads your own strength as limited for now, so focus on what matters most and consider adapting instead of forcing the familiar approach.",
     "c":true},
     "tname.qian":"the Heaven trigram",
     "tname.kun":"the Earth trigram",
