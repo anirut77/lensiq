@@ -3,7 +3,7 @@
 (window.LQI18N_Q = window.LQI18N_Q || []).push({ zh: {
   "lifegraph.metaDesc": "贯穿一生的人生曲线：事业、财运、感情与自我照顾的运势线，来自塔克萨（大塔克萨）、八字大运与西洋占星，每个点都注明出处",
   "lek7.metaDesc": "泰式七数九基命盘：日基、阴历月基、生肖年基与总基，并附每一宫的解读",
-  "taksa.metaDesc": "泰国塔克萨占星：出生日守护星、八宫（眷属、寿命、权威、吉祥、根基、勤奋、辅佐、凶煞）与 108 年大塔克萨",
+  "taksa.metaDesc": "泰国塔克萨占星：出生日守护星、八宫（随从、寿、威权、吉祥、根基、勤勉、辅佐、忌星）与 108 年大塔克萨",
   "bazi.metaDesc": "根据出生日期与时间排八字命盘：日主、五行平衡与十年大运，节气按天文公式计算",
   "bazi.eyebrow": "BaZi · 八字", "taksa.eyebrow": "泰国塔克萨命理", "lek7.eyebrow": "泰式七数九基", "lifegraph.eyebrow": "人生曲线",
   "bazi.title": "八字 · 日主 五行 大运 | LENSIQ", "bazi.h1": "八字 · 四柱命盘",
@@ -65,7 +65,7 @@
   "lc.pcolor.1": "红", "lc.pcolor.2": "淡黄", "lc.pcolor.3": "粉红", "lc.pcolor.4": "绿", "lc.pcolor.5": "橙", "lc.pcolor.6": "天蓝", "lc.pcolor.7": "紫", "lc.pcolor.8": "灰和黑",
   "lc.bhumi.boriwan": "随从宫", "lc.bhumi.ayu": "寿宫", "lc.bhumi.det": "威权宫", "lc.bhumi.sri": "吉祥宫", "lc.bhumi.mula": "根基宫", "lc.bhumi.utsaha": "勤勉宫", "lc.bhumi.montri": "辅佐宫", "lc.bhumi.kalakini": "忌星宫",
   "lc.l7Cap": "七数盘（第一至第四基）", "lc.r1": "第一基 出生星期", "lc.r2": "第二基 农历{m}月", "lc.r3": "第三基 生肖年", "lc.r4": "第四基 总和", "lc.second8": "（闰）",
-  "lc.house.0": "命宫", "lc.house.1": "财帛宫", "lc.house.2": "兄弟宫", "lc.house.3": "田宅宫", "lc.house.4": "子女宫", "lc.house.5": "奴仆宫", "lc.house.6": "夫妻宫",
+  "lc.house.0": "命宫", "lc.house.1": "财帛宫", "lc.house.2": "兄弟宫", "lc.house.3": "田宅宫", "lc.house.4": "子女宫", "lc.house.5": "对手宫", "lc.house.6": "夫妻宫",
   "lc.l7Year": "第三基使用生肖{a}年——按泰国传统在五月初一（泰历）换年，与星命页面同一规则",
   "lc.l7YearDiff": "你出生在生肖交界期：有些说法在宋干节（4 月 13 日）换年，按那种算法第三基是{b}年，而不是{a}年",
   "lc.animal.0": "鼠", "lc.animal.1": "牛", "lc.animal.2": "虎", "lc.animal.3": "兔", "lc.animal.4": "龙", "lc.animal.5": "蛇",
