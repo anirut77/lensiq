@@ -37,7 +37,7 @@
       x: "in BaZi's ten gods, the output star is the energy you give out, linked with creativity, skill and self-expression" },
     wealth: { n: "income and resources", t: "this luck period centers on income, careful choices and managing your money", m: "with hard work and good planning, your income has room to grow", a: "save and plan your finances steadily over the long term",
       x: "in BaZi's ten gods, the wealth star is the element your Day Master works on, linked with income and resources" },
-    officer: { n: "duty and position", t: "this luck period centers on responsibility, position and accountability", w: "you may get the chance to take on a bigger role, with more pressure to match", a: "stay disciplined, set clear priorities and remember to rest along the way",
+    officer: { n: "authority and responsibility", t: "this luck period centers on responsibility, position and accountability", w: "you may get the chance to take on a bigger role, with more pressure to match", a: "stay disciplined, set clear priorities and remember to rest along the way",
       x: "in BaZi's ten gods, the officer star is the element that shapes your Day Master, linked with duty, rules and status" },
     resource: { n: "learning and support", t: "this luck period centers on learning, support from elders and caring for your inner life", w: "further study or guidance from someone senior can open new paths in your work", a: "learn something new and ask someone experienced for advice",
       x: "in BaZi's ten gods, the resource star is the element that feeds your Day Master, linked with learning and mentors" },
@@ -67,7 +67,7 @@
     work: { favourable: "your work has a good tailwind, which makes this a fine time to take on a new role or grow your results", neutral: "your work moves along at its usual pace, a good time for you to build experience", caution: "your work may ask a little more effort of you during this time" },
     money: { favourable: "with good planning, your finances have room to grow", neutral: "your finances stay steady, which suits regular saving", caution: "money may feel a little tight for you during this time" },
     love: { favourable: "your love life feels warm, and it is easy for you to open your heart", neutral: "your love life keeps its usual steady rhythm", caution: "your love life may need a little more patience and understanding during this time" },
-    care: { favourable: "keep up the steady self-care that is serving you so well in this period", neutral: "keep a regular, easy rhythm of self-care", caution: "pay extra attention to rest and to your inner well-being during this time" },
+    care: { favourable: "this is a period when you may find it easier to keep a steady self-care routine and feel encouraged", neutral: "keep a regular, easy rhythm of self-care", caution: "pay extra attention to rest and to your inner well-being during this time" },
   };
   var DOM_ACT = { work: "break your work into small steps and ask for help when you need it", money: "make your spending plan a little more detailed and keep a cushion of savings", love: "talk things through in a gentle tone and listen more than you speak", care: "get plenty of sleep, keep moving at a comfortable pace and keep up with your regular checkups" };
   var LG_X = "the life graph combines Taksa, BaZi and Western astrology to show how your energy in each area of life shifts from one age period to the next";
