@@ -3,7 +3,7 @@
 (function (root) {
   "use strict";
   var dict = { zh: {
-    "fortune.hub.metaDesc": "占卜合集：用摄像头看面相和手相，另有生辰占星、塔罗牌、求签、易经、十二生肖、西洋星座、解梦、风水与吉祥数字，按传统典籍规则计算",
+    "fortune.hub.metaDesc": "汇集各类传统占卜：摄像头面相与手相、生辰命盘、塔罗、泰式求签、易经、十二生肖、西洋占星、解梦、风水和吉祥数字。",
     "fortune.hub.lead": "选择泰式、中式或西方占卜，几分钟即可获得解读与建议。",
     "fortune.hub.guideLead": "不知道从哪里开始？按目标来选。每种占卜在解读中都还可以再选择爱情、事业或财运主题。",
     "fortune.hub.goal.love": "💞 爱情",
@@ -39,12 +39,12 @@
     "fortune.hub.card.faceread.li1": "脸型五行、面部三停",
     "fortune.hub.card.faceread.li2": "五官、十二宫、流年部位",
     "fortune.hub.card.palm.desc": "拍下手掌，主线会直接画在照片上，也可以自己挪动",
-    "fortune.hub.card.palm.li1": "生命线、智慧线、感情线、事业线",
+    "fortune.hub.card.palm.li1": "生命线、智慧线、感情线、命运线",
     "fortune.hub.card.palm.li2": "按五行分手型、手指比例",
     "fortune.hub.card.horoscope.desc": "根据出生日期、时间和地点计算",
-    "fortune.hub.card.horoscope.li1": "泰国占星、塔沙（Taksa）、吉祥色、星座、上升",
+    "fortune.hub.card.horoscope.li1": "泰国占星、塔克萨（Taksa）、吉祥色、星座与上升星座",
     "fortune.hub.card.horoscope.li2": "八字（四柱）、数字命理、今日运势、合盘",
-    "fortune.hub.card.tarot.desc": "洗牌后亲手选牌，或摇动手机来求签",
+    "fortune.hub.card.tarot.desc": "洗牌后亲手选牌，或摇动手机抽取泰式签（Siam Si）。",
     "fortune.hub.card.tarot.li1": "78 张塔罗牌（公有领域图片）",
     "fortune.hub.card.tarot.li2": "按问题选择 1 / 3 / 5 / 10 张牌阵",
     "fortune.hub.card.fengshui.desc": "计算命卦与吉方，用手机罗盘规划居家布局",
@@ -57,14 +57,14 @@
     "fortune.hub.card.iching.li1": "六十四卦、变爻与之卦",
     "fortune.hub.card.iching.li2": "每日一卦与六十四卦总表",
     "fortune.hub.card.zodiac.desc": "按生肖看年运，不填生日也能玩",
-    "fortune.hub.card.zodiac.li1": "正冲、合冲、旺运年、开运色与方位",
+    "fortune.hub.card.zodiac.li1": "正冲、偏冲、助运年份、幸运颜色与方位",
     "fortune.hub.card.zodiac.li2": "犯太岁表与生肖配对",
     "fortune.hub.card.astro.desc": "太阳、月亮和上升星座，按出生日期、时间和地点计算",
     "fortune.hub.card.astro.li1": "星盘轮图、元素平衡",
     "fortune.hub.card.astro.li2": "按月亮位置看十二星座今日运势",
     "fortune.hub.card.bazi.org": "中国 · 八字", "fortune.hub.card.bazi.name": "八字四柱", "fortune.hub.card.bazi.desc": "四柱、日主、五行和十年大运", "fortune.hub.card.bazi.li1": "二十四节气按太阳位置计算", "fortune.hub.card.bazi.li2": "长处和需要补足的地方都会说", "fortune.hub.card.bazi.go": "看八字 →",
-    "fortune.hub.card.taksa.org": "泰国 · 塔克萨", "fortune.hub.card.taksa.name": "塔克萨 · 大运", "fortune.hub.card.taksa.desc": "出生日守护星、八宫和一百零八年大运", "fortune.hub.card.taksa.li1": "吉祥宫、威权宫、辅佐宫、忌星宫", "fortune.hub.card.taksa.li2": "每个年龄段由哪颗星主导", "fortune.hub.card.taksa.go": "看塔克萨 →",
-    "fortune.hub.card.lek7.org": "泰国 · 七数", "fortune.hub.card.lek7.name": "七数九基", "fortune.hub.card.lek7.desc": "由星期、农历月和生肖年排出的数字盘", "fortune.hub.card.lek7.li1": "总和行和七个宫位", "fortune.hub.card.lek7.li2": "长处和需要补足的地方", "fortune.hub.card.lek7.go": "看数字盘 →",
+    "fortune.hub.card.taksa.org": "泰国 · 塔克萨", "fortune.hub.card.taksa.name": "塔克萨 · 大运", "fortune.hub.card.taksa.desc": "出生日守护星、八宫和一百零八年大运", "fortune.hub.card.taksa.li1": "吉祥宫（Sri）、权势宫（Dech）、助力宫（Montri）与不利宫（Kalakini）", "fortune.hub.card.taksa.li2": "每个年龄段由哪颗星主导", "fortune.hub.card.taksa.go": "看塔克萨 →",
+    "fortune.hub.card.lek7.org": "泰国 · 七数", "fortune.hub.card.lek7.name": "泰式七数九基命盘", "fortune.hub.card.lek7.desc": "由星期、农历月和生肖年排出的数字盘", "fortune.hub.card.lek7.li1": "总数基盘与七个命宫", "fortune.hub.card.lek7.li2": "长处和需要补足的地方", "fortune.hub.card.lek7.go": "看数字盘 →",
     "fortune.hub.card.lifegraph.org": "泰国 · 中国 · 西方", "fortune.hub.card.lifegraph.name": "人生曲线", "fortune.hub.card.lifegraph.desc": "按年龄段看工作、财运、感情和自我照顾", "fortune.hub.card.lifegraph.li1": "结合塔克萨大运、八字大运和土星回归", "fortune.hub.card.lifegraph.li2": "每个转折点都注明来源", "fortune.hub.card.lifegraph.go": "画人生曲线 →",
     "fortune.hub.card.dream.desc": "说说你的梦，看看梦里出现的东西代表什么，不提供任何号码",
     "fortune.hub.card.dream.li1": "104 个象征，7 个分类",
@@ -73,7 +73,7 @@
     "fortune.hub.card.compat.li1": "一页对照四种传统",
     "fortune.hub.card.compat.li2": "指出需要用心的地方，不评判是否该在一起",
     "fortune.hub.card.planner.desc": "为入宅、开业或开工找好日子，并说明理由",
-    "fortune.hub.card.planner.li1": "只显示好日子，并说明好在哪里",
+    "fortune.hub.card.planner.li1": "列出按传统择日规则认为较适合的日期，并说明原因",
     "fortune.hub.card.planner.li2": "可把选好的日子存入手机日历",
     "fortune.hub.card.luckycolor.desc": "用摄像头对照今天的衣服颜色与当日幸运色",
     "fortune.hub.card.luckycolor.li1": "按泰国信仰的当日幸运色",
@@ -90,7 +90,7 @@
     "fortune.hub.use2": "把占卜结果与推荐的商品或优惠结合，在取得同意后收集潜在客户名单",
     "fortune.hub.use3H": "玩家统计",
     "fortune.hub.use3": "匿名统计玩家人数和热门结果，不保存脸部或手掌照片",
-    "fortune.hub.note": " 所有占卜结果都依据传统信仰与学说，并非科学事实，请勿用于重要决定，例如招聘、理财、健康或感情。"
+    "fortune.hub.note": "这些解读依据传统信仰与学说，并非科学事实。重要决定（如招聘、财务、健康或关系）请结合其他可靠信息审慎考虑。"
   } };
   if (root.LQI18N && typeof root.LQI18N.add === "function") root.LQI18N.add(dict);
   else (root.LQI18N_Q = root.LQI18N_Q || []).push(dict);
