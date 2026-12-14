@@ -14,9 +14,9 @@
  * a text or the share card; it only adds <picture> elements next to existing icons and CSS backgrounds.
  *
  * Placements (fortune pages, <html class="lq-ft">):
- *   fortune.html (hub) — ONLY with the preview flag ?art=1 (or localStorage "lq-ux-art" = "1"; ?art=0 wins), because the
- *     locked S7 test (tests/e2e/ux-s7-brand-1213.e2e.mjs X2) allows only the S7 brand-folder mascot files on the dev hub until the
- *     coordinator / owner decide: the mascot welcome pose P01 on the hub, topic tiles P02-P09, science cards and sheet links
+ *   fortune.html (hub) — by default (owner decision 132-5: art/ux is on the TEST site only and the locked S7 test X2, relock2,
+ *     accepts its hub codes); ?art=0 (or localStorage "lq-ux-art" = "0") turns it off there: the mascot welcome pose P01 on
+ *     the hub, topic tiles P02-P09, science cards and sheet links
  *     S01-S18, daily card back B04
  *   every other fortune page — ritual (S2 dialog.lqr): the mascot P10 (cards) / P11 (other), card backs B04, background B01;
  *     result frame (S3 .lqux-energy): P12; zodiac.html year picker: Z01-Z12
@@ -409,12 +409,12 @@
     var p = String(href || "").split("#")[0].split("?")[0], f = p.slice(p.lastIndexOf("/") + 1);
     return /** @type {any} */ (SCI)[f] || "";
   };
-  /** may this page show art? the hub (fortune.html) only with the preview flag @param {any} pathname @param {any} search @param {any} stored */
+  /** may this page show art? yes, unless the hub (fortune.html) is opted out with ?art=0 / stored "0" @param {any} pathname @param {any} search @param {any} stored */
   var allowed = function (pathname, search, stored) {
     var hub = /(^|\/)fortune\.html$/.test(String(pathname || ""));
     if (!hub) return true;
     var m = /[?&]art=([01])\b/.exec(String(search || ""));
-    return m ? m[1] === "1" : stored === "1";
+    return m ? m[1] === "1" : stored !== "0";
   };
   var on = function () { try { return !!(W.LQUX && typeof W.LQUX.on === "function" && W.LQUX.on() === true); } catch (e) { return false; } };
 
