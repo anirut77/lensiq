@@ -31,6 +31,11 @@
 //      changed — tools/build-site.mjs (fakjai/ + art/ on the public test site only, approved) and lensiq-ux.js (only MODULES
 //      "lensiq-ux-art.js?v=2", the ?v pin the owner approved relocking); every page and the other scripts in the digest keep
 //      their bytes. F6 wants the ?v=2 entry. Nothing else changed.
+// RE-LOCK relock3 (2026-12-14, slot S21, owner inbox entry 140 accessibility fixes): F6's one digest is re-taken with exactly
+//      three pages changed — booth.html (?v bumps of booth.js / booth.css / zh-rt-booth.js for the keyboard way to pick an
+//      activity participant), faceread.html (named camera overlay #frOverlay + ?v of zh-fortune-faceread.js) and teamface.html
+//      (the same zh-fortune-faceread.js ?v, one ?v per script). Every other page and script in the digest keeps its bytes;
+//      the switch-off rule is unchanged (none of these changes is behind or touches the UX switch). Nothing else changed.
 "use strict";
 const test = require("node:test");
 const assert = require("node:assert/strict");
@@ -216,7 +221,7 @@ test("F6 switch OFF: zero byte change; inert when off on a system page", () => {
     "cat-health.html", "cat-hr.html", "cat-marketing.html", "cat-security.html", "cat-studio.html"].concat(PAGES.map(p => p + ".html"));
   const d = crypto.createHash("sha256");
   for (const f of FILES) d.update(f + "\0" + sha(f) + "\n");
-  assert.equal(d.digest("hex"), "851f3f8d64ebeeee77e45440ff55dcc31ebe100ff180b9a3ca90bbe5a7012ce2", "pages + scripts as on main (S15 relock2: build-site, lensiq-ux.js)");
+  assert.equal(d.digest("hex"), "5e37ed45f44f76046830ffa8538457118d946fbb446d0530a75a29bb368b8446", "pages + scripts as on main (S15 relock2: build-site, lensiq-ux.js; S21 relock3: booth / faceread / teamface .html, owner entry 140)");
   const mods = /var MODULES = \[([^\]]*)\]/.exec(read("lensiq-ux.js"));
   assert.deepEqual([...mods[1].matchAll(/"([^"]+)"/g)].map(x => x[1]), ["lensiq-ux-brand.js?v=1", "lensiq-ux-result.js?v=1",
     "lensiq-ux-ritual.js?v=1", "lensiq-ux-today.js?v=1", "lensiq-ux-biz.js?v=1", "lensiq-ux-art.js?v=2", "lensiq-ux-deck.js?v=1"]);
