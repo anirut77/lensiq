@@ -1,0 +1,4 @@
+# locked 2026-12-14T08:02:34Z (tools/eval-guard.mjs lock, 2 files)
+a42faee8d26744bd8ce193fd6c706e4d6a321ce5ba81a0f620f8ec48fd44526a  fakjai-sec-s20b.test.js
+8a3712e92b804fb5657ec5aaf4e08b1cae4a9dae6af3a8a288a33f3f2eacb560  NOTE.txt
+a42faee8d26744bd8ce193fd6c706e4d6a321ce5ba81a0f620f8ec48fd44526a  tests/unit/fakjai-sec-s20b.test.js  # repo file (same commit as lock 2026-12-14T08:02:34Z; field: ~/LENSIQ-field/evals/sec-s20b-1214/fakjai-sec-s20b.test.js)

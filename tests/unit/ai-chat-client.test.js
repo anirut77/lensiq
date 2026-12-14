@@ -90,7 +90,9 @@ test("K3 switched on by the owner: crisis on the device first (no send); fail cl
   assert.deepEqual([nn.ok, nn.reason], [false, "crisis_net_missing"]);
   assert.deepEqual(s.doors, []);
   // unknown room: nothing sent
-  s = sandbox({ LENSIQ_AI_CHAT: true, LQCrisisNet: crisisNet() });
+  // relock4 (S20-A, Fable): the venting room is fail-closed without the module's AI consent gate (window.LQFakjaiAI); from here the
+  // sandbox carries a gate that the owner has OPENED (approved consent text + the user's consent), so the send path is reached
+  s = sandbox({ LENSIQ_AI_CHAT: true, LQCrisisNet: crisisNet(), LQFakjaiAI: { aiAllowed: () => ({ ok: true, version: "test-approved-v1" }) } });
   const bad = await s.win.LQAIChat.ask("__proto__", IN);
   assert.equal(bad.ok, false);
   assert.deepEqual(s.doors, []);

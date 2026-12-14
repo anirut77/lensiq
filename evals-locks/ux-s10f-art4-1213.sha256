@@ -20,3 +20,8 @@ efa9548c433328bc0e464f6800a5f9bbd845b256a07637cc6e72ff6e5205e4f6  relock3/ux-s10
 efa9548c433328bc0e464f6800a5f9bbd845b256a07637cc6e72ff6e5205e4f6  tests/unit/ux-s10f-art4-1213.test.js  # repo file (same commit as lock 2026-12-14T06:16:30Z; field: ~/LENSIQ-field/evals/ux-s10f-art4-1213/relock3/ux-s10f-art4-1213.test.js)
 # field only relock3/REASON.txt (lock 2026-12-14T06:16:30Z: no repo file uses it)
 # RE-LOCK 3 2026-12-14 (slot S21, owner inbox entry 140 accessibility fixes): F6 digest re-taken with exactly booth.html, faceread.html and teamface.html changed (?v bumps + #frOverlay name). REASON.txt in ~/LENSIQ-field/evals/ux-s10f-art4-1213/relock3/.
+# locked 2026-12-14T08:02:34Z (tools/eval-guard.mjs lock, 2 files)
+279d71eef73e4545dc98beb7100a939a1e5064f3442ebf2a74d0b0c26141f93d  relock5/ux-s10f-art4-1213.test.js
+62a513069035cd15a2d07c0657804b8ad0de0213298f07cdb3267816ebfd889d  relock5/REASON.txt
+279d71eef73e4545dc98beb7100a939a1e5064f3442ebf2a74d0b0c26141f93d  tests/unit/ux-s10f-art4-1213.test.js  # repo file (same commit as lock 2026-12-14T08:02:34Z; field: ~/LENSIQ-field/evals/ux-s10f-art4-1213/relock5/ux-s10f-art4-1213.test.js)
+# RE-LOCK 5 2026-12-14 (builder S20b, FOR FABLE; supersedes the unmerged relock4 of branch sec-s20-1214): F6 digest re-taken on 2cecb72e with exactly six system pages changed by lensiq-facevault.js ?v=1 -> 2 (owner inbox 137). REASON.txt in ~/LENSIQ-field/evals/ux-s10f-art4-1213/relock5/.

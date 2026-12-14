@@ -1,0 +1,15 @@
+# locked 2026-12-14T06:17:24Z (tools/eval-guard.mjs lock, 5 files)
+c845134e026e68c0c19cdd20c8243bb92fec3fed2eb1d752b8ecbaa47f999f05  sec-s20-backend.test.js
+253e07113aa4cbcb2813d911ff7755c555191f3cd639f499e51e463c82f02db0  sec-s20-client.test.js
+3882ce05708e68b746bed8bf33c1f5f2266370a80521aef46342e67a3776d6dd  sec-s20-fakjai.test.js
+567291aee4954467c835b6bc4d33aeb9eda1af32cd10f783ae0024696333120e  sec-s20-pdpa.test.js
+8b3d833aeb69bda661e224ee915e1b326e10094c841307669d5ae36f44b6cdac  NOTE.txt
+c845134e026e68c0c19cdd20c8243bb92fec3fed2eb1d752b8ecbaa47f999f05  tests/unit/sec-s20-backend.test.js  # repo file (same commit as lock 2026-12-14T06:17:24Z; field: ~/LENSIQ-field/evals/sec-s20-1214/sec-s20-backend.test.js)
+253e07113aa4cbcb2813d911ff7755c555191f3cd639f499e51e463c82f02db0  tests/unit/sec-s20-client.test.js  # repo file (same commit as lock 2026-12-14T06:17:24Z; field: ~/LENSIQ-field/evals/sec-s20-1214/sec-s20-client.test.js)
+3882ce05708e68b746bed8bf33c1f5f2266370a80521aef46342e67a3776d6dd  tests/unit/sec-s20-fakjai.test.js  # repo file (same commit as lock 2026-12-14T06:17:24Z; field: ~/LENSIQ-field/evals/sec-s20-1214/sec-s20-fakjai.test.js)
+567291aee4954467c835b6bc4d33aeb9eda1af32cd10f783ae0024696333120e  tests/unit/sec-s20-pdpa.test.js  # repo file (same commit as lock 2026-12-14T06:17:24Z; field: ~/LENSIQ-field/evals/sec-s20-1214/sec-s20-pdpa.test.js)
+# locked 2026-12-14T07:55:18Z (tools/eval-guard.mjs lock, 2 files)
+3d2e89627dfd8ce9a439dc4f27d4edaeba0acf9cec001a9e23515ed8e2573553  relock1/fakjai-sec-s20.test.js
+38e87280a3f5add857f8578d72fcc012388c8db8109204577071077d731722e0  relock1/REASON.txt
+3d2e89627dfd8ce9a439dc4f27d4edaeba0acf9cec001a9e23515ed8e2573553  tests/unit/fakjai-sec-s20.test.js  # repo file (same commit as lock 2026-12-14T07:55:18Z; field: ~/LENSIQ-field/evals/sec-s20-1214/relock1/fakjai-sec-s20.test.js)
+# retired tests/unit/sec-s20-fakjai.test.js reason: renamed to tests/unit/fakjai-sec-s20.test.js (relock1; fakjai-off O2 name rule)

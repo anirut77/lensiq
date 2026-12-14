@@ -27,3 +27,8 @@ d87f2c8e50aea43beafa6098e58e889696337c5c5cc467538d2d8f944f2aaebf  tests/unit/ai-
 302637dedf84864b6bf3b0865e5ac56f45446ca5f1d34524df1765f8442618ba  tests/unit/ai-chat-filter-s11b2.test.js  # repo file (same commit as lock 2026-12-13T11:32:38Z; field: ~/LENSIQ-field/evals/ai-chat-1213/relock3/ai-chat-filter-s11b2.test.js)
 # field only relock3/NOTE.txt (lock 2026-12-13T11:32:38Z: no repo file uses it)
 # relock3 (slot S11b round 2, Fable blocker S11b-A: venting number rule looser than main): NEW tests/unit/ai-chat-filter-s11b2.test.js locked BEFORE the code (venting: any 3+ digit run except 1323/1669, any separator joins a full number, phone word before a date/clock shape; fortune: nothing rejected on main passes; ordinary replies and Death-is-not-dying pass; isolation lines rejected). On 90b24586 all 4 fail. Earlier locks unchanged.
+# locked 2026-12-14T08:02:34Z (tools/eval-guard.mjs lock, 2 files)
+9d127d3e1757b78fe66fc391ec8197175e69fd78eb1eaa1bf55db91610eae249  relock4/ai-chat-client.test.js
+d5724faf8dcc428d1a8badc46c454f8974bebb948aa11bf8e7fbfb09c365e656  relock4/REASON.txt
+9d127d3e1757b78fe66fc391ec8197175e69fd78eb1eaa1bf55db91610eae249  tests/unit/ai-chat-client.test.js  # repo file (same commit as lock 2026-12-14T08:02:34Z; field: ~/LENSIQ-field/evals/ai-chat-1213/relock4/ai-chat-client.test.js)
+# relock4 (builder S20b, Fable S20-A, FOR FABLE): K3 sandbox carries an OPENED venting-room consent gate because lensiq-ai-chat.js becomes fail-closed without it; assertions unchanged. REASON.txt in ~/LENSIQ-field/evals/ai-chat-1213/relock4/.
