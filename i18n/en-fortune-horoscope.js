@@ -144,7 +144,7 @@
     "horoscope.x.differ": "Your birthday falls in the zodiac changeover period, so the systems give different animals; each is correct by its own rules",
     "horoscope.x.yearHow": "Most Thai texts change the zodiac animal on the 1st waxing day of lunar month 5 (some say lunar month 1, and it is not Songkran); lunar dates here are derived from new-moon times and may be off by ±1 day",
     "horoscope.x.cnyTable": "Lunar New Year dates (CE 1930–2060)",
-    "horoscope.x.hSeven": "Mahabhuta table (three bases + total)",
+    "horoscope.x.hSeven": "Thai 7-digit table (three bases + total)",
     "horoscope.x.sum": "Total",
     "horoscope.x.sevenHow": "Bases: birth-day number {a} · {lm}{lmNote} · {yr}, number {c}. Each row starts at its own number and counts 1–7 in a cycle; the total shows the weight of each house (higher is stronger). This is the basic table; the full nine-base version has more rows",
     "horoscope.x.lmSet": " (set manually)",
