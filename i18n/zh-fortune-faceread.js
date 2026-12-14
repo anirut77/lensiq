@@ -38,6 +38,7 @@
     /* 本页说明写明本页所依据的学说（owner inbox entries 47 item 3 / 54）；在 zh-fortune.js 之后加载，故在本页生效 */
     "fortune.disc.line": "基于面相学原则，属个人信仰，请自行判断。",
     "faceread.resCanvas": "带三停分界线和重要部位标注的面部图像",
+    "faceread.overlayAria": "摄像头画面，带放置面部的椭圆框",
     "faceread.ovlGroup": "选择面部叠加图层",
     "faceread.elK": "脸型五行",
     "faceread.topicsAria": "感兴趣的主题",

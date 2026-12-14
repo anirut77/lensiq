@@ -35,6 +35,7 @@
     // the notice names this page's own school (owner inbox entries 47 item 3 / 54); loaded after en-fortune.js, so it wins here
     "fortune.disc.line": "Based on face-reading principles, which are a matter of personal belief. Please use your own judgement.",
     "faceread.resCanvas": "Face image with the three-zone dividers and key areas marked",
+    "faceread.overlayAria": "Camera view with an oval for placing your face",
     "faceread.ovlGroup": "Choose a face overlay",
     "faceread.elK": "Face-shape element",
     "faceread.topicsAria": "Topics of interest",

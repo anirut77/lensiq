@@ -51,6 +51,7 @@
   "กรุณากดเริ่มนับผู้เข้าชมก่อน": "Please press Start counting visitors first",
   "ยังไม่พบใบหน้าที่ระบบจำได้ ให้ผู้เข้าร่วมหันหน้าเข้ากล้อง": "No recognized face yet. Ask the participant to face the camera",
   "คนในกล้อง แตะกรอบใบหน้าของผู้เข้าร่วมบนภาพ": "people in frame. Tap the participant's face box in the image",
+  "หรือเลือกรหัสผู้เข้าร่วม": "Or choose the participant's code",
   "กรุณากดเริ่มนับผู้เข้าชมก่อน แล้วแตะกรอบใบหน้า": "Please press Start counting visitors first, then tap a face box",
   "ไม่พบกรอบใบหน้าตรงจุดที่แตะ": "No face box where you tapped",
   "ระบบยังจำคนนี้ไม่ได้ รอ": "The system has not recognized this person yet. Wait",
