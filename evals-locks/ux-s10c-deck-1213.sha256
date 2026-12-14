@@ -32,3 +32,8 @@ e3f14723a10ad38dc7e048d997670dfcd71e0d16824570d9050fa8839a554182  relock6/REASON
 cc818cefcc75ed744a4e181479927b2aac23a06f37041d92a2c48ad7712c1595  tests/unit/ux-s10c-deck-1213.test.js  # repo file (same commit as lock 2026-12-14T10:07:00Z; field: ~/LENSIQ-field/evals/ux-s10c-deck-1213/relock6/ux-s10c-deck-1213.test.js)
 # field only relock6/REASON.txt (lock 2026-12-14T10:07:00Z: no repo file uses it)
 # RE-LOCK 6 2026-12-14 (item K8, OWNER-APPROVED inbox 132 item 5, decision 132-5; on top of relock5): K8 hub-inert run uses ?dev=1&art=0 (the hub now accepts art by default). REASON.txt in ~/LENSIQ-field/evals/ux-s10c-deck-1213/relock6/.
+# locked 2026-12-14T14:05:18Z (tools/eval-guard.mjs lock, 2 files)
+3a0cd2575a108d5ec50f57e62de7768351b8af59e1be6c07fa741d2e4093403f  relock8/ux-s10c-deck-1213.test.js
+0db34ca1ce63f317a636e59bcd201d388bb07701fa0660ab42b240ba9c2b28e6  relock8/REASON.txt
+3a0cd2575a108d5ec50f57e62de7768351b8af59e1be6c07fa741d2e4093403f  tests/unit/ux-s10c-deck-1213.test.js  # repo file (same commit as lock 2026-12-14T14:05:18Z; field: ~/LENSIQ-field/evals/ux-s10c-deck-1213/relock8/ux-s10c-deck-1213.test.js)
+# field only relock8/REASON.txt (lock 2026-12-14T14:05:18Z: no repo file uses it)

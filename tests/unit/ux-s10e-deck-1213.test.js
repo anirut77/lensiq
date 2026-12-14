@@ -28,6 +28,9 @@
 // RE-LOCK relock2 (2026-12-14, slot S15, owner inbox entry 132 items 4 + 5): E5 re-pins tools/build-site.mjs (fakjai/ + art/ on
 //      the public test site only, approved) and lensiq-ux.js (its only change: MODULES "lensiq-ux-art.js?v=2", the ?v pin the
 //      owner approved relocking) to their new exact bytes, and wants that ?v=2 entry. Every other pin and assertion unchanged.
+// RE-LOCK relock4 (2026-12-14, slot S23, OWNER-APPROVED: owner inbox entry 132 item 5, "relocks approved (X2 and the ?v pins)"): E5 re-pins fortune.html,
+//      tarot.html and lek7.html, whose only change is i18n ?v literals for the S23 EN / ZH language fixes. Every other pin and
+//      assertion unchanged.
 "use strict";
 const test = require("node:test");
 const assert = require("node:assert/strict");
@@ -133,9 +136,9 @@ test("E4 image set 4 (AP LK FS EB SM DY BD) never touches the deck (relock 1: wi
 test("E5 switch OFF: zero new requests and zero byte change on the pages; readings untouched", () => {
   const PIN = {
     "help.html": "7fbd28a35dbd77613d992bcde43bddc12f0fe6d8c8bf2638f6dca3a2cbb83d9e",
-    "fortune.html": "1a17840ead1c208c93df2ca725c3358dd03de24c55df72f470b790768812fe81",
-    "tarot.html": "844dc7ffd74f04fae0d2b1b79793ceb80138a7287578584f1e3f1b11e4a1d3bb",
-    "lek7.html": "6afa10a7101e9c9e94505c31144d92bf6141ac44895ebe1cab1958af4f49500b",
+    "fortune.html": "de440d329074338a329f2f91f195d843c06dcec55177e315030979f490cdf08d", // relock4 (S23: ?v of zh-fortune-hub.js only)
+    "tarot.html": "c2823950fc7baf96765d7503985dc7651ef6977e663205fed44182e0922918de", // relock4 (S23: ?v of zh-fortune-tarot.js / zh-kb-siamsee.js only)
+    "lek7.html": "a330e7a06127c25ee9ddb50023fe1e209356b69ba2e8579ad34c53d59def326d", // relock4 (S23: ?v of zh-fortune-lifecal.js / zh-kb-lifecal.js only)
     "nav.js": "a845a62e0b65b9957e5bdcfba15b8303a39072ab9e372c1dc0254c347e6fd3f0",
     "tools/build-site.mjs": "60e7dd7ef74075b0c0e53c73aad7c92eedebabbd234951226a81e5f30b23b644", // relock2 (owner inbox 132.4)
     "lensiq-ux.js": "3abbc5f305bfa743ee94b29b89c0fe7243e4836fd0664445a2151596e10bb402", // relock2 (132.5: art ?v=2 only)

@@ -9,3 +9,8 @@ e3ac9ac022a63164102a90cb0b7ec533bea7d18f9b0fb0e267dfb8d590144566  relock1/REASON
 8ffa127a42cc2dd9f4d4bb33bec0c6db90fa25d9e88c32d6400e133d809c262e  tests/unit/ux-s10d-deck-1213.test.js  # repo file (same commit as lock 2026-12-14T02:05:02Z; field: ~/LENSIQ-field/evals/ux-s10d-deck-1213/relock1/ux-s10d-deck-1213.test.js)
 # field only relock1/REASON.txt (lock 2026-12-14T02:05:02Z: no repo file uses it)
 # RE-LOCK 1 2026-12-14 (slot S15, OWNER-APPROVED inbox 132 items 7 / 5 / 4): D3 G05-G11 WIRED (not DECK, named by lensiq-ux-art.js only); D4 art ?v=2 + new build-site sha256; cat-*.html / budget pages / nav.js pins unchanged. REASON.txt in ~/LENSIQ-field/evals/ux-s10d-deck-1213/relock1/.
+# locked 2026-12-14T14:05:18Z (tools/eval-guard.mjs lock, 2 files)
+2b34ee41c99debd05516ff50ba0bc313b71ceb16c2eca5c941f4d25885239b3b  relock3/ux-s10d-deck-1213.test.js
+7d034549f672482407ec0a27f5f88daff9abb6a8e7cdd69d3172636edfe89b4f  relock3/REASON.txt
+2b34ee41c99debd05516ff50ba0bc313b71ceb16c2eca5c941f4d25885239b3b  tests/unit/ux-s10d-deck-1213.test.js  # repo file (same commit as lock 2026-12-14T14:05:18Z; field: ~/LENSIQ-field/evals/ux-s10d-deck-1213/relock3/ux-s10d-deck-1213.test.js)
+# field only relock3/REASON.txt (lock 2026-12-14T14:05:18Z: no repo file uses it)

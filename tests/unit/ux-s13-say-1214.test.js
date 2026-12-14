@@ -1,3 +1,6 @@
+// RE-LOCK relock5 (2026-12-14, slot S23, OWNER-APPROVED: owner inbox entry 132 item 5, "relocks approved (X2 and the ?v pins)"): A8 re-pins tarot.html,
+//      horoscope.html, numbers.html and fortune.html, whose only change is i18n ?v literals for the S23 EN / ZH language fixes.
+//      Every other A8 pin and assertion unchanged.
 "use strict";
 // tests/unit/ux-s13-say-1214.test.js — UX slot S13 (owner inbox entry 131, phase 1): "ฟังหมอฮู้อ่าน", read the fortune result
 // aloud with the browser's own speech (window.speechSynthesis), inside S3's result frame (lensiq-ux-result.js), behind the ONE
@@ -447,20 +450,21 @@ test("A8 switch OFF: zero bytes, zero requests; speech never touched", () => {
     assert.deepEqual(touched, [], "nothing touched with LQUX " + (LQUX ? "off" : "missing"));
   }
   const PIN = {
-    "tarot.html": "844dc7ffd74f04fae0d2b1b79793ceb80138a7287578584f1e3f1b11e4a1d3bb",
+    "tarot.html": "c2823950fc7baf96765d7503985dc7651ef6977e663205fed44182e0922918de",
     "zodiac.html": "54f7d939d4c0709ee8e9cae69176d939a199281623834b2918013f157c51bee2",
-    "horoscope.html": "cf59d1ea598dd513f7508dfce6765cc3f2fce02ed0f33795f306fe44d6d5c8a7",
-    "numbers.html": "d4c1d9d4c93d160be307435603d8bc2bef288a85452cfca2a31187b67f2b938c",
+    "horoscope.html": "6fe6f9b5c1e1bb08a28c84d7158dcd15a419579e891e3125c930b14d7bc1170c",
+    "numbers.html": "f4297423f99cbae183f8373775e1182905ddaff2851fd783d7890e508d301b99",
     "iching.html": "aab762b89c1fb9a934dc471c51e9d6f6565954a7f8c3b832f0424326f87b7f2f",
     "dream.html": "c85ca20e2bf27752e833d4c04cdfa4efce3552c642a9298e0c505a4a0f705347",
     "luckycolor.html": "5de052e1a9005750e543a7aee45fe8d61b2bf35e6d9581b02e1c7efd48c8218a",
-    "fortune.html": "1a17840ead1c208c93df2ca725c3358dd03de24c55df72f470b790768812fe81",
+    "fortune.html": "de440d329074338a329f2f91f195d843c06dcec55177e315030979f490cdf08d",
     "lensiq-ux.js": "3abbc5f305bfa743ee94b29b89c0fe7243e4836fd0664445a2151596e10bb402",
     "lensiq-config.js": "c81d8b570eae828ca331e4e6b450da6da4602ec092b63cbb897e5f9cd0b91d5d",
     "nav.js": "a845a62e0b65b9957e5bdcfba15b8303a39072ab9e372c1dc0254c347e6fd3f0",
     "tools/build-site.mjs": "60e7dd7ef74075b0c0e53c73aad7c92eedebabbd234951226a81e5f30b23b644",
   };
   // relock3 (S19 language batch, owner entry 137): zodiac / numbers / iching / dream.html carry the S19 ?v bumps; other pins as on main b2137093
+  // relock5 (S23 language fixes, owner entry 132-5): tarot / horoscope / numbers / fortune.html carry only i18n ?v bumps
   for (const [f, h] of Object.entries(PIN)) assert.equal(sha(f), h, f + " bytes as on main b2137093");
   const mods = /var MODULES = \[([^\]]*)\]/.exec(read("lensiq-ux.js"));
   assert.ok(mods, "MODULES list");

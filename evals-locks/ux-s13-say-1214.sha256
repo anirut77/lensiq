@@ -13,3 +13,8 @@ a3b481b0572cf6488077123af3ad201f957bab44b08c13b28a5d0eb50bbfab84  relock3/ux-s13
 94c1d60edc079524c61db029ad47ece00ea079bae688ee5c745882a56c6144f8  relock3/REASON.txt
 a3b481b0572cf6488077123af3ad201f957bab44b08c13b28a5d0eb50bbfab84  tests/unit/ux-s13-say-1214.test.js  # repo file (same commit as lock 2026-12-14T05:42:56Z; field: ~/LENSIQ-field/evals/ux-s13-say-1214/relock3/ux-s13-say-1214.test.js)
 # field only relock3/REASON.txt (lock 2026-12-14T05:42:56Z: no repo file uses it)
+# locked 2026-12-14T14:05:18Z (tools/eval-guard.mjs lock, 2 files)
+616ae6f14331a919af10d96c118f7b94bdbc379a76cedcc5c795ac86cb4f9365  relock5/ux-s13-say-1214.test.js
+4f5705f5475eccdd3e8acbac3c9cf4b5786e9b2b4cdca49b2ca75dc1913248a8  relock5/REASON.txt
+616ae6f14331a919af10d96c118f7b94bdbc379a76cedcc5c795ac86cb4f9365  tests/unit/ux-s13-say-1214.test.js  # repo file (same commit as lock 2026-12-14T14:05:18Z; field: ~/LENSIQ-field/evals/ux-s13-say-1214/relock5/ux-s13-say-1214.test.js)
+# field only relock5/REASON.txt (lock 2026-12-14T14:05:18Z: no repo file uses it)

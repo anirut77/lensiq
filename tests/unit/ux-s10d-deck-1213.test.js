@@ -23,6 +23,9 @@
 //      lensiq-ux-art.js only (no page, no other script / stylesheet / json); item 5 (?v pins) makes D4's MODULES entry
 //      "lensiq-ux-art.js?v=2"; item 4 re-pins tools/build-site.mjs to its new bytes. D4 still pins the bytes of the budget pages
 //      and of all seven cat-*.html pages (the hero comes from the module, no page hook) and nav.js. D1 D2 D5 unchanged.
+// RE-LOCK relock3 (2026-12-14, slot S23, OWNER-APPROVED: owner inbox entry 132 item 5, "relocks approved (X2 and the ?v pins)"): D4 re-pins fortune.html,
+//      tarot.html and lek7.html, whose only change is i18n ?v literals for the S23 EN / ZH language fixes. Every other pin and
+//      assertion unchanged.
 "use strict";
 const test = require("node:test");
 const assert = require("node:assert/strict");
@@ -111,9 +114,9 @@ test("D3 G05-G11 encoded (540 / 1080, AVIF + WebP + JPEG), wired as the cat-page
 test("D4 switch OFF: budget pages and cat-* pages keep their bytes; MODULES as on main (?v=1 pinned); nav.js / build-site untouched", () => {
   const PIN = {
     "help.html": "7fbd28a35dbd77613d992bcde43bddc12f0fe6d8c8bf2638f6dca3a2cbb83d9e",
-    "fortune.html": "1a17840ead1c208c93df2ca725c3358dd03de24c55df72f470b790768812fe81",
-    "tarot.html": "844dc7ffd74f04fae0d2b1b79793ceb80138a7287578584f1e3f1b11e4a1d3bb",
-    "lek7.html": "6afa10a7101e9c9e94505c31144d92bf6141ac44895ebe1cab1958af4f49500b",
+    "fortune.html": "de440d329074338a329f2f91f195d843c06dcec55177e315030979f490cdf08d", // relock3 (S23: ?v of zh-fortune-hub.js only)
+    "tarot.html": "c2823950fc7baf96765d7503985dc7651ef6977e663205fed44182e0922918de", // relock3 (S23: ?v of zh-fortune-tarot.js / zh-kb-siamsee.js only)
+    "lek7.html": "a330e7a06127c25ee9ddb50023fe1e209356b69ba2e8579ad34c53d59def326d", // relock3 (S23: ?v of zh-fortune-lifecal.js / zh-kb-lifecal.js only)
     "cat-education.html": "60087e4214eda71f9765ca5b271e91968a69ed083399a9a231644cc011815ac2",
     "cat-fortune.html": "47864b41d08374f68a66fe9b2d6f61a15e6552b55123d183b23d241e0f377b11",
     "cat-health.html": "50c0cf75111880420e362622759fdc2797d9668ac22c2c0d727a35b3c8475001",
