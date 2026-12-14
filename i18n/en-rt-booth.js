@@ -112,5 +112,12 @@
   "ทำซ้ำเมื่อย้ายกล้อง เปลี่ยนแสง หรือเปลี่ยนโหมดการนับ เก็บไฟล์ผลตรวจไว้": "Repeat after moving the camera, a lighting change or a change of counting mode; keep the result files",
   "+1 ผู้มาบูธ": "+1 visitor",
   "เจ้าหน้าที่กด {a} คน · ระบบนับผู้เข้าชมใหม่ {b} คน | เวลา {c}": "Staff tapped {a} · system new visitors {b} | time {c}",
-  "เริ่มกล้องและเริ่มนับผู้เข้าชมก่อน แล้วจึงเริ่มตรวจ": "Start the camera and visitor counting first, then start the check"
+  "เริ่มกล้องและเริ่มนับผู้เข้าชมก่อน แล้วจึงเริ่มตรวจ": "Start the camera and visitor counting first, then start the check",
+  "กล้องกลับมาเชื่อมต่อแล้ว": "Camera reconnected",
+  "กล้อง หลุดการเชื่อมต่อ — กล้องที่เหลือยังนับต่อ": "Camera disconnected — the other cameras keep counting",
+  "กล้อง หลุดการเชื่อมต่อ กด เริ่มกล้อง อีกครั้ง": "Camera disconnected. Press Start camera again",
+  "{a} หลุดการเชื่อมต่อ — กล้องที่เหลือยังนับต่อ": "{a} disconnected — the other cameras keep counting",
+  "{a} หลุดการเชื่อมต่อ กด เริ่มกล้อง อีกครั้ง": "{a} disconnected. Press Start camera again",
+  "บันทึก {a} เข้าร่วม \"{b}\" แล้ว": "Recorded {a} joining \"{b}\"",
+  "{a} เข้าร่วม \"{b}\" ไปแล้ว": "{a} has already joined \"{b}\""
 });
