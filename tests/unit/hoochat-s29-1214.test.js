@@ -242,7 +242,7 @@ test("G1 generator: window.LQHooBankV2 script, approved only by default, dormant
   const G = await imp("tools/hoochat-bank-v2-build.mjs"), M = fresh("hoochat/hoochat-match.js");
   const raw = careBank(true) + "\n" + JSON.stringify({ type: "intent", id: "luck.color", topic: "luck", label: { th: "สีมงคล", en: "Colour", zh: "颜色" }, phrasings: ["สีมงคลวันนี้"] }) +
     "\n" + JSON.stringify({ type: "answer", intent: "luck.color", lang: "th", element: "any", state: "any", variant: 0, status: "approved", bubbles: ["สีของวันนี้คือ {lucky_color}", "ใส่แล้วสบายใจก็พอ </script>"] });
-  const run = js => { const ctx = { window: {} }; vm.runInNewContext(js, ctx); return ctx.window.LQHooBankV2; };
+  const run = js => { const ctx = { window: {} }; vm.runInNewContext(js, ctx); return JSON.parse(JSON.stringify(ctx.window.LQHooBankV2)); }; // plain objects of this realm (relock1)
   let out = G.buildScript([raw]);
   assert.match(out.js, /window\.LQHooBankV2\s*=/);
   assert.doesNotMatch(out.js, /fetch\(|XMLHttpRequest|https?:|<\/script/i, "no network code, no closing script tag");

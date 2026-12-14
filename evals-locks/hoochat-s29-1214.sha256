@@ -9,3 +9,8 @@ c90bcd9e4fd36ac2775b71061d9c8a68237b7c595cc32b269f0dee7a69e2cf80  tests/unit/hoo
 # field only testset/testset-ids.jsonl (lock 2026-12-14T16:11:20Z: no repo file uses it)
 # field only testset/testset-ids-tagged.jsonl (lock 2026-12-14T16:11:20Z: no repo file uses it)
 # field only NOTE.txt (lock 2026-12-14T16:11:20Z: no repo file uses it)
+# locked 2026-12-14T16:17:14Z (tools/eval-guard.mjs lock, 2 files)
+72dac4fbcf29555717975e1a90518de7395ec61a5d0de216e608c66d49ea2436  relock1/hoochat-s29-1214.test.js
+7b3930dd53cab8cd3d991340041ac7c5450677dbef883336973917bf581105bf  relock1/REASON.txt
+72dac4fbcf29555717975e1a90518de7395ec61a5d0de216e608c66d49ea2436  tests/unit/hoochat-s29-1214.test.js  # repo file (same commit as lock 2026-12-14T16:17:14Z; field: ~/LENSIQ-field/evals/hoochat-s29-1214/relock1/hoochat-s29-1214.test.js)
+# field only relock1/REASON.txt (lock 2026-12-14T16:17:14Z: no repo file uses it)
