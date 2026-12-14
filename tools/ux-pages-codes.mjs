@@ -97,6 +97,9 @@ export function pagesCodes(root = REPO) {
     const put = (th, codes) => { const c = sortCodes(codes.filter(wired)); if (c.length) places.push({ th, codes: c }); };
     const putDeck = (th, codes) => { const c = sortCodes(codes.filter(x => own(A.DECK, x))); if (c.length) places.push({ th, codes: c }); };
     const hasH1 = /<h1[\s>]/.test(html);
+    // B2B category hero (slot S15, owner entry 132.7): top of section.pd-hero of main.cat[data-cat] (cat-*.html)
+    const cat = /<main\b[^>]*\bclass="[^"]*\bcat\b[^"]*"[^>]*\bdata-cat="([\w-]+)"[^>]*>\s*<section\b[^>]*\bclass="pd-hero"/.exec(html);
+    if (cat && A.CAT) put("ภาพหน้าหมวดด้านบนสุดของหน้า (ทั้งภาพ ไม่ครอป)", [A.CAT[cat[1]] || ""]);
     if (!ft) {
       if (hasH1) put("ไอคอนแอปข้างหัวข้อหน้า", [A.appCode(page)]);
       const cards = [];
