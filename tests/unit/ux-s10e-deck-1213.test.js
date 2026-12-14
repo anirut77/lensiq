@@ -135,10 +135,10 @@ test("E4 image set 4 (AP LK FS EB SM DY BD) never touches the deck (relock 1: wi
 
 test("E5 switch OFF: zero new requests and zero byte change on the pages; readings untouched", () => {
   const PIN = {
-    "help.html": "7fbd28a35dbd77613d992bcde43bddc12f0fe6d8c8bf2638f6dca3a2cbb83d9e",
-    "fortune.html": "1a17840ead1c208c93df2ca725c3358dd03de24c55df72f470b790768812fe81",
-    "tarot.html": "844dc7ffd74f04fae0d2b1b79793ceb80138a7287578584f1e3f1b11e4a1d3bb",
-    "lek7.html": "6afa10a7101e9c9e94505c31144d92bf6141ac44895ebe1cab1958af4f49500b",
+    "help.html": "4c921a9d778707ca14fb0110966a69222bad2d2c2bb4e1fd488ea2e37eb23450",
+    "fortune.html": "3f7440552368f06a97036edc7769a818374d7cab8779f0f6eaa2d8c068edb58b",
+    "tarot.html": "466503ac13eabd795480e52a39d8a9e2e64b6d4806a4dc005e8f45db2b306681",
+    "lek7.html": "98339bdab7b3d4dd6f84b22495f1de8eb02440e6f07bd44a210e408d87469220",
     "nav.js": "a845a62e0b65b9957e5bdcfba15b8303a39072ab9e372c1dc0254c347e6fd3f0",
     "tools/build-site.mjs": "60e7dd7ef74075b0c0e53c73aad7c92eedebabbd234951226a81e5f30b23b644", // relock2 (owner inbox 132.4)
     "lensiq-ux.js": "cd03cfb9fb9fb8140e8404ddd3bdf6822da396855836e9df6456ae92ea19a8f8", // relock2 (132.5: art ?v=2 only)

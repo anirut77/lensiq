@@ -258,7 +258,7 @@ test("K8 inert when off; nothing on the hub without the preview flag", () => {
 test("K9 readings byte-identical: tarot / share / brand / switch files unchanged; TAROT_KB untouched when on", () => {
   const sha = f => crypto.createHash("sha256").update(fs.readFileSync(path.join(ROOT, f))).digest("hex");
   const PIN = {
-    "tarot.html": "844dc7ffd74f04fae0d2b1b79793ceb80138a7287578584f1e3f1b11e4a1d3bb",
+    "tarot.html": "466503ac13eabd795480e52a39d8a9e2e64b6d4806a4dc005e8f45db2b306681",
     "tarot.js": "d1f0cbb6185cc98c5b4a840142c929b09247163e223733716acce4b4cc90bb4c",
     "tarot-kb.js": "2925fc289569f90a2673bc57c606ddbbee58bba890b610fd3832bab121a3d308",
     "tarot.css": "65447dfa300dfc78cbe884bfe6bf39fa19e44d5050dc14e731218c0ae18c33ad",

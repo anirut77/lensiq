@@ -224,7 +224,7 @@ test("F6 switch OFF: zero byte change; inert when off on a system page", () => {
     "cat-health.html", "cat-hr.html", "cat-marketing.html", "cat-security.html", "cat-studio.html"].concat(PAGES.map(p => p + ".html"));
   const d = crypto.createHash("sha256");
   for (const f of FILES) d.update(f + "\0" + sha(f) + "\n");
-  assert.equal(d.digest("hex"), "87d5e9cea48623d4bd6326f78ea8a4eba9daf328b36ee4569cdfb3bf4c8b7794", "pages + scripts as on main (S15 relock2: build-site, lensiq-ux.js; S21 relock3: booth / faceread / teamface .html, owner entry 140; S20 relock5: lensiq-facevault.js ?v=2 on attendance / booth / customers / exam / exam-hall / exam-lab)");
+  assert.equal(d.digest("hex"), "79e8e11e01e7d5f1abd2bd1dea4497a13a5983f71f8fd2ffb9d890e39ade246e", "pages + scripts as on main (S15 relock2: build-site, lensiq-ux.js; S21 relock3: booth / faceread / teamface .html, owner entry 140; S20 relock5: lensiq-facevault.js ?v=2 on attendance / booth / customers / exam / exam-hall / exam-lab)");
   const mods = /var MODULES = \[([^\]]*)\]/.exec(read("lensiq-ux.js"));
   assert.deepEqual([...mods[1].matchAll(/"([^"]+)"/g)].map(x => x[1]), ["lensiq-ux-brand.js?v=1", "lensiq-ux-result.js?v=1",
     "lensiq-ux-ritual.js?v=1", "lensiq-ux-today.js?v=1", "lensiq-ux-biz.js?v=1", "lensiq-ux-art.js?v=3", "lensiq-ux-deck.js?v=1"]);

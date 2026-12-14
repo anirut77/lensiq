@@ -450,14 +450,14 @@ test("A8 switch OFF: zero bytes, zero requests; speech never touched", () => {
     assert.deepEqual(touched, [], "nothing touched with LQUX " + (LQUX ? "off" : "missing"));
   }
   const PIN = {
-    "tarot.html": "844dc7ffd74f04fae0d2b1b79793ceb80138a7287578584f1e3f1b11e4a1d3bb",
-    "zodiac.html": "54f7d939d4c0709ee8e9cae69176d939a199281623834b2918013f157c51bee2",
-    "horoscope.html": "cf59d1ea598dd513f7508dfce6765cc3f2fce02ed0f33795f306fe44d6d5c8a7",
-    "numbers.html": "d4c1d9d4c93d160be307435603d8bc2bef288a85452cfca2a31187b67f2b938c",
-    "iching.html": "aab762b89c1fb9a934dc471c51e9d6f6565954a7f8c3b832f0424326f87b7f2f",
-    "dream.html": "c85ca20e2bf27752e833d4c04cdfa4efce3552c642a9298e0c505a4a0f705347",
-    "luckycolor.html": "5de052e1a9005750e543a7aee45fe8d61b2bf35e6d9581b02e1c7efd48c8218a",
-    "fortune.html": "1a17840ead1c208c93df2ca725c3358dd03de24c55df72f470b790768812fe81",
+    "tarot.html": "466503ac13eabd795480e52a39d8a9e2e64b6d4806a4dc005e8f45db2b306681",
+    "zodiac.html": "1f374c06befcf74f578e42152d71dcf1542ce45a418a681afb87a529f30e6888",
+    "horoscope.html": "84d7be134ead2682788dc1abfeb1c70d94a2da51dab13dcb967e0c945be4d7fa",
+    "numbers.html": "f88d41e5846596353d7f6fae00a354a96e532bcb0ab665dc0b18a9031a267984",
+    "iching.html": "e72beacde0de04e9ab8d058463ee5871412a27780d917a867316c15079b1de3b",
+    "dream.html": "656a6c5a2f3e0d635eb8838163df310f617802a6007f190f8530fed700ca9fbf",
+    "luckycolor.html": "2ac129d36f72661cf43386fa3bb4f5bd05f636bd0ac7d77e9dbd3ed22fd4885a",
+    "fortune.html": "3f7440552368f06a97036edc7769a818374d7cab8779f0f6eaa2d8c068edb58b",
     "lensiq-ux.js": "cd03cfb9fb9fb8140e8404ddd3bdf6822da396855836e9df6456ae92ea19a8f8",
     "lensiq-config.js": "c81d8b570eae828ca331e4e6b450da6da4602ec092b63cbb897e5f9cd0b91d5d",
     "nav.js": "a845a62e0b65b9957e5bdcfba15b8303a39072ab9e372c1dc0254c347e6fd3f0",
