@@ -25,6 +25,9 @@
 // RELOCK relock1 (2026-12-14, same slot, before the code commit; ~/LENSIQ-field/evals/a11y-s21-1214/relock1/): test fault only —
 //      eslint no-regex-spaces in B3 ("\n  \}" written as the equal "\n {2}\}") and one P1 line over the 200-character format
 //      limit wrapped. Same assertions, same expected values; nothing loosened.
+// RELOCK relock2 (2026-12-14, slot S21 fix S21-A after the rebuild on main 8fa006b7; ~/LENSIQ-field/evals/a11y-s21-1214/relock2/):
+//      main already serves zh-fortune-palm.js at ?v=22 (S19), so the new palm keys need ?v >= 23; P3 now requires ?v >= 23 on
+//      both the preload and the script line of palm.html (tightened only; every other assertion unchanged).
 const test = require("node:test");
 const assert = require("node:assert/strict");
 const fs = require("node:fs");
@@ -160,7 +163,8 @@ test("P3 palm v2 radio groups not named in literal English; dictionary ?v bumped
     if (a["aria-labelledby"]) assert.match(palm, new RegExp(`id="${a["aria-labelledby"]}"`));
   }
   for (const l of ["en", "zh"]) { const d = dictOf(`i18n/${l}-fortune-palm.js`); for (const k of ["palm.pv2.modeAria", "palm.pv2.handAria"]) assert.ok(d[k] && !TH.test(d[k]), `${l} ${k}`); }
-  assert.ok(ver(palm, "i18n/zh-fortune-palm.js") >= 22, "palm dictionary ?v bumped");
+  assert.ok(ver(palm, "i18n/zh-fortune-palm.js") >= 23, "palm dictionary ?v bumped past main's 22 (S19)");
+  assert.ok(+(/href="i18n\/zh-fortune-palm\.js\?v=(\d+)"/.exec(palm) || [0, 0])[1] >= 23, "palm dictionary preload ?v bumped past 22");
   for (const p of ["faceread.html", "teamface.html"]) assert.ok(ver(read(p), "i18n/zh-fortune-faceread.js") >= 21, p + " faceread dictionary ?v bumped");
   for (const p of ["palm.html", "faceread.html"]) {
     const h = read(p);
