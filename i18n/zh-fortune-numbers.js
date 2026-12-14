@@ -65,7 +65,7 @@
     "numbers.bd.pairs": "数字组合（{n} 组，末尾组加权）",
     "numbers.bd.platePairs": "车牌上的数字组合（{n} 组）",
     "numbers.bd.sum": "总和 {s}（{g}）",
-    "numbers.bd.plateSum": "整块车牌总和 {s}（{g}）",
+    "numbers.bd.plateSum": "车牌号码总和 {s}（{g}）",
     "numbers.bd.nameSum": "字母数值总和 {t}（{g}）",
     "numbers.bd.single": "个位数 {d}",
     "numbers.bd.pattern": "好记规律（{n} 种）",

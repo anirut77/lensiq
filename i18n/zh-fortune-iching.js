@@ -3,7 +3,7 @@
 (window.LQI18N_Q = window.LQI18N_Q || []).push({ zh: {
   "iching.metaDesc": "易经占卜：三枚硬币掷六次，得出六十四卦之一，并显示变爻与之卦",
   /* 静态页面 */
-  "iching.desc": "用三枚硬币掷六次起卦，得出六十四卦之一，附变爻与之卦，适合展位和活动，依据传统信仰",
+  "iching.desc": "用三枚硬币掷六次起卦，得出六十四卦之一，附变爻与之卦，依据传统信仰",
   "iching.disclaimerRest": "请勿用于健康、财务、法律或重要感情方面的决定",
   "iching.modeLabel": "选择模式",
   "iching.qLabel": "你的问题（选填 · 不会被保存或发送）",
