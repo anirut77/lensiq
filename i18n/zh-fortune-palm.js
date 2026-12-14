@@ -6,7 +6,7 @@
   var dict = { zh: {
     "palm.metaDesc": "根据手掌照片解读手相，并附开运建议。在浏览器中处理，不保存照片",
     /* ---------- 静态页面 ---------- */
-    "palm.disclaimerRest": "不应用于招聘、财务、感情方面的决定或评价他人，生命线也与寿命长短无关",
+    "palm.disclaimerRest": "请勿将本解读用于招聘、财务或感情决策，也不要据此评价他人；生命线不代表寿命长短。",
     "palm.steps": "步骤",
     "palm.step1": "拍摄手掌",
     "palm.step2": "检查并调整掌纹",
@@ -359,7 +359,7 @@
 
     "palm.kb.minor.sun.th": "太阳线（名声线）",
     "palm.kb.minor.sun.where": "无名指下方的竖线",
-    "palm.kb.minor.money.th": "财运线（水星线）",
+    "palm.kb.minor.money.th": "水星线（传统手相中与沟通、商业相关）",
     "palm.kb.minor.money.where": "小指下方的竖线",
     "palm.kb.minor.marriage.th": "婚姻线（姻缘线）",
     "palm.kb.minor.marriage.where": "小指下方掌缘的短横线",
@@ -369,7 +369,7 @@
     "palm.kb.mounts.venus.th": "金星丘",
     "palm.kb.mounts.venus.under": "拇指根部",
     "palm.kb.mounts.venus.short": "金星",
-    "palm.kb.mounts.moon.th": "月丘",
+    "palm.kb.mounts.moon.th": "月丘（太阴丘）",
     "palm.kb.mounts.moon.under": "掌根小指一侧",
     "palm.kb.mounts.moon.short": "月丘",
     "palm.kb.mounts.jupiter.th": "木星丘",

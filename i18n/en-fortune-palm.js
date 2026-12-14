@@ -4,7 +4,7 @@
   var dict = { en: {
     "palm.metaDesc": "Palm reading from a photo of your palm, with tips to boost your luck. Processed in your browser; no photo is saved",
     /* ---------- Static page ---------- */
-    "palm.disclaimerRest": "Do not use it for hiring, financial or relationship decisions or to judge others; the life line has nothing to do with lifespan",
+    "palm.disclaimerRest": "Please don’t use this reading to make hiring, financial, or relationship decisions, or to judge others. The life line does not indicate how long you will live.",
     "palm.steps": "Steps",
     "palm.step1": "Capture your palm",
     "palm.step2": "Check and adjust the lines",
@@ -357,7 +357,7 @@
 
     "palm.kb.minor.sun.th": "Sun line (line of fame)",
     "palm.kb.minor.sun.where": "Vertical line below the ring finger",
-    "palm.kb.minor.money.th": "Money line (Mercury line)",
+    "palm.kb.minor.money.th": "Mercury line (traditionally associated with communication and business)",
     "palm.kb.minor.money.where": "Vertical line below the little finger",
     "palm.kb.minor.marriage.th": "Marriage line (relationship line)",
     "palm.kb.minor.marriage.where": "Short horizontal lines on the edge below the little finger",
@@ -367,9 +367,9 @@
     "palm.kb.mounts.venus.th": "Mount of Venus",
     "palm.kb.mounts.venus.under": "Base of the thumb",
     "palm.kb.mounts.venus.short": "Venus",
-    "palm.kb.mounts.moon.th": "Mount of Luna",
+    "palm.kb.mounts.moon.th": "Mount of the Moon",
     "palm.kb.mounts.moon.under": "Palm base, little-finger side",
-    "palm.kb.mounts.moon.short": "Luna",
+    "palm.kb.mounts.moon.short": "Moon",
     "palm.kb.mounts.jupiter.th": "Mount of Jupiter",
     "palm.kb.mounts.jupiter.under": "Below the index finger",
     "palm.kb.mounts.jupiter.short": "Jupiter",
