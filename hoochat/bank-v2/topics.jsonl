@@ -1,0 +1,15 @@
+{"type":"topic","id":"love","legacy":"love","label":{"th":"ความรัก","en":"Love","zh":"感情"}}
+{"type":"topic","id":"marriage","legacy":"love","label":{"th":"การแต่งงาน","en":"Marriage","zh":"婚姻"}}
+{"type":"topic","id":"work","legacy":"work","label":{"th":"การงาน","en":"Work","zh":"工作"}}
+{"type":"topic","id":"business","legacy":"business","label":{"th":"ธุรกิจ","en":"Business","zh":"生意"}}
+{"type":"topic","id":"money","legacy":"money","label":{"th":"การเงิน","en":"Money","zh":"财运"}}
+{"type":"topic","id":"property","legacy":"money","label":{"th":"บ้านและที่ดิน","en":"Home and property","zh":"房产"}}
+{"type":"topic","id":"study","legacy":"study","label":{"th":"การเรียน","en":"Study","zh":"学业"}}
+{"type":"topic","id":"family","legacy":"family","label":{"th":"ครอบครัว","en":"Family","zh":"家庭"}}
+{"type":"topic","id":"health","legacy":"health","label":{"th":"ดูแลตัวเอง","en":"Self-care","zh":"自我照顾"}}
+{"type":"topic","id":"travel_move","legacy":"decision","label":{"th":"เดินทางและย้ายที่","en":"Travel and moving","zh":"出行与搬迁"}}
+{"type":"topic","id":"timing","legacy":"general","label":{"th":"ฤกษ์และช่วงเวลา","en":"Timing","zh":"时机"}}
+{"type":"topic","id":"luck_merit","legacy":"general","label":{"th":"สิริมงคล","en":"Luck and merit","zh":"吉祥与功德"}}
+{"type":"topic","id":"self","legacy":"general","label":{"th":"ตัวตน","en":"Yourself","zh":"自我"}}
+{"type":"topic","id":"meta","legacy":"general","label":{"th":"คุยกับหมอฮู้","en":"About Master Hoo","zh":"关于胡大师"}}
+{"type":"topic","id":"sensitive","legacy":"general","label":{"th":"ดูแลใจ","en":"Care","zh":"关怀"}}
