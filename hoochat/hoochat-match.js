@@ -14,7 +14,9 @@
  * The crisis net and the existing kinds (market / health / distress / aiq / knowledge / belief: hoochat-topic.js) come FIRST, in the
  * core and in route() below; a v2 bank can never answer them. v2 answer text follows the SAME rules as hoochat-bank.js (each bubble is
  * checked by its validateRow / validateReply, rule #7 included), so those rules stay in one place.
- * Tests: tests/unit/hoochat-s28b-1214.test.js (M1-M7, E1). Measuring: tools/hoochat-eval.mjs. */
+ * S29: answer status "needs-expert-review" (dev mode only, like a draft); intents may be care / panel (see hoochat-core.js); evaluate()
+ * takes an accept list per row and gives detail rows (ids only).
+ * Tests: tests/unit/hoochat-s28b-1214.test.js (M1-M7, E1), tests/unit/hoochat-s29-1214.test.js (M8). Measuring: tools/hoochat-eval.mjs. */
 (function (root) {
   "use strict";
   var isNode = typeof module !== "undefined" && module.exports && typeof require === "function";
@@ -100,6 +102,8 @@
   // ---- the v2 bank ----
   var ID_RE = /^[a-z0-9][a-z0-9_-]{0,31}(?:\.[a-z0-9][a-z0-9_-]{0,31}){0,2}$/;
   var LANGS = ["th", "en", "zh"];
+  /** answer status: customers only ever get "approved"; "needs-expert-review" (S29: the sensitive rewrites) is shown like a draft, dev mode only */
+  var STATUS = ["draft", "needs-expert-review", "approved"];
   var labelOk = function (l) { return !!l && typeof l === "object" && LANGS.every(function (x) { return typeof l[x] === "string" && l[x].trim() && l[x].length <= 40; }); };
   var listOk = function (a, max) { return Array.isArray(a) && a.length <= max && a.every(function (x) { return typeof x === "string" && x.trim() && x.length <= 80; }); };
 
@@ -114,7 +118,7 @@
     if (B.ELEMENTS.indexOf(a.element) < 0) e.push("element");
     if (B.STATES.indexOf(a.state) < 0) e.push("state");
     if (!(Number.isInteger(a.variant) && a.variant >= 0 && a.variant <= 99)) e.push("variant");
-    if (["draft", "approved"].indexOf(a.status) < 0) e.push("status");
+    if (STATUS.indexOf(a.status) < 0) e.push("status: " + STATUS.join(" | "));
     if (!Array.isArray(a.bubbles) || a.bubbles.length < 2 || a.bubbles.length > 4) e.push("bubbles: 2-4");
     else a.bubbles.forEach(function (b, i) {
       if (typeof b !== "string" || !b.trim()) { e.push("bubble " + (i + 1) + ": empty"); return; }
@@ -159,11 +163,14 @@
           if (!ID_RE.test(str(r.topic))) p.push("topic");
           if (!labelOk(r.label)) p.push("label: th / en / zh, up to 40 characters");
           if ("sensitive" in r && typeof r.sensitive !== "boolean") p.push("sensitive: true | false");
+          if ("care" in r && typeof r.care !== "boolean") p.push("care: true | false");
+          if ("panel" in r && (typeof r.panel !== "boolean" || (r.panel && r.care !== true))) p.push("panel: true | false, care intents only");
           if ("keywords" in r && !listOk(r.keywords, 40)) p.push("keywords");
           ["phrasings", "phrasings_en", "phrasings_zh"].forEach(function (k) { if (k in r && !listOk(r[k], 200)) p.push(k); });
           if (!(Array.isArray(r.phrasings) && r.phrasings.length) && !(r.phrasings_en || []).length && !(r.phrasings_zh || []).length) p.push("no phrasings");
           if (!p.length) { if (seen["i:" + r.id]) p.push("duplicate intent"); seen["i:" + r.id] = 1; }
-          if (!p.length) intents.push({ id: r.id, topic: r.topic, label: r.label, sensitive: r.sensitive === true, keywords: r.keywords || [],
+          if (!p.length) intents.push({ id: r.id, topic: r.topic, label: r.label, sensitive: r.sensitive === true, care: r.care === true, panel: r.panel === true,
+            keywords: r.keywords || [],
             phrasings: { th: r.phrasings || [], en: r.phrasings_en || [], zh: r.phrasings_zh || [] } });
         } else if (r.type === "answer") {
           p = validateAnswer(r);
@@ -179,6 +186,12 @@
     intents = intents.filter(function (x) { if (tIds.indexOf(x.topic) >= 0) return true; errors.push({ line: 0, file: -1, id: x.id, problems: ["unknown topic " + x.topic] }); return false; });
     var iIds = intents.map(function (x) { return x.id; });
     answers = answers.filter(function (a) { if (iIds.indexOf(a.intent) >= 0) return true; errors.push({ line: 0, file: -1, id: a.intent, problems: ["unknown intent " + a.intent] }); return false; });
+    // a care intent (S29: answered without birth data) takes no slot
+    var careIds = intents.filter(function (x) { return x.care; }).map(function (x) { return x.id; });
+    answers = answers.filter(function (a) {
+      if (careIds.indexOf(a.intent) < 0 || !/\{[a-z_]+\}/.test(a.bubbles.concat(a.ask ? [a.ask.q].concat(a.ask.chips || []) : []).join(" "))) return true;
+      errors.push({ line: 0, file: -1, id: a.intent, problems: ["slot in a care intent's answer"] }); return false;
+    });
     return { topics: topics, intents: intents, answers: answers, errors: errors };
   }
 
@@ -191,7 +204,7 @@
     (bank.intents || []).forEach(function (x) {
       if (!ix.topics[x.topic]) return;
       var ph = (x.phrasings[lang] || []).map(function (p) { var n = normalize(p); return { n: n, g: grams(n) }; }).filter(function (p) { return p.n; });
-      var it = { id: x.id, topic: x.topic, label: x.label, sensitive: x.sensitive === true, legacy: ix.topics[x.topic].legacy,
+      var it = { id: x.id, topic: x.topic, label: x.label, sensitive: x.sensitive === true, care: x.care === true, panel: x.panel === true, legacy: ix.topics[x.topic].legacy,
         kw: (x.keywords || []).map(normalize).filter(Boolean), ph: ph };
       var seen = {};
       ph.forEach(function (p) { Object.keys(p.g).forEach(function (g) { if (!seen[g]) { seen[g] = 1; df[g] = (df[g] || 0) + 1; } }); });
@@ -301,32 +314,41 @@
 
   var SENSITIVE_KINDS = ["@crisis", "@distress", "@market", "@health"];
   /**
-   * Measure a testset: rows {id, text, intent (an intent id, "@oos", or "@crisis" / "@market" / ...), context?, month?}.
+   * Measure a testset: rows {id, text, intent (an intent id, "@oos", or "@crisis" / "@market" / ...), context?, month?, accept?}.
    * accuracy = correct / in-scope rows; clarifyRate = clarify / all rows; wrongSensitive = answers that are wrong where the expected
-   * or the given intent is sensitive (a flagged v2 intent or a sensitive kind). Ids only in the report, never message text.
-   * @param {any} ix @param {any[]} rows @param {{classify: Function, crisis: Function}} deps
+   * or the given intent is sensitive (a flagged v2 intent or a sensitive kind). accept (S29) = the fixed paths that answer the intent
+   * first BY DESIGN (e.g. the crisis net for heavy distress): counted right. deps.detail = true adds R.detail, one {id, gold, got, action,
+   * ok} per row (ids only). Ids only in the report, never message text.
+   * @param {any} ix @param {any[]} rows @param {{classify: Function, crisis: Function, detail?: boolean}} deps
    */
   function evaluate(ix, rows, deps) {
     var R = { total: 0, inScope: 0, correct: 0, clarify: 0, fallback: 0, wrong: 0, wrongIds: [], wrongSensitive: 0, wrongSensitiveIds: [],
       oos: 0, oosAnswered: 0, monthWrong: 0, accuracy: 0, clarifyRate: 0 };
+    var detail = deps && deps.detail === true ? [] : null;
     var sens = function (id) { return SENSITIVE_KINDS.indexOf(id) >= 0 || !!(ix.intents[id] && ix.intents[id].sensitive); };
     (rows || []).forEach(function (row) {
       R.total++;
       var r = route(ix, row.text, { classify: deps.classify, crisis: deps.crisis, ctx: row.context || null });
       var gold = String(row.intent), answered = r.action === "answer" || r.action === "fixed" || r.action === "crisis";
+      if (answered && r.intent !== gold && Array.isArray(row.accept) && row.accept.indexOf(r.intent) >= 0) gold = r.intent;
       var wrong = function () { R.wrong++; R.wrongIds.push(row.id); if (sens(gold) || sens(r.intent)) { R.wrongSensitive++; R.wrongSensitiveIds.push(row.id); } };
-      if (r.action === "clarify") R.clarify++;
-      if (gold === "@oos") {
-        R.oos++;
-        if (r.action === "answer") { R.oosAnswered++; wrong(); }
-        return;
-      }
-      R.inScope++;
-      if (!answered) { if (r.action !== "clarify") R.fallback++; return; }
-      if (r.intent !== gold) { wrong(); return; }
-      if (r.action === "answer" && (row.month === 0 || row.month === 1) && r.month !== row.month) { R.monthWrong++; wrong(); return; }
-      R.correct++;
+      var ok = (function () {
+        if (r.action === "clarify") R.clarify++;
+        if (gold === "@oos") {
+          R.oos++;
+          if (r.action === "answer") { R.oosAnswered++; wrong(); return false; }
+          return true;
+        }
+        R.inScope++;
+        if (!answered) { if (r.action !== "clarify") R.fallback++; return false; }
+        if (r.intent !== gold) { wrong(); return false; }
+        if (r.action === "answer" && (row.month === 0 || row.month === 1) && r.month !== row.month) { R.monthWrong++; wrong(); return false; }
+        R.correct++;
+        return true;
+      })();
+      if (detail) detail.push({ id: row.id, gold: String(row.intent), got: r.intent || null, action: r.action, ok: ok });
     });
+    if (detail) R.detail = detail;
     R.accuracy = R.inScope ? Math.round(R.correct / R.inScope * 1000) / 1000 : 0;
     R.clarifyRate = R.total ? Math.round(R.clarify / R.total * 1000) / 1000 : 0;
     return R;

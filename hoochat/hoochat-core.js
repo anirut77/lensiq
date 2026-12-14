@@ -25,7 +25,9 @@
  * memory only, 30 minutes): high confidence = that intent's answer bubbles (slots filled from the sheet, the 135 post-check, credit
  * as any chart answer); low confidence = ONE clarifying question with 2-3 chips ({type: "clarify"}: free, no provider); nothing
  * plausible = the old path below, unchanged. The crisis net and the other kinds keep coming first. The optional local log
- * (hoochat-tele.js, off by default) gets {topic, intent, matched, band} only.
+ * (hoochat-tele.js, off by default) gets {topic, intent, matched, band} only. CARE intents (S29, owner entry 147: heavy distress, lifespan,
+ * gambling, harm to others) are answered before the profile / credit steps: their bubbles (no slots, no fortune), free, the help panel
+ * when flagged, no context kept; with no usable answer the fixed distress answer + panel (tests/unit/hoochat-s29-1214.test.js K1).
  * Tests: tests/unit/hoochat-flow.test.js, tests/unit/hoochat-check.test.js, tests/unit/hoochat-bank.test.js, tests/unit/hoochat-s22-1214.test.js (C1),
  * tests/unit/hoochat-s28b-1214.test.js (M6). */
 (function (root) {
@@ -120,6 +122,18 @@
       if (v2.raw !== raw) v2 = { raw: raw, ix: Mt.buildIndex(typeof raw === "string" || Array.isArray(raw) ? Mt.parseBank(raw) : raw, { lang: lang }) };
       return v2.ix;
     }
+    /** a care intent's answer (S29, owner entry 147: the sensitive v2 intents): v2 bubbles without birth data and free of charge, with the
+     *  help panel (ฝากใจ + hotlines) when the intent asks for it; with no usable answer (customers see approved rows only) the fixed
+     *  distress answer + panel, never a fortune @param {any} ix @param {any} it @param {any} cls @param {any} free */
+    function careAnswer(ix, it, cls, free) {
+      var a = Mt.pickAnswer(ix, it.id, { element: "any", state: "any", drafts: o.dev === true, seed: Bk ? Bk.seedOf("", today(), "v2:" + it.id) : 0 });
+      var f = a && Mt.fillBubbles(a, {});
+      if (!f) return { type: "answer", source: "fixed", kind: "distress", cls: cls, panel: true, layout: parseLayout(Mk.fixed("distress", lang)), quote: free };
+      var topicDef = ix.topics[it.topic];
+      return { type: "answer", source: "v2", intent: it.id, kind: cls.kind, cls: cls, panel: it.panel === true, quote: free, chips: [],
+        layout: { cat: topicDef ? topicDef.label[lang] || topicDef.label.th : "", title: "", key: f.bubbles[0], paras: f.bubbles.slice(1), tryThis: "", end: "",
+          bubbles: f.bubbles, ask: f.ask } };
+    }
     /** the last v2 answer of this page {intent, month, at} (memory only; the matcher's context for follow-ups) */
     var convo = null;
     var tele = o.tele || (W.LQHooTele && typeof W.LQHooTele.create === "function" ? W.LQHooTele.create() : null);
@@ -199,6 +213,8 @@
           convo = ctx;
           return Promise.resolve({ type: "clarify", source: "v2", kind: cls.kind, cls: cls, question: I.t("m.clarify", lang), chips: mres.clarify.chips, quote: free });
         }
+        // care intents first: no birth data, no credit, no context kept (a follow-up never repeats them)
+        if (mres && mres.action === "answer" && ix.intents[mres.intent].care) return Promise.resolve(careAnswer(ix, ix.intents[mres.intent], cls, free));
         if (mres && mres.action === "answer") cls = Object.assign({}, cls, { topic: mres.legacy || cls.topic, month: mres.month, matched: true, intent: mres.intent });
         else mres = null;
       }
