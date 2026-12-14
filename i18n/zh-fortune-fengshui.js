@@ -120,7 +120,7 @@
     "fengshui.s8.shengqi.th": "生气", "fengshui.s8.shengqi.name": "进取之方",
     "fengshui.s8.shengqi.meaning": "成长之方，适合事业、目标和开启新事物",
     "fengshui.s8.shengqi.uses": "工作或读书时面向 · 大门或房门 · 床头（提升干劲）",
-    "fengshui.s8.tianyi.th": "天医", "fengshui.s8.tianyi.name": "修复之方",
+    "fengshui.s8.tianyi.th": "天医", "fengshui.s8.tianyi.name": "复元之方",
     "fengshui.s8.tianyi.meaning": "疗愈之方，让人好好休息、恢复精力，常与家中的温暖相连",
     "fengshui.s8.tianyi.uses": "床头 · 休息角 · 餐桌/厨房（灶口朝向）",
     "fengshui.s8.yannian.th": "延年", "fengshui.s8.yannian.name": "关系之方",
