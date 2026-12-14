@@ -26,6 +26,9 @@
 //      request at all; the hub waves only with the art preview flag; siamsi steps stay still
 //   A5 CSS and markup: decorative (aria-hidden picture of S7, no new text), crisis / calm / print / reduced-motion rules put the
 //      still back; no page, no other script names an AN file; lensiq-ux.js, nav.js, build-site untouched by this slot
+// RELOCK 1 (2026-12-14, found on the first run against the code, BEFORE the code commit; ~/LENSIQ-field/evals/ux-s17-anim-1214/
+// relock1/): test fault only — page() took "on" from a destructuring default, so { on: undefined } (meant: no window.LQUX) ran
+// with the switch ON and A4b failed on a correct module. "on" is now read with "on" in opts. Same cases, same assertions.
 "use strict";
 const test = require("node:test");
 const assert = require("node:assert/strict");
@@ -65,8 +68,11 @@ function el(cls = "", extra = {}) {
   };
   return Object.assign(n, extra);
 }
-function page({ on = true, pathname = "/tarot.html", search = "", reduced = false, hidden = false, crisis = false, art = "lqr-cards",
-  dialog = true, hub = false } = {}) {
+function page(opts = {}) {
+  // "on" given as undefined = no window.LQUX at all (a destructuring default would turn it into true: relock 1)
+  const on = "on" in opts ? opts.on : true;
+  const { pathname = "/tarot.html", search = "", reduced = false, hidden = false, crisis = false, art = "lqr-cards", dialog = true,
+    hub = false } = opts;
   const rec = { images: [], timers: [], now: 0, docListeners: {}, mm: [] };
   const H = el("lq-ft lq-ft-read");
   if (crisis) H.setAttribute("data-lq-crisis", "1");
