@@ -31,6 +31,9 @@
 //      (lensiq-ux.js / MODULES as S17b set them) and assertion unchanged.
 //      (Numbered after every repo and field folder: S23 / S23b used unmerged numbers with other bytes, S25b holds the next ones.
 //      S25b relocks the same pins for lensiq-busy.js ?v=5; whichever merges second re-takes these hashes on top of the other.)
+// RE-LOCK relock9 (2026-12-15, slot S30 a11y-s30-1215 on main 800e57b6, OWNER-APPROVED: owner inbox entry 132 item 5 ?v / hash
+//      relocks; source owner entries 143-145, Codex branch codex/a11y-mediums-1214 reviewed hunk by hunk): D4 re-pins tarot.html (its one change: tarot.css?v=5 -> ?v=6).
+//      Only these sha256 values changed; every other pin, page list and assertion unchanged. Numbered past repo and field.
 "use strict";
 const test = require("node:test");
 const assert = require("node:assert/strict");
@@ -120,7 +123,7 @@ test("D4 switch OFF: budget pages and cat-* pages keep their bytes; MODULES as o
   const PIN = {
     "help.html": "4c921a9d778707ca14fb0110966a69222bad2d2c2bb4e1fd488ea2e37eb23450",
     "fortune.html": "f41f10704959ea1ce2bf6e5bbb478601a4b9454e88be06cdf46ae90245e9d8ef", // relock7 (S23c: ?v of zh-fortune-hub.js only)
-    "tarot.html": "32954206a8226c01d89be79aac98b6fbe504385a7f78cf7cc81d0f0788145c9b", // relock7 (S23c: ?v of zh-fortune-tarot.js / zh-kb-siamsee.js only)
+    "tarot.html": "4632aecc4f52a77b194769f82a34d8927a80470ba20b0ed63e60e28d70b9353f", // relock7 (S23c: ?v of zh-fortune-tarot.js / zh-kb-siamsee.js only)
     "lek7.html": "f473e83b48763d90ebc5f770422e3109200ef6e342f616c3e532cfb77aed8430", // relock7 (S23c: ?v of zh-fortune-lifecal.js / zh-kb-lifecal.js only)
     "cat-education.html": "bb800325da77b47a8edb444247fcc70499f5a7bbe74f773523b47a230f744014",
     "cat-fortune.html": "c37e66c3f3e28a9f4dfdbfed5243863abd18793805eb456bac9ee9434195f486",

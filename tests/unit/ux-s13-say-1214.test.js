@@ -6,6 +6,9 @@
 //      Every other A8 pin (lensiq-ux.js as S17b relock4 set it) and assertion unchanged.
 //      (Numbered after every repo and field folder: S23 / S23b used unmerged numbers with other bytes, S25b holds the next ones.
 //      S25b relocks the same pins for lensiq-busy.js ?v=5; whichever merges second re-takes these hashes on top of the other.)
+// RE-LOCK relock11 (2026-12-15, slot S30 a11y-s30-1215 on main 800e57b6, OWNER-APPROVED: owner inbox entry 132 item 5 ?v / hash
+//      relocks; source owner entries 143-145, Codex branch codex/a11y-mediums-1214 reviewed hunk by hunk): A8 re-pins tarot.html (its one change: tarot.css?v=5 -> ?v=6).
+//      Only these sha256 values changed; every other pin, page list and assertion unchanged. Numbered past repo and field.
 "use strict";
 // tests/unit/ux-s13-say-1214.test.js — UX slot S13 (owner inbox entry 131, phase 1): "ฟังหมอฮู้อ่าน", read the fortune result
 // aloud with the browser's own speech (window.speechSynthesis), inside S3's result frame (lensiq-ux-result.js), behind the ONE
@@ -455,7 +458,7 @@ test("A8 switch OFF: zero bytes, zero requests; speech never touched", () => {
     assert.deepEqual(touched, [], "nothing touched with LQUX " + (LQUX ? "off" : "missing"));
   }
   const PIN = {
-    "tarot.html": "32954206a8226c01d89be79aac98b6fbe504385a7f78cf7cc81d0f0788145c9b",
+    "tarot.html": "4632aecc4f52a77b194769f82a34d8927a80470ba20b0ed63e60e28d70b9353f",
     "zodiac.html": "1f374c06befcf74f578e42152d71dcf1542ce45a418a681afb87a529f30e6888",
     "horoscope.html": "cb1151bc427ed4070933b231ac36cc842dd8611b1f849ba43bb5affac8dc84a0",
     "numbers.html": "f69a64eef88287340602f4e87c0870d18155c36bf93a645e7b54c7190f50c7cd",

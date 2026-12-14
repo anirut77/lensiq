@@ -52,6 +52,10 @@
 //      S23 EN / ZH language fixes. Every other pin (as S17b relock7 set them) keeps its value. Nothing else changed.
 //      (Numbered after every repo and field folder: S23 / S23b used unmerged numbers with other bytes, S25b holds the next ones.
 //      S25b relocks the same pins for lensiq-busy.js ?v=5; whichever merges second re-takes these hashes on top of the other.)
+// RE-LOCK relock14 (2026-12-15, slot S30 a11y-s30-1215 on main 800e57b6, OWNER-APPROVED: owner inbox entry 132 item 5 ?v / hash
+//      relocks; source owner entries 143-145, Codex branch codex/a11y-mediums-1214 reviewed hunk by hunk): K9 re-pins tarot.css (reduced-motion
+//      block: tarot / siamsee keyframe animations off, motion properties only) and tarot.html (its one change: tarot.css?v=5 -> ?v=6).
+//      Only these sha256 values changed; every other pin, page list and assertion unchanged. Numbered past repo and field.
 "use strict";
 const test = require("node:test");
 const assert = require("node:assert/strict");
@@ -263,10 +267,10 @@ test("K8 inert when off; nothing on the hub without the preview flag", () => {
 test("K9 readings byte-identical: tarot / share / brand / switch files unchanged; TAROT_KB untouched when on", () => {
   const sha = f => crypto.createHash("sha256").update(fs.readFileSync(path.join(ROOT, f))).digest("hex");
   const PIN = {
-    "tarot.html": "32954206a8226c01d89be79aac98b6fbe504385a7f78cf7cc81d0f0788145c9b", // relock12 (S23c: ?v of zh-fortune-tarot.js / zh-kb-siamsee.js only)
+    "tarot.html": "4632aecc4f52a77b194769f82a34d8927a80470ba20b0ed63e60e28d70b9353f", // relock12 (S23c: ?v of zh-fortune-tarot.js / zh-kb-siamsee.js only)
     "tarot.js": "d1f0cbb6185cc98c5b4a840142c929b09247163e223733716acce4b4cc90bb4c",
     "tarot-kb.js": "2925fc289569f90a2673bc57c606ddbbee58bba890b610fd3832bab121a3d308",
-    "tarot.css": "65447dfa300dfc78cbe884bfe6bf39fa19e44d5050dc14e731218c0ae18c33ad",
+    "tarot.css": "2a0a30f59a41f53f38adfcd6c3cf18cc9d6f504b4bae50fb4422291b654dcf20",
     "tarot-depth.js": "55124be46e015d42ac6ca6bd78872ebb433aaf72c80d544ba0dba6576735025e",
     "i18n/zh-fortune-tarot.js": "deadb2a818d90779aa18f92e734eb76ee3c43cfe160835e8ca2da44a6ca3083d",
     "i18n/zh-kb-tarot.js": "b529e21d70c2b33d5f2f5ee8e6b273b3d68dfc0c08766d2ddb4b255ce46dd86e",
