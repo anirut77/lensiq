@@ -8,3 +8,8 @@
 4aaec7260d49fbf67de424cfb37061fe5538e1852bf55345821183451dc6040d  relock1/NOTE.txt
 0c60ff0e34ad7d1f6f5e7e1d1ed135e40feb43a5067d21b682a06776d16e17c3  tests/unit/ux-s4-today.test.js  # repo file (same commit as lock 2026-12-13T03:24:57Z; field: ~/LENSIQ-field/evals/ux-s4-1213/relock1/ux-s4-today.test.js)
 # field only relock1/NOTE.txt (lock 2026-12-13T03:24:57Z: no repo file uses it)
+# locked 2026-12-14T01:59:25Z (tools/eval-guard.mjs lock, 2 files)
+356b882edadea4072570aa5ff2da15b7fea7d7f4d5c8870552d78c329db7b9cf  relock2/ux-s4-today.test.js
+0024f53481ca0f33375aacc11468111af48354bbbad345e681aad0b8e8905069  relock2/REASON.txt
+356b882edadea4072570aa5ff2da15b7fea7d7f4d5c8870552d78c329db7b9cf  tests/unit/ux-s4-today.test.js  # repo file (same commit as lock 2026-12-14T01:59:25Z; field: ~/LENSIQ-field/evals/ux-s4-1213/relock2/ux-s4-today.test.js)
+# field only relock2/REASON.txt (lock 2026-12-14T01:59:25Z: no repo file uses it)

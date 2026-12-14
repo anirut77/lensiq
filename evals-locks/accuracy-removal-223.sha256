@@ -107,3 +107,8 @@ a2adfb88c674295fb3b61a685aa501385a5038c8cf0e449ad6ee0e3511ea2ea8  tests/unit/acc
 0109e30431514a3c463a0407650eb17062a2ca96997dab65ae4518989ba04480  relock12/NOTE.txt
 0882a3db94252c33a59426688b4838a4138804867f913ca85af7211380d0a534  tests/unit/accuracy-removal-223.spec.json  # repo file (same commit as lock 2026-11-23T13:43:38Z; field: ~/LENSIQ-field/evals/accuracy-removal-223/relock12/accuracy-removal-223.spec.json)
 # field only relock12/NOTE.txt (lock 2026-11-23T13:43:38Z: no repo file uses it)
+# locked 2026-12-14T01:59:26Z (tools/eval-guard.mjs lock, 2 files)
+4ee1df9fa5b120e9d07353a04206eb92ca9b7441c39dad42d95a70cc6c1d3971  relock13/accuracy-removal-223.spec.json
+7b9c512dc90ab6351b8c3241be97785cfdb555284c674c66633d446895a28cae  relock13/REASON.txt
+4ee1df9fa5b120e9d07353a04206eb92ca9b7441c39dad42d95a70cc6c1d3971  tests/unit/accuracy-removal-223.spec.json  # repo file (same commit as lock 2026-12-14T01:59:26Z; field: ~/LENSIQ-field/evals/accuracy-removal-223/relock13/accuracy-removal-223.spec.json)
+# field only relock13/REASON.txt (lock 2026-12-14T01:59:26Z: no repo file uses it)

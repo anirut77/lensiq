@@ -3,6 +3,9 @@
 // (~/LENSIQ-field/evals/ux-s4-1213/); on main every test fails (lensiq-ux-today.js does not exist) except the O4 guard.
 // relock1 (2026-12-13, ux-s4-1213/relock1/, test bug, before the code changes): L1 EN / ZH locked-slot words clashed with the
 // locked owner decision 226 label ban (accuracy-removal-223 R5); L1 now also checks every S4 text against that ban.
+// relock2 (2026-12-14, ux-s4-1213/relock2/, OWNER-APPROVED: entry 132 item 3, slot S14): the locked slot says EN "Coming soon" /
+// ZH "即将推出" (owner overrides decision 226 for this slot only); L1 skips the 226 check for those two EN / ZH slot strings
+// only, every other S4 text is still checked. Nothing else changed.
 //   R  readings byte-identical: today's card is exactly TR.dailyCard(local date) of tarot.js (the card tarot.html#daily shows),
 //      its text is exactly tarot.js's daily-card text sources (TH tarot-kb.js, EN/ZH i18n/*-kb-tarot.js); loading and mounting
 //      the module changes nothing in tarot.js / tarot-kb.js output (switch on vs off)
@@ -10,7 +13,7 @@
 //      reopened the same day = opened, next day = closed; a failing storage never throws
 //   P  the "วันดี" line and the 7-day calendar come from LQPlanner.plan (lensiq-planner.js, no birth data) for the three
 //      general occasions; no day is labelled unlucky (planner rule: good days only); planner works without horoscope-kb.js
-//   L  locked "ของดวงคุณ" slot: dashed, lock icon, "เร็วๆ นี้" / "Not available yet" / "暂未开放", aria-disabled; NO prices,
+//   L  locked "ของดวงคุณ" slot: dashed, lock icon, "เร็วๆ นี้" / "Coming soon" / "即将推出", aria-disabled; NO prices,
 //      payment or accounts anywhere in the module; calendar link to planner.html
 //   O  inert when LQUX.on() is false: no DOM, no script request; no network API in the file; no page loads it as a plain script
 //   H  hooks: LQUX.mountToday(el), LQUX.todayResult(), LQUX.todayReveal (S2), event "lqux:today-open"
@@ -145,14 +148,16 @@ const MODEL = lang => {
     line: C.dayLine(PL, d, lang), week: C.days(PL, d, 7), dateText: r.day };
 };
 
-test("L1 locked slot: dashed, lock icon, 'เร็วๆ นี้' / 'Not available yet' / '暂未开放' (no decision-226 status label), aria-disabled, not a link or button; calendar links planner.html", () => {
+test("L1 locked slot: dashed, lock icon, 'เร็วๆ นี้' / 'Coming soon' / '即将推出' (owner entry 132: decision 226 overridden for this slot only), aria-disabled, not a link or button; calendar links planner.html", () => {
   const C = load();
   // relock1: EN / ZH say "not available yet" — owner decision 226 (tests/unit/accuracy-removal-223.spec.json labelBanned) bans
   // the product-status labels "Coming soon" / "即将推出" (and "เร็ว ๆ นี้" with a space) in customer text; TH keeps the
   // owner-113 wording "เร็วๆ นี้" exactly
-  const soon = { th: "เร็วๆ นี้", en: "Not available yet", zh: "暂未开放" };
+  // relock2 (owner entry 132 item 3): EN "Coming soon" / ZH "即将推出" for this slot only; the other S4 texts keep the 226 check
+  const soon = { th: "เร็วๆ นี้", en: "Coming soon", zh: "即将推出" };
   const banned = require(path.join(ROOT, "tests/unit/accuracy-removal-223.spec.json")).labelBanned.map(b => new RegExp(b.re, b.flags || ""));
-  for (const t of [C.TH, C.DICT.en, C.DICT.zh]) for (const v of Object.values(t)) for (const re of banned) assert.doesNotMatch(v, re);
+  const slot = (t, k) => t !== C.TH && (k === "uxt.lock.soon" || k === "uxt.lock.aria");
+  for (const t of [C.TH, C.DICT.en, C.DICT.zh]) for (const [k, v] of Object.entries(t)) if (!slot(t, k)) for (const re of banned) assert.doesNotMatch(v, re);
   for (const lang of ["th", "en", "zh"]) {
     const h = C.html(MODEL(lang));
     const lock = /<div class="lqt-lock"[^>]*>([\s\S]*?)<\/div>/.exec(h);

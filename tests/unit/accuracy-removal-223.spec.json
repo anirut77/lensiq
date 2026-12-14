@@ -1441,6 +1441,16 @@
       "file": "tarot-depth.js",
       "contains": "เรื่องที่ขอจะไปถึงด้วยการเดินต่อเนื่องไม่หยุด แต่ไม่ใช่เร็ว ๆ นี้ ตั้งใจเดินวันละหน่อยและอย่าเปรียบเทียบกับคนที่ดูเหมือนไปไกลกว่า เส้นชัยของคุณจะมาถึงในแบบที่คุณเตรียมไว้",
       "reason": "Siam Si wish 25 depth reading: 'the wish arrives, but not soon' (แต่ไม่ใช่เร็ว ๆ นี้) is advice about timing, not a product status label. NOTE: owner entry 22 item 3 (2026-11-23): held depth text put back after the independent review (Fable) passed it; exact text only, nothing broader"
+    },
+    {
+      "file": "lensiq-ux-today.js",
+      "contains": "Coming soon",
+      "reason": "OWNER entry 132 item 3 (2026-12-14 08:45): the locked 'ของดวงคุณ' slot of the UX daily card (lensiq-ux-today.js, behind the UX switch) shows the lock icon + 'เร็วๆ นี้' / EN 'Coming soon' / ZH '即将推出'; the owner overrides decision 226 for this slot only (relock13). Nothing broader: this file only, these words only"
+    },
+    {
+      "file": "lensiq-ux-today.js",
+      "contains": "即将推出",
+      "reason": "OWNER entry 132 item 3 (2026-12-14 08:45): the locked 'ของดวงคุณ' slot of the UX daily card (lensiq-ux-today.js, behind the UX switch) shows the lock icon + 'เร็วๆ นี้' / EN 'Coming soon' / ZH '即将推出'; the owner overrides decision 226 for this slot only (relock13). Nothing broader: this file only, these words only"
     }
   ],
   "buyerDocs": {

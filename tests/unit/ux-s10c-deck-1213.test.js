@@ -34,6 +34,9 @@
 // has no art of ours yet instead of the fixed cups03 (the same assertion, it only stays true as files land); new K11: cardOf()
 // maps every card of tarot-kb.js to its own-art code, fileOf() back to its vendor file, and decide() uses our face exactly for
 // the cards in DECK. K1-K10 otherwise unchanged.
+// RE-LOCK relock3 (2026-12-14, slot S14, OWNER-APPROVED: owner entry 132 items 1-3): K9's sha256 pins of lensiq-ux-brand.js and
+// lensiq-ux-today.js move to their new bytes (text only: พี่ฮู้ EN / ZH "P'Hoo" / "胡哥"; non-good days "วันควรระวัง"; locked
+// slot EN / ZH "Coming soon" / "即将推出"). Every other pin and assertion unchanged; readings files keep their pins.
 "use strict";
 const test = require("node:test");
 const assert = require("node:assert/strict");
@@ -254,8 +257,10 @@ test("K9 readings byte-identical: tarot / share / brand / switch files unchanged
     "i18n/en-kb-tarot.js": "208ecf78493f0f99c7d66a6a2d84a21aeced6a49cbe317899d32999e67c492a1",
     "fortune-share.js": "dc031b22b88488834567416970b50fa18c7407440e05fa3eff67fb1c1a8de204",
     "fortune-share-card.js": "e5aaeadd3122ebd0593303c88c4d4f6ae47d9c3f3b7b7f369dd09447fdb00e1a",
-    "lensiq-ux-brand.js": "afc6e54a2e43faa176710ae2e3303938f742f4f7e79df19a08147336051c56d4",
-    "lensiq-ux-today.js": "78e0d57234255f418d4a37642d5491f2e021b2d85730fdfb383dca2517df8d8c",
+    // relock3 (2026-12-14, OWNER-APPROVED entry 132 items 1-3, slot S14): text-only bytes of these two switched-on modules
+    // (P'Hoo / 胡哥, "วันควรระวัง", "Coming soon" / "即将推出"); every other pin unchanged
+    "lensiq-ux-brand.js": "a76248ec565c797f5e4f3eb706abc28303666d583185656fb7da077bc8d45827",
+    "lensiq-ux-today.js": "a317e3b747d9f5877d4811db2de464b90e2fcd29d411b9c5b3d420de4e4a03eb",
     "lensiq-config.js": "c81d8b570eae828ca331e4e6b450da6da4602ec092b63cbb897e5f9cd0b91d5d",
     "nav.js": "a845a62e0b65b9957e5bdcfba15b8303a39072ab9e372c1dc0254c347e6fd3f0",
     "tools/build-site.mjs": "64a7fc11c47949ab2ffb97d2e90e40158cbd77dcdb063cc694245c874694ba8e"
