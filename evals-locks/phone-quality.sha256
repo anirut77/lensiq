@@ -65,3 +65,11 @@ eaca624de97493df73e5e00949a693debaba8f075ac8d9c8cab5288b58c5fd97  relock5/e2e-sh
 eaca624de97493df73e5e00949a693debaba8f075ac8d9c8cab5288b58c5fd97  tests/unit/e2e-shard-budget.test.js  # repo file (same commit as lock 2026-12-08T19:20:30Z; field: ~/LENSIQ-field/evals/phone-quality/relock5/e2e-shard-budget.test.js)
 # field only relock5/NOTE.txt (lock 2026-12-08T19:20:30Z: no repo file uses it)
 # relock5 (phone-quality, 2026-12-09, owner inbox 99 S3b, branch ci-budget-1208): tests/unit/e2e-shard-budget.test.js re-locked, stricter, every assertion kept: the repo check reads the real CI split from ci.yml and holds every Linux shard to 50 min (was a stale 5-shard split with no limit); new CLI --budget test at 50 min. See ~/LENSIQ-field/evals/phone-quality/relock5/NOTE.txt.
+# locked 2026-12-15T00:04:39Z (tools/eval-guard.mjs lock, 3 files)
+ef06a57309488645618baa2fe23bcfd81e026b96470784714a580335dd16b30b  relock6/e2e-shards.test.js
+1909df0ac8a2b7703fa2e6b869c9f9468096e77ecb4954deff577c3ece69e774  relock6/e2e-shards-base.test.js
+5676358c8021e9ad74111cdd83faf68a29510cd8e0f9f68828999c1844cbe724  relock6/REASON.txt
+ef06a57309488645618baa2fe23bcfd81e026b96470784714a580335dd16b30b  tests/unit/e2e-shards.test.js  # repo file (same commit as lock 2026-12-15T00:04:39Z; field: ~/LENSIQ-field/evals/phone-quality/relock6/e2e-shards.test.js)
+1909df0ac8a2b7703fa2e6b869c9f9468096e77ecb4954deff577c3ece69e774  tests/unit/e2e-shards-base.test.js  # repo file (same commit as lock 2026-12-15T00:04:39Z; field: ~/LENSIQ-field/evals/phone-quality/relock6/e2e-shards-base.test.js)
+# field only relock6/REASON.txt (lock 2026-12-15T00:04:39Z: no repo file uses it)
+# relock6 (phone-quality, 2026-12-15, owner inbox 148 item 2, branch ci-shard8-1215): tests/unit/e2e-shards.test.js + tests/unit/e2e-shards-base.test.js CI wiring numbers only for 8 Linux e2e shards + the macOS WebKit shard (9/9, manifest e2e-shard-9), EQUAL in strength (base check adds baseFor(8, true) = none). Locked before the ci.yml / shard-weights change. See ~/LENSIQ-field/evals/phone-quality/relock6/REASON.txt.
