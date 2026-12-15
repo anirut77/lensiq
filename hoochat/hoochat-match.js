@@ -8,7 +8,8 @@
  *   2. score per intent: character 2- and 3-gram similarity (idf-weighted Dice and phrasing cover, tone marks and month words left
  *      out) against every phrasing, raised by an intent keyword and a little by a topic keyword.
  *   3. context: a follow-up ("แล้ว…ล่ะ", "what about…", "那…呢") keeps the last intent (and moves the month: "แล้วเดือนหน้าล่ะ") or
- *      switches topic and keeps the month ("แล้วการเงินล่ะ"). The context lives in the core's memory only.
+ *      switches topic and keeps the month ("แล้วการเงินล่ะ"). The context lives in the core's memory only. S33: with NO context, a
+ *      whole question that only ENDS like a follow-up ("…จะได้ไหม แล้วปีหน้าล่ะ", "…那明年呢") is matched on its question part.
  *   4. decision: answer only at high confidence with a clear margin (stricter for intents flagged sensitive); otherwise ONE
  *      clarifying question with the best 2-3 intents as chips; otherwise none. Never a guess.
  * The crisis net and the existing kinds (market / health / distress / aiq / knowledge / belief: hoochat-topic.js) come FIRST, in the
@@ -92,6 +93,19 @@
   }
   /** a follow-up to the last answer ("แล้วเดือนหน้าล่ะ") @param {string} raw */
   var isFollowUp = function (raw) { return FOLLOW_RAW.test(String(raw == null ? "" : raw).normalize("NFKC").replace(HIDDEN, "")); };
+  // S33 (owner entries 116 / 148, MISSES note A): a WHOLE question that only ENDS like a follow-up ("…ได้ไหม แล้วปีหน้าล่ะ", "…呢")
+  var FOLLOW_START = /^\s*(?:แล้ว|และ|ส่วน)|^\s*(?:and|what about|how about)\b|^\s*(?:那|还有)/i;
+  var TAIL_CLAUSE = /(?:\s*(?:แล้ว|ส่วน)(?:ก็)?\S{0,16}?(?:ล่ะ|หละ)|[\s,，、。？?]*那[^\s,，、。？?]{0,12}呢)\s*(?:คะ|ครับ|ค่ะ|คับ|จ๊ะ|นะ)?[\s?？!.]*$/;
+  var HEAD_MIN = 6;
+  /** the question part of a message that ends with a follow-up tail and does not START as one, or null (a bare follow-up such as
+   *  "แล้วเดือนหน้าล่ะ" / "แล้วการเงินล่ะ", or too little left: at least HEAD_MIN letters besides month words). Used only when there is no
+   *  context (with context the follow-up rules apply unchanged). @param {string} raw */
+  function questionHead(raw) {
+    var t = String(raw == null ? "" : raw).normalize("NFKC").replace(HIDDEN, "");
+    if (FOLLOW_START.test(t)) return null;
+    var head = normalize(t.replace(TAIL_CLAUSE, ""));
+    return head.replace(TIME, "").length >= HEAD_MIN ? head : null;
+  }
 
   /** grams of a normalized text: tone marks and month words left out; 2- and 3-grams @param {string} n */
   function grams(n) {
@@ -341,7 +355,11 @@
     if (!n) return result(ix, "none", null);
     if (isFollowUp(text)) {
       var rest = n.replace(TIME, "").replace(FOLLOW_HEAD, "");
-      if (!ctx) return result(ix, "none", null, { month: own == null ? 0 : own, followUp: true });
+      if (!ctx) {
+        var head = questionHead(text), hm = head == null ? null : monthOf(head);
+        if (head != null) return decide(ix, scoreAll(ix, head), hm != null ? hm : own == null ? 0 : own);
+        return result(ix, "none", null, { month: own == null ? 0 : own, followUp: true });
+      }
       var month = own == null ? ctxMonth : own;
       if (rest.length < 2) return result(ix, "answer", ix.intents[ctx.intent], { confidence: 1, band: "context", month: month, followUp: true });
       var R = decide(ix, scoreAll(ix, rest), month);
@@ -435,7 +453,7 @@
     return missing ? null : { bubbles: bubbles, ask: ask };
   }
 
-  var api = { THRESHOLDS: THRESHOLDS, MIX: MIX, feats: feats, normalize: normalize, monthOf: monthOf, isFollowUp: isFollowUp, grams: grams, validateAnswer: validateAnswer,
+  var api = { THRESHOLDS: THRESHOLDS, MIX: MIX, feats: feats, normalize: normalize, monthOf: monthOf, isFollowUp: isFollowUp, questionHead: questionHead, grams: grams, validateAnswer: validateAnswer,
     parseBank: parseBank, buildIndex: buildIndex, scoreAll: scoreAll, match: match, route: route, evaluate: evaluate, pickAnswer: pickAnswer,
     fillBubbles: fillBubbles, MARKS: MARKS, GAMBLE_CARE: GAMBLE_CARE, gambleCare: gambleCare };
   if (isNode) module.exports = api; else root.LQHooMatch = api;

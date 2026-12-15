@@ -88,7 +88,10 @@ answer), unchanged.
    (x + (1 - x) * 0.55), a topic keyword a little (0.10); a keyword hit lying wholly inside another intent's longer hit
    ("ฤกษ์" inside "ฤกษ์แต่ง") does not count.
 3. Context (memory of the page only, 30 minutes, kept only by a v2 answer): "แล้ว…ล่ะ / what about… / 那…呢" with nothing else
-   = the same intent (month moved if said); with a new topic = that topic, the month kept.
+   = the same intent (month moved if said); with a new topic = that topic, the month kept. S33: with NO context, a whole question
+   that only ENDS like a follow-up ("…จะได้ขึ้นเงินเดือนไหม แล้วปีหน้าล่ะ", "…那明年呢") is matched on its question part
+   (`questionHead`: the trailing "แล้ว/ส่วน …ล่ะ" or "那…呢" clause dropped; at least 6 letters besides month words left; the month
+   of the question part, else the tail's). A bare follow-up without context ("แล้วเดือนหน้าล่ะ") is still "none".
 4. Decide: answer when the top score >= 0.20 and leads by >= 0.03 (sensitive intents: >= 0.35 and >= 0.10; two or more topics
    named: a lead of >= 0.15) AND, if the person named a topic, the top intent is in that topic (S29 values; S28 had 0.45 / 0.10,
    0.60 / 0.20 on the n-gram scale). Otherwise ONE clarifying question ("ขอถามก่อนนิดนึง คุณอยากรู้
