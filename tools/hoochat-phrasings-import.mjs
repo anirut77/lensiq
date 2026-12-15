@@ -11,12 +11,12 @@
 //   sensitive-intent the intent is sensitive / care: its phrasings and answers are hand-written only (owner entry 147)
 //   empty / too-long / no-thai   blank, over 80 characters (the schema's phrasing limit), or no Thai letter (th phrasings)
 //   pii             tools/pii-scan.mjs finds personal data, or a run of 6+ digits (phone-shaped)
-//   banned          a banned-word group of hoochat/hoochat-bank.js (BANNED, STOCK) or a brand name (BRANDS)
+//   banned          a banned-word group of the module's bank rules (hoochat-bank.js: BANNED, STOCK) or a brand name (BRANDS)
 //   bank-duplicate  equal (normalised) to, or a near-duplicate of, a phrasing already in the bank (same intent)
 //   bank-conflict   a near-duplicate of a phrasing of ANOTHER intent (it would blur two intents)
 //   batch-duplicate equal to, or a near-duplicate of, an earlier kept row of this round
 // Prints ids and counts only, never phrasing text. Never reads _bad/ or _redo-*; no network.
-//   node tools/hoochat-phrasings-import.mjs --src <more-phrasings folder> --bank hoochat/bank-v2 --testset <locked testset.jsonl> [--write] [--json]
+//   node tools/hoochat-phrasings-import.mjs --src <more-phrasings folder> --bank <the module's bank-v2 folder> --testset <locked testset.jsonl> [--write] [--json]
 // Tests: tests/unit/hoochat-s33-1215.test.js (P1).
 import { readFileSync, readdirSync, writeFileSync } from "node:fs";
 import { basename, join, resolve } from "node:path";
