@@ -31,6 +31,12 @@
 //      20 000 / 60 000; B <= 90 000 at 540, <= 250 000 at 1080; AP 8 000; FS 16 000; EB 12 000; DY 40 000); each card <= 175 000
 //      bytes in all; the swapped codes together <= 800 000 bytes (measured 794 015)
 //   S7 docs/UX-TEXT-DRAFTS-S7.md records slot S34: the 11 swapped, T20 / DY8 / the five pulled cards / V06 K05 and why
+// RE-LOCK relock2 (2026-12-15, branch ux-s34b-1215 on main 37feeb2a; coordinator decision on owner entries 155-156, option (b): ship
+// the 11 codes that fit the owner's 800 KB cap; ~/LENSIQ-field/evals/ux-s34-1215/relock2/; relock1 is the unshipped 18-code scope on
+// ux-s34-1215): T08 TP01 TP10 TP14 TS05 came back band-free and T20 re-cropped (entry 156), so they now PASS the pixel checks and
+// the status tool would wire them on its next run; with DY8 they need ~1 MB more than the cap (owner decision). S4 therefore wants
+// the hold list (MANUAL) to name exactly these 7 (reason: the 800 KB cap) plus V06 / K05 (reason: no page placement), instead of
+// T20 / DY8 only. Stricter, not looser: the swapped 11, every pin and every cap are unchanged.
 "use strict";
 const test = require("node:test");
 const assert = require("node:assert/strict");
@@ -175,9 +181,11 @@ test("S4 V06 / K05 not encoded; the pinned originals that are out stay out; hold
   const man = /\nMANUAL = \{([\s\S]*?)\n\}/.exec(py);
   assert.ok(man, "MANUAL table");
   const keys = [...man[1].matchAll(/^\s*"([A-Z]+\d+)":/gm)].map(x => x[1]).sort();
-  assert.deepEqual(keys, ["DY8", "T20"], "held: T20 (bands) and DY8 (size cap)");
-  assert.match(man[1], /"T20":[^\n]*แถบ/, "T20 reason names the bands");
-  assert.match(man[1], /"DY8":[^\n]*800/, "DY8 reason names the 800 KB cap");
+  // relock2: the 7 set-5 codes not in this swap are held (owner cap decision pending), plus V06 / K05 (no placement)
+  const HELD = ["DY8", "K05", "T08", "T20", "TP01", "TP10", "TP14", "TS05", "V06"];
+  assert.deepEqual(keys, HELD, "held: the 7 set-5 codes outside the 800 KB swap + V06 / K05");
+  for (const c of ["T08", "T20", "TP01", "TP10", "TP14", "TS05", "DY8"]) assert.match(man[1], new RegExp('"' + c + '":[^\\n]*800'), c + " reason names the 800 KB cap");
+  for (const c of ["V06", "K05"]) assert.match(man[1], new RegExp('"' + c + '":[^\\n]*จุดวาง'), c + " reason names the missing placement");
 });
 
 test("S5 ?v of lensiq-ux-art.js bumped to 4; switch OFF still names nothing", () => {
