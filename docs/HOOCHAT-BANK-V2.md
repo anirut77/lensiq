@@ -154,3 +154,19 @@ The page has `connect-src 'none'` and the module has no network code, so a bank 
 Generator (S29): `node tools/hoochat-bank-v2-build.mjs hoochat/bank-v2 --out <file.js> [--drafts]`: every row checked, APPROVED
 rows only by default (today: an empty bank), `--drafts` adds draft / needs-expert-review rows for the owner's dev-mode try-out.
 The output is not committed and no page or script list loads it: dormant until the owner approves rows and asks to wire it.
+
+## 8. S33 additions (owner entries 148 / 149: phrasing round 2; parked 116)
+
+- **Phrasing rounds**: `node tools/hoochat-phrasings-import.mjs --src <more-phrasings folder> --bank hoochat/bank-v2 --testset <locked
+  testset> [--write]` checks a Codex round ({topic, intent, phrasing} per line) and appends the kept rows to the EXISTING intents
+  (intent lines only; answers, topics, statuses untouched). Drop reasons, one per row: format, testset (equal to or >= 0.9 character
+  2/3-gram Dice of any locked testset line), unknown / sensitive intent, empty / over 80 characters / no Thai, personal data or
+  phone-shaped digits, hoochat-bank.js banned words or brand names, bank duplicate, look-alike of another intent, round duplicate.
+- **Round 2** (`chat-bank/v2/more-phrasings/`, 841 rows): 832 kept, 9 dropped (8 banned words, 1 too long), 0 testset overlap
+  (highest similarity of any row to a testset line < 0.6). Locked as `bank-r2` (phase `hoochat-s33-1215`) before measuring.
+- **Measured** (locked testset of hoochat-s29-1214, same bytes copied under hoochat-s33-1215): bank-r1 60.7 % / 17.3 % / 0 ->
+  bank-r2 67.8 % / 15.0 % / 0 -> bank-r2 + the trailing follow-up rule 71.8 % / 16.1 % / 0 (accuracy / clarify / wrong on
+  sensitive). Targets not met. Leave-one-out on bank-r2's own 2,656 phrasings: 71.2 % (bank-r1: 77.2 % on 1,824).
+- What is left is mostly not a phrasing problem: intent keywords of a look-alike intent win by a wide margin (7 intents), and a
+  shared word naming a second topic forces the two-topic margin (6 intents). Both are keyword / decision choices for a hand review
+  (leave-one-out on the bank, never the testset), parked for the owner.
