@@ -25,8 +25,10 @@
 // LQShare.dateText(today, lang)) is cut out before the N1-N3 / N6 scan. Without it a print made on any 15th failed ZH ("…月15日"
 // holds "15日"), on 15 May every language, and on 5 / 15 / 25 Sep the partner forms ("9月5日", "5September", "5กันยายน"). Only
 // that exact string is cut, which the test writes itself (relock26: not by calling the product's dateText) in the page with the
-// page's own clock just before and after each print; inputs and every
-// other check are unchanged (a birth / partner date can never equal today's full date: birth / partner years are 1990 / 1992).
+// page's own clock just before and after each print; relock27: also today's date as the full report's horoscope "today" heading
+// prints it (TH "25 กันยายน พ.ศ. 2569", EN "25 September 2569 BE"; "5กันยายน" / "5September" matched inside it on 25 Sep).
+// Inputs and every other check are unchanged (a birth / partner date can never equal today's full date: birth / partner
+// years are 1990 / 1992).
 // Synthetic inputs only (no person).
 import { assert } from "./cdp.mjs";
 
@@ -43,11 +45,16 @@ const PARTNER_DM = ["5ก.ย.", "5กันยายน", "5Sep", "Sep5", "5Sep
 const AGE = String(new Date().getFullYear() - 1990), AGE1 = String(new Date().getFullYear() - 1991);
 const BIRTH_DM = ["15พ.ค.", "15พฤษภาคม", "15May", "May15", "5月15日", "15/5", "วันที่15", "day15", "15th", "15日", "15号",
   "อายุ" + AGE, "อายุ" + AGE1, AGE + "ปี", AGE + "岁", AGE1 + "岁", AGE + "yearsold", "age" + AGE];
-// relock25/26: the print date strings for today, folded; cut before the OFF scan. relock26: written here with the page's clock
+// relock25/26/27: the print date strings for today, folded; cut before the OFF scan. relock26: written here with the page's clock
 // and the same format as fortune-share.js dateText (not by calling it, so product code cannot widen what is cut)
 const PRINT_DATES = new Set();
 const notePrintDate = async page => {
-  const d = await page.evaluate(() => ["th-TH", "en-GB", "zh-CN"].map(l => new Date().toLocaleDateString(l, { day: "numeric", month: "long", year: "numeric" })));
+  const d = await page.evaluate(() => {
+    const n = new Date(), day = n.getDate(), be = n.getFullYear() + 543, mon = l => n.toLocaleDateString(l, { month: "long" });
+    return ["th-TH", "en-GB", "zh-CN"].map(l => n.toLocaleDateString(l, { day: "numeric", month: "long", year: "numeric" })).concat(
+      // relock27: the horoscope "today" heading (horoscope.js thDateLong / en-rt "{dd} {mm} {y} BE"), today in the full report
+      [day + " " + mon("th-TH") + " พ.ศ. " + be, day + " " + mon("en-GB") + " " + be + " BE", n.getFullYear() + "年" + (n.getMonth() + 1) + "月" + day + "日"]);
+  });
   for (const x of d) if (fold(x).length >= 6) PRINT_DATES.add(fold(x));
 };
 const cutPrintDate = f => { for (const d of PRINT_DATES) f = f.split(d).join(" "); return f; };
