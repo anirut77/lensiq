@@ -21,10 +21,11 @@
 //       lagna value / note, no birth year's Lunar New Year / Lichun date; KEPT: the weekday of birth (Tuesday) and the Chinese animal
 //       year (Horse); N5 ON: the exact degree prints, as before
 //   (gap 7a) N1-N3 also: no birth day of month echoed ("วันที่ 15", "day 15", "15th", "15日"), no age from the birth year
-// relock25 (owner inbox entry 155, parked 118, approved 2026-12-15): the paper's own print date (header / footer, written by
+// relock25/26 (owner inbox entry 155, parked 118, approved 2026-12-15): the paper's own print date (header / footer, written by
 // LQShare.dateText(today, lang)) is cut out before the N1-N3 / N6 scan. Without it a print made on any 15th failed ZH ("…月15日"
 // holds "15日"), on 15 May every language, and on 5 / 15 / 25 Sep the partner forms ("9月5日", "5September", "5กันยายน"). Only
-// that exact string is cut, read in the page with the page's own clock just before and after each print; inputs and every
+// that exact string is cut, which the test writes itself (relock26: not by calling the product's dateText) in the page with the
+// page's own clock just before and after each print; inputs and every
 // other check are unchanged (a birth / partner date can never equal today's full date: birth / partner years are 1990 / 1992).
 // Synthetic inputs only (no person).
 import { assert } from "./cdp.mjs";
@@ -42,10 +43,11 @@ const PARTNER_DM = ["5ก.ย.", "5กันยายน", "5Sep", "Sep5", "5Sep
 const AGE = String(new Date().getFullYear() - 1990), AGE1 = String(new Date().getFullYear() - 1991);
 const BIRTH_DM = ["15พ.ค.", "15พฤษภาคม", "15May", "May15", "5月15日", "15/5", "วันที่15", "day15", "15th", "15日", "15号",
   "อายุ" + AGE, "อายุ" + AGE1, AGE + "ปี", AGE + "岁", AGE1 + "岁", AGE + "yearsold", "age" + AGE];
-// relock25: the print date strings seen in the pages (LQShare.dateText, the page's clock), folded; cut before the OFF scan
+// relock25/26: the print date strings for today, folded; cut before the OFF scan. relock26: written here with the page's clock
+// and the same format as fortune-share.js dateText (not by calling it, so product code cannot widen what is cut)
 const PRINT_DATES = new Set();
 const notePrintDate = async page => {
-  const d = await page.evaluate(() => ["th", "en", "zh"].map(l => (window.LQShare && window.LQShare.dateText ? String(window.LQShare.dateText(new Date(), l)) : "")));
+  const d = await page.evaluate(() => ["th-TH", "en-GB", "zh-CN"].map(l => new Date().toLocaleDateString(l, { day: "numeric", month: "long", year: "numeric" })));
   for (const x of d) if (fold(x).length >= 6) PRINT_DATES.add(fold(x));
 };
 const cutPrintDate = f => { for (const d of PRINT_DATES) f = f.split(d).join(" "); return f; };
