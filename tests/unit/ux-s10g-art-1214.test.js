@@ -22,6 +22,14 @@
 // the mascot animations (class AN, codes AN02-AN05, one animated WebP each), gets its own cap in its own lock
 // (tests/unit/ux-s17-anim-1214.test.js A2: <= 28 000 bytes per file, AN total <= 100 000). G4 keeps its 60 000-byte cap on
 // every code that is NOT an animation (same MAIN_BYTES, same bound); only the AN codes are left to the S17 cap. Nothing else changed.
+// RE-LOCK relock3 (2026-12-15, slot S34 ux-s34-1215 on main 37feeb2a; OWNER-APPROVED 2026-12-15, owner inbox entry 155: "APPROVED
+// new size cap for this image set: total <= 800 KB, each tarot card <= 175 KB; remove these codes from G4/E6 via the same relock
+// procedure as S17 G4 relock2"; ~/LENSIQ-field/evals/ux-s10g-art-1214/relock3/): a re-scope of G4 like relock2. G4 caps the
+// manifest at main f1a6ebfa + 60 000 bytes (headroom on 37feeb2a: 53 507); the 11 redone codes swapped in by S34 (cards T03 T09
+// T21, B01, AP06 FS1 EB2 EB3 EB6 DY2 DY6; 794 015 bytes, every file inside the old per-class caps) cannot fit it. G4 now sums
+// every code EXCEPT the AN codes and these 11, with the SAME MAIN_BYTES and the SAME +60 000; the 11 carry the owner's cap in
+// their own lock (ux-s34-1215 S6: <= 800 000 together, each card <= 175 000). G3 already let a new original pass; its deck count
+// 69 + changed = 72 holds. No other assertion changed.
 "use strict";
 const test = require("node:test");
 const assert = require("node:assert/strict");
@@ -76,6 +84,8 @@ const CARDS_FAILING = {
   TS05: "24851e3818b58f1938179e73cbbb0f2158a2730aa99d0dccf3819f0c1fc3e6d7",
 };
 const MAIN_BYTES = 18562400; // art/ux/manifest.json total on origin/main f1a6ebfa (218 codes)
+// relock 3 (slot S34, owner entry 155): image set 5 codes swapped in; capped by ux-s34-1215 S6 (<= 800 000 together)
+const S34 = ["T03", "T09", "T21", "B01", "AP06", "FS1", "EB2", "EB3", "EB6", "DY2", "DY6"];
 const NO_PLACE = ["R01", "R02", "R03", "R04", "R05", "R06", "R07", "R08", "R09", "R10", "R11", "R12", "P13", "P14", "S01"];
 
 test("G1 AP19 (neuro) encoded from the landed original and wired", () => {
@@ -122,7 +132,8 @@ test("G3 still failing codes stay unwired; EB4 no placement; deck 69/78", () => 
 test("G4 modest growth", () => {
   const m = MAN();
   // relock 2: the animations (class AN) are capped by ux-s17-anim-1214 A2; every other code keeps this cap
-  const total = Object.entries(m.codes).filter(([c]) => !/^AN\d\d$/.test(c)).reduce((s, [, e]) => s + e.bytes, 0);
+  // relock 3 (owner entry 155): the 11 codes slot S34 swapped in are capped by their own lock ux-s34-1215 S6; every other code keeps this
+  const total = Object.entries(m.codes).filter(([c]) => !/^AN\d\d$/.test(c) && !S34.includes(c)).reduce((s, [, e]) => s + e.bytes, 0);
   assert.ok(total <= MAIN_BYTES + 60000, "manifest bytes without the animations " + total);
   const CAP = { AP: 8000, BD: 40000 };
   for (const c of ["AP19", "AP31", "BD8"]) for (const f of m.codes[c].files) assert.ok(f.bytes <= CAP[c.slice(0, 2)], f.path + " " + f.bytes);

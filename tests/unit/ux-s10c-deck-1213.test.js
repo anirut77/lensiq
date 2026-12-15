@@ -56,6 +56,9 @@
 //      relocks; source owner entries 143-145, Codex branch codex/a11y-mediums-1214 reviewed hunk by hunk): K9 re-pins tarot.css (reduced-motion
 //      block: tarot / siamsee keyframe animations off, motion properties only) and tarot.html (its one change: tarot.css?v=5 -> ?v=6).
 //      Only these sha256 values changed; every other pin, page list and assertion unchanged. Numbered past repo and field.
+// RE-LOCK relock15 (2026-12-15, slot S34 ux-s34-1215 on main 37feeb2a, owner entries 151-152 image set 5 under 132-5 / 133 'relock the ?v pins of lensiq-ux-art.js'):
+// lensiq-ux-art.js bytes change again (WIRED / DECK blocks: image set 5 swapped in), so its one MODULES entry is
+// "lensiq-ux-art.js?v=4" (was ?v=3). Only the ?v literal in K7 (same order rule) changed; nothing else. Numbered past repo and field.
 "use strict";
 const test = require("node:test");
 const assert = require("node:assert/strict");
@@ -239,7 +242,7 @@ test("K7 OFF = zero requests: only lensiq-ux.js MODULES loads lensiq-ux-deck.js 
   const names = [...mods[1].matchAll(/"([^"]+)"/g)].map(x => x[1]);
   assert.equal(names.filter(n => /^lensiq-ux-deck\.js/.test(n)).length, 1, "one entry: " + names);
   // RE-LOCK 5: lensiq-ux-art.js?v=2 (owner inbox 132 item 5); the order rule is unchanged
-  assert.ok(names.indexOf("lensiq-ux-deck.js?v=1") > names.indexOf("lensiq-ux-art.js?v=3") && names.indexOf("lensiq-ux-art.js?v=3") >= 0, "after the art module: " + names);
+  assert.ok(names.indexOf("lensiq-ux-deck.js?v=1") > names.indexOf("lensiq-ux-art.js?v=4") && names.indexOf("lensiq-ux-art.js?v=4") >= 0, "after the art module: " + names);
   assert.doesNotMatch(read(FILE), /art\/ux\//, "paths come from LQArt");
 });
 

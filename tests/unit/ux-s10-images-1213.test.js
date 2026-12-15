@@ -37,6 +37,9 @@
 // RE-LOCK relock3 (2026-12-14, slot S17b, owner entries 130 + 134 under 132-5 'relock the ?v pins of lensiq-ux-art.js'):
 // lensiq-ux-art.js bytes change again (mascot animations; X2 had already changed them at ?v=2), so its one MODULES entry is
 // "lensiq-ux-art.js?v=3" (was ?v=2). Only the ?v literal in I5 changed; nothing else.
+// RE-LOCK relock4 (2026-12-15, slot S34 ux-s34-1215 on main 37feeb2a, owner entries 151-152 image set 5 under 132-5 / 133 'relock the ?v pins of lensiq-ux-art.js'):
+// lensiq-ux-art.js bytes change again (WIRED / DECK blocks: image set 5 swapped in), so its one MODULES entry is
+// "lensiq-ux-art.js?v=4" (was ?v=3). Only the ?v literal in I5 changed; nothing else. Numbered past repo and field.
 "use strict";
 const test = require("node:test");
 const assert = require("node:assert/strict");
@@ -188,7 +191,7 @@ test("I5 OFF = zero requests: only lensiq-ux.js MODULES loads lensiq-ux-art.js; 
   assert.ok(mods, "MODULES list");
   const names = [...mods[1].matchAll(/"([^"]+)"/g)].map(x => x[1]);
   assert.equal(names.filter(n => /^lensiq-ux-art\.js/.test(n)).length, 1, "one entry: " + names);
-  assert.ok(names.includes("lensiq-ux-art.js?v=3"), "?v=3 (relock3): " + names);
+  assert.ok(names.includes("lensiq-ux-art.js?v=4"), "?v=4 (relock4): " + names);
 });
 
 test("I6 inert when off: no element, no append, no listener, no observer, no class", () => {

@@ -30,6 +30,9 @@
 // RE-LOCK relock1 (2026-12-14, slot S17b, owner entries 130 + 134 under 132-5 'relock the ?v pins of lensiq-ux-art.js'):
 // lensiq-ux-art.js bytes change again (mascot animations; X2 had already changed them at ?v=2), so its one MODULES entry is
 // "lensiq-ux-art.js?v=3" (was ?v=2). Only the ?v literal in H4 (still the only MODULES change vs the pre-S15 list) changed; nothing else.
+// RE-LOCK relock5 (2026-12-15, slot S34 ux-s34-1215 on main 37feeb2a, owner entries 151-152 image set 5 under 132-5 / 133 'relock the ?v pins of lensiq-ux-art.js'):
+// lensiq-ux-art.js bytes change again (WIRED / DECK blocks: image set 5 swapped in), so its one MODULES entry is
+// "lensiq-ux-art.js?v=4" (was ?v=3). Only the ?v literal in H4 (still the only MODULES change vs the pre-S15 list) changed; nothing else. Numbered past repo and field.
 "use strict";
 const test = require("node:test");
 const assert = require("node:assert/strict");
@@ -107,7 +110,7 @@ test("H4 ?v of lensiq-ux-art.js bumped to 2 (the only MODULES change); switch OF
   const mods = /var MODULES = \[([^\]]*)\]/.exec(read("lensiq-ux.js"));
   assert.ok(mods, "MODULES list");
   const names = [...mods[1].matchAll(/"([^"]+)"/g)].map(x => x[1]);
-  assert.deepEqual(names, MAIN_MODULES.map(n => (n === "lensiq-ux-art.js?v=1" ? "lensiq-ux-art.js?v=3" : n)));
+  assert.deepEqual(names, MAIN_MODULES.map(n => (n === "lensiq-ux-art.js?v=1" ? "lensiq-ux-art.js?v=4" : n)));
   assert.match(read("lensiq-config.js"), /"lensiq-ux\.js\?v=1"/);
   for (const f of fs.readdirSync(ROOT).filter(n => /\.html$/.test(n))) {
     const t = read(f);

@@ -39,6 +39,18 @@
 // RE-LOCK relock10 (2026-12-15, slot S30 a11y-s30-1215 on main 800e57b6, OWNER-APPROVED: owner inbox entry 132 item 5 ?v / hash
 //      relocks; source owner entries 143-145, Codex branch codex/a11y-mediums-1214 reviewed hunk by hunk): E5 re-pins tarot.html (its one change: tarot.css?v=5 -> ?v=6).
 //      Only these sha256 values changed; every other pin, page list and assertion unchanged. Numbered past repo and field.
+// RE-LOCK relock11 (2026-12-15, slot S34 ux-s34-1215 on main 37feeb2a, owner entries 151-152 image set 5 under 132-5 / 133 'relock the ?v pins of lensiq-ux-art.js'):
+// lensiq-ux-art.js bytes change again (WIRED / DECK blocks: image set 5 swapped in), so its one MODULES entry is
+// "lensiq-ux-art.js?v=4" (was ?v=3). E5 re-pins the lensiq-ux.js hash (its only change is that ?v).
+// Only the ?v literal and the lensiq-ux.js hash in E5 changed; nothing else. Numbered past repo and field.
+// RE-LOCK relock12 (2026-12-15, slot S34 ux-s34-1215 on main 37feeb2a; OWNER-APPROVED 2026-12-15, owner inbox entry 155: "APPROVED
+// new size cap for this image set: total <= 800 KB, each tarot card <= 175 KB; remove these codes from G4/E6 via the same relock
+// procedure as S17 G4 relock2"; ~/LENSIQ-field/evals/ux-s10e-deck-1213/relock12/): a re-scope of E6 like relock 1 (set 4). E6 caps
+// art/ux without set 4 at main + 250 000 (headroom on 37feeb2a: 153 706) and the tarot faces at 9 814 010 x 1.03 (headroom
+// 294 420); the redone cards T03 T09 T21 (487 703 bytes, every file inside the S10c / S10d caps) and B01 (108 385) cannot fit.
+// Both E6 sums now leave out the 11 codes S34 swapped in, with the SAME bounds; the 11 carry the owner's cap in their own lock
+// (ux-s34-1215 S6: <= 800 000 together, each card <= 175 000). E3's per-file caps and worst draw still cover every card, the new
+// ones included. No other assertion changed.
 "use strict";
 const test = require("node:test");
 const assert = require("node:assert/strict");
@@ -54,6 +66,8 @@ const MAN = () => JSON.parse(read("art/ux/manifest.json"));
 const SUITS = ["W", "C", "S", "P"];
 const ALL78 = Array.from({ length: 22 }, (_, i) => "T" + String(i).padStart(2, "0"))
   .concat(SUITS.flatMap(s => Array.from({ length: 14 }, (_, i) => "T" + s + String(i + 1).padStart(2, "0"))));
+// relock12 (slot S34, owner entry 155): image set 5 codes swapped in; capped by ux-s34-1215 S6 (<= 800 000 together)
+const S34 = ["T03", "T09", "T21", "B01", "AP06", "FS1", "EB2", "EB3", "EB6", "DY2", "DY6"];
 const NOT_3x5 = ["T03", "T08", "T09", "T20", "T21", "TP01", "TP10", "TP14", "TS05"];
 const SET4 = ["AP", "LK", "FS", "EB", "SM", "DY", "BD"];
 const REDONE = {
@@ -149,7 +163,7 @@ test("E5 switch OFF: zero new requests and zero byte change on the pages; readin
     "lek7.html": "f473e83b48763d90ebc5f770422e3109200ef6e342f616c3e532cfb77aed8430", // relock8 (S23c: ?v of zh-fortune-lifecal.js / zh-kb-lifecal.js only)
     "nav.js": "a845a62e0b65b9957e5bdcfba15b8303a39072ab9e372c1dc0254c347e6fd3f0",
     "tools/build-site.mjs": "60e7dd7ef74075b0c0e53c73aad7c92eedebabbd234951226a81e5f30b23b644", // relock2 (owner inbox 132.4)
-    "lensiq-ux.js": "cd03cfb9fb9fb8140e8404ddd3bdf6822da396855836e9df6456ae92ea19a8f8", // relock2 (132.5: art ?v=2 only)
+    "lensiq-ux.js": "2d9942e4381579381d635bbec0fa5f4ad0a0ecad01c45fd9a4a84beeeb07eced", // relock2 (132.5: art ?v=2 only), relock11 (?v=4 only)
     "lensiq-config.js": "c81d8b570eae828ca331e4e6b450da6da4602ec092b63cbb897e5f9cd0b91d5d",
     "tarot-kb.js": "2925fc289569f90a2673bc57c606ddbbee58bba890b610fd3832bab121a3d308",
     "tarot.js": "d1f0cbb6185cc98c5b4a840142c929b09247163e223733716acce4b4cc90bb4c",
@@ -158,7 +172,7 @@ test("E5 switch OFF: zero new requests and zero byte change on the pages; readin
   for (const [f, h] of Object.entries(PIN)) assert.equal(sha(f), h, f + " bytes as on main c69e3235 (build-site / lensiq-ux.js: S15 relock2)");
   const mods = /var MODULES = \[([^\]]*)\]/.exec(read("lensiq-ux.js"));
   assert.deepEqual([...mods[1].matchAll(/"([^"]+)"/g)].map(x => x[1]), ["lensiq-ux-brand.js?v=1", "lensiq-ux-result.js?v=1",
-    "lensiq-ux-ritual.js?v=1", "lensiq-ux-today.js?v=1", "lensiq-ux-biz.js?v=1", "lensiq-ux-art.js?v=3", "lensiq-ux-deck.js?v=1"]);
+    "lensiq-ux-ritual.js?v=1", "lensiq-ux-today.js?v=1", "lensiq-ux-biz.js?v=1", "lensiq-ux-art.js?v=4", "lensiq-ux-deck.js?v=1"]);
   for (const f of fs.readdirSync(ROOT).filter(n => /\.html$/.test(n))) {
     const t = read(f);
     assert.doesNotMatch(t, /art\/ux\//, f + " names art/ux/");
@@ -175,9 +189,10 @@ test("E6 modest repo growth; no card step above 480", () => {
   const listed = Object.values(m.codes).reduce((s, e) => s + e.bytes, 0);
   assert.equal(m.total_bytes, listed, "total_bytes = sum of codes");
   const re4 = new RegExp("^(" + SET4.join("|") + ")\\d");
-  const not4 = Object.entries(m.codes).filter(([c]) => !re4.test(c)).reduce((s, [, e]) => s + e.bytes, 0);
+  // relock12 (owner entry 155): the 11 codes swapped in by slot S34 are capped by their own lock ux-s34-1215 S6
+  const not4 = Object.entries(m.codes).filter(([c]) => !re4.test(c) && !S34.includes(c)).reduce((s, [, e]) => s + e.bytes, 0);
   assert.ok(not4 <= 15821706 + 250000, "art/ux total without set 4 " + not4);
-  const tb = T.reduce((s, c) => s + m.codes[c].bytes, 0);
+  const tb = T.filter(c => !S34.includes(c)).reduce((s, c) => s + m.codes[c].bytes, 0);
   assert.ok(tb <= Math.round(9814010 * 1.03), "tarot faces " + tb);
   for (const c of T) for (const f of m.codes[c].files) assert.ok(f.size <= 480, f.path + " step");
   let disk = 0;

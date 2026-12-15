@@ -16,3 +16,8 @@ dcfedb93a6e49000cb0efd8e8fd7ffc3354819eaebaa315793326366825efbf6  tests/unit/ux-
 # locked 2026-12-14T12:53:24Z (tools/eval-guard.mjs lock, 1 file)
 f9482c9cb28fd405b93f4132130af2fea00f54ead953ae564e6bc2b804d941c1  relock2/REASON-DIFF.txt
 # field only relock2/REASON-DIFF.txt (lock 2026-12-14T12:53:24Z: no repo file uses it)
+# locked 2026-12-15T14:35:43Z (tools/eval-guard.mjs lock, 2 files)
+1c813223c63c67b2c560262b6a9b486537a5def15a439424579849a082ba85ed  relock3/ux-s10g-art-1214.test.js
+726587fd85172c588b493a771343f7f40de39f4b249274eb65e5c19736b2b7e3  relock3/REASON.txt
+1c813223c63c67b2c560262b6a9b486537a5def15a439424579849a082ba85ed  tests/unit/ux-s10g-art-1214.test.js  # repo file (same commit as lock 2026-12-15T14:35:43Z; field: ~/LENSIQ-field/evals/ux-s10g-art-1214/relock3/ux-s10g-art-1214.test.js)
+# field only relock3/REASON.txt (lock 2026-12-15T14:35:43Z: no repo file uses it)
