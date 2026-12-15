@@ -21,6 +21,11 @@
 //       lagna value / note, no birth year's Lunar New Year / Lichun date; KEPT: the weekday of birth (Tuesday) and the Chinese animal
 //       year (Horse); N5 ON: the exact degree prints, as before
 //   (gap 7a) N1-N3 also: no birth day of month echoed ("วันที่ 15", "day 15", "15th", "15日"), no age from the birth year
+// relock25 (owner inbox entry 155, parked 118, approved 2026-12-15): the paper's own print date (header / footer, written by
+// LQShare.dateText(today, lang)) is cut out before the N1-N3 / N6 scan. Without it a print made on any 15th failed ZH ("…月15日"
+// holds "15日"), on 15 May every language, and on 5 / 15 / 25 Sep the partner forms ("9月5日", "5September", "5กันยายน"). Only
+// that exact string is cut, read in the page with the page's own clock just before and after each print; inputs and every
+// other check are unchanged (a birth / partner date can never equal today's full date: birth / partner years are 1990 / 1992).
 // Synthetic inputs only (no person).
 import { assert } from "./cdp.mjs";
 
@@ -37,6 +42,13 @@ const PARTNER_DM = ["5ก.ย.", "5กันยายน", "5Sep", "Sep5", "5Sep
 const AGE = String(new Date().getFullYear() - 1990), AGE1 = String(new Date().getFullYear() - 1991);
 const BIRTH_DM = ["15พ.ค.", "15พฤษภาคม", "15May", "May15", "5月15日", "15/5", "วันที่15", "day15", "15th", "15日", "15号",
   "อายุ" + AGE, "อายุ" + AGE1, AGE + "ปี", AGE + "岁", AGE1 + "岁", AGE + "yearsold", "age" + AGE];
+// relock25: the print date strings seen in the pages (LQShare.dateText, the page's clock), folded; cut before the OFF scan
+const PRINT_DATES = new Set();
+const notePrintDate = async page => {
+  const d = await page.evaluate(() => ["th", "en", "zh"].map(l => (window.LQShare && window.LQShare.dateText ? String(window.LQShare.dateText(new Date(), l)) : "")));
+  for (const x of d) if (fold(x).length >= 6) PRINT_DATES.add(fold(x));
+};
+const cutPrintDate = f => { for (const d of PRINT_DATES) f = f.split(d).join(" "); return f; };
 // entry 73: the derived values OFF leaves out and what it keeps (relock8: the pillar CELL labels "· ตัวเรา / · Day Master / · 日主",
 // not the words "Day pillar" / "日柱", which the generic method notes and today's reading also use; the birth year's Lunar New Year
 // DATE "(ตรุษจีน 27 …", not the row label "แบบจีน (ตรุษจีน)"; ZH glyphs read back from the PDF as their NFKC form, "马" or "馬")
@@ -101,6 +113,7 @@ export default async function ({ base, launch, check }) {
   };
   // how: a control to click ("print-short" / "print") or a script calling LQPrint.print(...)
   const toPdf = async (page, how, w) => {
+    await notePrintDate(page);
     const ok = await page.evaluate(`(() => { window.__sp.printed = 0;
       ${how.startsWith("LQPrint") ? `return window.${how};` : `const b = [...document.querySelectorAll('[data-lq-sp="${how}"]')].find(x => x.offsetParent); if (!b) return false; b.click(); return true;`} })()`);
     assert(ok, "could not print: " + how);
@@ -110,6 +123,7 @@ export default async function ({ base, launch, check }) {
     const pdf = await page.send("Page.printToPDF", { printBackground: true, preferCSSPageSize: true, paperWidth: w || 8.27, paperHeight: 11.69 });
     await page.send("Emulation.setEmulatedMedia", { media: "" });
     await page.evaluate(() => window.dispatchEvent(new Event("afterprint")));
+    await notePrintDate(page);
     await sleep(300);
     return (await pdfRead(reader, pdf.data)).join(" ");
   };
@@ -117,8 +131,9 @@ export default async function ({ base, launch, check }) {
     const f = fold(all), bad = [];
     for (const v of [NAME, TYPED, PNAME]) if (f.toLowerCase().includes(v.toLowerCase())) bad.push("typed / name " + v);
     for (const y of ["2533", "1990", "2535", "1992"]) if (f.includes(y)) bad.push("year " + y);
-    for (const d of PARTNER_DM) if (f.includes(fold(d))) bad.push("partner day-month " + d);
-    const g = f.replace(SIGN_RANGE, " ");
+    const fd = cutPrintDate(f); // relock25: the paper's print date out (names / typed texts / years above: the full text)
+    for (const d of PARTNER_DM) if (fd.includes(fold(d))) bad.push("partner day-month " + d);
+    const g = fd.replace(SIGN_RANGE, " ");
     for (const d of BIRTH_DM) if (g.includes(fold(d))) { const i = g.indexOf(fold(d)); bad.push("birth day-month " + d + " in …" + g.slice(Math.max(0, i - 60), i + 40) + "…"); }
     if (/(?:พ\.ศ\.|ค\.ศ\.)(?!\d)/.test(g)) bad.push("era word without its year");
     if (neutral && !f.includes(fold(neutral))) bad.push("no neutral line in place of the typed text");
@@ -197,9 +212,11 @@ export default async function ({ base, launch, check }) {
       try {
         const fallback = async () => {
           if (fbErr) throw new Error("no result: " + fbErr.message);
+          await notePrintDate(fb);
           await fb.evaluate(() => window.dispatchEvent(new Event("beforeprint")));
           await sleep(300);
           const t = await fb.evaluate(() => { const pv = document.getElementById("lqPrint"); return pv ? pv.textContent.replace(/\s+/g, " ") : ""; });
+          await notePrintDate(fb);
           await fb.evaluate(() => window.dispatchEvent(new Event("afterprint")));
           await sleep(300);
           assert(t.length > 0, "no fallback print view");
