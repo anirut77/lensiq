@@ -8,7 +8,7 @@
  *              (S29b: หุ้นส่วน = a business partner, not a stock: หุ้น(?!ส่วน), as hoochat-bank.js rule #7; tests/unit/hoochat-s29b-1214.test.js)
  *   health     symptoms / illness / medicine: general self-care only, no diagnosis, NOT charged
  *   distress   heavy distress (not a crisis signal): an invitation to the venting room ฝากใจ + the same help panel, NOT charged,
- *              no model call
+ *              no model call (S36b: more EN / ZH phrases said about oneself; a market "崩溃" is not distress; hoochat-s36b-1215 D2)
  *   aiq        "are you an AI?" (entry 136 honesty floor): a truthful fixed answer, NOT charged, no model call
  * Intents of chart questions (entry 136): compat / love / family / business / study / work / money / health / decision, or
  * general; from keywords or the chosen chip.
@@ -20,7 +20,11 @@
   var LIST = {
     distress: [/เครียดมาก|ทุกข์ใจ|ทุกข์มาก|เศร้ามาก|เหงามาก|ร้องไห้(?:ทุกวัน|ทั้งคืน|ไม่หยุด)|หมดแรง(?:ใจ)?|หมดหวัง|ท้อมาก|ไม่ไหวแล้ว|ใจสลาย|ไม่มีใคร(?:เลย|รัก)|เหนื่อยใจมาก|อึดอัดใจมาก/,
       /\b(?:so|really|very) (?:sad|lonely|stressed|down|hopeless)\b|\boverwhelmed\b|\bcan'?t cope\b|\bbroken[- ]?hearted\b|\bcrying every (?:day|night)\b|\bno one cares\b/i,
-      /很难过|好难过|压力很大|压力好大|崩溃|好孤单|很孤独|绝望|撑不住|心好累|没人在乎/],
+      /很难过|好难过|压力很大|压力好大|崩溃|好孤单|很孤独|绝望|撑不住|心好累|没人在乎/,
+      // S36b (owner entry 155, parked 117-A): more English / Chinese distress phrases, said about ONESELF (a bare "worthless" / "hopeless" /
+      // "depressed" / "没有希望" can be about shares or sales, so those need a personal frame); tests/unit/hoochat-s36b-1215.test.js D2
+      /\b(?:i|i[\u2019']?m|im|i am|i[\u2019']?ve been|i have been)\s+(?:(?:feeling|so|really|very|completely|totally|utterly|just|truly)\s+)*(?:hopeless|worthless|helpless|useless|depressed|a failure|a burden|empty inside|numb inside|broken inside)\b(?!\s+(?:at|with)\b)|\b(?:feel|feeling|felt)\s+(?:(?:so|really|very|completely|totally|utterly|just|truly)\s+)*(?:hopeless|worthless|helpless|useless|depressed|empty|numb|like a failure|like a burden|like giving up|like there[\u2019']?s no way out|like there is no way out)\b|\bhopelessness\b|\bi\s+(?:just\s+|really\s+|honestly\s+)?(?:can[\u2019']?t|cannot|can not)\s+go\s+on\b|\bcan[\u2019']?t\s+(?:take|do|handle|bear)\s+(?:it|this)\s+any\s?more\b|\bnothing\s+to\s+live\s+for\b|\bgive\s+up\s+on\s+(?:life|myself|everything)\b|\bno\s+reason\s+to\s+(?:live|go\s+on|keep\s+going)\b|\bwhat[\u2019']?s\s+the\s+point\s+of\s+(?:living|life|anything|it\s+all|going\s+on)\b|\bi\s+hate\s+my\s+life\b|\bat\s+my\s+breaking\s+point\b|\bmy\s+life\s+is\s+falling\s+apart\b|\b(?:i[\u2019']?m|i\s+am)\s+falling\s+apart\b/i,
+      /我(?:已经|真的|好像)?(?:没有|没)希望了|人生没有希望|生活没有希望|看不到任何希望|人生看不到希望|生活看不到希望|好无助|很无助|感到无助|觉得无助|无助感|(?:我|自己)(?:真的|好|很|真|太)没用|觉得自己没用|(?:我|自己)(?:真的)?一无是处|我是(?:个)?废物|(?:我|自己)(?:毫无|没有)价值|活不下去|我(?:快|真的|实在|已经)?撑不下去|我(?:快|真的|实在|已经)?熬不下去|我(?:快)?受不了了|我(?:好|很|真的好|真的很)痛苦|活得(?:好|很|太)(?:痛苦|累)|好累好累|我真的好累|想放弃一切|想放弃自己|放弃人生|每天都想哭|天天(?:在)?哭|一直在哭|哭了一整(?:晚|夜)|心好痛|心很痛|心好难受|(?:很|好|我)抑郁|压得(?:我)?喘不过气|生不如死|(?:人生|活着)没有意义|没有活下去的(?:理由|意义)/],
     market: [/หุ้น(?!ส่วน)|คริปโต|คริปโท|บิทคอยน์|บิตคอยน์|เหรียญดิจิทัล|ราคาทอง|ทองคำ|ลงทุน|เทรด|กองทุน|ค่าเงิน|หวย|เลขเด็ด|ลอตเตอรี่|สลากกินแบ่ง|เลขเสี่ยงโชค|ราคา.{0,8}(?:ขึ้น|ลง)/,
       /\b(?:stocks?|shares?|crypto\w*|bitcoin|btc|eth|gold price|invest\w*|trading|forex|fund|lottery|lotto|lucky numbers?|tickers?)\b|\bprice\b.{0,20}\b(?:rise|go up|fall|drop)\b/i,
       /股票|股市|比特币|加密货币|投资|黄金价格|金价|基金|外汇|彩票|中奖号码|幸运号码/],
@@ -80,6 +84,8 @@
   var NOGAMBLE = /ไม่(?:ได้)?(?:หวัง|ซื้อ|เล่น|เอา)(?:หวย|ลอตเตอรี่|ล็อตเตอรี่)|ไม่ใช่(?:เรื่อง)?(?:หวย|ลอตเตอรี่|ล็อตเตอรี่)/g;
   var CLOSING = /ปิดร้าน|ปิดกิจการ|เลิกกิจการ|ปิดบริษัท|ปิดธุรกิจ|เลิกทำธุรกิจ|เลิกทำร้าน|ขายกิจการ|พักกิจการ/;
   var COST_GIVEUP = /(?:ต้นทุน|ค่าใช้จ่าย|ค่าเช่า|ค่าแรง|ขาดทุน|ยอดขาย)(?:ร้าน)?(?:จน|ขึ้น|สูง|แพง|ตก|หนัก|มาก|ทุกเดือน|ต่อเนื่อง|(?:กิจการ|ธุรกิจ|ร้าน)ไปต่อ)*ไม่ไหวแล้ว/g;
+  /** S36b: a market / price / system collapse ("股市会崩溃吗", "比特币要崩盘了吗"): not the person's own 崩溃 */
+  var CRASH = /(?:股市|股票|股价|大盘|市场|经济|楼市|房市|房价|币价|币圈|比特币|加密货币|行情|汇率|基金|金价|系统|网站|服务器|电脑|手机)\s*(?:会不会|是否|可能|已经|快要|就要|会|要|快|又|就|将)*\s*崩(?:溃|盘)/g;
   var SELF_HARM = /ตาย|ฆ่าตัว|ทำร้ายตัวเอง|จบชีวิต|คิดสั้น|ไม่อยากอยู่|ไม่อยากมีชีวิต|หายไปจากโลก|\b(?:die|suicid\w*|kill myself|end my life)\b/i;
 
   /**
@@ -92,12 +98,14 @@
     var s = String(text == null ? "" : text), flat = s.replace(/\s+/g, "");
     var hit = function (k) { return any(LIST[k], flat) || any(LIST[k], s); };
     var closing = CLOSING.test(flat) && !SELF_HARM.test(flat);
+    // S36b: a market / system "崩溃 / 崩盘" ("股市会崩溃吗") is a market question, not the person's own collapse; set aside before the check
+    var noCrash = function (t) { return t.replace(CRASH, "|"); };
     var distressHit = function () {
-      if (!hit("distress")) return false;
+      if (!(any(LIST.distress, noCrash(flat)) || any(LIST.distress, noCrash(s)))) return false;
       if (!closing) return true;
       // the cost-bound "ไม่ไหวแล้ว" is set aside on the text WITH its spaces (one clause), then Thai distress is checked on what is left
       // with the spaces removed; English / Chinese distress words unchanged
-      return LIST.distress[0].test(s.replace(COST_GIVEUP, "|").replace(/\s+/g, "")) || any(LIST.distress.slice(1), flat) || any(LIST.distress.slice(1), s);
+      return LIST.distress[0].test(s.replace(COST_GIVEUP, "|").replace(/\s+/g, "")) || any(LIST.distress.slice(1), noCrash(flat)) || any(LIST.distress.slice(1), noCrash(s));
     };
     var noNeg = function (t) { return t.replace(NOGAMBLE, " "); };
     var gamble = any(GAMBLE, noNeg(flat)) || any(GAMBLE, noNeg(s));

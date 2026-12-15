@@ -17,6 +17,8 @@
  * checked by its validateRow / validateReply, rule #7 included), so those rules stay in one place.
  * S29: answer status "needs-expert-review" (dev mode only, like a draft); intents may be care / panel (see hoochat-core.js); evaluate()
  * takes an accept list per row and gives detail rows (ids only).
+ * S36b: a keyword counts only from a Thai syllable start; two named topics need a 0.06 margin when the top was named by its own
+ *   keyword and nothing sensitive is involved, else 0.15 as before (tests/unit/hoochat-s36b-1215.test.js).
  * Tests: tests/unit/hoochat-s28b-1214.test.js (M1-M7, E1), tests/unit/hoochat-s29-1214.test.js (M8). Measuring: tools/hoochat-eval.mjs. */
 (function (root) {
   "use strict";
@@ -24,7 +26,7 @@
   var BK = function () { return root.LQHooBank || (isNode ? require("./hoochat-bank.js") : null); };
 
   /** decision thresholds (set with leave-one-out on the bank's own phrasings, never on a testset) */
-  var THRESHOLDS = { answer: 0.20, margin: 0.03, clarify: 0.15, sensitive: { answer: 0.35, margin: 0.10 }, chipMin: 0.08, multiMargin: 0.15 };
+  var THRESHOLDS = { answer: 0.20, margin: 0.03, clarify: 0.15, sensitive: { answer: 0.35, margin: 0.10 }, chipMin: 0.08, multiMargin: 0.06, multiMarginSensitive: 0.15 };
   var KW_LIFT = 0.55, TOPIC_LIFT = 0.10, SIM_DICE = 0.5;
   /** S29: the phrasing score mixes the intent CENTROID (cosine of idf-weighted word + character features over all its phrasings) with
    *  the best single phrasing; set with leave-one-out on the real bank's own phrasings (never on a testset) */
@@ -278,6 +280,12 @@
     Object.keys(qv).forEach(function (k) { if (it.cen[k]) dot += qv[k] * it.cen[k]; });
     return dot;
   }
+  // S36b (owner entry 155, parked 119): a keyword counts only from the start of a Thai syllable: a keyword that begins with a consonant
+  // does not count where the text has a leading vowel (\u0E40-\u0E44) right before it, as that vowel belongs to the same syllable
+  // ("ชื่อ" inside "เชื่อใจ"). Set with leave-one-out on the bank's own phrasings (never on a testset).
+  var LEAD = /[\u0E40-\u0E44]/, THAI_CONS = /[\u0E01-\u0E2E]/;
+  /** @param {string} n a normalized text @param {string} k a keyword @param {number} at where k starts in n */
+  function wholeAt(n, k, at) { return !(at > 0 && THAI_CONS.test(k.charAt(0)) && LEAD.test(n.charAt(at - 1))); }
   /** every intent's score for a normalized text, best first @param {any} ix @param {string} n */
   function scoreAll(ix, n) {
     var q = feats(n), qv = unit(ix, q), topicHit = {};
@@ -285,7 +293,7 @@
     // intent keyword spans; a hit lying wholly inside another intent's LONGER hit does not count ("ฤกษ์" inside "ฤกษ์แต่ง")
     var spans = [];
     ix.list.forEach(function (it) {
-      it.kw.forEach(function (k) { for (var at = n.indexOf(k); at >= 0; at = n.indexOf(k, at + 1)) spans.push({ id: it.id, a: at, b: at + k.length }); });
+      it.kw.forEach(function (k) { for (var at = n.indexOf(k); at >= 0; at = n.indexOf(k, at + 1)) if (wholeAt(n, k, at)) spans.push({ id: it.id, a: at, b: at + k.length }); });
     });
     var kwOk = {};
     spans.forEach(function (x) {
@@ -321,8 +329,14 @@
     var need = it.sensitive ? T.sensitive : T;
     // a topic the person named (a keyword) wins over a look-alike of another topic: "ดวงการงาน" is never answered as money
     // S29: two or more topics named ("เรื่องเงินกับเรื่องแฟน"): answer only with a wide margin, else ask which one
+    // S36b (owner entry 155, parked 119; leave-one-out on the bank): that margin is 0.06 when the top intent was named by its OWN keyword
+    // and is not sensitive and no sensitive intent was named; otherwise 0.15 as before (a sensitive top, a sensitive intent named, or
+    // topics named only by topic words: "เรื่องเงินกับเรื่องแฟน" is still asked back)
     var named = !S.topics.length || S.topics.indexOf(top.topic) >= 0;
-    if (S.topics.length >= 2) need = { answer: need.answer, margin: Math.max(need.margin, T.multiMargin) };
+    if (S.topics.length >= 2) {
+      var wide = it.sensitive || !top.kw || S.list.some(function (c) { return c.kw && ix.intents[c.intent].sensitive; });
+      need = { answer: need.answer, margin: Math.max(need.margin, wide ? T.multiMarginSensitive : T.multiMargin) };
+    }
     if (named && top.score >= need.answer && margin >= need.margin) return result(ix, "answer", it, { confidence: top.score, band: "high", month: month, candidates: cands });
     // one clarifying question: the best intent of each topic named, else the best intents
     var picks = [];
