@@ -170,3 +170,20 @@ The output is not committed and no page or script list loads it: dormant until t
 - What is left is mostly not a phrasing problem: intent keywords of a look-alike intent win by a wide margin (7 intents), and a
   shared word naming a second topic forces the two-topic margin (6 intents). Both are keyword / decision choices for a hand review
   (leave-one-out on the bank, never the testset), parked for the owner.
+
+## 9. S36b additions (owner entry 155: parked 119 hand tuning; parked 117-A EN / ZH distress)
+
+- **Tuned only with leave-one-out on the bank's own phrasings** plus builder-written synthetic probes; no testset was read or
+  measured (the fresh testset-2 stays blind). Locked tests: `tests/unit/hoochat-s36b-1215.test.js`; bank `bank-r3` locked under
+  `hoochat-s36b-1215` before measuring.
+- **Keywords (bank-r3)**: 14 non-sensitive intents got whole-compound keywords for their look-alikes (the span rule then lets the longer
+  compound win: "ทะเลาะกับน้อง" over "ทะเลาะ"); "เคราะห์" (also inside "วิเคราะห์") became "เคราะห์ร้าย / เคราะห์ซ้ำ / ดวงเคราะห์".
+  sensitive.jsonl, topics, answers and phrasings untouched. A keyword ending in a polite / filler tail ("…ด้วย") is cut by
+  normalize() like a message is: write "…ด้วยกัน".
+- **Matcher**: a keyword starting with a Thai consonant does not count right after a leading vowel (เ แ โ ใ ไ) ("ชื่อ" in "เชื่อ").
+  Two named topics: margin 0.06 when the top intent was named by its own keyword, is not sensitive and no sensitive intent was
+  named; otherwise 0.15 as before. Sensitive thresholds unchanged.
+- **Leave-one-out** (2,656 phrasings): bank-r2 + S33 matcher 71.2 % right / 352 clarify / 286 wrong / 126 none -> bank-r3 + S36b
+  matcher 75.0 % / 290 / 251 / 122; answers into / out of sensitive intents 8 / 4 before and after. Not a testset figure.
+- **Distress** (`hoochat-topic.js`): EN / ZH phrases said about oneself (hopeless, worthless, can't go on, nothing to live for;
+  绝望, 撑不下去, 一无是处, 无助 ...); a market / system 崩溃 / 崩盘 is not distress. Order unchanged: crisis net, aiq, distress, market ...
