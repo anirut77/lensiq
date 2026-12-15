@@ -55,3 +55,9 @@ e13492c32704eda3506e04549a77d4064c52a76b76d9a415ec995da3d2beb6db  hoochat/bank-v
 069ee67e79407925cc9c2b3fdf2d4957a4d4077e25a7b5c4db3dd95ee9e89e92  hoochat/bank-v2/topics.jsonl  # repo file (same commit as lock 2026-12-15T02:10:45Z; field: ~/LENSIQ-field/evals/hoochat-s33-1215/bank-r2/topics.jsonl)
 814a1a13b450639076a55435b500ba1ef3dfbf1053eb9c8cd95928d2d92dd714  hoochat/bank-v2/travel_move.jsonl  # repo file (same commit as lock 2026-12-15T02:10:45Z; field: ~/LENSIQ-field/evals/hoochat-s33-1215/bank-r2/travel_move.jsonl)
 4b61eae4f003aaec15c4cceb413d1bf38fac6801d91d107e24eac34c53226902  hoochat/bank-v2/work.jsonl  # repo file (same commit as lock 2026-12-15T02:10:45Z; field: ~/LENSIQ-field/evals/hoochat-s33-1215/bank-r2/work.jsonl)
+# locked 2026-12-15T14:52:30Z (tools/eval-guard.mjs lock, 2 files)
+384124ac9c65bf0be79cf38d4e23ff07b696d36e7121f77f0bfa56f10b0cae75  relock1/hoochat-s33-1215.test.js
+0f03ffd91f217fe63bb63a81b96e9e53e6a0692e13adb747b85407040fe4bf71  relock1/REASON.txt
+384124ac9c65bf0be79cf38d4e23ff07b696d36e7121f77f0bfa56f10b0cae75  tests/unit/hoochat-s33-1215.test.js  # repo file (same commit as lock 2026-12-15T14:52:30Z; field: ~/LENSIQ-field/evals/hoochat-s33-1215/relock1/hoochat-s33-1215.test.js)
+# field only relock1/REASON.txt (lock 2026-12-15T14:52:30Z: no repo file uses it)
+# RE-LOCK 1 2026-12-15 (slot S36b, owner inbox entry 155 parked 119): pin only, P2 PIN.intents25 now over the bank-r3 intent lines (keywords reviewed by hand); same assertions, keywords pinned exactly by hoochat-s36b-1215 K1. REASON.txt in ~/LENSIQ-field/evals/hoochat-s33-1215/relock1/.

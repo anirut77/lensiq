@@ -106,7 +106,9 @@ test("P1 applyRound: intent lines only, phrasings appended in order, other lines
 // ---------- P2 ----------
 const PIN = {
   nonIntent: "22764478376120123c6bd583e99a3d5f20719426e437d325cd635f748bad4b84", // topics + answers of bank-r1, file by file
-  intents25: "e81c986cae70807d1391f337c39ce663bef51be2eb87c6e75f3c15e0248b40e7", // intent lines of bank-r1 (first 25 phrasings)
+  // relock1 (S36b, owner entry 155 parked 119, pin only): the reviewed keyword changes of bank-r3 are in the intent lines; the same lines
+  // with keywords blanked, the phrasings and every other field are pinned unchanged by tests/unit/hoochat-s36b-1215.test.js K1
+  intents25: "9f264b188341972b8043c476431605b7de996427b817ba1877e4fbcd2ee17500", // intent lines of bank-r3 (first 25 phrasings)
   sensitive: "e89df75443dce68b058ae53f231b1670f5b79bbf7c49e8bc276ccbbd2cc2d0a7"  // hoochat/bank-v2/sensitive.jsonl of bank-r1
 };
 const GREW = ["business.close_business", "business.partner_trust", "business.sales_decline", "family.sibling_conflict", "family.want_child",
