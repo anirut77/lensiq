@@ -62,11 +62,12 @@ PARK_CLASSES = set()
 # played by lensiq-ux-art.js (ANIM block, written by --anim); never wired here, never pruned
 ANIM_CLASSES = {"AN"}
 OUTLINE_CLASSES = set("PSVZK") | {"SM"}
-# looked at by eye (things a pixel check cannot see); a code here FAILS until the owner sends a new file (remove the line then)
+# looked at by eye (things a pixel check cannot see) or held by an owner cap; a code here FAILS until the owner sends a new file
+# or decides (remove the line then). Slot S34 (owner entries 151-155): AP06 B01 V06 came back fixed (lines removed); T20 is the
+# same letterbox file, DY8 passes by eye but does not fit the owner's 800 KB cap for image set 5 (entry 155)
 MANUAL = {
-    "B01": "มีหมอฮู้ตัวใหญ่กลางภาพ (สั่งไว้ว่าไม่มีตัวละคร เว้นกลางว่าง) — ข้อความและปุ่มในพิธีจะทับหน้านกฮูก",
-    "V06": "มีพี่ฮู้ตัวใหญ่กลางภาพ (สั่งไว้ว่าเว้นกลางว่าง) — ใช้เป็นพื้นหลังห้องแชตไม่ได้",
-    "AP06": "ไอคอนเอกสารมีสัญลักษณ์คล้ายโลโก้ PDF ของแบรนด์ (สั่งไว้ว่าไม่มีโลโก้) — ขอแบบเป็นหน้ากระดาษธรรมดา + ลูกศร",
+    "T20": "ไพ่มีแถบสีม่วงเลือนบนและล่าง (ล่าง 71 px เป็นแถบเรียบ) — ภาพ 2:3 ถูกเติมขอบให้เป็น 3:5 (ไพ่ต้องเต็มกรอบ ไม่มีแถบ)",
+    "DY8": "ผ่านด้วยตาแล้ว (ครอปแล้วเต็มภาพ) แต่ชุดภาพที่ 5 จะเกินเพดานขนาด 800 KB ที่เจ้าของอนุมัติ (ข้อ 155) — รอเจ้าของตัดสิน",
 }
 GROUP = {"P": "หมอฮู้ท่าต่างๆ", "D": "ภาพอธิบายใบหน้า/มือ", "B": "ฉาก/พื้นหลัง", "V": "ฝากใจ (พี่ฮู้)", "S": "ไอคอนประจำศาสตร์",
          "Z": "นักษัตร 12 ตัว", "R": "ราศีตะวันตก 12 ราศี", "T": "ไพ่ทาโรต์ชุดของเรา", "K": "ตู้/เริ่มต้นใช้งาน",

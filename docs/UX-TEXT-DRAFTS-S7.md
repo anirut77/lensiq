@@ -120,6 +120,18 @@ Print and kiosk use the cream icon (`<source media="print">`; kiosk = cream only
    silhouettes). Played only while the state lasts (2.2-2.9 s, then the still), never with reduced motion, on a hidden tab, in
    crisis / calm / print; asked for only when the state starts; switch OFF = nothing. No new text. Lock:
    `tests/unit/ux-s17-anim-1214.test.js`; `ux-s10g-art-1214` relock2 (G4 cap excludes the AN family, capped by S17 A2).
+- **Slot S34 (owner entries 151-152, 154-155; 2026-12-15): image set 5.** The redone originals of ux/images-in/ were measured
+   (size, ratio of the ordered WxH, pixel checks, flat bands at the edges) and looked at by eye. Swapped in by
+   `tools/ux-image-status.py --encode --wire` (11 codes, 794 015 B): cards T03 T09 T21 (full bleed, 3:5 -> own deck 72/78),
+   B01 (ritual background: the owl small at the bottom, the middle empty; listed by `tools/ux-pages-codes.mjs` as the background
+   of the ritual dialog on tarot / lek7 and of the daily ritual on the hub preview), AP06 (plain page + arrow, no logo;
+   converter.html), FS1 (4:5), EB2 EB3 EB6 (4:3), DY2 DY6 (4:5, side bars cropped by the CTO). `lensiq-ux-art.js` bytes
+   change, so MODULES names `lensiq-ux-art.js?v=4` (entry 132-5 / 133 relocks). Owner cap (entry 155): this set <= 800 KB,
+   each card <= 175 KB (lock `tests/unit/ux-s34-1215.test.js` S6); `ux-s10g-art-1214` relock3 (G4) and `ux-s10e-deck-1213`
+   relock12 (E6) leave these 11 codes out, same bounds. Not swapped (held in `MANUAL`, or not in images-in): T20 (letterbox:
+   the same file, smeared purple bands top and bottom, 71 flat px at the bottom), DY8 (CTO-cropped, passes by eye, but would
+   take the set to 875 921 B, over the owner's cap: owner decision), T08 TP01 TP10 TP14 TS05 (letterbox, pulled by the owner,
+   regenerating: a later swap), V06 K05 (pass, but no V / K page placement: design round).
 `--brand` rebuilds `art/brand/` from `brand/` (byte-identical on re-run). Needs Pillow >= 11 with AVIF
 (`python3 -m pip install --user "pillow>=11.3"`). No network.
 

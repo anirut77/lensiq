@@ -117,7 +117,10 @@ export function pagesCodes(root = REPO) {
         put("กล่องต้อนรับ: ไอคอนหัวข้อ 8 เรื่อง", Object.values(A.TOPIC));
         put("แผ่นเลือกศาสตร์ด้านล่าง (bottom sheet): ไอคอนศาสตร์", sheet.map(h => A.sciCode(h)));
         put("ไพ่วันนี้ (การ์ดวันนี้ของหน้าแรก): หลังไพ่", ["B04"]);
-        if (own(kinds, "daily")) put("พิธีเปิดไพ่วันนี้: หมอฮู้", [kinds.daily ? A.POSE.shuffle : A.POSE.think]);
+        if (own(kinds, "daily")) {
+          put("พิธีเปิดไพ่วันนี้: หมอฮู้", [kinds.daily ? A.POSE.shuffle : A.POSE.think]);
+          put("พิธีเปิดไพ่วันนี้: พื้นหลังหน้าต่างพิธี", ["B01"]); // slot S34: B01 = background of every ritual dialog
+        }
       }
       const sci = [...html.matchAll(/<a\b[^>]*\bclass="[^"]*\b(?:ft-card|pd-card)\b[^"]*"[^>]*\bhref="([^"]+)"|<a\b[^>]*\bhref="([^"]+)"[^>]*\bclass="[^"]*\b(?:ft-card|pd-card)\b/g)]
         .map(m => A.sciCode(m[1] || m[2]));
@@ -144,6 +147,7 @@ export function pagesCodes(root = REPO) {
       if (rkk.length) {
         put("หน้าต่างพิธี (ritual): หมอฮู้", rkk.map(k => (kinds[k] ? A.POSE.shuffle : A.POSE.think)));
         if (rkk.some(k => kinds[k])) put("หน้าต่างพิธี: หลังไพ่ที่สับ", ["B04"]);
+        put("หน้าต่างพิธี: พื้นหลัง (มีชั้นสีเข้มทับให้อ่านง่าย)", ["B01"]);
       }
       if (results.includes(page)) put("กล่อง \"พลังของวันนี้\" ท้ายผล: หมอฮู้ดีใจ", [A.POSE.result]);
     }
