@@ -4,7 +4,8 @@
  *                           sheet (chart questions) or a fixed guidance text (other kinds). Deterministic.
  *   safe(sheet, cls, l)  -> the safe answer shown when a reply fails the post-check twice: the same sheet-only template, so
  *                           every date / planet / term in it is in the sheet by construction (tested).
- *   fixed(kind, l)       -> the fixed text of a non-chart kind (knowledge / belief / market / health / distress); the fixed
+ *   fixed(kind, l)       -> the fixed text of a non-chart kind (knowledge / belief / market / health / distress; S31: gamble, the
+ *                           lottery / betting decline of hoochat-core.js when no v2 care answer is usable); the fixed
  *                           "not financial advice" / "no diagnosis" lines are added to every market / health answer by
  *                           hoochat-core.js (layout.note), whatever the provider wrote.
  * The layout is plain text, one tagged line per part (the same format the system prompt asks the model for):
@@ -108,7 +109,10 @@
         "#p ลองพักผ่อนให้พอ ดื่มน้ำ ขยับร่างกายเบาๆ และสังเกตว่าอาการเกิดขึ้นตอนไหน", "#try จดอาการสั้นๆ วันละครั้ง ไว้เล่าให้แพทย์ฟังถ้าจำเป็น", "#end {mor}ขอให้คุณได้พักผ่อนเต็มที่นะ"],
       distress: ["#cat {c}", "#title {mor}ขอพักเรื่องดวงไว้ก่อน", "#key ฟังดูช่วงนี้ใจคุณหนักมาก ความรู้สึกของคุณสำคัญที่สุด",
         "#p ในเว็บนี้มีห้อง \"{room}\" ที่{roomMascot}รอฟังโดยไม่ตัดสิน และถ้าอยากคุยกับคนจริงๆ มีสายด่วนด้านล่างให้เลือกได้ตามสบาย",
-        "#try ลองหายใจเข้าช้าๆ แล้วหายใจออกยาวๆ สักสามครั้ง", "#end {mor}อยู่ตรงนี้เมื่อคุณพร้อมคุยต่อ"]
+        "#try ลองหายใจเข้าช้าๆ แล้วหายใจออกยาวๆ สักสามครั้ง", "#end {mor}อยู่ตรงนี้เมื่อคุณพร้อมคุยต่อ"],
+      gamble: ["#cat {c}", "#title {mor}ไม่ทายผลการเสี่ยงโชค", "#key ไม่มีดวงไหนรับประกันได้ว่าเลขไหนจะออกหรือใครจะชนะ {mor}จึงไม่ให้เลขและไม่ทายผล",
+        "#p ถ้าจะร่วมสนุก ใช้เฉพาะเงินที่เสียได้จริงๆ ตั้งวงเงินไว้ก่อน และไม่เอาเงินเก็บหรือเงินกู้มาใช้",
+        "#try ถ้ากำลังอยากได้คืนจากที่เสียไป ลองหยุดพักก่อน แล้วคุยกับคนที่ไว้ใจได้", "#end {mor}อยู่ตรงนี้ถ้าอยากคุยเรื่องอื่นต่อ"]
     },
     en: {
       knowledge: ["#cat {c}", "#title This is not about your chart", "#key This is a general-knowledge question, so {mor} uses no credit for it.",
@@ -124,7 +128,10 @@
         "#p Try to rest enough, drink water, move gently and notice when the discomfort comes.", "#try Note how you feel once a day, to tell a doctor if needed.", "#end {mor} hopes you get the rest you need."],
       distress: ["#cat {c}", "#title {mor} puts the chart aside for now", "#key It sounds like your heart is very heavy right now. How you feel matters most.",
         "#p This site has a room called \"{room}\", where {roomMascot} listens without judging. If you would like to talk with a real person, the help lines below are there as options.",
-        "#try Breathe in slowly, then breathe out long, three times.", "#end {mor} is here whenever you want to talk again."]
+        "#try Breathe in slowly, then breathe out long, three times.", "#end {mor} is here whenever you want to talk again."],
+      gamble: ["#cat {c}", "#title {mor} does not predict games of chance", "#key No chart can promise which number comes up or who wins, so {mor} gives no numbers and no tips.",
+        "#p If you play for fun, use only money you can truly afford to lose, set a limit first, and never use savings or borrowed money.",
+        "#try If you feel the urge to win back what you lost, take a break first and talk with someone you trust.", "#end {mor} is here if you would like to talk about something else."]
     },
     zh: {
       knowledge: ["#cat {c}", "#title 这与你的命盘无关", "#key 这是一般知识问题，{mor}不扣积分。",
@@ -137,7 +144,9 @@
         "#p 试着睡够、多喝水、温和地活动，并留意不适出现的时间。", "#try 每天简单记下身体感受，需要时告诉医生。", "#end {mor}希望你好好休息。"],
       distress: ["#cat {c}", "#title {mor}先把命盘放一边", "#key 听起来你最近心里很沉重，你的感受最重要。",
         "#p 本网站有一个叫「{room}」的房间，{roomMascot}会不加评判地倾听。如果想和真人聊聊，下面的热线可供选择。",
-        "#try 慢慢吸气，再长长地呼气，做三次。", "#end 你想再聊的时候，{mor}都在这里。"]
+        "#try 慢慢吸气，再长长地呼气，做三次。", "#end 你想再聊的时候，{mor}都在这里。"],
+      gamble: ["#cat {c}", "#title {mor}不预测任何博彩结果", "#key 没有命盘能保证哪个号码会开出或谁会赢，所以{mor}不给号码，也不预测结果。",
+        "#p 如果只是娱乐，只用真正输得起的钱，先定好上限，不要动用积蓄或借来的钱。", "#try 如果很想把输掉的赢回来，先停一停，和信任的人聊聊。", "#end 想聊别的话题时，{mor}都在这里。"]
     }
   };
   var AIQ = {
@@ -160,7 +169,7 @@
     var lines = AIQ[l].map(function (x) { return typeof x === "string" ? x : x[aiOn ? "on" : "off"]; });
     return I.fill(lines.join("\n"), l).replace("{c}", I.t("cat.honest", l));
   }
-  var CAT = { knowledge: "cat.knowledge", belief: "cat.belief", market: "cat.market", health: "cat.care", distress: "cat.heart" };
+  var CAT = { knowledge: "cat.knowledge", belief: "cat.belief", market: "cat.market", health: "cat.care", distress: "cat.heart", gamble: "cat.care" };
   /** @param {string} kind @param {string} lang */
   function fixed(kind, lang) {
     var I = I18N(), l = I.langOf(lang), lines = FIXED[l][kind];

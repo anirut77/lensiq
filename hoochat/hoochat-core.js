@@ -19,7 +19,9 @@
  *      shown; the provider is asked once more; then the answer falls back SILENTLY in the same layout: a bank row, else the
  *      safe answer built from the sheet alone (type "fallback"). A failure, a time-out or a used-up budget falls back the same.
  *   8. the free question / credit is used only after a real answer; a fallback uses nothing (the refund).
- * Market answers always carry the fixed "not financial advice" line; health answers the "no diagnosis" line.
+ * Market answers always carry the fixed "not financial advice" line; health answers the "no diagnosis" line. S31 (owner entry 148):
+ * a lottery / betting question (hoochat-topic.js: market + gamble) is answered by the gambling CARE intent of the v2 bank, else by
+ * the fixed gambling decline (hoochat-mock.js fixed("gamble")): free, no provider, never the stock-market text.
  * BANK V2 (owner entry 146, S28; dormant until a v2 bank is loaded as window.LQHooBankV2 or o.bankV2): after step 2, a CHART question
  * goes through the on-device matcher (hoochat-match.js) with the conversation context of this page (the last v2 intent and month,
  * memory only, 30 minutes): high confidence = that intent's answer bubbles (slots filled from the sheet, the 135 post-check, credit
@@ -126,13 +128,19 @@
      *  help panel (ฝากใจ + hotlines) when the intent asks for it; with no usable answer (customers see approved rows only) the fixed
      *  distress answer + panel, never a fortune @param {any} ix @param {any} it @param {any} cls @param {any} free */
     function careAnswer(ix, it, cls, free) {
-      var a = Mt.pickAnswer(ix, it.id, { element: "any", state: "any", drafts: o.dev === true, seed: Bk ? Bk.seedOf("", today(), "v2:" + it.id) : 0 });
+      var a = ix ? Mt.pickAnswer(ix, it.id, { element: "any", state: "any", drafts: o.dev === true, seed: Bk ? Bk.seedOf("", today(), "v2:" + it.id) : 0 }) : null;
       var f = a && Mt.fillBubbles(a, {});
+      if (!f && cls.gamble === true) return gambleFixed(cls, free);
       if (!f) return { type: "answer", source: "fixed", kind: "distress", cls: cls, panel: true, layout: parseLayout(Mk.fixed("distress", lang)), quote: free };
       var topicDef = ix.topics[it.topic];
       return { type: "answer", source: "v2", intent: it.id, kind: cls.kind, cls: cls, panel: it.panel === true, quote: free, chips: [],
         layout: { cat: topicDef ? topicDef.label[lang] || topicDef.label.th : "", title: "", key: f.bubbles[0], paras: f.bubbles.slice(1), tryThis: "", end: "",
           bubbles: f.bubbles, ask: f.ask } };
+    }
+    /** S31 (owner entry 148): the fixed gambling decline (no numbers, no prediction, no stock-market text), free, no provider
+     *  @param {any} cls @param {any} free */
+    function gambleFixed(cls, free) {
+      return { type: "answer", source: "fixed", kind: "market", cls: cls, layout: parseLayout(Mk.fixed("gamble", lang)), quote: free };
     }
     /** the last v2 answer of this page {intent, month, at} (memory only; the matcher's context for follow-ups) */
     var convo = null;
@@ -201,6 +209,12 @@
       }
       if (cls.kind === "aiq") {
         return Promise.resolve({ type: "answer", source: "fixed", kind: cls.kind, cls: cls, layout: parseLayout(Mk.aiq(lang, provider().id === "ai")), quote: free });
+      }
+      // S31 (owner entry 148): lottery / betting (classify: market + gamble) -> the gambling care answer of the v2 bank, else the fixed
+      // gambling decline; never the stock-market refusal, never a provider, never charged (tests/unit/hoochat-s31-1215.test.js)
+      if (cls.kind === "market" && cls.gamble === true) {
+        var gix = Mt && typeof Mt.gambleCare === "function" ? v2index() : null, git = gix ? Mt.gambleCare(gix) : null;
+        return Promise.resolve(git ? careAnswer(gix, git, cls, free) : gambleFixed(cls, free));
       }
       // v2: the on-device matcher for chart questions (only with a v2 bank); the context is taken and given back only by a v2 answer
       var ix = cls.kind === "chart" ? v2index() : null, mres = null, ctx = convo;

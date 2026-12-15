@@ -351,6 +351,10 @@
     return decide(ix, scoreAll(ix, n), own == null ? 0 : own);
   }
 
+  /** S31 (owner entry 148): the care intent that answers lottery / betting questions (classify(): market + gamble), or null.
+   *  A care, sensitive intent with this id; no other intent is ever used for them. @param {any} ix */
+  var GAMBLE_CARE = "sensitive.gambling_guarantee";
+  function gambleCare(ix) { var it = ix && ix.intents && ix.intents[GAMBLE_CARE]; return it && it.care === true && it.sensitive === true ? it : null; }
   /**
    * The whole on-device route, in the core's order: crisis net first, then the existing kinds, then the v2 match. Used by the
    * evaluation (the core runs the same steps itself).
@@ -360,6 +364,11 @@
     if (!deps || typeof deps.crisis !== "function" || typeof deps.classify !== "function") throw new Error("route: crisis and classify are required");
     if (deps.crisis(text)) return { kind: "crisis", action: "crisis", intent: "@crisis", month: 0 };
     var cls = deps.classify(text);
+    // S31: a lottery / betting question (classify: market + gamble) takes the gambling CARE intent when the bank has it, else the fixed decline
+    if (cls.kind === "market" && cls.gamble === true) {
+      var g = gambleCare(ix);
+      return g ? { kind: "market", action: "fixed", intent: g.id, month: 0, care: true } : { kind: "market", action: "fixed", intent: "@market", month: 0 };
+    }
     if (cls.kind !== "chart") return { kind: cls.kind, action: "fixed", intent: "@" + cls.kind, month: cls.month || 0 };
     return Object.assign({ kind: "chart" }, match(ix, text, { ctx: deps.ctx }));
   }
@@ -428,6 +437,6 @@
 
   var api = { THRESHOLDS: THRESHOLDS, MIX: MIX, feats: feats, normalize: normalize, monthOf: monthOf, isFollowUp: isFollowUp, grams: grams, validateAnswer: validateAnswer,
     parseBank: parseBank, buildIndex: buildIndex, scoreAll: scoreAll, match: match, route: route, evaluate: evaluate, pickAnswer: pickAnswer,
-    fillBubbles: fillBubbles, MARKS: MARKS };
+    fillBubbles: fillBubbles, MARKS: MARKS, GAMBLE_CARE: GAMBLE_CARE, gambleCare: gambleCare };
   if (isNode) module.exports = api; else root.LQHooMatch = api;
 })(typeof window !== "undefined" ? window : globalThis);

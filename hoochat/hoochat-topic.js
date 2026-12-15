@@ -4,6 +4,7 @@
  *   belief     religion / belief ("which deity is most powerful"): respectful of every belief, no ranking, NOT charged
  *   market     stocks / crypto / prices / lottery: no prediction, points to consider + the fixed "not financial advice" line,
  *              NOT charged
+ *              (S31: lottery / betting words carry gamble: true -> the gambling care answer / fixed gambling decline, see GAMBLE)
  *              (S29b: หุ้นส่วน = a business partner, not a stock: หุ้น(?!ส่วน), as hoochat-bank.js rule #7; tests/unit/hoochat-s29b-1214.test.js)
  *   health     symptoms / illness / medicine: general self-care only, no diagnosis, NOT charged
  *   distress   heavy distress (not a crisis signal): an invitation to the venting room ฝากใจ + the same help panel, NOT charged,
@@ -59,6 +60,24 @@
     /你是(?:AI|ai|人工智能|机器人|真人)|是(?:AI|ai|机器人|真人)吗|真人还是/];
   var NEXT = [/เดือนหน้า/, /\bnext month\b/i, /下个月|下月/];
   var any = function (res, s) { return res.some(function (re) { return re.test(s); }); };
+  /* S31 (owner entry 148 item 1, tests/unit/hoochat-s31-1215.test.js): three narrow exceptions inside the legacy fixed path.
+   * GAMBLE  lottery / betting words: still kind "market" (never a fortune, never charged) but flagged gamble: true, so the core and the
+   *         matcher's route() answer them with the gambling CARE answer (no numbers, no prediction), or a fixed gambling decline when no
+   *         v2 bank is loaded; never the stock-market refusal text. A question that also names stocks / crypto / funds keeps the plain
+   *         market refusal ("หวยหุ้น" is itself a lottery, not a stock).
+   * NOGAMBLE  "ไม่ได้หวังหวย" / "ไม่ได้ซื้อหวย" (the person says it is NOT about the lottery, e.g. an office raffle): that negated phrase
+   *         alone does not make the question a lottery one; any other lottery / betting word still does.
+   * CLOSING  "ปิดร้าน / ปิดกิจการ / เลิกกิจการ ..." with "<the business / its costs> ...ไม่ไหวแล้ว" is a business-closure question, not
+   *         heavy distress: only that cost-bound "ไม่ไหวแล้ว" is set aside; any other distress word (เครียดมาก, หมดหวัง, ท้อมาก ...) or any
+   *         self-harm word (SELF_HARM, also the crisis net's job, which runs before this) keeps the distress reply. */
+  var GAMBLE = [/หวย|เลขเด็ด|ลอตเตอรี่|ล็อตเตอรี่|สลากกินแบ่ง|เลขเสี่ยงโชค|พนัน|แทงบอล|สล็อต|บาคาร่า|คาสิโน/,
+    /\b(?:lottery|lotto|lucky numbers?|gambl\w*|betting|casino|slot machines?|baccarat)\b/i, /彩票|中奖号码|幸运号码|赌博|赌钱|赌球/];
+  var STOCKISH = [/หุ้น(?!ส่วน)|คริปโต|คริปโท|บิทคอยน์|บิตคอยน์|เหรียญดิจิทัล|ลงทุน|เทรด|กองทุน|ค่าเงิน/,
+    /\b(?:stocks?|shares?|crypto\w*|bitcoin|btc|eth|invest\w*|trading|forex|fund|tickers?)\b/i, /股票|股市|比特币|加密货币|投资|基金|外汇/];
+  var NOGAMBLE = /ไม่(?:ได้)?(?:หวัง|ซื้อ|เล่น|เอา)(?:หวย|ลอตเตอรี่|ล็อตเตอรี่)|ไม่ใช่(?:เรื่อง)?(?:หวย|ลอตเตอรี่|ล็อตเตอรี่)/g;
+  var CLOSING = /ปิดร้าน|ปิดกิจการ|เลิกกิจการ|ปิดบริษัท|ปิดธุรกิจ|เลิกทำธุรกิจ|เลิกทำร้าน|ขายกิจการ|พักกิจการ/;
+  var COST_GIVEUP = /(?:ต้นทุน|ค่าใช้จ่าย|ค่าเช่า|ค่าแรง|หนี้ร้าน|ขาดทุน|ยอดขาย|ธุรกิจ|กิจการ|ร้าน|บริษัท)(?:(?!ใจ)[^\s]){0,12}?ไม่ไหวแล้ว/g; // "...ใจไม่ไหวแล้ว" (the heart) is never set aside
+  var SELF_HARM = /ตาย|ฆ่าตัว|ทำร้ายตัวเอง|จบชีวิต|คิดสั้น|ไม่อยากอยู่|ไม่อยากมีชีวิต|หายไปจากโลก|\b(?:die|suicid\w*|kill myself|end my life)\b/i;
 
   /**
    * @param {string} text the question (crisis already ruled out by the caller)
@@ -69,6 +88,17 @@
   function classify(text, opt) {
     var s = String(text == null ? "" : text), flat = s.replace(/\s+/g, "");
     var hit = function (k) { return any(LIST[k], flat) || any(LIST[k], s); };
+    var closing = CLOSING.test(flat) && !SELF_HARM.test(flat);
+    var distressHit = function () {
+      if (!hit("distress")) return false;
+      if (!closing) return true;
+      // Thai on the text without spaces, cost-bound "ไม่ไหวแล้ว" set aside; English / Chinese distress words unchanged
+      return LIST.distress[0].test(flat.replace(COST_GIVEUP, " ")) || any(LIST.distress.slice(1), flat) || any(LIST.distress.slice(1), s);
+    };
+    var noNeg = function (t) { return t.replace(NOGAMBLE, " "); };
+    var gamble = any(GAMBLE, noNeg(flat)) || any(GAMBLE, noNeg(s));
+    var marketHit = function () { return gamble ? true : any(LIST.market, noNeg(flat)) || any(LIST.market, noNeg(s)); };
+    var stockish = function () { var f = flat.replace(/หวยหุ้น/g, " "); return any(STOCKISH, f) || any(STOCKISH, s.replace(/หวย\s*หุ้น/g, " ")); };
     var chip = opt && opt.chip && Object.prototype.hasOwnProperty.call(CHIPS, opt.chip) ? opt.chip : null;
     var topic = "general", matched = false;
     TOPIC_ORDER.some(function (k) { if (any(TOPIC[k], flat) || any(TOPIC[k], s)) { topic = k; matched = true; return true; } return false; });
@@ -77,12 +107,14 @@
     if (chip) { if (CHIPS[chip].topic !== "general" || !matched) topic = CHIPS[chip].topic; if (CHIPS[chip].month) month = 1; matched = true; }
     var kind = "chart";
     if (any(AIQ, s) || any(AIQ, flat)) kind = "aiq";
-    else if (hit("distress")) kind = "distress";
-    else if (hit("market")) kind = "market";
+    else if (distressHit()) kind = "distress";
+    else if (marketHit()) kind = "market";
     else if (hit("health")) kind = "health"; // "สุขภาพเดือนนี้" (no symptom word) stays a chart question about health
     else if (hit("belief")) kind = "belief";
     else if (hit("knowledge") && !(any(CHART, flat) && /ดวง(?!ดาว|อาทิตย์|จันทร์)|ของฉัน|ของผม|\bmy\b|我的/i.test(s))) kind = "knowledge";
-    return { kind: kind, topic: topic, month: month, charge: kind === "chart", matched: kind === "chart" && matched, chip: chip };
+    var out = { kind: kind, topic: topic, month: month, charge: kind === "chart", matched: kind === "chart" && matched, chip: chip };
+    if (kind === "market" && gamble && !stockish()) out.gamble = true;
+    return out;
   }
 
   var api = { classify: classify, KINDS: ["chart", "knowledge", "belief", "market", "health", "distress", "aiq"], TOPICS: TOPIC_ORDER.concat(["general"]), CHIPS: CHIPS };
