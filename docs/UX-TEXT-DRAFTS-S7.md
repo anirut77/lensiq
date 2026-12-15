@@ -128,10 +128,11 @@ Print and kiosk use the cream icon (`<source media="print">`; kiosk = cream only
    converter.html), FS1 (4:5), EB2 EB3 EB6 (4:3), DY2 DY6 (4:5, side bars cropped by the CTO). `lensiq-ux-art.js` bytes
    change, so MODULES names `lensiq-ux-art.js?v=4` (entry 132-5 / 133 relocks). Owner cap (entry 155): this set <= 800 KB,
    each card <= 175 KB (lock `tests/unit/ux-s34-1215.test.js` S6); `ux-s10g-art-1214` relock3 (G4) and `ux-s10e-deck-1213`
-   relock12 (E6) leave these 11 codes out, same bounds. Not swapped (held in `MANUAL`, or not in images-in): T20 (letterbox:
-   the same file, smeared purple bands top and bottom, 71 flat px at the bottom), DY8 (CTO-cropped, passes by eye, but would
-   take the set to 875 921 B, over the owner's cap: owner decision), T08 TP01 TP10 TP14 TS05 (letterbox, pulled by the owner,
-   regenerating: a later swap), V06 K05 (pass, but no V / K page placement: design round).
+   relock12 (E6) leave these 11 codes out, same bounds. Held in `MANUAL` (ux-s34-1215 relock2): T08 T20 TP01 TP10 TP14 TS05
+   DY8 — regenerated / re-cropped band-free (entry 156; re-measured: flat and edge-smear bands, cards <= 9 px, frames whole),
+   but they need about 1 MB more than the 800 KB cap at normal quality (the 18 together: 1 833 690 B; still ~946 000 B at the
+   lowest quality step), so they wait for the owner's cap decision (a letterbox check rejected the earlier files); V06 K05
+   (pass, but no V / K page placement: design round).
 `--brand` rebuilds `art/brand/` from `brand/` (byte-identical on re-run). Needs Pillow >= 11 with AVIF
 (`python3 -m pip install --user "pillow>=11.3"`). No network.
 
