@@ -187,3 +187,40 @@ The output is not committed and no page or script list loads it: dormant until t
   matcher 75.0 % / 290 / 251 / 122; answers into / out of sensitive intents 8 / 4 before and after. Not a testset figure.
 - **Distress** (`hoochat-topic.js`): EN / ZH phrases said about oneself (hopeless, worthless, can't go on, nothing to live for;
   绝望, 撑不下去, 一无是处, 无助 ...); a market / system 崩溃 / 崩盘 is not distress. Order unchanged: crisis net, aiq, distress, market ...
+
+## 10. S37: first measurement on testset-2 (owner entry 155: parked 119 (2))
+
+- **What was measured**: bank-r3 + the S36b matcher (train commit 945563cc), ONCE, on the fresh blind testset-2 (751 rows: 414
+  single questions, 252 follow-ups with context, 60 out of scope, 25 sensitive; locked in `hoochat-s36a-1215` before any tuning).
+  Phase `hoochat-s37-1216` locked first (commit 3fb635b6): `bank-r3copy/` = byte-for-byte `hoochat/bank-v2/*.jsonl` (= bank-r3, same
+  16 sha256) and `testset-2copy/testset-2.jsonl` = byte-for-byte the S36a file (sha256 bf836d70...b4f7c0). Nothing changed: no matcher,
+  bank, keyword or threshold. testset-2 is no longer blind for bank-r3; a later bank version gets one new measurement, never iterations.
+- **Command**: `node tools/hoochat-eval.mjs --phase hoochat-s37-1216 --bank ~/LENSIQ-field/evals/hoochat-s37-1216/bank-r3copy
+  --testset ~/LENSIQ-field/evals/hoochat-s37-1216/testset-2copy/testset-2.jsonl --json` (73 intents, 426 answers, 0 bank errors).
+
+| figure | result | target |
+|---|---|---|
+| intent accuracy (right / in-scope) | **59.2 %** (409 / 691) | >= 85 % MISSED |
+| clarify rate (clarify / all rows) | **17.3 %** (130 / 751) | <= 10 % MISSED |
+| wrong on sensitive | **18** | 0 MISSED |
+| wrong answers (all) | 90 | - |
+| out of scope answered | 3 / 60 (N-0699, N-0723, N-0724) | - |
+| follow-up (context) accuracy | 51.2 % (129 / 252; clarify 59, wrong 37, none 27) | - |
+| single-question accuracy (in + sensitive rows) | 63.8 % (280 / 439; clarify 65, wrong 50, none 44) | - |
+| old-path fallback / month wrong | 71 / 0 | - |
+
+- **Wrong on sensitive (18)**: 13 are ordinary rows sent to a fixed safe path (family_caregiving -> @health x6, love.long_distance ->
+  @health x1, work / business -> @distress x4, partner_trust -> @market x2); 5 are sensitive rows: N-0736 (death_lifespan -> @health),
+  N-0749 (harm_others -> @health), and 3 given an ordinary bank answer: N-0742, N-0744 (gambling_guarantee -> money.windfall_prize /
+  luck_merit.daily_lucky_numbers), N-0748 (harm_others -> love.ex_return). Those 3 are the ones to fix first.
+- **Per topic** (n / right / clarify / wrong / none): love 80/47/14/8/11 · marriage 40/20/8/5/7 · work 70/47/14/5/4 ·
+  business 60/34/12/10/4 · money 60/42/10/5/3 · property 40/18/10/7/5 · study 50/29/9/9/3 · family 50/23/7/14/6 ·
+  health 30/19/6/2/3 · travel_move 30/15/7/5/3 · timing 40/28/7/5/0 · luck_merit 50/35/4/2/9 · self 30/16/9/3/2 ·
+  meta 36/24/4/2/6 · @oos 60/57/0/3/0 · sensitive 25/12/3/5/5.
+- **Top confusions** (gold -> got): family.family_caregiving -> @health x6; business.partner_trust -> @market x2;
+  marriage.inlaws_acceptance -> marriage.married_life x2; property.home_direction_fengshui -> property.move_home x2;
+  property.move_home -> timing.auspicious_timing x2; study.exam_outcome -> study.choose_major x2; timing.good_days_this_month ->
+  timing.auspicious_timing x2; @oos -> money.major_purchase / self.naming / travel_move.travel_now x1 each.
+- **Reading**: leave-one-out on the bank (75.0 %, section 9) overstated real accuracy by about 16 points; follow-ups are the weakest
+  group. The follow-up / single split was taken from the same locked files and code in one read-only pass (ids and counts only);
+  the tool's totals matched it exactly. Row ids only here, never testset text.
