@@ -22,6 +22,10 @@
 //   S11 face-reading dictionaries (en/zh-kb-face.js, en/zh-fortune-faceread.js) keep main's bytes (e2e reading-hash pins)
 //   S12 Thai sources unchanged (sha256 as on main), each changed page differs from main only in i18n ?v literals; booth notice /
 //      consent entries kept; owner wording kept; no accuracy claim added. S11 and S12 pass on main by design (guards).
+// RE-LOCK relock1 (2026-12-16, slot S38 beta-s38-1216 on main 9ad5d5c3, OWNER-APPROVED entries 158 + 159 + 164 and 132 item 5
+//      ?v / hash relocks): S12 re-pins 10 file(s): pages change only by lensiq-config.js?v=33 and, on the
+//      reading pages, the CSP connect-src origin of the test Worker (entry 164).
+//      Only the pinned sha256 values change. ~/LENSIQ-field/evals/lang-s23c-1214/relock1/
 "use strict";
 const test = require("node:test");
 const assert = require("node:assert/strict");
@@ -170,19 +174,19 @@ test("S12 Thai sources and page text unchanged; owner wording kept; no accuracy 
   for (const [f, h] of Object.entries(SRC)) assert.equal(sha(read(f)), h, f + " as on main 45277179 (Thai source / logic)");
   // the pages: bytes as on main once every ?v literal is set aside (only ?v may move; also keeps S25b lensiq-busy.js ?v=5 apart)
   const PG = {
-    "tarot.html": "99fcc585c990c02b5bccef519bcd5b554be2dd4fb1641f5db27d4880362c83f7",
-    "horoscope.html": "4118a31b50eec26aa3dc24dbcff9db14ab0748377f459c4ba707b1eeb66dff5f",
+    "tarot.html": "ab1353821f90e8259ce87abbe48751b1d851570e1382565904da77b2ef8a76bb",
+    "horoscope.html": "a2ad90da0c26091cef6eeaecffa044277925195c7abdef674a77901c81782872",
     "fortune.html": "a041ee219f3e1430d8c75f1f4e3e2c501f6bd61d0e81fc9e44c5f7f6e9ceea39",
-    "bazi.html": "fbdac020bb36ad37b30a3dc4f737c757dfa29b6d7d83f098560a7c4c37378dcb",
-    "lek7.html": "3a51ce0b03bdfa190ec2dd415464f666fb42fe1a68e804e9931b3ad0004e546c",
-    "lifegraph.html": "a562159b15a763dccfffe79f4a93c6cdd1b0df6c12ed0bd968f07ce4e82e1050",
-    "taksa.html": "191fad754c8cf355e0a3718491f5987bbf16ce7415f2a59b2a1e5bccb1e78ed9",
-    "report.html": "b569c34ddf5479d14e998f5ca2f21137f73462a5a300723de2f57a8ff3425b13",
-    "faceread.html": "4413bc966ac3cfcd390105f21abb41fd6e836b90bab3d2ddc2091d5712720eb1",
+    "bazi.html": "a9ef96e503cd58ade01e206d3e048571300d6bebc898828019c3a10bec99209f",
+    "lek7.html": "fb9b42daeb4fe98725b1b44440ac683bc013cf3f0fd2cee7419e41551821fc1f",
+    "lifegraph.html": "12e599b24834ba97448ec3e6258020749a583bde71ba422de68edfa628466ed4",
+    "taksa.html": "4f0093ebde279e9a831ce32ac4a26cd50bccaa810ad51bd2c99213d1f6b2dfe2",
+    "report.html": "3502599d5224acd26886d7c6e15943fb0f94da34a55525187d51ea908d946b1f",
+    "faceread.html": "44f013c5e3da4279d8ef8299ba78359479c6eef26ebe8df351609742307a54b9",
     "teamface.html": "28391900dcfa9d01c02b67e3ac6d43a0f6f31b08990e9c7940cb89b38a10409b",
     "booth.html": "293105d43e4d5601d7ee6e396121039e0e19b8da5a9f053e2a2b8e49fbe24292",
-    "numbers.html": "87d82bb7c7f2856f416ef0673e831de58d645f184d428e2ed6c7b2c6226adc98",
-    "fengshui.html": "77215bc6ff7dd56e7dbd2416bba875474d32aa649fb8429b3d20dbe289b90610",
+    "numbers.html": "86778e2f57ea765448861b2fc4bb6e65b5c55af11676b74335ef73f8facff336",
+    "fengshui.html": "61a6e1928ae4b642e79b6ee4a908e9cce82c61a4ad4cb420a91e254a9938b8a5",
   };
   for (const [f, h] of Object.entries(PG)) assert.equal(sha(read(f).replace(/\?v=\d+/g, "")), h, f + " differs from main only in ?v literals");
   // booth run-time dictionaries: only the seven S7 lines are added; every existing entry (notice / consent / PDPA lines included) as on main

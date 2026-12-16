@@ -69,6 +69,10 @@
 // RE-LOCK relock18 (2026-12-16, slot S38 beta-s38-1216 on main 9259cdde, OWNER-APPROVED entries 158 + 159 and 132 item 5 ?v / hash
 //      relocks): K9 re-pins tarot.html, lensiq-config.js — pages: lensiq-config.js?v=32 -> 33 only; lensiq-config.js: tester-link block
 //      (CN_WEST off, paid-layer loader, entry 159). Only the pinned sha256 values change. ~/LENSIQ-field/evals/ux-s10c-deck-1213/relock18/
+// RE-LOCK relock19 (2026-12-16, slot S38 beta-s38-1216 on main 9ad5d5c3, OWNER-APPROVED entries 158 + 159 + 164 and 132 item 5
+//      ?v / hash relocks): K9 re-pins 1 file(s): pages change only by lensiq-config.js?v=33 and, on the
+//      reading pages, the CSP connect-src origin of the test Worker (entry 164).
+//      Only the pinned sha256 values change. ~/LENSIQ-field/evals/ux-s10c-deck-1213/relock19/
 "use strict";
 const test = require("node:test");
 const assert = require("node:assert/strict");
@@ -280,7 +284,7 @@ test("K8 inert when off; nothing on the hub without the preview flag", () => {
 test("K9 readings byte-identical: tarot / share / brand / switch files unchanged; TAROT_KB untouched when on", () => {
   const sha = f => crypto.createHash("sha256").update(fs.readFileSync(path.join(ROOT, f))).digest("hex");
   const PIN = {
-    "tarot.html": "77dd7f0f9d42ed98285fa015800c9214ca76ef0b02be450550b298bb5d5ba36c", // relock12 (S23c: ?v of zh-fortune-tarot.js / zh-kb-siamsee.js only)
+    "tarot.html": "7524d3b6212e798746219d936ff79181670914c9a1b0b9cc742c7a72422bbf9b", // relock12 (S23c: ?v of zh-fortune-tarot.js / zh-kb-siamsee.js only)
     "tarot.js": "d1f0cbb6185cc98c5b4a840142c929b09247163e223733716acce4b4cc90bb4c",
     "tarot-kb.js": "2925fc289569f90a2673bc57c606ddbbee58bba890b610fd3832bab121a3d308",
     "tarot.css": "2a0a30f59a41f53f38adfcd6c3cf18cc9d6f504b4bae50fb4422291b654dcf20",
