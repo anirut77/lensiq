@@ -53,6 +53,10 @@
 // lensiq-ux-art.js bytes change again (WIRED / DECK blocks: image set 5 swapped in), so its one MODULES entry is
 // "lensiq-ux-art.js?v=4" (was ?v=3). F6's digest is re-taken with exactly one changed file, lensiq-ux.js (that ?v only).
 // Only the ?v literal and the one digest in F6 changed; nothing else. Numbered past repo and field.
+// RE-LOCK relock15 (2026-12-16, slot S34c ux-s34c-1216 on main 9259cdde, owner entry 157 (parked 124 APPROVED) image set 5 under 132-5 / 133 'relock the ?v pins of lensiq-ux-art.js'):
+// lensiq-ux-art.js bytes change again (WIRED / DECK blocks: the other 7 set-5 codes swapped in), so its one MODULES entry is
+// "lensiq-ux-art.js?v=5" (was ?v=4). F6's digest is re-taken with exactly one changed file, lensiq-ux.js (that ?v only).
+// Only the ?v literal and the one digest in F6 changed; nothing else. Numbered past repo and field.
 "use strict";
 const test = require("node:test");
 const assert = require("node:assert/strict");
@@ -238,13 +242,13 @@ test("F6 switch OFF: zero byte change; inert when off on a system page", () => {
     "cat-health.html", "cat-hr.html", "cat-marketing.html", "cat-security.html", "cat-studio.html"].concat(PAGES.map(p => p + ".html"));
   const d = crypto.createHash("sha256");
   for (const f of FILES) d.update(f + "\0" + sha(f) + "\n");
-  assert.equal(d.digest("hex"), "0fed8000a0644e7acc75a8c3c4f3827ffcf6931e4c17fc77d7ed444139b737aa", "pages + scripts as on main " +
-    "(S34 relock14: lensiq-ux.js art ?v=4 only; S23c relock11: i18n ?v on tarot / horoscope / booth .html; S15 relock2: build-site, " +
+  assert.equal(d.digest("hex"), "002517c8217ea0d1aba5cbad52e5cd3d72cb749d090ba18206fc2714dd5f62db", "pages + scripts as on main " +
+    "(S34c relock15: lensiq-ux.js art ?v=5 only; S34 relock14: lensiq-ux.js art ?v=4 only; S23c relock11: i18n ?v on tarot / horoscope / booth .html; S15 relock2: build-site, " +
     "lensiq-ux.js; S21 relock3: booth / faceread / teamface .html, owner entry 140; S20 relock5: lensiq-facevault.js ?v=2 on " +
     "attendance / booth / customers / exam / exam-hall / exam-lab)");
   const mods = /var MODULES = \[([^\]]*)\]/.exec(read("lensiq-ux.js"));
   assert.deepEqual([...mods[1].matchAll(/"([^"]+)"/g)].map(x => x[1]), ["lensiq-ux-brand.js?v=1", "lensiq-ux-result.js?v=1",
-    "lensiq-ux-ritual.js?v=1", "lensiq-ux-today.js?v=1", "lensiq-ux-biz.js?v=1", "lensiq-ux-art.js?v=4", "lensiq-ux-deck.js?v=1"]);
+    "lensiq-ux-ritual.js?v=1", "lensiq-ux-today.js?v=1", "lensiq-ux-biz.js?v=1", "lensiq-ux-art.js?v=5", "lensiq-ux-deck.js?v=1"]);
   for (const f of fs.readdirSync(ROOT).filter(n => /\.html$/.test(n))) assert.doesNotMatch(read(f), /art\/ux\/|lensiq-ux-art/, f);
   for (const on of [false, undefined]) {
     const rec = { make: 0, add: 0, listen: 0, cls: 0 };

@@ -13,6 +13,10 @@
 // lensiq-ux-art.js bytes change again (WIRED / DECK blocks: image set 5 swapped in), so its one MODULES entry is
 // "lensiq-ux-art.js?v=4" (was ?v=3). A8 re-pins the lensiq-ux.js hash (its only change is that ?v).
 // Only the ?v literal and the lensiq-ux.js hash in A8 changed; nothing else. Numbered past repo and field.
+// RE-LOCK relock14 (2026-12-16, slot S34c ux-s34c-1216 on main 9259cdde, owner entry 157 (parked 124 APPROVED) image set 5 under 132-5 / 133 'relock the ?v pins of lensiq-ux-art.js'):
+// lensiq-ux-art.js bytes change again (WIRED / DECK blocks: the other 7 set-5 codes swapped in), so its one MODULES entry is
+// "lensiq-ux-art.js?v=5" (was ?v=4). A8 re-pins the lensiq-ux.js hash (its only change is that ?v).
+// Only the ?v literal and the lensiq-ux.js hash in A8 changed; nothing else. Numbered past repo and field.
 "use strict";
 // tests/unit/ux-s13-say-1214.test.js — UX slot S13 (owner inbox entry 131, phase 1): "ฟังหมอฮู้อ่าน", read the fortune result
 // aloud with the browser's own speech (window.speechSynthesis), inside S3's result frame (lensiq-ux-result.js), behind the ONE
@@ -470,7 +474,7 @@ test("A8 switch OFF: zero bytes, zero requests; speech never touched", () => {
     "dream.html": "656a6c5a2f3e0d635eb8838163df310f617802a6007f190f8530fed700ca9fbf",
     "luckycolor.html": "2ac129d36f72661cf43386fa3bb4f5bd05f636bd0ac7d77e9dbd3ed22fd4885a",
     "fortune.html": "f41f10704959ea1ce2bf6e5bbb478601a4b9454e88be06cdf46ae90245e9d8ef",
-    "lensiq-ux.js": "2d9942e4381579381d635bbec0fa5f4ad0a0ecad01c45fd9a4a84beeeb07eced", // relock12 (?v=4 only)
+    "lensiq-ux.js": "2fbf9039838292d19a40ea743e2e2ba347289742dad283864b027b379881a324", // relock12 (?v=4 only), relock14 (?v=5 only)
     "lensiq-config.js": "c81d8b570eae828ca331e4e6b450da6da4602ec092b63cbb897e5f9cd0b91d5d",
     "nav.js": "a845a62e0b65b9957e5bdcfba15b8303a39072ab9e372c1dc0254c347e6fd3f0",
     "tools/build-site.mjs": "60e7dd7ef74075b0c0e53c73aad7c92eedebabbd234951226a81e5f30b23b644",
@@ -480,7 +484,7 @@ test("A8 switch OFF: zero bytes, zero requests; speech never touched", () => {
   const mods = /var MODULES = \[([^\]]*)\]/.exec(read("lensiq-ux.js"));
   assert.ok(mods, "MODULES list");
   assert.deepEqual([...mods[1].matchAll(/"([^"]+)"/g)].map(x => x[1]), ["lensiq-ux-brand.js?v=1", "lensiq-ux-result.js?v=1",
-    "lensiq-ux-ritual.js?v=1", "lensiq-ux-today.js?v=1", "lensiq-ux-biz.js?v=1", "lensiq-ux-art.js?v=4", "lensiq-ux-deck.js?v=1"], "no new module");
+    "lensiq-ux-ritual.js?v=1", "lensiq-ux-today.js?v=1", "lensiq-ux-biz.js?v=1", "lensiq-ux-art.js?v=5", "lensiq-ux-deck.js?v=1"], "no new module");
   const rootFiles = fs.readdirSync(ROOT);
   for (const f of rootFiles.filter(n => /\.html$/.test(n))) {
     const h = read(f);

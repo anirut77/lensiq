@@ -37,6 +37,9 @@
 // RE-LOCK relock10 (2026-12-15, slot S34 ux-s34-1215 on main 37feeb2a, owner entries 151-152 image set 5 under 132-5 / 133 'relock the ?v pins of lensiq-ux-art.js'):
 // lensiq-ux-art.js bytes change again (WIRED / DECK blocks: image set 5 swapped in), so its one MODULES entry is
 // "lensiq-ux-art.js?v=4" (was ?v=3). Only the ?v literal in D4 changed; nothing else. Numbered past repo and field.
+// RE-LOCK relock11 (2026-12-16, slot S34c ux-s34c-1216 on main 9259cdde, owner entry 157 (parked 124 APPROVED) image set 5 under 132-5 / 133 'relock the ?v pins of lensiq-ux-art.js'):
+// lensiq-ux-art.js bytes change again (WIRED / DECK blocks: the other 7 set-5 codes swapped in), so its one MODULES entry is
+// "lensiq-ux-art.js?v=5" (was ?v=4). Only the ?v literal in D4 changed; nothing else. Numbered past repo and field.
 "use strict";
 const test = require("node:test");
 const assert = require("node:assert/strict");
@@ -142,7 +145,7 @@ test("D4 switch OFF: budget pages and cat-* pages keep their bytes; MODULES as o
   const mods = /var MODULES = \[([^\]]*)\]/.exec(read("lensiq-ux.js"));
   assert.ok(mods, "MODULES list");
   assert.deepEqual([...mods[1].matchAll(/"([^"]+)"/g)].map(x => x[1]), ["lensiq-ux-brand.js?v=1", "lensiq-ux-result.js?v=1",
-    "lensiq-ux-ritual.js?v=1", "lensiq-ux-today.js?v=1", "lensiq-ux-biz.js?v=1", "lensiq-ux-art.js?v=4", "lensiq-ux-deck.js?v=1"]); // relock1, relock2 (?v=3), relock10 (?v=4)
+    "lensiq-ux-ritual.js?v=1", "lensiq-ux-today.js?v=1", "lensiq-ux-biz.js?v=1", "lensiq-ux-art.js?v=5", "lensiq-ux-deck.js?v=1"]); // relock1, relock2 (?v=3), relock10 (?v=4), relock11 (?v=5)
   for (const f of fs.readdirSync(ROOT).filter(n => /\.html$/.test(n))) {
     const t = read(f);
     assert.doesNotMatch(t, /art\/ux\//, f + " names art/ux/");

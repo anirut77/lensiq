@@ -37,6 +37,16 @@
 // the status tool would wire them on its next run; with DY8 they need ~1 MB more than the cap (owner decision). S4 therefore wants
 // the hold list (MANUAL) to name exactly these 7 (reason: the 800 KB cap) plus V06 / K05 (reason: no page placement), instead of
 // T20 / DY8 only. Stricter, not looser: the swapped 11, every pin and every cap are unchanged.
+// RE-LOCK relock3 (2026-12-16, branch ux-s34c-1216 on main 9259cdde; OWNER-APPROVED 2026-12-16, owner inbox entry 157 (parked 124
+// APPROVED): swap in the 7 remaining set-5 codes T08 T20 TP01 TP10 TP14 TS05 DY8 behind the OFF switch at normal quality under a
+// SECOND size cap of about 1.04 MB for these 7; V06 and K05 stay held; ~/LENSIQ-field/evals/ux-s34-1215/relock3/): the owner-approved
+// re-scope of the relock2 hold list. The 7 are no longer held: their own lock ux-s34c-1216 pins their originals (the relock1 shas,
+// re-measured band-free) and carries the second cap (C6: <= 1 025 000 together, each card <= 175 000). Changes: S4 wants the hold list
+// (MANUAL) to be exactly V06 / K05 (reason: no page placement; the 800 KB reason lines are gone with the codes), and DY8 (OUT, the
+// same original) to be that pinned file, wired, instead of absent; S2 counts the own deck
+// 72 + 6 = 78 (T08 T20 TP01 TP10 TP14 TS05); S5 names lensiq-ux-art.js?v=5 (entry 132-5 / 133 ?v relock: the art module bytes change
+// again). Unchanged: the 11 S34 codes, their pins, S6 (<= 800 000 for the 11, each card <= 175 000), S4's OUT rule (a later original
+// passes in its own swap) and S7.
 "use strict";
 const test = require("node:test");
 const assert = require("node:assert/strict");
@@ -119,10 +129,10 @@ test("S1 the 11 swapped codes: pinned new originals, ratio rule, files of the ri
   }
 });
 
-test("S2 wiring: deck 72 / 78; the set-4 slots and the ritual background", () => {
+test("S2 wiring: deck 72 / 78 (relock3: 78 / 78); the set-4 slots and the ritual background", () => {
   const a = art(), m = MAN();
   for (const c of CARDS) assert.ok(has(a.DECK, c), c + " in the deck");
-  assert.equal(Object.keys(a.DECK).length, 72, "own deck 69 + 3");
+  assert.equal(Object.keys(a.DECK).length, 78, "own deck 69 + 3 + 6 (relock3: the 6 cards of ux-s34c-1216)");
   for (const c of ["B01", "AP06", "FS1", "EB2", "EB3", "EB6", "DY2", "DY6"]) {
     assert.ok(a.has(c), c + " wired");
     assert.equal(a.WIRED[c][0], SWAP[c][4], c + " WIRED name");
@@ -172,6 +182,9 @@ test("S4 V06 / K05 not encoded; the pinned originals that are out stay out; hold
     assert.equal(a.has(c), false, c + " not wired");
   }
   for (const [c, sha] of Object.entries(OUT)) {
+    // relock3 (owner entry 157): DY8 is the SAME original, swapped in by ux-s34c-1216 under the owner's second cap: it must be
+    // that pinned file, wired; every other OUT code keeps the rule below
+    if (c === "DY8") { assert.equal(m.codes[c].src.sha256, sha, "DY8 = the pinned original (ux-s34c-1216)"); assert.ok(a.has(c), "DY8 wired"); continue; }
     if (m.codes[c] && m.codes[c].src.sha256 !== sha) continue; // a later original may pass (its own swap)
     assert.equal(has(m.codes, c), false, c + " (out of this swap) not in the manifest");
     assert.equal(a.has(c), false, c + " not wired");
@@ -181,17 +194,16 @@ test("S4 V06 / K05 not encoded; the pinned originals that are out stay out; hold
   const man = /\nMANUAL = \{([\s\S]*?)\n\}/.exec(py);
   assert.ok(man, "MANUAL table");
   const keys = [...man[1].matchAll(/^\s*"([A-Z]+\d+)":/gm)].map(x => x[1]).sort();
-  // relock2: the 7 set-5 codes not in this swap are held (owner cap decision pending), plus V06 / K05 (no placement)
-  const HELD = ["DY8", "K05", "T08", "T20", "TP01", "TP10", "TP14", "TS05", "V06"];
-  assert.deepEqual(keys, HELD, "held: the 7 set-5 codes outside the 800 KB swap + V06 / K05");
-  for (const c of ["T08", "T20", "TP01", "TP10", "TP14", "TS05", "DY8"]) assert.match(man[1], new RegExp('"' + c + '":[^\\n]*800'), c + " reason names the 800 KB cap");
+  // relock3 (owner entry 157): the 7 set-5 codes outside the 800 KB swap are swapped in by ux-s34c-1216; only V06 / K05 stay held
+  const HELD = ["K05", "V06"];
+  assert.deepEqual(keys, HELD, "held: V06 / K05 only (no page placement)");
   for (const c of ["V06", "K05"]) assert.match(man[1], new RegExp('"' + c + '":[^\\n]*จุดวาง'), c + " reason names the missing placement");
 });
 
-test("S5 ?v of lensiq-ux-art.js bumped to 4; switch OFF still names nothing", () => {
+test("S5 ?v of lensiq-ux-art.js bumped to 4 (relock3: 5); switch OFF still names nothing", () => {
   const mods = /var MODULES = \[([^\]]*)\]/.exec(read("lensiq-ux.js"));
   assert.deepEqual([...mods[1].matchAll(/"([^"]+)"/g)].map(x => x[1]), ["lensiq-ux-brand.js?v=1", "lensiq-ux-result.js?v=1",
-    "lensiq-ux-ritual.js?v=1", "lensiq-ux-today.js?v=1", "lensiq-ux-biz.js?v=1", "lensiq-ux-art.js?v=4", "lensiq-ux-deck.js?v=1"]);
+    "lensiq-ux-ritual.js?v=1", "lensiq-ux-today.js?v=1", "lensiq-ux-biz.js?v=1", "lensiq-ux-art.js?v=5", "lensiq-ux-deck.js?v=1"]); // relock3: ?v=5 (S34c)
   for (const f of fs.readdirSync(ROOT).filter(n => /\.html$/.test(n))) assert.doesNotMatch(read(f), /art\/ux\/|lensiq-ux-art/, f);
 });
 

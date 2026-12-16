@@ -30,6 +30,13 @@
 // every code EXCEPT the AN codes and these 11, with the SAME MAIN_BYTES and the SAME +60 000; the 11 carry the owner's cap in
 // their own lock (ux-s34-1215 S6: <= 800 000 together, each card <= 175 000). G3 already let a new original pass; its deck count
 // 69 + changed = 72 holds. No other assertion changed.
+// RE-LOCK relock5 (2026-12-16, slot S34c ux-s34c-1216 on main 9259cdde; OWNER-APPROVED 2026-12-16, owner inbox entry 157 (parked
+// 124 APPROVED): swap in the 7 remaining set-5 codes T08 T20 TP01 TP10 TP14 TS05 DY8 behind the OFF switch at normal quality under a
+// SECOND size cap of about 1.04 MB for these 7, by the same procedure as entry 155 / relock3; ~/LENSIQ-field/evals/ux-s10g-art-1214/
+// relock5/; relock4 is the unshipped 18-code scope of branch ux-s34-1215): a re-scope of G4 like relock3. The 7 (1 023 811 bytes)
+// cannot fit G4's +60 000; G4 now sums every code EXCEPT the AN codes, the S34 11 and these 7, with the SAME MAIN_BYTES and the SAME
+// +60 000; the 7 carry the owner's second cap in their own lock (ux-s34c-1216 C6: <= 1 025 000 together, each card <= 175 000).
+// No other assertion changed.
 "use strict";
 const test = require("node:test");
 const assert = require("node:assert/strict");
@@ -86,6 +93,8 @@ const CARDS_FAILING = {
 const MAIN_BYTES = 18562400; // art/ux/manifest.json total on origin/main f1a6ebfa (218 codes)
 // relock 3 (slot S34, owner entry 155): image set 5 codes swapped in; capped by ux-s34-1215 S6 (<= 800 000 together)
 const S34 = ["T03", "T09", "T21", "B01", "AP06", "FS1", "EB2", "EB3", "EB6", "DY2", "DY6"];
+// relock 5 (slot S34c, owner entry 157): the other 7 of image set 5; capped by ux-s34c-1216 C6 (<= 1 025 000 together)
+const S34C = ["T08", "T20", "TP01", "TP10", "TP14", "TS05", "DY8"];
 const NO_PLACE = ["R01", "R02", "R03", "R04", "R05", "R06", "R07", "R08", "R09", "R10", "R11", "R12", "P13", "P14", "S01"];
 
 test("G1 AP19 (neuro) encoded from the landed original and wired", () => {
@@ -133,7 +142,8 @@ test("G4 modest growth", () => {
   const m = MAN();
   // relock 2: the animations (class AN) are capped by ux-s17-anim-1214 A2; every other code keeps this cap
   // relock 3 (owner entry 155): the 11 codes slot S34 swapped in are capped by their own lock ux-s34-1215 S6; every other code keeps this
-  const total = Object.entries(m.codes).filter(([c]) => !/^AN\d\d$/.test(c) && !S34.includes(c)).reduce((s, [, e]) => s + e.bytes, 0);
+  // relock 5 (owner entry 157): the 7 codes slot S34c swapped in are capped by their own lock ux-s34c-1216 C6
+  const total = Object.entries(m.codes).filter(([c]) => !/^AN\d\d$/.test(c) && !S34.includes(c) && !S34C.includes(c)).reduce((s, [, e]) => s + e.bytes, 0);
   assert.ok(total <= MAIN_BYTES + 60000, "manifest bytes without the animations " + total);
   const CAP = { AP: 8000, BD: 40000 };
   for (const c of ["AP19", "AP31", "BD8"]) for (const f of m.codes[c].files) assert.ok(f.bytes <= CAP[c.slice(0, 2)], f.path + " " + f.bytes);

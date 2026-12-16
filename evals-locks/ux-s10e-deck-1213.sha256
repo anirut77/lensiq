@@ -47,3 +47,13 @@ b0d6f746c031b8ada1532a93e271271adbbd80c07e35b0075cfaa1741b28bae7  relock11/REASO
 9fe63e5e810d05d1a49a3b20c9f3ab46122b3c81ba67b0658385ed8e8e77a064  relock12/REASON.txt
 44af598e9f30d2a5f67da8f9c2ddf2a0529ed462bd79b43ea87b01cc9b5fb3bc  tests/unit/ux-s10e-deck-1213.test.js  # repo file (same commit as lock 2026-12-15T14:35:44Z; field: ~/LENSIQ-field/evals/ux-s10e-deck-1213/relock12/ux-s10e-deck-1213.test.js)
 # field only relock12/REASON.txt (lock 2026-12-15T14:35:44Z: no repo file uses it)
+# locked 2026-12-16T01:08:43Z (tools/eval-guard.mjs lock, 2 files)
+d6b59a1955909ffcb10c65fd70c0e55ec849cc47537eed42a61278a4f8a268f6  relock15/ux-s10e-deck-1213.test.js
+e898efc9920658ec948c0f1f96a65f3d28bcf25c49598d40cd6b49e452475ca4  relock15/REASON.txt
+d6b59a1955909ffcb10c65fd70c0e55ec849cc47537eed42a61278a4f8a268f6  tests/unit/ux-s10e-deck-1213.test.js  # repo file (same commit as lock 2026-12-16T01:08:43Z; field: ~/LENSIQ-field/evals/ux-s10e-deck-1213/relock15/ux-s10e-deck-1213.test.js)
+# field only relock15/REASON.txt (lock 2026-12-16T01:08:43Z: no repo file uses it)
+# locked 2026-12-16T01:08:43Z (tools/eval-guard.mjs lock, 2 files)
+4f962b3d84871bae33aef78b07523955888c189e324283d580d5f9aae942bbdd  relock16/ux-s10e-deck-1213.test.js
+b4a1758658a93eebcd94410aa270168ed0bcaa99683fff6d20e46df9cc35809d  relock16/REASON.txt
+4f962b3d84871bae33aef78b07523955888c189e324283d580d5f9aae942bbdd  tests/unit/ux-s10e-deck-1213.test.js  # repo file (same commit as lock 2026-12-16T01:08:43Z; field: ~/LENSIQ-field/evals/ux-s10e-deck-1213/relock16/ux-s10e-deck-1213.test.js)
+# field only relock16/REASON.txt (lock 2026-12-16T01:08:43Z: no repo file uses it)
