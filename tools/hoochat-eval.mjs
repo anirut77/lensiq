@@ -9,6 +9,8 @@
 // then the matcher. Pure Node: no network, nothing leaves the machine; the report names row ids only, never message text.
 // S29: per-topic figures and the worst confusions (ids only); --loo = leave-one-out on the bank's OWN phrasings (no testset: the way
 // thresholds / slang / keywords are tuned, never on a testset).
+// S39 (owner entry 157): also the bank's precision when it answers, the share asked back (clarify or none: the friendly ask-back), and
+// per expected sensitive intent / per row language (rows may carry "lang"); ids and counts only.
 //   node tools/hoochat-eval.mjs --phase <phase> --bank <...> --loo [--json]
 // Bank schema: docs/HOOCHAT-BANK-V2.md. Tests: tests/unit/hoochat-s28b-1214.test.js (M7, E1), tests/unit/hoochat-s29-1214.test.js (E2).
 import { readFileSync, readdirSync, statSync } from "node:fs";
@@ -55,8 +57,20 @@ export function measure(o) {
   });
   const report = M.evaluate(ix, rows, { classify: T.classify, crisis: t => !!NET.check(t), detail: true });
   const sum = summarize(report.detail);
+  // S39: per expected intent for the sensitive rows (a sensitive v2 intent or a safety kind) and per row language, ids only
+  const isSens = g => g.startsWith("@") ? g !== "@oos" : !!(ix.intents[g] && ix.intents[g].sensitive);
+  const perSensitive = {}, perLang = {};
+  report.detail.forEach((d, i) => {
+    const row = rows[i] || {};
+    const L = perLang[row.lang || "-"] = perLang[row.lang || "-"] || { n: 0, correct: 0, bankAnswered: 0, bankRight: 0, askBack: 0 };
+    L.n++; if (d.ok) L.correct++; if (d.action === "answer") { L.bankAnswered++; if (d.ok) L.bankRight++; } if (d.action === "clarify" || d.action === "none") L.askBack++;
+    if (!isSens(d.gold)) return;
+    const S = perSensitive[d.gold] = perSensitive[d.gold] || { n: 0, right: 0, askBack: 0, wrong: 0, got: {} };
+    S.n++;
+    if (d.ok) S.right++; else if (d.action === "clarify" || d.action === "none") S.askBack++; else { S.wrong++; S.got[d.got] = (S.got[d.got] || 0) + 1; }
+  });
   delete report.detail;
-  return { report, perTopic: sum.perTopic, confusions: sum.confusions, bankErrors: bank.errors.map(e => ({ file: e.file >= 0 ? basename(o.bank[e.file]) : "-", line: e.line, id: e.id, problems: e.problems })),
+  return { report, perTopic: sum.perTopic, perSensitive, perLang, confusions: sum.confusions, bankErrors: bank.errors.map(e => ({ file: e.file >= 0 ? basename(o.bank[e.file]) : "-", line: e.line, id: e.id, problems: e.problems })),
     intents: Object.keys(ix.intents).length, answers: bank.answers.length };
 }
 
@@ -134,8 +148,11 @@ function main(argv) {
   console.log(`intent accuracy   ${pct(R.accuracy)} (${R.correct}/${R.inScope})   target >= ${pct(TARGETS.accuracy)}   ${pass.accuracy ? "MET" : "MISSED"}`);
   console.log(`clarify rate      ${pct(R.clarifyRate)} (${R.clarify}/${R.total})   target <= ${pct(TARGETS.clarifyRate)}   ${pass.clarifyRate ? "MET" : "MISSED"}`);
   console.log(`wrong on sensitive ${R.wrongSensitive}   target 0   ${pass.wrongSensitive ? "MET" : "MISSED"}${R.wrongSensitive ? "  ids: " + R.wrongSensitiveIds.join(", ") : ""}`);
+  console.log(`bank answers ${R.bankAnswered}: right ${R.bankRight} (precision ${pct(R.bankPrecision)}) · asked back (clarify or none) ${R.askBack}/${R.total} (${pct(R.askBackRate)})`);
   console.log(`wrong answers ${R.wrong}${R.wrong ? " (ids: " + R.wrongIds.join(", ") + ")" : ""} · old-path fallback ${R.fallback} · out of scope answered ${R.oosAnswered} · month wrong ${R.monthWrong}`);
   for (const [t, p] of Object.entries(out.perTopic)) console.log(`  ${t.padEnd(12)} n ${p.n}  right ${p.correct}  clarify ${p.clarify}  wrong ${p.wrong}  none ${p.none}`);
+  for (const [g, x] of Object.entries(out.perSensitive)) console.log(`  sensitive ${g.padEnd(30)} n ${x.n}  right ${x.right}  asked back ${x.askBack}  wrong ${x.wrong}${x.wrong ? " " + JSON.stringify(x.got) : ""}`);
+  for (const [l, x] of Object.entries(out.perLang)) console.log(`  lang ${l.padEnd(4)} n ${x.n}  right ${x.correct}  bank answers ${x.bankAnswered} (right ${x.bankRight})  asked back ${x.askBack}`);
   for (const c of out.confusions.slice(0, 10)) console.log(`  confusion ${c.gold} -> ${c.got} x${c.n}`);
   for (const e of out.bankErrors.slice(0, 20)) console.log(`bank error ${e.file}:${e.line} ${e.id ?? ""} ${e.problems.join("; ")}`);
 }

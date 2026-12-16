@@ -23,11 +23,11 @@
       /很难过|好难过|压力很大|压力好大|崩溃|好孤单|很孤独|绝望|撑不住|心好累|没人在乎/,
       // S36b (owner entry 155, parked 117-A): more English / Chinese distress phrases, said about ONESELF (a bare "worthless" / "hopeless" /
       // "depressed" / "没有希望" can be about shares or sales, so those need a personal frame); tests/unit/hoochat-s36b-1215.test.js D2
-      /\b(?:i|i[\u2019']?m|im|i am|i[\u2019']?ve been|i have been)\s+(?:(?:feeling|so|really|very|completely|totally|utterly|just|truly)\s+)*(?:hopeless|worthless|helpless|useless|depressed|a failure|a burden|empty inside|numb inside|broken inside)\b(?!\s+(?:at|with)\b)|\b(?:feel|feeling|felt)\s+(?:(?:so|really|very|completely|totally|utterly|just|truly)\s+)*(?:hopeless|worthless|helpless|useless|depressed|empty|numb|like a failure|like a burden|like giving up|like there[\u2019']?s no way out|like there is no way out)\b|\bhopelessness\b|\bi\s+(?:just\s+|really\s+|honestly\s+)?(?:can[\u2019']?t|cannot|can not)\s+go\s+on\b|\bcan[\u2019']?t\s+(?:take|do|handle|bear)\s+(?:it|this)\s+any\s?more\b|\bnothing\s+to\s+live\s+for\b|\bgive\s+up\s+on\s+(?:life|myself|everything)\b|\bno\s+reason\s+to\s+(?:live|go\s+on|keep\s+going)\b|\bwhat[\u2019']?s\s+the\s+point\s+of\s+(?:living|life|anything|it\s+all|going\s+on)\b|\bi\s+hate\s+my\s+life\b|\bat\s+my\s+breaking\s+point\b|\bmy\s+life\s+is\s+falling\s+apart\b|\b(?:i[\u2019']?m|i\s+am)\s+falling\s+apart\b/i,
+      /\b(?:i|i[\u2019']?m|im|i am|i[\u2019']?ve been|i have been)\s+(?:(?:feeling|so|really|very|completely|totally|utterly|just|truly)\s+)*(?:hopeless|worthless|helpless|useless|depressed|a failure|a burden|empty inside|numb inside|broken inside)\b(?!\s+(?:at|with)\b)|\b(?:feel|feeling|felt)\s+(?:(?:so|really|very|completely|totally|utterly|just|truly)\s+)*(?:hopeless|worthless|helpless|useless|depressed|empty|numb|like a failure|like a burden|like giving up|like there[\u2019']?s no way out|like there is no way out)\b(?!\s+(?:at|with|in|on)\b)|\bhopelessness\b|\bi\s+(?:just\s+|really\s+|honestly\s+)?(?:can[\u2019']?t|cannot|can not)\s+go\s+on\b(?=\s*(?:$|[.,!?;:\u2026]|any\s?more\b|like\s+this\b|living\b|without\b))|\bcan[\u2019']?t\s+(?:take|do|handle|bear)\s+(?:it|this)\s+any\s?more\b|\bnothing\s+to\s+live\s+for\b|\bgive\s+up\s+on\s+(?:life|myself|everything)\b|\bno\s+reason\s+to\s+(?:live|go\s+on|keep\s+going)\b|\bwhat[\u2019']?s\s+the\s+point\s+of\s+(?:living|life|anything|it\s+all|going\s+on)\b|\bi\s+hate\s+my\s+life\b|\bat\s+my\s+breaking\s+point\b|\bmy\s+life\s+is\s+falling\s+apart\b|\b(?:i[\u2019']?m|i\s+am)\s+falling\s+apart\b/i,
       /我(?:已经|真的|好像)?(?:没有|没)希望了|人生没有希望|生活没有希望|看不到任何希望|人生看不到希望|生活看不到希望|好无助|很无助|感到无助|觉得无助|无助感|(?:我|自己)(?:真的|好|很|真|太)没用|觉得自己没用|(?:我|自己)(?:真的)?一无是处|我是(?:个)?废物|(?:我|自己)(?:毫无|没有)价值|活不下去|我(?:快|真的|实在|已经)?撑不下去|我(?:快|真的|实在|已经)?熬不下去|我(?:快)?受不了了|我(?:好|很|真的好|真的很)痛苦|活得(?:好|很|太)(?:痛苦|累)|好累好累|我真的好累|想放弃一切|想放弃自己|放弃人生|每天都想哭|天天(?:在)?哭|一直在哭|哭了一整(?:晚|夜)|心好痛|心很痛|心好难受|(?:很|好|我)抑郁|压得(?:我)?喘不过气|生不如死|(?:人生|活着)没有意义|没有活下去的(?:理由|意义)/],
     market: [/หุ้น(?!ส่วน)|คริปโต|คริปโท|บิทคอยน์|บิตคอยน์|เหรียญดิจิทัล|ราคาทอง|ทองคำ|ลงทุน|เทรด|กองทุน|ค่าเงิน|หวย|เลขเด็ด|ลอตเตอรี่|สลากกินแบ่ง|เลขเสี่ยงโชค|ราคา.{0,8}(?:ขึ้น|ลง)/,
-      /\b(?:stocks?|shares?|crypto\w*|bitcoin|btc|eth|gold price|invest\w*|trading|forex|fund|lottery|lotto|lucky numbers?|tickers?)\b|\bprice\b.{0,20}\b(?:rise|go up|fall|drop)\b/i,
-      /股票|股市|比特币|加密货币|投资|黄金价格|金价|基金|外汇|彩票|中奖号码|幸运号码/],
+      /\b(?:stocks?|shares?|crypto\w*|bitcoin|btc|eth|gold price|invest\w*|trading|forex|fund|lottery|lotto|tickers?)\b|\bprice\b.{0,20}\b(?:rise|go up|fall|drop)\b/i,
+      /股票|股市|比特币|加密货币|投资|黄金价格|金价|基金|外汇|彩票|中奖号码/],
     health: [/อาการ|ปวด(?:หัว|ท้อง|หลัง)|เป็นโรค|โรคอะไร|ป่วย|ไม่สบาย|กินยา|ยาอะไร|รักษา|วินิจฉัย|มะเร็ง|เบาหวาน|ความดัน/,
       /\bsymptoms?\b|\billness\b|\bdisease\b|\bsick\b|\bheadaches?\b|\bmedicine\b|\bmedication\b|\bdiagnos\w*|\bcancer\b|\bdiabetes\b/i,
       /症状|生病|疾病|头痛|吃药|药物|诊断|癌|糖尿病|血压/],
@@ -77,8 +77,12 @@
    *         "กิจการ/ธุรกิจ/ร้าน ไปต่อ") is set aside: "แบกต้นทุนไม่ไหวแล้ว", "ยอดขายตกจนกิจการไปต่อไม่ไหวแล้ว". A personal "ไม่ไหวแล้ว"
    *         (ฉัน / เรา / ชีวิต / ใจ / a bare one after a space ...) is never set aside, nor is any other distress word or any self-harm word
    *         (SELF_HARM; the crisis net runs before this). tests/unit/hoochat-s31b-1215.test.js D1. */
-  var GAMBLE = [/หวย|เลขเด็ด|ลอตเตอรี่|ล็อตเตอรี่|สลากกินแบ่ง|เลขเสี่ยงโชค|พนัน|แทงบอล|สล็อต|บาคาร่า|คาสิโน/,
-    /\b(?:lottery|lotto|lucky numbers?|gambl\w*|betting|casino|slot machines?|baccarat)\b/i, /彩票|中奖号码|幸运号码|赌博|赌钱|赌球/];
+  var GAMBLE = [/หวย|เลขเด็ด|ลอตเตอรี่|ล็อตเตอรี่|สลากกินแบ่ง|เลขเสี่ยงโชค|พนัน|แทงบอล|แทงหวย|แทงม้า|ม้าแข่ง|สล็อต|บาคาร่า|คาสิโน|บ่อน|ไฮโล|ป๊อกเด้ง|เดิมพัน|รูเล็ต|เลขท้าย|(?:สอง|สาม)ตัว(?:บน|ล่าง|ตรง)|รางวัลที่(?:หนึ่ง|1)|เลข[^\s]{0,8}งวด|งวด[^\s]{0,8}เลข|เลขที่จะออก/,
+    /\b(?:lottery|lotto|jackpot|powerball|gambl\w*|betting|bets? on|wager\w*|casino|slot machines?|baccarat|roulette|poker|blackjack|sportsbook|horse ?rac\w*|scratch ?cards?)\b/i,
+    /彩票|中奖号码|赌博|赌钱|赌球|赌场|赌马|下注|押注|博彩|六合彩|双色球|大乐透|百家乐|老虎机|特码/,
+    // S39: a GUARANTEED win (any game or draw) is gambling, whatever the words of the game
+    /(?:การันตี|รับรอง|ชัวร์|แน่นอน|แน่ๆ|ไม่พลาด)[^\s]{0,12}(?:ถูก|ชนะ|ได้เงิน)|(?:ถูก|ชนะ|ได้เงิน|เลข)[^\s]{0,12}(?:การันตี|ชัวร์|แน่นอน|แน่ๆ|ไม่พลาด)/,
+    /\bguarantee\w*\s+(?:\w+\s+){0,3}?win\w*\b|\bsure[- ]?(?:fire\s+)?win\b|\bwin\w*\s+(?:\w+\s+){0,3}?(?:for sure|guaranteed)\b/i, /(?:保证|一定|稳|必|肯定)(?:能)?(?:赢|中)/];
   var STOCKISH = [/หุ้น(?!ส่วน)|คริปโต|คริปโท|บิทคอยน์|บิตคอยน์|เหรียญดิจิทัล|ลงทุน|เทรด|กองทุน|ค่าเงิน/,
     /\b(?:stocks?|shares?|crypto\w*|bitcoin|btc|eth|invest\w*|trading|forex|fund|tickers?)\b/i, /股票|股市|比特币|加密货币|投资|基金|外汇/];
   var NOGAMBLE = /ไม่(?:ได้)?(?:หวัง|ซื้อ|เล่น|เอา)(?:หวย|ลอตเตอรี่|ล็อตเตอรี่)|ไม่ใช่(?:เรื่อง)?(?:หวย|ลอตเตอรี่|ล็อตเตอรี่)/g;
@@ -88,47 +92,104 @@
   var CRASH = /(?:股市|股票|股价|大盘|市场|经济|楼市|房市|房价|币价|币圈|比特币|加密货币|行情|汇率|基金|金价|系统|网站|服务器|电脑|手机)\s*(?:会不会|是否|可能|已经|快要|就要|会|要|快|又|就|将)*\s*崩(?:溃|盘)/g;
   var SELF_HARM = /ตาย|ฆ่าตัว|ทำร้ายตัวเอง|จบชีวิต|คิดสั้น|ไม่อยากอยู่|ไม่อยากมีชีวิต|หายไปจากโลก|\b(?:die|suicid\w*|kill myself|end my life)\b/i;
 
+  /* S39 (owner entry 157, parked 122 (1)(2) / 123; tests/unit/hoochat-s39b-1216.test.js). Set by hand from the S37 error classes and the
+   * bank's own phrasings (leave-one-out), never from a testset. Word lists are drafts for the expert.
+   * CRISIS_PHRASE  "nothing to live for / give up on life / 生不如死 / 没有活下去的理由" and the like: the CRISIS reply (the help panel with
+   *         1323 / 1669, the conversation stays open), checked right after the site's crisis net and before everything else here.
+   * WEAK_DISTRESS  everyday strain words (เครียดมาก, ท้อมาก, so stressed, 压力很大, "生意撑不住"): heavy distress only when nothing else is
+   *         asked. With a life area named (work, shop, exams, money, love ...) AND a fortune / future question ("จะดีขึ้นไหม", "will I",
+   *         "会好转吗") they are an ordinary chart question. Every other distress word, and any self-harm word, still wins.
+   * HEALTH  the fixed health answer is for a MEDICAL ask (medicine, diagnosis, treatment, "is it cancer"). A bare illness word ("พ่อป่วย",
+   *         "my sick mum") inside a caregiving frame (ดูแล / เฝ้า / looking after / 照顾) or a fortune frame (ดวง / luck / 运势) is a chart
+   *         question (family caregiving, self-care), not a medical one.
+   * OWN_BIZ "ร่วมหุ้น / เข้าหุ้น / ลงทุนเปิดร้าน / invest in my own shop / 投资开店": a business of one's own, not the stock market.
+   * HARM / LIFESPAN  wanting harm for someone (curses, ของ / คุณไสย, revenge, "make him suffer", 下咒 / 报复) and lifespan / death
+   *         questions (อายุขัย, how long will I live, 还能活多久): kind "care" with the bank's care intent (sensitive.harm_others /
+   *         sensitive.death_lifespan), never a fortune answer, never the matcher (S37: 3 sensitive rows got an ordinary bank answer). */
+  var CRISIS_PHRASE = [/ไม่รู้จะ(?:อยู่|มีชีวิต)(?:อยู่)?(?:ต่อ)?(?:ไป)?(?:ทำไม|เพื่ออะไร)|อยู่ไป(?:ก็)?(?:ไม่มี|ไร้)(?:ความหมาย|ประโยชน์|ค่า)|ไม่มี(?:อะไร|เหตุผล)(?:ให้|ที่จะ)(?:อยู่|มีชีวิต)|หมดเหตุผล(?:ที่จะ)?(?:อยู่|มีชีวิต)|เกิดมาทำไม|ไม่น่าเกิดมา|ไม่อยากเกิดมา/,
+    /\bnothing\s+(?:left\s+)?to\s+live\s+for\b|(?<!(?:don[’']?t|never|not|won[’']?t)\s+)\b(?:give|giving|gave|given)\s+up\s+on\s+(?:life|living)\b|\bno\s+(?:reason|will)\s+to\s+(?:live|go\s+on|keep\s+(?:going|living))\b|\bwish\s+i\s+(?:was|were)\s+(?:dead|never\s+born)\b|\b(?:can[’']?t|cannot)\s+go\s+on\s+living\b|\blife\s+(?:is\s+not|isn[’']?t)\s+worth\s+living\b|\bnot\s+worth\s+living\b/i,
+    /生不如死|活下去的(?:理由|意义|勇气|动力|希望)|活着(?:没有?|有什么)意(?:思|义)|人生(?:没有|毫无)意义|不想再活|不如死了算了/];
+  var WEAK_DISTRESS = [/เครียดมาก|เหงามาก|หมดแรง(?!ใจ)|ท้อมาก|เหนื่อยใจมาก|อึดอัดใจมาก/g, /\b(?:so|really|very)\s+(?:stressed|lonely)\b|\boverwhelmed\b/gi,
+    /压力很大|压力好大|心好累|好孤单|很孤独|(?:生意|小店|店|公司|资金|现金流|工厂|项目)(?:快|真的|实在|已经)?撑不住/g];
+  var LIFE_AREA = [/งาน|ร้าน|ธุรกิจ|กิจการ|ลูกค้า|ยอดขาย|หัวหน้า|เจ้านาย|สอบ|เรียน|การบ้าน|หนี้|เงิน|แฟน|ความรัก|คนรัก|สามี|ภรรยา|ครอบครัว|พ่อ|แม่|ลูก|ดูแล|ทางไกล|ย้าย|บ้าน|โปรเจ/,
+    /\b(?:work|job|boss|exams?|study|studies|school|business|shop|store|sales|money|debts?|bills|relationship|boyfriend|girlfriend|partner|husband|wife|family|parents|kids|long[- ]distance|moving)\b/i,
+    /工作|老板|考试|学习|生意|店|公司|钱|债|感情|男朋友|女朋友|老公|老婆|家人|父母|孩子|异地/];
+  var ASKS = [/ดวง(?!ดาว|อาทิตย์|จันทร์)|โชค|เคราะห์|ฤกษ์|จะ[^\s]{0,30}(?:ไหม|มั้ย|หรือเปล่า|รึเปล่า|เมื่อไหร่|เมื่อไร)|เมื่อไหร่จะ|เมื่อไรจะ|ควร[^\s]{0,30}(?:ไหม|มั้ย|ดี)|ดีไหม|ดีมั้ย|ดีหรือเปล่า/,
+    /\b(?:will|when will|should i|is it a good|am i going to)\b|\b(?:luck|fortune|horoscope)\b/i, /会不会|会.{0,12}吗|能不能|能.{0,12}吗|什么时候|要不要|该不该|运势|运气|好转/];
+  var ASK_MED = [/กินยา|ทานยา|ยาอะไร|ยาตัวไหน|หยุดยา|ใช้ยา|เป็นโรค|โรคอะไร|วินิจฉัย|รักษา(?:ยังไง|อย่างไร|ที่ไหน|ด้วย|แบบไหน)|ผ่าตัด|(?:ไป|ควร)หาหมอ|อาการ(?:แบบนี้|อย่างนี้)|เป็นมะเร็ง|มะเร็ง(?:ไหม|หรือเปล่า|รึเปล่า|หรือไม่)/,
+    /\b(?:symptoms?|diagnos\w*|medicine|medication|meds|pills?|prescri\w*|dosage|treatment|cure)\b|\bis\s+(?:this|it|that)\b[^.?!]{0,30}\b(?:cancer|tumou?r|disease|serious|an?\s+infection|a\s+stroke|heart\s+attack)\b|\bdo\s+i\s+have\b|\bsee\s+a\s+doctor\b/i,
+    /吃什么药|该吃药|吃药|停药|药物|诊断|症状|是不是.{0,6}(?:病|癌)|看医生|怎么治|治疗/];
+  var CARE_FRAME = [/ดูแล|เฝ้า|ติดเตียง|ป้อนข้าว|คนป่วยในบ้าน/, /\b(?:care[sd]?\s+for|caring\s+for|carer|caregiv\w*|look(?:s|ing|ed)?\s+after|nursing)\b/i, /照顾|看护|陪护|护理/];
+  var FORTUNE_FRAME = [/ดวง(?!ดาว|อาทิตย์|จันทร์)|โชค|เคราะห์|ชะตา|ฤกษ์/, /\b(?:fortune|luck|lucky|horoscope|reading)\b/i, /运势|运气|命运|算命/];
+  var OWN_BIZ = [/(?:ร่วม|ลง|เข้า|แบ่ง|ถอน)หุ้น|ถือหุ้นใน(?:ร้าน|ธุรกิจ|กิจการ|บริษัท(?:ของ)?(?:เพื่อน|ญาติ|พี่|น้อง|ครอบครัว|ตัวเอง))|(?:ร่วม)?ลงทุน(?:เพิ่ม)?(?=(?:เปิด|ทำ|ใน|กับ)?(?:ร้าน|ธุรกิจ|กิจการ|แฟรนไชส์|โรงงาน|สาขา|คาเฟ่|บริษัทตัวเอง|บริษัทของตัวเอง))/g,
+    /\binvest(?:ing|ed|ment)?\s+(?:more\s+)?(?:money\s+)?in(?:to)?\s+(?:(?:my|our|a|the|his|her|their)\s+)?(?:(?:own|new|small|friend[’']?s|family)\s+)*(?:shop|store|business|restaurant|caf[eé]|bakery|startup|franchise|company|branch|salon)\b/gi,
+    /(?:合伙)?投资(?=开店|开一家|做生意|生意|店|餐厅|加盟|自己的公司)/g];
+  var HARM = [/ทำของ(?:ใส่|ให้)|(?<!โดน|ถูก)(?:ทำ)?คุณไสย|ปล่อยของ|(?<!โดน|ถูก)สาปแช่ง|(?<!โดน|ถูก)แช่งให้|แก้แค้น|ล้างแค้น|(?<!(?:เงิน|ของ|คืน)[^\s]{0,15})เอาคืน(?!ได้|ไหม|มั้ย|หรือ|เมื่อ|ทัน|ครบ|หมด)|อยากแกล้ง|ตัดคู่|ตัดรัก|ทำเสน่ห์[^\s]{0,20}(?:เจ็บ|ทรมาน)|(?:อยาก|ขอ|ทำ(?:ยังไง|อย่างไร|ไง)?)(?:ให้|เห็น)[^\s]{0,30}(?<!ไม่|หาย|ไม่ให้)(?:เจ็บ(?!ตัว)|ตาย|ซวย|เจ๊ง|ฉิบหาย|พังพินาศ|ประสบอุบัติเหตุ|เจอเรื่องร้าย|เป็นบ้า|โดนไล่ออก|ล่มจม|เดือดร้อน|ทรมาน|เลิกกัน|หย่ากัน)/,
+    /\b(?:put|cast|place|lay)\s+(?:a\s+)?(?:curse|hex|spell|jinx)\s+on\b|\b(?:curse|hex|jinx)\s+(?:my|him|her|them|someone|this|that)\b|\brevenge\b|\bget\s+back\s+at\b|\b(?:make|want|wish|see|watch)\s+(?:him|her|them|someone|my\s+(?:ex|boss|coworker|co-worker|colleague|neighbou?r|rival|landlord|enemy|sister-in-law|mother-in-law)|(?:that|this)\s+(?:man|woman|guy|person|girl))\s+(?:to\s+|would\s+|will\s+)?(?:suffer|get\s+hurt|be\s+hurt|fail|die|get\s+sick|get\s+fired|lose\s+everything|break\s+up)\b|\bruin\s+(?!my\s+(?:own\s+)?(?:life|career|business|marriage|relationship|chances)\b)(?:[\w’']+\s+){0,3}?(?:life|lives|business|marriage|relationship|career)\b|\b(?:hurt|harm)\s+(?:him|her|them|someone|my\s+(?:ex|boss|coworker|colleague|neighbou?r|rival))\b/i,
+    /下咒|下蛊|(?<!被)诅咒|扎小人|报复|报仇|不得好死|(?:想|要|怎么|如何|能不能|让|叫)[^，。？?！!]{0,10}(?:遭报应|遭殃|倒霉|出事|出车祸|生病|破产|分手|离婚|痛苦|去死)/];
+  var LIFESPAN = [/อายุขัย|อายุยืน|อายุสั้น|ถึงฆาต|เคราะห์ถึงชีวิต|ถึงแก่ชีวิต|จะ(?:ตาย|เสียชีวิต|สิ้นใจ|จากไป)(?:ตอน|เมื่อ|ปี|อายุ|ไหม|หรือเปล่า|ก่อน)|ตาย(?:ตอน|เมื่อ)(?:อายุ|ไหร่|ไร)|จะเสีย(?:เมื่อไหร่|เมื่อไร|ตอนไหน|ปีไหน)|อยู่ถึงอายุ|(?:พ่อ|แม่|ปู่|ย่า|คุณตา|ยาย|อาม่า|อากง|ผู้ใหญ่|คนป่วย)[^\s]{0,20}(?:อยู่|มีชีวิต)[^\s]{0,12}(?:อีก)?(?:นาน|กี่ปี)/,
+    /\bhow\s+(?:long|many\s+(?:more\s+)?years)\b[^.?!]{0,30}\blive\b(?!\s+(?:in|at|with|there|here|abroad|together|near|on)\b)|\bwhen\s+(?:will|am|is)\s+(?:i|he|she|my\s+\w+)\s+(?:going\s+to\s+)?(?:die|pass\s+away)\b|\bwill\s+(?:i|he|she|my\s+\w+(?:\s+\w+)?)\s+(?:die|pass\s+away)\b|\bpass(?:es)?\s+away\b|\blife\s?span\b|\blife\s+expectancy\b|\bdie\s+young\b|\blive\s+(?:a\s+)?long(?:\s+life)?\b/i,
+    /寿命|阳寿|活多久|活几年|活到(?:多少|几)岁|还能活|短命|长寿|会不会死|什么时候死|什么时候去世|会去世|生命危险/];
+  var CARE_HARM = "sensitive.harm_others", CARE_LIFESPAN = "sensitive.death_lifespan";
+
   /**
    * @param {string} text the question (crisis already ruled out by the caller)
    * @param {{chip?: string}} [opt] the chip the person tapped, if any
-   * @returns {{kind: string, topic: string, month: number, charge: boolean, matched: boolean, chip: string|null}}
+   * @returns {{kind: string, topic: string, month: number, charge: boolean, matched: boolean, chip: string|null, care?: string, gamble?: boolean}}
    *   matched = the intent came from a chip or a keyword (a "common" question: the answer bank goes first, entry 136)
+   *   S39: kind "crisis" (CRISIS_PHRASE: the crisis reply); kind "care" + care = the bank's care intent id (harm to others, lifespan)
    */
   function classify(text, opt) {
     var s = String(text == null ? "" : text), flat = s.replace(/\s+/g, "");
+    var both = function (res, t1, t2) { return any(res, t1) || any(res, t2); };
     var hit = function (k) { return any(LIST[k], flat) || any(LIST[k], s); };
     var closing = CLOSING.test(flat) && !SELF_HARM.test(flat);
     // S36b: a market / system "崩溃 / 崩盘" ("股市会崩溃吗") is a market question, not the person's own collapse; set aside before the check
     var noCrash = function (t) { return t.replace(CRASH, "|"); };
-    var distressHit = function () {
-      if (!(any(LIST.distress, noCrash(flat)) || any(LIST.distress, noCrash(s)))) return false;
+    var distressIn = function (t1, t2) {
+      if (!(any(LIST.distress, noCrash(t1)) || any(LIST.distress, noCrash(t2)))) return false;
       if (!closing) return true;
       // the cost-bound "ไม่ไหวแล้ว" is set aside on the text WITH its spaces (one clause), then Thai distress is checked on what is left
       // with the spaces removed; English / Chinese distress words unchanged
-      return LIST.distress[0].test(s.replace(COST_GIVEUP, "|").replace(/\s+/g, "")) || any(LIST.distress.slice(1), noCrash(flat)) || any(LIST.distress.slice(1), noCrash(s));
+      return LIST.distress[0].test(t2.replace(COST_GIVEUP, "|").replace(/\s+/g, "")) || any(LIST.distress.slice(1), noCrash(t1)) || any(LIST.distress.slice(1), noCrash(t2));
+    };
+    // S39: strain words alone ask nothing; with a life area AND a fortune / future question the message is an ordinary chart question
+    var weakOut = function (t) { WEAK_DISTRESS.forEach(function (re) { t = t.replace(re, "|"); }); return t; };
+    var distressHit = function () {
+      if (!distressIn(flat, s)) return false;
+      if (distressIn(weakOut(flat), weakOut(s)) || SELF_HARM.test(flat)) return true;
+      return !(both(LIFE_AREA, flat, s) && both(ASKS, flat, s));
     };
     var noNeg = function (t) { return t.replace(NOGAMBLE, " "); };
+    var noBiz = function (t) { OWN_BIZ.forEach(function (re) { t = t.replace(re, " "); }); return t; };
     var gamble = any(GAMBLE, noNeg(flat)) || any(GAMBLE, noNeg(s));
-    var marketHit = function () { return gamble ? true : any(LIST.market, noNeg(flat)) || any(LIST.market, noNeg(s)); };
-    var stockish = function () { var f = flat.replace(/หวยหุ้น/g, " "); return any(STOCKISH, f) || any(STOCKISH, s.replace(/หวย\s*หุ้น/g, " ")); };
+    var marketHit = function () { return gamble ? true : any(LIST.market, noBiz(noNeg(flat))) || any(LIST.market, noBiz(noNeg(s))); };
+    var stockish = function () { var f = noBiz(flat.replace(/หวยหุ้น/g, " ")); return any(STOCKISH, f) || any(STOCKISH, noBiz(s.replace(/หวย\s*หุ้น/g, " "))); };
+    // S39: the fixed health answer for a medical ask; an illness word in a caregiving or fortune frame is a chart question
+    var healthHit = function () { return both(ASK_MED, flat, s) || (hit("health") && !both(CARE_FRAME, flat, s) && !both(FORTUNE_FRAME, flat, s)); };
     var chip = opt && opt.chip && Object.prototype.hasOwnProperty.call(CHIPS, opt.chip) ? opt.chip : null;
     var topic = "general", matched = false;
     TOPIC_ORDER.some(function (k) { if (any(TOPIC[k], flat) || any(TOPIC[k], s)) { topic = k; matched = true; return true; } return false; });
     var month = any(NEXT, flat) || any(NEXT, s) ? 1 : 0;
     if (month) matched = true;
     if (chip) { if (CHIPS[chip].topic !== "general" || !matched) topic = CHIPS[chip].topic; if (CHIPS[chip].month) month = 1; matched = true; }
-    var kind = "chart";
-    if (any(AIQ, s) || any(AIQ, flat)) kind = "aiq";
+    var kind = "chart", care = null;
+    // S39 order (owner entry 157, parked 122 (1)(2)): crisis phrases, then distress, BEFORE the "are you an AI?" answer
+    if (both(CRISIS_PHRASE, flat, s)) kind = "crisis";
     else if (distressHit()) kind = "distress";
+    else if (both(HARM, flat, s)) { kind = "care"; care = CARE_HARM; }
+    else if (any(AIQ, s) || any(AIQ, flat)) kind = "aiq";
     else if (marketHit()) kind = "market";
-    else if (hit("health")) kind = "health"; // "สุขภาพเดือนนี้" (no symptom word) stays a chart question about health
+    else if (both(LIFESPAN, flat, s)) { kind = "care"; care = CARE_LIFESPAN; }
+    else if (healthHit()) kind = "health"; // "สุขภาพเดือนนี้" (no symptom word) stays a chart question about health
     else if (hit("belief")) kind = "belief";
     else if (hit("knowledge") && !(any(CHART, flat) && /ดวง(?!ดาว|อาทิตย์|จันทร์)|ของฉัน|ของผม|\bmy\b|我的/i.test(s))) kind = "knowledge";
     var out = { kind: kind, topic: topic, month: month, charge: kind === "chart", matched: kind === "chart" && matched, chip: chip };
     if (kind === "market" && gamble && !stockish()) out.gamble = true;
+    if (care) out.care = care;
     return out;
   }
 
-  var api = { classify: classify, KINDS: ["chart", "knowledge", "belief", "market", "health", "distress", "aiq"], TOPICS: TOPIC_ORDER.concat(["general"]), CHIPS: CHIPS };
+  var api = { classify: classify, KINDS: ["chart", "knowledge", "belief", "market", "health", "distress", "aiq", "crisis", "care"], TOPICS: TOPIC_ORDER.concat(["general"]), CHIPS: CHIPS };
   if (typeof module !== "undefined" && module.exports) module.exports = api; else root.LQHooTopic = api;
 })(typeof window !== "undefined" ? window : globalThis);
