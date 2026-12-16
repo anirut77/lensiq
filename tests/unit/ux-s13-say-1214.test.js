@@ -17,6 +17,10 @@
 // lensiq-ux-art.js bytes change again (WIRED / DECK blocks: the other 7 set-5 codes swapped in), so its one MODULES entry is
 // "lensiq-ux-art.js?v=5" (was ?v=4). A8 re-pins the lensiq-ux.js hash (its only change is that ?v).
 // Only the ?v literal and the lensiq-ux.js hash in A8 changed; nothing else. Numbered past repo and field.
+// RE-LOCK relock13 (2026-12-16, slot S38 beta-s38-1216 on main 37feeb2a, OWNER-APPROVED: owner inbox entry 158 (tester link ?beta=1, approved in
+//      chat 2026-12-16) and entry 132 item 5 ?v / hash relocks): A8 re-pins lensiq-config.js, whose one change is the tester-link block
+//      (?beta=1 / ?beta=0, off by default; every default line unchanged). Only this sha256 value changed; every other pin, page list and
+//      assertion unchanged. Numbered past repo and field.
 "use strict";
 // tests/unit/ux-s13-say-1214.test.js — UX slot S13 (owner inbox entry 131, phase 1): "ฟังหมอฮู้อ่าน", read the fortune result
 // aloud with the browser's own speech (window.speechSynthesis), inside S3's result frame (lensiq-ux-result.js), behind the ONE
@@ -475,7 +479,7 @@ test("A8 switch OFF: zero bytes, zero requests; speech never touched", () => {
     "luckycolor.html": "2ac129d36f72661cf43386fa3bb4f5bd05f636bd0ac7d77e9dbd3ed22fd4885a",
     "fortune.html": "f41f10704959ea1ce2bf6e5bbb478601a4b9454e88be06cdf46ae90245e9d8ef",
     "lensiq-ux.js": "2fbf9039838292d19a40ea743e2e2ba347289742dad283864b027b379881a324", // relock12 (?v=4 only), relock14 (?v=5 only)
-    "lensiq-config.js": "c81d8b570eae828ca331e4e6b450da6da4602ec092b63cbb897e5f9cd0b91d5d",
+    "lensiq-config.js": "cd9c660c07f97b1d3a49dc884325a284d6ab1521f6db9d50a53d4008e8453145",
     "nav.js": "a845a62e0b65b9957e5bdcfba15b8303a39072ab9e372c1dc0254c347e6fd3f0",
     "tools/build-site.mjs": "60e7dd7ef74075b0c0e53c73aad7c92eedebabbd234951226a81e5f30b23b644",
   };

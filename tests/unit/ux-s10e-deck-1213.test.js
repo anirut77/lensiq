@@ -61,6 +61,10 @@
 // Both E6 sums now leave out the 11 codes S34 swapped in, with the SAME bounds; the 11 carry the owner's cap in their own lock
 // (ux-s34-1215 S6: <= 800 000 together, each card <= 175 000). E3's per-file caps and worst draw still cover every card, the new
 // ones included. No other assertion changed.
+// RE-LOCK relock14 (2026-12-16, slot S38 beta-s38-1216 on main 37feeb2a, OWNER-APPROVED: owner inbox entry 158 (tester link ?beta=1, approved in
+//      chat 2026-12-16) and entry 132 item 5 ?v / hash relocks): E5 re-pins lensiq-config.js, whose one change is the tester-link block
+//      (?beta=1 / ?beta=0, off by default; every default line unchanged). Only this sha256 value changed; every other pin, page list and
+//      assertion unchanged. Numbered past repo and field.
 "use strict";
 const test = require("node:test");
 const assert = require("node:assert/strict");
@@ -176,7 +180,7 @@ test("E5 switch OFF: zero new requests and zero byte change on the pages; readin
     "nav.js": "a845a62e0b65b9957e5bdcfba15b8303a39072ab9e372c1dc0254c347e6fd3f0",
     "tools/build-site.mjs": "60e7dd7ef74075b0c0e53c73aad7c92eedebabbd234951226a81e5f30b23b644", // relock2 (owner inbox 132.4)
     "lensiq-ux.js": "2fbf9039838292d19a40ea743e2e2ba347289742dad283864b027b379881a324", // relock2 (132.5: art ?v=2 only), relock11 (?v=4 only), relock15 (?v=5 only)
-    "lensiq-config.js": "c81d8b570eae828ca331e4e6b450da6da4602ec092b63cbb897e5f9cd0b91d5d",
+    "lensiq-config.js": "cd9c660c07f97b1d3a49dc884325a284d6ab1521f6db9d50a53d4008e8453145",
     "tarot-kb.js": "2925fc289569f90a2673bc57c606ddbbee58bba890b610fd3832bab121a3d308",
     "tarot.js": "d1f0cbb6185cc98c5b4a840142c929b09247163e223733716acce4b4cc90bb4c",
     "vendor/tarot/CREDITS.txt": "bd29004c1689ba6a0ae03babacd5271f76fbafd5aa2c3aac4c6dabb632fd1b24"

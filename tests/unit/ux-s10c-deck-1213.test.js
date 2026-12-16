@@ -62,6 +62,10 @@
 // RE-LOCK relock17 (2026-12-16, slot S34c ux-s34c-1216 on main 9259cdde, owner entry 157 (parked 124 APPROVED) image set 5 under 132-5 / 133 'relock the ?v pins of lensiq-ux-art.js'):
 // lensiq-ux-art.js bytes change again (WIRED / DECK blocks: the other 7 set-5 codes swapped in), so its one MODULES entry is
 // "lensiq-ux-art.js?v=5" (was ?v=4). Only the ?v literal in K7 (same order rule) changed; nothing else. Numbered past repo and field.
+// RE-LOCK relock16 (2026-12-16, slot S38 beta-s38-1216 on main 37feeb2a, OWNER-APPROVED: owner inbox entry 158 (tester link ?beta=1, approved in
+//      chat 2026-12-16) and entry 132 item 5 ?v / hash relocks): K9 re-pins lensiq-config.js, whose one change is the tester-link block
+//      (?beta=1 / ?beta=0, off by default; every default line unchanged). Only this sha256 value changed; every other pin, page list and
+//      assertion unchanged. Numbered past repo and field.
 "use strict";
 const test = require("node:test");
 const assert = require("node:assert/strict");
@@ -287,7 +291,7 @@ test("K9 readings byte-identical: tarot / share / brand / switch files unchanged
     // (P'Hoo / 胡哥, "วันควรระวัง", "Coming soon" / "即将推出"); every other pin unchanged
     "lensiq-ux-brand.js": "a76248ec565c797f5e4f3eb706abc28303666d583185656fb7da077bc8d45827",
     "lensiq-ux-today.js": "a317e3b747d9f5877d4811db2de464b90e2fcd29d411b9c5b3d420de4e4a03eb",
-    "lensiq-config.js": "c81d8b570eae828ca331e4e6b450da6da4602ec092b63cbb897e5f9cd0b91d5d",
+    "lensiq-config.js": "cd9c660c07f97b1d3a49dc884325a284d6ab1521f6db9d50a53d4008e8453145",
     "nav.js": "a845a62e0b65b9957e5bdcfba15b8303a39072ab9e372c1dc0254c347e6fd3f0",
     // RE-LOCK 5: build-site.mjs re-pinned to its owner-approved bytes (inbox 132 item 4: fakjai/ + art/ on the test site only)
     "tools/build-site.mjs": "60e7dd7ef74075b0c0e53c73aad7c92eedebabbd234951226a81e5f30b23b644"
