@@ -49,6 +49,9 @@
 //       (deploy/public-site.json apiBase, lensiq-api-test); every other page keeps today's policy; tools/csp-meta.mjs writes it
 //   C12 lensiq-beta.js (loaded only with the flag) sends to LENSIQ_API_BASE when set, else to that test origin; endpoint() as C7;
 //       lensiq-config.js names no API origin and LENSIQ_API_BASE stays "" (an allowance sends nothing by itself)
+// RE-LOCK relock4 (2026-12-16, slot S38, same decision, entry 164; ~/LENSIQ-field/evals/beta-s38-1216/relock4/): test fault in
+//   relock3's C11 found on the first run against the code: its token split kept the ";" on "blob:;", so the last connect-src token
+//   differed only by punctuation. Tokens now split on whitespace and ";". The exact-string check after it is unchanged.
 const test = require("node:test");
 const assert = require("node:assert/strict");
 const fs = require("node:fs");
@@ -543,7 +546,7 @@ test("C11 reading pages: connect-src gains only the test Worker origin; every ot
   assert.deepEqual([...C.BETA_PAGES].sort(), READING_PAGES.map(p => p + ".html").sort(), "exactly the pages where lensiq-beta.js loads");
   const cfg = read("lensiq-config.js");
   const base = C.normalizePolicy(C.configuredPolicy(cfg)), beta = C.normalizePolicy(C.configuredPolicy(cfg, [TEST_ORIGIN]));
-  const tokens = s => s.split(/\s+/);
+  const tokens = s => s.split(/[\s;]+/);
   const added = tokens(beta).filter(t => !tokens(base).includes(t));
   assert.deepEqual(added, [TEST_ORIGIN], "one origin added, nothing else");
   assert.equal(beta.replace(" " + TEST_ORIGIN, ""), base, "only inside connect-src");
