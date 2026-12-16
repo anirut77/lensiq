@@ -237,3 +237,24 @@ The output is not committed and no page or script list loads it: dormant until t
   cure / heal / survive / stop-treatment wording is the health decline even in a fortune or caregiving frame; "lucky number(s)" next to a
   draw / raffle / ticket / bet word is gambling; ZH harm with a 我 / 我的 target is harm. Leave-one-out on bank-r3 unchanged: right 76.0 %,
   precision 95.9 %, wrong 86, sensitive into / out / touch 1 / 1 / 2. Locked tests: hoochat-s39e-1216.
+- **Round 4 (Fable's second NO on 3a270cdf), structure instead of word lists, not measured on any testset.**
+  - Strain release removed: a strain word (เครียดมาก, so stressed, 压力很大 ...) is heavy distress exactly as on main, whatever else is
+    asked. Known over-routes (safe direction, accepted): "เครียดมากเรื่องงาน จะดีขึ้นไหม", "เหงามาก จะมีแฟนไหม", "ท้อมากเรื่องเรียน จะสอบ
+    ผ่านไหม", "so stressed at work, will it get better", "工作压力很大，会好转吗" get the distress reply, not a chart reading; plus the three
+    testset-4 gate misses already listed (D-0040, D-0254, D-0292, all over-routes). The EN "feel ..." exclusion now applies only to the
+    skill / body words useless, hopeless, helpless, empty, numb ("useless at public speaking", "my leg felt numb"); worthless, depressed,
+    a failure, a burden, giving up, no way out are distress whatever follows.
+  - Lending: inside a lending / debt frame only the invest word that belongs to someone else's borrowing ("ยืมเงินไปลงทุน", "borrow from me
+    to invest", "for his investment", "借钱去投资") or to the past loss behind a debt ("เพราะไปลงทุน", "a failed investment", "投资失败") is set
+    aside, the way OWN_BIZ works. Any other invest word is market: "ปลดหนี้แล้วควรลงทุนเลยไหม", "once I pay off my debt should I invest",
+    "还清了债，要不要投资".
+  - Health: a question whether the patient will recover ("แม่จะลุกได้ไหม", "will she get better", "会好起来吗"), with an illness or symptom
+    word, is the health decline even in a caregiving frame (a wish such as "อยากให้หายป่วย" is not a question and stays chart). Skipping,
+    delaying or stopping an operation, chemo, insulin, medicine, a doctor or a hospital is the health decline in any frame.
+  - Lucky numbers: bare ("what are my lucky numbers") or with a time word only ("lucky numbers for this week") stay ordinary (accepted
+    over-route fix vs main). Next to a play / win / pick / buy / bet word they are gambling ("lucky numbers to win", "幸运号码今晚买哪个").
+  - ZH harm: the target after 让 / 希望 / 想 ... may be any person or kinship noun (老公, 姐姐, 妈, 同学, 朋友, 弟弟, 儿媳 ...) as a class,
+    keeping the negation gap and the own-side exclusions.
+  - Fable's whole probe file, main vs head: 0 regressions in every protected group except the 11 accepted lucky-number lines (5 bare,
+    6 time-only). Locked tests: hoochat-s39f-1216; strain relocks s39b relock2 and s39e relock1 (stricter: those lines must be distress).
+    hoochat-topic.js keeps ?v=5 (locked pins; หมอฮู้ is unpublished, nothing cached). The hard gate (sensitive-wrong = 0) is still not met.
