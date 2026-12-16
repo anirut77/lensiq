@@ -15,6 +15,12 @@
 //   E6 the payload: rating 👎 + a comment -> exactly ONE POST to <API>/v1/beta/feedback whose JSON has exactly page, section,
 //      rating, text, lang, version, ts with the expected values; the nicknames and birth years typed in the form are not in it;
 //      rating 👍 without a comment -> text ""; nothing is sent before the person presses send
+// RE-LOCK relock1 (2026-12-16, slot S38, OWNER-APPROVED: owner inbox entry 159 of 2026-12-16 08:35, item 127 E1;
+//   ~/LENSIQ-field/evals/beta-s38-1216/relock1/): the price scan read the whole page, and the Chinese page header "公元2026年"
+//   (the common-era year, outside any reading) matched the 元 pattern on a normal visitor's zodiac page. The scan now reads the
+//   reading result area (#cpResult / #zdResult) plus the beta box, where an offer or price would be drawn; the pattern is
+//   unchanged. E5 keeps waiting for window.LQPaid and requiring fortune-paid.js (127 E5: the product is fixed instead).
+//   Nothing else changed.
 import { assert } from "./cdp.mjs";
 
 const S = JSON.stringify;
@@ -56,7 +62,7 @@ const readZodiac = `(async () => { document.querySelector('input[name="zdAnimal"
 const waitWidget = `(async () => { for (let k = 0; k < 80 && !document.querySelector(".lq-beta"); k++) await new Promise(r => setTimeout(r, 100)); return !!document.querySelector(".lq-beta"); })()`;
 const requested = f => `performance.getEntriesByType("resource").some(e => e.name.includes(${S(f)})) || [...document.scripts].some(s => (s.src || "").includes(${S(f)}))`;
 const STATE = rootSel => `(() => { const vis = e => !!e && e.getClientRects().length > 0, root = document.querySelector(${S(rootSel)}) || document.body;
-  const w = document.querySelector(".lq-beta"), txt = document.body.innerText;
+  const w = document.querySelector(".lq-beta"), txt = root.innerText + " " + (w && !root.contains(w) ? w.innerText : "");
   const after = w ? [...root.querySelectorAll(${S(READING)})].filter(e => w.compareDocumentPosition(e) & Node.DOCUMENT_POSITION_FOLLOWING && !w.contains(e)).length : -1;
   const ta = w && w.querySelector("textarea");
   return { beta: window.LENSIQ_BETA === true, stored: (() => { try { return localStorage.getItem("lq-beta"); } catch (e) { return "blocked"; } })(),
@@ -88,7 +94,7 @@ export default async function ({ base, launch, check }) {
           await go(page, base, lang, "zodiac.html", "");
           assert(await page.evaluate(readZodiac), lang + ": zodiac reading shown");
           await sleep(800);
-          const z = await page.evaluate(STATE("body"));
+          const z = await page.evaluate(STATE("#zdResult"));
           if (z.beta || z.stored !== null || z.widgets || z.badge || z.offers || z.price || z.betaJs || z.paidJs) bad.push(`[${lang} zodiac] ${S(z)}`);
         } finally { await page.close(); }
       }
@@ -157,7 +163,7 @@ export default async function ({ base, launch, check }) {
           await page.waitFor("!!window.LQPaid", 10000);
           assert(await page.evaluate(readZodiac), lang + ": zodiac reading shown");
           await page.evaluate(waitWidget); await sleep(600);
-          const st = await page.evaluate(STATE("body"));
+          const st = await page.evaluate(STATE("#zdResult"));
           const locked = await page.evaluate(`[...document.querySelectorAll(".fa-section")].filter(s => s.querySelector("button.lq-more[hidden]")).length`);
           const ok = st.beta && st.paidJs && st.sections >= 3 && !st.offers && !st.price && !locked && st.widget && st.widgets === 1 && st.after === 0 &&
             st.badge === BADGE[lang] && st.hint === HINT[lang] && st.notice.trim() === NOTICE[lang];

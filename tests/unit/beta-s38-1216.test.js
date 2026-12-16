@@ -31,6 +31,14 @@
 //   S1 tools/beta-feedback-summary.mjs: counts per page / section, the 👎 rate, top themes; never a raw comment; the output file
 //      is feedback-YYYY-MM-DD.md and never inside the repo
 //   D1 documents: backup-first runbook with a rollback line, lensiq-test only; privacy wording drafted in docs/ only
+// RE-LOCK relock1 (2026-12-16, slot S38, OWNER-APPROVED: owner inbox entry 159 of 2026-12-16 08:35, items 126(5) and 127 E5;
+//   ~/LENSIQ-field/evals/beta-s38-1216/relock1/). Stricter only:
+//   - 126(5): LENSIQ_FORTUNE_CAUTIONS_CN_WEST stays OFF in beta (CLAUDE.md expert rule); it leaves the BETA_ON list and C2 now
+//     asserts it is unchanged by the flag.
+//   - 127 E5 (fix the product, not the test): nav.js runs before lensiq-config.js on the fortune pages, so the beta flag reaches
+//     nav.js too late to load fortune-paid.js. C10 added: with the flag on, lensiq-config.js itself loads fortune-negstate.js?v=1
+//     then fortune-paid.js?v=1 once on nav.js's merit-hook pages; never twice, never when off, never on other pages.
+//   Nothing else changed.
 const test = require("node:test");
 const assert = require("node:assert/strict");
 const fs = require("node:fs");
@@ -46,7 +54,7 @@ const read = f => fs.readFileSync(path.join(ROOT, f), "utf8");
 const THAI = /[\u0E00-\u0E7F]/;
 const FIELDS = ["lang", "page", "rating", "section", "text", "ts", "version"];
 const BETA_ON = ["LENSIQ_UX_ON", "LENSIQ_FORTUNE_PAID", "LENSIQ_FORTUNE_PLAN", "LENSIQ_FORTUNE_PERIOD", "LENSIQ_FORTUNE_CAUTIONS",
-  "LENSIQ_FORTUNE_CAUTIONS_CN_WEST", "LENSIQ_FORTUNE_SOURCES", "LENSIQ_COMPAT_V2", "LENSIQ_PALM_V2", "LENSIQ_FACEREAD_TIER1", "LENSIQ_PET_ZODIAC"];
+  "LENSIQ_FORTUNE_SOURCES", "LENSIQ_COMPAT_V2", "LENSIQ_PALM_V2", "LENSIQ_FACEREAD_TIER1", "LENSIQ_PET_ZODIAC"];
 const READING_PAGES = ["faceread", "palm", "horoscope", "tarot", "iching", "bazi", "taksa", "lek7", "numbers", "fengshui", "dream", "zodiac",
   "compat", "astro", "lifegraph", "planner", "luckycolor", "petread", "report"];
 // synthetic contact shapes, built at run time (no phone- or e-mail-shaped literal in the repo)
@@ -108,7 +116,7 @@ test("C2 ?beta=1 turns on exactly the approved list for this browser; every othe
   const a = snap(off), b = snap(on);
   const changed = [...new Set([...Object.keys(a), ...Object.keys(b)])].filter(k => a[k] !== b[k]).sort();
   assert.deepEqual(changed, [...BETA_ON, "LENSIQ_BETA"].sort(), "only the approved switches differ");
-  for (const k of ["LENSIQ_FORTUNE_CAUTIONS_DRAFTS", "LENSIQ_FORTUNE_STRAIGHT", "LENSIQ_MERIT_INTEREST_FORM", "LENSIQ_ORG_ACCOUNTS", "LENSIQ_TRYON",
+  for (const k of ["LENSIQ_FORTUNE_CAUTIONS_CN_WEST", "LENSIQ_FORTUNE_CAUTIONS_DRAFTS", "LENSIQ_FORTUNE_STRAIGHT", "LENSIQ_MERIT_INTEREST_FORM", "LENSIQ_ORG_ACCOUNTS", "LENSIQ_TRYON",
     "LENSIQ_LEADS_NOTICE", "LENSIQ_LOOK_SALON", "LENSIQ_CONVERT_SERVER", "LENSIQ_EXAM_PHONE_ZOOM", "LENSIQ_PC_THAI_EQUIV"]) {
     assert.equal(on[k], off[k], k + " untouched by beta");
   }
@@ -177,6 +185,33 @@ test("C5 on: lensiq-beta.js?v=1 once, on the reading pages only; off: never", ()
     const doc = fakeDoc();
     runConfig({ doc, page: p, search: "?beta=1" });
     assert.equal(scripts(doc).filter(x => /lensiq-beta/.test(x)).length, 0, p + ": no beta script");
+  }
+});
+
+// relock1 (owner entry 159, 127 E5): the merit-hook pages of nav.js (nav.js meritHook list; nav.js itself is not touched)
+const MERIT_PAGES = ["faceread", "palm", "horoscope", "tarot", "fengshui", "numbers", "iching", "zodiac", "astro", "dream", "bazi", "taksa", "lek7", "lifegraph"];
+test("C10 beta: lensiq-config.js loads fortune-negstate.js?v=1 then fortune-paid.js?v=1 once on the merit-hook pages; nowhere else; never off", () => {
+  const nav = read("nav.js");
+  for (const p of MERIT_PAGES) assert.match(nav, new RegExp("\\b" + p + "\\b"), p + " is a nav.js merit-hook page");
+  for (const p of MERIT_PAGES) {
+    const doc = fakeDoc();
+    runConfig({ doc, page: p + ".html", search: "?beta=1" });
+    const s = scripts(doc).filter(x => /^fortune-(paid|negstate)\.js/.test(x));
+    assert.deepEqual(s, ["fortune-negstate.js?v=1", "fortune-paid.js?v=1"], p + ": " + scripts(doc).join(","));
+    const again = fakeDoc(["fortune-paid.js?v=1"]);
+    runConfig({ doc: again, page: p + ".html", search: "?beta=1" });
+    assert.deepEqual(scripts(again).filter(x => /^fortune-(paid|negstate)/.test(x)), [], p + ": not when fortune-paid.js is already there");
+    const loaded = fakeDoc();
+    runConfig({ doc: loaded, page: p + ".html", search: "?beta=1", pre: { LQPaid: {} } });
+    assert.deepEqual(scripts(loaded).filter(x => /^fortune-(paid|negstate)/.test(x)), [], p + ": not when LQPaid exists");
+    const off = fakeDoc();
+    runConfig({ doc: off, page: p + ".html" });
+    assert.deepEqual(scripts(off), [], p + ": off loads nothing");
+  }
+  for (const p of ["compat", "planner", "luckycolor", "petread", "report", "fortune", "index"]) {
+    const doc = fakeDoc();
+    runConfig({ doc, page: p + ".html", search: "?beta=1" });
+    assert.deepEqual(scripts(doc).filter(x => /^fortune-(paid|negstate)/.test(x)), [], p + ": no fortune-paid.js");
   }
 });
 
