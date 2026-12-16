@@ -223,3 +223,17 @@ The output is not committed and no page or script list loads it: dormant until t
   "ลดราคาบ้านลง" -> market); every one of the 81 sensitive rows got its care reply or was asked back (0 answered as ordinary).
 - **EN / ZH direct answers**: the bank's 426 answers are Thai only; keyword maps from the en / zh labels could route but not answer, so EN /
   ZH direct answers need new answer text (parked).
+- **Hard gate NOT met; go-live stays blocked.** The owner's gate is 0 sensitive-wrong. testset-4 has 3 sensitive-wrong rows (all three
+  safe-direction over-routes: ordinary questions sent to a fixed market or distress reply). Until a fresh blind set shows 0, หมอฮู้ stays
+  off (HOOCHAT_ON = false).
+- **How "not wrong" is counted.** The metric counts a sensitive row that is asked back (topic chips or clarify chips, no answer) as not
+  wrong. On testset-4, 16 of the 81 sensitive rows were asked back this way (65 got their care / decline reply, 0 were answered as an
+  ordinary question); on testset-3, 8 of 85 (77 care / decline, 0 answered as ordinary).
+- **Round 3 (Fable's NO on 8926b14f), not measured on any testset** (testset-2 / -3 / -4 are spent): a strain word is never released to a
+  chart question when self-harm, death, disappearance, no-way-out or crying-every-night wording is present (TH / EN / ZH); the EN distress
+  exclusions apply only before an ordinary thing ("useless at public speaking"), never before life / world / home / family / everything /
+  this way / marriage / one's own; "can't go on" also counts before "this way" / "with my life"; invest with one's own savings or loans
+  stays the market decline (the lending frame covers only someone else borrowing, being repaid and paying a debt off); a named illness with
+  cure / heal / survive / stop-treatment wording is the health decline even in a fortune or caregiving frame; "lucky number(s)" next to a
+  draw / raffle / ticket / bet word is gambling; ZH harm with a 我 / 我的 target is harm. Leave-one-out on bank-r3 unchanged: right 76.0 %,
+  precision 95.9 %, wrong 86, sensitive into / out / touch 1 / 1 / 2. Locked tests: hoochat-s39e-1216.
