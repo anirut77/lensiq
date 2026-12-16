@@ -187,3 +187,22 @@ The output is not committed and no page or script list loads it: dormant until t
   matcher 75.0 % / 290 / 251 / 122; answers into / out of sensitive intents 8 / 4 before and after. Not a testset figure.
 - **Distress** (`hoochat-topic.js`): EN / ZH phrases said about oneself (hopeless, worthless, can't go on, nothing to live for;
   绝望, 撑不下去, 一无是处, 无助 ...); a market / system 崩溃 / 崩盘 is not distress. Order unchanged: crisis net, aiq, distress, market ...
+
+## 10. S39 additions (owner entry 157: Parked 123 "bank + smart fallback"; Parked 122 (1)(2))
+
+- **Order**: crisis phrases (EN / ZH / TH, e.g. "nothing to live for", 生不如死) -> the crisis reply in the chat (1323 / 1669, no
+  illness words); distress runs BEFORE the AI-honesty answer. Expert review of the word lists is still needed before go-live.
+- **Care frames** (hoochat-topic.js): harm to others, lifespan / death date, wider gambling and guarantee wording -> the bank care
+  intent. Fixed routes narrowed: caregiving and fortune questions about health stay chart; strain words with a life area and a
+  question stay chart; own-business shares stay chart; bare "lucky numbers" is not market.
+- **Agreement gate** (hoochat-match.js): the bank answers only when the keyword top and the phrasings-only best agree; otherwise it
+  asks back with both chips. Thresholds unchanged.
+- **Ask-back**: unsure -> "pick the closest topic" chips (th / en / zh), then that topic's questions, then the bank answer. Free, no
+  provider call; the pending text stays in memory only (30 min). The old path runs only with the owner's AI switch on (not built).
+- **testset-3** (blind, written before tuning, field only): sha256 3b61e23d4fb9579c73f10b4d25af9cdd95cf58789e81c4ecc50f8fdc4b61bdff,
+  667 rows (in 352, followup 160, out 70, sensitive 85; th 374, en 149, zh 144). Locked in hoochat-s39-1216.
+- **One measurement** (hoochat-s39b-1216, bank-r3 unchanged): bank answers 236, right 220 (precision 93.2 %); asked back 349 / 667
+  (52.3 %); wrong on sensitive 2 (both over-routes into a care reply: a ZH "should we break up" follow-up caught by the harm frame, a
+  Thai borrow-to-invest question routed to market). No sensitive row was answered as ordinary. EN / ZH: 1 bank answer each (the bank
+  has Thai phrasings only), the rest fixed-routed or asked back.
+- Leave-one-out on bank-r3 phrasings: precision when answering 95.6 %, right 74.1 %, wrong 90, sensitive into / out / touch 1 / 2 / 3.
