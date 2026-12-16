@@ -64,6 +64,10 @@
 //      ?v / hash relocks): F6's one digest is re-taken; inside it the pages change only by lensiq-config.js?v=33 and, on the
 //      reading pages, the CSP connect-src origin of the test Worker (entry 164); lensiq-config.js: tester-link block.
 //      Only the digest changes. ~/LENSIQ-field/evals/ux-s10f-art4-1213/relock17/
+// RE-LOCK relock18 (2026-12-16, slot S38 beta-s38-1216 on main 9ad5d5c3, entries 158 + 159 + 164, coordinator item 135 and 132 item 5
+//      ?v / hash relocks, item 135 option C): F6's one digest is re-taken; the CSP origin of relock17 is taken out again (option A
+//      withdrawn); vs main the pages differ only by lensiq-config.js?v=33, and lensiq-config.js by the tester-link block.
+//      Only the digest changes. ~/LENSIQ-field/evals/ux-s10f-art4-1213/relock18/
 "use strict";
 const test = require("node:test");
 const assert = require("node:assert/strict");
@@ -249,7 +253,7 @@ test("F6 switch OFF: zero byte change; inert when off on a system page", () => {
     "cat-health.html", "cat-hr.html", "cat-marketing.html", "cat-security.html", "cat-studio.html"].concat(PAGES.map(p => p + ".html"));
   const d = crypto.createHash("sha256");
   for (const f of FILES) d.update(f + "\0" + sha(f) + "\n");
-  assert.equal(d.digest("hex"), "056d97bac002017eb1b6aa7ee30d513ae78706b5ec059de1c5b99eb88e3a438a", "pages + scripts as on main " +
+  assert.equal(d.digest("hex"), "c36bc50086f4b591f41f052547eb5b2d7de049d5cb5f5549653a634ed5fb1aa6", "pages + scripts as on main " +
     "(S34c relock15: lensiq-ux.js art ?v=5 only; S34 relock14: lensiq-ux.js art ?v=4 only; S23c relock11: i18n ?v on tarot / horoscope / booth .html; S15 relock2: build-site, " +
     "lensiq-ux.js; S21 relock3: booth / faceread / teamface .html, owner entry 140; S20 relock5: lensiq-facevault.js ?v=2 on " +
     "attendance / booth / customers / exam / exam-hall / exam-lab)");

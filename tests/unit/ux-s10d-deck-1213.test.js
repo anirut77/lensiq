@@ -47,6 +47,10 @@
 //      ?v / hash relocks): D4 re-pins 2 file(s): pages change only by lensiq-config.js?v=33 and, on the
 //      reading pages, the CSP connect-src origin of the test Worker (entry 164).
 //      Only the pinned sha256 values change. ~/LENSIQ-field/evals/ux-s10d-deck-1213/relock13/
+// RE-LOCK relock14 (2026-12-16, slot S38 beta-s38-1216 on main 9ad5d5c3, entries 158 + 159 + 164, coordinator item 135 and 132 item 5
+//      ?v / hash relocks, item 135 option C): D4 re-pins 2 file(s): the CSP origin of the previous S38 relock is
+//      taken out again (option A withdrawn); vs main the pages differ only by lensiq-config.js?v=33.
+//      Only the pinned sha256 values change. ~/LENSIQ-field/evals/ux-s10d-deck-1213/relock14/
 "use strict";
 const test = require("node:test");
 const assert = require("node:assert/strict");
@@ -136,8 +140,8 @@ test("D4 switch OFF: budget pages and cat-* pages keep their bytes; MODULES as o
   const PIN = {
     "help.html": "12c383c3e06d44fec72259a97c2b30cc14a395697a240d352a70392829830e35",
     "fortune.html": "ff44660170ef8f93aeb39933af7dc5c2b0ce677d16a5cd20341db673a7f4e1eb", // relock7 (S23c: ?v of zh-fortune-hub.js only)
-    "tarot.html": "7524d3b6212e798746219d936ff79181670914c9a1b0b9cc742c7a72422bbf9b", // relock7 (S23c: ?v of zh-fortune-tarot.js / zh-kb-siamsee.js only)
-    "lek7.html": "a256675bbb1ba35d211af75e7d8daa69e765982cf769e1d762d83ac406ce8aec", // relock7 (S23c: ?v of zh-fortune-lifecal.js / zh-kb-lifecal.js only)
+    "tarot.html": "77dd7f0f9d42ed98285fa015800c9214ca76ef0b02be450550b298bb5d5ba36c", // relock7 (S23c: ?v of zh-fortune-tarot.js / zh-kb-siamsee.js only)
+    "lek7.html": "2d3551f7ee810cb47eb5f8bedc3ec3fdfb8f9a309d674523f151f08087680748", // relock7 (S23c: ?v of zh-fortune-lifecal.js / zh-kb-lifecal.js only)
     "cat-education.html": "a61422db33e9afaefdc40fb6fa8df85334002d4cd4fc2c75c56f9386e7134c3a",
     "cat-fortune.html": "39f9766958a2a7047cb9475e2c49d4c57fefd6abec997d779090a07ca90402f0",
     "cat-health.html": "88b25db23de4caca749afc96cfe8e9bbe93d0ec9d55635f64c32d40405e2e537",
