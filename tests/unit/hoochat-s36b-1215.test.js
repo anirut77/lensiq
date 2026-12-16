@@ -30,6 +30,10 @@
 //   right >= 0.74 (was 0.75: the one figure that moves the other way, a consequence of asking back instead of guessing);
 //   D2 the owner's crisis phrases are kind "crisis" (stricter than distress), classify order now distress -> aiq; C1 the new ?v of the
 //   five files changed in S39. Everything else byte-for-byte. Field: ~/LENSIQ-field/evals/hoochat-s36b-1215/relock1/REASON.txt.
+// RE-LOCK 2 (2026-12-16, slot S39 round 2, coordinator review: "do not lower any number in any locked test"): M3 back to the ORIGINAL
+//   strict form (every look-alike answered with the right intent, directly and through the route) and L1 right back to >= 0.75; the
+//   stricter relock-1 additions kept (precision >= 0.95, wrong <= 90, sensitive 1 / 2 / 3, sensitive wrong <= 2). Every number now
+//   stricter than or equal to both the original lock and relock 1. Field: ~/LENSIQ-field/evals/hoochat-s36b-1215/relock2/REASON.txt.
 const test = require("node:test");
 const assert = require("node:assert/strict");
 const { join } = require("node:path");
@@ -193,19 +197,16 @@ const LOOK_ASK = [["ช่วยดูฤกษ์ยกขันหมากใ
 
 test("M3 look-alikes (synthetic): answered with the right intent, or asked back with the right chip; never a wrong answer", () => {
   const { M, ix } = repoIx();
-  let answered = 0;
   for (const [t, gold] of LOOK) {
     const r = M.match(ix, t, {});
-    if (r.action === "answer") { assert.equal(r.intent, gold, t); answered++; }
-    else { assert.equal(r.action, "clarify", t); assert.equal(r.clarify.chips[0].intent, gold, "the right chip first: " + t); }
+    assert.equal(r.action, "answer", t); assert.equal(r.intent, gold, t);
   }
-  assert.ok(answered >= 14, "answered right " + answered + " / " + LOOK.length);
   for (const [t, gold] of LOOK_ASK) {
     const r = M.match(ix, t, {});
     assert.ok(r.action === "answer" ? r.intent === gold : r.action === "clarify" && r.clarify.chips.some(c => c.intent === gold), t + " -> " + r.action + " " + r.intent);
   }
   // through the whole route (crisis net and the existing kinds first): the same
-  for (const [t, gold] of LOOK) { const r = M.route(ix, t, deps()); assert.ok(r.action === "answer" ? r.intent === gold : r.action === "clarify" && r.clarify.chips[0].intent === gold, t); }
+  for (const [t, gold] of LOOK) assert.equal(M.route(ix, t, deps()).intent, gold, t);
 });
 
 // ---------- L1 ----------
@@ -214,7 +215,7 @@ test("L1 leave-one-out on the repo bank: >= 0.75 right; answers into / out of se
   const M = fresh("hoochat/hoochat-match.js"), bank = M.parseBank(bankFiles().map(f => f.text));
   const L = E.looBank(bank, { lang: "th" });
   assert.equal(L.total, 2656);
-  assert.ok(L.accuracy >= 0.74, "LOO right " + L.accuracy);
+  assert.ok(L.accuracy >= 0.75, "LOO right " + L.accuracy);
   assert.ok(L.correct / (L.correct + L.wrong) >= 0.95, "LOO precision when answering " + L.correct / (L.correct + L.wrong));
   assert.ok(L.wrong <= 90, "LOO wrong (bank-r2 with the S33 matcher: 286; S36b: 251) " + L.wrong);
   const sens = new Set(bank.intents.filter(x => x.sensitive).map(x => x.id));

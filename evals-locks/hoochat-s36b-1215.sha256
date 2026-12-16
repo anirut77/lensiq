@@ -42,3 +42,9 @@ e5137e0aeababd384db1369aa876866f294724642fbee7bde47b4950e8c9fb4e  relock1/hoocha
 e5137e0aeababd384db1369aa876866f294724642fbee7bde47b4950e8c9fb4e  tests/unit/hoochat-s36b-1215.test.js  # repo file (same commit as lock 2026-12-16T01:38:05Z; field: ~/LENSIQ-field/evals/hoochat-s36b-1215/relock1/hoochat-s36b-1215.test.js)
 # field only relock1/REASON.txt (lock 2026-12-16T01:38:05Z: no repo file uses it)
 # RE-LOCK 1 2026-12-16 (slot S39, owner inbox entry 157 parked 122(1)(2) + 123): M3 / L1 / D2 / C1 replaced (agreement gate asks back; crisis phrases now crisis; distress before aiq; LOO precision >= 0.95 new, wrong <= 90, sensitive 1/2/3, right >= 0.74 was 0.75). REASON.txt in ~/LENSIQ-field/evals/hoochat-s36b-1215/relock1/.
+# locked 2026-12-16T02:09:00Z (tools/eval-guard.mjs lock, 2 files)
+18d9a4f048e8a3f0c5eb0c46122123ba7a46d630cb22dc86f08c254ff59042b0  relock2/hoochat-s36b-1215.test.js
+f5894b52b3afbf9160adae39562b0282cc67bd37303f647056dbbf46ac215b97  relock2/REASON.txt
+18d9a4f048e8a3f0c5eb0c46122123ba7a46d630cb22dc86f08c254ff59042b0  tests/unit/hoochat-s36b-1215.test.js  # repo file (same commit as lock 2026-12-16T02:09:00Z; field: ~/LENSIQ-field/evals/hoochat-s36b-1215/relock2/hoochat-s36b-1215.test.js)
+# field only relock2/REASON.txt (lock 2026-12-16T02:09:00Z: no repo file uses it)
+# RE-LOCK 2 2026-12-16 (slot S39 round 2, coordinator review of owner inbox entry 157): M3 back to the original strict form, L1 right back to >= 0.75; relock-1 stricter additions kept; every number >= original and relock 1. M3 known failing (17 / 18 answered). REASON.txt in ~/LENSIQ-field/evals/hoochat-s36b-1215/relock2/.
