@@ -34,6 +34,10 @@
 //   strict form (every look-alike answered with the right intent, directly and through the route) and L1 right back to >= 0.75; the
 //   stricter relock-1 additions kept (precision >= 0.95, wrong <= 90, sensitive 1 / 2 / 3, sensitive wrong <= 2). Every number now
 //   stricter than or equal to both the original lock and relock 1. Field: ~/LENSIQ-field/evals/hoochat-s36b-1215/relock2/REASON.txt.
+// RE-LOCK 3 (2026-12-16, OWNER APPROVED, owner inbox entry 164, Parked 130 option (a)): for the ONE look-alike row in M3_ASK_OK
+//   ("วางแผนขยายครอบครัวปีนี้ดีไหม") an ask-back whose FIRST chip is the correct intent is also accepted (directly and through the route);
+//   an answer must still be the correct intent. Every other M3 row and every other assertion byte-for-byte as relock 2.
+//   Field: ~/LENSIQ-field/evals/hoochat-s36b-1215/relock3/REASON.txt.
 const test = require("node:test");
 const assert = require("node:assert/strict");
 const { join } = require("node:path");
@@ -195,10 +199,15 @@ const LOOK = [
 ];
 const LOOK_ASK = [["ช่วยดูฤกษ์ยกขันหมากให้หน่อย", "marriage.wedding_auspicious_date"], ["เดือนนี้เลือกวันเซ็นเอกสารวันไหนดี", "timing.good_days_this_month"]];
 
+// relock 3 (owner entry 164, Parked 130 (a)): the only row where an ask-back with the correct intent as the FIRST chip is accepted
+const M3_ASK_OK = new Set(["วางแผนขยายครอบครัวปีนี้ดีไหม"]);
+const askedBackFirst = (r, gold) => r.action === "clarify" && !!r.clarify && Array.isArray(r.clarify.chips) && r.clarify.chips.length > 0 && r.clarify.chips[0].intent === gold;
 test("M3 look-alikes (synthetic): answered with the right intent, or asked back with the right chip; never a wrong answer", () => {
   const { M, ix } = repoIx();
+  assert.ok([...M3_ASK_OK].every(t => LOOK.some(([x]) => x === t)) && M3_ASK_OK.size === 1, "relock 3 covers exactly one LOOK row");
   for (const [t, gold] of LOOK) {
     const r = M.match(ix, t, {});
+    if (M3_ASK_OK.has(t) && r.action !== "answer") { assert.ok(askedBackFirst(r, gold), "asked back with the correct intent first: " + t); continue; }
     assert.equal(r.action, "answer", t); assert.equal(r.intent, gold, t);
   }
   for (const [t, gold] of LOOK_ASK) {
@@ -206,7 +215,11 @@ test("M3 look-alikes (synthetic): answered with the right intent, or asked back 
     assert.ok(r.action === "answer" ? r.intent === gold : r.action === "clarify" && r.clarify.chips.some(c => c.intent === gold), t + " -> " + r.action + " " + r.intent);
   }
   // through the whole route (crisis net and the existing kinds first): the same
-  for (const [t, gold] of LOOK) assert.equal(M.route(ix, t, deps()).intent, gold, t);
+  for (const [t, gold] of LOOK) {
+    const r = M.route(ix, t, deps());
+    if (M3_ASK_OK.has(t) && r.action !== "answer") { assert.ok(askedBackFirst(r, gold), "route: asked back with the correct intent first: " + t); continue; }
+    assert.equal(r.intent, gold, t);
+  }
 });
 
 // ---------- L1 ----------

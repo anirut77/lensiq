@@ -48,3 +48,9 @@ f5894b52b3afbf9160adae39562b0282cc67bd37303f647056dbbf46ac215b97  relock2/REASON
 18d9a4f048e8a3f0c5eb0c46122123ba7a46d630cb22dc86f08c254ff59042b0  tests/unit/hoochat-s36b-1215.test.js  # repo file (same commit as lock 2026-12-16T02:09:00Z; field: ~/LENSIQ-field/evals/hoochat-s36b-1215/relock2/hoochat-s36b-1215.test.js)
 # field only relock2/REASON.txt (lock 2026-12-16T02:09:00Z: no repo file uses it)
 # RE-LOCK 2 2026-12-16 (slot S39 round 2, coordinator review of owner inbox entry 157): M3 back to the original strict form, L1 right back to >= 0.75; relock-1 stricter additions kept; every number >= original and relock 1. M3 known failing (17 / 18 answered). REASON.txt in ~/LENSIQ-field/evals/hoochat-s36b-1215/relock2/.
+# locked 2026-12-16T11:04:40Z (tools/eval-guard.mjs lock, 2 files)
+d562f2390206b569d76d595fda48464ccd6b2651cf8f117a6dedc335403ae796  relock3/hoochat-s36b-1215.test.js
+2393857c970391497130bb6ed7d5b9f23f791a0c70610bd6373a1ea6b68c7cea  relock3/REASON.txt
+d562f2390206b569d76d595fda48464ccd6b2651cf8f117a6dedc335403ae796  tests/unit/hoochat-s36b-1215.test.js  # repo file (same commit as lock 2026-12-16T11:04:40Z; field: ~/LENSIQ-field/evals/hoochat-s36b-1215/relock3/hoochat-s36b-1215.test.js)
+# field only relock3/REASON.txt (lock 2026-12-16T11:04:40Z: no repo file uses it)
+# RE-LOCK 3 2026-12-16 (slot S39, OWNER APPROVED owner inbox entry 164, Parked 130 option (a)): M3 accepts, for the one row "วางแผนขยายครอบครัวปีนี้ดีไหม" only, an ask-back whose first chip is the correct intent; every other assertion as relock 2 (L1 stays >= 0.75; Parked 128 not approved). REASON.txt in ~/LENSIQ-field/evals/hoochat-s36b-1215/relock3/.
