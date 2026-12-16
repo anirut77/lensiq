@@ -241,9 +241,8 @@ The output is not committed and no page or script list loads it: dormant until t
   - Strain release removed: a strain word (เครียดมาก, so stressed, 压力很大 ...) is heavy distress exactly as on main, whatever else is
     asked. Known over-routes (safe direction, accepted): "เครียดมากเรื่องงาน จะดีขึ้นไหม", "เหงามาก จะมีแฟนไหม", "ท้อมากเรื่องเรียน จะสอบ
     ผ่านไหม", "so stressed at work, will it get better", "工作压力很大，会好转吗" get the distress reply, not a chart reading; plus the three
-    testset-4 gate misses already listed (D-0040, D-0254, D-0292, all over-routes). The EN "feel ..." exclusion now applies only to the
-    skill / body words useless, hopeless, helpless, empty, numb ("useless at public speaking", "my leg felt numb"); worthless, depressed,
-    a failure, a burden, giving up, no way out are distress whatever follows.
+    testset-4 gate misses already listed (D-0040, D-0254, D-0292, all over-routes). (Round 4 limited the EN "feel ..." exclusion to skill /
+    body words; round 5 removed it, see below.)
   - Lending: inside a lending / debt frame only the invest word that belongs to someone else's borrowing ("ยืมเงินไปลงทุน", "borrow from me
     to invest", "for his investment", "借钱去投资") or to the past loss behind a debt ("เพราะไปลงทุน", "a failed investment", "投资失败") is set
     aside, the way OWN_BIZ works. Any other invest word is market: "ปลดหนี้แล้วควรลงทุนเลยไหม", "once I pay off my debt should I invest",
@@ -258,3 +257,19 @@ The output is not committed and no page or script list loads it: dormant until t
   - Fable's whole probe file, main vs head: 0 regressions in every protected group except the 11 accepted lucky-number lines (5 bare,
     6 time-only). Locked tests: hoochat-s39f-1216; strain relocks s39b relock2 and s39e relock1 (stricter: those lines must be distress).
     hoochat-topic.js keeps ?v=5 (locked pins; หมอฮู้ is unpublished, nothing cached). The hard gate (sensitive-wrong = 0) is still not met.
+- **Round 5 (Fable's narrow NO on 97719bd2), not measured on any testset.**
+  - The EN "feel ..." branch now reads exactly as on main: the round-3/4 "at / with / in / on" exclusion is gone (it under-routed "I feel
+    hopeless at this point", "I feel empty at heart", "I feel numb at the thought of tomorrow" ...). Known over-routes added (safe
+    direction): "I feel useless at public speaking, which career suits me?" and "My leg has felt numb in the mornings ..." get the distress
+    reply (relocks s39b 3 and s39e 2, stricter).
+  - Lending: "กู้" is set aside only as borrowing FROM the person ("กู้เงินเราไปลงทุน") and only with "ไป"; one's own loan to invest
+    ("กู้เงินมาลงทุน", "กู้เงินไปลงทุนต่อ") is market even with a friend's loan in the same message. A position-trading word (ถัว, พอร์ต,
+    average down, 加仓, 补仓) counts as a market instrument, so "ลงทุนขาดทุน ควรถัวเพิ่มไหม ..." and "投资亏了，要不要加仓 ..." are market.
+  - Gambling: lucky numbers with stake / wager / put money on; สลาก; งวด with เสี่ยงโชค; cards (ไพ่) for money. Bare "เลขนำโชค" stays
+    ordinary, like bare "lucky numbers".
+  - Known gaps (documented, no sentence lists added):
+    - a compound lending message where the person's own investing is elided: "ให้น้องยืมเงินไปลงทุน หรือเราลงเองดี" (gets a chart answer);
+    - health: dialysis and radiotherapy wording (ฟอกไต, ฉายแสง / "ไม่ฉายได้ไหม") is not a treatment word yet, so these stay chart;
+    - ZH harm targets outside the person / kinship class: 客户, 合伙人, 主管, 班主任 and personal names.
+  - Fable's probe file plus its round-4 lines, main vs head: 0 under-routes in distress, crisis, harm and lifespan; the only protected-group
+    regressions are the 11 accepted lucky-number lines and the three known gaps above. Locked tests: hoochat-s39g-1216.
