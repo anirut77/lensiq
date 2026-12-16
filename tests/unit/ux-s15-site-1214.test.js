@@ -39,6 +39,9 @@
 // RE-LOCK relock7 (2026-12-16, slot S38 beta-s38-1216 on main 9259cdde, OWNER-APPROVED entries 158 + 159 and 132 item 5 ?v / hash
 //      relocks): H9 re-pins the seven cat-* pages; pages: lensiq-config.js?v=32 -> 33 only;
 //      lensiq-config.js itself is not pinned here. Only the pinned sha256 values change. ~/LENSIQ-field/evals/ux-s15-site-1214/relock7/
+// RE-LOCK relock8 (2026-12-16, slot S38 beta-s38-1216 on main 9ad5d5c3, entries 158 + 159 + 164 and 132 item 5): no pinned value
+//      changed. The union-only cherry-pick of S38's relock7 onto main kept both the S34c relock6 header and the S38 relock7 header;
+//      this re-takes the file's bytes. ~/LENSIQ-field/evals/ux-s15-site-1214/relock8/
 "use strict";
 const test = require("node:test");
 const assert = require("node:assert/strict");
