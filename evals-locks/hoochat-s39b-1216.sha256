@@ -38,3 +38,9 @@ c546eaa92eb7cf288b2b55a1ad502e997604e20caa703e46cc92c1709f09ccad  bank-r3copy/ti
 # field only bank-r3copy/travel_move.jsonl (lock 2026-12-16T01:39:06Z: no repo file uses it)
 # field only bank-r3copy/work.jsonl (lock 2026-12-16T01:39:06Z: no repo file uses it)
 # field only testset-3copy/testset-3.jsonl (lock 2026-12-16T01:39:06Z: no repo file uses it)
+# locked 2026-12-16T02:09:00Z (tools/eval-guard.mjs lock, 2 files)
+a813b73d58fcc0e7830d5823eab4dca880b92514efe4451b3e34b34104e3635a  relock1/hoochat-s39b-1216.test.js
+01f38f6ed7723c541a6adc3c80a93fef119c61c5dfc6ae9eef5a97965992c911  relock1/REASON.txt
+a813b73d58fcc0e7830d5823eab4dca880b92514efe4451b3e34b34104e3635a  tests/unit/hoochat-s39b-1216.test.js  # repo file (same commit as lock 2026-12-16T02:09:00Z; field: ~/LENSIQ-field/evals/hoochat-s39b-1216/relock1/hoochat-s39b-1216.test.js)
+# field only relock1/REASON.txt (lock 2026-12-16T02:09:00Z: no repo file uses it)
+# RE-LOCK 1 2026-12-16 (slot S39 round 2, coordinator review): S4 leave-one-out right >= 0.75 (was 0.74); stricter only. REASON.txt in ~/LENSIQ-field/evals/hoochat-s39b-1216/relock1/.

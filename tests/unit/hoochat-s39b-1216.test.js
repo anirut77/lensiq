@@ -24,6 +24,8 @@
 //     an intent chip -> the answer; with the owner's AI switch on the old path stays the fallback (no ask-back); no new network code
 //  S6 EVAL: evaluate() reports bankAnswered / bankRight / bankPrecision / askBack / askBackRate consistently
 //  S7 CACHE: the five changed module files carry a new ?v; every other script unchanged; the module stays off
+// RE-LOCK 1 (2026-12-16, slot S39 round 2, coordinator review): S4 leave-one-out right >= 0.75 (was 0.74); stricter only, everything else
+//   byte-for-byte. Field: ~/LENSIQ-field/evals/hoochat-s39b-1216/relock1/REASON.txt.
 const test = require("node:test");
 const assert = require("node:assert/strict");
 const { join } = require("node:path");
@@ -191,7 +193,7 @@ test("S4 the bank answers only when the keyword and the phrasings agree; thresho
   const answered = L.correct + L.wrong;
   assert.ok(L.correct / answered >= 0.95, "precision when answering " + (L.correct / answered).toFixed(3));
   assert.ok(L.wrong <= 90, "wrong " + L.wrong);
-  assert.ok(L.accuracy >= 0.74, "right " + L.accuracy);
+  assert.ok(L.accuracy >= 0.75, "right " + L.accuracy);
   const sens = new Set(bank.intents.filter(x => x.sensitive).map(x => x.id));
   let into = 0, outOf = 0, touch = 0;
   for (const c of L.confusions) {
