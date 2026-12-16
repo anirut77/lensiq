@@ -133,6 +133,17 @@ Print and kiosk use the cream icon (`<source media="print">`; kiosk = cream only
    but they need about 1 MB more than the 800 KB cap at normal quality (the 18 together: 1 833 690 B; still ~946 000 B at the
    lowest quality step), so they wait for the owner's cap decision (a letterbox check rejected the earlier files); V06 K05
    (pass, but no V / K page placement: design round).
+- **Slot S34c (owner entry 157, parked 124 APPROVED; 2026-12-16): image set 5, the other 7.** T08 T20 TP01 TP10 TP14 TS05
+   DY8 (the band-free files of entry 156, same originals as the ux-s34-1215 relock1 pins) swapped in behind the same OFF switch
+   by `tools/ux-image-status.py --encode --wire` at normal quality (WebP 80, JPEG 78, AVIF ladder from 55), except TP14 one
+   quality step down (`tools/ux-images.py` `Q_STEP`: WebP 75, JPEG 73, AVIF ladder from 50; manifest `"q_step": 1`) so the
+   card stays <= 175 000 B. Re-measured before the swap (four edges, flat rows and edge smear): every card <= 10 px (T20 bottom
+   8 flat, TS05 top 10 smear; the swapped T21 has 10), DY8 0 px; frames whole. Bytes: T08 152 669, T20 141 146, TP01 166 587,
+   TP10 173 709, TP14 162 329 (178 193 at normal quality), TS05 145 465, DY8 81 906 = 1 023 811 B, under the owner's second
+   cap for these 7 (entry 157, about 1.04 MB; fixed at 1 025 000 B in `tests/unit/ux-s34c-1216.test.js`). Own deck 78/78;
+   DY8 = Wednesday night (Rahu) on horoscope.html. `lensiq-ux-art.js` bytes change, so MODULES names `lensiq-ux-art.js?v=5`
+   (entry 132-5 / 133 relocks). `MANUAL` now holds only V06 K05 (no page placement; ux-s34-1215 relock3); `ux-s10g-art-1214` G4
+   and `ux-s10e-deck-1213` E6 leave these 7 out too, same bounds (they carry their own cap).
 `--brand` rebuilds `art/brand/` from `brand/` (byte-identical on re-run). Needs Pillow >= 11 with AVIF
 (`python3 -m pip install --user "pillow>=11.3"`). No network.
 

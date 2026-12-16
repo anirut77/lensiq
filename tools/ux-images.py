@@ -128,6 +128,13 @@ PNG_MAX = 192  # a PNG fallback is never larger than this (px, longest side)
 # lower quality (55 -> 50 -> 45 -> 40 -> 35, first that fits; deterministic). 26 576 (back) + 10 x 11 500 + 2 x 36 000 = 213 576.
 AVIF_CAP = {"T": {240: 11500, 480: 36000}}
 AVIF_Q = (55, 50, 45, 40, 35)
+# quality steps (slot S34c, owner entry 157): step 0 = the normal quality of every code (WebP 80, JPEG 78, AVIF ladder from 55);
+# step k lowers each format k places (WebP / JPEG by 5 per step, AVIF starts k places down AVIF_Q). Only the codes listed in
+# Q_STEP leave step 0: TP14 one step down so the card stays <= 175 000 bytes (owner cap per card, entries 155 / 157). The step is
+# recorded in the manifest ("q_step") and is part of the freshness check, so a changed step re-encodes the code.
+WEBP_Q = (80, 75, 70, 65, 60)
+JPEG_Q = (78, 73, 68, 63, 58)
+Q_STEP = {"TP14": 1}
 
 # class -> (name prefix, longest-side steps in px, use)
 CLASSES = {
@@ -179,18 +186,19 @@ def sha256(path):
     return h.hexdigest()
 
 
-def encode(im, out_base, opaque, png_ok, avif_cap=0):
-    """AVIF + WebP (+ PNG <= 192 px when transparent, or JPEG when opaque); returns [(path, fmt)]"""
+def encode(im, out_base, opaque, png_ok, avif_cap=0, step=0):
+    """AVIF + WebP (+ PNG <= 192 px when transparent, or JPEG when opaque) at quality step `step` (0 = normal); returns
+    [(path, fmt)]"""
     if opaque:
         im = im.convert("RGB")
-    im.save(out_base + ".webp", "WEBP", quality=80, method=6, **({} if opaque else {"alpha_quality": 80}))
-    for q in AVIF_Q:
+    im.save(out_base + ".webp", "WEBP", quality=WEBP_Q[step], method=6, **({} if opaque else {"alpha_quality": 80}))
+    for q in AVIF_Q[step:]:
         im.save(out_base + ".avif", "AVIF", quality=q, speed=4)
         if not avif_cap or os.path.getsize(out_base + ".avif") <= avif_cap:
             break
     out = [(out_base + ".avif", "avif"), (out_base + ".webp", "webp")]
     if opaque:
-        im.save(out_base + ".jpg", "JPEG", quality=78, optimize=True, progressive=True)
+        im.save(out_base + ".jpg", "JPEG", quality=JPEG_Q[step], optimize=True, progressive=True)
         out.append((out_base + ".jpg", "jpg"))
     elif png_ok:
         q = im.quantize(colors=128 if max(im.size) > 64 else 96, method=Image.Quantize.FASTOCTREE, dither=Image.Dither.FLOYDSTEINBERG)
@@ -243,7 +251,8 @@ def do_code(code, path, transparent, out_root):
         box = norm_box(code, im, n)
         small = scaled(im, n) if box is None else im.copy() if im.size == box else im.resize(box, Image.LANCZOS)
         cap = AVIF_CAP.get(klass(code), {}).get(n, 0)
-        for p, f in encode(small, os.path.join(out_root, "art", "ux", "%s-%d" % (name, n)), not transparent, n <= PNG_MAX, cap):
+        for p, f in encode(small, os.path.join(out_root, "art", "ux", "%s-%d" % (name, n)), not transparent, n <= PNG_MAX, cap,
+                           Q_STEP.get(code, 0)):
             rel = os.path.relpath(p, out_root).replace(os.sep, "/")
             rows.append({"path": rel, "fmt": f, "size": n, "px": list(small.size), "bytes": os.path.getsize(p)})
     return src_px, rows
@@ -389,7 +398,8 @@ def main():
         h = sha256(p)
         old = man["codes"].get(code)
         norm = list(CARD_NORM[klass(code)]) if klass(code) in CARD_NORM else None
-        fresh = old and old.get("src", {}).get("sha256") == h and old.get("norm") == norm and all(os.path.isfile(os.path.join(out_root, x["path"])) for x in old.get("files", []))
+        fresh = old and old.get("src", {}).get("sha256") == h and old.get("norm") == norm and \
+            old.get("q_step", 0) == Q_STEP.get(code, 0) and all(os.path.isfile(os.path.join(out_root, x["path"])) for x in old.get("files", []))
         if fresh and not a.force:
             same += 1
             continue
@@ -407,6 +417,8 @@ def main():
                               "files": rows, "bytes": sum(r["bytes"] for r in rows)}
         if klass(code) in CARD_NORM:
             man["codes"][code]["norm"] = list(CARD_NORM[klass(code)])
+        if Q_STEP.get(code, 0):
+            man["codes"][code]["q_step"] = Q_STEP[code]
         print("%8d  %s (%d files)" % (man["codes"][code]["bytes"], name, len(rows)))
     man["missing"], man["empty"] = missing, empty
     man["total_bytes"] = sum(c["bytes"] for c in man["codes"].values())

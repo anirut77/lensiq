@@ -63,17 +63,11 @@ PARK_CLASSES = set()
 ANIM_CLASSES = {"AN"}
 OUTLINE_CLASSES = set("PSVZK") | {"SM"}
 # looked at by eye (things a pixel check cannot see) or held by an owner cap; a code here FAILS until the owner sends a new file
-# or decides (remove the line then). Slot S34 (owner entries 151-156, option b): AP06 B01 V06 came back fixed; the 11 codes that fit
-# the owner's 800 KB cap for image set 5 are swapped in; the other 7 of set 5 pass (band-free) but wait for the owner's cap
-# decision; V06 / K05 pass but have no page placement (design round, entry 155)
+# or decides (remove the line then). Slot S34 (owner entries 151-156): AP06 B01 V06 came back fixed; the 11 codes that fit the
+# owner's 800 KB cap for image set 5 were swapped in (S34b). Slot S34c (owner entry 157, parked 124 APPROVED): the other 7 of
+# set 5 (T08 T20 TP01 TP10 TP14 TS05 DY8, band-free) are swapped in under a second cap (ux-s34c-1216), so only V06 / K05 stay
+# held: they pass but have no page placement (design round, entry 155)
 MANUAL = {
-    "T08": "ชุดภาพที่ 5 เกินเพดาน 800 KB ที่เจ้าของอนุมัติ (ข้อ 155) — ภาพผ่านแล้ว (ไม่มีแถบ) รอเจ้าของตัดสินเพดาน",
-    "T20": "ชุดภาพที่ 5 เกินเพดาน 800 KB ที่เจ้าของอนุมัติ (ข้อ 155) — ภาพผ่านแล้ว (ไม่มีแถบ) รอเจ้าของตัดสินเพดาน",
-    "TP01": "ชุดภาพที่ 5 เกินเพดาน 800 KB ที่เจ้าของอนุมัติ (ข้อ 155) — ภาพผ่านแล้ว (ไม่มีแถบ) รอเจ้าของตัดสินเพดาน",
-    "TP10": "ชุดภาพที่ 5 เกินเพดาน 800 KB ที่เจ้าของอนุมัติ (ข้อ 155) — ภาพผ่านแล้ว (ไม่มีแถบ) รอเจ้าของตัดสินเพดาน",
-    "TP14": "ชุดภาพที่ 5 เกินเพดาน 800 KB ที่เจ้าของอนุมัติ (ข้อ 155) — ภาพผ่านแล้ว (ไม่มีแถบ) รอเจ้าของตัดสินเพดาน",
-    "TS05": "ชุดภาพที่ 5 เกินเพดาน 800 KB ที่เจ้าของอนุมัติ (ข้อ 155) — ภาพผ่านแล้ว (ไม่มีแถบ) รอเจ้าของตัดสินเพดาน",
-    "DY8": "ชุดภาพที่ 5 เกินเพดาน 800 KB ที่เจ้าของอนุมัติ (ข้อ 155) — ภาพผ่านแล้ว (ไม่มีแถบ) รอเจ้าของตัดสินเพดาน",
     "V06": "ผ่านแล้ว (กลางภาพว่าง) แต่ยังไม่มีจุดวางบนหน้า — รอรอบออกแบบ (ข้อ 155)",
     "K05": "ผ่านแล้ว (2480x500) แต่ยังไม่มีจุดวางบนหน้า — รอรอบออกแบบ (ข้อ 155)",
 }
