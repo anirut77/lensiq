@@ -57,6 +57,9 @@
 // lensiq-ux-art.js bytes change again (WIRED / DECK blocks: the other 7 set-5 codes swapped in), so its one MODULES entry is
 // "lensiq-ux-art.js?v=5" (was ?v=4). F6's digest is re-taken with exactly one changed file, lensiq-ux.js (that ?v only).
 // Only the ?v literal and the one digest in F6 changed; nothing else. Numbered past repo and field.
+// RE-LOCK relock16 (2026-12-16, slot S38 beta-s38-1216 on main 9259cdde, OWNER-APPROVED entries 158 + 159 and 132 item 5 ?v / hash
+//      relocks): F6's one digest is re-taken; inside it every page changed only lensiq-config.js?v=32 -> 33, and lensiq-config.js
+//      gets the tester-link block (CN_WEST off, paid-layer loader, entry 159). Only the digest changes. ~/LENSIQ-field/evals/ux-s10f-art4-1213/relock16/
 "use strict";
 const test = require("node:test");
 const assert = require("node:assert/strict");

@@ -21,6 +21,10 @@
 //      chat 2026-12-16) and entry 132 item 5 ?v / hash relocks): A8 re-pins lensiq-config.js, whose one change is the tester-link block
 //      (?beta=1 / ?beta=0, off by default; every default line unchanged). Only this sha256 value changed; every other pin, page list and
 //      assertion unchanged. Numbered past repo and field.
+// RE-LOCK relock15 (2026-12-16, slot S38 beta-s38-1216 on main 9259cdde, OWNER-APPROVED entries 158 + 159 and 132 item 5 ?v / hash
+//      relocks): A8 re-pins tarot, zodiac, horoscope, numbers, iching, dream, luckycolor, fortune .html and lensiq-config.js; pages: lensiq-config.js?v=32 -> 33 only;
+//      lensiq-config.js: tester-link block
+//      (CN_WEST off, paid-layer loader, entry 159). Only the pinned sha256 values change. ~/LENSIQ-field/evals/ux-s13-say-1214/relock15/
 "use strict";
 // tests/unit/ux-s13-say-1214.test.js — UX slot S13 (owner inbox entry 131, phase 1): "ฟังหมอฮู้อ่าน", read the fortune result
 // aloud with the browser's own speech (window.speechSynthesis), inside S3's result frame (lensiq-ux-result.js), behind the ONE
