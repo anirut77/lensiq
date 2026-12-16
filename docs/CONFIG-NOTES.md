@@ -241,6 +241,6 @@ before the config on the fortune pages, so in beta the config itself loads `fort
 nav.js's merit-hook pages. Every default line above stays false. Never on a `?kiosk` / `?booth` load and never in a
 customer bundle (the operator lock `LENSIQ_RESEARCH_DEMO = false` of `tools/build-site.mjs --customer`). On the fortune reading
 pages it appends `lensiq-beta.js?v=1` once: the "ช่วงทดสอบ ใช้ฟรี" badge and the anonymous feedback box at the end of each
-reading (sent to `<LENSIQ_API_BASE>/v1/beta/feedback`, else to the test Worker lensiq-api-test, which the 19 reading pages'
-CSP allows as their one extra connect-src origin: owner entry 164, runbook section 4 option A). Deploy steps: docs/BETA-FEEDBACK-RUNBOOK.md. Tests:
+reading (sent to `<LENSIQ_API_BASE>/v1/beta/feedback` only; the reading pages set none yet, so the box says "not yet" and
+sends nothing: runbook section 4, option C until option B is decided). Deploy steps: docs/BETA-FEEDBACK-RUNBOOK.md. Tests:
 tests/unit/beta-s38-1216.test.js, tests/e2e/beta-s38-1216.e2e.mjs.

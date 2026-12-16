@@ -29,19 +29,6 @@ const ORIGIN_RE = /^https?:\/\/[A-Za-z0-9.\-:[\]]+\/?$/;
 
 export const TURNSTILE_ORIGIN = "https://challenges.cloudflare.com";
 
-/** Tester link (owner entries 158 + 164, docs/BETA-FEEDBACK-RUNBOOK.md section 4 option A): the reading pages where
- *  lensiq-config.js loads lensiq-beta.js (only for a browser that opened ?beta=1) allow this one extra connect-src origin,
- *  the test Worker (deploy/public-site.json apiBase), so a tester's rating can be sent. An allowance sends nothing by
- *  itself: for a normal visitor nothing on these pages contacts it. Every other page keeps the configured policy. */
-export const BETA_FEEDBACK_ORIGIN = "https://lensiq-api-test.anirut-s-4df.workers.dev";
-export const BETA_PAGES = Object.freeze(["faceread", "palm", "horoscope", "tarot", "iching", "bazi", "taksa", "lek7", "numbers", "fengshui",
-  "dream", "zodiac", "compat", "astro", "lifegraph", "planner", "luckycolor", "petread", "report"].map(p => p + ".html"));
-
-/** The policy one page gets: the configured policy, plus BETA_FEEDBACK_ORIGIN on BETA_PAGES. */
-export function pagePolicy(name, configSrc, connect = []) {
-  return configuredPolicy(configSrc, BETA_PAGES.includes(name) ? connect.concat(BETA_FEEDBACK_ORIGIN) : connect);
-}
-
 /** Google Identity Services ("Sign in with Google") — the exact paths Google documents for a CSP, nothing broader. */
 export const GSI = {
   script: "https://accounts.google.com/gsi/client",
@@ -180,12 +167,13 @@ function main(argv) {
     files.push(resolve(args[i]));
   }
   if (!files.length) for (const f of readdirSync(repo).filter(f => f.endsWith(".html")).sort()) files.push(join(repo, f));
+  const pol = configuredPolicy(cfg, connect);
   let changed = 0, bad = 0;
   for (const f of files) {
     const html = readFileSync(f, "utf8");
-    const name = f.slice(repo.length + 1) || f;
-    const out = apply(html, pagePolicy(name, cfg, connect));
+    const out = apply(html, pol);
     const problems = lint(html);
+    const name = f.slice(repo.length + 1) || f;
     if (problems.length) { bad++; console.log(`WARN ${name}: ${problems.join(", ")} (blocked by the policy)`); }
     if (out === html) continue;
     changed++;

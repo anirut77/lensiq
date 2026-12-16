@@ -4,8 +4,8 @@
  * What is sent, and only after the person taps send: page id, reading section id, rating (up / down), the optional comment
  * (at most 300 characters, phone and e-mail shapes removed here and again on the server), page language, app version, time.
  * Nothing else: no reading input, no name, no date, no photo, no device or browser details, no cookie (credentials omitted),
- * no referrer. Sent to <LENSIQ_API_BASE>/v1/beta/feedback when a page sets it, else to the test Worker TEST_ORIGIN (lensiq-api-test
- * only; the reading pages' CSP allows that one origin, owner entry 164 / runbook section 4 option A).
+ * no referrer. Sent to <LENSIQ_API_BASE>/v1/beta/feedback only (Worker lensiq-api-test). The reading pages set no API base yet
+ * (runbook section 4: option C until option B is decided), so the box says "not yet" and sends nothing.
  * Hidden while the crisis net or the calm state is on. Locked tests: tests/unit/beta-s38-1216.test.js, tests/e2e/beta-s38-1216.e2e.mjs. */
 (function (root) {
   "use strict";
@@ -15,23 +15,22 @@
   var APP_VERSION = "0.10.0-b1";
   var MAX_TEXT = 300;
   var FIELDS = ["page", "section", "rating", "text", "lang", "version", "ts"];
-  /** the test Worker (deploy/public-site.json apiBase); tools/csp-meta.mjs BETA_FEEDBACK_ORIGIN is the same origin */
-  var TEST_ORIGIN = "https://lensiq-api-test.anirut-s-4df.workers.dev";
   var TEXT = {
     th: {
       badge: "ช่วงทดสอบ ใช้ฟรี", question: "ตรงใจไหม", up: "ตรงใจ", down: "ไม่ตรงใจ", textLabel: "อยากให้ปรับอะไร (ไม่บังคับ)",
       hint: "อย่าใส่ข้อมูลส่วนตัว", notice: "เก็บคะแนน/ข้อความแบบไม่ระบุตัวตนเพื่อปรับปรุงคำทำนาย", send: "ส่ง", pick: "เลือก 👍 หรือ 👎 ก่อน",
-      thanks: "ขอบคุณสำหรับความเห็น", failed: "ส่งไม่สำเร็จ ลองใหม่ภายหลัง"
+      thanks: "ขอบคุณสำหรับความเห็น", failed: "ส่งไม่สำเร็จ ลองใหม่ภายหลัง", notyet: "ยังส่งความเห็นไม่ได้ในช่วงนี้"
     },
     en: {
       badge: "Test period: free to use", question: "Did this reading feel right?", up: "Feels right", down: "Not quite",
       textLabel: "What should we improve? (optional)", hint: "Please don't include personal details",
       notice: "Ratings and comments are kept anonymously to improve the readings.", send: "Send", pick: "Choose 👍 or 👎 first",
-      thanks: "Thank you for your feedback", failed: "Could not send right now. Please try again later."
+      thanks: "Thank you for your feedback", failed: "Could not send right now. Please try again later.", notyet: "Feedback can't be sent yet."
     },
     zh: {
       badge: "测试期间免费使用", question: "这次解读贴切吗？", up: "贴切", down: "不太贴切", textLabel: "希望改进什么（选填）", hint: "请勿填写个人信息",
-      notice: "评分和文字以匿名方式保存，用于改进解读。", send: "发送", pick: "请先选择 👍 或 👎", thanks: "谢谢您的反馈", failed: "暂时无法发送，请稍后再试。"
+      notice: "评分和文字以匿名方式保存，用于改进解读。", send: "发送", pick: "请先选择 👍 或 👎", thanks: "谢谢您的反馈", failed: "暂时无法发送，请稍后再试。",
+      notyet: "暂时还不能发送反馈。"
     }
   };
   /** @param {any} l @returns {"th"|"en"|"zh"} */
@@ -55,8 +54,6 @@
     var b = String((w && w.LENSIQ_API_BASE) || "").trim();
     return /^https?:\/\/[^\s/]+/.test(b) ? b.replace(/\/+$/, "") + "/v1/beta/feedback" : null;
   }
-  /** where the box sends: the page's API base when set, else the test Worker @param {any} w the window */
-  var sendTo = function (w) { return endpoint({ LENSIQ_API_BASE: (w && w.LENSIQ_API_BASE) || TEST_ORIGIN }); };
   /** the payload: these seven fields only, whatever else is handed in; null without a valid rating
    *  @param {{page?: any, section?: any, rating?: any, text?: any, lang?: any}} o */
   function payload(o) {
@@ -67,7 +64,7 @@
       version: APP_VERSION, ts: new Date().toISOString() };
   }
   var api = { APP_VERSION: APP_VERSION, MAX_TEXT: MAX_TEXT, FIELDS: FIELDS, TEXT: TEXT, scrub: scrub, pageId: pageId, sectionId: sectionId,
-    endpoint: endpoint, payload: payload, TEST_ORIGIN: TEST_ORIGIN, sendTo: sendTo };
+    endpoint: endpoint, payload: payload };
   if (isNode) { module.exports = api; return; }
   W.LQBeta = api;
   var D = W.document;
@@ -133,8 +130,8 @@
       if (busy || box.getAttribute("data-sent") === "1") return;
       var p = payload({ page: pageId(W.location && W.location.pathname), section: section, rating: rating, text: ta.value, lang: lang() });
       if (!p) { say("pick"); return; }
-      var ep = sendTo(W);
-      if (!ep || typeof W.fetch !== "function") { say("failed"); return; }
+      var ep = endpoint(W);
+      if (!ep || typeof W.fetch !== "function") { say("notyet"); return; }
       busy = true; /** @type {any} */ (send).disabled = true;
       W.fetch(ep, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(p), credentials: "omit", cache: "no-store",
         referrerPolicy: "no-referrer", mode: "cors" })
@@ -148,6 +145,7 @@
         .then(function () { busy = false; });
     });
     [badge, q, rates, label, ta, hint, send, notice, status].forEach(function (e) { box.appendChild(e); });
+    if (!endpoint(W)) status.setAttribute("data-state", "notyet"); // say so up front: no API base on this page = nothing can be sent yet
     fill(box);
     return box;
   }

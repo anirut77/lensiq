@@ -52,7 +52,7 @@ Limits on the route: 20 per caller per hour, `BETA_FEEDBACK_GLOBAL_DAY` (default
 deployment's `DAILY_REQUEST_CAP` and `D1_WRITE_BUDGET`. Not behind the tester code. Turnstile is not used: the fortune
 pages do not load it today (open question in the S38 report).
 
-## 4. Let the fortune pages reach the API (decided: owner entry 164, option A built)
+## 4. Let the fortune pages reach the API (option C for now; option B parked, item 135)
 
 Owner rule (entry 159): normal visitors stay exactly as today; the API client and feedback code load only with the beta flag;
 no `/api/fortune` calls; `LENSIQ_TESTER_GATE` untouched; only the `lensiq-api-test` origin may be added to `connect-src`.
@@ -60,17 +60,12 @@ no `/api/fortune` calls; `LENSIQ_TESTER_GATE` untouched; only the `lensiq-api-te
 the API client, the member script and the fortune hook) and `LENSIQ_TESTER_GATE`. It is therefore NOT used, and it is
 not changed.
 
-**Chosen: option A** (owner entry 164, CTO call on parked 126(3), 2026-12-16). Built as:
-- `tools/csp-meta.mjs` exports `BETA_FEEDBACK_ORIGIN` (the test Worker, the same origin as `deploy/public-site.json`
-  apiBase) and `BETA_PAGES` (the 19 reading pages where `lensiq-config.js` loads `lensiq-beta.js`). `pagePolicy()` gives
-  those pages the configured policy plus that one `connect-src` origin; every other page keeps today's policy.
-  `node tools/csp-meta.mjs --check` (CI) checks each page against its own policy.
-- `lensiq-beta.js` (loaded only with the flag) sends to `LENSIQ_API_BASE` when a page sets it, else to that test origin.
-- An allowance sends nothing by itself: a normal visitor loads no new file and makes no request; `LENSIQ_API_BASE` stays
-  `""`, `LENSIQ_TESTER_GATE` and `deploy/public-site.json` are untouched, and there are still no `/api/fortune` calls.
-- A customer bundle carries the same CSP text; the beta flag is locked off there (`LENSIQ_RESEARCH_DEMO = false`), so
-  nothing uses it.
-- Until the Worker route is enabled (sections 2-3), a tester's send gets a 404 and the box says "ส่งไม่สำเร็จ".
+**Now: option C** (coordinator decision after owner entry 164, item 135, 2026-12-16). Option A was built and taken out
+again: a customer bundle copies the repo pages and scripts, and the locked build-site "--customer CLI" test forbids the test
+host / any workers.dev origin in a customer bundle. Option B (origin added by `tools/build-site.mjs` for the public site only)
+needs approval to touch build-site and is parked. Until then the reading pages set no API base and allow no extra origin, so
+the box shows "ยังส่งความเห็นไม่ได้ในช่วงนี้" (EN / ZH the same) and sends nothing; the badge, the full readings and the box
+itself work. Every page keeps today's CSP; `deploy/public-site.json` and `LENSIQ_TESTER_GATE` are untouched.
 
 The options that were on the table:
 - A. `lensiq-beta.js` (beta only) carries the test API origin as its own endpoint, and the 19 reading pages' CSP meta gets
