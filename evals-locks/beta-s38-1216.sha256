@@ -10,3 +10,8 @@ e0b199591edfbf47745d337ee732598e69b2bdfc5aac38667bedad4a7ccc3d22  relock1/tests/
 d8a227253defead6d8e2c926d2cc13248397855f780b8491e4a2d325d7844234  tests/unit/beta-s38-1216.test.js  # repo file (same commit as lock 2026-12-16T01:35:25Z; field: ~/LENSIQ-field/evals/beta-s38-1216/relock1/tests/unit/beta-s38-1216.test.js)
 e0b199591edfbf47745d337ee732598e69b2bdfc5aac38667bedad4a7ccc3d22  tests/e2e/beta-s38-1216.e2e.mjs  # repo file (same commit as lock 2026-12-16T01:35:25Z; field: ~/LENSIQ-field/evals/beta-s38-1216/relock1/tests/e2e/beta-s38-1216.e2e.mjs)
 # field only relock1/REASON.txt (lock 2026-12-16T01:35:25Z: no repo file uses it)
+# locked 2026-12-16T01:36:24Z (tools/eval-guard.mjs lock, 2 files)
+c3a2f982854cf5dd9a8459385364abb4075b1259a0c1cb066a64387f35ca7eec  relock2/tests/unit/beta-s38-1216.test.js
+9373dc0688a7d7fb7e14c47992ac64f3e2ef33dccd4250577be2ddc8cde4f1cd  relock2/REASON.txt
+c3a2f982854cf5dd9a8459385364abb4075b1259a0c1cb066a64387f35ca7eec  tests/unit/beta-s38-1216.test.js  # repo file (same commit as lock 2026-12-16T01:36:24Z; field: ~/LENSIQ-field/evals/beta-s38-1216/relock2/tests/unit/beta-s38-1216.test.js)
+# field only relock2/REASON.txt (lock 2026-12-16T01:36:24Z: no repo file uses it)

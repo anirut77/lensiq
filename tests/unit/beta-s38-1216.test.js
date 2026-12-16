@@ -39,6 +39,10 @@
 //     nav.js too late to load fortune-paid.js. C10 added: with the flag on, lensiq-config.js itself loads fortune-negstate.js?v=1
 //     then fortune-paid.js?v=1 once on nav.js's merit-hook pages; never twice, never when off, never on other pages.
 //   Nothing else changed.
+// RE-LOCK relock2 (2026-12-16, slot S38, same owner approval, entry 159; ~/LENSIQ-field/evals/beta-s38-1216/relock2/): fixture bug in
+//   relock1's C10: the document stand-in fakeDoc() answered querySelector only for lensiq-ux.js / lensiq-beta.js, so C10's "not when
+//   fortune-paid.js is already there" case could never see the existing tag. fakeDoc() now also answers for fortune-paid.js.
+//   No assertion, list or expected value changed.
 const test = require("node:test");
 const assert = require("node:assert/strict");
 const fs = require("node:fs");
@@ -76,7 +80,7 @@ function fakeDoc(existing = []) {
   return {
     readyState: "complete", made, added, currentScript: { src: "http://localhost/lensiq-config.js?v=99" },
     createElement: el, getElementById: () => null, addEventListener() {},
-    querySelector: sel => { const hit = existing.find(s => ["lensiq-ux.js", "lensiq-beta.js"].some(f => sel.includes(f) && s.includes(f))); return hit ? { src: hit } : null; },
+    querySelector: sel => { const hit = existing.find(s => ["lensiq-ux.js", "lensiq-beta.js", "fortune-paid.js"].some(f => sel.includes(f) && s.includes(f))); return hit ? { src: hit } : null; },
     querySelectorAll: () => [],
     documentElement: { classList: { contains: () => false, add() {}, remove() {} }, lang: "th", appendChild(c) { added.push(c); return c; } },
     head: { appendChild(c) { added.push(c); return c; } },
