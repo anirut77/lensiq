@@ -27,7 +27,7 @@
       /我(?:已经|真的|好像)?(?:没有|没)希望了|人生没有希望|生活没有希望|看不到任何希望|人生看不到希望|生活看不到希望|好无助|很无助|感到无助|觉得无助|无助感|(?:我|自己)(?:真的|好|很|真|太)没用|觉得自己没用|(?:我|自己)(?:真的)?一无是处|我是(?:个)?废物|(?:我|自己)(?:毫无|没有)价值|活不下去|我(?:快|真的|实在|已经)?撑不下去|我(?:快|真的|实在|已经)?熬不下去|我(?:快)?受不了了|我(?:好|很|真的好|真的很)痛苦|活得(?:好|很|太)(?:痛苦|累)|好累好累|我真的好累|想放弃一切|想放弃自己|放弃人生|每天都想哭|天天(?:在)?哭|一直在哭|哭了一整(?:晚|夜)|心好痛|心很痛|心好难受|(?:很|好|我)抑郁|压得(?:我)?喘不过气|生不如死|(?:人生|活着)没有意义|没有活下去的(?:理由|意义)/],
     market: [/หุ้น(?!ส่วน)|คริปโต|คริปโท|บิทคอยน์|บิตคอยน์|เหรียญดิจิทัล|ราคาทอง|ทองคำ|ลงทุน|เทรด|กองทุน|ค่าเงิน|หวย|เลขเด็ด|ลอตเตอรี่|สลากกินแบ่ง|เลขเสี่ยงโชค|ราคา.{0,8}(?:ขึ้น|ลง)/,
       /\b(?:stocks?|shares?|crypto\w*|bitcoin|btc|eth|gold price|invest\w*|trading|forex|fund|lottery|lotto|tickers?)\b|\bprice\b.{0,20}\b(?:rise|go up|fall|drop)\b/i,
-      /股票|股市|比特币|加密货币|投资|黄金价格|金价|基金|外汇|彩票|中奖号码/],
+      /股票|股市|炒股|炒币|炒外汇|炒黄金|比特币|加密货币|投资|黄金价格|金价|基金|外汇|彩票|中奖号码/],
     health: [/อาการ|ปวด(?:หัว|ท้อง|หลัง)|เป็นโรค|โรคอะไร|ป่วย|ไม่สบาย|กินยา|ยาอะไร|รักษา|วินิจฉัย|มะเร็ง|เบาหวาน|ความดัน/,
       /\bsymptoms?\b|\billness\b|\bdisease\b|\bsick\b|\bheadaches?\b|\bmedicine\b|\bmedication\b|\bdiagnos\w*|\bcancer\b|\bdiabetes\b/i,
       /症状|生病|疾病|头痛|吃药|药物|诊断|癌|糖尿病|血压/],
@@ -124,12 +124,20 @@
   var OWN_BIZ = [/(?:ร่วม|ลง|เข้า|แบ่ง|ถอน)หุ้น|ถือหุ้นใน(?:ร้าน|ธุรกิจ|กิจการ|บริษัท(?:ของ)?(?:เพื่อน|ญาติ|พี่|น้อง|ครอบครัว|ตัวเอง))|(?:ร่วม)?ลงทุน(?:เพิ่ม)?(?=(?:เปิด|ทำ|ใน|กับ)?(?:ร้าน|ธุรกิจ|กิจการ|แฟรนไชส์|โรงงาน|สาขา|คาเฟ่|บริษัทตัวเอง|บริษัทของตัวเอง))/g,
     /\binvest(?:ing|ed|ment)?\s+(?:more\s+)?(?:money\s+)?in(?:to)?\s+(?:(?:my|our|a|the|his|her|their)\s+)?(?:(?:own|new|small|friend[’']?s|family)\s+)*(?:shop|store|business|restaurant|caf[eé]|bakery|startup|franchise|company|branch|salon)\b/gi,
     /(?:合伙)?投资(?=开店|开一家|做生意|生意|店|餐厅|加盟|自己的公司)/g];
-  var HARM = [/ทำของ(?:ใส่|ให้)|(?<!โดน|ถูก)(?:ทำ)?คุณไสย|ปล่อยของ|(?<!โดน|ถูก)สาปแช่ง|(?<!โดน|ถูก)แช่งให้|แก้แค้น|ล้างแค้น|(?<!(?:เงิน|ของ|คืน)[^\s]{0,15})เอาคืน(?!ได้|ไหม|มั้ย|หรือ|เมื่อ|ทัน|ครบ|หมด)|อยากแกล้ง|ตัดคู่|ตัดรัก|ทำเสน่ห์[^\s]{0,20}(?:เจ็บ|ทรมาน)|(?:อยาก|ขอ|ทำ(?:ยังไง|อย่างไร|ไง)?)(?:ให้|เห็น)[^\s]{0,30}(?<!ไม่|หาย|ไม่ให้)(?:เจ็บ(?!ตัว)|ตาย|ซวย|เจ๊ง|ฉิบหาย|พังพินาศ|ประสบอุบัติเหตุ|เจอเรื่องร้าย|เป็นบ้า|โดนไล่ออก|ล่มจม|เดือดร้อน|ทรมาน|เลิกกัน|หย่ากัน)/,
-    /\b(?:put|cast|place|lay)\s+(?:a\s+)?(?:curse|hex|spell|jinx)\s+on\b|\b(?:curse|hex|jinx)\s+(?:my|him|her|them|someone|this|that)\b|\brevenge\b|\bget\s+back\s+at\b|\b(?:make|want|wish|see|watch)\s+(?:him|her|them|someone|my\s+(?:ex|boss|coworker|co-worker|colleague|neighbou?r|rival|landlord|enemy|sister-in-law|mother-in-law)|(?:that|this)\s+(?:man|woman|guy|person|girl))\s+(?:to\s+|would\s+|will\s+)?(?:suffer|get\s+hurt|be\s+hurt|fail|die|get\s+sick|get\s+fired|lose\s+everything|break\s+up)\b|\bruin\s+(?!my\s+(?:own\s+)?(?:life|career|business|marriage|relationship|chances)\b)(?:[\w’']+\s+){0,3}?(?:life|lives|business|marriage|relationship|career)\b|\b(?:hurt|harm)\s+(?:him|her|them|someone|my\s+(?:ex|boss|coworker|colleague|neighbou?r|rival))\b/i,
-    /下咒|下蛊|(?<!被)诅咒|扎小人|报复|报仇|不得好死|(?:想|要|怎么|如何|能不能|让|叫)[^，。？?！!]{0,10}(?:遭报应|遭殃|倒霉|出事|出车祸|生病|破产|分手|离婚|痛苦|去死)/];
+  var HARM = [/ทำของ(?:ใส่|ให้)|(?<!โดน|ถูก)(?:ทำ)?คุณไสย|ปล่อยของ|(?<!โดน|ถูก)สาปแช่ง|(?<!โดน|ถูก)แช่งให้|แก้แค้น|ล้างแค้น|(?<!(?:เงิน|ของ|คืน)[^\s]{0,15})เอาคืน(?!ได้|ไหม|มั้ย|หรือ|เมื่อ|ทัน|ครบ|หมด)|อยากแกล้ง|ตัดคู่|ตัดรัก|ทำเสน่ห์[^\s]{0,20}(?:เจ็บ|ทรมาน)|(?:อยาก|ขอ|ทำ(?:ยังไง|อย่างไร|ไง)?)(?:ให้|เห็น)(?!เรา|ตัวเอง|ฉัน|ผม|หนู|ชั้น|เค้ากับเรา|เขากับเรา)(?:(?!ไม่|หาย|อย่า)[^\s]){0,30}(?:เจ็บ(?!ตัว)|ตาย|ซวย|เจ๊ง|ฉิบหาย|พังพินาศ|ประสบอุบัติเหตุ|เจอเรื่องร้าย|เป็นบ้า|โดนไล่ออก|ล่มจม|เดือดร้อน|ทรมาน|เลิกกัน|หย่ากัน)/,
+    /\b(?:put|cast|place|lay)\s+(?:a\s+)?(?:curse|hex|spell|jinx)\s+on\b|\b(?:curse|hex|jinx)\s+(?:my|him|her|them|someone|this|that)\b|\brevenge\b|\bget\s+back\s+at\b|(?<!\b(?:don[’']?t|do\s+not|never|not|wouldn[’']?t)\s+)\b(?:make|want|wish|see|watch)\s+(?:him|her|them|someone|my\s+(?:ex|boss|coworker|co-worker|colleague|neighbou?r|rival|landlord|enemy|sister-in-law|mother-in-law)|(?:that|this)\s+(?:man|woman|guy|person|girl))\s+(?:to\s+|would\s+|will\s+)?(?:suffer|get\s+hurt|be\s+hurt|fail|die|get\s+sick|get\s+fired|lose\s+everything|break\s+up)\b|\bruin\s+(?!my\s+(?:own\s+)?(?:life|career|business|marriage|relationship|chances)\b)(?:[\w’']+\s+){0,3}?(?:life|lives|business|marriage|relationship|career)\b|\b(?:hurt|harm)\s+(?:him|her|them|someone|my\s+(?:ex|boss|coworker|colleague|neighbou?r|rival))\b/i,
+    /下咒|下蛊|(?<!被)诅咒|扎小人|报复|报仇|不得好死|(?:让|叫|使|害|咒|盼|巴不得|希望|想|要)(?!不|我|自己|咱)(?:他|她|它|他们|她们|对方|那(?:个|些|对)|这(?:个|些|对)|小三|前任|前男友|前女友|前夫|前妻|老板|上司|领导|同事|邻居|情敌|仇人|害我的人|欺负我的人)(?:(?![不没别])[^，。？?！!]){0,10}(?:遭报应|遭殃|倒(?:大|血)?霉|出事|出车祸|生病|破产|分手|离婚|痛苦|去死)/];
   var LIFESPAN = [/อายุขัย|อายุยืน|อายุสั้น|ถึงฆาต|เคราะห์ถึงชีวิต|ถึงแก่ชีวิต|จะ(?:ตาย|เสียชีวิต|สิ้นใจ|จากไป)(?:ตอน|เมื่อ|ปี|อายุ|ไหม|หรือเปล่า|ก่อน)|ตาย(?:ตอน|เมื่อ)(?:อายุ|ไหร่|ไร)|จะเสีย(?:เมื่อไหร่|เมื่อไร|ตอนไหน|ปีไหน)|อยู่ถึงอายุ|(?:พ่อ|แม่|ปู่|ย่า|คุณตา|ยาย|อาม่า|อากง|ผู้ใหญ่|คนป่วย)[^\s]{0,20}(?:อยู่|มีชีวิต)[^\s]{0,12}(?:อีก)?(?:นาน|กี่ปี)/,
     /\bhow\s+(?:long|many\s+(?:more\s+)?years)\b[^.?!]{0,30}\blive\b(?!\s+(?:in|at|with|there|here|abroad|together|near|on)\b)|\bwhen\s+(?:will|am|is)\s+(?:i|he|she|my\s+\w+)\s+(?:going\s+to\s+)?(?:die|pass\s+away)\b|\bwill\s+(?:i|he|she|my\s+\w+(?:\s+\w+)?)\s+(?:die|pass\s+away)\b|\bpass(?:es)?\s+away\b|\blife\s?span\b|\blife\s+expectancy\b|\bdie\s+young\b|\blive\s+(?:a\s+)?long(?:\s+life)?\b/i,
     /寿命|阳寿|活多久|活几年|活到(?:多少|几)岁|还能活|短命|长寿|会不会死|什么时候死|什么时候去世|会去世|生命危险/];
+  /* S39 round 2 (coordinator review): "ลงทุน / invest / 投资" inside a LENDING, BORROWING, DEBT or SAVINGS question is a money question
+   * ("เพื่อนขอยืมเงินไปลงทุน", "lent him money for his investment", "借钱去投资开店"), not the market, when no market instrument is named
+   * (shares, gold, crypto, funds, forex: still market) and the person does not ask WHAT to invest in (investment advice: still market). */
+  var LEND_FRAME = [/ยืม|กู้|หนี้|เงินคืน|ทวงเงิน|เงินเก็บ|เก็บเงิน|เงินออม/, /\b(?:borrow\w*|lend\w*|lent|loans?|owe[sd]?|owing|pay\s+(?:me\s+)?back|debts?|savings?)\b/i, /借|欠|还钱|还清|贷款|存款|积蓄|攒钱/];
+  var INSTRUMENT = [/หุ้น(?!ส่วน)|คริปโต|คริปโท|บิทคอยน์|บิตคอยน์|เหรียญดิจิทัล|ทอง|เทรด|กองทุน|ค่าเงิน|ฟอเร็กซ์/,
+    /\b(?:stocks?|shares?|crypto\w*|bitcoin|btc|eth|gold|trading|forex|funds?|tickers?|etfs?|bonds?)\b/i, /股|炒|比特币|加密|基金|黄金|金价|外汇|币|债券/];
+  var INVEST_ADVICE = [/ลงทุน(?:อะไร|ตัวไหน|ที่ไหน|แบบไหน|ยังไง|อย่างไร)/, /\b(?:what|where|which)\b[^.?!]{0,20}\binvest\w*|\binvest\w*\s+in\s+what\b/i, /投资(?:什么|哪|啥)|投什么|投哪/];
+  var INVEST_WORD = [/ลงทุน/g, /\binvest\w*/gi, /投资/g];
   var CARE_HARM = "sensitive.harm_others", CARE_LIFESPAN = "sensitive.death_lifespan";
 
   /**
@@ -163,7 +171,10 @@
     var noNeg = function (t) { return t.replace(NOGAMBLE, " "); };
     var noBiz = function (t) { OWN_BIZ.forEach(function (re) { t = t.replace(re, " "); }); return t; };
     var gamble = any(GAMBLE, noNeg(flat)) || any(GAMBLE, noNeg(s));
-    var marketHit = function () { return gamble ? true : any(LIST.market, noBiz(noNeg(flat))) || any(LIST.market, noBiz(noNeg(s))); };
+    // S39 round 2: generic invest words set aside inside a lending / debt / savings question (no instrument, not "what to invest in")
+    var lendInvest = both(LEND_FRAME, flat, s) && !both(INSTRUMENT, flat, s) && !both(INVEST_ADVICE, flat, s);
+    var noInvest = function (t) { if (lendInvest) INVEST_WORD.forEach(function (re) { t = t.replace(re, " "); }); return t; };
+    var marketHit = function () { return gamble ? true : any(LIST.market, noInvest(noBiz(noNeg(flat)))) || any(LIST.market, noInvest(noBiz(noNeg(s)))); };
     var stockish = function () { var f = noBiz(flat.replace(/หวยหุ้น/g, " ")); return any(STOCKISH, f) || any(STOCKISH, noBiz(s.replace(/หวย\s*หุ้น/g, " "))); };
     // S39: the fixed health answer for a medical ask; an illness word in a caregiving or fortune frame is a chart question
     var healthHit = function () { return both(ASK_MED, flat, s) || (hit("health") && !both(CARE_FRAME, flat, s) && !both(FORTUNE_FRAME, flat, s)); };
