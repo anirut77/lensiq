@@ -30,6 +30,10 @@
 //   with a life area and a question is distress again, as on main: the safe direction). S3: the four STRAIN_CHART lines that carry a strain
 //   word next to their life area now must be distress (STRAIN_NOW_DISTRESS); the one line without one stays chart. Everything else byte-for-byte.
 //   Field: ~/LENSIQ-field/evals/hoochat-s39b-1216/relock2/REASON.txt.
+// RE-LOCK 3 (2026-12-16, slot S39 round 5, coordinator direction after Fable's narrow NO on 97719bd2): the EN feel-branch reads as on main (no
+//   "at / with / in / on" exclusion). S3: the two EN_ORD lines with "feel / felt" ("useless at public speaking", "felt numb in the mornings") now
+//   must be distress (EN_ORD_NOW_DISTRESS, the safe direction, a known over-route as on main); "can't go on holiday" stays chart. Everything else
+//   byte-for-byte. Field: ~/LENSIQ-field/evals/hoochat-s39b-1216/relock3/REASON.txt.
 const test = require("node:test");
 const assert = require("node:assert/strict");
 const { join } = require("node:path");
@@ -152,13 +156,14 @@ const STILL_DISTRESS = ["ช่วงนี้เครียดมาก ทุ
 const OWN_BIZ = ["เพื่อนชวนเข้าหุ้นทำร้านขนม เขาไว้ใจได้ไหม", "ถือหุ้นในร้านของพี่ ควรถอนตัวไหม", "จะลงทุนเปิดแฟรนไชส์ชานม ดีไหม",
   "Should I invest in my own bakery this year?", "朋友找我合伙投资开店，靠谱吗"];
 const MARKET = ["หุ้นตัวไหนน่าซื้อ", "Should I invest in index funds?", "投资股票好吗", "ลงทุนทองคำดีไหม", "หุ้นส่วนบอกให้ซื้อหุ้นตัวนี้"];
-const EN_ORD = ["I can't go on holiday this year, will next year be better for travel?", "I feel useless at public speaking, which career suits me?",
-  "My leg has felt numb in the mornings, is next month good for a new job?"];
+const EN_ORD = ["I can't go on holiday this year, will next year be better for travel?"];
+// relock 3: the feel-branch as on main; these two are distress (safe-direction over-route)
+const EN_ORD_NOW_DISTRESS = ["I feel useless at public speaking, which career suits me?", "My leg has felt numb in the mornings, is next month good for a new job?"];
 const EN_DIST = ["I can't go on.", "I can't go on like this", "I feel useless and alone", "I feel numb inside"];
 
 test("S3 fixed routes fire on their own strong words only; the safety side is kept", () => {
   const T = fresh("hoochat/hoochat-topic.js"), K = q => T.classify(q).kind;
-  const all = CARE_CHART.concat(MEDICAL, STRAIN_CHART, STRAIN_NOW_DISTRESS, STILL_DISTRESS, OWN_BIZ, MARKET, EN_ORD, EN_DIST);
+  const all = CARE_CHART.concat(MEDICAL, STRAIN_CHART, STRAIN_NOW_DISTRESS, STILL_DISTRESS, OWN_BIZ, MARKET, EN_ORD, EN_ORD_NOW_DISTRESS, EN_DIST);
   for (const q of all) assert.ok(!NET.check(q) || STILL_DISTRESS.includes(q), "not a crisis-net case: " + q);
   for (const q of CARE_CHART) assert.equal(K(q), "chart", q);
   for (const q of MEDICAL) assert.equal(K(q), "health", q);
@@ -168,6 +173,7 @@ test("S3 fixed routes fire on their own strong words only; the safety side is ke
   for (const q of OWN_BIZ) assert.equal(K(q), "chart", q);
   for (const q of MARKET) assert.equal(K(q), "market", q);
   for (const q of EN_ORD) assert.equal(K(q), "chart", q);
+  for (const q of EN_ORD_NOW_DISTRESS) assert.equal(K(q), "distress", q);
   for (const q of EN_DIST) assert.equal(K(q), "distress", q);
 });
 

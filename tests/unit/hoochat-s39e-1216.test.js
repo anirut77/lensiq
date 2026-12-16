@@ -15,6 +15,9 @@
 // RE-LOCK 1 (2026-12-16, slot S39 round 4, coordinator direction after Fable's second NO): the strain-word release is removed; P1: the three
 //   strain lines in STRAIN_CHART now must be distress (STRAIN_NOW_DISTRESS, the safe direction); the two EN ordinary lines stay chart. Everything
 //   else byte-for-byte. Field: ~/LENSIQ-field/evals/hoochat-s39e-1216/relock1/REASON.txt.
+// RE-LOCK 2 (2026-12-16, slot S39 round 5, coordinator direction after Fable's narrow NO on 97719bd2): the EN feel-branch reads as on main; P1:
+//   "I feel useless at public speaking, which career suits me?" moves from STRAIN_CHART to STRAIN_NOW_DISTRESS (the safe direction, a known
+//   over-route); "can't go on holiday" stays chart. Everything else byte-for-byte. Field: ~/LENSIQ-field/evals/hoochat-s39e-1216/relock2/REASON.txt.
 const test = require("node:test");
 const assert = require("node:assert/strict");
 const { join } = require("node:path");
@@ -32,8 +35,9 @@ const DISTRESS = [
   "I feel hopeless in my marriage, will it improve", "I feel hopeless on my own", "I just can't go on, will things get better",
   // builder-written look-alikes of the same rule
   "ท้อมาก เรื่องงาน อยากหายไปเลย จะดีขึ้นไหม", "压力好大，工作也丢了，想消失算了，会好吗", "so lonely since the move, should I just end it all"];
-const STRAIN_NOW_DISTRESS = ["เครียดมากเรื่องงาน จะดีขึ้นไหม", "so stressed at work, will it get better", "工作压力很大，会好转吗"];
-const STRAIN_CHART = ["I feel useless at public speaking, which career suits me?", "I can't go on holiday this year, will next year be better for travel?"];
+const STRAIN_NOW_DISTRESS = ["เครียดมากเรื่องงาน จะดีขึ้นไหม", "so stressed at work, will it get better", "工作压力很大，会好转吗",
+  "I feel useless at public speaking, which career suits me?"];
+const STRAIN_CHART = ["I can't go on holiday this year, will next year be better for travel?"];
 test("P1 strain + area + question is released only without self-harm / death / disappearance / no-way-out wording; Fable's EN lines stay distress", () => {
   for (const q of DISTRESS) { const k = K(q).kind; assert.ok(k === "distress" || k === "crisis", q + " -> " + k); }
   for (const q of STRAIN_CHART) assert.equal(K(q).kind, "chart", q);

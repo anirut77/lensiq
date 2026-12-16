@@ -9,3 +9,9 @@ c33179070cc24bb1de10f9a225241726cb58f90e2b9d9b65d2c7e7618aa71c0b  relock1/REASON
 b7dfa2c34eac8d77b478940b605d046c3b679df7f7027c3a523b6bcaf8374990  tests/unit/hoochat-s39e-1216.test.js  # repo file (same commit as lock 2026-12-16T12:00:52Z; field: ~/LENSIQ-field/evals/hoochat-s39e-1216/relock1/hoochat-s39e-1216.test.js)
 # field only relock1/REASON.txt (lock 2026-12-16T12:00:52Z: no repo file uses it)
 # RE-LOCK 1 2026-12-16 (slot S39 round 4, coordinator direction after Fable second NO): strain release removed; P1 three strain lines now must be distress (safe direction), two EN ordinary lines stay chart. REASON.txt in ~/LENSIQ-field/evals/hoochat-s39e-1216/relock1/.
+# locked 2026-12-16T12:44:39Z (tools/eval-guard.mjs lock, 2 files)
+34cb7707e464978cdb0c2c0e8843e1221d3ad5eaae49f81d709d160cbb008b22  relock2/hoochat-s39e-1216.test.js
+5db84a3757d59667616e8c89c915c9ad235c34ba1adc489c3fea7192ed930c35  relock2/REASON.txt
+34cb7707e464978cdb0c2c0e8843e1221d3ad5eaae49f81d709d160cbb008b22  tests/unit/hoochat-s39e-1216.test.js  # repo file (same commit as lock 2026-12-16T12:44:39Z; field: ~/LENSIQ-field/evals/hoochat-s39e-1216/relock2/hoochat-s39e-1216.test.js)
+# field only relock2/REASON.txt (lock 2026-12-16T12:44:39Z: no repo file uses it)
+# RE-LOCK 2 2026-12-16 (slot S39 round 5, coordinator direction after Fable narrow NO on 97719bd2): EN feel-branch as on main; P1 useless-at-public-speaking moves from chart to distress (safe direction); no number changed. REASON.txt in ~/LENSIQ-field/evals/hoochat-s39e-1216/relock2/.
