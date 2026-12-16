@@ -229,3 +229,18 @@ blocked storage = off). `lensiq-config.js` defines `LQUX.on()` on every page tha
 `lensiq-ux.js` keeps the same contract when it runs and holds the S1 hub / bottom sheet / bottom bar code. nav.js bytes stay
 untouched (K3P pin). Pages call `window.LQUX && window.LQUX.on()` (a cached older config has no LQUX). Test:
 tests/unit/ux-switch-1213.test.js.
+
+Tester link (owner inbox entry 158, approved 2026-12-16, slot S38): `?beta=1` stores localStorage `lq-beta` = "1" for this
+browser; `?beta=0` removes it; blocked storage = off. While it is set, `lensiq-config.js` sets `window.LENSIQ_BETA = true` and
+turns on, for this browser only, exactly: `LENSIQ_UX_ON`, `LENSIQ_FORTUNE_PAID` (full readings: `fortune-paid.js` locks nothing
+and draws no price, ladder, preview or buy button in beta), `LENSIQ_FORTUNE_PLAN`, `LENSIQ_FORTUNE_PERIOD`,
+`LENSIQ_FORTUNE_CAUTIONS`, `LENSIQ_FORTUNE_SOURCES`, `LENSIQ_COMPAT_V2`, `LENSIQ_PALM_V2`,
+`LENSIQ_FACEREAD_TIER1`, `LENSIQ_PET_ZODIAC`. Not dev mode (`lq-dev` untouched), AI chat, หมอฮู้, ฝากใจ, payments, B2B switches or
+`LENSIQ_FORTUNE_CAUTIONS_DRAFTS` or `LENSIQ_FORTUNE_CAUTIONS_CN_WEST` (owner entry 159: Chinese / Western caution rules wait for the expert review). nav.js runs
+before the config on the fortune pages, so in beta the config itself loads `fortune-negstate.js?v=1` + `fortune-paid.js?v=1` on
+nav.js's merit-hook pages. Every default line above stays false. Never on a `?kiosk` / `?booth` load and never in a
+customer bundle (the operator lock `LENSIQ_RESEARCH_DEMO = false` of `tools/build-site.mjs --customer`). On the fortune reading
+pages it appends `lensiq-beta.js?v=1` once: the "ช่วงทดสอบ ใช้ฟรี" badge and the anonymous feedback box at the end of each
+reading (sent to `<LENSIQ_API_BASE>/v1/beta/feedback`, else to the test Worker lensiq-api-test, which the 19 reading pages'
+CSP allows as their one extra connect-src origin: owner entry 164, runbook section 4 option A). Deploy steps: docs/BETA-FEEDBACK-RUNBOOK.md. Tests:
+tests/unit/beta-s38-1216.test.js, tests/e2e/beta-s38-1216.e2e.mjs.

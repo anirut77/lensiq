@@ -18,12 +18,14 @@
 //   e-mail delivery log         AUDIT_DAYS (400) (round 12; no addresses / bodies stored, member id cleared on erasure)
 //   CSP report counters         CSP_REPORT_DAYS (90) (round 12; aggregated counters only)
 //   merit interest requests     MERIT_INTEREST_DAYS (90) after they were received (Merit MVP 2026-11-12; form off by default)
+//   tester-link feedback        BETA_FEEDBACK_DAYS (180) after it was received (owner inbox 158; route off by default)
 //   LINE sign-in flows          at expiry (10 minutes; stream G)
 //   organisation invitations    30 days after they expired (accepted or not; the join is in the organisation audit log)
 //   organisation audit log      kept with the organisation (pseudonymous refs only; stream G)
 //   payments / receipts         kept (Thai Revenue Code: accounting & tax documents >= 5 years) — never purged here
 import { aggregatePending } from "./analytics.js";
 import { mailRenewalReminders } from "./mail.js";
+import { betaFeedbackDays } from "./beta-feedback.js";
 import { interestDays } from "./merit.js";
 import { audit } from "./store.js";
 import { addDays, bkkDay, dayOf, intVar, now } from "./util.js";
@@ -37,7 +39,8 @@ export function retentionConfig(env) {
     memberLedgerDays: intVar(env.MEMBER_LEDGER_DAYS, 400, 30, 3650),
     leadsDays: intVar(env.LEADS_DAYS, 180, 7, 3650),
     cspReportDays: intVar(env.CSP_REPORT_DAYS, 90, 1, 3650),
-    meritInterestDays: interestDays(env)
+    meritInterestDays: interestDays(env),
+    betaFeedbackDays: betaFeedbackDays(env)
   };
 }
 
@@ -67,6 +70,8 @@ export async function purge(env, t = now()) {
     csp_reports: await run("DELETE FROM csp_reports WHERE day < ?1", addDays(today, -c.cspReportDays)),
     // Merit MVP: "request interest" rows (name, contact, item, date window) after MERIT_INTEREST_DAYS
     merit_interest: await run("DELETE FROM merit_interest WHERE created_at < ?1", t - c.meritInterestDays * 86400),
+    // owner inbox 158: anonymous tester feedback after BETA_FEEDBACK_DAYS
+    beta_feedback: await run("DELETE FROM beta_feedback WHERE created_at < ?1", t - c.betaFeedbackDays * 86400),
     // stream G: unfinished LINE flows; invitation links (hashes only) 30 days after expiry
     line_auth_flows: await run("DELETE FROM line_auth_flows WHERE expires_at < ?1", t),
     org_invites: await run("DELETE FROM org_invites WHERE expires_at < ?1", t - 30 * 86400)
