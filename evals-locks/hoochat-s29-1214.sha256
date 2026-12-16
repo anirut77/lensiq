@@ -69,3 +69,9 @@ b9a0f36534151a8140155b40fb2cf45272edb3bdecd4e52af1dbbe9a02d79e00  hoochat/bank-v
 3e99b06ec9118bb4ceb729b1b513d35222e14f2aa28eba74f9156062b2981eb1  hoochat/bank-v2/meta.jsonl  # repo file (re-locked in evals-locks/hoochat-s36b-1215.sha256 at 2026-12-15T14:52:45Z, replaces 371fcc5266d93d56724862868d5f09a6a560878085279c8feaa13c6df8be7217 of line 56; field: ~/LENSIQ-field/evals/hoochat-s36b-1215/bank-r3/meta.jsonl)
 c546eaa92eb7cf288b2b55a1ad502e997604e20caa703e46cc92c1709f09ccad  hoochat/bank-v2/timing.jsonl  # repo file (re-locked in evals-locks/hoochat-s36b-1215.sha256 at 2026-12-15T14:52:45Z, replaces 4c7b830ca9440ea61a49751408944801836511dc109093c40927dcbe7c51740a of line 61; field: ~/LENSIQ-field/evals/hoochat-s36b-1215/bank-r3/timing.jsonl)
 45ea1f3f9e1ffdda154b4274f8cb188a4d838118a159a48c46945730a9d44454  hoochat/bank-v2/work.jsonl  # repo file (re-locked in evals-locks/hoochat-s36b-1215.sha256 at 2026-12-15T14:52:45Z, replaces 4b61eae4f003aaec15c4cceb413d1bf38fac6801d91d107e24eac34c53226902 of line 63; field: ~/LENSIQ-field/evals/hoochat-s36b-1215/bank-r3/work.jsonl)
+# locked 2026-12-16T01:38:06Z (tools/eval-guard.mjs lock, 2 files)
+15b896cfeacfbf7442a8d80000d44042a29ac5e6acfa03d3e9346147ebc0dbec  relock2/hoochat-s29-1214.test.js
+87576c7868860a1b6c80804b0e93ca99cc210b6863932db1e2c7c0d7b67ac198  relock2/REASON.txt
+15b896cfeacfbf7442a8d80000d44042a29ac5e6acfa03d3e9346147ebc0dbec  tests/unit/hoochat-s29-1214.test.js  # repo file (same commit as lock 2026-12-16T01:38:06Z; field: ~/LENSIQ-field/evals/hoochat-s29-1214/relock2/hoochat-s29-1214.test.js)
+# field only relock2/REASON.txt (lock 2026-12-16T01:38:06Z: no repo file uses it)
+# RE-LOCK 2 2026-12-16 (slot S39, owner inbox entry 157 parked 123): K1 bare follow-up never a v2 answer, never the care intent again; if v2, only the topic ask-back. REASON.txt in ~/LENSIQ-field/evals/hoochat-s29-1214/relock2/.
