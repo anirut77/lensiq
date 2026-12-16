@@ -43,6 +43,12 @@
 //   relock1's C10: the document stand-in fakeDoc() answered querySelector only for lensiq-ux.js / lensiq-beta.js, so C10's "not when
 //   fortune-paid.js is already there" case could never see the existing tag. fakeDoc() now also answers for fortune-paid.js.
 //   No assertion, list or expected value changed.
+// RE-LOCK relock3 (2026-12-16, slot S38, OWNER / CTO decision in owner inbox entry 164, parked 126(3); ~/LENSIQ-field/evals/
+//   beta-s38-1216/relock3/). Added tests only (stricter); nothing existing changed. Runbook section 4 option A:
+//   C11 the 19 reading pages (READING_PAGES, where lensiq-beta.js loads) allow exactly one more connect-src origin, the test Worker
+//       (deploy/public-site.json apiBase, lensiq-api-test); every other page keeps today's policy; tools/csp-meta.mjs writes it
+//   C12 lensiq-beta.js (loaded only with the flag) sends to LENSIQ_API_BASE when set, else to that test origin; endpoint() as C7;
+//       lensiq-config.js names no API origin and LENSIQ_API_BASE stays "" (an allowance sends nothing by itself)
 const test = require("node:test");
 const assert = require("node:assert/strict");
 const fs = require("node:fs");
@@ -526,4 +532,48 @@ test("D1 runbook backup-first with a rollback line, lensiq-test only; privacy wo
   assert.ok(THAI.test(pd) && /[\u4e00-\u9fff]/.test(pd) && /[A-Za-z]{4}/.test(pd), "TH / EN / ZH");
   assert.match(pd, /180/);
   assert.doesNotMatch(read("privacy.html"), /beta_feedback|lensiq-beta|\?beta=/, "the privacy page is not changed by this work");
+});
+
+/* ---------------- relock3 (entry 164, 126(3) option A): the CSP allowance on the reading pages ---------------- */
+const TEST_ORIGIN = JSON.parse(read("deploy/public-site.json")).apiBase;
+test("C11 reading pages: connect-src gains only the test Worker origin; every other page keeps today's policy", async () => {
+  assert.match(TEST_ORIGIN, /^https:\/\/lensiq-api-test\.[a-z0-9-]+\.workers\.dev$/, "the test Worker only");
+  const C = await import(path.join(ROOT, "tools", "csp-meta.mjs"));
+  assert.equal(C.BETA_FEEDBACK_ORIGIN, TEST_ORIGIN);
+  assert.deepEqual([...C.BETA_PAGES].sort(), READING_PAGES.map(p => p + ".html").sort(), "exactly the pages where lensiq-beta.js loads");
+  const cfg = read("lensiq-config.js");
+  const base = C.normalizePolicy(C.configuredPolicy(cfg)), beta = C.normalizePolicy(C.configuredPolicy(cfg, [TEST_ORIGIN]));
+  const tokens = s => s.split(/\s+/);
+  const added = tokens(beta).filter(t => !tokens(base).includes(t));
+  assert.deepEqual(added, [TEST_ORIGIN], "one origin added, nothing else");
+  assert.equal(beta.replace(" " + TEST_ORIGIN, ""), base, "only inside connect-src");
+  assert.match(beta, new RegExp("connect-src [^;]*" + TEST_ORIGIN.replace(/[.]/g, "\\.") + "(;|$)"));
+  const pages = fs.readdirSync(ROOT).filter(f => f.endsWith(".html"));
+  for (const f of pages) {
+    const want = C.BETA_PAGES.includes(f) ? beta : base;
+    assert.equal(C.metaPolicy(read(f)), want, f + ": CSP meta");
+  }
+  for (const f of ["index.html", "medicine.html", "fortune.html", "admin.html", "pricing.html", "privacy.html", "attendance.html"]) {
+    assert.ok(!read(f).includes(TEST_ORIGIN), f + ": no test origin");
+  }
+  const r = spawnSync(process.execPath, [path.join(ROOT, "tools", "csp-meta.mjs"), "--check"], { cwd: ROOT, encoding: "utf8" });
+  assert.equal(r.status, 0, "csp-meta --check passes: " + r.stdout);
+});
+
+test("C12 lensiq-beta.js sends to LENSIQ_API_BASE, else the test Worker; the config names no API origin", () => {
+  const L = require("../../lensiq-beta.js");
+  assert.equal(L.TEST_ORIGIN, TEST_ORIGIN);
+  assert.equal(L.sendTo({}), TEST_ORIGIN + "/v1/beta/feedback");
+  assert.equal(L.sendTo({ LENSIQ_API_BASE: "" }), TEST_ORIGIN + "/v1/beta/feedback");
+  assert.equal(L.sendTo({ LENSIQ_API_BASE: "https://api.example/" }), "https://api.example/v1/beta/feedback");
+  assert.equal(L.endpoint({}), null, "endpoint() unchanged (C7)");
+  const cfg = read("lensiq-config.js");
+  assert.ok(!cfg.includes(TEST_ORIGIN) && !/workers\.dev/.test(cfg), "lensiq-config.js names no API origin");
+  const off = runConfig({ page: "tarot.html" }).win;
+  assert.equal(off.LENSIQ_API_BASE, "", "no flag: API base empty");
+  const on = runConfig({ page: "tarot.html", search: "?beta=1" }).win;
+  assert.equal(on.LENSIQ_API_BASE, "", "beta: API base still empty");
+  const src = read("lensiq-beta.js");
+  assert.equal((src.match(/\bfetch\(/g) || []).length, 1, "one network call");
+  assert.match(src, /sendTo\(W\)/, "the DOM part sends with sendTo(window)");
 });
