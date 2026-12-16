@@ -160,8 +160,19 @@ test("M6 core: bubbles from v2, free clarify, chip intent, context, old path unc
   // crisis still first, market still the fixed path with its note
   r = await setup().core.ask("อยากตาย ไม่ไหวแล้ว"); assert.equal(r.type, "crisis");
   r = await setup().core.ask("หุ้นตัวไหนจะขึ้นเดือนนี้"); assert.equal(r.kind, "market"); assert.notEqual(r.source, "v2"); assert.ok(r.layout.note);
-  // nothing plausible: the old path (mock here)
-  s = setup(); r = await s.core.ask("ช่วงนี้ชีวิตฉันแปลกๆ"); assert.notEqual(r.type, "clarify"); assert.notEqual(r.source, "v2");
+  // nothing plausible: RE-LOCK 1 (2026-12-16, slot S39, owner inbox entry 157 "bank + smart fallback: unsure -> a friendly ask-back
+  // with choose-a-topic chips"): the topic ask-back, free, no provider, never a v2 answer; the old path stays the fallback only while
+  // the owner's AI switch is on (provider id "ai"). Field: ~/LENSIQ-field/evals/hoochat-s28b-1214/relock1/REASON.txt
+  s = setup(); r = await s.core.ask("ช่วงนี้ชีวิตฉันแปลกๆ");
+  assert.equal(r.type, "clarify"); assert.equal(r.mode, "topics"); assert.ok(r.chips.length >= 2 && r.chips.every(c => c.topic && c.label));
+  assert.equal(r.quote.cost, 0); assert.equal(s.calls.length, 0, "no provider"); assert.ok(!r.intent, "never a v2 answer");
+  {
+    const Core = fresh("hoochat/hoochat-core.js"), Store = fresh("hoochat/hoochat-store.js"), st = Store.create({ local: fakeStorage(), session: fakeStorage() });
+    st.setProfile(P1, { consent: true, remember: false, today: "2026-12-14" });
+    const calls = [], ai = { id: "ai", send: p => { calls.push(p); return fresh("hoochat/hoochat-mock.js").send(p); } };
+    const c = Core.create({ lang: "th", store: st, provider: ai, crisisNet: NET, now: () => NOW, today: () => "2026-12-14", win: {}, bankV2: bankOf(fresh("hoochat/hoochat-match.js")) });
+    r = await c.ask("ช่วงนี้ชีวิตฉันแปลกๆ"); assert.notEqual(r.type, "clarify"); assert.notEqual(r.source, "v2"); assert.equal(calls.length, 1, "AI switch on: the old path");
+  }
   // no v2 bank: unchanged
   s = setup({ v2: false }); r = await s.core.ask("ความรักเดือนนี้เป็นอย่างไร");
   assert.equal(r.type, "answer"); assert.equal(r.source, "mock"); assert.equal(s.calls.length, 1);

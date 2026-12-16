@@ -1,0 +1,5 @@
+# locked 2026-12-16T01:38:06Z (tools/eval-guard.mjs lock, 2 files)
+330604f4825ff70568db79692e5cdceddc891cdb66e4b512e2636628a7df62b9  hoochat-s39b-1216.test.js
+558503e081340cd748fb3bd5a1de7e826f73e6d966ce4d41c343be67de93c912  NOTE.txt
+330604f4825ff70568db79692e5cdceddc891cdb66e4b512e2636628a7df62b9  tests/unit/hoochat-s39b-1216.test.js  # repo file (same commit as lock 2026-12-16T01:38:06Z; field: ~/LENSIQ-field/evals/hoochat-s39b-1216/hoochat-s39b-1216.test.js)
+# field only NOTE.txt (lock 2026-12-16T01:38:06Z: no repo file uses it)

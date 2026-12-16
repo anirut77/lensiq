@@ -7,3 +7,9 @@ f0eeca312d7001a485192b7ee371b69b756ba1a333c74a187ad764372c654e66  tests/unit/hoo
 92bff601e41a54e3ff47514ec05b40811fd78002e93b3c923f5706930ff48335  tests/fixtures/hoochat-v2/bank.jsonl  # repo file (same commit as lock 2026-12-14T16:08:14Z; field: ~/LENSIQ-field/evals/hoochat-s28b-1214/fixtures/bank.jsonl)
 21f0f4edda44ec471ffe28cdf32f177d47a94a8ef30155f7048ce7acb61226d2  tests/fixtures/hoochat-v2/testset.jsonl  # repo file (same commit as lock 2026-12-14T16:08:14Z; field: ~/LENSIQ-field/evals/hoochat-s28b-1214/fixtures/testset.jsonl)
 # field only NOTE.txt (lock 2026-12-14T16:08:14Z: no repo file uses it)
+# locked 2026-12-16T01:38:06Z (tools/eval-guard.mjs lock, 2 files)
+ead0a376e9cbf1dbb528e57c84c10c42696f1fc40546d7b75c76da8e6587b8a4  relock1/hoochat-s28b-1214.test.js
+7480db59305905e0d6494f838f876cfaa35200d70ae7c67c83105bd41ce06eed  relock1/REASON.txt
+ead0a376e9cbf1dbb528e57c84c10c42696f1fc40546d7b75c76da8e6587b8a4  tests/unit/hoochat-s28b-1214.test.js  # repo file (same commit as lock 2026-12-16T01:38:06Z; field: ~/LENSIQ-field/evals/hoochat-s28b-1214/relock1/hoochat-s28b-1214.test.js)
+# field only relock1/REASON.txt (lock 2026-12-16T01:38:06Z: no repo file uses it)
+# RE-LOCK 1 2026-12-16 (slot S39, owner inbox entry 157 parked 123): M6 unsure -> topic ask-back (free, no provider call); old path kept only with the AI switch on. REASON.txt in ~/LENSIQ-field/evals/hoochat-s28b-1214/relock1/.

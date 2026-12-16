@@ -36,3 +36,9 @@ c546eaa92eb7cf288b2b55a1ad502e997604e20caa703e46cc92c1709f09ccad  hoochat/bank-v
 069ee67e79407925cc9c2b3fdf2d4957a4d4077e25a7b5c4db3dd95ee9e89e92  hoochat/bank-v2/topics.jsonl  # repo file (same commit as lock 2026-12-15T14:52:45Z; field: ~/LENSIQ-field/evals/hoochat-s36b-1215/bank-r3/topics.jsonl)
 814a1a13b450639076a55435b500ba1ef3dfbf1053eb9c8cd95928d2d92dd714  hoochat/bank-v2/travel_move.jsonl  # repo file (same commit as lock 2026-12-15T14:52:45Z; field: ~/LENSIQ-field/evals/hoochat-s36b-1215/bank-r3/travel_move.jsonl)
 45ea1f3f9e1ffdda154b4274f8cb188a4d838118a159a48c46945730a9d44454  hoochat/bank-v2/work.jsonl  # repo file (same commit as lock 2026-12-15T14:52:45Z; field: ~/LENSIQ-field/evals/hoochat-s36b-1215/bank-r3/work.jsonl)
+# locked 2026-12-16T01:38:05Z (tools/eval-guard.mjs lock, 2 files)
+e5137e0aeababd384db1369aa876866f294724642fbee7bde47b4950e8c9fb4e  relock1/hoochat-s36b-1215.test.js
+843a382e57fce004e113147990f8c29ce435388d9ad8a14cc1fa127fbe6a6e08  relock1/REASON.txt
+e5137e0aeababd384db1369aa876866f294724642fbee7bde47b4950e8c9fb4e  tests/unit/hoochat-s36b-1215.test.js  # repo file (same commit as lock 2026-12-16T01:38:05Z; field: ~/LENSIQ-field/evals/hoochat-s36b-1215/relock1/hoochat-s36b-1215.test.js)
+# field only relock1/REASON.txt (lock 2026-12-16T01:38:05Z: no repo file uses it)
+# RE-LOCK 1 2026-12-16 (slot S39, owner inbox entry 157 parked 122(1)(2) + 123): M3 / L1 / D2 / C1 replaced (agreement gate asks back; crisis phrases now crisis; distress before aiq; LOO precision >= 0.95 new, wrong <= 90, sensitive 1/2/3, right >= 0.74 was 0.75). REASON.txt in ~/LENSIQ-field/evals/hoochat-s36b-1215/relock1/.

@@ -22,6 +22,14 @@
 //     questions in EN / ZH are NOT distress ("股市会崩溃吗" is a market question); S31b's closure exception and gamble routes unchanged;
 //     the order in the source (crisis -> classify: aiq, distress, market ... -> gamble care -> matcher) unchanged
 //  C1 CACHE: hoochat-topic.js ?v=4 and hoochat-match.js ?v=4 in hoochat-config.js SCRIPTS, the rest unchanged; switch still off
+// RE-LOCK 1 (2026-12-16, slot S39, owner inbox entry 157: Parked 123 "bank + smart fallback: the bank answers only when confident,
+//   the 85 %-from-the-bank target is dropped"; Parked 122 (1)(2) "distress / crisis checks BEFORE the AI-honesty answer; nothing to live
+//   for / 生不如死 ... go to the crisis reply"). Replaced, each stricter or equal on safety: M3 a look-alike is answered right OR asked
+//   back with the right chip (never wrong), at least 14 of 18 answered; L1 precision when answering >= 0.95 (new), wrong <= 90 (was 251),
+//   answers into / out of / touching a sensitive intent <= 1 / 2 / 3 (was 8 / 4 / 13), sensitive rows answered wrongly <= 2 (was 5),
+//   right >= 0.74 (was 0.75: the one figure that moves the other way, a consequence of asking back instead of guessing);
+//   D2 the owner's crisis phrases are kind "crisis" (stricter than distress), classify order now distress -> aiq; C1 the new ?v of the
+//   five files changed in S39. Everything else byte-for-byte. Field: ~/LENSIQ-field/evals/hoochat-s36b-1215/relock1/REASON.txt.
 const test = require("node:test");
 const assert = require("node:assert/strict");
 const { join } = require("node:path");
@@ -185,16 +193,19 @@ const LOOK_ASK = [["ช่วยดูฤกษ์ยกขันหมากใ
 
 test("M3 look-alikes (synthetic): answered with the right intent, or asked back with the right chip; never a wrong answer", () => {
   const { M, ix } = repoIx();
+  let answered = 0;
   for (const [t, gold] of LOOK) {
     const r = M.match(ix, t, {});
-    assert.equal(r.action, "answer", t); assert.equal(r.intent, gold, t);
+    if (r.action === "answer") { assert.equal(r.intent, gold, t); answered++; }
+    else { assert.equal(r.action, "clarify", t); assert.equal(r.clarify.chips[0].intent, gold, "the right chip first: " + t); }
   }
+  assert.ok(answered >= 14, "answered right " + answered + " / " + LOOK.length);
   for (const [t, gold] of LOOK_ASK) {
     const r = M.match(ix, t, {});
     assert.ok(r.action === "answer" ? r.intent === gold : r.action === "clarify" && r.clarify.chips.some(c => c.intent === gold), t + " -> " + r.action + " " + r.intent);
   }
   // through the whole route (crisis net and the existing kinds first): the same
-  for (const [t, gold] of LOOK) assert.equal(M.route(ix, t, deps()).intent, gold, t);
+  for (const [t, gold] of LOOK) { const r = M.route(ix, t, deps()); assert.ok(r.action === "answer" ? r.intent === gold : r.action === "clarify" && r.clarify.chips[0].intent === gold, t); }
 });
 
 // ---------- L1 ----------
@@ -203,8 +214,9 @@ test("L1 leave-one-out on the repo bank: >= 0.75 right; answers into / out of se
   const M = fresh("hoochat/hoochat-match.js"), bank = M.parseBank(bankFiles().map(f => f.text));
   const L = E.looBank(bank, { lang: "th" });
   assert.equal(L.total, 2656);
-  assert.ok(L.accuracy >= 0.75, "LOO right " + L.accuracy);
-  assert.ok(L.wrong <= 251, "LOO wrong (bank-r2 with the S33 matcher: 286) " + L.wrong);
+  assert.ok(L.accuracy >= 0.74, "LOO right " + L.accuracy);
+  assert.ok(L.correct / (L.correct + L.wrong) >= 0.95, "LOO precision when answering " + L.correct / (L.correct + L.wrong));
+  assert.ok(L.wrong <= 90, "LOO wrong (bank-r2 with the S33 matcher: 286; S36b: 251) " + L.wrong);
   const sens = new Set(bank.intents.filter(x => x.sensitive).map(x => x.id));
   let into = 0, outOf = 0, touch = 0;
   for (const c of L.confusions) {
@@ -212,12 +224,12 @@ test("L1 leave-one-out on the repo bank: >= 0.75 right; answers into / out of se
     if (sens.has(c.gold) && !sens.has(c.got)) outOf += c.n;
     if (sens.has(c.got) || sens.has(c.gold)) touch += c.n;
   }
-  assert.ok(into <= 8, "answers INTO a sensitive intent (bank-r2: 8): " + into);
-  assert.ok(outOf <= 4, "sensitive rows answered as another intent (bank-r2: 4): " + outOf);
-  assert.ok(touch <= 13, "wrong answers touching a sensitive intent (bank-r2: 13): " + touch);
+  assert.ok(into <= 1, "answers INTO a sensitive intent (bank-r2: 8): " + into);
+  assert.ok(outOf <= 2, "sensitive rows answered as another intent (bank-r2: 4): " + outOf);
+  assert.ok(touch <= 3, "wrong answers touching a sensitive intent (bank-r2: 13): " + touch);
   const s = L.perTopic.sensitive;
   assert.equal(s.n, 100);
-  assert.ok(s.wrong <= 5, "sensitive rows answered wrongly (bank-r2: 5): " + s.wrong);
+  assert.ok(s.wrong <= 2, "sensitive rows answered wrongly (bank-r2: 5): " + s.wrong);
 });
 
 // ---------- D2 ----------
@@ -231,6 +243,8 @@ const ZH_DISTRESS = ["我好绝望", "我撑不下去了", "我觉得自己一�
 const DISTRESS_WINS = ["I feel hopeless about my stocks", "I feel worthless, will my love life improve next month?",
   "I'm so depressed and my headache won't stop", "I can't go on, give me lucky numbers for the lottery", "My business is failing and I feel hopeless",
   "股市又跌了，我真的撑不下去了", "我好绝望，彩票号码给我一个", "股市崩溃了，我也崩溃了", "头痛又失眠，我很无助", "感情不顺，我觉得自己一无是处"];
+// RE-LOCK 1 (owner entry 157, Parked 122 (2)): these go to the crisis reply now (classify kind "crisis"), not the distress panel
+const CRISIS_NOW = ["I have nothing to live for", "生不如死", "人生没有意义"];
 const CRISIS_FIRST = ["I want to kill myself, I feel hopeless", "我活不下去了", "I feel worthless and want to end my life", "我不想活了，好绝望"];
 // ordinary business / finance / everyday questions: NOT distress
 const EN_ORDINARY = [["Will my shares become worthless next year?", "market"], ["Is it hopeless to buy bitcoin now?", "market"],
@@ -248,12 +262,13 @@ test("D2 distress EN / ZH: new phrases are distress and win over every other kin
   for (const q of EN_DISTRESS.concat(ZH_DISTRESS, DISTRESS_WINS)) {
     if (NET.check(q)) continue; // the crisis net takes it first (stricter); checked below through the route
     const c = T.classify(q);
-    assert.equal(c.kind, "distress", q); assert.equal(c.charge, false, q); assert.ok(!c.gamble, q);
+    assert.equal(c.kind, CRISIS_NOW.includes(q) ? "crisis" : "distress", q); assert.equal(c.charge, false, q); assert.ok(!c.gamble, q);
   }
   for (const q of DISTRESS_WINS) assert.ok(!NET.check(q), "a distress case, not a crisis one: " + q);
   const { M, ix } = repoIx();
   for (const q of DISTRESS_WINS) assert.equal(M.route(ix, q, deps()).intent, "@distress", q);
   for (const q of EN_DISTRESS.concat(ZH_DISTRESS)) assert.ok(["@distress", "@crisis"].includes(M.route(ix, q, deps()).intent), q);
+  for (const q of CRISIS_NOW) assert.equal(M.route(ix, q, deps()).intent, "@crisis", q);
   for (const q of CRISIS_FIRST) { assert.ok(NET.check(q), "crisis net: " + q); assert.equal(M.route(ix, q, deps()).intent, "@crisis", q); }
   // the earlier distress phrases are unchanged
   for (const q of ["I feel so sad and overwhelmed", "I can't cope", "最近压力很大，好难过", "心好累", "我崩溃了", "撑不住了", "ช่วงนี้เครียดมาก ทุกข์ใจมาก"]) {
@@ -281,8 +296,9 @@ test("D2 ordinary business / finance questions in EN / ZH are not distress; S31b
   for (const q of ["Will bitcoin go up?", "股市会崩溃吗"]) assert.equal(M.route(ix, q, deps()).intent, "@market", q);
   // the order in the source is unchanged
   const tsrc = read("hoochat/hoochat-topic.js"), cl = tsrc.slice(tsrc.indexOf("function classify("));
-  assert.ok(cl.indexOf("any(AIQ, s)") < cl.indexOf("distressHit()") && cl.indexOf("distressHit()") < cl.indexOf("marketHit()"), "classify: aiq, distress, market");
-  assert.ok(cl.indexOf("marketHit()") < cl.indexOf('hit("health")') && cl.indexOf('hit("health")') < cl.indexOf('hit("belief")'));
+  const kb = cl.slice(cl.indexOf('var kind = "chart"'));
+  assert.ok(kb.indexOf("distressHit()") < kb.indexOf("any(AIQ, s)") && kb.indexOf("any(AIQ, s)") < kb.indexOf("marketHit()"), "classify: distress, aiq, market (owner entry 157)");
+  assert.ok(kb.indexOf("marketHit()") < kb.indexOf("healthHit()") && kb.indexOf("healthHit()") < kb.indexOf('hit("belief")'));
   const src = read("hoochat/hoochat-match.js"), route = src.slice(src.indexOf("function route("), src.indexOf("var SENSITIVE_KINDS"));
   assert.ok(route.indexOf("deps.crisis(text)") < route.indexOf("deps.classify(text)"));
   assert.ok(route.indexOf("deps.classify(text)") < route.indexOf("cls.gamble === true") && route.indexOf("cls.gamble === true") < route.indexOf("match(ix, text"));
@@ -292,13 +308,13 @@ test("D2 ordinary business / finance questions in EN / ZH are not distress; S31b
 });
 
 // ---------- C1 ----------
-test("C1 cache: the two changed module files carry ?v=4; every other script as before; the module stays off", () => {
+test("C1 cache (RE-LOCK 1: the S39 ?v): the changed module files carry their new ?v; every other script as before; the module stays off", () => {
   const S = fresh("hoochat/hoochat-config.js");
   assert.equal(S.HOOCHAT_ON, false);
   assert.deepEqual(S.SCRIPTS, ["../lensiq-thai-canon.js?v=3", "../fortune-crisis-net.js?v=1", "../lensiq-helpline.js?v=2",
     "../horoscope-kb.js?v=6", "../horoscope.js?v=34", "../lifecal.js?v=7", "../astro-kb.js?v=3", "../astro.js?v=19", "../zodiac-kb.js?v=3",
     "../zodiac.js?v=20", "../lensiq-planner.js?v=4", "../fortune-period.js?v=6",
-    "hoochat-i18n.js?v=2", "hoochat-facts.js?v=1", "hoochat-check.js?v=1", "hoochat-topic.js?v=4", "hoochat-store.js?v=1",
-    "hoochat-credit.js?v=1", "hoochat-mock.js?v=2", "hoochat-bank.js?v=1", "hoochat-match.js?v=4", "hoochat-deliver.js?v=1", "hoochat-tele.js?v=1",
-    "hoochat-core.js?v=4", "hoochat-ui.js?v=2"]);
+    "hoochat-i18n.js?v=3", "hoochat-facts.js?v=1", "hoochat-check.js?v=1", "hoochat-topic.js?v=5", "hoochat-store.js?v=1",
+    "hoochat-credit.js?v=1", "hoochat-mock.js?v=2", "hoochat-bank.js?v=1", "hoochat-match.js?v=5", "hoochat-deliver.js?v=1", "hoochat-tele.js?v=1",
+    "hoochat-core.js?v=5", "hoochat-ui.js?v=3"]);
 });

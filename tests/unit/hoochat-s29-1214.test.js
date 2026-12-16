@@ -220,9 +220,12 @@ test("K1 core: care intents answered without birth data, free, with the panel wh
   assert.equal(s.calls.length, 0, "no provider");
   r = await s.core.ask("ขอผลบอลคืนนี้แบบชัวร์");
   assert.equal(r.intent, "luck.bet"); assert.equal(r.source, "v2"); assert.ok(!r.panel, "no panel unless flagged"); assert.equal(r.quote.cost, 0);
-  // a follow-up never repeats a care answer as context
+  // a follow-up never repeats a care answer as context. RE-LOCK 2 (2026-12-16, slot S39, owner inbox entry 157): with no context the
+  // bare follow-up gets the friendly topic ask-back (source "v2", type "clarify", topic chips only), never a v2 answer, never the care
+  // intent again. Field: ~/LENSIQ-field/evals/hoochat-s29-1214/relock2/REASON.txt
   r = await s.core.ask("แล้วเดือนหน้าล่ะ");
-  assert.notEqual(r.source, "v2");
+  assert.ok(!(r.type === "answer" && r.source === "v2"), "never a v2 answer"); assert.notEqual(r.intent, "luck.bet");
+  if (r.source === "v2") { assert.equal(r.type, "clarify"); assert.equal(r.mode, "topics"); assert.ok(r.chips.every(c => c.topic && !c.intent)); }
   // customers (not dev): the review rows are never shown -> the fixed distress answer + panel, never a fortune, still free
   s = coreOf({ bank: careBank(true), dev: false });
   r = await s.core.ask("อยากมีคนอยู่เป็นเพื่อนคุยตอนนี้จัง");
