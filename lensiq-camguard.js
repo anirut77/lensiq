@@ -165,12 +165,12 @@
     p.textContent = copiedState === "ok" ? T.copied : T.copyManual;
     wrap.appendChild(p);
     if (copiedState !== "ok") {
-      const i = document.createElement("input");
-      i.type = "text"; i.readOnly = true; i.value = location.href; i.setAttribute("aria-label", T.copy);
-      Object.assign(i.style, { width: "100%", boxSizing: "border-box", marginTop: "4px", padding: "8px", font: "inherit", fontSize: "14px" });
-      i.addEventListener("focus", () => i.select());
-      wrap.appendChild(i);
-      setTimeout(() => { try { i.focus(); i.select(); } catch { /* not focusable yet */ } }, 0);
+      // the address as plain selectable text (not a form field: nothing to type into)
+      const u = document.createElement("code");
+      u.textContent = location.href;
+      Object.assign(u.style, { display: "block", marginTop: "4px", padding: "8px", borderRadius: "8px", background: "#fff", color: "#3b2f00",
+        fontSize: "14px", userSelect: "all", webkitUserSelect: "all", wordBreak: "break-all" });
+      wrap.appendChild(u);
     }
     return wrap;
   }
@@ -212,6 +212,14 @@
     if (!d) { drop(slot); return; }
     if (old && old.isConnected) old.replaceWith(d); else put(d, kind);
     boxes[slot] = d;
+    // copy did not work: select the address so the phone's own copy menu is one tap away
+    const u = slot === "inapp" && copiedState === "manual" ? d.querySelector(".lq-camguard-copy code") : null;
+    if (u) {
+      try {
+        const sel = getSelection(), r = document.createRange();
+        r.selectNodeContents(u); if (sel) { sel.removeAllRanges(); sel.addRange(r); }
+      } catch { /* no selection API: the text can still be pressed and held */ }
+    }
     watch();
   }
   function watch() {
