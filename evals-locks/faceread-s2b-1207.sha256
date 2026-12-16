@@ -14,3 +14,8 @@ abe5ebc3288a0a1bfeed1f05504e9119c9170df6900b1b2faefd7cca0d8edb5e  tests/e2e/face
 77fadc67ea37ababe4ee2de3ea9875cfc63ae940d6907b82cb8c5d7e8239b8c3  tools/faceread-s2b-check.mjs  # repo file (same commit as lock 2026-12-07T15:41:22Z; field: ~/LENSIQ-field/evals/faceread-s2b-1207/faceread-s2b-check.mjs)
 # field only NOTE.txt (lock 2026-12-07T15:41:22Z: no repo file uses it)
 f0f883bc3e17df97ebce29d79160d42447e27a0fa66148cc115cc6a28a1f0289  tools/faceread-s2b-check.mjs  # repo file (re-locked in evals-locks/faceread-s2b-1207__relock1.sha256 at 2026-12-07T17:08:15Z, replaces 77fadc67ea37ababe4ee2de3ea9875cfc63ae940d6907b82cb8c5d7e8239b8c3 of line 14; field: ~/LENSIQ-field/evals/faceread-s2b-1207/relock1/faceread-s2b-check.mjs)
+# locked 2026-12-16T11:06:01Z (tools/eval-guard.mjs lock, 2 files)
+cfc60351f3029dc30d782e97e570c355ded0ea8e9a4586f9e1a03d46c3d615b8  relock4/tests/unit/faceread-s2b-golden.json
+7cd23a2d875c48e68856a0e6562077ba8fef7efce5bad62d88430a3bc498dec4  relock4/REASON.txt
+cfc60351f3029dc30d782e97e570c355ded0ea8e9a4586f9e1a03d46c3d615b8  tests/unit/faceread-s2b-golden.json  # repo file (same commit as lock 2026-12-16T11:06:01Z; field: ~/LENSIQ-field/evals/faceread-s2b-1207/relock4/tests/unit/faceread-s2b-golden.json)
+# field only relock4/REASON.txt (lock 2026-12-16T11:06:01Z: no repo file uses it)

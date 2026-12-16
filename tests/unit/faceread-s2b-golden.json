@@ -40,7 +40,8 @@
  ],
  "tier1Lines": [
   "window.LENSIQ_FACEREAD_TIER1 = typeof location !== \"undefined\" && /^(localhost|127\\.0\\.0\\.1)$/.test(location.hostname) && /[?&]frengine=(mp|faceapi)\\b/.test(location.search)",
-  "? /[?&]frengine=mp\\b/.test(location.search) : window.LENSIQ_FACEREAD_TIER1 === true;"
+  "? /[?&]frengine=mp\\b/.test(location.search) : window.LENSIQ_FACEREAD_TIER1 === true;",
+  "\"LENSIQ_COMPAT_V2\", \"LENSIQ_PALM_V2\", \"LENSIQ_FACEREAD_TIER1\", \"LENSIQ_PET_ZODIAC\"].forEach(function (k) { W[k] = true; });"
  ],
  "files": {
   "vendor/face-api.js": "a2fea18974e165bd0d192836e9cc040f8ad4d5cb5780fe2d2015b91903385447",
