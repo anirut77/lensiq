@@ -299,10 +299,15 @@
     ix.list.forEach(function (it) {
       it.kw.forEach(function (k) { for (var at = n.indexOf(k); at >= 0; at = n.indexOf(k, at + 1)) if (wholeAt(n, k, at)) spans.push({ id: it.id, a: at, b: at + k.length }); });
     });
-    var kwOk = {};
+    // S39 round 2: kwShadow = the kept hit holds another intent's shorter hit inside it ("ตายตัว" holds "ตาย", "เลิกทำธุรกิจ" holds
+    // "ทำธุรกิจ"): the keyword itself already told the two apart; kwLen = the longest kept hit
+    var kwOk = {}, kwLen = {}, kwShadow = {};
     spans.forEach(function (x) {
       var inside = spans.some(function (y) { return y.id !== x.id && y.b - y.a > x.b - x.a && y.a <= x.a && y.b >= x.b; });
-      if (!inside) kwOk[x.id] = true;
+      if (inside) return;
+      kwOk[x.id] = true;
+      kwLen[x.id] = Math.max(kwLen[x.id] || 0, x.b - x.a);
+      if (spans.some(function (y) { return y.id !== x.id && y.b - y.a < x.b - x.a && y.a >= x.a && y.b <= x.b; })) kwShadow[x.id] = true;
     });
     var out = ix.list.map(function (it) {
       var s = 0;
@@ -314,7 +319,7 @@
       var tk = ix.topics[it.topic].kw.some(function (k) { return n.indexOf(k) >= 0; });
       if (kw) { s += (1 - s) * MIX.kw; topicHit[it.topic] = true; }
       if (tk) s += (1 - s) * MIX.topic;
-      return { intent: it.id, topic: it.topic, score: Math.round(Math.min(1, s) * 1000) / 1000, kw: kw, raw: Math.round(raw * 1000) / 1000 };
+      return { intent: it.id, topic: it.topic, score: Math.round(Math.min(1, s) * 1000) / 1000, kw: kw, raw: Math.round(raw * 1000) / 1000, kwLen: kwLen[it.id] || 0, kwShadow: kwShadow[it.id] === true };
     });
     out.sort(function (a, b) { return b.score - a.score || (a.intent < b.intent ? -1 : 1); });
     return { list: out, topics: Object.keys(topicHit) };
@@ -326,6 +331,13 @@
     return Object.assign(r, extra || {});
   };
   /** the decision on a scored list @param {any} ix @param {{list: any[], topics: string[]}} S @param {number} month */
+  /* S39 round 2 (coordinator review of entry 157; set on the bank's own phrasings, leave-one-out, never on a testset):
+   * tie   the phrasings best leads the next intent by less than this: not confident, asked back
+   * lead  a keyword-made top the phrasings do not back is answered with the phrasings best instead when that best leads by at least
+   *       this, lies in another topic (a short, generic keyword pulled the top across topics), is not sensitive, the top is not
+   *       sensitive and its keyword is shorter than overrideLen (a long compound keyword is never overruled)
+   *       (on the bank: such a phrasings best was right 109 of 120 times at a lead of 0.05 or more) */
+  var GATE = { tie: 0.01, lead: 0.07, overrideLen: 10 };
   function decide(ix, S, month) {
     var T = THRESHOLDS, top = S.list[0], second = S.list[1];
     var cands = S.list.slice(0, 3).map(function (c) { return { intent: c.intent, score: c.score }; });
@@ -344,12 +356,22 @@
     }
     // S39 (owner entry 157: the bank answers only when confident): the top intent must ALSO be the best by its phrasings alone (no keyword
     // lift). On the bank's own phrasings (leave-one-out) a keyword-made top that the phrasings do not back was right 3-30 % of the time,
-    // an agreeing top 95-96 %; a disagreement is asked back with both intents as chips (never a guess)
+    // an agreeing top 95-96 %. Round 2: a keyword that holds another intent's keyword inside it (kwShadow) counts as agreeing; a near tie
+    // of the phrasings is asked back; a clear phrasings lead in another topic is answered (GATE above); every other disagreement is asked
+    // back with both intents as chips (never a guess)
     var rawBest = S.list.reduce(function (b, c) { return c.raw > b.raw || (c.raw === b.raw && c.score > b.score) ? c : b; }, top);
-    var agree = rawBest.intent === top.intent;
-    if (named && top.score >= need.answer && margin >= need.margin && agree) return result(ix, "answer", it, { confidence: top.score, band: "high", month: month, candidates: cands });
-    if (named && top.score >= need.answer && margin >= need.margin && !agree) {
-      var two = [top, rawBest].concat(S.list.filter(function (c) { return c.intent !== top.intent && c.intent !== rawBest.intent; }).slice(0, 1));
+    var raws = S.list.map(function (c) { return c.raw; }).sort(function (x, y) { return y - x; });
+    var rawLead = raws[0] - (raws.length > 1 ? raws[1] : 0);
+    var confident = named && top.score >= need.answer && margin >= need.margin;
+    var agree = rawBest.intent === top.intent ? rawLead >= GATE.tie : top.kw && top.kwShadow;
+    if (confident && agree) return result(ix, "answer", it, { confidence: top.score, band: "high", month: month, candidates: cands });
+    if (confident) {
+      var rb = ix.intents[rawBest.intent];
+      if (rawBest.intent !== top.intent && rawLead >= GATE.lead && rawBest.topic !== top.topic && top.kwLen < GATE.overrideLen && !rb.sensitive && !it.sensitive &&
+        rawBest.score >= need.answer)
+        return result(ix, "answer", rb, { confidence: rawBest.score, band: "high", month: month, candidates: cands, byPhrasings: true });
+      var two = [top].concat(S.list.filter(function (c) { return c.intent === rawBest.intent && c.intent !== top.intent; }),
+        S.list.filter(function (c) { return c.intent !== top.intent && c.intent !== rawBest.intent; })).slice(0, 3);
       return result(ix, "clarify", null, { confidence: top.score, band: "mid", month: month, candidates: cands, disagree: true,
         clarify: { chips: two.map(function (c) { var x = ix.intents[c.intent]; return { label: x.label[ix.lang] || x.label.th, intent: x.id }; }) } });
     }
@@ -522,7 +544,7 @@
     return missing ? null : { bubbles: bubbles, ask: ask };
   }
 
-  var api = { THRESHOLDS: THRESHOLDS, MIX: MIX, feats: feats, normalize: normalize, monthOf: monthOf, isFollowUp: isFollowUp, questionHead: questionHead, grams: grams, validateAnswer: validateAnswer,
+  var api = { THRESHOLDS: THRESHOLDS, GATE: GATE, MIX: MIX, feats: feats, normalize: normalize, monthOf: monthOf, isFollowUp: isFollowUp, questionHead: questionHead, grams: grams, validateAnswer: validateAnswer,
     parseBank: parseBank, buildIndex: buildIndex, scoreAll: scoreAll, match: match, route: route, evaluate: evaluate, pickAnswer: pickAnswer,
     fillBubbles: fillBubbles, MARKS: MARKS, GAMBLE_CARE: GAMBLE_CARE, gambleCare: gambleCare, askBack: askBack, topicIntents: topicIntents };
   if (isNode) module.exports = api; else root.LQHooMatch = api;
