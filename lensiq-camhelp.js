@@ -11,7 +11,9 @@
  * that was not on the page when the camera was asked for. Page scripts often rewrite their notice (textContent); a
  * MutationObserver, active only while the camera stays refused, puts the help back and redraws it when the language changes.
  * The step wording lives in HELP: ONE constant per language. The owner will send the exact iOS 27 button and menu names;
- * swap them there in one edit. Step 1 is the owner's wording: on iOS 27 Safari collapses the address bar to the page title. */
+ * swap them there in one edit. Step 1 is the owner's wording: on iOS 27 Safari collapses the address bar to the page title.
+ * Owner entry 161 (2026-12-16): one Android Chrome step (lock icon > Permissions > Camera), and the lensiq-camguard.js loader
+ * (in-app browser box, "no camera" / "camera in use" next step) for the pages that load this file without lensiq-camera.js. */
 (function (root) {
   "use strict";
   if (typeof document === "undefined" || root.LQCamHelp) return;
@@ -25,6 +27,7 @@
         "แตะปุ่มเมนูหน้าเว็บ (aA หรือไอคอนเมนู) ที่ช่องที่อยู่",
         "เลือก การตั้งค่าเว็บไซต์ > กล้อง > อนุญาต แล้วกดเปิดกล้องอีกครั้ง",
         "ถ้ายังไม่ได้: ไปที่ การตั้งค่า > แอป > Safari > กล้อง > อนุญาต",
+        "บน Android (Chrome): แตะไอคอนแม่กุญแจหรือไอคอนตั้งค่าหน้าช่องที่อยู่ > สิทธิ์ > กล้อง > อนุญาต แล้วโหลดหน้านี้ใหม่",
         "บนคอมพิวเตอร์: กดไอคอนแม่กุญแจหรือไอคอนกล้องที่แถบที่อยู่ แล้วเลือก อนุญาต"
       ]
     },
@@ -35,6 +38,7 @@
         "Tap the page menu button (aA or the menu icon) in the address bar",
         "Choose Website Settings > Camera > Allow, then start the camera again",
         "If that does not work: go to Settings > Apps > Safari > Camera > Allow",
+        "On Android (Chrome): tap the lock or settings icon at the left of the address bar > Permissions > Camera > Allow, then reload the page",
         "On a computer: click the lock or camera icon in the address bar and choose Allow"
       ]
     },
@@ -45,6 +49,7 @@
         "点按地址栏中的页面菜单按钮（aA 或菜单图标）",
         "选择 网站设置 > 相机 > 允许，然后重新打开相机",
         "如果仍不行：前往 设置 > App > Safari > 相机 > 允许",
+        "在 Android（Chrome）上：点按地址栏左侧的锁形或设置图标 > 权限 > 相机 > 允许，然后重新加载页面",
         "在电脑上：点按地址栏中的锁形或相机图标，然后选择 允许"
       ]
     }
@@ -149,6 +154,19 @@
   }
 
   root.LQCamHelp = { HELP, refused, allowed, denied: () => denied, snap, setBefore: m => { before = m || new Map(); } };
+  // camera guard loader (owner entry 161, 2026-12-16), same as in lensiq-camera.js, for the pages without LQCam (checkout,
+  // petread): lensiq-camguard.js at load in an in-app browser and after a "no camera" / "camera in use" failure
+  const camGuard = (/** @type {string} */ kind) => {
+    if (kind && root.LQDemo && root.LQDemo.on) return;
+    const G = root.LQCamGuard;
+    if (G) { if (kind) G.showError(kind); return; }
+    if (kind) root.__lqCamGuardErr = kind;
+    if (root.__lqCamGuardLoading) return;
+    root.__lqCamGuardLoading = 1;
+    const s = document.createElement("script"); s.src = "lensiq-camguard.js?v=1"; (document.head || document.documentElement).appendChild(s);
+  };
+  if (typeof navigator !== "undefined" && /\bLine\/\d|FBAN\/|FBAV\/|FB_IAB|FB4A|FBIOS|Instagram|Messenger|Orca-Android|TikTok|musical_ly|BytedanceWebview/i
+    .test(navigator.userAgent || "")) camGuard("");
   const md = typeof navigator !== "undefined" && navigator.mediaDevices;
   if (md && md.__lqHelpStub) {
     // loaded by the lensiq-camera.js stub after a refusal: take its note of the earlier notices and show the help now
@@ -159,7 +177,14 @@
     md.getUserMedia = function (c) {
       // texts on the page before this request do not count as its refusal notice
       if (!denied && document.body) before = snap();
-      return Promise.resolve(gum.call(md, c)).then(s => { allowed(); return s; }, e => { if (denyName(e)) refused(); throw e; });
+      return Promise.resolve(gum.call(md, c)).then(s => {
+        allowed(); root.__lqCamGuardErr = ""; if (root.LQCamGuard) root.LQCamGuard.clearError(); return s;
+      }, e => {
+        if (denyName(e)) refused();
+        else { const k = /^(NotFoundError|DevicesNotFoundError)$/.test((e && e.name) || "") ? "notfound"
+          : /^(NotReadableError|TrackStartError|AbortError)$/.test((e && e.name) || "") ? "busy" : ""; if (k) camGuard(k); }
+        throw e;
+      });
     };
   }
 })(typeof window !== "undefined" ? window : globalThis);

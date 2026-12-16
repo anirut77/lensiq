@@ -67,6 +67,21 @@
  */
 (function (root) {
   "use strict";
+  // camera guard loader (owner entry 161, 2026-12-16): lensiq-camguard.js is loaded on demand only: at load in an in-app browser
+  // (LINE / Facebook / Messenger / Instagram / TikTok; also when that webview has no navigator.mediaDevices) and after a
+  // "no camera" / "camera in use" failure. Same loader in lensiq-camhelp.js (pages without LQCam).
+  const camGuard = (/** @type {string} */ kind) => {
+    if (typeof document === "undefined" || (kind && root.LQDemo && root.LQDemo.on)) return;
+    const G = root.LQCamGuard;
+    if (G) { if (kind) G.showError(kind); return; }
+    if (kind) root.__lqCamGuardErr = kind;
+    if (root.__lqCamGuardLoading) return;
+    root.__lqCamGuardLoading = 1;
+    const s = document.createElement("script"); s.src = "lensiq-camguard.js?v=1"; (document.head || document.documentElement).appendChild(s);
+  };
+  const camGuardOk = () => { root.__lqCamGuardErr = ""; if (root.LQCamGuard) root.LQCamGuard.clearError(); };
+  if (typeof navigator !== "undefined" && /\bLine\/\d|FBAN\/|FBAV\/|FB_IAB|FB4A|FBIOS|Instagram|Messenger|Orca-Android|TikTok|musical_ly|BytedanceWebview/i
+    .test(navigator.userAgent || "")) camGuard("");
   // camera help stub (owner input 2026-11-16, iPhone): lensiq-camhelp.js (the "how to allow the camera" link) is loaded only after
   // a refused camera, to stay inside the pages' speed budgets; this stub notes the notices on the page before each request
   if (typeof document !== "undefined" && typeof navigator !== "undefined" && navigator.mediaDevices
@@ -79,7 +94,10 @@
     md.getUserMedia = function (c) {
       const H = root.LQCamHelp;
       if (!(H && H.denied())) { const m = snap(); root.__lqCamBefore = m; if (H) H.setBefore(m); }
-      return Promise.resolve(gum.call(md, c)).then(s => { if (root.LQCamHelp) root.LQCamHelp.allowed(); return s; }, e => {
+      return Promise.resolve(gum.call(md, c)).then(s => { if (root.LQCamHelp) root.LQCamHelp.allowed(); camGuardOk(); return s; }, e => {
+        const n = (e && e.name) || "";
+        if (/^(NotFoundError|DevicesNotFoundError)$/.test(n)) camGuard("notfound");
+        else if (/^(NotReadableError|TrackStartError|AbortError)$/.test(n)) camGuard("busy");
         if (/^(NotAllowedError|PermissionDeniedError|SecurityError)$/.test((e && e.name) || "") && !(root.LQDemo && root.LQDemo.on)) {
           if (root.LQCamHelp) root.LQCamHelp.refused();
           else if (!root.__lqCamHelpLoading) {
