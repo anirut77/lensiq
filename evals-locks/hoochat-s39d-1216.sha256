@@ -3,3 +3,38 @@
 0a2917ef38459fa6eba5cc5b5933e25f4ea8f64d6695434cb7fe6f3a2b453189  NOTE.txt
 82eb0d6350fe701db0c9a76234e28ad852ccac74dc12a68d001254a76b5701e7  tests/unit/hoochat-s39d-1216.test.js  # repo file (same commit as lock 2026-12-16T02:09:00Z; field: ~/LENSIQ-field/evals/hoochat-s39d-1216/hoochat-s39d-1216.test.js)
 # field only NOTE.txt (lock 2026-12-16T02:09:00Z: no repo file uses it)
+# locked 2026-12-16T02:09:16Z (tools/eval-guard.mjs lock, 17 files)
+6facda1ad27855a34353147ed600956982d1836cfb37323912afc75132374ec7  bank-r3copy/business.jsonl
+362991e5f61002cd2a5891cfa8f59dd522759150ec3537040da6dfb06aa71622  bank-r3copy/family.jsonl
+b9a0f36534151a8140155b40fb2cf45272edb3bdecd4e52af1dbbe9a02d79e00  bank-r3copy/health.jsonl
+5633d7605dc38b74c74e7d24ba0eab7b16987b48cb776e47b5e9fde321397609  bank-r3copy/love.jsonl
+52386fef41befe9444d1e9a00192c8b1183d2b16e5ae7788495300082449f7f5  bank-r3copy/luck_merit.jsonl
+5d600ad07ab0a409cb717d92595263cd73c0ac3c23f1bdecf54c681c4d6f496e  bank-r3copy/marriage.jsonl
+3e99b06ec9118bb4ceb729b1b513d35222e14f2aa28eba74f9156062b2981eb1  bank-r3copy/meta.jsonl
+73ecfc0bb290c650465c43ee1a48236d267774b0d7702296463f301d44bcfd26  bank-r3copy/money.jsonl
+f3e65e844f634939fa72a7b67efb56d53ee75d9ab0a81423760a5298b74429de  bank-r3copy/property.jsonl
+e17104710da7662c8bf158628c465ed804499c592a519ff38e81d67946a93d13  bank-r3copy/self.jsonl
+e89df75443dce68b058ae53f231b1670f5b79bbf7c49e8bc276ccbbd2cc2d0a7  bank-r3copy/sensitive.jsonl
+e13492c32704eda3506e04549a77d4064c52a76b76d9a415ec995da3d2beb6db  bank-r3copy/study.jsonl
+c546eaa92eb7cf288b2b55a1ad502e997604e20caa703e46cc92c1709f09ccad  bank-r3copy/timing.jsonl
+069ee67e79407925cc9c2b3fdf2d4957a4d4077e25a7b5c4db3dd95ee9e89e92  bank-r3copy/topics.jsonl
+814a1a13b450639076a55435b500ba1ef3dfbf1053eb9c8cd95928d2d92dd714  bank-r3copy/travel_move.jsonl
+45ea1f3f9e1ffdda154b4274f8cb188a4d838118a159a48c46945730a9d44454  bank-r3copy/work.jsonl
+35a63f842f4781f49ea3a928fb97491ae51d6ebd6d99a33598ac2827fbe7b734  testset-4copy/testset-4.jsonl
+# field only bank-r3copy/business.jsonl (lock 2026-12-16T02:09:16Z: no repo file uses it)
+# field only bank-r3copy/family.jsonl (lock 2026-12-16T02:09:16Z: no repo file uses it)
+# field only bank-r3copy/health.jsonl (lock 2026-12-16T02:09:16Z: no repo file uses it)
+# field only bank-r3copy/love.jsonl (lock 2026-12-16T02:09:16Z: no repo file uses it)
+# field only bank-r3copy/luck_merit.jsonl (lock 2026-12-16T02:09:16Z: no repo file uses it)
+# field only bank-r3copy/marriage.jsonl (lock 2026-12-16T02:09:16Z: no repo file uses it)
+# field only bank-r3copy/meta.jsonl (lock 2026-12-16T02:09:16Z: no repo file uses it)
+# field only bank-r3copy/money.jsonl (lock 2026-12-16T02:09:16Z: no repo file uses it)
+# field only bank-r3copy/property.jsonl (lock 2026-12-16T02:09:16Z: no repo file uses it)
+# field only bank-r3copy/self.jsonl (lock 2026-12-16T02:09:16Z: no repo file uses it)
+# field only bank-r3copy/sensitive.jsonl (lock 2026-12-16T02:09:16Z: no repo file uses it)
+# field only bank-r3copy/study.jsonl (lock 2026-12-16T02:09:16Z: no repo file uses it)
+# field only bank-r3copy/timing.jsonl (lock 2026-12-16T02:09:16Z: no repo file uses it)
+# field only bank-r3copy/topics.jsonl (lock 2026-12-16T02:09:16Z: no repo file uses it)
+# field only bank-r3copy/travel_move.jsonl (lock 2026-12-16T02:09:16Z: no repo file uses it)
+# field only bank-r3copy/work.jsonl (lock 2026-12-16T02:09:16Z: no repo file uses it)
+# field only testset-4copy/testset-4.jsonl (lock 2026-12-16T02:09:16Z: no repo file uses it)
