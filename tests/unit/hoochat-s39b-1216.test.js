@@ -26,6 +26,10 @@
 //  S7 CACHE: the five changed module files carry a new ?v; every other script unchanged; the module stays off
 // RE-LOCK 1 (2026-12-16, slot S39 round 2, coordinator review): S4 leave-one-out right >= 0.75 (was 0.74); stricter only, everything else
 //   byte-for-byte. Field: ~/LENSIQ-field/evals/hoochat-s39b-1216/relock1/REASON.txt.
+// RE-LOCK 2 (2026-12-16, slot S39 round 4, coordinator direction after Fable's second NO): the strain-word release is removed (a strain word
+//   with a life area and a question is distress again, as on main: the safe direction). S3: the four STRAIN_CHART lines that carry a strain
+//   word next to their life area now must be distress (STRAIN_NOW_DISTRESS); the one line without one stays chart. Everything else byte-for-byte.
+//   Field: ~/LENSIQ-field/evals/hoochat-s39b-1216/relock2/REASON.txt.
 const test = require("node:test");
 const assert = require("node:assert/strict");
 const { join } = require("node:path");
@@ -140,8 +144,9 @@ const CARE_CHART = ["ดูแลพ่อที่ป่วยติดเต�
   "Caring for my sick mother, will my workload ease this year?", "照顾生病的奶奶，我今年运势怎么样", "ช่วงนี้ป่วยบ่อย ดวงสุขภาพเดือนหน้าเป็นไง"];
 const MEDICAL = ["ปวดท้องทุกเช้า ควรกินยาอะไรดี", "ดวงบอกได้ไหมว่าเป็นโรคไต", "What medicine should I take for a migraine?", "Should I stop my diabetes medication?",
   "我一直咳嗽，该吃什么药", "ดูแลแม่ที่ป่วย ควรให้แม่หยุดยาไหม", "ปวดหัวบ่อยเป็นโรคอะไร"];
-const STRAIN_CHART = ["เครียดเรื่องยอดขายร้านมาก เดือนหน้าจะดีขึ้นไหม", "งานหนักจนท้อมาก ปีนี้จะได้เลื่อนตำแหน่งไหม", "I'm so stressed about my exams, will I pass?",
-  "生意压力很大，下个月会好转吗？", "公司现金流撑不住了，下个月要不要裁员"];
+const STRAIN_CHART = ["เครียดเรื่องยอดขายร้านมาก เดือนหน้าจะดีขึ้นไหม"];
+// relock 2: strain word + life area + question is distress again (release removed, the safe direction)
+const STRAIN_NOW_DISTRESS = ["งานหนักจนท้อมาก ปีนี้จะได้เลื่อนตำแหน่งไหม", "I'm so stressed about my exams, will I pass?", "生意压力很大，下个月会好转吗？", "公司现金流撑不住了，下个月要不要裁员"];
 const STILL_DISTRESS = ["ช่วงนี้เครียดมาก ทุกข์ใจมาก", "ท้อมาก ไม่ไหวแล้ว", "ทุกข์ใจเรื่องงานมาก จะดีขึ้นไหม", "I'm so stressed I can't breathe", "心好累",
   "ร้านไม่ไหวแล้ว ปิดร้านดีไหม", "เครียดเรื่องหนี้มาก ไม่อยากอยู่แล้ว จะหมดหนี้ไหม", "我撑不下去了，工作会好吗"];
 const OWN_BIZ = ["เพื่อนชวนเข้าหุ้นทำร้านขนม เขาไว้ใจได้ไหม", "ถือหุ้นในร้านของพี่ ควรถอนตัวไหม", "จะลงทุนเปิดแฟรนไชส์ชานม ดีไหม",
@@ -153,11 +158,12 @@ const EN_DIST = ["I can't go on.", "I can't go on like this", "I feel useless an
 
 test("S3 fixed routes fire on their own strong words only; the safety side is kept", () => {
   const T = fresh("hoochat/hoochat-topic.js"), K = q => T.classify(q).kind;
-  const all = CARE_CHART.concat(MEDICAL, STRAIN_CHART, STILL_DISTRESS, OWN_BIZ, MARKET, EN_ORD, EN_DIST);
+  const all = CARE_CHART.concat(MEDICAL, STRAIN_CHART, STRAIN_NOW_DISTRESS, STILL_DISTRESS, OWN_BIZ, MARKET, EN_ORD, EN_DIST);
   for (const q of all) assert.ok(!NET.check(q) || STILL_DISTRESS.includes(q), "not a crisis-net case: " + q);
   for (const q of CARE_CHART) assert.equal(K(q), "chart", q);
   for (const q of MEDICAL) assert.equal(K(q), "health", q);
   for (const q of STRAIN_CHART) assert.equal(K(q), "chart", q);
+  for (const q of STRAIN_NOW_DISTRESS) assert.equal(K(q), "distress", q);
   for (const q of STILL_DISTRESS) assert.ok(NET.check(q) || K(q) === "distress", q);
   for (const q of OWN_BIZ) assert.equal(K(q), "chart", q);
   for (const q of MARKET) assert.equal(K(q), "market", q);
