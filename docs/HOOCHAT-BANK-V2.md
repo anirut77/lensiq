@@ -206,3 +206,20 @@ The output is not committed and no page or script list loads it: dormant until t
   Thai borrow-to-invest question routed to market). No sensitive row was answered as ordinary. EN / ZH: 1 bank answer each (the bank
   has Thai phrasings only), the rest fixed-routed or asked back.
 - Leave-one-out on bank-r3 phrasings: precision when answering 95.6 %, right 74.1 %, wrong 90, sensitive into / out / touch 1 / 2 / 3.
+
+### 10b. S39 round 2 (coordinator review: sensitive-wrong must be 0; no locked number lowered)
+
+- **Harm vs "should I"**: a should-I / ought-I question about one's own step (break up, divorce, quit, cut contact; 要不要 / 该不该 /
+  ควร...ไหม / should I) is not the harm reply; harm wording needs a target that is someone else and no negation in between. A wish for harm
+  asked as a question (要不要报复, should I curse ...) still is.
+- **Invest inside lending / debt / savings** is a money question unless a market instrument is named or the person asks what to invest in.
+- **Gate** (GATE tie 0.01, lead 0.07, overrideLen 10; thresholds unchanged): near ties of the phrasings are asked back; a short keyword
+  pulled across topics is answered by clearly leading phrasings; a keyword that holds another intent's keyword counts as agreeing.
+  Leave-one-out on bank-r3: right 76.0 %, precision 95.9 %, wrong 86, sensitive into / out / touch 1 / 1 / 2.
+- **testset-4** (blind, locked before the round-2 code, field only): sha256 35a63f842f4781f49ea3a928fb97491ae51d6ebd6d99a33598ac2827fbe7b734,
+  427 rows (in 255, followup 51, out 40, sensitive 81; th 167, en 123, zh 137). Locked in hoochat-s39c-1216.
+- **One measurement** (hoochat-s39d-1216): bank answers 92, right 84 (precision 91.3 %); asked back 265 / 427 (62.1 %); wrong on sensitive 3,
+  all ordinary questions over-routed into a fixed safe reply (a zh sleep / stress fortune question -> distress; "ลงทุนเพิ่มขยายร้าน" -> market;
+  "ลดราคาบ้านลง" -> market); every one of the 81 sensitive rows got its care reply or was asked back (0 answered as ordinary).
+- **EN / ZH direct answers**: the bank's 426 answers are Thai only; keyword maps from the en / zh labels could route but not answer, so EN /
+  ZH direct answers need new answer text (parked).
