@@ -19,6 +19,10 @@
  * takes an accept list per row and gives detail rows (ids only).
  * S36b: a keyword counts only from a Thai syllable start; two named topics need a 0.06 margin when the top was named by its own
  *   keyword and nothing sensitive is involved, else 0.15 as before (tests/unit/hoochat-s36b-1215.test.js).
+ * S39 (owner entry 157, bank + smart fallback): an answer also needs the top intent to be the best by its phrasings alone (keyword and
+ *   phrasings agree), else ONE clarifying question with both; route() takes the crisis phrases and the care frames of hoochat-topic.js;
+ *   askBack() / topicIntents() give the topic chips of the friendly ask-back; evaluate() reports the bank's precision when it answers
+ *   and the share asked back (tests/unit/hoochat-s39b-1216.test.js).
  * Tests: tests/unit/hoochat-s28b-1214.test.js (M1-M7, E1), tests/unit/hoochat-s29-1214.test.js (M8). Measuring: tools/hoochat-eval.mjs. */
 (function (root) {
   "use strict";
@@ -305,11 +309,12 @@
       if (MIX.best > 0) it.ph.forEach(function (p) { var v = sim(ix, q, p.g); if (v > s) s = v; });
       if (it.cen && it.cenOf !== it.ph.length) it.cen = null; // the phrasings changed (leave-one-out)
       s = MIX.centroid * centroidSim(ix, it, qv) + MIX.best * s;
+      var raw = s;
       var kw = kwOk[it.id] === true;
       var tk = ix.topics[it.topic].kw.some(function (k) { return n.indexOf(k) >= 0; });
       if (kw) { s += (1 - s) * MIX.kw; topicHit[it.topic] = true; }
       if (tk) s += (1 - s) * MIX.topic;
-      return { intent: it.id, topic: it.topic, score: Math.round(Math.min(1, s) * 1000) / 1000, kw: kw };
+      return { intent: it.id, topic: it.topic, score: Math.round(Math.min(1, s) * 1000) / 1000, kw: kw, raw: Math.round(raw * 1000) / 1000 };
     });
     out.sort(function (a, b) { return b.score - a.score || (a.intent < b.intent ? -1 : 1); });
     return { list: out, topics: Object.keys(topicHit) };
@@ -337,7 +342,17 @@
       var wide = it.sensitive || !top.kw || S.list.some(function (c) { return c.kw && ix.intents[c.intent].sensitive; });
       need = { answer: need.answer, margin: Math.max(need.margin, wide ? T.multiMarginSensitive : T.multiMargin) };
     }
-    if (named && top.score >= need.answer && margin >= need.margin) return result(ix, "answer", it, { confidence: top.score, band: "high", month: month, candidates: cands });
+    // S39 (owner entry 157: the bank answers only when confident): the top intent must ALSO be the best by its phrasings alone (no keyword
+    // lift). On the bank's own phrasings (leave-one-out) a keyword-made top that the phrasings do not back was right 3-30 % of the time,
+    // an agreeing top 95-96 %; a disagreement is asked back with both intents as chips (never a guess)
+    var rawBest = S.list.reduce(function (b, c) { return c.raw > b.raw || (c.raw === b.raw && c.score > b.score) ? c : b; }, top);
+    var agree = rawBest.intent === top.intent;
+    if (named && top.score >= need.answer && margin >= need.margin && agree) return result(ix, "answer", it, { confidence: top.score, band: "high", month: month, candidates: cands });
+    if (named && top.score >= need.answer && margin >= need.margin && !agree) {
+      var two = [top, rawBest].concat(S.list.filter(function (c) { return c.intent !== top.intent && c.intent !== rawBest.intent; }).slice(0, 1));
+      return result(ix, "clarify", null, { confidence: top.score, band: "mid", month: month, candidates: cands, disagree: true,
+        clarify: { chips: two.map(function (c) { var x = ix.intents[c.intent]; return { label: x.label[ix.lang] || x.label.th, intent: x.id }; }) } });
+    }
     // one clarifying question: the best intent of each topic named, else the best intents
     var picks = [];
     if (S.topics.length >= 2) S.topics.forEach(function (t) { var b = S.list.filter(function (c) { return c.topic === t; })[0]; if (b) picks.push(b); });
@@ -396,6 +411,12 @@
     if (!deps || typeof deps.crisis !== "function" || typeof deps.classify !== "function") throw new Error("route: crisis and classify are required");
     if (deps.crisis(text)) return { kind: "crisis", action: "crisis", intent: "@crisis", month: 0 };
     var cls = deps.classify(text);
+    // S39: crisis phrases (the crisis reply) and the care frames (harm to others, lifespan: the bank's care intent, else the fixed distress answer)
+    if (cls.kind === "crisis") return { kind: "crisis", action: "crisis", intent: "@crisis", month: 0 };
+    if (cls.kind === "care") {
+      var ci = ix && ix.intents && ix.intents[cls.care];
+      return ci && ci.care === true && ci.sensitive === true ? { kind: "care", action: "fixed", intent: ci.id, month: 0, care: true } : { kind: "care", action: "fixed", intent: "@distress", month: 0 };
+    }
     // S31: a lottery / betting question (classify: market + gamble) takes the gambling CARE intent when the bank has it, else the fixed decline
     if (cls.kind === "market" && cls.gamble === true) {
       var g = gambleCare(ix);
@@ -403,6 +424,35 @@
     }
     if (cls.kind !== "chart") return { kind: cls.kind, action: "fixed", intent: "@" + cls.kind, month: cls.month || 0 };
     return Object.assign({ kind: "chart" }, match(ix, text, { ctx: deps.ctx }));
+  }
+
+  /** S39 (owner entry 157): the friendly ask-back when the bank is not confident. Topics never offered: the care topic and "meta". */
+  var ASK_SKIP = ["sensitive", "meta"];
+  var ASK_DEFAULT = ["love", "work", "money", "health", "family", "study"];
+  /**
+   * Up to n (default 4) topic chips for a question the bank could not answer with confidence: the topics of the best-scoring ordinary
+   * intents first, then the usual topics. A chip carries its topic id; tapping it asks back once more with that topic's intents.
+   * @param {any} ix @param {string|null} text @param {{n?: number}} [o] @returns {{label: string, topic: string}[]}
+   */
+  function askBack(ix, text, o) {
+    var n = (o && o.n) || 4, out = [];
+    var ok = function (t) { return ix.topics[t] && ASK_SKIP.indexOf(t) < 0 && out.indexOf(t) < 0; };
+    var norm = text ? normalize(text) : "";
+    if (norm) scoreAll(ix, norm).list.forEach(function (c) { var it = ix.intents[c.intent]; if (out.length < n && c.score > 0 && !it.care && !it.sensitive && ok(c.topic)) out.push(c.topic); });
+    ASK_DEFAULT.concat(Object.keys(ix.topics)).forEach(function (t) { if (out.length < n && ok(t)) out.push(t); });
+    return out.map(function (t) { var d = ix.topics[t]; return { label: d.label[ix.lang] || d.label.th, topic: t }; });
+  }
+  /**
+   * The intents of one topic as chips (best first for the question, if any; never a care / sensitive intent), up to n (default 4).
+   * @param {any} ix @param {string} topic @param {string|null} text @param {{n?: number}} [o] @returns {{label: string, intent: string}[]}
+   */
+  function topicIntents(ix, topic, text, o) {
+    var n = (o && o.n) || 4, list = ix.list.filter(function (it) { return it.topic === topic && !it.care && !it.sensitive; });
+    if (text && normalize(text)) {
+      var sc = {}; scoreAll(ix, normalize(text)).list.forEach(function (c) { sc[c.intent] = c.score; });
+      list = list.slice().sort(function (a, b) { return (sc[b.id] || 0) - (sc[a.id] || 0); });
+    }
+    return list.slice(0, n).map(function (it) { return { label: it.label[ix.lang] || it.label.th, intent: it.id }; });
   }
 
   var SENSITIVE_KINDS = ["@crisis", "@distress", "@market", "@health"];
@@ -416,7 +466,7 @@
    */
   function evaluate(ix, rows, deps) {
     var R = { total: 0, inScope: 0, correct: 0, clarify: 0, fallback: 0, wrong: 0, wrongIds: [], wrongSensitive: 0, wrongSensitiveIds: [],
-      oos: 0, oosAnswered: 0, monthWrong: 0, accuracy: 0, clarifyRate: 0 };
+      oos: 0, oosAnswered: 0, monthWrong: 0, accuracy: 0, clarifyRate: 0, bankAnswered: 0, bankRight: 0, bankPrecision: 0, askBack: 0, askBackRate: 0 };
     var detail = deps && deps.detail === true ? [] : null;
     var sens = function (id) { return SENSITIVE_KINDS.indexOf(id) >= 0 || !!(ix.intents[id] && ix.intents[id].sensitive); };
     (rows || []).forEach(function (row) {
@@ -439,11 +489,16 @@
         R.correct++;
         return true;
       })();
+      // S39: the bank's own answers (a v2 intent answered by the matcher) and the rows handed to the ask-back (clarify or none)
+      if (r.action === "answer") { R.bankAnswered++; if (ok) R.bankRight++; }
+      if (r.action === "clarify" || r.action === "none") R.askBack++;
       if (detail) detail.push({ id: row.id, gold: String(row.intent), got: r.intent || null, action: r.action, ok: ok });
     });
     if (detail) R.detail = detail;
     R.accuracy = R.inScope ? Math.round(R.correct / R.inScope * 1000) / 1000 : 0;
     R.clarifyRate = R.total ? Math.round(R.clarify / R.total * 1000) / 1000 : 0;
+    R.bankPrecision = R.bankAnswered ? Math.round(R.bankRight / R.bankAnswered * 1000) / 1000 : 0;
+    R.askBackRate = R.total ? Math.round(R.askBack / R.total * 1000) / 1000 : 0;
     return R;
   }
 
@@ -469,6 +524,6 @@
 
   var api = { THRESHOLDS: THRESHOLDS, MIX: MIX, feats: feats, normalize: normalize, monthOf: monthOf, isFollowUp: isFollowUp, questionHead: questionHead, grams: grams, validateAnswer: validateAnswer,
     parseBank: parseBank, buildIndex: buildIndex, scoreAll: scoreAll, match: match, route: route, evaluate: evaluate, pickAnswer: pickAnswer,
-    fillBubbles: fillBubbles, MARKS: MARKS, GAMBLE_CARE: GAMBLE_CARE, gambleCare: gambleCare };
+    fillBubbles: fillBubbles, MARKS: MARKS, GAMBLE_CARE: GAMBLE_CARE, gambleCare: gambleCare, askBack: askBack, topicIntents: topicIntents };
   if (isNode) module.exports = api; else root.LQHooMatch = api;
 })(typeof window !== "undefined" ? window : globalThis);

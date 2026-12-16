@@ -69,7 +69,8 @@
       "d.del": "ลบข้อมูลทั้งหมดของห้องนี้", "d.done": "ลบแล้ว ไม่มีข้อมูลของห้องนี้เหลือในเครื่องนี้",
       "coming": "เร็วๆ นี้",
       "t.typing": "{mor}กำลังดูดวง…", "t.all": "แตะเพื่อดูทั้งหมด",
-      "m.clarify": "ขอถามก่อนนิดนึง คุณอยากรู้เรื่องไหนมากกว่ากัน"
+      "m.clarify": "ขอถามก่อนนิดนึง คุณอยากรู้เรื่องไหนมากกว่ากัน",
+      "m.topics": "{mor}อยากตอบให้ตรงใจ ช่วยเลือกหัวข้อที่ใกล้ที่สุดหน่อยนะ หรือพิมพ์ถามใหม่ก็ได้", "m.pick": "เรื่องไหนในหัวข้อนี้ที่อยากรู้"
     },
     en: {
       "title": "Talk with {mor}", "sub": "Ask about your chart; {mor} explains the chart worked out on this device", "lang": "Language",
@@ -103,7 +104,8 @@
       "d.del": "Delete all data of this room", "d.done": "Deleted. Nothing of this room is left on this device.",
       "coming": "Coming soon",
       "t.typing": "{mor} is reading your chart…", "t.all": "Tap to see it all",
-      "m.clarify": "Quick question first: which of these do you mean?"
+      "m.clarify": "Quick question first: which of these do you mean?",
+      "m.topics": "{mor} wants to get this right: pick the closest topic, or ask again in your own words.", "m.pick": "Which of these would you like to know?"
     },
     zh: {
       "title": "和{mor}聊聊", "sub": "问问你的命盘，{mor}根据本机计算的命盘为你解释", "lang": "语言",
@@ -137,7 +139,8 @@
       "d.del": "删除本房间的全部资料", "d.done": "已删除，本机不再保留本房间的任何资料。",
       "coming": "即将推出",
       "t.typing": "{mor}正在看你的运势…", "t.all": "点一下查看全部",
-      "m.clarify": "先确认一下：你想问的是哪一个？"
+      "m.clarify": "先确认一下：你想问的是哪一个？",
+      "m.topics": "{mor}想答得准一点：请选最接近的话题，或换个说法再问一次。", "m.pick": "这个话题里你想问哪一个？"
     }
   };
 

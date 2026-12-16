@@ -112,7 +112,8 @@
     var finish = function () {
       if (typing.parentNode) typing.parentNode.removeChild(typing);
       var ask = B.length && B[B.length - 1].kind === "ask" ? B[B.length - 1] : null;
-      if (r.type === "clarify") c.appendChild(chipRow(r.chips.map(function (x) { return { label: x.label, run: function () { send(x.label, { intent: x.intent }); } }; })));
+      // S39: an intent chip is answered directly; a topic chip of the ask-back asks once more with that topic's intents
+      if (r.type === "clarify") c.appendChild(chipRow(r.chips.map(function (x) { return { label: x.label, run: function () { send(x.label, x.intent ? { intent: x.intent } : { topic: x.topic }); } }; })));
       else if (ask && ask.chips && ask.chips.length) c.appendChild(chipRow(ask.chips.map(function (x) { return { label: x, run: function () { send(x); } }; })));
       if (L.note) c.appendChild(el("p", "hc-note", L.note));
       if (r.refundNote) c.appendChild(el("p", "hc-small", r.refundNote));
@@ -163,7 +164,7 @@
     try { row.scrollIntoView({ block: "nearest" }); } catch (e) { /* old browser */ }
   }
   function updateQuote() { var v = input.value.trim(); quoteLine.textContent = v ? core.quote(v).label : ""; }
-  /** @param {string} text @param {{chip?: string, intent?: string}} [opt] the chip tapped: an old chip key (entry 136) or a v2 intent (entry 146) */
+  /** @param {string} text @param {{chip?: string, intent?: string, topic?: string}} [opt] the chip tapped: an old chip key (entry 136), a v2 intent (entry 146) or an ask-back topic (S39) */
   function send(text, opt) {
     var t = String(text || "").trim();
     if (!t) return;

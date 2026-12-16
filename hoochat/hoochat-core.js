@@ -30,6 +30,10 @@
  * (hoochat-tele.js, off by default) gets {topic, intent, matched, band} only. CARE intents (S29, owner entry 147: heavy distress, lifespan,
  * gambling, harm to others) are answered before the profile / credit steps: their bubbles (no slots, no fortune), free, the help panel
  * when flagged, no context kept; with no usable answer the fixed distress answer + panel (tests/unit/hoochat-s29-1214.test.js K1).
+ * S39 (owner entry 157, tests/unit/hoochat-s39b-1216.test.js): crisis phrases (classify kind "crisis") get the crisis reply; the care frames
+ * (harm to others, lifespan) get the care intent's answer like gambling; a chart question the matcher cannot place ("none") gets the
+ * friendly ask-back with TOPIC chips ({type: "clarify", mode: "topics"}, free); a topic chip gives that topic's intents as chips
+ * ({mode: "intents"}); an intent chip is answered directly. The old path stays the fallback only while the owner's AI switch is on.
  * Tests: tests/unit/hoochat-flow.test.js, tests/unit/hoochat-check.test.js, tests/unit/hoochat-bank.test.js, tests/unit/hoochat-s22-1214.test.js (C1),
  * tests/unit/hoochat-s28b-1214.test.js (M6). */
 (function (root) {
@@ -144,6 +148,8 @@
     }
     /** the last v2 answer of this page {intent, month, at} (memory only; the matcher's context for follow-ups) */
     var convo = null;
+    /** S39: the last question handed to the topic ask-back {text, at} (memory of this page only; ranks the chips of the topic tapped next) */
+    var pending = null;
     var tele = o.tele || (W.LQHooTele && typeof W.LQHooTele.create === "function" ? W.LQHooTele.create() : null);
     /** v2 bubbles for a matched intent from the sheet; null when no usable answer @param {any} ix @param {any} m @param {any} sheet @param {any} profile */
     function v2Answer(ix, m, sheet, profile) {
@@ -195,7 +201,7 @@
         function (e) { clearTimeout(timer); throw e; });
     }
 
-    /** @param {string} question @param {{chip?: string, intent?: string}} [opt] @returns {Promise<any>} */
+    /** @param {string} question @param {{chip?: string, intent?: string, topic?: string}} [opt] @returns {Promise<any>} */
     function ask(question, opt) {
       var text = String(question == null ? "" : question).trim();
       if (!text) return Promise.resolve({ type: "blocked", why: "empty" });
@@ -204,8 +210,16 @@
       if (c === true) return Promise.resolve({ type: "crisis", panel: true });
       var cls = Tp.classify(text, opt);
       var free = { cost: 0, why: "offtopic", key: "q.off", label: I.t("q.off", lang) };
+      // S39 (owner entry 157, parked 122 (2)): "nothing to live for / 生不如死 ..." get the crisis reply (help panel, the chat stays open)
+      if (cls.kind === "crisis") return Promise.resolve({ type: "crisis", panel: true });
       if (cls.kind === "distress") {
         return Promise.resolve({ type: "answer", source: "fixed", kind: cls.kind, cls: cls, panel: true, layout: parseLayout(Mk.fixed("distress", lang)), quote: free });
+      }
+      // S39: harm to others / lifespan questions: the bank's care intent (no birth data, no credit, no fortune), else the fixed distress
+      // answer + help panel; never the matcher, never a provider
+      if (cls.kind === "care") {
+        var cix = v2index(), cit = cix && cix.intents[cls.care];
+        return Promise.resolve(careAnswer(cit && cit.care === true && cit.sensitive === true ? cix : null, cit || { id: cls.care }, cls, free));
       }
       if (cls.kind === "aiq") {
         return Promise.resolve({ type: "answer", source: "fixed", kind: cls.kind, cls: cls, layout: parseLayout(Mk.aiq(lang, provider().id === "ai")), quote: free });
@@ -219,10 +233,26 @@
       // v2: the on-device matcher for chart questions (only with a v2 bank); the context is taken and given back only by a v2 answer
       var ix = cls.kind === "chart" ? v2index() : null, mres = null, ctx = convo;
       convo = null;
+      // S39: a tapped TOPIC chip of the ask-back: that topic's intents as chips (best first for the question that was asked back)
+      if (ix && opt && typeof opt.topic === "string" && ix.topics[opt.topic] && !opt.intent) {
+        var held = pending && now() - pending.at <= 30 * 60 * 1000 ? pending.text : null;
+        convo = ctx;
+        var tchips = Mt.topicIntents(ix, opt.topic, held);
+        if (tchips.length) return Promise.resolve({ type: "clarify", mode: "intents", source: "v2", kind: cls.kind, cls: cls, question: I.t("m.pick", lang), chips: tchips, quote: free });
+      }
+      pending = null;
       if (ix) {
         mres = Mt.match(ix, text, { ctx: ctx, intent: opt && opt.intent, now: now() });
         if (opt && opt.chip && mres.action !== "answer") mres = null; // an old chip keeps its own path
         if (tele && mres) tele.log({ topic: mres.topic || cls.topic, intent: mres.intent || "none", matched: mres.action === "answer", band: mres.band });
+        // S39 (owner entry 157: bank + smart fallback): not confident and no intent to offer -> the friendly ask-back with topic chips;
+        // the question is kept in memory only (30 minutes) to rank the next chips. The old path (and, once the owner switches it on,
+        // the AI) stays the fallback only while the owner's AI switch is on
+        if (mres && mres.action === "none" && !(opt && opt.chip) && provider().id !== "ai") {
+          convo = ctx;
+          pending = { text: text, at: now() };
+          return Promise.resolve({ type: "clarify", mode: "topics", source: "v2", kind: cls.kind, cls: cls, question: I.t("m.topics", lang), chips: Mt.askBack(ix, text), quote: free });
+        }
         if (mres && mres.action === "clarify") {
           convo = ctx;
           return Promise.resolve({ type: "clarify", source: "v2", kind: cls.kind, cls: cls, question: I.t("m.clarify", lang), chips: mres.clarify.chips, quote: free });
