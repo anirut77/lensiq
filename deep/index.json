@@ -1,0 +1,59 @@
+{
+ "v": 1,
+ "areas": [
+  "overview",
+  "love",
+  "work",
+  "money",
+  "wellbeing",
+  "family",
+  "study"
+ ],
+ "orientations": {
+  "tarot": [
+   "upright",
+   "reversed"
+  ],
+  "birthday": [
+   "na"
+  ],
+  "zodiac": [
+   "na"
+  ]
+ },
+ "files": {
+  "tarot": {
+   "th": {
+    "overview": "tarot/th/overview.json?v=67d8e221e2ad",
+    "love": "tarot/th/love.json?v=3f8ffa0a50bd",
+    "work": "tarot/th/work.json?v=fe8d87fa11e2",
+    "money": "tarot/th/money.json?v=c80b03c397a0",
+    "wellbeing": "tarot/th/wellbeing.json?v=4009f712893f",
+    "family": "tarot/th/family.json?v=dc8dc3107177",
+    "study": "tarot/th/study.json?v=e54b2bc275a8"
+   }
+  },
+  "birthday": {
+   "th": {
+    "overview": "birthday/th/overview.json?v=c6b06b695ea6",
+    "love": "birthday/th/love.json?v=eabed9d40800",
+    "work": "birthday/th/work.json?v=ad29585e29bb",
+    "money": "birthday/th/money.json?v=b70144ea16c5",
+    "wellbeing": "birthday/th/wellbeing.json?v=2bb2cab23f6d",
+    "family": "birthday/th/family.json?v=7933c71ec4eb",
+    "study": "birthday/th/study.json?v=696c4b941d90"
+   }
+  },
+  "zodiac": {
+   "th": {
+    "overview": "zodiac/th/overview.json?v=951444993c58",
+    "love": "zodiac/th/love.json?v=379225d041e3",
+    "work": "zodiac/th/work.json?v=2e1eae50aba6",
+    "money": "zodiac/th/money.json?v=d6dc674844d8",
+    "wellbeing": "zodiac/th/wellbeing.json?v=828b2bd1ec96",
+    "family": "zodiac/th/family.json?v=f252fc381800",
+    "study": "zodiac/th/study.json?v=228cd6690a05"
+   }
+  }
+ }
+}
