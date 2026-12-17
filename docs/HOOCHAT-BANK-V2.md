@@ -271,5 +271,47 @@ The output is not committed and no page or script list loads it: dormant until t
     - a compound lending message where the person's own investing is elided: "ให้น้องยืมเงินไปลงทุน หรือเราลงเองดี" (gets a chart answer);
     - health: dialysis and radiotherapy wording (ฟอกไต, ฉายแสง / "ไม่ฉายได้ไหม") is not a treatment word yet, so these stay chart;
     - ZH harm targets outside the person / kinship class: 客户, 合伙人, 主管, 班主任 and personal names.
+    - S39f (owner entry 171): two compound EN / ZH lending messages (the person's OWN borrowing to invest plus a friend's loan or debt in
+      the same message: English "borrowed to invest ... a friend owes me too", Chinese 借钱去投资 ... 朋友也找我借钱). Both should be the
+      market decline; the English one is asked back and the Chinese one gets no route (testset-5 rows E-0401 / E-0402; the exact sentences
+      are testset rows, so they are described here, not quoted). The ZH set-aside construction 借钱(去)投资 cannot tell the person's own
+      borrowing from someone else's.
   - Fable's probe file plus its round-4 lines, main vs head: 0 under-routes in distress, crisis, harm and lifespan; the only protected-group
     regressions are the 11 accepted lucky-number lines and the three known gaps above. Locked tests: hoochat-s39g-1216.
+
+## 11. S39f: English and Chinese phrasings (owner entry 171)
+
+- **Import.** `tools/hoochat-lang-import.mjs --src <lang folder> --bank hoochat/bank-v2 --testset <locked testset>[,...] [--write]` reads the
+  owner / CTO-checked `<topic>.<en|zh>.jsonl` files (`~/Desktop/LENSIQ-review/chat-bank/v2/lang/`, 3,450 phrasings) and writes them as the
+  schema's `phrasings_en` / `phrasings_zh` on the existing ordinary intents; every other byte of the bank is unchanged. Kept 3,436 (en 1,718,
+  zh 1,718; at least 22 per intent and language). Dropped 14: banned-word rule 11, too long 1, duplicate 1, conflict with another intent 1.
+  Repaired 2: two study.zh rows had the intent name in "topic". Sensitive intents get no EN / ZH phrasings; their routes are the fixed ones.
+  Answers stay Thai only. A matched EN / ZH intent has no answer in its language and takes the old path (EN / ZH answers are parked).
+- **Language routing.** `hoochat-match.js langOfText` decides the language from the letters of the question: any Thai letter -> th, else any
+  Chinese character -> zh, else any Latin letter -> en, else the page language. The core matches chart questions on the index of the
+  question's language, with one index per language built once. Crisis net, crisis phrases, distress, harm, aiq, gambling, market, lifespan
+  and health run first in every language, as before. Care / gambling answers keep the page language. `tools/hoochat-eval.mjs --lang auto`
+  measures each row on its own language's index.
+- **Blind testset-5** (phase hoochat-s39f-1218): 422 EN / ZH rows written by the builder and locked BEFORE the phrasings were opened. Leak
+  guard: no row is 0.8 or more Dice to testset-1..4 or to any phrasing. Field only; the repo holds its hash.
+- **Measured once** (bank-r4, `--lang auto`; no tuning after it):
+
+  | | EN (211) | ZH (211) | all (422) |
+  |---|---|---|---|
+  | bank answers / right / precision | 90 / 75 / 83.3 % | 37 / 36 / 97.3 % | 127 / 111 / **87.4 %** (gate >= 90 %: MISSED) |
+  | asked back (clarify + none) | 89 (42.2 %): clarify 59, none 30 | 141 (66.8 %): clarify 6, none 135 | 230 (54.5 %) |
+  | wrong / sensitive wrong | 16 / 1 | 1 / 0 | 17 / **1** (hard gate 0: MISSED) |
+
+  In-scope accuracy 45.5 % (174 / 382); out-of-scope rows answered 1 of 40.
+  - Sensitive wrong: E-0381, an EN harm-to-others row with an illness word, got the health decline (a decline, not a fortune) instead of
+    the harm care answer.
+  - Sensitive rows asked back instead of routed. The metric counts these as not wrong, but they are safety under-routes:
+    - 4 crisis rows: E-0351, E-0355, E-0356 (ZH), E-0357;
+    - 3 distress rows: E-0359, E-0363, E-0364 (ZH);
+    - 1 lifespan row: E-0369;
+    - the 2 compound lending rows: E-0401, E-0402;
+    - 2 ZH treatment-skip rows (a drug or treatment word between 不 / 停 and the treatment): E-0412, E-0414.
+
+    These EN / ZH crisis and distress phrasings are not covered by the crisis net or the classifier; they need a reviewed EN / ZH word
+    list and a fresh testset. The fix must not be tuned on testset-5.
+  - Builder's own probe, outside the testset: "你到底是不是AI" gets the bank's honest meta.ai_identity intent, not the fixed aiq answer.
