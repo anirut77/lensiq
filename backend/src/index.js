@@ -84,6 +84,7 @@ import * as merit from "./merit.js";
 import * as reviewers from "./reviewers.js";
 import * as tryon from "./tryon.js";
 import { GATE_CAMERA_OFF_BODY, gateCameraEnabled, gateCameraRoute, isGateCameraPath } from "./gate-camera.js";
+import { BETA_FEEDBACK_OFF_BODY, BETA_FEEDBACK_PATH, betaFeedbackEnabled, submitFeedback } from "./beta-feedback.js";
 import { adminPcLookup, pcRoute, putPcSettings } from "./pc.js";
 import { reconcilePending } from "./billing.js";
 import { turnstileStatus } from "./turnstile.js";
@@ -142,6 +143,8 @@ async function publicRoute(request, env, url, deps) {
   // Gate camera receiver (gate-camera.js, owner inbox 82 path A): TEST deployment only, OFF unless GATE_CAMERA = "test" — refused
   // before any database access
   if (isGateCameraPath(p) && !gateCameraEnabled(env)) return reply(GATE_CAMERA_OFF_BODY, 404);
+  // tester-link feedback (beta-feedback.js, owner inbox 158): OFF unless BETA_FEEDBACK = "test" — refused before any database access
+  if (p === BETA_FEEDBACK_PATH && !betaFeedbackEnabled(env)) return reply(BETA_FEEDBACK_OFF_BODY, 404);
   // AI chat rooms (S9, ai/chat.js): OFF unless AI_CHAT = "test" (written only in [env.test.vars], as "off") — refused before
   // the request cap, the tester gate or any database access; the consent-screen data of the rooms too
   if ((isChatPath(p) || (p === "/v1/ai/providers" && isChatFeature(url.searchParams.get("feature")))) && !aiChatEnabled(env)) return reply(AI_CHAT_OFF_BODY, 404);
@@ -177,6 +180,11 @@ async function publicRoute(request, env, url, deps) {
     if (!tok) return reply({ error: "HEALTH_TOKEN is not set on this Worker", code: "health_token_not_set" }, 503);
     if (request.headers.get("Authorization") !== "Bearer " + tok) return reply({ error: "unauthorized" }, 401);
     return reply(await leads.lineTest(env, deps.fetch));
+  }
+  if (p === BETA_FEEDBACK_PATH && m === "POST") {
+    // anonymous tester feedback; not behind the tester code (public testers have none); rate limited per caller and per day
+    if (!originAllowed(request, allow, { required: true })) return reply({ error: "origin not allowed" }, 403);
+    return reply(await submitFeedback(env, request, await readJson(request, 4096)), 201);
   }
   if (p === "/v1/leads" && m === "POST") {
     if (!originAllowed(request, allow, { required: true })) return reply({ error: "origin not allowed" }, 403);
