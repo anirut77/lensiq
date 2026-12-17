@@ -74,6 +74,11 @@
 //   pins only: the sha256 pins of the files this branch changes re-pinned to their new bytes: the pages (lensiq-config.js ?v=34 only)
 //   and lensiq-config.js (LENSIQ_FORTUNE_DEEP default-false line + one beta-only loader line for fortune-deep.js). No assertion
 //   changed, no pin removed; normal visitors (no ?beta=1) get the same switches and scripts as on main. Numbered past repo and field.
+// RE-LOCK relock23 (2026-12-17, slot S42b deep-s42b-1217 on main e56be713, OWNER-APPROVED: owner inbox entry 170 item 3
+//   ("S42b fortune-deep.js": deep/ shipped on the public site only) and 162-164, 132 item 5; ~/LENSIQ-field/evals/ux-s10c-deck-1213/relock23/):
+// K9:
+//   pins only: the tools/build-site.mjs sha256 pin re-pinned to its new bytes (one ALLOW line for deep/<system>/<lang>/<area>.json +
+//   deep/index.json, and deep/ added to isDevOnly so a customer bundle never carries it). No assertion changed, no pin removed.
 "use strict";
 const test = require("node:test");
 const assert = require("node:assert/strict");
@@ -302,7 +307,7 @@ test("K9 readings byte-identical: tarot / share / brand / switch files unchanged
     "lensiq-config.js": "f4aaa992ec178cd291e3d1e73cedec960431eb83fa3a52f1a661e4bf910d08a0",
     "nav.js": "a845a62e0b65b9957e5bdcfba15b8303a39072ab9e372c1dc0254c347e6fd3f0",
     // RE-LOCK 5: build-site.mjs re-pinned to its owner-approved bytes (inbox 132 item 4: fakjai/ + art/ on the test site only)
-    "tools/build-site.mjs": "6b038151863b3c68788a554117769cc4f1a5f8c16caf3dbdfc84d66675b8a8c5"
+    "tools/build-site.mjs": "949cda3f2ca6905f3fe1e0b9a9d4d6b16d2a8e59d760f3565bd519e0734c0497"
   };
   for (const [f, h] of Object.entries(PIN)) assert.equal(sha(f), h, f + " bytes as on main 029139dc (build-site: S15 relock5)");
   const plain = v => JSON.stringify(v, (k, x) => (typeof x === "function" ? "fn:" + x.length : x));

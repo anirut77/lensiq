@@ -72,6 +72,11 @@
 //   pins only: the sha256 pins of the files this branch changes re-pinned to their new bytes: the pages (lensiq-config.js ?v=34 only)
 //   and lensiq-config.js (LENSIQ_FORTUNE_DEEP default-false line + one beta-only loader line for fortune-deep.js). No assertion
 //   changed, no pin removed; normal visitors (no ?beta=1) get the same switches and scripts as on main. Numbered past repo and field.
+// RE-LOCK relock22 (2026-12-17, slot S42b deep-s42b-1217 on main e56be713, OWNER-APPROVED: owner inbox entry 170 item 3
+//   ("S42b fortune-deep.js": deep/ shipped on the public site only) and 162-164, 132 item 5; ~/LENSIQ-field/evals/ux-s10e-deck-1213/relock22/):
+// E5:
+//   pins only: the tools/build-site.mjs sha256 pin re-pinned to its new bytes (one ALLOW line for deep/<system>/<lang>/<area>.json +
+//   deep/index.json, and deep/ added to isDevOnly so a customer bundle never carries it). No assertion changed, no pin removed.
 "use strict";
 const test = require("node:test");
 const assert = require("node:assert/strict");
@@ -185,7 +190,7 @@ test("E5 switch OFF: zero new requests and zero byte change on the pages; readin
     "tarot.html": "e8529683ab4618db3df4a73aa3c4ca6d40e3f34c47e25dfa26db80f665d078de", // relock8 (S23c: ?v of zh-fortune-tarot.js / zh-kb-siamsee.js only)
     "lek7.html": "56e90954bff8e82223c4ca41fe927d344bad895146237f80af05bf91998b9aba", // relock8 (S23c: ?v of zh-fortune-lifecal.js / zh-kb-lifecal.js only)
     "nav.js": "a845a62e0b65b9957e5bdcfba15b8303a39072ab9e372c1dc0254c347e6fd3f0",
-    "tools/build-site.mjs": "6b038151863b3c68788a554117769cc4f1a5f8c16caf3dbdfc84d66675b8a8c5", // relock2 (owner inbox 132.4)
+    "tools/build-site.mjs": "949cda3f2ca6905f3fe1e0b9a9d4d6b16d2a8e59d760f3565bd519e0734c0497", // relock2 (owner inbox 132.4)
     "lensiq-ux.js": "2fbf9039838292d19a40ea743e2e2ba347289742dad283864b027b379881a324", // relock2 (132.5: art ?v=2 only), relock11 (?v=4 only), relock15 (?v=5 only)
     "lensiq-config.js": "f4aaa992ec178cd291e3d1e73cedec960431eb83fa3a52f1a661e4bf910d08a0",
     "tarot-kb.js": "2925fc289569f90a2673bc57c606ddbbee58bba890b610fd3832bab121a3d308",

@@ -66,6 +66,10 @@
 //   take labelled relocks); ~/LENSIQ-field/evals/ux-s10f-art4-1213/relock20/):
 // F6: the digest re-pinned for lensiq-config.js (LENSIQ_FORTUNE_DEEP default-false line + one beta-only loader line for
 //   fortune-deep.js) and its ?v=34 on the pages. Pins only: no assertion changed, nothing removed. Numbered past repo and field.
+// RE-LOCK relock21 (2026-12-17, slot S42b deep-s42b-1217 on main e56be713, OWNER-APPROVED: owner inbox entry 170 item 3
+//   ("S42b fortune-deep.js": deep/ shipped on the public site only) and 162-164, 132 item 5; ~/LENSIQ-field/evals/ux-s10f-art4-1213/relock21/):
+// F6: the digest re-pinned for tools/build-site.mjs only (one ALLOW line for the deep reading library files + deep/ in isDevOnly:
+//   public test site only, never a customer bundle). Pins only: no assertion changed, nothing removed.
 "use strict";
 const test = require("node:test");
 const assert = require("node:assert/strict");
@@ -251,7 +255,8 @@ test("F6 switch OFF: zero byte change; inert when off on a system page", () => {
     "cat-health.html", "cat-hr.html", "cat-marketing.html", "cat-security.html", "cat-studio.html"].concat(PAGES.map(p => p + ".html"));
   const d = crypto.createHash("sha256");
   for (const f of FILES) d.update(f + "\0" + sha(f) + "\n");
-  assert.equal(d.digest("hex"), "ac8afb5a2f8b4276d0eb79e64c46a8a6722af9982dff5a8874f4968b20c65a3c", "pages + scripts as on main " +
+  assert.equal(d.digest("hex"), "28273d617339727456d3658fa448802a4fd25907a7154f4bba2e59031dfe0715", "pages + scripts as on main " +
+    "(S42b relock21: tools/build-site.mjs deep/ ALLOW line + dev-only, owner entry 170 item 3; " +
     "(S42b relock20: lensiq-config.js LENSIQ_FORTUNE_DEEP line + beta-only loader, ?v=34 on the pages, owner entries 164 / 170; " +
     "S38 relock19: lensiq-config.js beta block + ?v=33 on the pages, build-site option B, owner entries 158 / 159 / 167; " +
     "S34c relock15: lensiq-ux.js art ?v=5 only; S34 relock14: lensiq-ux.js art ?v=4 only; S23c relock11: i18n ?v on tarot / horoscope / booth .html; S15 relock2: build-site, " +

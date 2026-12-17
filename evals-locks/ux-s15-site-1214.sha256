@@ -36,3 +36,9 @@ fd737be36276ada162d839f9ea3bde4d91d14b043e7f9d62669e4c20186779cd  tests/unit/ux-
 a5906b849c5f71a82db1813c42de3c7ad0d08b2f426cdb298ce575e841c600d7  relock10/REASON.txt
 3f7aba8fd0249a4d27656feacac517d6b6a8a5472bf5513115d2c9e4cae4a767  tests/unit/ux-s15-site-1214.test.js  # repo file (same commit as lock 2026-12-17T15:52:09Z; field: ~/LENSIQ-field/evals/ux-s15-site-1214/relock10/tests/unit/ux-s15-site-1214.test.js)
 # field only relock10/REASON.txt (lock 2026-12-17T15:52:09Z: no repo file uses it)
+# RE-LOCK relock11 (2026-12-17, branch deep-s42b-1217, owner entry 170 item 3, 162-164, 132 item 5): relock11 (2026-12-17, slot S42b, branch deep-s42b-1217 on main e56be713). OWNER-APPROVED: owner inbox entry 170 item 3 (2026-12-17: "S42b fortune-deep.js"; the ... full reason: ~/LENSIQ-field/evals/ux-s15-site-1214/relock11/REASON.txt
+# locked 2026-12-17T15:53:28Z (tools/eval-guard.mjs lock, 2 files)
+a4bdfa93cd96219a793cf5e221cecba2d266f898c804e02dffd96a064e726186  relock11/tests/unit/ux-s15-site-1214.test.js
+63b0a7f87405668292ab69e527418305ba045b0a8e8493ae79bd90f871cbd43d  relock11/REASON.txt
+a4bdfa93cd96219a793cf5e221cecba2d266f898c804e02dffd96a064e726186  tests/unit/ux-s15-site-1214.test.js  # repo file (same commit as lock 2026-12-17T15:53:28Z; field: ~/LENSIQ-field/evals/ux-s15-site-1214/relock11/tests/unit/ux-s15-site-1214.test.js)
+# field only relock11/REASON.txt (lock 2026-12-17T15:53:28Z: no repo file uses it)

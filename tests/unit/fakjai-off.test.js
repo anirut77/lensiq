@@ -28,6 +28,11 @@
 //      only the site's off sentence (word for word nav.js OFF_SENTENCE) with a home link
 //  O4  dev mode: boot() loads the stylesheet and the scripts in order (the site's thai-canon, crisis net and help-line
 //      component first), still with no storage write; the page loads only fakjai-config.js itself
+// RE-LOCK relock7 (2026-12-17, slot S42b deep-s42b-1217 on main e56be713, OWNER-APPROVED: owner inbox entry 170 item 3
+//   ("S42b fortune-deep.js": deep/ shipped on the public site only) and 162-164, 132 item 5; ~/LENSIQ-field/evals/fakjai-1213/relock7/):
+// O2: tools/build-site.mjs's one dev-only line gains "deep" (the deep reading library is published on the public test site only,
+//   never in a customer bundle, owner entry 170 item 3), so DEV_LINE matches that exact new line. Equal: the fakjai/ allowlist line and
+//   the dev-only line must both still exist (one each) and the rest of build-site.mjs must still not name the fakjai/ path. Nothing else.
 const test = require("node:test");
 const assert = require("node:assert/strict");
 const { readFileSync } = require("node:fs");
@@ -109,7 +114,8 @@ test("O2 negative controls: path references are caught, names alone are not", ()
 /** RE-LOCK 4: tools/build-site.mjs without its one allowlist line for fakjai/ and its one dev-only line (both must exist) */
 const BUILD = "tools/build-site.mjs";
 const ALLOW_LINE = /^ {2}\/\^fakjai\\\/\[\\w-\]\+\\\.\(html\|js\|css\)\$\/, \/\^art\\\/\(ux\|brand\)\\\/\[\\w-\]\+\\\.\(avif\|webp\|png\|jpg\)\$\/\n/m;
-const DEV_LINE = /^export const isDevOnly = rel => \/\^\(dev-updates\|fakjai\|art\\\/ux\|art\\\/brand\)\\\/\/\.test\(rel\);\n/m;
+// relock7 (owner entry 170 item 3): the dev-only line now also names deep/ (the deep reading library, public test site only)
+const DEV_LINE = /^export const isDevOnly = rel => \/\^\(dev-updates\|fakjai\|art\\\/ux\|art\\\/brand\|deep\)\\\/\/\.test\(rel\);\n/m;
 function buildSiteRest(src) {
   assert.ok(ALLOW_LINE.test(src), BUILD + ": the fakjai/ allowlist line");
   assert.ok(DEV_LINE.test(src), BUILD + ": the dev-only line");
