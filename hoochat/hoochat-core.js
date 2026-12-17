@@ -125,6 +125,9 @@
      *  matched on the English / Chinese phrasings whatever the page language; care / gambling answers keep the page language
      *  @param {string} [l] */
     var v2 = { raw: null, bank: null, by: {} };
+    /** S39h: EN / ZH bank answers parked until an expert-reviewed EN / ZH sensitive list, a non-lexicon classifier and a fresh testset exist */
+    var EN_ZH_ANSWER = false;
+    var THAI_LETTER = /[\u0E00-\u0E7F]/;
     function v2index(l) {
       var raw = o.bankV2 || W.LQHooBankV2, k = l || lang;
       if (!raw || !Mt) return null;
@@ -248,6 +251,12 @@
       if (ix) {
         mres = Mt.match(ix, text, { ctx: ctx, intent: opt && opt.intent, now: now() });
         if (opt && opt.chip && mres.action !== "answer") mres = null; // an old chip keeps its own path
+        // S39h (owner item 148, docs 11c): EN / ZH answers parked: a question without Thai letters, or any question on an English /
+        // Chinese page (main asked those back), never takes a bank answer from the matcher (the ask-back / clarify chips at most); a
+        // tapped intent chip keeps its answer. Thai questions on a Thai page: unchanged
+        if (mres && mres.action === "answer" && !EN_ZH_ANSWER && (!THAI_LETTER.test(text) || lang !== "th") && !(opt && opt.intent)) {
+          mres = { action: "none", topic: mres.topic, band: "parked" };
+        }
         if (tele && mres) tele.log({ topic: mres.topic || cls.topic, intent: mres.intent || "none", matched: mres.action === "answer", band: mres.band });
         // S39 (owner entry 157: bank + smart fallback): not confident and no intent to offer -> the friendly ask-back with topic chips;
         // the question is kept in memory only (30 minutes) to rank the next chips. The old path (and, once the owner switches it on,

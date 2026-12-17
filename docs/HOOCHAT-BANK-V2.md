@@ -340,3 +340,23 @@ The output is not committed and no page or script list loads it: dormant until t
   - fixed-route lines: 16 on main, 84 on head, none lost;
   - ordinary EN / ZH lines: 9 of 20 now answered by the bank (main asked back all 20);
   - Thai lines unchanged.
+
+### 11c. S39h: EN / ZH answers parked (Fable's NO on S39g 9057a965; owner item 148)
+
+- **Why.** Fable found 19 of 220 fresh sensitive EN / ZH lines (paraphrases, typos, mixed wording) that still got an ordinary bank
+  reading where main asks back. A word list always misses paraphrases and typos, and the match confidence does not separate those
+  leaks from correct ordinary answers. The owner chose Fable's option 1 (safe).
+- **The switch.** `var EN_ZH_ANSWER = false;` in hoochat/hoochat-core.js, at one choke point right after the matcher: when a question has
+  no Thai letter (`THAI_LETTER`), or the page is English / Chinese, and the matcher picks an answer, the core treats it as "none".
+  (Main asked back every question on an English / Chinese page, Thai ones included; since S39f a Thai question there was matched
+  on the Thai index, so the page gate keeps it as on main.) The question gets the friendly ask-back
+  with topic chips (or, with the owner's AI switch on, the existing fallback). A clarify (intent chips) stays a clarify. A tapped
+  intent chip (`opt.intent`) keeps its answer: that is the user's own pick of a non-sensitive intent, as on main.
+- **Kept.** The EN / ZH phrasings import, tools/hoochat-lang-import.mjs, `langOfText` (chips and ranking in the question's language) and
+  the S39g `XG` guard (its fixed routes run before the matcher and are not affected by the switch). The matcher and `route()` are
+  unchanged, so tools/hoochat-eval.mjs still measures the matcher itself.
+- **Thai.** A Thai question on a Thai page never reads the switch: unchanged.
+- **Parked until** (owner item 148) all three exist: an expert-reviewed EN / ZH sensitive list, a classifier that does not depend on a
+  word list, and a fresh EN / ZH testset. Only then may `EN_ZH_ANSWER` become true, in its own reviewed change.
+- **Tests.** Locked first: tests/unit/hoochat-s39h-1218.test.js (H0-H4: the builder's own fresh lines, 7 sensitive domains x 8,
+  16 ordinary EN / ZH, 4 without letters, 6 Thai).
