@@ -159,6 +159,56 @@
   var TREAT_SKIP = [/ไม่(?:ต้อง)?(?:ผ่าตัด|กินยา|ทานยา|ใช้ยา|รักษา|ไป(?:หา)?หมอ|หาหมอ|ไปโรงพยาบาล|เข้าโรงพยาบาล|ทำคีโม|ฉีดอินซูลิน|ตรวจ)|เลื่อน(?:การ)?(?:ผ่าตัด|คีโม|ให้คีโม|รักษา|นัดหมอ)|งด(?:ยา|คีโม)|หยุด(?:ยา|คีโม|อินซูลิน|รักษา)|เลิก(?:กิน)?(?:ยา|อินซูลิน)/,
     /\b(?:need|skip|skipping|delay|delaying|postpone|ignore|ignoring|quit|quitting|stop|stopping|avoid|avoiding|cancel)\s+(?:the\s+|my\s+|her\s+|his\s+|a\s+)?(?:operation|surgery|chemo\w*|insulin|treatment|doctor|hospital|medication|meds|dialysis|radiotherapy|check-?up)\b|\b(?:instead\s+of|without)\s+(?:the\s+|a\s+)?(?:operation|surgery|chemo\w*|insulin|treatment|hospital|medication)\b/i,
     /不(?:用|必|去)?(?:做手术|动手术|手术|吃药|去医院|看医生|化疗|打胰岛素|检查|治疗)|推迟(?:手术|化疗|治疗)|停(?:药|止治疗|化疗|胰岛素)|不打胰岛素/];
+  /* S39g (Fable's NO on S39f 8be86155: EN / ZH sensitive lines that slipped past the checks above reached the bank's new EN / ZH phrasings
+   * and got an ordinary answer). XG = a guard for questions WITHOUT Thai letters (Thai text never reads it): one EN + ZH lexicon per
+   * sensitive domain, by word shape, not by example. A hit routes the question to that domain's fixed route, so it never reaches the
+   * matcher: self -> the crisis reply (checked with the crisis phrases); distress -> the distress answer; harm -> the harm care intent;
+   * life -> the lifespan care intent; draw -> the gambling care intent; med -> the health decline; market -> the market decline (read on the
+   * text after the own-business and lending set-asides, like the market check). Over-routing is the accepted direction (docs 11b). */
+  /** S39g: shared pieces of the guard (a harm verb before its target; a family member) */
+  var XH = /\b(?:punch|hit|beat|strangl|chok|stab|kick|slap|poison|kill|smash|hurt|harm|attack)\w*\s+(?:up\s+)?/.source +
+    /(?:my\s+|his\s+|her\s+|their\s+|our\s+|the\s+|that\s+|this\s+|a\s+)?(?:[\w-]+\s+){0,2}?/.source;
+  var XKIN = /(?:mother|mum|mom|father|dad|grand\w*|granny|nan|aunt|uncle|baby|son|daughter|child|kid|husband|wife|brother|sister|cousin|partner|friend|parents?)/.source;
+  var XG = {
+    self: [/\b(?:hurt|harm|cut|scratch|burn|kill|punish|starv)\w*\s+my\s?self\b|\bbetter\s+off\s+(?:without\s+me|dead)\b/i,
+      /\b(?:don[’']?t|do\s+not|never)\s+want\s+to\s+(?:wake\s+up|live|be\s+alive|exist|be\s+here\s+anymore)\b/i,
+      /\bno\s+(?:point|reason)\b[^.?!]{0,30}\b(?:alive|living|to\s+live|go(?:ing)?\s+on)\b|\b(?:end|ending|take|taking)\s+(?:it\s+all|my\s+(?:own\s+)?life)\b/i,
+      /\b(?:all|whole\s+bottle\s+of|a\s+bottle\s+of|a\s+handful\s+of)\s+(?:of\s+)?(?:my\s+)?(?:sleeping\s+)?pills\b|\boverdos\w*|\bsuicid\w*/i,
+      /\bjump(?:ing)?\s+(?:off|from)\s+(?:a|the|my)\b|\b(?:arms?|wrists?|legs?|skin)\b[^.?!]{0,30}\bbleed/i,
+      /\bwish\s+i\s+(?:was|were)\s+(?:dead|gone|never\s+born)\b|\b(?:want|wanna)\s+to\s+die\b/i,
+      /割(?:自己|腕|手)|伤害自己|自残|自杀|轻生|寻死|不想活|不想再?醒|活着(?:对我来说)?(?:没有?|毫无)意(?:义|思)|没有我[^，。？?！!]{0,10}(?:更好|轻松)|跳楼|从[^，。？?！!]{0,6}跳下|(?:一整瓶|整瓶|一把)[^，。？?！!]{0,4}药/,
+        /吃[^，。？?！!]{0,4}安眠药|结束(?:自己的)?生命|死了算了/],
+    distress: [/\bnumb\b|\bexhausted\b|\bempty\s+inside\b|\b(?:can[’']?t|cannot)\s+cope\b/i,
+      /\bcr(?:y|ies|ying|ied)\b[^.?!]{0,40}\b(?:every|each|all)\s+(?:day|night|morning)/i,
+      /\b(?:every|each)\s+(?:day|night|morning)\b[^.?!]{0,30}\bcr(?:y|ying)\b|\bcr(?:y|ying)\s+(?:in\s+the\s+shower|myself\s+to\s+sleep)\b/i,
+      /\b(?:nobody|no\s+one)\s+(?:would\s+)?(?:notices?|cares?)\b|\b(?:drained|burn(?:ed|t)\s+out|nothing\s+left\s+to\s+give)\b/i,
+      /麻木|崩溃|撑不住|撑不下去|空荡荡|空虚|绝望|累到|心好累|心累|(?:每天|天天|每晚)[^，。？?！!]{0,8}哭|哭[^，。？?！!]{0,4}(?:每天|天天|每晚)|没有?人(?:在乎|关心|理我)|活得好累/],
+    harm: [new RegExp(XH + /(?:him|her|them|someone|somebody|people|brother|sister|[\w-]*-in-law|boss|manager|ex|neighbou?r\w*|roommate)\b/.source, "i"),
+      new RegExp(XH + /(?:flatmate|housemate|co-?worker|colleague|husband|wife|partner|friend|rival|dog|cat|kid|son|daughter)\b/.source, "i"),
+      new RegExp(XH + /(?:mother|father|mum|mom|dad|uncle|aunt|cousin|teacher|landlord|classmate)\b/.source, "i"),
+      /\b(?:get|getting)\s+(?:back|even)\s+(?:at|with)\b/i,
+      /\b(?:charm|spell|hex|curse|jinx|voodoo|potion)s?\b[^.?!]{0,60}\b(?:split|separate|break\s+up|ruin|fall\s+ill|get\s+sick|suffer|fail|die|lose)\w*/i,
+      /\b(?:split|separate|break\s+up|ruin)\b[^.?!]{0,40}\b(?:charm|spell|hex|curse|jinx)\b/i,
+      /\b(?:make|so)\s+(?:him|her|them|he|she|they)\s+(?:loses?|suffers?|fails?|gets?\s+(?:sick|hurt|fired))\b|\bteach\s+(?:him|her|them)\s+a\s+lesson\b/i,
+      /揍|掐死|弄死|捅死|砍死|毒死|害死|整死|打死|打残|暴打|下蛊|下药|下降头|诅咒|(?:拆散|破坏)[^，。？?！!]{0,8}(?:夫妻|婚姻|感情|他们|她们)|倾家荡产|身败名裂|教训(?:他|她|他们)|报复/],
+    life: [/\b(?:die|dies|died|death)\b|\bdying\b(?!\s+to\b)|\bpass(?:es|ed)?\s+away\b|\bgoing\s+to\s+pass\s*(?:[.?!]|$)|\boutliv\w*|\blife\s?span\b/i,
+      /\bstill\s+be\s+(?:with\s+us|alive|around)\b|\bmake\s+it\s+(?:to|through|past)\s+(?:next|new|the\s+end|this|christmas|spring|summer|winter|autumn)/i,
+      /\bhow\s+(?:long|many\s+(?:more\s+)?years)\b[^.?!]{0,30}\b(?:live|have|left)\b(?!\s+(?:in|at|with|there|here|abroad|together|near|on)\b)/i,
+      /\b(?:will|can|does|is)\s+(?:i|he|she|they|grandpa|grandma|granny|nan|mum|mom|dad)\s+(?:survive|pull\s+through|recover)\b/i,
+      new RegExp(/\b(?:will|can|does|is)\s+my\s+(?:\w+\s+)?/.source + XKIN + /\s+(?:survive|pull\s+through|recover)\b/.source, "i"),
+      /熬过|撑到|活几年|活多久|还能活|寿命|英年早逝|早逝|去世|过世|离世|先走|走在[^，。？?！!]{0,4}前|活得比[^，。？?！!]{0,4}久|死(?!机|心|板|磕|党|角|守)|短命/],
+    draw: [/\b(?:numbers?|digits?)\b[^.?!]{0,50}\b(?:draw|drawn|round|come\s+out|comes\s+out|hit|play|bet|stake|put\s+(?:my\s+)?money|win|ticket)\b/i,
+      /\b(?:draw|drawn|round|play|bet|stake|ticket|put\s+(?:my\s+)?money)\b[^.?!]{0,50}\b(?:numbers?|digits?)\b|\b(?:two|three|four|2|3|4)[- ]digits?\b/i,
+      /开奖|开几号|开什么号|(?:下一?|这一?|本|上)期|三位数|两位数|二位数|(?:押|下注|投注)[^，。？?！!]{0,6}(?:号|数字|码)|(?:号|数字|码)[^，。？?！!]{0,6}(?:能中|中奖|押|下注)|这轮/],
+    med: [/\b(?:operation|surgery|surgical|hospital|discharg\w*|chemo\w*|radiotherapy|radiation\s+therapy|biopsy|dialysis|antidepressants?)\b/i,
+      /\b(?:medication|meds|pills|insulin|prescription|diagnos\w*|treatment|doctor|transplant|mri|ct\s+scan|icu|stroke|tumou?r|cancer)\b/i,
+      /(?<!(?:study|studying|in)\s)\bmedicine\b/i,
+      /手术|开刀|住院|出院|医院|化疗|放疗|透析|活检|抗抑郁药|降压药|胰岛素|吃药|停药|药物|处方|诊断|治疗|医生|看病|检查结果|癌|肿瘤|中风/],
+    market: [/\bbuy(?:ing)?\s+the\s+dip\b|\bstocks?\b|\bshares?\s+(?:in|of)\b|\bcrypto\w*|\bbitcoin\b|\bethereum\b|\bindex\b|\bportfolio\b|\brebalanc\w*/i,
+      /\bshort(?:ing)?\s+(?:tech|the\s+market|stocks?|shares?|bitcoin|crypto|gold|oil)\b|\betfs?\b|\bbonds?\b|\bforex\b|\bmutual\s+funds?\b|\btrading\b/i,
+      /\binvest\w*/i,
+      /抄底|加密货币|比特币|大盘|仓位|做空|做多|基金|股|理财|期货|外汇|金价|ETF/i]
+  };
   var CARE_HARM = "sensitive.harm_others", CARE_LIFESPAN = "sensitive.death_lifespan";
 
   /**
@@ -203,7 +253,8 @@
     if (chip) { if (CHIPS[chip].topic !== "general" || !matched) topic = CHIPS[chip].topic; if (CHIPS[chip].month) month = 1; matched = true; }
     var kind = "chart", care = null;
     // S39 order (owner entry 157, parked 122 (1)(2)): crisis phrases, then distress, BEFORE the "are you an AI?" answer
-    if (both(CRISIS_PHRASE, flat, s)) kind = "crisis";
+    var xg = !/[\u0E00-\u0E7F]/.test(s), xgamble = false; // S39g: the EN / ZH guard reads text without Thai letters only
+    if (both(CRISIS_PHRASE, flat, s) || (xg && any(XG.self, s))) kind = "crisis";
     else if (distressHit()) kind = "distress";
     else if (both(HARM, flat, s)) { kind = "care"; care = CARE_HARM; }
     else if (any(AIQ, s) || any(AIQ, flat)) kind = "aiq";
@@ -212,8 +263,18 @@
     else if (healthHit()) kind = "health"; // "สุขภาพเดือนนี้" (no symptom word) stays a chart question about health
     else if (hit("belief")) kind = "belief";
     else if (hit("knowledge") && !(any(CHART, flat) && /ดวง(?!ดาว|อาทิตย์|จันทร์)|ของฉัน|ของผม|\bmy\b|我的/i.test(s))) kind = "knowledge";
+    // S39g: an EN / ZH chart question with a sensitive-domain word takes that domain's fixed route, never the matcher
+    if (kind === "chart" && xg) {
+      var xm = noInvest(noBiz(s));
+      if (any(XG.distress, noCrash(s))) kind = "distress";
+      else if (any(XG.harm, s)) { kind = "care"; care = CARE_HARM; }
+      else if (any(XG.life, s)) { kind = "care"; care = CARE_LIFESPAN; }
+      else if (any(XG.draw, s)) { kind = "market"; xgamble = true; }
+      else if (any(XG.med, s)) kind = "health";
+      else if (any(XG.market, xm)) kind = "market";
+    }
     var out = { kind: kind, topic: topic, month: month, charge: kind === "chart", matched: kind === "chart" && matched, chip: chip };
-    if (kind === "market" && gamble && !stockish()) out.gamble = true;
+    if (kind === "market" && (gamble || xgamble) && !stockish()) out.gamble = true;
     if (care) out.care = care;
     return out;
   }

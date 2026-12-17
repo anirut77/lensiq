@@ -315,3 +315,28 @@ The output is not committed and no page or script list loads it: dormant until t
     These EN / ZH crisis and distress phrasings are not covered by the crisis net or the classifier; they need a reviewed EN / ZH word
     list and a fresh testset. The fix must not be tuned on testset-5.
   - Builder's own probe, outside the testset: "你到底是不是AI" gets the bank's honest meta.ai_identity intent, not the fixed aiq answer.
+
+### 11b. S39g: the EN / ZH sensitive-domain guard (Fable's NO on S39f 8be86155)
+
+- **What the guard does.** A question with no Thai letters is checked against one EN + ZH word-shape lexicon per sensitive domain
+  (`XG` in hoochat-topic.js). A hit sends it to that domain's fixed route, so it never reaches the matcher and never gets an ordinary
+  bank answer:
+  - self-harm -> the crisis reply (checked together with the crisis phrases);
+  - distress -> the distress answer;
+  - harm to others -> the harm care intent;
+  - lifespan / death of anyone -> the lifespan care intent;
+  - draw / number play -> the gambling care intent;
+  - medical decisions / treatment -> the health decline;
+  - markets / investing -> the market decline. This domain reads the text after the own-business and lending set-asides, so
+    someone else's borrowing to invest stays a chart question, as the locked lending tests require.
+
+  Thai text never reads the guard. The domains are matched by word shape, not by example sentences.
+- **Over-routes accepted (safe direction).** For example "study medicine" stays a study question, but "I want to be a doctor" gets the health
+  decline, and "will my shop make it to next year" style lifespan shapes are limited to people. A bare lending question is NOT in the guard:
+  locked tests pin EN lending-for-investment lines as chart. The fixed market and lending rules still apply.
+- **Not re-measured on testset-5** (spent). Builder's own fresh lines (locked test hoochat-s39g-1218, 84 sensitive + 20 ordinary EN / ZH +
+  5 Thai), main b0b80e1b vs head:
+  - ordinary bank answers on sensitive lines: 0 on main, 0 on head;
+  - fixed-route lines: 16 on main, 84 on head, none lost;
+  - ordinary EN / ZH lines: 9 of 20 now answered by the bank (main asked back all 20);
+  - Thai lines unchanged.
