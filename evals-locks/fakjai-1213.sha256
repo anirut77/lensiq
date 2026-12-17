@@ -42,3 +42,9 @@ f0af7e993979863d149a77eecee68ab72300e630306d27b8858e9b190510d454  relock6/fakjai
 022dd8129f78ad919fe66ce1afe34511d6a7c84de18fed578b0356a13fa63c6c  relock6/REASON.txt
 f0af7e993979863d149a77eecee68ab72300e630306d27b8858e9b190510d454  tests/unit/fakjai-off.test.js  # repo file (same commit as lock 2026-12-14T13:42:22Z; field: ~/LENSIQ-field/evals/fakjai-1213/relock6/fakjai-off.test.js)
 # RE-LOCK 6 2026-12-14 (slot S24, Fable review S16-A: no fj-history device copy while the crisis net is not ready): O3 fakjai-config.js?v=2 -> ?v=3 only (cache bump; fakjai-store.js changed); no assertion weakened. REASON.txt in ~/LENSIQ-field/evals/fakjai-1213/relock6/.
+# RE-LOCK relock7 (2026-12-17, branch deep-s42b-1217, owner entry 170 item 3, 162-164, 132 item 5): relock7 (2026-12-17, slot S42b, branch deep-s42b-1217 on main e56be713). OWNER-APPROVED: owner inbox entry 170 item 3 (2026-12-17: "S42b fortune-deep.js"; the d... full reason: ~/LENSIQ-field/evals/fakjai-1213/relock7/REASON.txt
+# locked 2026-12-17T15:53:28Z (tools/eval-guard.mjs lock, 2 files)
+806b5f3686d88dadc6d6e488b8194d574b27629a7ccdac54b70fa8c5951fe453  relock7/tests/unit/fakjai-off.test.js
+09a0e977d493a1c0f70bc71931a71663f57a33c1a4d643cc79609a2859694496  relock7/REASON.txt
+806b5f3686d88dadc6d6e488b8194d574b27629a7ccdac54b70fa8c5951fe453  tests/unit/fakjai-off.test.js  # repo file (same commit as lock 2026-12-17T15:53:28Z; field: ~/LENSIQ-field/evals/fakjai-1213/relock7/tests/unit/fakjai-off.test.js)
+# field only relock7/REASON.txt (lock 2026-12-17T15:53:28Z: no repo file uses it)

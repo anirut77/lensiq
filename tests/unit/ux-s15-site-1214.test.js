@@ -46,6 +46,11 @@
 //   pins only: the sha256 pins of the files this branch changes re-pinned to their new bytes: the pages (lensiq-config.js ?v=34 only)
 //   and lensiq-config.js (LENSIQ_FORTUNE_DEEP default-false line + one beta-only loader line for fortune-deep.js). No assertion
 //   changed, no pin removed; normal visitors (no ?beta=1) get the same switches and scripts as on main. Numbered past repo and field.
+// RE-LOCK relock11 (2026-12-17, slot S42b deep-s42b-1217 on main e56be713, OWNER-APPROVED: owner inbox entry 170 item 3
+//   ("S42b fortune-deep.js": deep/ shipped on the public site only) and 162-164, 132 item 5; ~/LENSIQ-field/evals/ux-s15-site-1214/relock11/):
+// H1: the approved new public-site folders gain the deep reading library files (deep/index.json and deep/<system>/<lang>/<area>.json,
+//   owner entry 170 item 3); stricter or equal: every added file must still match the approved list exactly, be dev-only (never in a
+//   customer bundle, H2 unchanged) and pass forbiddenReason; deep/manifest.json must NOT be published and deep/index.json must be.
 "use strict";
 const test = require("node:test");
 const assert = require("node:assert/strict");
@@ -70,7 +75,8 @@ const tracked = () => execFileSync("git", ["ls-files", "-z", "--cached"], { cwd:
 const MAIN_ALLOW = [/^[^/]+\.html$/, /^[^/]+\.(js|css)$/, /^i18n\/[^/]+\.js$/, /^vendor\//, /^art\/fortune\/[^/]+\.svg$/, /^\.nojekyll$/,
   /^(404\.html|sitemap\.xml|robots\.txt)$/, /^share\/og-[a-z]+\.png$/, /^LICENSE$/, /^LICENSES\/[^/]+$/, /^dev-updates\/[\w-]+\.(html|js|css|json)$/];
 const MAIN_DEV = f => /^dev-updates\//.test(f);
-const NEW_DIRS = /^(fakjai\/[\w-]+\.(html|js|css)|art\/(ux|brand)\/[\w-]+\.(avif|webp|png|jpg))$/;
+// relock11 (owner entry 170 item 3): + the deep reading library files (index + one file per system / lang / area; never the manifest)
+const NEW_DIRS = /^(fakjai\/[\w-]+\.(html|js|css)|art\/(ux|brand)\/[\w-]+\.(avif|webp|png|jpg)|deep\/(index|[a-z]+\/(th|en|zh)\/[a-z]+)\.json)$/;
 const CATS = { "cat-education.html": ["education", "G05"], "cat-fortune.html": ["fortune", "G06"], "cat-health.html": ["health", "G07"],
   "cat-hr.html": ["hr", "G08"], "cat-marketing.html": ["marketing", "G09"], "cat-security.html": ["security", "G10"], "cat-studio.html": ["studio", "G11"] };
 const MAIN_MODULES = ["lensiq-ux-brand.js?v=1", "lensiq-ux-result.js?v=1", "lensiq-ux-ritual.js?v=1", "lensiq-ux-today.js?v=1",
@@ -87,6 +93,7 @@ test("H1 the public test site gains exactly fakjai/ and the art/ux + art/brand i
   assert.deepEqual(added.sort(), want.sort(), "every fakjai / art file of those kinds is published");
   assert.ok(want.some(f => f === "fakjai/fakjai.html") && want.some(f => /^art\/brand\/mor-hoo-192\.png$/.test(f)) && want.some(f => /^art\/ux\/lensiq-cat-g05-540\.avif$/.test(f)));
   assert.ok(!now.includes("art/ux/manifest.json"), "the encoder manifest is not published");
+  assert.ok(!now.includes("deep/manifest.json") && now.includes("deep/index.json"), "relock11: the deep index is published, its import manifest is not");
   for (const f of added) assert.equal(b.isDevOnly(f), true, "not dev-only: " + f);
   for (const f of [...was]) assert.equal(b.isDevOnly(f), MAIN_DEV(f), "dev-only status changed: " + f);
   for (const f of added) assert.equal(b.forbiddenReason(f), null, f);
