@@ -46,12 +46,13 @@ export const ALLOW = [
   /^share\/og-[a-z]+\.png$/,     // share preview images, one per category (tools/share-src/)
   /^LICENSE$/, /^LICENSES\/[^/]+$/, // attribution notices for the bundled third-party models/libraries
   /^dev-updates\/[\w-]+\.(html|js|css|json)$/, // dev-only "updated" dots (owner inbox 91/92): public test site only, never a customer bundle
+  /^deep\/(index|[a-z]+\/(th|en|zh)\/[a-z]+)\.json$/, // deep reading library of fortune-deep.js (owner inbox 170 item 3): public TEST site only (dev-only below)
   // owner inbox 132.4: the venting module and the new art on the public TEST site only (dev-only below: never a customer bundle)
   /^fakjai\/[\w-]+\.(html|js|css)$/, /^art\/(ux|brand)\/[\w-]+\.(avif|webp|png|jpg)$/
 ];
 
 /** The dev-only files (dev-updates/, and since owner inbox 132.4 fakjai/, art/ux/, art/brand/): left out of every customer bundle. */
-export const isDevOnly = rel => /^(dev-updates|fakjai|art\/ux|art\/brand)\//.test(rel);
+export const isDevOnly = rel => /^(dev-updates|fakjai|art\/ux|art\/brand|deep)\//.test(rel);
 /** files of a customer bundle: the published list without the dev-only files */
 export const customerFiles = files => files.filter(f => !isDevOnly(f));
 /** the manifest of the dots: written into the built site by the Pages workflow (node tools/dev-updates.mjs --out
