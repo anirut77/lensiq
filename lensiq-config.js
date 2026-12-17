@@ -164,6 +164,29 @@ window.LENSIQ_FORTUNE_THEME = window.LENSIQ_FORTUNE_THEME || "a";
   if (typeof document !== "undefined") apply(document);
 })();
 
+// tester link (owner entry 158): ?beta=1 / ?beta=0 for THIS browser only ("lq-beta"); the defaults above stay off: docs/CONFIG-NOTES.md
+(function (W, d) {
+  var on = false, q = typeof location === "undefined" ? "" : String(location.search || ""), m = /[?&]beta=([01])(?![\w-])/.exec(q);
+  try {
+    if (W.LENSIQ_RESEARCH_DEMO !== false && !/[?&](kiosk|booth)\b/.test(q)) {
+      if (m) localStorage[m[1] === "1" ? "setItem" : "removeItem"]("lq-beta", "1");
+      on = localStorage.getItem("lq-beta") === "1";
+    }
+  } catch (e) { on = false; }
+  W.LENSIQ_BETA = on;
+  if (!on) return;
+  ["LENSIQ_UX_ON", "LENSIQ_FORTUNE_PAID", "LENSIQ_FORTUNE_PLAN", "LENSIQ_FORTUNE_PERIOD", "LENSIQ_FORTUNE_CAUTIONS", "LENSIQ_FORTUNE_SOURCES",
+    "LENSIQ_COMPAT_V2", "LENSIQ_PALM_V2", "LENSIQ_FACEREAD_TIER1", "LENSIQ_PET_ZODIAC"].forEach(function (k) { W[k] = true; });
+  if (!d || typeof location === "undefined") return;
+  var me = /** @type {any} */ (d.currentScript), dir = me && me.src ? me.src.replace(/[^/]*$/, "") : "", P = location.pathname;
+  var add = function (/** @type {string} */ f) { var s = d.createElement("script"); s.src = dir + f; s.async = false; (d.head || d.documentElement).appendChild(s); };
+  // nav.js runs before this file on the fortune pages, so it saw the paid switch off: load the paid layer here (entry 159)
+  if (/\/(faceread|palm|horoscope|tarot|fengshui|numbers|iching|zodiac|astro|dream|bazi|taksa|lek7|lifegraph)\.html$/.test(P) && !W.LQPaid &&
+    !d.querySelector('script[src*="fortune-paid.js"]')) { add("fortune-negstate.js?v=1"); add("fortune-paid.js?v=1"); }
+  if (d.querySelector('script[src*="lensiq-beta.js"]')) return;
+  if (/\/(faceread|palm|horoscope|tarot|iching|bazi|taksa|lek7|numbers|fengshui|dream|zodiac|compat|astro|lifegraph|planner|luckycolor|petread|report)\.html$/.test(P)) add("lensiq-beta.js?v=1");
+})(/** @type {any} */ (window), typeof document === "undefined" ? null : document);
+
 // UX round switch (owner entry 113), off for customers; LQUX.on() = switch or dev mode: docs/CONFIG-NOTES.md
 window.LENSIQ_UX_ON = window.LENSIQ_UX_ON === true;
 (function (W, d) {

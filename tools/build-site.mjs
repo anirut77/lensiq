@@ -265,6 +265,44 @@ export async function applySiteConfig(out, cfg) {
   return cfg.pages.slice();
 }
 
+/* ---------------- tester feedback endpoint (owner entry 167, 2026-12-17; docs/BETA-FEEDBACK-RUNBOOK.md section 4 option B) ----------------
+ * Public site only: main() calls this for the published site, never for a --customer bundle, so a customer bundle carries no
+ * test host (locked tests/unit/build-site.test.js "--customer CLI"). Only when deploy/public-site.json points at the TEST
+ * Worker (https://lensiq-api-test.<account>.workers.dev). For each reading page where lensiq-config.js loads lensiq-beta.js
+ * (only for a browser that opened ?beta=1), in the output folder only:
+ *   - the CSP meta's connect-src gains that one origin (nothing else in the policy changes);
+ *   - <meta name="lq-beta-feedback" content="<origin>"> goes right after the CSP meta: lensiq-beta.js reads it.
+ * Neither sends anything by itself: a normal visitor loads no new file and makes no request; LENSIQ_API_BASE stays unset there
+ * (no API client, no member script, no fortune hook), and LENSIQ_TESTER_GATE is not involved. */
+export const BETA_PAGES = Object.freeze(["faceread", "palm", "horoscope", "tarot", "iching", "bazi", "taksa", "lek7", "numbers", "fengshui",
+  "dream", "zodiac", "compat", "astro", "lifegraph", "planner", "luckycolor", "petread", "report"].map(p => p + ".html"));
+export const BETA_META = "lq-beta-feedback";
+export const BETA_WORKER_RE = /^https:\/\/lensiq-api-test\.[a-z0-9-]+\.workers\.dev$/;
+
+/** Writes the tester feedback allowance into the reading pages of an assembled PUBLIC site. Returns the pages changed ([] when
+ *  there is no site config or it does not point at the test Worker). @param {string} out @param {any} cfg readSiteConfig() */
+export async function applyBetaFeedback(out, cfg) {
+  if (!cfg || !BETA_WORKER_RE.test(String(cfg.apiBase))) return [];
+  const { apply: applyCsp, metaPolicy } = await import("./csp-meta.mjs");
+  const done = [];
+  for (const p of BETA_PAGES) {
+    const file = join(out, p);
+    if (!existsSync(file) || cfg.pages.includes(p)) continue; // a page with the full API config already allows the origin
+    const html = readFileSync(file, "utf8");
+    const pol = metaPolicy(html);
+    if (!pol) throw new Error(p + ": no CSP meta to extend");
+    const next = pol.replace(/(^|; )connect-src ([^;]*)/, (m, a, b) => a + "connect-src " + b.trim() + " " + cfg.apiBase);
+    if (next === pol) throw new Error(p + ": the CSP meta has no connect-src");
+    const withCsp = applyCsp(html, next);
+    const tag = '<meta name="' + BETA_META + '" content="' + cfg.apiBase + '">';
+    const withMeta = withCsp.replace(/(<meta http-equiv="Content-Security-Policy"[^>]*>)(\r?\n)/, (m, a, nl) => a + nl + tag + nl);
+    if (withMeta === withCsp) throw new Error(p + ": could not place the " + BETA_META + " meta");
+    writeFileSync(file, withMeta);
+    done.push(p);
+  }
+  return done;
+}
+
 /* ---------------- customer bundle (LAUNCH-READINESS C5: go-live items config.profile / config.age_gender) ----------------
  * The repo lensiq-config.js keeps the research-demo switch available (public demo site). A customer bundle must not:
  * --customer prepends the operator lock to the OUTPUT copy only, then re-reads that copy the way check-legal and the
@@ -393,6 +431,10 @@ if (isMain) {
     if (customer && !sc) console.log("build-site: customer bundle — " + SITE_CONFIG + " (test backend) NOT applied; no --site-config: the bundle has no API");
     scoped = await applySiteConfig(out, sc);
     if (sc) console.log("build-site: " + (sc.file || SITE_CONFIG) + " -> API " + sc.apiBase + " on " + scoped.join(", ") + " only (analytics " + (sc.analytics ? "on" : "off") + ")");
+    if (!customer) {
+      const beta = await applyBetaFeedback(out, sc);
+      if (beta.length) console.log("build-site: tester feedback (owner entry 167) -> connect-src + " + BETA_META + " meta for " + sc.apiBase + " on " + beta.length + " reading page(s)");
+    }
   }
   catch (e) { console.error("build-site: FAILED — " + e.message); process.exit(1); }
   if (customer) {

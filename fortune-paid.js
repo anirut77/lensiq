@@ -91,6 +91,10 @@
   const RD = () => W.LQRead || (isNode ? require("./fortune-read.js") : null);
   /** the switch: only a literal true turns it on @param {any} [w] */
   const enabled = w => (w || W).LENSIQ_FORTUNE_PAID === true;
+  // tester link (owner inbox entry 158, 2026-12-16; lensiq-config.js sets LENSIQ_BETA for one browser after ?beta=1): full readings
+  // with no payment step: nothing is locked and no offer, price, ladder, preview or buy button is drawn (lensiq-beta.js shows
+  // the "ช่วงทดสอบ ใช้ฟรี" badge instead); the plan and the recommended sources keep their own switches and show without a price
+  const beta = () => W.LENSIQ_BETA === true;
 
   /* ---------------- rule d: the same filters as free text ---------------- */
   /** @param {any} text @param {{straight?: boolean}} [o] */
@@ -224,7 +228,7 @@
    *  @param {any} sp @param {string} [lang] @param {{crisis?: boolean, doc?: any}} [o] */
   function offers(sp, lang, o) {
     o = o || {};
-    if (!sp || o.crisis || !allowed(o.doc)) return [];
+    if (!sp || o.crisis || beta() || !allowed(o.doc)) return [];
     const l = langOf(lang || sp.lang), T = TEXT[l];
     const paid = sp.groups.filter((/** @type {any} */ g) => g.paid.length);
     if (!paid.length) return [];
@@ -247,7 +251,7 @@
   /** the result to use: the same object when off, in the crisis state, or for a support card @param {any} res @param {any} [o] */
   function apply(res, o) {
     o = o || {};
-    if (!enabled() || o.crisis || !allowed(o.doc) || !res || res.crisis) return res;
+    if (!enabled() || beta() || o.crisis || !allowed(o.doc) || !res || res.crisis) return res;
     return split(res, o) || res;
   }
 
@@ -255,6 +259,7 @@
   /** the price ladder shown together (49 · 99 · 199 with the year · Plus 149 per month) @param {string} [lang] @param {{monthly?: any}} [o] */
   function ladder(lang, o) {
     const l = langOf(lang), T = /** @type {any} */ (TEXT[l]);
+    if (beta()) return [];
     // the 199 row only when the page can deliver month-by-month content (round-3 review)
     return ["group", "full", "year", "plus"].filter(plan => plan !== "year" || !!(o && o.monthly))
       .map(plan => ({ plan, price: /** @type {any} */ (PRICES)[plan], priceText: priceText(/** @type {any} */ (PRICES)[plan], l, plan === "plus"),
@@ -274,7 +279,7 @@
    *  @param {any} sp @param {string} [lang] @param {any} [subj] @param {{crisis?: boolean, doc?: any}} [o] */
   function preview(sp, lang, subj, o) {
     o = o || {};
-    if (!sp || o.crisis || !allowed(o.doc)) return null;
+    if (!sp || o.crisis || beta() || !allowed(o.doc)) return null;
     const l = langOf(lang || sp.lang), paid = sp.groups.filter((/** @type {any} */ g) => g.paid.length);
     if (!paid.length) return null;
     const groups = paid.map((/** @type {any} */ g) => ({ title: g.title, lines: g.paid.slice(0, 2).map((/** @type {string} */ t) => line(t, l)) }));
@@ -380,6 +385,8 @@
   let SUBJ = null;
   /** @type {{container: any, bodies: {body: any, nodes: any[]}[], buttons: any[], groups: any[], lang: string, monthly: any, sp?: any}[]} */
   let DONE = [];
+  /** @type {any} the last reading shown in beta (memory only; the plan steps are made from it) */
+  let LAST = null;
   /** @param {any} doc */
   function ensureStyle(doc) {
     try {
@@ -428,6 +435,7 @@
     if (R && R.enhance && container.querySelector(".fa-section:not([data-lq-grouped])")) { try { R.enhance(container, res); } catch (e) { return; } }
     // a re-render of the same container replaced its nodes: forget the old record
     DONE = DONE.filter(r => r.container !== container && r.container.isConnected !== false);
+    if (beta()) { LAST = res; betaExtras(doc, container, l); return; } // tester link: the reading stays whole
     const sp = split(res, { lang: l, straight }), used = new Set();
     const rec = { container, bodies: /** @type {any[]} */ ([]), buttons: /** @type {any[]} */ ([]), groups: /** @type {any[]} */ ([]), lang: l, monthly: res.monthly, sp };
     const groups = rec.groups;
@@ -517,13 +525,21 @@
   function planEl(/** @type {any} */ doc, /** @type {"th"|"en"|"zh"} */ l) {
     const T = /** @type {any} */ (TEXT[l]), blk = mk(doc, "section", "lq-paid-plan");
     blk.setAttribute("data-lq-plan", ""); blk.setAttribute("data-lq-paid", ""); blk.setAttribute("data-lq-upsell", "");
-    blk.appendChild(mk(doc, "h3", "", T.planTitle)); blk.appendChild(mk(doc, "p", "lq-paid-lead", T.planLead)); blk.appendChild(mk(doc, "p", "lq-paid-free", T.planFree));
+    blk.appendChild(mk(doc, "h3", "", T.planTitle)); blk.appendChild(mk(doc, "p", "lq-paid-lead", T.planLead));
+    if (!beta()) blk.appendChild(mk(doc, "p", "lq-paid-free", T.planFree));
     const row = mk(doc, "div", "lq-paid-goals"); row.setAttribute("role", "group"); row.setAttribute("aria-label", T.planLead);
     for (const goal of GOALS) {
       const b = mk(doc, "button", "chip lq-paid-goal", T["goal." + goal]); b.type = "button"; b.setAttribute("data-lq-goal", goal); b.setAttribute("aria-pressed", "false");
       b.addEventListener("click", () => {
         for (const x of row.querySelectorAll("[data-lq-goal]")) x.setAttribute("aria-pressed", x === b ? "true" : "false");
-        const old = blk.querySelector('[data-lq-offer="plan"]'); if (old) old.remove();
+        const old = blk.querySelector('[data-lq-offer="plan"], .lq-paid-plan-steps'); if (old) old.remove();
+        if (beta()) { // tester link: the plan itself, no price
+          const pl = planFor(goal, { res: LAST, facts: { domain: SUBJ && SUBJ.domain }, lang: l, doc });
+          const ol = mk(doc, "ol", "lq-paid-plan-steps");
+          if (pl) { ol.setAttribute("aria-label", pl.title); for (const st of pl.steps) ol.appendChild(mk(doc, "li", "", st.text)); }
+          blk.appendChild(ol);
+          return;
+        }
         const pt = priceText(PRICES.plan, l);
         blk.appendChild(offerEl(doc, { plan: "plan", price: PRICES.plan, priceText: pt, label: T.planLabel.replace("{g}", T["goal." + goal]), button: T.buy + " · " + pt,
           headings: [T.plan_place, T.plan_time, T.plan_steps, T.plan_offering, T.plan_colour] }, l));
@@ -551,22 +567,35 @@
     panel.appendChild(ladderEl(doc, l));
     for (const o of all) panel.appendChild(offerEl(doc, o, l));
     if (planEnabled() && planPlaces()) panel.appendChild(planEl(doc, l));
-    const src = sources(W.LQ_FORTUNE_SELLER_LINKS, { lang: l, doc });
-    if (src.length) {
-      const blk = mk(doc, "section", "lq-paid-sources"); blk.setAttribute("data-lq-sources", ""); blk.setAttribute("data-lq-paid", ""); blk.setAttribute("data-lq-upsell", "");
-      blk.appendChild(mk(doc, "h3", "", TEXT[l].srcTitle)); blk.appendChild(mk(doc, "p", "lq-paid-free", TEXT[l].srcNote));
-      const ul = mk(doc, "ul", "lq-paid-heads");
-      for (const x of src) {
-        const li = mk(doc, "li", ""), a = mk(doc, "a", "", x.name); a.href = x.url; a.target = "_blank"; a.rel = "noopener noreferrer nofollow";
-        li.appendChild(a); if (x.note) li.appendChild(mk(doc, "span", "", " · " + x.note));
-        if (x.label) { const lb = mk(doc, "span", "lq-paid-aff", " · " + x.label); lb.setAttribute("data-lq-affiliate", ""); li.appendChild(lb); }
-        ul.appendChild(li);
-      }
-      blk.appendChild(ul); panel.appendChild(blk);
-    }
+    const blk = sourcesEl(doc, l);
+    if (blk) panel.appendChild(blk);
     // at the end of the reading (after the reminder, before the help line): the panel and the plan are never next to a group
     const help = [...container.children].find((/** @type {any} */ e) => e.matches && e.matches(".lq-helpline, .lq-helpline-result"));
     if (help) container.insertBefore(panel, help); else container.appendChild(panel);
+  }
+  /** the recommended-sources block, or null when there is nothing to show @param {any} doc @param {"th"|"en"|"zh"} l */
+  function sourcesEl(doc, l) {
+    const src = sources(W.LQ_FORTUNE_SELLER_LINKS, { lang: l, doc });
+    if (!src.length) return null;
+    const blk = mk(doc, "section", "lq-paid-sources"); blk.setAttribute("data-lq-sources", ""); blk.setAttribute("data-lq-paid", ""); blk.setAttribute("data-lq-upsell", "");
+    blk.appendChild(mk(doc, "h3", "", TEXT[l].srcTitle)); blk.appendChild(mk(doc, "p", "lq-paid-free", TEXT[l].srcNote));
+    const ul = mk(doc, "ul", "lq-paid-heads");
+    for (const x of src) {
+      const li = mk(doc, "li", ""), a = mk(doc, "a", "", x.name); a.href = x.url; a.target = "_blank"; a.rel = "noopener noreferrer nofollow";
+      li.appendChild(a); if (x.note) li.appendChild(mk(doc, "span", "", " · " + x.note));
+      if (x.label) { const lb = mk(doc, "span", "lq-paid-aff", " · " + x.label); lb.setAttribute("data-lq-affiliate", ""); li.appendChild(lb); }
+      ul.appendChild(li);
+    }
+    blk.appendChild(ul);
+    return blk;
+  }
+  /** tester link: the reading stays whole; only the plan picker and the sources (each behind its own switch), no price
+   *  @param {any} doc @param {any} container @param {"th"|"en"|"zh"} l */
+  function betaExtras(doc, container, l) {
+    for (const e of doc.querySelectorAll(".lq-paid-panel, .lq-paid-plan, .lq-paid-sources, .lq-paid-preview")) e.remove();
+    const add = [planEnabled() && planPlaces() ? planEl(doc, l) : null, sourcesEl(doc, l)].filter(Boolean);
+    const help = [...container.children].find((/** @type {any} */ e) => e.matches && e.matches(".lq-helpline, .lq-helpline-result"));
+    for (const e of add) { if (help) container.insertBefore(e, help); else container.appendChild(e); }
   }
   /** give the locked text back (free "read more") and remove every offer of one decorated reading @param {any} rec */
   function restore(rec) {

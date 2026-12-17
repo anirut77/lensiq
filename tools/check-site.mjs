@@ -20,7 +20,7 @@ import { assertFreeSpace } from "./disk-guard.mjs";
 import { existsSync, readFileSync, readdirSync } from "node:fs";
 import { dirname, join, posix, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
-import { SITE_CONFIG, SITE_CONFIG_JS, listTree, readSiteConfig, scanForbidden } from "./build-site.mjs";
+import { BETA_META, BETA_PAGES, BETA_WORKER_RE, SITE_CONFIG, SITE_CONFIG_JS, listTree, readSiteConfig, scanForbidden } from "./build-site.mjs";
 import { serve } from "./static-server.mjs";
 
 const repo = resolve(dirname(fileURLToPath(import.meta.url)), "..");
@@ -75,8 +75,19 @@ try { siteCfg = readSiteConfig(); } catch (e) { fail(e.message); }
 const withApi = pages.filter(p => readFileSync(join(site, p), "utf8").includes(SITE_CONFIG_JS));
 if (siteCfg && di < 0) {
   if (withApi.slice().sort().join() !== siteCfg.pages.slice().sort().join()) fail(`${SITE_CONFIG}: pages with the API config are [${withApi}] but the file lists [${siteCfg.pages}]`);
+  // owner entry 167 (option B): on the reading pages the test Worker origin may appear in exactly two places, each once: the
+  // CSP meta's connect-src and <meta name="lq-beta-feedback">. Anywhere else, or on any other page, it still fails.
+  const esc = s => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  const betaRest = (p, html) => {
+    if (!BETA_PAGES.includes(p) || !BETA_WORKER_RE.test(siteCfg.apiBase)) return html;
+    const tag = `<meta name="${BETA_META}" content="${siteCfg.apiBase}">`;
+    if (html.split(tag).length !== 2) { fail(`${p}: needs exactly one ${BETA_META} meta for ${siteCfg.apiBase}`); return html; }
+    const csp = new RegExp(`(<meta http-equiv="Content-Security-Policy"[^>]*connect-src[^;"]*?)\\s${esc(siteCfg.apiBase)}(?=[;"\\s])`);
+    if (!csp.test(html)) { fail(`${p}: the CSP connect-src does not allow ${siteCfg.apiBase}`); return html; }
+    return html.replace(tag, "").replace(csp, "$1");
+  };
   for (const p of pages.filter(p => !siteCfg.pages.includes(p))) {
-    if (readFileSync(join(site, p), "utf8").includes(siteCfg.apiBase)) fail(`${p}: names the API origin although it is not in ${SITE_CONFIG}`);
+    if (betaRest(p, readFileSync(join(site, p), "utf8")).includes(siteCfg.apiBase)) fail(`${p}: names the API origin although it is not in ${SITE_CONFIG}`);
   }
   console.log(`check-site: ${SITE_CONFIG} — API ${siteCfg.apiBase} on ${siteCfg.pages.join(", ")} only`);
 } else if (!siteCfg && withApi.length) fail(`pages load ${SITE_CONFIG_JS} but ${SITE_CONFIG} is inactive: ${withApi}`);
