@@ -80,12 +80,12 @@
       else if (system === "zodiac" && (m = /^animal\.(\d|1[01])$/.exec(id))) k = { item: "animal." + m[1], orient: "na" };
       if (!k || seen[k.item + "|" + k.orient]) return;
       seen[k.item + "|" + k.orient] = 1;
-      out.push({ item: k.item, orient: k.orient, w: typeof it.strength === "number" ? it.strength : 0, i: i });
+      out.push({ item: k.item, orient: k.orient, name: str(it.label, MAX.label, function () { return true; }), w: typeof it.strength === "number" ? it.strength : 0, i: i });
     });
     if (!out.length) return null;
     var keep = out.slice().sort(function (a, b) { return b.w - a.w || a.i - b.i; }).slice(0, system === "tarot" ? MAX.cards : 1);
     keep.sort(function (a, b) { return a.i - b.i; });
-    return { system: system, keys: keep.map(function (x) { return { item: x.item, orient: x.orient }; }) };
+    return { system: system, keys: keep.map(function (x) { return { item: x.item, orient: x.orient, name: x.name }; }) };
   }
   /** the file of one system / lang / area named by the index, or null (never a path the index does not name)
    *  @param {any} index @param {string} system @param {string} lang @param {string} area */
@@ -137,7 +137,7 @@
       var it = file.items[k.item];
       if (!it || typeof it !== "object" || !own.call(it, k.orient)) continue;
       var r = cleanRow(it[k.orient], ok);
-      if (r) out.push({ item: k.item, orient: k.orient, row: r });
+      if (r) out.push({ item: k.item, orient: k.orient, name: k.name || "", row: r });
     }
     return out;
   }
@@ -230,7 +230,10 @@
     rows.forEach(function (x) {
       var r = mode === "full" ? x.row : freeView(x.row, caut), box = el("div", "lq-deep-item");
       box.setAttribute("data-lq-deep-item", "");
-      var name = r.label + (x.orient === "reversed" && r.label && r.label.indexOf(T.reversed) < 0 ? " (" + T.reversed + ")" : "");
+      // Fable note B: the heading is the page's own item name (its KB label, e.g. a card name the filters would refuse as data text);
+      // the library's item_th (filtered) only when the page gave none or the reading is not in Thai (the page labels are Thai)
+      var label = (lang === "th" && x.name) || r.label;
+      var name = label + (x.orient === "reversed" && label && label.indexOf(T.reversed) < 0 ? " (" + T.reversed + ")" : "");
       if (many || name) box.appendChild(el("h5", "lq-deep-name", name));
       if (r.why) { box.appendChild(el("p", "lq-deep-k", T.why)); box.appendChild(el("p", "lq-deep-why", r.why)); }
       ul(box, "lq-deep-points", mode === "full" ? T.points : T.teaser, r.points);

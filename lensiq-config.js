@@ -25,9 +25,7 @@ window.LENSIQ_FORTUNE_CAUTIONS = window.LENSIQ_FORTUNE_CAUTIONS === true;
 window.LENSIQ_FORTUNE_CAUTIONS_CN_WEST = window.LENSIQ_FORTUNE_CAUTIONS_CN_WEST === true;
 window.LENSIQ_FORTUNE_CAUTIONS_DRAFTS = window.LENSIQ_FORTUNE_CAUTIONS_DRAFTS === true;
 
-// period layer "ดวงช่วงนี้" (owner inbox 2026-11-21 entries 19/21/26; fortune-period.js): OFF for customers until the owner turns it on
 window.LENSIQ_FORTUNE_PERIOD = window.LENSIQ_FORTUNE_PERIOD === true;
-// deep reading library "อ่านเจาะลึก" (owner inbox 162-164 / 170, fortune-deep.js + deep/*.json): OFF; only the ?beta=1 block turns it on
 window.LENSIQ_FORTUNE_DEEP = window.LENSIQ_FORTUNE_DEEP === true;
 
 window.LENSIQ_COMPAT_V2 = window.LENSIQ_COMPAT_V2 === true;
@@ -51,9 +49,6 @@ window.LENSIQ_PC_THAI_EQUIV = window.LENSIQ_PC_THAI_EQUIV === true;
 
 window.LENSIQ_PALM_V2 = window.LENSIQ_PALM_V2 === true;
 window.LENSIQ_PALM_LANDMARKS = window.LENSIQ_PALM_LANDMARKS !== false;
-// Face reading on the tier-1 face model (MediaPipe Face Landmarker, LICENSES/TIERS.md M2) instead of face-api.js (M16/M17, tier 2,
-// legal item L23). Off: faceread.html keeps face-api.js until the owner decides (outbox 2026-11-23, item 18). lensiq-face-mesh68.js.
-// On localhost a test or a measurement may pick the engine with ?frengine=mp|faceapi (never on the live site).
 window.LENSIQ_FACEREAD_TIER1 = typeof location !== "undefined" && /^(localhost|127\.0\.0\.1)$/.test(location.hostname) && /[?&]frengine=(mp|faceapi)\b/.test(location.search)
   ? /[?&]frengine=mp\b/.test(location.search) : window.LENSIQ_FACEREAD_TIER1 === true;
 
@@ -166,7 +161,6 @@ window.LENSIQ_FORTUNE_THEME = window.LENSIQ_FORTUNE_THEME || "a";
   if (typeof document !== "undefined") apply(document);
 })();
 
-// tester link (owner entry 158): ?beta=1 / ?beta=0 for THIS browser only ("lq-beta"); the defaults above stay off: docs/CONFIG-NOTES.md
 (function (W, d) {
   var on = false, q = typeof location === "undefined" ? "" : String(location.search || ""), m = /[?&]beta=([01])(?![\w-])/.exec(q);
   try {
@@ -179,20 +173,17 @@ window.LENSIQ_FORTUNE_THEME = window.LENSIQ_FORTUNE_THEME || "a";
   if (!on) return;
   ["LENSIQ_UX_ON", "LENSIQ_FORTUNE_PAID", "LENSIQ_FORTUNE_PLAN", "LENSIQ_FORTUNE_PERIOD", "LENSIQ_FORTUNE_CAUTIONS", "LENSIQ_FORTUNE_SOURCES",
     "LENSIQ_COMPAT_V2", "LENSIQ_PALM_V2", "LENSIQ_FACEREAD_TIER1", "LENSIQ_PET_ZODIAC"].forEach(function (k) { W[k] = true; });
-  W.LENSIQ_FORTUNE_DEEP = true; // deep reading library (owner entries 164 / 170)
+  W.LENSIQ_FORTUNE_DEEP = true;
   if (!d || typeof location === "undefined") return;
   var me = /** @type {any} */ (d.currentScript), dir = me && me.src ? me.src.replace(/[^/]*$/, "") : "", P = location.pathname;
   var add = function (/** @type {string} */ f) { var s = d.createElement("script"); s.src = dir + f; s.async = false; (d.head || d.documentElement).appendChild(s); };
-  // nav.js runs before this file on the fortune pages, so it saw the paid switch off: load the paid layer here (entry 159)
   if (/\/(faceread|palm|horoscope|tarot|fengshui|numbers|iching|zodiac|astro|dream|bazi|taksa|lek7|lifegraph)\.html$/.test(P) && !W.LQPaid &&
     !d.querySelector('script[src*="fortune-paid.js"]')) { add("fortune-negstate.js?v=1"); add("fortune-paid.js?v=1"); }
-  // deep reading library (owner entries 164 / 170): the pages whose systems have library data today (tarot, birth day, zodiac)
   if (/\/(tarot|horoscope|zodiac)\.html$/.test(P) && !d.querySelector('script[src*="fortune-deep.js"]')) add("fortune-deep.js?v=1");
   if (d.querySelector('script[src*="lensiq-beta.js"]')) return;
   if (/\/(faceread|palm|horoscope|tarot|iching|bazi|taksa|lek7|numbers|fengshui|dream|zodiac|compat|astro|lifegraph|planner|luckycolor|petread|report)\.html$/.test(P)) add("lensiq-beta.js?v=1");
 })(/** @type {any} */ (window), typeof document === "undefined" ? null : document);
 
-// UX round switch (owner entry 113), off for customers; LQUX.on() = switch or dev mode: docs/CONFIG-NOTES.md
 window.LENSIQ_UX_ON = window.LENSIQ_UX_ON === true;
 (function (W, d) {
   var dev = function () { try { var m = /[?&]dev=([01])\b/.exec(String(location.search || "")); return m ? m[1] === "1" : localStorage.getItem("lq-dev") === "1"; } catch (e) { return false; } };
