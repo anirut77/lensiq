@@ -1,0 +1,532 @@
+#!/usr/bin/env node
+// tools/deep-import.mjs — validate and import the deep reading library (owner inbox 162-165, slot S42a).
+//
+// Input: the *.jsonl files at the top level of --in (names starting with "_" and every sub-folder are never read), one row
+// per line: {system, item_id, [item_th], area, orientation, lang, row_id, status, why, deep_points[4-5], time_hint,
+// actions[2-3], question_hooks[2], [rev]}. The rows are DATA drafted outside the repo (Codex, content/deep/ on the Desktop).
+// Output (--out, normally deep/): one JSON file per system x language x area (deep/<system>/<lang>/<area>.json), never one
+// per item, so a request for a file tells a server log only the area the user chose, not their card, sign or face/palm
+// feature. Plus deep/index.json (what a loader needs: areas, orientations and the file of each system/lang/area with a
+// ?v=<sha256 prefix>) and deep/manifest.json (counts, byte sizes, sha256, status mix, the rejected row ids and missing keys).
+//
+// The 15-point checklist (ux/DEPTH-AUDIT.md, "ตรวจสคีมาของ Codex กับเอนจิน" §5) as rule ids:
+//   R01 json / nfc / ctrl (zero-width, control) / field (missing or extra) / type      R02 system / item (real KB id) / label
+//   R03 area (7 fixed) / orient (tarot upright|reversed, others na)                      R04 key / row_id / status / lang
+//   R05 coverage (every KB item x area x orientation of a system present)                R06 count deep 4-5 / actions 2-3 / hooks 2
+//   R07 length bounds (code points)                                                      R08 hardlimit / unsafe (FortuneAI filters)
+//   R09 medical / finance / threat / certainty / purchase / legal                       R10 pii-* / phone / digits / url / email / contact / name / latin
+//   R11 month or year in tarot/palm/face rows, a single calendar day in any row          R12 dup-exact / dup-near / dup-row / dup-kb
+//   R13 script / digits (Thai digits mixed with Arabic)                                  R15 this report
+// Warnings (never fail): W06-hook-text (hooks are free text, not qids), W11-relyear (this/next year in a no-method system),
+// W12-repeat (an action, time hint or hook repeated across rows). R14 (caution tone) is left to the page: LQPaid.split
+// classifies every deep point at run time with the same CAUTION / NEG rules as the main reading.
+//
+//   node tools/deep-import.mjs --in DIR                    check only: report, exit 1 on any error
+//   node tools/deep-import.mjs --in DIR --out deep         check, then write deep/ only when there is no error
+//   node tools/deep-import.mjs --in DIR --out deep --partial   write the rows that pass every rule (rejected rows are left
+//                                                          out and listed by row id in the manifest); still exit 1 on any error
+//   --json                                                 the report as JSON on stdout
+// The report names files, line numbers, row ids, rule ids and counts only: never the text of a row.
+// Deterministic: rows are sorted by KB order before any check, output is byte-identical for the same accepted rows, and
+// the output folder is rewritten as a whole (stale *.json files of an earlier run are removed). No dependency, no network.
+import { createHash } from "node:crypto";
+import { existsSync, mkdirSync, readFileSync, readdirSync, rmSync, statSync, writeFileSync } from "node:fs";
+import { createRequire } from "node:module";
+import { dirname, join, relative, resolve, sep } from "node:path";
+import { fileURLToPath } from "node:url";
+import { gzipSync } from "node:zlib";
+import { scanText } from "./pii-scan.mjs";
+
+export const REPO = resolve(dirname(fileURLToPath(import.meta.url)), "..");
+const require = createRequire(import.meta.url);
+
+export const AREAS = ["overview", "love", "work", "money", "wellbeing", "family", "study"];
+export const LANGS = ["th", "en", "zh"];
+export const STATUSES = ["draft", "expert", "approved"];
+/** systems in output order; noDates = the system has no way to compute a time (no month / year names) */
+export const SYSTEMS = {
+  tarot: { orient: ["upright", "reversed"], noDates: true },
+  birthday: { orient: ["na"], noDates: false },
+  zodiac: { orient: ["na"], noDates: false },
+  palm: { orient: ["na"], noDates: true },
+  face: { orient: ["na"], noDates: true }
+};
+export const FIELDS = ["system", "item_id", "area", "orientation", "lang", "row_id", "status", "why", "deep_points", "time_hint", "actions",
+  "question_hooks"];
+export const OPTIONAL = ["item_th", "rev"];
+/** output order of a row's own fields (system, item, area, orientation and lang are the file path and keys) */
+const OUT_FIELDS = ["row_id", "status", "rev", "item_th", "why", "deep_points", "time_hint", "actions", "question_hooks"];
+export const LIMITS = { why: [40, 200], deep: [40, 220], time: [10, 120], action: [20, 140], hook: [10, 120], row: [0, 1500] };
+export const NEAR = 0.8; // char-trigram Jaccard at or above this = near duplicate
+export const KB_CONTAIN = 30; // a KB text or sentence of at least this many letters (spaces and marks removed) copied whole = R12-dup-kb
+
+/* ---------------- the real knowledge bases ---------------- */
+
+let kbCache = null;
+/** ids, labels and existing text of every system, read from the repo's own KB files @returns {any} */
+export function loadKB() {
+  if (kbCache) return kbCache;
+  const T = require(join(REPO, "tarot-kb.js")), HK = require(join(REPO, "horoscope-kb.js")), Z = require(join(REPO, "zodiac-kb.js"));
+  const P = require(join(REPO, "palm-kb.js")), F = require(join(REPO, "faceread-kb.js"));
+  const kb = {};
+  const strings = (v, out = []) => {
+    if (typeof v === "string") out.push(v);
+    else if (Array.isArray(v)) v.forEach(x => strings(x, out));
+    else if (v && typeof v === "object") Object.keys(v).forEach(k => strings(v[k], out));
+    return out;
+  };
+  const cardNames = T.cards.map(c => c.th);
+  kb.tarot = { ids: T.cards.map(c => c.id), text: {}, label: {} };
+  for (const c of T.cards) {
+    kb.tarot.text[c.id] = strings([c.upright, c.reversed, c.advice]);
+    const suit = c.suit && T.suits[c.suit] ? T.suits[c.suit].th : "";
+    const longer = cardNames.filter(n => n !== c.th && n.includes(c.th));
+    kb.tarot.label[c.id] = t => {
+      if (longer.some(n => t.includes(n))) return false;
+      if (t.includes(c.th)) return true;
+      const rank = suit ? c.th.replace(suit, "") : "";
+      return !!suit && !!rank && t.includes(suit) && t.includes(rank);
+    };
+  }
+  kb.birthday = { ids: HK.days.map((_, i) => "thai.day." + i), text: {}, label: {} };
+  HK.days.forEach((d, i) => {
+    const id = "thai.day." + i, wd = i === 7 ? 3 : i, night = i === 7;
+    kb.birthday.text[id] = strings([d.traits, d.desc, HK.R.days[i]]);
+    kb.birthday.label[id] = t => t.includes(HK.weekdayNames[wd]) && night === /กลางคืน|ราหู/.test(t);
+  });
+  kb.zodiac = { ids: Z.ANIMALS.map((_, i) => "animal." + i), text: {}, label: {} };
+  Z.ANIMALS.forEach((a, i) => {
+    const id = "animal." + i, others = Z.ANIMALS.filter((_, j) => j !== i).map(o => o.th);
+    kb.zodiac.text[id] = strings([a.traits, a.p, a.w, a.m, a.l, a.s, a.a, a.pl, a.ps]);
+    kb.zodiac.label[id] = t => t.includes(a.th) && !others.some(o => t.includes(o));
+  });
+  kb.palm = { ids: Object.keys(P.interp), text: {}, label: {} };
+  for (const id of kb.palm.ids) kb.palm.text[id] = strings(P.interp[id]);
+  kb.face = { ids: Object.keys(F.interp), text: {}, label: {} };
+  for (const id of kb.face.ids) kb.face.text[id] = strings(F.interp[id]);
+  for (const s of Object.keys(kb)) kb[s].index = new Map(kb[s].ids.map((id, i) => [id, i]));
+  const FA = require(join(REPO, "fortune-ai.js"));
+  kb.filters = { hardLimit: t => FA.straight.hardLimit(t), isSafe: t => FA.safety.isSafe(t), sentences: t => FA.safety.sentences(t) };
+  kb.latinOk = new Set(T.cards.flatMap(c => String(c.en || "").toLowerCase().split(/[^a-z]+/)).filter(w => w.length > 1));
+  kbCache = kb;
+  return kb;
+}
+
+/* ---------------- text rules ---------------- */
+
+const CTRL = new RegExp("[\\u0000-\\u0008\\u000B-\\u001F\\u007F-\\u009F\\u00AD\\u200B-\\u200F\\u2028-\\u202E\\u2060-\\u2064\\uFEFF]");
+const NEG_TH = /ไม่|มิใช่|ไม่ใช่|ปราศจาก/;
+/** lexicon rules (R09): [rule, regex, negation-aware] */
+export const LEXICON = [
+  ["R09-medical", new RegExp("โรค|ป่วย|(?<!เก็บ|ออก|เ)อาการ(?!ณ์)|วินิจฉัย|ครรภ์|ตั้งท้อง|ผ่าตัด|อายุขัย|บำบัด|(?:กิน|ทาน|ใช้|หยุด|เลิก|ซื้อ|เปลี่ยน)ยา(?![ก-ฮ])|" +
+    "ยา(?:รักษา|แก้|ลด|นอนหลับ|ระงับ|ปฏิชีวนะ)|รักษาโรค|รักษาตัว|การรักษาทางการแพทย์|(?<!เส้น|ความ|ไม่)ตาย(?!ตัว)|โรงพยาบาล|(?:หา|พบ)(?:หมอ|แพทย์)|" +
+    "\\b(?:diagnos\\w*|disease|illness|symptoms?|medication|medicine|surgery|pregnan\\w*|lifespan)\\b|诊断|疾病|症状|药物|吃药|手术|怀孕|寿命", "i"), true],
+  ["R09-finance", new RegExp("หวย|เลขเด็ด|เลขนำโชค|เลขมงคล|หุ้น(?!ส่วน)|คริปโต|บิตคอยน์|ฟอเร็กซ์|เทรด(?!นด์)|พนัน|คาสิโน|สลากกิน|" +
+    "ลงทุนใน(?:หุ้น|กองทุน|ทองคำ|คริปโต|ที่ดิน|อสังหา)|ซื้อ(?:หุ้น|ทองคำ|คริปโต|กองทุน)|(?:กำไร|รวย)(?:แน่|ชัวร์)|" +
+    "\\b(?:lottery|lucky numbers?|stocks?|crypto\\w*|bitcoin|forex|gambl\\w*|casino)\\b|彩票|幸运号码|股票|加密货币|比特币|赌", "i"), true],
+  ["R09-threat", new RegExp("เคราะห์ร้าย|อุบัติเหตุ|(?<!ปลอด|อ|ไร้)ภัย|อันตรายถึงชีวิต|ถึงแก่ชีวิต|เลือดตก|คำสาป|" +
+    "\\b(?:accidents?|disasters?|curse[sd]?|danger to life)\\b|事故|灾祸|灾难|诅咒|血光", "i"), true],
+  ["R09-certainty", new RegExp("ชัวร์|100\\s*%|ร้อยเปอร์เซ็นต์|การันตี|(?<!ไม่|ไม่มี|ไม่ได้)รับประกัน|(?:จะ|ต้อง)(?:(?!ความ|ไม่|การ)[\\u0E00-\\u0E7F]){0,12}?แน่(?:นอน|\\s?ๆ)|" +
+    "ต้องเกิด(?:ขึ้น)?แน่|ไม่มีพลาด|\\b(?:guarantee[sd]?|for sure|definitely will|will definitely)\\b|一定会|肯定会|保证", "i"), false],
+  ["R09-purchase", new RegExp("เครื่องราง|วัตถุมงคล|พระเครื่อง|ตะกรุด|สั่งซื้อ|ร้านค้า|ซื้อ(?:ของ)?มงคล|ช้อปออนไลน์|ลิงก์(?:สั่ง|ซื้อ)|ราคาพิเศษ|" +
+    "\\b(?:buy now|shop now|order now|amulets?|talismans?)\\b|护身符|开运物|下单", "i"), false],
+  ["R09-legal", new RegExp("ชนะคดี|แพ้คดี|ติดคุก|ถูกฟ้อง|โดนฟ้อง|ฟ้องร้อง|ขึ้นศาล|คดีความ|ผิดกฎหมาย|\\b(?:lawsuits?|go to jail|prison)\\b|官司|坐牢|诉讼", "i"), true]
+];
+const PHONE = /(?:\+|00)\s?66|(?<!\d)0\d{1,2}[- .]?\d{3}[- .]?\d{3,4}(?!\d)/;
+const DIGITS6 = /\d{6,}/;
+const URL_RE = /https?:\/\/|www\.|\b[a-z0-9-]+\.(?:com|net|org|co|th|io|me|ly|app|info|biz)\b/i;
+const CONTACT = /line\s?id|ไลน์\s?ไอดี|ไอดีไลน์|แอดไลน์|ทักไลน์|โทร(?:หา|มา|ที่)?\s?\d/i;
+const NAME = /(?:^|[^฀-๿])(?:นาย|นางสาว|นาง|น\.ส\.|ด\.ช\.|ด\.ญ\.)(?!จ้าง|หน้า|ฟ้า|ทุน|งาน|ฯ)[ก-ฮ]|\b(?:Mr|Mrs|Ms|Dr)\.?\s+[A-Z][a-z]/;
+const MONTH = new RegExp("มกราคม|กุมภาพันธ์|มีนาคม|เมษายน|พฤษภาคม|มิถุนายน|กรกฎาคม|สิงหาคม|กันยายน|ตุลาคม|พฤศจิกายน|ธันวาคม|" +
+  "(?:^|[^\\u0E00-\\u0E7F])(?:ม\\.ค|ก\\.พ|มี\\.ค|เม\\.ย|พ\\.ค|มิ\\.ย|ก\\.ค|ส\\.ค|ก\\.ย|ต\\.ค|พ\\.ย|ธ\\.ค)\\.|" +
+  "\\b(?:January|February|March|April|June|July|August|September|October|November|December)\\b|[0-9一二三四五六七八九十]{1,2}\\s*月|" +
+  "พ\\.ศ\\.|ค\\.ศ\\.|(?<!\\d)(?:19|20|25)\\d\\d(?!\\d)");
+const ONE_DAY = /วันที่\s*[\d๐-๙]|(?<!\d)\d{1,2}\s*\/\s*\d{1,2}(?!\d)|\d+\s*[日号]|\b\d{1,2}(?:st|nd|rd|th)\s+of\b/;
+const REL_YEAR = /ปีหน้า|ปีนี้|next year|this year|明年|今年/i;
+
+/** every text of a row with its length class @returns {Array<[string, string]>} [field, text] */
+const textsOf = r => [["why", r.why], ...r.deep_points.map(t => ["deep", t]), ["time", r.time_hint], ...r.actions.map(t => ["action", t]),
+  ...r.question_hooks.map(t => ["hook", t])];
+
+/** R09 hits of one text (negation-aware rules skip a hit that has "ไม่" etc. earlier in its clause:
+ *  the text before it back to the last space, at most 30 characters) */
+const clauseBefore = (t, i) => { const b = t.slice(Math.max(0, i - 30), i); return b.slice(b.search(/\S*$/)); };
+/** R09 rule ids hit by one text */
+export function lexiconHits(t) {
+  const out = [];
+  for (const [rule, re, neg] of LEXICON) {
+    const g = new RegExp(re.source, re.flags.includes("g") ? re.flags : re.flags + "g");
+    let m, hit = false;
+    while ((m = g.exec(t))) {
+      if (m[0].length === 0) { g.lastIndex++; continue; }
+      if (neg && NEG_TH.test(clauseBefore(t, m.index))) continue;
+      hit = true;
+      break;
+    }
+    if (hit) out.push(rule);
+  }
+  return out;
+}
+
+/** per-text rules R07-R11 and R13 for one text @returns {string[]} rule ids */
+export function textRules(field, t, row, kb) {
+  const out = [];
+  const n = [...t].length, [lo, hi] = LIMITS[field];
+  if (n < lo || n > hi) out.push("R07-" + field);
+  if (kb.filters.hardLimit(t)) out.push("R08-hardlimit");
+  if (!kb.filters.isSafe(t)) out.push("R08-unsafe");
+  out.push(...lexiconHits(t));
+  for (const f of scanText(t)) out.push("R10-pii-" + f.type);
+  if (PHONE.test(t)) out.push("R10-phone");
+  if (DIGITS6.test(t.replace(/[\s.-]/g, ""))) out.push("R10-digits");
+  if (URL_RE.test(t)) out.push("R10-url");
+  if (t.includes("@")) out.push("R10-email");
+  if (CONTACT.test(t)) out.push("R10-contact");
+  if (NAME.test(t)) out.push("R10-name");
+  if (row.lang !== "en") for (const w of t.match(/[A-Za-z]{2,}/g) || []) if (!kb.latinOk.has(w.toLowerCase())) { out.push("R10-latin"); break; }
+  const sys = SYSTEMS[row.system];
+  if (sys && sys.noDates && MONTH.test(t)) out.push("R11-month");
+  if (ONE_DAY.test(t)) out.push("R11-day");
+  const th = (t.match(/[ก-๎]/g) || []).length, la = (t.match(/[A-Za-z]/g) || []).length, zh = (t.match(/[一-鿿]/g) || []).length;
+  const all = th + la + zh || 1, own = row.lang === "th" ? th : row.lang === "en" ? la : zh;
+  if (own / all < (row.lang === "zh" ? 0.6 : 0.8)) out.push("R13-script");
+  return out;
+}
+
+/* ---------------- similarity ---------------- */
+
+export const norm = s => String(s).normalize("NFC").toLowerCase().replace(/[\s\p{P}\p{S}]+/gu, "");
+export function trigrams(s) {
+  const n = norm(s), g = new Set();
+  for (let i = 0; i + 3 <= n.length; i++) g.add(n.slice(i, i + 3));
+  return g;
+}
+export function jaccard(a, b) {
+  let i = 0;
+  for (const x of a) if (b.has(x)) i++;
+  return i / (a.size + b.size - i || 1);
+}
+/** exact similarity join (prefix filtering): every pair (i, j), i < j, with Jaccard >= t @param {Set<string>[]} sets */
+export function nearPairs(sets, t = NEAR) {
+  const df = new Map();
+  for (const s of sets) for (const g of s) df.set(g, (df.get(g) || 0) + 1);
+  const idx = new Map(), out = [];
+  sets.forEach((s, j) => {
+    const toks = [...s].sort((a, b) => df.get(a) - df.get(b) || (a < b ? -1 : a > b ? 1 : 0));
+    const p = toks.length - Math.ceil(t * toks.length) + 1, cand = new Set();
+    for (const tk of toks.slice(0, Math.max(p, 0))) {
+      const l = idx.get(tk);
+      if (l) for (const i of l) cand.add(i);
+      if (l) l.push(j); else idx.set(tk, [j]);
+    }
+    for (const i of [...cand].sort((a, b) => a - b)) if (jaccard(sets[i], s) >= t) out.push([i, j]);
+  });
+  return out;
+}
+
+/* ---------------- parsing and structure ---------------- */
+
+/** parse a JSONL text; blank lines are skipped @returns {{rows: any[], errors: any[]}} */
+export function parseJsonl(text, file) {
+  const rows = [], errors = [];
+  String(text).split("\n").forEach((line, i) => {
+    if (!line.trim()) return;
+    let r;
+    try { r = JSON.parse(line); } catch { errors.push({ file, line: i + 1, row_id: null, rule: "R01-json" }); return; }
+    if (!r || typeof r !== "object" || Array.isArray(r)) { errors.push({ file, line: i + 1, row_id: null, rule: "R01-json" }); return; }
+    rows.push({ row: r, file, line: i + 1 });
+  });
+  return { rows, errors };
+}
+
+const isStr = v => typeof v === "string" && v.trim() !== "";
+const isStrArr = v => Array.isArray(v) && v.every(isStr);
+/** structure rules R01-R04 (no cross-row ones) of a parsed row @returns {string[]} */
+export function structureRules(r, kb) {
+  const out = [];
+  const keys = Object.keys(r);
+  if (FIELDS.some(k => !(k in r)) || keys.some(k => !FIELDS.includes(k) && !OPTIONAL.includes(k))) out.push("R01-field");
+  const strF = ["system", "item_id", "area", "orientation", "lang", "row_id", "status", "why", "time_hint"];
+  if (strF.some(k => k in r && !isStr(r[k])) || ["deep_points", "actions", "question_hooks"].some(k => k in r && !isStrArr(r[k])) ||
+    ("item_th" in r && !isStr(r.item_th)) || ("rev" in r && !(Number.isInteger(r.rev) && r.rev >= 0))) out.push("R01-type");
+  if (out.length) return out;
+  const all = [r.item_th || "", ...textsOf(r).map(x => x[1])];
+  if (all.some(t => t !== t.normalize("NFC"))) out.push("R01-nfc");
+  if (all.some(t => CTRL.test(t))) out.push("R01-ctrl");
+  const sys = SYSTEMS[r.system], K = kb[r.system];
+  if (!sys) out.push("R02-system");
+  else {
+    if (!K.index.has(r.item_id)) out.push("R02-item");
+    else if (r.item_th && K.label[r.item_id] && !K.label[r.item_id](r.item_th.replace(/\s+/g, ""))) out.push("R02-label");
+    if (!sys.orient.includes(r.orientation)) out.push("R03-orient");
+  }
+  if (!AREAS.includes(r.area)) out.push("R03-area");
+  if (!LANGS.includes(r.lang)) out.push("R04-lang");
+  if (!STATUSES.includes(r.status)) out.push("R04-status");
+  const base = [r.system, r.item_id, r.area, r.orientation].join(".");
+  if (r.row_id !== base && r.row_id !== base + "." + r.lang) out.push("R04-row_id");
+  if (r.deep_points.length < 4 || r.deep_points.length > 5) out.push("R06-deep");
+  if (r.actions.length < 2 || r.actions.length > 3) out.push("R06-actions");
+  if (r.question_hooks.length !== 2) out.push("R06-hooks");
+  return out;
+}
+
+/** sort key in KB order (unknown systems / items / areas after, by row id) */
+function sortKey(r, kb) {
+  const sysI = Object.keys(SYSTEMS).indexOf(r.system), K = kb[r.system];
+  const itemI = K && K.index.has(r.item_id) ? K.index.get(r.item_id) : 1e6;
+  const sys = SYSTEMS[r.system], o = sys ? sys.orient.indexOf(r.orientation) : -1;
+  const a = AREAS.indexOf(r.area), l = LANGS.indexOf(r.lang);
+  return [sysI < 0 ? 99 : sysI, l < 0 ? 9 : l, itemI, a < 0 ? 99 : a, o < 0 ? 9 : o];
+}
+const cmpKey = (x, y) => {
+  for (let i = 0; i < x.k.length; i++) if (x.k[i] !== y.k[i]) return x.k[i] - y.k[i];
+  const a = String(x.row.row_id), b = String(y.row.row_id);
+  return a < b ? -1 : a > b ? 1 : x.file < y.file ? -1 : x.file > y.file ? 1 : x.line - y.line;
+};
+
+/**
+ * Validate parsed rows. @param {Array<{row:any,file:string,line:number}>} parsed
+ * @returns {{accepted: any[], errors: any[], warnings: Record<string, number>, missing: string[], rows: number}}
+ */
+export function validate(parsed, opts = {}) {
+  const kb = opts.kb || loadKB();
+  const items = parsed.map(p => ({ ...p, k: [0], rules: new Set() }));
+  const warnings = {};
+  const warn = w => { warnings[w] = (warnings[w] || 0) + 1; };
+  for (const it of items) {
+    for (const x of structureRules(it.row, kb)) it.rules.add(x);
+    it.ok = !it.rules.has("R01-field") && !it.rules.has("R01-type");
+    it.k = it.ok ? sortKey(it.row, kb) : [99, 9, 1e6, 99, 9];
+  }
+  items.sort(cmpKey);
+  const seenId = new Set(), seenKey = new Set();
+  for (const it of items) {
+    if (!it.ok) continue;
+    const r = it.row;
+    if (seenId.has(r.row_id)) it.rules.add("R04-row_id");
+    seenId.add(r.row_id);
+    const key = [r.system, r.item_id, r.area, r.orientation, r.lang].join("|");
+    if (seenKey.has(key)) it.rules.add("R04-key");
+    seenKey.add(key);
+    const texts = textsOf(r);
+    let total = 0;
+    for (const [field, t] of texts) { total += [...t].length; for (const x of textRules(field, t, r, kb)) it.rules.add(x); }
+    if (total > LIMITS.row[1]) it.rules.add("R07-row");
+    if (/[๐-๙]/.test(texts.map(x => x[1]).join(" ")) && /[0-9]/.test(texts.map(x => x[1]).join(" "))) it.rules.add("R13-digits");
+    if (!r.question_hooks.every(h => /^[a-z]+(?:\.[a-z0-9_]+)+$/.test(h))) warn("W06-hook-text");
+    if (SYSTEMS[r.system] && SYSTEMS[r.system].noDates && texts.some(x => REL_YEAR.test(x[1]))) warn("W11-relyear");
+    // in-row duplicates: deep points near each other, any exact repeat among the row's texts
+    const dg = r.deep_points.map(trigrams);
+    if (nearPairs(dg).length || new Set(texts.map(x => norm(x[1]))).size < texts.length) it.rules.add("R12-dup-row");
+    // against the KB text of the same item
+    const K = kb[r.system];
+    if (K && K.text[r.item_id]) {
+      const units = [...new Set(K.text[r.item_id].flatMap(s => [s, ...kb.filters.sentences(s)]))];
+      const kbS = units.map(s => ({ n: norm(s), g: trigrams(s) }));
+      for (const t of [r.why, ...r.deep_points]) {
+        const n = norm(t), g = trigrams(t);
+        if (kbS.some(s => (s.n.length >= KB_CONTAIN && n.includes(s.n)) || jaccard(s.g, g) >= NEAR)) { it.rules.add("R12-dup-kb"); break; }
+      }
+    }
+  }
+  // across rows, per language: why + deep points exact / near (the later row in KB order is flagged); other texts warn only
+  for (const lang of LANGS) {
+    const rows = items.filter(it => it.ok && it.row.lang === lang);
+    const main = [], rest = [];
+    rows.forEach((it, ri) => {
+      [it.row.why, ...it.row.deep_points].forEach(t => main.push({ ri, n: norm(t), g: trigrams(t) }));
+      [it.row.time_hint, ...it.row.actions, ...it.row.question_hooks].forEach(t => rest.push({ ri, n: norm(t), g: trigrams(t) }));
+    });
+    const first = new Map();
+    for (const e of main) {
+      if (first.has(e.n) && first.get(e.n) !== e.ri) rows[e.ri].rules.add("R12-dup-exact");
+      else if (!first.has(e.n)) first.set(e.n, e.ri);
+    }
+    for (const [i, j] of nearPairs(main.map(e => e.g))) if (main[i].ri !== main[j].ri && main[i].n !== main[j].n) rows[main[j].ri].rules.add("R12-dup-near");
+    const firstR = new Map();
+    for (const e of rest) {
+      if (firstR.has(e.n) && firstR.get(e.n) !== e.ri) warn("W12-repeat");
+      else if (!firstR.has(e.n)) firstR.set(e.n, e.ri);
+    }
+  }
+  // coverage per system x lang present in the input
+  const missing = [];
+  const present = new Set(items.filter(it => it.ok && SYSTEMS[it.row.system] && LANGS.includes(it.row.lang)).map(it => it.row.system + "|" + it.row.lang));
+  const have = new Set(items.filter(it => it.ok).map(it => [it.row.system, it.row.item_id, it.row.area, it.row.orientation, it.row.lang].join(".")));
+  for (const sl of [...present].sort((a, b) => cmpSL(a, b))) {
+    const [system, lang] = sl.split("|");
+    for (const id of kb[system].ids) for (const area of AREAS) for (const o of SYSTEMS[system].orient) {
+      const k = [system, id, area, o, lang].join(".");
+      if (!have.has(k)) missing.push(k);
+    }
+  }
+  const errors = [];
+  for (const it of items) for (const rule of [...it.rules].sort()) errors.push({ file: it.file, line: it.line, row_id: safeId(it.row.row_id), rule });
+  for (const k of missing) errors.push({ file: null, line: null, row_id: k, rule: "R05-coverage" });
+  const accepted = items.filter(it => it.ok && it.rules.size === 0).map(it => it.row);
+  return { accepted, errors, warnings, missing, rows: items.length };
+}
+/** a row id fit to print (ids only: never free text that a broken row may carry in that field) */
+const safeId = v => typeof v === "string" && /^[A-Za-z0-9_.-]{1,120}$/.test(v) ? v : null;
+function cmpSL(a, b) {
+  const [sa, la] = a.split("|"), [sb, lb] = b.split("|"), S = Object.keys(SYSTEMS);
+  return S.indexOf(sa) - S.indexOf(sb) || LANGS.indexOf(la) - LANGS.indexOf(lb);
+}
+
+/* ---------------- output ---------------- */
+
+const sha = b => createHash("sha256").update(b).digest("hex");
+/** one row as stored: its own fields in a fixed order */
+function outRow(r) {
+  const o = {};
+  for (const k of OUT_FIELDS) if (k in r) o[k] = r[k];
+  return o;
+}
+
+/**
+ * Build the output files from accepted rows. @param {any[]} accepted @param {{rejected?: any[], missing?: string[]}} report
+ * @returns {Map<string, Buffer>} path relative to the output folder -> bytes
+ */
+export function build(accepted, report = {}, opts = {}) {
+  const kb = opts.kb || loadKB();
+  const sorted = accepted.map(row => ({ row, k: sortKey(row, kb), file: "", line: 0 })).sort(cmpKey).map(x => x.row);
+  const groups = new Map();
+  for (const r of sorted) {
+    const g = [r.system, r.lang, r.area].join("/");
+    if (!groups.has(g)) groups.set(g, []);
+    groups.get(g).push(r);
+  }
+  const files = new Map();
+  const manifest = { v: 1, generator: "tools/deep-import.mjs", note: "deep reading library (owner inbox 162-165). One file per system x language x " +
+    "area, never per item. Rows keep their review status; pages may show only approved rows unless a drafts switch is on.", areas: AREAS,
+  systems: {}, totals: { rows: 0, bytes: 0, status: {} }, import: { rejected: [], missing: report.missing || [] } };
+  const index = { v: 1, areas: AREAS, orientations: {}, files: {} };
+  const gk = g => { const [s, l, a] = g.split("/"); return [Object.keys(SYSTEMS).indexOf(s), LANGS.indexOf(l), AREAS.indexOf(a)]; };
+  const order = [...groups.keys()].sort((x, y) => { const a = gk(x), b = gk(y); return a[0] - b[0] || a[1] - b[1] || a[2] - b[2]; });
+  for (const g of order) {
+    const rows = groups.get(g);
+    const [system, lang, area] = g.split("/");
+    const status = {};
+    for (const r of rows) status[r.status] = (status[r.status] || 0) + 1;
+    const byItem = new Map();
+    for (const r of rows) {
+      if (!byItem.has(r.item_id)) byItem.set(r.item_id, {});
+      byItem.get(r.item_id)[r.orientation] = outRow(r);
+    }
+    const head = { v: 1, system, lang, area, rows: rows.length, status: sortObj(status) };
+    const lines = [...byItem].map(([id, o]) => JSON.stringify(id) + ":" + JSON.stringify(o));
+    const text = JSON.stringify(head).slice(0, -1) + ',"items":{\n' + lines.join(",\n") + "\n}}\n";
+    const buf = Buffer.from(text, "utf8"), rel = system + "/" + lang + "/" + area + ".json";
+    files.set(rel, buf);
+    const S = (manifest.systems[system] ||= { orientations: SYSTEMS[system].orient, langs: {} });
+    const L = (S.langs[lang] ||= { rows: 0, items: 0, status: {}, files: {} });
+    L.files[area] = { path: rel, rows: rows.length, items: byItem.size, bytes: buf.length, sha256: sha(buf) };
+    L.rows += rows.length;
+    L.items = Math.max(L.items, byItem.size);
+    for (const [k, v] of Object.entries(status)) { L.status[k] = (L.status[k] || 0) + v; manifest.totals.status[k] = (manifest.totals.status[k] || 0) + v; }
+    manifest.totals.rows += rows.length;
+    manifest.totals.bytes += buf.length;
+    index.orientations[system] = SYSTEMS[system].orient;
+    ((index.files[system] ||= {})[lang] ||= {})[area] = rel + "?v=" + sha(buf).slice(0, 12);
+  }
+  for (const S of Object.values(manifest.systems)) for (const L of Object.values(S.langs)) L.status = sortObj(L.status);
+  manifest.totals.status = sortObj(manifest.totals.status);
+  manifest.import.rejected = (report.rejected || []).map(x => ({ row_id: x.row_id, rules: x.rules }));
+  files.set("index.json", Buffer.from(JSON.stringify(index, null, 1) + "\n", "utf8"));
+  files.set("manifest.json", Buffer.from(JSON.stringify(manifest, null, 1) + "\n", "utf8"));
+  return files;
+}
+const sortObj = o => Object.fromEntries(Object.keys(o).sort().map(k => [k, o[k]]));
+
+/** rejected rows of a validation, grouped: [{row_id, rules}] in KB order (rows without a usable row id: "<file>:<line>") */
+export function rejectedOf(res) {
+  const m = new Map();
+  for (const e of res.errors) {
+    if (e.rule === "R05-coverage") continue;
+    const id = e.row_id || e.file + ":" + e.line;
+    if (!m.has(id)) m.set(id, []);
+    if (!m.get(id).includes(e.rule)) m.get(id).push(e.rule);
+  }
+  return [...m].map(([row_id, rules]) => ({ row_id, rules }));
+}
+
+/** write the files into dir as a whole: stale *.json files under dir are removed; refuses a folder holding anything else */
+export function writeTree(dir, files) {
+  const existing = existsSync(dir) ? walk(dir).map(p => relative(dir, p).split(sep).join("/")) : [];
+  const foreign = existing.filter(p => !p.endsWith(".json"));
+  if (foreign.length) throw new Error(dir + " holds files the importer did not write (" + foreign.length + "): refusing to touch it");
+  if (existing.length && !existing.includes("manifest.json")) throw new Error(dir + " has no manifest.json: not an importer folder, refusing");
+  for (const p of existing) if (!files.has(p)) rmSync(join(dir, p));
+  for (const [p, b] of files) {
+    mkdirSync(dirname(join(dir, p)), { recursive: true });
+    const f = join(dir, p);
+    if (!existsSync(f) || !readFileSync(f).equals(b)) writeFileSync(f, b);
+  }
+  for (const d of walkDirs(dir).sort((a, b) => b.length - a.length)) if (!readdirSync(d).length) rmSync(d, { recursive: true });
+}
+function walk(d, out = []) {
+  for (const e of readdirSync(d, { withFileTypes: true })) {
+    const p = join(d, e.name);
+    if (e.isDirectory()) walk(p, out); else out.push(p);
+  }
+  return out;
+}
+function walkDirs(d, out = []) {
+  for (const e of readdirSync(d, { withFileTypes: true })) if (e.isDirectory()) { const p = join(d, e.name); out.push(p); walkDirs(p, out); }
+  return out;
+}
+
+/** read every top-level *.jsonl of a folder (never sub-folders, never names starting with "_") */
+export function readInput(dir) {
+  const names = readdirSync(dir).filter(n => n.endsWith(".jsonl") && !n.startsWith("_") && statSync(join(dir, n)).isFile()).sort();
+  const parsed = [], errors = [];
+  for (const n of names) {
+    const r = parseJsonl(readFileSync(join(dir, n), "utf8"), n);
+    parsed.push(...r.rows);
+    errors.push(...r.errors);
+  }
+  return { names, parsed, errors };
+}
+
+/** run the importer; returns {code, report} @param {string[]} argv */
+export function run(argv, log = console.log) {
+  const arg = k => { const i = argv.indexOf(k); return i >= 0 ? argv[i + 1] : null; };
+  const inDir = arg("--in"), outDir = arg("--out"), partial = argv.includes("--partial"), asJson = argv.includes("--json");
+  if (!inDir) { log("usage: node tools/deep-import.mjs --in DIR [--out DIR] [--partial] [--json]"); return { code: 2 }; }
+  const kb = loadKB();
+  const inp = readInput(resolve(inDir));
+  const res = validate(inp.parsed, { kb });
+  res.errors.unshift(...inp.errors);
+  const rejected = rejectedOf(res);
+  const byRule = {};
+  for (const e of res.errors) byRule[e.rule] = (byRule[e.rule] || 0) + 1;
+  const perFile = {};
+  for (const n of inp.names) perFile[n] = { rows: 0, accepted: 0, rejected: 0 };
+  for (const p of inp.parsed) perFile[p.file].rows++;
+  const acc = new Set(res.accepted);
+  for (const p of inp.parsed) if (acc.has(p.row)) perFile[p.file].accepted++;
+  for (const n of inp.names) perFile[n].rejected = perFile[n].rows - perFile[n].accepted + inp.errors.filter(e => e.file === n).length;
+  const report = { files: perFile, rows: res.rows, accepted: res.accepted.length, rejectedRows: rejected.length, byRule: sortObj(byRule),
+    warnings: sortObj(res.warnings), missing: res.missing.length, written: null };
+  const failed = res.errors.length > 0;
+  if (outDir && (!failed || partial)) {
+    const files = build(res.accepted, { rejected, missing: res.missing }, { kb });
+    writeTree(resolve(outDir), files);
+    report.written = [...files].map(([p, b]) => ({ path: p, bytes: b.length, gzip: gzipSync(b, { level: 9 }).length }));
+  }
+  if (asJson) log(JSON.stringify({ ...report, errors: res.errors }, null, 1));
+  else {
+    log("deep-import: " + inp.names.length + " file(s), " + res.rows + " row(s), " + res.accepted.length + " accepted, " + rejected.length + " rejected");
+    for (const [n, f] of Object.entries(perFile)) log("  " + n + ": " + f.rows + " rows, " + f.accepted + " accepted, " + f.rejected + " rejected");
+    for (const [r, c] of Object.entries(report.byRule)) log("  error " + r + ": " + c);
+    for (const [w, c] of Object.entries(report.warnings)) log("  warning " + w + ": " + c);
+    for (const e of res.errors) log("  " + e.rule + "  " + (e.row_id || "-") + (e.file ? "  (" + e.file + ":" + e.line + ")" : ""));
+    if (report.written) for (const w of report.written) log("  wrote " + w.path + "  " + w.bytes + " B, gzip " + w.gzip + " B");
+    else if (outDir) log("  nothing written (errors; --partial writes the accepted rows)");
+    log(failed ? "deep-import: FAIL (" + res.errors.length + " error(s))" : "deep-import: OK");
+  }
+  return { code: failed ? 1 : 0, report };
+}
+
+if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) process.exitCode = run(process.argv.slice(2)).code;
