@@ -29,8 +29,11 @@
 // Warnings (never fail): W06-hook-text (hooks are free text, not qids), W11-relyear (this/next year in a no-method system),
 // W12-repeat (an action, time hint or hook repeated across rows), W13-foreign (a TH row holding a foreign script, without
 // --strict), W02-item_th (no item_th, without --strict), W04-status (the input claimed expert / approved: stored as draft).
-// R14 (caution tone) is left to the page: LQPaid.split classifies every deep point at run time with the same CAUTION / NEG
-// rules as the main reading.
+// R14-devnote (S42d, owner entry 169): a developer note in user-facing text (why, deep points, time hint, actions, hooks,
+// item_th): file names, paths, index expressions (days[5], [3]), line numbers (line 90, บรรทัด 90, บรรทัดที่ N, 第N行), the Thai
+// dev words ดัชนี / อาร์เรย์ / รีโป / คลังความรู้, repo / TODO / TBD / FIXME / JSON in any row; index / KB / schema in TH rows only.
+// The caution tone of the checklist's old point 14 is left to the page: LQPaid.split classifies every deep point at run
+// time with the same CAUTION / NEG rules as the main reading.
 //
 //   node tools/deep-import.mjs --in DIR                    check only: report, exit 1 on any error
 //   node tools/deep-import.mjs --in DIR --out deep         check, then write deep/ only when there is no error
@@ -177,6 +180,18 @@ const MONTH = new RegExp("มกราคม|กุมภาพันธ์|ม�
   "พ\\.ศ\\.|ค\\.ศ\\.|(?<!\\d)(?:19|20|25)\\d\\d(?!\\d)");
 const ONE_DAY = /วันที่\s*[\d๐-๙]|(?<!\d)\d{1,2}\s*\/\s*\d{1,2}(?!\d)|\d+\s*[日号]|\b\d{1,2}(?:st|nd|rd|th)\s+of\b/;
 const REL_YEAR = /ปีหน้า|ปีนี้|next year|this year|明年|今年/i;
+/** R14-devnote (owner entry 169): a developer note left in user-facing text. Any language: a file name, a path (two or more
+ *  slashes, or ./ ../ ~/), an index expression (days[5], [3]), a line number (line 90, บรรทัด 90, บรรทัดที่ ๙๐, 第12行, 行号),
+ *  the Thai dev words ดัชนี / อาร์เรย์ / รีโป / คลังความรู้ and repo / repository / TODO / TBD / FIXME / JSON. TH rows (and
+ *  item_th) also: index / KB / schema (EN rows may say "index" in its ordinary sense). Plain บรรทัด ("write one line") and
+ *  a single slash (and/or) are ordinary text. Digits are matched after asciiDigits. */
+const DEV_ANY = new RegExp("(?<![A-Za-z0-9_])[A-Za-z0-9_-]+\\.(?:m?js|cjs|ts|jsonl?|md|html?|css|py|txt|csv|ya?ml|sh|sha256)(?![A-Za-z0-9_])|" +
+  "(?<![A-Za-z0-9_./~-])(?:\\.{1,2}|~)/[A-Za-z0-9_.-]+|[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+/[A-Za-z0-9_./-]*|" +
+  "\\[\\s*\\d+\\s*\\]|[A-Za-z_][A-Za-z0-9_]*\\[[^\\]\\s]{0,20}\\]|\\blines?\\s*\\d|บรรทัด(?:ที่)?\\s*\\d|第\\s*\\d+\\s*行|行号|" +
+  "ดัชนี|อาร์เรย์|รีโป|คลังความรู้|\\b(?:repos?|repositor(?:y|ies)|todo|tbd|fixme|json\\w*)\\b", "i");
+const DEV_TH = /\b(?:index(?:es)?|kb|schema)\b/i;
+/** true when a text holds a developer note (R14-devnote); lang "th" adds the Thai-row-only words */
+export const devNote = (t, lang) => DEV_ANY.test(asciiDigits(t)) || (lang === "th" && DEV_TH.test(t));
 
 /** every text of a row with its length class @returns {Array<[string, string]>} [field, text] */
 const textsOf = r => [["why", r.why], ...r.deep_points.map(t => ["deep", t]), ["time", r.time_hint], ...r.actions.map(t => ["action", t]),
@@ -348,6 +363,7 @@ export function validate(parsed, opts = {}) {
     let total = 0;
     for (const [field, t] of texts) { total += [...t].length; for (const x of textRules(field, t, r, kb)) it.rules.add(x); }
     if (total > LIMITS.row[1]) it.rules.add("R07-row");
+    if (texts.some(x => devNote(x[1], r.lang)) || (typeof r.item_th === "string" && devNote(r.item_th, "th"))) it.rules.add("R14-devnote");
     if (/[๐-๙]/.test(texts.map(x => x[1]).join(" ")) && /[0-9]/.test(texts.map(x => x[1]).join(" "))) it.rules.add("R13-digits");
     const fr = own(FOREIGN, r.lang) ? FOREIGN[r.lang] : null;
     if (fr && texts.some(x => fr.test(x[1]))) {
