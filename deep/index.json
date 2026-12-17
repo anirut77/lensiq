@@ -24,35 +24,35 @@
  "files": {
   "tarot": {
    "th": {
-    "overview": "tarot/th/overview.json?v=67d8e221e2ad",
+    "overview": "tarot/th/overview.json?v=c733b5be05f9",
     "love": "tarot/th/love.json?v=3f8ffa0a50bd",
-    "work": "tarot/th/work.json?v=fe8d87fa11e2",
-    "money": "tarot/th/money.json?v=c80b03c397a0",
-    "wellbeing": "tarot/th/wellbeing.json?v=4009f712893f",
+    "work": "tarot/th/work.json?v=f283f56489f1",
+    "money": "tarot/th/money.json?v=e87983eae6ef",
+    "wellbeing": "tarot/th/wellbeing.json?v=c142321c6d12",
     "family": "tarot/th/family.json?v=dc8dc3107177",
-    "study": "tarot/th/study.json?v=e54b2bc275a8"
+    "study": "tarot/th/study.json?v=201592ff84f3"
    }
   },
   "birthday": {
    "th": {
-    "overview": "birthday/th/overview.json?v=c6b06b695ea6",
-    "love": "birthday/th/love.json?v=eabed9d40800",
-    "work": "birthday/th/work.json?v=ad29585e29bb",
-    "money": "birthday/th/money.json?v=b70144ea16c5",
-    "wellbeing": "birthday/th/wellbeing.json?v=2bb2cab23f6d",
-    "family": "birthday/th/family.json?v=7933c71ec4eb",
-    "study": "birthday/th/study.json?v=696c4b941d90"
+    "overview": "birthday/th/overview.json?v=76683d8ddebd",
+    "love": "birthday/th/love.json?v=8df2842ee092",
+    "work": "birthday/th/work.json?v=c6daa01d3a7b",
+    "money": "birthday/th/money.json?v=9bb0e632f40f",
+    "wellbeing": "birthday/th/wellbeing.json?v=e8f21527f09f",
+    "family": "birthday/th/family.json?v=a1988b27ec1c",
+    "study": "birthday/th/study.json?v=c1b3f971042a"
    }
   },
   "zodiac": {
    "th": {
-    "overview": "zodiac/th/overview.json?v=951444993c58",
-    "love": "zodiac/th/love.json?v=379225d041e3",
-    "work": "zodiac/th/work.json?v=2e1eae50aba6",
-    "money": "zodiac/th/money.json?v=d6dc674844d8",
-    "wellbeing": "zodiac/th/wellbeing.json?v=828b2bd1ec96",
-    "family": "zodiac/th/family.json?v=f252fc381800",
-    "study": "zodiac/th/study.json?v=228cd6690a05"
+    "overview": "zodiac/th/overview.json?v=64405ffc43e4",
+    "love": "zodiac/th/love.json?v=943c3628fb77",
+    "work": "zodiac/th/work.json?v=a3aa7f4b5f81",
+    "money": "zodiac/th/money.json?v=cce77548c7ba",
+    "wellbeing": "zodiac/th/wellbeing.json?v=4ea7fd0023ad",
+    "family": "zodiac/th/family.json?v=279d8dd40079",
+    "study": "zodiac/th/study.json?v=43c1b9a2a1ac"
    }
   }
  }
