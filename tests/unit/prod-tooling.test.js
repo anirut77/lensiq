@@ -752,8 +752,13 @@ test("T10 GitHub Pages output: a pure copy of the published files plus the test-
     const want = [...files, ...(cfg ? [B.SITE_CONFIG_JS] : [])].sort();
     assert.deepEqual(got, want, "exactly the published files");
     const scoped = new Set(cfg ? cfg.pages : []);
+    // RE-LOCK 5 (relock5, 2026-12-17, OWNER-APPROVED owner entry 167 item 1, runbook section 4 option B): the public build also
+    // gives the 19 beta reading pages the test Worker origin in connect-src plus one lq-beta-feedback meta (applyBetaFeedback),
+    // only when the config's apiBase is the test Worker. Those pages must equal repo page + applyBetaFeedback exactly, and with
+    // the meta and the origin taken out they must be the repo bytes; every other file is still a byte copy.
+    const beta = new Set(cfg && B.BETA_WORKER_RE.test(cfg.apiBase) ? B.BETA_PAGES.filter(p => !scoped.has(p)) : []);
     for (const f of files) {
-      if (scoped.has(f)) continue;
+      if (scoped.has(f) || beta.has(f)) continue;
       assert.equal(sha(readFileSync(join(out, f))), sha(readFileSync(join(ROOT, f))), f + " is a byte copy");
     }
     if (cfg) {
@@ -762,6 +767,18 @@ test("T10 GitHub Pages output: a pure copy of the published files plus the test-
       for (const p of cfg.pages) { mkdirSync(dirname(join(ref, p)), { recursive: true }); copyFileSync(join(ROOT, p), join(ref, p)); }
       await B.applySiteConfig(ref, cfg);
       for (const p of [...cfg.pages, B.SITE_CONFIG_JS]) assert.equal(sha(readFileSync(join(out, p))), sha(readFileSync(join(ref, p))), p + " = repo page + test-site config");
+    }
+    if (beta.size) {
+      const ref2 = join(d, "ref-beta");
+      mkdirSync(ref2);
+      for (const p of beta) copyFileSync(join(ROOT, p), join(ref2, p));
+      assert.deepEqual((await B.applyBetaFeedback(ref2, cfg)).slice().sort(), [...beta].sort(), "the beta pages, and only those");
+      for (const p of beta) {
+        const got = readFileSync(join(out, p), "utf8");
+        assert.equal(sha(Buffer.from(got)), sha(readFileSync(join(ref2, p))), p + " = repo page + applyBetaFeedback");
+        const back = got.replace('<meta name="' + B.BETA_META + '" content="' + cfg.apiBase + '">\n', "").replace(" " + cfg.apiBase + ";", ";");
+        assert.equal(back, readFileSync(join(ROOT, p), "utf8"), p + ": nothing else changed");
+      }
     }
   } finally { rmSync(d, { recursive: true, force: true }); }
 });

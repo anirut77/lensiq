@@ -52,3 +52,11 @@ cd0a74f5c2f57afe0aee1fea50f28840ffed50673e7e5f9a181aeef2d9054fa3  tests/e2e/fort
 f3c0caaaf521f4c7d7ab29ecf28f24dde003c464d242e74be547878c11fe2bed  tests/e2e/crisis-net-hotfix-inventory.json  # repo file  late record: commit 4fbec46c, adds compat rows only; field copy crisis-escape-guard.sha256:9
 # RE-LOCK 2026-11-17 (branch fortune-pet): relock-pet, see docs/CRISIS-V3-RELOCKS.md.
 6418053e164eeb05afba82a1bb26df31f0a65905de3dd26882d6f661c10baade  tests/e2e/crisis-net-hotfix-inventory.json  # repo file (relock-pet)
+# RE-LOCK relock1 (2026-12-17, branch beta-s38b-1217, owner entries 158 / 159 / 164 / 167, 132 item 5): relock1 (2026-12-17, slot S38, branch beta-s38b-1217 on main 4902e29d). OWNER-APPROVED: owner inbox entry 167 (2026-12-17) item 2 (Fable point 136: the inventor... full reason: ~/LENSIQ-field/evals/crisis-net-hotfix/relock1/REASON.txt
+# locked 2026-12-17T06:40:11Z (tools/eval-guard.mjs lock, 2 files)
+89186e7172a0742459266c6e1c85b69f2dd768b30ef0f0cd7bc10b31a1a36a71  relock1/tests/unit/crisis-input-inventory.test.js
+f08cd6e40e1839fcdcf9c8200acc4fff72b4de9cc9d7a31eaddc12ab7df6e6b9  relock1/REASON.txt
+89186e7172a0742459266c6e1c85b69f2dd768b30ef0f0cd7bc10b31a1a36a71  tests/unit/crisis-input-inventory.test.js  # repo file (same commit as lock 2026-12-17T06:40:11Z; field: ~/LENSIQ-field/evals/crisis-net-hotfix/relock1/tests/unit/crisis-input-inventory.test.js)
+# field only relock1/REASON.txt (lock 2026-12-17T06:40:11Z: no repo file uses it)
+720453c9d32b334751d03119b352c01d82035113c1a1f49654aab97a27bd944f  tests/unit/crisis-input-inventory-2.test.js  # repo file (re-locked in evals-locks/crisis-net-hotfix-r2.sha256 at 2026-12-17T06:40:11Z, replaces ea5974394ed52531a91e2aea41ae511aadbf7b9b4d9f86f44c743942862d1943 of line 31; field: ~/LENSIQ-field/evals/crisis-net-hotfix-r2/relock1/tests/unit/crisis-input-inventory-2.test.js)
+a2b60e1247083b6578a7783f201f152c542b7550f26c2aa63b08cfb30791420d  tests/e2e/crisis-net-hotfix-inventory.json  # repo file (re-locked in evals-locks/crisis-escape-guard.sha256 at 2026-12-17T06:40:11Z, replaces 6418053e164eeb05afba82a1bb26df31f0a65905de3dd26882d6f661c10baade of line 54; field: ~/LENSIQ-field/evals/crisis-escape-guard/relock1/tests/e2e/crisis-net-hotfix-inventory.json)

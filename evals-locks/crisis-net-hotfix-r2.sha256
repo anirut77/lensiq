@@ -16,3 +16,10 @@ cd0a74f5c2f57afe0aee1fea50f28840ffed50673e7e5f9a181aeef2d9054fa3  tests/e2e/fort
 1363d3d1125284af36df37f489242260ef844f28d7ec95d84e9773afc32b69fd  tests/e2e/crisis-net-hotfix-e.e2e.mjs  # repo file (relock-fix-2)
 # RE-LOCK 2026-11-17 (branch fortune-pet): relock-pet, see docs/CRISIS-V3-RELOCKS.md.
 6418053e164eeb05afba82a1bb26df31f0a65905de3dd26882d6f661c10baade  tests/e2e/crisis-net-hotfix-inventory.json  # repo file (relock-pet)
+# RE-LOCK relock1 (2026-12-17, branch beta-s38b-1217, owner entries 158 / 159 / 164 / 167, 132 item 5): relock1 (2026-12-17, slot S38, branch beta-s38b-1217 on main 4902e29d). OWNER-APPROVED: owner inbox entry 167 (2026-12-17) item 2 (Fable point 136). STRICTER on... full reason: ~/LENSIQ-field/evals/crisis-net-hotfix-r2/relock1/REASON.txt
+# locked 2026-12-17T06:40:11Z (tools/eval-guard.mjs lock, 2 files)
+720453c9d32b334751d03119b352c01d82035113c1a1f49654aab97a27bd944f  relock1/tests/unit/crisis-input-inventory-2.test.js
+1d04c22c4fba348a6e3b15aa3a7a236aa7fda0931a601da097d44dd9d0ef2110  relock1/REASON.txt
+720453c9d32b334751d03119b352c01d82035113c1a1f49654aab97a27bd944f  tests/unit/crisis-input-inventory-2.test.js  # repo file (same commit as lock 2026-12-17T06:40:11Z; field: ~/LENSIQ-field/evals/crisis-net-hotfix-r2/relock1/tests/unit/crisis-input-inventory-2.test.js)
+# field only relock1/REASON.txt (lock 2026-12-17T06:40:11Z: no repo file uses it)
+a2b60e1247083b6578a7783f201f152c542b7550f26c2aa63b08cfb30791420d  tests/e2e/crisis-net-hotfix-inventory.json  # repo file (re-locked in evals-locks/crisis-escape-guard.sha256 at 2026-12-17T06:40:11Z, replaces 6418053e164eeb05afba82a1bb26df31f0a65905de3dd26882d6f661c10baade of line 18; field: ~/LENSIQ-field/evals/crisis-escape-guard/relock1/tests/e2e/crisis-net-hotfix-inventory.json)

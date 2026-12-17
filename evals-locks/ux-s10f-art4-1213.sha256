@@ -55,3 +55,9 @@ db07b4c9d18b9cfbfc6c1e7af6cfaf0130a1d880446f4089b59e7ff24004aed6  relock11/REASO
 85d3607d1c2a59cdc2c80439d80be68961caa4f4472038a9989bda8df0ccf4f5  relock15/REASON.txt
 597e228c173a6ceab0e136e323f3bb8a1e5fba6ea8b1214527907fa243d499ef  tests/unit/ux-s10f-art4-1213.test.js  # repo file (same commit as lock 2026-12-16T01:08:47Z; field: ~/LENSIQ-field/evals/ux-s10f-art4-1213/relock15/ux-s10f-art4-1213.test.js)
 # field only relock15/REASON.txt (lock 2026-12-16T01:08:47Z: no repo file uses it)
+# RE-LOCK relock19 (2026-12-17, branch beta-s38b-1217, owner entries 158 / 159 / 164 / 167, 132 item 5): relock19 (2026-12-17, slot S38, branch beta-s38b-1217 on main 4902e29d). OWNER-APPROVED: owner inbox entries 158 / 159 / 164 / 167 (2026-12-17) and 132 item 5 (... full reason: ~/LENSIQ-field/evals/ux-s10f-art4-1213/relock19/REASON.txt
+# locked 2026-12-17T06:40:56Z (tools/eval-guard.mjs lock, 2 files)
+6bb2b6492b1cc744cab163285a91458bb89f8da3f05f7744495cd268595fa5ea  relock19/tests/unit/ux-s10f-art4-1213.test.js
+6ea9282b37fe21de73e31826edc5755fa3e3f8ba5e290e53c7f8ac7729ad5f77  relock19/REASON.txt
+6bb2b6492b1cc744cab163285a91458bb89f8da3f05f7744495cd268595fa5ea  tests/unit/ux-s10f-art4-1213.test.js  # repo file (same commit as lock 2026-12-17T06:40:56Z; field: ~/LENSIQ-field/evals/ux-s10f-art4-1213/relock19/tests/unit/ux-s10f-art4-1213.test.js)
+# field only relock19/REASON.txt (lock 2026-12-17T06:40:56Z: no repo file uses it)

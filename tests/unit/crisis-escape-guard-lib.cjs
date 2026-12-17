@@ -71,6 +71,41 @@ function ancestry(html) {
 // ---------------- free-text inputs (the crisis net must see every one) ----------------
 const FREE = /^(?:text|search|tel|email|url|textarea|contenteditable)$/;
 const attrRaw = (tag, k) => { const m = tag.match(new RegExp("\\s" + k + "\\s*=\\s*(?:\\\\\"([^\\\\\"]*)\\\\\"|\"([^\"]*)\"|'([^']*)')", "i")); return m ? (m[1] ?? m[2] ?? m[3] ?? "") : null; };
+// RE-LOCK relock1 (owner entry 167, 2026-12-17, OWNER-APPROVED; Fable point 136; ~/LENSIQ-field/evals/crisis-escape-guard/relock1/), STRICTER:
+// fields created through a helper are seen too: h("textarea", ...),
+// el("input", { type: "text" }, ...) and the like (any call whose first argument is "textarea" or "input", other than DOM
+// lookups ($ / $$ / qs / qsa / find are query helpers here), events and string / collection methods). A textarea always counts;
+// an input counts when its type (set in the call, or as v.type = "..." on the variable it is assigned to, within 400 characters)
+// is free text or never set. id / class / name are read from the call's own arguments.
+const NOT_MAKERS = new RegExp("^(?:createElement|querySelector|querySelectorAll|closest|matches|getElementsByTagName|addEventListener|" +
+  "removeEventListener|dispatchEvent|Event|CustomEvent|InputEvent|\\$|\\$\\$|qs|qsa|query|find|findAll|includes|indexOf|startsWith|" +
+  "endsWith|test|push|has|get|set|add|log|warn|error)$");
+/** the argument text of the call whose "(" is at src[i] (up to its closing parenthesis; strings skipped) */
+function callArgs(src, i) {
+  let depth = 0, q = "";
+  for (let j = i; j < src.length && j < i + 4000; j++) {
+    const c = src[j];
+    if (q) { if (c === "\\") j++; else if (c === q) q = ""; continue; }
+    if (c === '"' || c === "'" || c === "`") q = c;
+    else if (c === "(") depth++;
+    else if (c === ")" && --depth === 0) return src.slice(i + 1, j);
+  }
+  return src.slice(i + 1, i + 400);
+}
+/** free-text fields created through a helper call: [{type, id, cls, name, script, helper}] */
+function helperMade(src) {
+  const out = [];
+  for (const m of src.matchAll(/(?<![\w$])([A-Za-z_$][\w$]*)\(\s*["'](textarea|input)["']/g)) {
+    if (NOT_MAKERS.test(m[1])) continue;
+    const args = callArgs(src, m.index + m[1].length);
+    const pick = k => (args.match(new RegExp("[\"'{,\\s]" + k + "[\"']?\\s*[:=]\\s*[\"']([\\w-]+)[\"']")) || [])[1] || "";
+    const v = (src.slice(Math.max(0, m.index - 160), m.index).match(/([\w$]+)\s*=\s*(?:\/\*\*?[^*]*\*\/\s*)?\(*\s*$/) || [])[1];
+    const later = v ? (src.slice(m.index, m.index + 400).match(new RegExp("\\b" + v.replace(/\$/g, "\\$") + "\\.type\\s*=\\s*[\"'](\\w+)[\"']")) || [])[1] : "";
+    const type = m[2] === "textarea" ? "textarea" : (pick("type") || later || "text").toLowerCase();
+    if (FREE.test(type)) out.push({ type, id: pick("id"), cls: pick("className") || pick("class"), name: pick("name"), script: true, helper: m[1] });
+  }
+  return out;
+}
 /** source without comments: HTML <!-- -->, JS block comments and whole-line // comments (so documentation is not scanned) */
 const strip = src => src.replace(/<!--[\s\S]*?-->/g, "").replace(/\/\*[\s\S]*?\*\//g, "").replace(/^\s*\/\/.*$/gm, "");
 /** free-text fields in HTML or script source: [{type, id, cls, name}]; an id built in script (id="cpNick' + i + '") keeps its
@@ -95,6 +130,7 @@ function freeInputs(raw) {
     if (FREE.test(t)) out.push({ type: t, id: (rest.match(new RegExp("\\b" + v + "\\.id\\s*=\\s*[\"']([\\w-]+)[\"']")) || [])[1] || "", cls: "", name: "", script: true });
   }
   for (const m of src.matchAll(/\.contentEditable\s*=\s*(?:true|["'](?:true|plaintext-only)["'])/g)) out.push({ type: "contenteditable", id: "", cls: "", name: "", script: true, at: m.index });
+  out.push(...helperMade(src));
   return out;
 }
 /** scripts a page gets: its own <script src>, the scripts nav.js injects on every page ("x.js?v=N" literals in nav.js), and

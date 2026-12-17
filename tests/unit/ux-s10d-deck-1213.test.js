@@ -40,6 +40,10 @@
 // RE-LOCK relock11 (2026-12-16, slot S34c ux-s34c-1216 on main 9259cdde, owner entry 157 (parked 124 APPROVED) image set 5 under 132-5 / 133 'relock the ?v pins of lensiq-ux-art.js'):
 // lensiq-ux-art.js bytes change again (WIRED / DECK blocks: the other 7 set-5 codes swapped in), so its one MODULES entry is
 // "lensiq-ux-art.js?v=5" (was ?v=4). Only the ?v literal in D4 changed; nothing else. Numbered past repo and field.
+// RE-LOCK relock15 (2026-12-17, slot S38 beta-s38b-1217 on main 4902e29d, OWNER-APPROVED: owner inbox entries 158 / 159 / 164 / 167
+// and 132 item 5 (?v relocks); ~/LENSIQ-field/evals/ux-s10d-deck-1213/relock15/): D4: help / fortune / lek7 / tarot / cat-* .html (?v=33 of lensiq-config.js
+// only) and tools/build-site.mjs (option B, public build only) re-pinned to their new bytes.
+// Pins only: every assertion and every other pin unchanged; normal visitors (no ?beta=1) get the same switches as on main.
 "use strict";
 const test = require("node:test");
 const assert = require("node:assert/strict");
@@ -127,19 +131,19 @@ test("D3 G05-G11 encoded (540 / 1080, AVIF + WebP + JPEG), wired as the cat-page
 
 test("D4 switch OFF: budget pages and cat-* pages keep their bytes; MODULES as on main (?v=1 pinned); nav.js / build-site untouched", () => {
   const PIN = {
-    "help.html": "4c921a9d778707ca14fb0110966a69222bad2d2c2bb4e1fd488ea2e37eb23450",
-    "fortune.html": "f41f10704959ea1ce2bf6e5bbb478601a4b9454e88be06cdf46ae90245e9d8ef", // relock7 (S23c: ?v of zh-fortune-hub.js only)
-    "tarot.html": "4632aecc4f52a77b194769f82a34d8927a80470ba20b0ed63e60e28d70b9353f", // relock7 (S23c: ?v of zh-fortune-tarot.js / zh-kb-siamsee.js only)
-    "lek7.html": "f473e83b48763d90ebc5f770422e3109200ef6e342f616c3e532cfb77aed8430", // relock7 (S23c: ?v of zh-fortune-lifecal.js / zh-kb-lifecal.js only)
-    "cat-education.html": "bb800325da77b47a8edb444247fcc70499f5a7bbe74f773523b47a230f744014",
-    "cat-fortune.html": "c37e66c3f3e28a9f4dfdbfed5243863abd18793805eb456bac9ee9434195f486",
-    "cat-health.html": "538fc9fd3a2b767c5ae005c30c6db1b51b7a5ee137d2abbe7229fb4e30a7e422",
-    "cat-hr.html": "5824b481b65d1b7b0aa394e964a8dce4b622103a6bf66d0b74bc2da0e30f1e7d",
-    "cat-marketing.html": "8c54f24e99bd36c948cbd94bf998664a8ee71e8fe4182058c62ebe5bea386a31",
-    "cat-security.html": "e470f11a31bcfaeaa523bb4b4a523bb4b3075e6134aff69791d3206ac876acd9",
-    "cat-studio.html": "2d2f4eb060940c7c217c51fb2dfab916ee4a2dfc2f17710ec2550f0012fc870f",
+    "help.html": "12c383c3e06d44fec72259a97c2b30cc14a395697a240d352a70392829830e35",
+    "fortune.html": "ff44660170ef8f93aeb39933af7dc5c2b0ce677d16a5cd20341db673a7f4e1eb", // relock7 (S23c: ?v of zh-fortune-hub.js only)
+    "tarot.html": "77dd7f0f9d42ed98285fa015800c9214ca76ef0b02be450550b298bb5d5ba36c", // relock7 (S23c: ?v of zh-fortune-tarot.js / zh-kb-siamsee.js only)
+    "lek7.html": "2d3551f7ee810cb47eb5f8bedc3ec3fdfb8f9a309d674523f151f08087680748", // relock7 (S23c: ?v of zh-fortune-lifecal.js / zh-kb-lifecal.js only)
+    "cat-education.html": "a61422db33e9afaefdc40fb6fa8df85334002d4cd4fc2c75c56f9386e7134c3a",
+    "cat-fortune.html": "39f9766958a2a7047cb9475e2c49d4c57fefd6abec997d779090a07ca90402f0",
+    "cat-health.html": "88b25db23de4caca749afc96cfe8e9bbe93d0ec9d55635f64c32d40405e2e537",
+    "cat-hr.html": "249728ff95a777328a7ba8053e356d95ae38b0e25c80efa5fc71507869a9083f",
+    "cat-marketing.html": "2c8cbe57e189957dc5dd6678fa2d3beb5ad44e4c1923d64ff16e5a411092cff3",
+    "cat-security.html": "abc330ca6317e2e4bf0e4bd9e54d60851636781f26360f3f514ef7f338bf9cf1",
+    "cat-studio.html": "7ef384b371e77f0ee66c9e123d9abfd6a5acca75f4772429f1244e6421a57651",
     "nav.js": "a845a62e0b65b9957e5bdcfba15b8303a39072ab9e372c1dc0254c347e6fd3f0",
-    "tools/build-site.mjs": "60e7dd7ef74075b0c0e53c73aad7c92eedebabbd234951226a81e5f30b23b644" // relock1: owner inbox 132 item 4
+    "tools/build-site.mjs": "6b038151863b3c68788a554117769cc4f1a5f8c16caf3dbdfc84d66675b8a8c5" // relock1: owner inbox 132 item 4
   };
   for (const [f, h] of Object.entries(PIN)) assert.equal(sha(f), h, f + " bytes as on main 41d0baae (build-site: S15 relock1)");
   const mods = /var MODULES = \[([^\]]*)\]/.exec(read("lensiq-ux.js"));

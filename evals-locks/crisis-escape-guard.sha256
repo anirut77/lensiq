@@ -48,3 +48,11 @@ cfab9eeff3e15114435067eb16889c632778afae60eef6cb2e80e5e5fc6a8d7c  tests/unit/cri
 8692d52ce21df4b782847a6bdc2d2b4b2769e0403705de56f571e7ee678dd2d6  relock-print/NOTE.txt
 1494f07e1f1b93220617290f00536eca737d582d1dc172fc587835f465e4c909  tests/unit/crisis-escape-guard-allow.json  # repo file (same commit as lock 2026-11-24T00:09:26Z; field: ~/LENSIQ-field/evals/crisis-escape-guard/relock-print/crisis-escape-guard-allow.json)
 # field only relock-print/NOTE.txt (lock 2026-11-24T00:09:26Z: no repo file uses it)
+# RE-LOCK relock1 (2026-12-17, branch beta-s38b-1217, owner entries 158 / 159 / 164 / 167, 132 item 5): relock1 (2026-12-17, slot S38, branch beta-s38b-1217 on main 4902e29d). OWNER-APPROVED: owner inbox entry 167 (2026-12-17) item 2, "the feedback text box comes ... full reason: ~/LENSIQ-field/evals/crisis-escape-guard/relock1/REASON.txt
+# locked 2026-12-17T06:40:11Z (tools/eval-guard.mjs lock, 3 files)
+381415c0b9e18da46b35051a1ca8548a14bcfa1d767256884bc00af7e7733bd5  relock1/tests/unit/crisis-escape-guard-lib.cjs
+a2b60e1247083b6578a7783f201f152c542b7550f26c2aa63b08cfb30791420d  relock1/tests/e2e/crisis-net-hotfix-inventory.json
+9145e8b32d2f2c01b6bc126cd5a069efa9117318049ee7da160140fd50986354  relock1/REASON.txt
+381415c0b9e18da46b35051a1ca8548a14bcfa1d767256884bc00af7e7733bd5  tests/unit/crisis-escape-guard-lib.cjs  # repo file (same commit as lock 2026-12-17T06:40:11Z; field: ~/LENSIQ-field/evals/crisis-escape-guard/relock1/tests/unit/crisis-escape-guard-lib.cjs)
+a2b60e1247083b6578a7783f201f152c542b7550f26c2aa63b08cfb30791420d  tests/e2e/crisis-net-hotfix-inventory.json  # repo file (same commit as lock 2026-12-17T06:40:11Z; field: ~/LENSIQ-field/evals/crisis-escape-guard/relock1/tests/e2e/crisis-net-hotfix-inventory.json)
+# field only relock1/REASON.txt (lock 2026-12-17T06:40:11Z: no repo file uses it)

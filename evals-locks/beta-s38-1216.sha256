@@ -1,0 +1,7 @@
+# locked 2026-12-17T06:40:11Z (tools/eval-guard.mjs lock, 3 files)
+fcb7ea86620888805d58783a75332e98fbe5eeb619a2aaff1d348e1e890c45f8  relock6/tests/unit/beta-s38-1216.test.js
+f2f98c877323e552781c4eb0c43d0c22f1485055b5672db7f26b0219b5e87ae6  relock6/tests/e2e/beta-s38-1216.e2e.mjs
+0449e62924e0227ae7125f9451b3e7308ac6907c5c2670177d922ef1961b2850  relock6/REASON.txt
+fcb7ea86620888805d58783a75332e98fbe5eeb619a2aaff1d348e1e890c45f8  tests/unit/beta-s38-1216.test.js  # repo file (same commit as lock 2026-12-17T06:40:11Z; field: ~/LENSIQ-field/evals/beta-s38-1216/relock6/tests/unit/beta-s38-1216.test.js)
+f2f98c877323e552781c4eb0c43d0c22f1485055b5672db7f26b0219b5e87ae6  tests/e2e/beta-s38-1216.e2e.mjs  # repo file (same commit as lock 2026-12-17T06:40:11Z; field: ~/LENSIQ-field/evals/beta-s38-1216/relock6/tests/e2e/beta-s38-1216.e2e.mjs)
+# field only relock6/REASON.txt (lock 2026-12-17T06:40:11Z: no repo file uses it)

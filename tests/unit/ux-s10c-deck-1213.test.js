@@ -62,6 +62,11 @@
 // RE-LOCK relock17 (2026-12-16, slot S34c ux-s34c-1216 on main 9259cdde, owner entry 157 (parked 124 APPROVED) image set 5 under 132-5 / 133 'relock the ?v pins of lensiq-ux-art.js'):
 // lensiq-ux-art.js bytes change again (WIRED / DECK blocks: the other 7 set-5 codes swapped in), so its one MODULES entry is
 // "lensiq-ux-art.js?v=5" (was ?v=4). Only the ?v literal in K7 (same order rule) changed; nothing else. Numbered past repo and field.
+// RE-LOCK relock21 (2026-12-17, slot S38 beta-s38b-1217 on main 4902e29d, OWNER-APPROVED: owner inbox entries 158 / 159 / 164 / 167
+// and 132 item 5 (?v relocks); ~/LENSIQ-field/evals/ux-s10c-deck-1213/relock21/): K9: tarot.html (?v=33 of lensiq-config.js only), lensiq-config.js (the beta
+// block: ?beta=1 / ?beta=0 tester flag, switches on only while set) and tools/build-site.mjs (option B: applyBetaFeedback, public build only) re-pinned to
+// their new bytes.
+// Pins only: every assertion and every other pin unchanged; normal visitors (no ?beta=1) get the same switches as on main.
 "use strict";
 const test = require("node:test");
 const assert = require("node:assert/strict");
@@ -273,7 +278,7 @@ test("K8 inert when off; nothing on the hub without the preview flag", () => {
 test("K9 readings byte-identical: tarot / share / brand / switch files unchanged; TAROT_KB untouched when on", () => {
   const sha = f => crypto.createHash("sha256").update(fs.readFileSync(path.join(ROOT, f))).digest("hex");
   const PIN = {
-    "tarot.html": "4632aecc4f52a77b194769f82a34d8927a80470ba20b0ed63e60e28d70b9353f", // relock12 (S23c: ?v of zh-fortune-tarot.js / zh-kb-siamsee.js only)
+    "tarot.html": "77dd7f0f9d42ed98285fa015800c9214ca76ef0b02be450550b298bb5d5ba36c", // relock12 (S23c: ?v of zh-fortune-tarot.js / zh-kb-siamsee.js only)
     "tarot.js": "d1f0cbb6185cc98c5b4a840142c929b09247163e223733716acce4b4cc90bb4c",
     "tarot-kb.js": "2925fc289569f90a2673bc57c606ddbbee58bba890b610fd3832bab121a3d308",
     "tarot.css": "2a0a30f59a41f53f38adfcd6c3cf18cc9d6f504b4bae50fb4422291b654dcf20",
@@ -287,10 +292,10 @@ test("K9 readings byte-identical: tarot / share / brand / switch files unchanged
     // (P'Hoo / 胡哥, "วันควรระวัง", "Coming soon" / "即将推出"); every other pin unchanged
     "lensiq-ux-brand.js": "a76248ec565c797f5e4f3eb706abc28303666d583185656fb7da077bc8d45827",
     "lensiq-ux-today.js": "a317e3b747d9f5877d4811db2de464b90e2fcd29d411b9c5b3d420de4e4a03eb",
-    "lensiq-config.js": "c81d8b570eae828ca331e4e6b450da6da4602ec092b63cbb897e5f9cd0b91d5d",
+    "lensiq-config.js": "4a8239eeafd1e1deb64f1f426da594403ef4d547c852f2808f85f8c2c199e8b7",
     "nav.js": "a845a62e0b65b9957e5bdcfba15b8303a39072ab9e372c1dc0254c347e6fd3f0",
     // RE-LOCK 5: build-site.mjs re-pinned to its owner-approved bytes (inbox 132 item 4: fakjai/ + art/ on the test site only)
-    "tools/build-site.mjs": "60e7dd7ef74075b0c0e53c73aad7c92eedebabbd234951226a81e5f30b23b644"
+    "tools/build-site.mjs": "6b038151863b3c68788a554117769cc4f1a5f8c16caf3dbdfc84d66675b8a8c5"
   };
   for (const [f, h] of Object.entries(PIN)) assert.equal(sha(f), h, f + " bytes as on main 029139dc (build-site: S15 relock5)");
   const plain = v => JSON.stringify(v, (k, x) => (typeof x === "function" ? "fn:" + x.length : x));

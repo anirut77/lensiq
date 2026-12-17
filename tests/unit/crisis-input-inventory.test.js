@@ -13,6 +13,41 @@ const ROOT = path.join(__dirname, "..", "..");
 const INV = JSON.parse(fs.readFileSync(path.join(ROOT, "tests/e2e/crisis-net-hotfix-inventory.json"), "utf8"));
 const FREE = /^(?:text|search|tel|email|url|textarea)$/;
 const attr = (tag, k) => { const m = tag.match(new RegExp("\\s" + k + "\\s*=\\s*(?:\"([^\"]*)\"|'([^']*)'|\\\\\"([^\\\\]*)\\\\\")", "i")); return m ? m[1] || m[2] || m[3] || "" : ""; };
+// RE-LOCK relock1 (owner entry 167, 2026-12-17, OWNER-APPROVED; Fable point 136; ~/LENSIQ-field/evals/crisis-net-hotfix/relock1/), STRICTER:
+// fields created through a helper are seen too: h("textarea", ...),
+// el("input", { type: "text" }, ...) and the like (any call whose first argument is "textarea" or "input", other than DOM
+// lookups ($ / $$ / qs / qsa / find are query helpers here), events and string / collection methods). A textarea always counts;
+// an input counts when its type (set in the call, or as v.type = "..." on the variable it is assigned to, within 400 characters)
+// is free text or never set. id / class / name are read from the call's own arguments.
+const NOT_MAKERS = new RegExp("^(?:createElement|querySelector|querySelectorAll|closest|matches|getElementsByTagName|addEventListener|" +
+  "removeEventListener|dispatchEvent|Event|CustomEvent|InputEvent|\\$|\\$\\$|qs|qsa|query|find|findAll|includes|indexOf|startsWith|" +
+  "endsWith|test|push|has|get|set|add|log|warn|error)$");
+/** the argument text of the call whose "(" is at src[i] (up to its closing parenthesis; strings skipped) */
+function callArgs(src, i) {
+  let depth = 0, q = "";
+  for (let j = i; j < src.length && j < i + 4000; j++) {
+    const c = src[j];
+    if (q) { if (c === "\\") j++; else if (c === q) q = ""; continue; }
+    if (c === '"' || c === "'" || c === "`") q = c;
+    else if (c === "(") depth++;
+    else if (c === ")" && --depth === 0) return src.slice(i + 1, j);
+  }
+  return src.slice(i + 1, i + 400);
+}
+/** free-text fields created through a helper call: [{type, id, cls, name, script, helper}] */
+function helperMade(src) {
+  const out = [];
+  for (const m of src.matchAll(/(?<![\w$])([A-Za-z_$][\w$]*)\(\s*["'](textarea|input)["']/g)) {
+    if (NOT_MAKERS.test(m[1])) continue;
+    const args = callArgs(src, m.index + m[1].length);
+    const pick = k => (args.match(new RegExp("[\"'{,\\s]" + k + "[\"']?\\s*[:=]\\s*[\"']([\\w-]+)[\"']")) || [])[1] || "";
+    const v = (src.slice(Math.max(0, m.index - 160), m.index).match(/([\w$]+)\s*=\s*(?:\/\*\*?[^*]*\*\/\s*)?\(*\s*$/) || [])[1];
+    const later = v ? (src.slice(m.index, m.index + 400).match(new RegExp("\\b" + v.replace(/\$/g, "\\$") + "\\.type\\s*=\\s*[\"'](\\w+)[\"']")) || [])[1] : "";
+    const type = m[2] === "textarea" ? "textarea" : (pick("type") || later || "text").toLowerCase();
+    if (FREE.test(type)) out.push({ type, id: pick("id"), cls: pick("className") || pick("class"), name: pick("name"), script: true, helper: m[1] });
+  }
+  return out;
+}
 /** free-text inputs in a chunk of HTML or JS source: [{type, id, cls}] */
 function freeInputs(src) {
   const out = [];
@@ -25,6 +60,7 @@ function freeInputs(src) {
     const t = (m[2].match(/\.type\s*=\s*["'](\w+)["']/) || [])[1] || (m[1] === "textarea" ? "textarea" : "text");
     if (FREE.test(t)) out.push({ type: t, id: (m[2].match(/\.id\s*=\s*["']([\w-]+)["']/) || [])[1] || "", cls: "", name: "", script: true });
   }
+  out.push(...helperMade(src));
   return out;
 }
 const pageScripts = html => [...html.matchAll(/<script[^>]*\ssrc="([^"]+)"/g)].map(m => m[1].split("?")[0]).filter(s => !/^https?:/.test(s) && !s.startsWith("vendor/"));

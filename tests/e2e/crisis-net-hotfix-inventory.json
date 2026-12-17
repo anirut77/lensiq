@@ -942,6 +942,15 @@
    "covered_by": "lensiq-report.js runs the crisis net on the note and the edited preview before anything is saved, copied or mailed: nothing stored, the dialog closes, the card takes over; locked tests/e2e/crisis-net-hotfix-e.e2e.mjs (E4) and tests/unit/crisis-input-inventory-2.test.js"
   },
   {
+   "page": "*",
+   "sel": ".lq-beta textarea",
+   "type": "textarea",
+   "maxlength": 300,
+   "phrase": true,
+   "dynamic": "lensiq-beta.js tester feedback box (beta only, ?beta=1; loaded by lensiq-config.js on the reading pages; owner entries 158 / 167)",
+   "covered_by": "lensiq-beta.js: data-lq-crisis-live (the takeover's live listener) + its own crisis check on input and again on send, before the one fetch: the box is emptied, the crisis state and the 1323 line show, nothing is sent; not sent where no crisis net is loaded; locked tests/e2e/beta-s38-1216.e2e.mjs (E7), tests/unit/beta-s38-1216.test.js (C13), tests/unit/crisis-input-inventory-2.test.js"
+  },
+  {
    "page": "compat",
    "sel": "#cpNick0",
    "type": "text",
