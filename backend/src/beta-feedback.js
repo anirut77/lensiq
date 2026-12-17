@@ -32,11 +32,12 @@ export const betaFeedbackDays = env => intVar(env && env.BETA_FEEDBACK_DAYS, 180
 /** @param {any} env */
 const globalDay = env => intVar(env && env.BETA_FEEDBACK_GLOBAL_DAY, 1000, 1, 20000);
 
-/** phone and e-mail shapes out (the page does the same before sending) @param {string} s */
+/** phone and e-mail shapes out (the page does the same before sending); digits 0-9 and Thai digits ๐-๙, alone or mixed
+ *  (Fable note C, slot S38c); an opening "(" before the number goes with it @param {string} s */
 export function scrubContact(s) {
   return String(s)
     .replace(/[^\s@<>()"',;:]+@[^\s@<>()"',;:]+\.[A-Za-z]{2,}/g, "[removed]")
-    .replace(/\+?\d(?:[\s().\-]*\d){7,}/g, "[removed]");
+    .replace(/\+?\(?[0-9\u0E50-\u0E59](?:[\s().\-]*[0-9\u0E50-\u0E59]){7,}/g, "[removed]");
 }
 
 const RULES = /** @type {Record<string, RegExp>} */ ({
