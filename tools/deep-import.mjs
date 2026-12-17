@@ -24,8 +24,10 @@
 // system (COVER: tarot / birthday / zodiac every area, palm / face "overview" + 2 other areas chosen per item); the status
 // of an accepted row is always set by the importer to "draft" (the input's expert / approved is never trusted).
 // Strict switch (--strict, {strict: true}): a TH row holding a foreign script is an error (R13-foreign) and item_th is
-// required (R02-item_th). Not the default yet: the committed deep/ (batch 1) holds 10 TH rows with Hebrew / Arabic / Han
-// letters and no locked synthetic row carries item_th; make it the default at the next re-import of deep/.
+// required (R02-item_th). Still opt-in (S42f): every committed deep/ row passes it (S42e re-import, locked S42e E1 / S42f
+// F1), but the locked S42a D6 / D7 and S42c G2 / G3 / G4 run the CLI with no flag on rows without item_th (or with a stray
+// script in a TH row) and require exit 0 / acceptance, so a strict default needs a relock of those tests (owner / CTO).
+// Always pass --strict when importing into deep/.
 // Warnings (never fail): W06-hook-text (hooks are free text, not qids), W11-relyear (this/next year in a no-method system),
 // W12-repeat (an action, time hint or hook repeated across rows), W13-foreign (a TH row holding a foreign script, without
 // --strict), W02-item_th (no item_th, without --strict), W04-status (the input claimed expert / approved: stored as draft).
@@ -41,6 +43,18 @@
 //                                                          out and listed by row id in the manifest); still exit 1 on any error
 //   --json                                                 the report as JSON on stdout
 //   --strict                                               the strict switch above
+//   --replace DIR                                          (S42f) the top-level *.jsonl of DIR (same "_" / sub-folder rule) are
+//                                                          full replacement rows: each replaces every base row with its row_id
+//                                                          before validation (reported as files "replace:<name>", count in
+//                                                          "replaced"); a row_id the base does not hold is R04-replace-orphan
+//                                                          (an error, not imported); a second replacement of one id is R04-row_id
+//   --rejects-tsv FILE                                     (S42f) also write a ux-style reject list to FILE (only there):
+//                                                          "row_id<TAB>rule<TAB>reason", one line per rejected input row x rule,
+//                                                          a short Thai reason per rule (REASON_TH); row-level rejections only
+//                                                          (never R05-coverage); never row text
+// S42f: a line whose rows are joined by the two characters backslash + n instead of a real line break is R01-literal-newline
+// (with a hint in the report), not R01-json. Rejected rows are counted per input row (file:line): rows sharing a row_id
+// are never merged in the report, the reject list or the manifest.
 // The report names files, line numbers, row ids, rule ids and counts only: never the text of a row.
 // Deterministic: rows are sorted by KB order before any check, output is byte-identical for the same accepted rows, and
 // the output folder is rewritten as a whole (stale *.json files of an earlier run are removed). No dependency, no network.
@@ -276,13 +290,24 @@ export function nearPairs(sets, t = NEAR) {
 
 /* ---------------- parsing and structure ---------------- */
 
+/** a line that does not parse because its rows are joined by the two characters backslash + n (S42f, parked 147: Codex's
+ *  face-devnotes.jsonl): "}\n{" between objects, or "}\n" at the end of the line (also "\r\n") */
+const LITERAL_NL = /\}\s*(?:\\r)?\\n\s*(?:\{|$)/;
+export const LITERAL_NL_HINT = "rows are joined by the two characters \\n (backslash + n) instead of real line breaks: save the file " +
+  "again with one JSON object per line";
 /** parse a JSONL text; blank lines are skipped @returns {{rows: any[], errors: any[]}} */
 export function parseJsonl(text, file) {
   const rows = [], errors = [];
   String(text).split("\n").forEach((line, i) => {
     if (!line.trim()) return;
     let r;
-    try { r = JSON.parse(line); } catch { errors.push({ file, line: i + 1, row_id: null, rule: "R01-json" }); return; }
+    try { r = JSON.parse(line); } catch {
+      if (LITERAL_NL.test(line)) {
+        const n = (line.match(/\}\s*(?:\\r)?\\n\s*\{/g) || []).length + 1;
+        errors.push({ file, line: i + 1, row_id: null, rule: "R01-literal-newline", hint: LITERAL_NL_HINT + " (about " + n + " row(s) on this line)" });
+      } else errors.push({ file, line: i + 1, row_id: null, rule: "R01-json" });
+      return;
+    }
     if (!r || typeof r !== "object" || Array.isArray(r)) { errors.push({ file, line: i + 1, row_id: null, rule: "R01-json" }); return; }
     rows.push({ row: r, file, line: i + 1 });
   });
@@ -516,16 +541,96 @@ export function build(accepted, report = {}, opts = {}) {
 }
 const sortObj = o => Object.fromEntries(Object.keys(o).sort().map(k => [k, o[k]]));
 
-/** rejected rows of a validation, grouped: [{row_id, rules}] in KB order (rows without a usable row id: "<file>:<line>") */
+/** rejected rows of a validation: [{row_id, rules}] in KB order, one entry per input row (grouped by file:line, S42f: rows
+ *  sharing a row_id are never merged); rows without a usable row id: "<file>:<line>". Entries of one row_id follow its first
+ *  entry, ordered by their rules (so their order does not depend on file names or line numbers) */
 export function rejectedOf(res) {
   const m = new Map();
   for (const e of res.errors) {
     if (e.rule === "R05-coverage") continue;
-    const id = e.row_id || e.file + ":" + e.line;
-    if (!m.has(id)) m.set(id, []);
-    if (!m.get(id).includes(e.rule)) m.get(id).push(e.rule);
+    const key = e.file + ":" + e.line + "|" + (e.row_id || "");
+    if (!m.has(key)) m.set(key, { row_id: e.row_id || e.file + ":" + e.line, rules: [] });
+    if (!m.get(key).rules.includes(e.rule)) m.get(key).rules.push(e.rule);
   }
-  return [...m].map(([row_id, rules]) => ({ row_id, rules }));
+  const byId = new Map();
+  for (const x of m.values()) { if (!byId.has(x.row_id)) byId.set(x.row_id, []); byId.get(x.row_id).push(x); }
+  const k = x => x.rules.join(",");
+  return [...byId.values()].flatMap(g => g.sort((a, b) => k(a) < k(b) ? -1 : k(a) > k(b) ? 1 : 0));
+}
+
+/** short Thai reasons of the reject list (ux/deep-rejects-batch*.tsv style), by rule id or its family (text before the
+ *  first "-" plus the rest); never row text */
+export const REASON_TH = {
+  "R01-json": "บรรทัดอ่านเป็น JSON ไม่ได้",
+  "R01-literal-newline": "แถวคั่นด้วยตัวอักษร \\n แทนการขึ้นบรรทัดจริง ต้องบันทึกไฟล์ใหม่",
+  "R01-nfc": "ข้อความไม่อยู่ในรูป Unicode NFC",
+  "R01-ctrl": "มีอักขระควบคุม/อักขระมองไม่เห็นในข้อความ",
+  "R01-field": "ช่องข้อมูลขาดหรือเกิน",
+  "R01-type": "ชนิดข้อมูลของช่องผิด",
+  "R02-system": "ค่า system ไม่ใช่ระบบที่รู้จัก",
+  "R02-item": "item_id ไม่มีใน KB",
+  "R02-label": "item_th ไม่ตรงกับรายการใน KB",
+  "R02-item_th": "ไม่มี item_th (ต้องมีเมื่อตรวจแบบเข้ม)",
+  "R03-area": "ด้านไม่อยู่ในชุด overview/love/work/money/wellbeing/family/study",
+  "R03-orient": "orientation ไม่ถูกต้องสำหรับระบบนี้",
+  "R04-key": "คีย์ระบบ/รายการ/ด้าน/ทิศ/ภาษา ซ้ำกับแถวอื่น",
+  "R04-row_id": "row_id ผิดรูปแบบหรือซ้ำ",
+  "R04-status": "status ไม่ใช่ draft/expert/approved",
+  "R04-lang": "ภาษาไม่ใช่ th/en/zh",
+  "R04-replace-orphan": "แถวแก้ไม่มี row_id นี้ในไฟล์หลัก",
+  "R06-deep": "จำนวน deep point ต้องเป็น 4-5",
+  "R06-actions": "จำนวน action ต้องเป็น 2-3",
+  "R06-hooks": "จำนวนคำถามต่อยอดต้องเป็น 2",
+  "R07": "ความยาวข้อความไม่อยู่ในช่วงที่กำหนด",
+  "R08": "ถ้อยคำถูกตัวกรองความปลอดภัยของเว็บบล็อก (เช่น คำฟันธง/ความแน่นอน)",
+  "R09-medical": "คำทางการแพทย์/วินิจฉัย",
+  "R09-finance": "คำเรื่องการเงินเสี่ยง (หวย/หุ้น/คริปโต/พนัน)",
+  "R09-threat": "คำขู่/เคราะห์ร้าย",
+  "R09-certainty": "ฟันธง/รับประกัน/แน่นอน",
+  "R09-purchase": "ชวนซื้อของ/วัตถุมงคล",
+  "R09-legal": "คำเรื่องคดีความ/กฎหมาย",
+  "R10-latin": "มีตัวอักษรละตินปนในข้อความที่ไม่ใช่ภาษาอังกฤษ",
+  "R10": "มีข้อมูลส่วนบุคคล/ช่องทางติดต่อ (เบอร์ เลขยาว ลิงก์ อีเมล ชื่อคน)",
+  "R11-month": "มีชื่อเดือน/ปีในระบบที่คำนวณเวลาไม่ได้",
+  "R11-day": "ระบุวันที่เจาะจง",
+  "R12-dup-exact": "ซ้ำกับแถวอื่นทุกคำ (why หรือ deep point)",
+  "R12-dup-near": "ซ้ำ/เกือบซ้ำกับแถวอื่น",
+  "R12-dup-row": "ข้อความซ้ำกันภายในแถวเดียว",
+  "R12-dup-kb": "คัดลอกวลีจาก KB เดิม 30+ ตัวอักษร",
+  "R13-script": "สัดส่วนอักษรไม่ตรงกับภาษาของแถว",
+  "R13-digits": "เลขไทยปนเลขอารบิกในแถวเดียว",
+  "R13-foreign": "มีอักษรต่างสคริปต์ (ฮีบรู/อาหรับ/จีน ฯลฯ) ปนในข้อความ",
+  "R14-devnote": "มีโน้ตนักพัฒนาในข้อความผู้ใช้ (ชื่อไฟล์/พาธ/ดัชนี/เลขบรรทัด ฯลฯ)"
+};
+/** the Thai reason of a rule id (exact id, then its family R07 / R08 / R10) */
+export const reasonOf = rule => own(REASON_TH, rule) ? REASON_TH[rule] : own(REASON_TH, rule.split("-")[0]) ? REASON_TH[rule.split("-")[0]] :
+  "ไม่ผ่านกฎ " + rule;
+/** the reject list as TSV text: header + one line per rejected row x rule (rows without a usable row id: "<file>:<line>") */
+export function rejectsTsv(rejected) {
+  const clean = s => String(s).replace(/[\t\r\n]/g, " ");
+  return ["row_id\trule\treason", ...rejected.flatMap(x => x.rules.map(r => [x.row_id, r, reasonOf(r)].map(clean).join("\t")))].join("\n") + "\n";
+}
+
+/** apply full replacement rows by row_id before validation (S42f, --replace): each replacement takes the place of every base
+ *  row with its row_id (the first keeps its position); a replacement whose row_id the base does not hold (or holds no usable
+ *  id) is an error R04-replace-orphan and is not imported; a second replacement of one row_id is R04-row_id
+ *  @returns {{parsed: any[], errors: any[], replaced: number}} */
+export function applyReplacements(base, repl) {
+  const at = new Map();
+  base.forEach((p, i) => { const id = p.row && safeId(p.row.row_id); if (id && !at.has(id)) at.set(id, i); });
+  const errors = [], use = new Map();
+  for (const p of repl) {
+    const id = p.row && safeId(p.row.row_id);
+    if (!id || !at.has(id)) { errors.push({ file: p.file, line: p.line, row_id: id || null, rule: "R04-replace-orphan" }); continue; }
+    if (use.has(id)) { errors.push({ file: p.file, line: p.line, row_id: id, rule: "R04-row_id" }); continue; }
+    use.set(id, p);
+  }
+  const parsed = [];
+  base.forEach((p, i) => {
+    const id = p.row && safeId(p.row.row_id);
+    if (id && use.has(id)) { if (at.get(id) === i) parsed.push(use.get(id)); } else parsed.push(p);
+  });
+  return { parsed, errors, replaced: use.size };
 }
 
 /** write the files into dir as a whole: stale *.json files under dir are removed; refuses a folder holding anything else */
@@ -555,11 +660,12 @@ function walkDirs(d, out = []) {
 }
 
 /** read every top-level *.jsonl of a folder (never sub-folders, never names starting with "_") */
-export function readInput(dir) {
-  const names = readdirSync(dir).filter(n => n.endsWith(".jsonl") && !n.startsWith("_") && statSync(join(dir, n)).isFile()).sort();
+export function readInput(dir, prefix = "") {
+  const names = readdirSync(dir).filter(n => n.endsWith(".jsonl") && !n.startsWith("_") && statSync(join(dir, n)).isFile()).sort()
+    .map(n => prefix + n);
   const parsed = [], errors = [];
   for (const n of names) {
-    const r = parseJsonl(readFileSync(join(dir, n), "utf8"), n);
+    const r = parseJsonl(readFileSync(join(dir, n.slice(prefix.length)), "utf8"), n);
     parsed.push(...r.rows);
     errors.push(...r.errors);
   }
@@ -570,23 +676,42 @@ export function readInput(dir) {
 export function run(argv, log = console.log) {
   const arg = k => { const i = argv.indexOf(k); return i >= 0 ? argv[i + 1] : null; };
   const inDir = arg("--in"), outDir = arg("--out"), partial = argv.includes("--partial"), asJson = argv.includes("--json");
-  const strict = argv.includes("--strict");
-  if (!inDir) { log("usage: node tools/deep-import.mjs --in DIR [--out DIR] [--partial] [--json] [--strict]"); return { code: 2 }; }
+  const strict = argv.includes("--strict"), replDir = arg("--replace"), tsvPath = arg("--rejects-tsv");
+  const usage = "usage: node tools/deep-import.mjs --in DIR [--out DIR] [--partial] [--json] [--strict] [--replace DIR] [--rejects-tsv FILE]";
+  if (!inDir || (argv.includes("--replace") && !replDir) || (argv.includes("--rejects-tsv") && !tsvPath)) { log(usage); return { code: 2 }; }
+  for (const d of [inDir, replDir]) if (d && !(existsSync(resolve(d)) && statSync(resolve(d)).isDirectory())) {
+    log("deep-import: not a folder: " + d);
+    log(usage);
+    return { code: 2 };
+  }
   const kb = loadKB();
   const inp = readInput(resolve(inDir));
-  const res = validate(inp.parsed, { kb, strict });
-  res.errors.unshift(...inp.errors);
+  const pre = [...inp.errors];
+  let names = inp.names, parsed = inp.parsed, replaced = null;
+  if (replDir) {
+    const rep = readInput(resolve(replDir), "replace:");
+    const ap = applyReplacements(inp.parsed, rep.parsed);
+    pre.push(...rep.errors, ...ap.errors);
+    names = names.concat(rep.names);
+    parsed = ap.parsed;
+    replaced = ap.replaced;
+  }
+  const res = validate(parsed, { kb, strict });
+  res.errors.unshift(...pre);
   const rejected = rejectedOf(res);
+  if (tsvPath) writeFileSync(resolve(tsvPath), rejectsTsv(rejected));
   const byRule = {};
   for (const e of res.errors) byRule[e.rule] = (byRule[e.rule] || 0) + 1;
   const perFile = Object.create(null);
-  for (const n of inp.names) perFile[n] = { rows: 0, accepted: 0, rejected: 0 };
-  for (const p of inp.parsed) perFile[p.file].rows++;
+  for (const n of names) perFile[n] = { rows: 0, accepted: 0, rejected: 0 };
+  for (const p of parsed) perFile[p.file].rows++;
   const acc = new Set(res.acceptedSrc);
-  for (const p of inp.parsed) if (acc.has(p.row)) perFile[p.file].accepted++;
-  for (const n of inp.names) perFile[n].rejected = perFile[n].rows - perFile[n].accepted + inp.errors.filter(e => e.file === n).length;
+  for (const p of parsed) if (acc.has(p.row)) perFile[p.file].accepted++;
+  for (const n of names) perFile[n].rejected = perFile[n].rows - perFile[n].accepted + pre.filter(e => e.file === n).length;
   const report = { files: { ...perFile }, rows: res.rows, accepted: res.accepted.length, rejectedRows: rejected.length, byRule: sortObj(byRule),
     warnings: sortObj(res.warnings), missing: res.missing.length, written: null };
+  if (replaced !== null) report.replaced = replaced;
+  if (tsvPath) report.rejectsTsv = rejected.reduce((n, x) => n + x.rules.length, 0);
   const failed = res.errors.length > 0;
   if (outDir && (!failed || partial)) {
     const files = build(res.accepted, { rejected, missing: res.missing }, { kb });
@@ -595,11 +720,14 @@ export function run(argv, log = console.log) {
   }
   if (asJson) log(JSON.stringify({ ...report, errors: res.errors }, null, 1));
   else {
-    log("deep-import: " + inp.names.length + " file(s), " + res.rows + " row(s), " + res.accepted.length + " accepted, " + rejected.length + " rejected");
+    log("deep-import: " + names.length + " file(s), " + res.rows + " row(s), " + res.accepted.length + " accepted, " + rejected.length + " rejected");
     for (const [n, f] of Object.entries(perFile)) log("  " + n + ": " + f.rows + " rows, " + f.accepted + " accepted, " + f.rejected + " rejected");
+    if (replaced !== null) log("  replaced " + replaced + " row(s) by row_id from --replace");
     for (const [r, c] of Object.entries(report.byRule)) log("  error " + r + ": " + c);
     for (const [w, c] of Object.entries(report.warnings)) log("  warning " + w + ": " + c);
-    for (const e of res.errors) log("  " + e.rule + "  " + (e.row_id || "-") + (e.file ? "  (" + e.file + ":" + e.line + ")" : ""));
+    for (const e of res.errors) log("  " + e.rule + "  " + (e.row_id || "-") + (e.file ? "  (" + e.file + ":" + e.line + ")" : "") +
+      (e.hint ? "  hint: " + e.hint : ""));
+    if (tsvPath) log("  reject list: " + report.rejectsTsv + " line(s) written to " + tsvPath);
     if (report.written) for (const w of report.written) log("  wrote " + w.path + "  " + w.bytes + " B, gzip " + w.gzip + " B");
     else if (outDir) log("  nothing written (errors; --partial writes the accepted rows)");
     log(failed ? "deep-import: FAIL (" + res.errors.length + " error(s))" : "deep-import: OK");
