@@ -71,7 +71,7 @@
     if (!facts || typeof facts !== "object" || !Array.isArray(facts.items)) return null;
     var system = Object.prototype.hasOwnProperty.call(SYSTEM_OF, facts.domain) ? /** @type {any} */ (SYSTEM_OF)[facts.domain] : null;
     if (!system || facts.variant || facts.periodKB || facts.periodLead) return null;
-    /** @type {Array<{item: string, orient: string, w: number, i: number}>} */
+    /** @type {Array<{item: string, orient: string, name: string, w: number, i: number}>} */
     var out = [], seen = {};
     facts.items.forEach(function (/** @type {any} */ it, /** @type {number} */ i) {
       var id = String((it && it.id) || ""), m, k = null;
@@ -127,7 +127,7 @@
       time: str(row.time_hint, MAX.time, ok), actions: list(row.actions, MAX.actions, MAX.action, ok), hooks: list(row.question_hooks, MAX.hooks, MAX.hook, ok) };
     return r.why || r.points.length ? r : null;
   }
-  /** the rows of one area file for the reading's keys, in the keys' order @param {any} file @param {Array<{item: string, orient: string}>} keys
+  /** the rows of one area file for the reading's keys, in the keys' order @param {any} file @param {Array<{item: string, orient: string, name?: string}>} keys
    *  @param {(t: string) => boolean} ok */
   function rowsFor(file, keys, ok) {
     var own = Object.prototype.hasOwnProperty, out = [];
