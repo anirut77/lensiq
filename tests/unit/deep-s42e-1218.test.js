@@ -1,0 +1,169 @@
+"use strict";
+// tests/unit/deep-s42e-1218.test.js — slot S42e, owner entries 168 / 169 / 171: re-import of the committed deep reading library
+// (deep/<system>/<lang>/<area>.json + deep/index.json + deep/manifest.json) from the newer Codex content (content/deep/*-all.jsonl
+// with the replacement rows of content/deep/fix/*-devnotes.jsonl taken verbatim by row_id), with the merged importer under --strict
+// --partial. Written and locked BEFORE the import (~/LENSIQ-field/evals/deep-s42e-1218/, evals-locks/deep-s42e-1218.sha256).
+// The S42a / S42b / S42c / S42d tests stay as locked; nothing here loosens them. No row text in this file.
+//   E1 every committed row passes the importer with the strict switch (0 row errors) and the strict rebuild is byte for byte
+//   E2 no duplicate row_id and no duplicate system / item / area / orientation / lang key anywhere in deep/
+//   E3 the 10 Thai tarot rows of batch 1 with stray foreign letters (Hebrew / Arabic / Han) are gone or replaced: no TH row
+//      holds a letter of a script other than Thai / Latin, and those 10 ids are reported as rejected (R13-foreign) when absent
+//   E4 no developer note (R14-devnote) in any user-facing text or item_th; every row carries item_th
+//   E5 index.json and the disk agree both ways; every path is deep/<system>/<lang>/<area>.json of a known system / lang / area;
+//      the build-site publish list holds exactly deep/index.json + the indexed files (never the manifest, nothing more)
+//   E6 the manifest holds no row text (ids, counts, sizes, hashes only; no Thai or Han letters; no row text as a substring)
+//   E7 systems: deep/ holds tarot / birthday / zodiac only (palm / face stay out: the locked S42b S6 requires fileOf(INDEX, "palm"
+//      | "face", "th", "love") === null on the real index); a system the page never asks for draws nothing: keysOf gives no key
+//      for palm / face / other domains, fileOf refuses a system outside its file pattern even when an index names it, and extra
+//      systems in an index change nothing for tarot / birthday / zodiac
+//   E8 this import: row counts per system (th), every row status draft, the rejected ids listed in the manifest, total size
+const test = require("node:test");
+const assert = require("node:assert/strict");
+const fs = require("node:fs");
+const path = require("node:path");
+const { pathToFileURL } = require("node:url");
+
+const ROOT = path.join(__dirname, "..", "..");
+const DEEP = path.join(ROOT, "deep");
+const TOOL = path.join(ROOT, "tools", "deep-import.mjs");
+const D = () => import(pathToFileURL(TOOL).href);
+const DP = require(path.join(ROOT, "fortune-deep.js"));
+const AREAS = ["overview", "love", "work", "money", "wellbeing", "family", "study"];
+const SYSTEMS = ["tarot", "birthday", "zodiac"];
+const FOREIGN10 = ["tarot.m02.wellbeing.upright", "tarot.m05.wellbeing.reversed", "tarot.m12.wellbeing.upright", "tarot.m13.wellbeing.reversed",
+  "tarot.m16.work.upright", "tarot.wands06.wellbeing.reversed", "tarot.wands08.wellbeing.reversed", "tarot.wands10.wellbeing.upright",
+  "tarot.cups06.work.upright", "tarot.cups07.work.reversed"];
+
+function walk(d, base = d, out = []) {
+  for (const e of fs.readdirSync(d, { withFileTypes: true })) {
+    const p = path.join(d, e.name);
+    if (e.isDirectory()) walk(p, base, out); else out.push(path.relative(base, p).split(path.sep).join("/"));
+  }
+  return out.sort();
+}
+const json = rel => JSON.parse(fs.readFileSync(path.join(DEEP, rel), "utf8"));
+const INDEX = json("index.json"), MAN = json("manifest.json");
+/** every committed row as an importer input row (file path gives system / lang / area, the item key and orientation) */
+function committed() {
+  const rows = [];
+  for (const [system, L] of Object.entries(INDEX.files)) for (const [lang, A] of Object.entries(L)) for (const [area, f] of Object.entries(A)) {
+    const j = json(f.replace(/\?.*$/, ""));
+    for (const [id, o] of Object.entries(j.items)) for (const [ori, r] of Object.entries(o)) rows.push({ system, item_id: id, area, orientation: ori, lang, ...r });
+  }
+  return rows;
+}
+const ROWS = committed();
+const wrap = rows => rows.map((r, i) => ({ row: r, file: "deep", line: i + 1 }));
+const textsOf = r => [r.why, ...r.deep_points, r.time_hint, ...r.actions, ...r.question_hooks];
+
+test("E1 every committed row passes the importer --strict with 0 row errors; the strict rebuild is byte for byte", async () => {
+  const d = await D();
+  assert.ok(ROWS.length > 0);
+  const res = d.validate(wrap(ROWS), { strict: true });
+  assert.deepEqual(res.errors.filter(e => e.rule !== "R05-coverage").map(e => e.rule + " " + e.row_id), [], "strict row errors");
+  assert.equal(res.accepted.length, ROWS.length);
+  const files = d.build(res.accepted, { rejected: MAN.import.rejected, missing: MAN.import.missing });
+  assert.deepEqual([...files.keys()].sort(), walk(DEEP));
+  for (const [p, b] of files) assert.ok(b.equals(fs.readFileSync(path.join(DEEP, p))), "strict rebuild differs: deep/" + p);
+});
+
+test("E2 no duplicate row_id and no duplicate key", () => {
+  const ids = new Set(), keys = new Set();
+  for (const r of ROWS) {
+    assert.ok(!ids.has(r.row_id), "duplicate row_id " + r.row_id);
+    ids.add(r.row_id);
+    const k = [r.system, r.item_id, r.area, r.orientation, r.lang].join("|");
+    assert.ok(!keys.has(k), "duplicate key " + k);
+    keys.add(k);
+  }
+});
+
+test("E3 the 10 Thai tarot rows with stray foreign letters are gone or replaced; no TH row holds a foreign script", async () => {
+  const d = await D();
+  for (const r of ROWS.filter(x => x.lang === "th")) for (const t of textsOf(r)) assert.doesNotMatch(t, d.FOREIGN.th, r.row_id);
+  const rej = new Map(MAN.import.rejected.map(x => [x.row_id, x.rules]));
+  const have = new Set(ROWS.map(r => r.row_id));
+  for (const id of FOREIGN10) {
+    if (!have.has(id)) assert.ok((rej.get(id) || []).includes("R13-foreign"), id + " gone and reported as R13-foreign");
+  }
+  // the committed rows carry no letter of these scripts at all (Hebrew, Arabic, Cyrillic, Hangul, kana, Han in a TH row)
+  for (const r of ROWS.filter(x => x.lang === "th")) {
+    assert.doesNotMatch(textsOf(r).join(" "), /[֐-׿؀-ۿЀ-ӿ가-힯぀-ヿ一-鿿]/, r.row_id);
+  }
+});
+
+test("E4 no developer note in any user-facing text or item_th; every row carries item_th", async () => {
+  const d = await D();
+  for (const r of ROWS) {
+    assert.ok(typeof r.item_th === "string" && r.item_th.trim() !== "", r.row_id + ": item_th");
+    for (const t of textsOf(r)) assert.equal(d.devNote(t, r.lang), false, r.row_id);
+    assert.equal(d.devNote(r.item_th, "th"), false, r.row_id + ": item_th");
+  }
+});
+
+test("E5 index.json and the disk agree; the path shape; build-site publishes exactly the index and the indexed files", async () => {
+  const listed = [];
+  for (const [system, L] of Object.entries(INDEX.files)) for (const [lang, A] of Object.entries(L)) for (const [area, f] of Object.entries(A)) {
+    assert.match(f, /^[a-z]+\/(th|en|zh)\/[a-z]+\.json\?v=[0-9a-f]{12}$/, f);
+    const rel = f.replace(/\?.*$/, "");
+    assert.equal(rel, system + "/" + lang + "/" + area + ".json");
+    assert.ok(AREAS.includes(area), area);
+    assert.ok(fs.existsSync(path.join(DEEP, rel)), "indexed file exists: " + rel);
+    listed.push(rel);
+  }
+  assert.deepEqual(walk(DEEP), listed.concat(["index.json", "manifest.json"]).sort(), "every file on disk is indexed (plus index and manifest)");
+  const ALLOW = /^deep\/(index|[a-z]+\/(th|en|zh)\/[a-z]+)\.json$/;
+  assert.ok(fs.readFileSync(path.join(ROOT, "tools", "build-site.mjs"), "utf8").includes(ALLOW.source), "build-site pattern unchanged");
+  for (const p of walk(DEEP)) assert.equal(ALLOW.test("deep/" + p), p !== "manifest.json", p);
+  const B = await import(pathToFileURL(path.join(ROOT, "tools", "build-site.mjs")).href);
+  const pub = B.publishedFiles(ROOT).filter(f => f.startsWith("deep/")).sort();
+  assert.deepEqual(pub, ["deep/index.json"].concat(listed.map(p => "deep/" + p)).sort());
+});
+
+test("E6 the manifest holds no row text", () => {
+  const raw = fs.readFileSync(path.join(DEEP, "manifest.json"), "utf8");
+  assert.doesNotMatch(raw, /[฀-๿一-鿿]/, "no Thai or Han letters");
+  for (const r of ROWS) for (const t of textsOf(r).concat(r.item_th)) assert.ok(!raw.includes(t), r.row_id + ": text in manifest");
+  assert.deepEqual(Object.keys(MAN).sort(), ["areas", "generator", "import", "note", "systems", "totals", "v"]);
+  assert.deepEqual(Object.keys(MAN.import).sort(), ["missing", "rejected"]);
+  for (const x of MAN.import.rejected) {
+    assert.deepEqual(Object.keys(x).sort(), ["row_id", "rules"]);
+    assert.match(x.row_id, /^[A-Za-z0-9_.:-]{1,120}$/);
+    for (const rule of x.rules) assert.match(rule, /^R\d\d-[a-z_-]+$/);
+  }
+  for (const k of MAN.import.missing) assert.match(k, /^[A-Za-z0-9_.-]{1,120}$/);
+});
+
+test("E7 deep/ holds tarot / birthday / zodiac only; systems the page never asks for draw nothing", () => {
+  assert.deepEqual(Object.keys(INDEX.files), SYSTEMS);
+  assert.deepEqual(Object.keys(MAN.systems), SYSTEMS);
+  assert.deepEqual(Object.keys(INDEX.orientations), SYSTEMS);
+  for (const s of ["palm", "face"]) assert.equal(DP.fileOf(INDEX, s, "th", "love"), null, s + " (S42b S6)");
+  for (const bad of [{ domain: "palm", items: [{ id: "life.long" }] }, { domain: "faceread", items: [{ id: "brow.sword" }] },
+    { domain: "face", items: [{ id: "brow.sword" }] }, { domain: "astro", items: [{ id: "sun.aries" }] }]) assert.equal(DP.keysOf(bad), null, bad.domain);
+  const more = JSON.parse(JSON.stringify(INDEX));
+  more.files.astro = { th: { love: "astro/th/love.json?v=abcdef123456" } };
+  more.files.horoscope = { th: { love: "horoscope/th/love.json?v=abcdef123456" } };
+  for (const s of ["astro", "horoscope"]) assert.equal(DP.fileOf(more, s, "th", "love"), null, s);
+  for (const s of SYSTEMS) for (const a of AREAS) assert.equal(DP.fileOf(more, s, "th", a), DP.fileOf(INDEX, s, "th", a), s + " " + a);
+  for (const s of SYSTEMS) for (const a of AREAS) assert.ok(DP.fileOf(INDEX, s, "th", a), s + " " + a + " indexed");
+});
+
+test("E8 this import: counts per system, draft status, rejected ids listed, total size", () => {
+  const count = s => ROWS.filter(r => r.system === s && r.lang === "th").length;
+  assert.deepEqual(SYSTEMS.map(count), [1016, 55, 76]);
+  assert.equal(ROWS.length, 1147);
+  assert.equal(MAN.totals.rows, 1147);
+  assert.ok(ROWS.every(r => r.status === "draft"), "every row is a draft");
+  assert.ok(ROWS.every(r => r.lang === "th"), "Thai only in this import");
+  assert.equal(MAN.import.rejected.length, 85);
+  const have = new Set(ROWS.map(r => r.row_id));
+  for (const x of MAN.import.rejected) assert.ok(!have.has(x.row_id), "rejected but committed: " + x.row_id);
+  for (const id of FOREIGN10) assert.ok(!have.has(id), id);
+  const byRule = {};
+  for (const x of MAN.import.rejected) for (const r of x.rules) byRule[r] = (byRule[r] || 0) + 1;
+  assert.deepEqual(byRule, { "R08-unsafe": 51, "R09-certainty": 3, "R09-medical": 1, "R12-dup-exact": 6, "R12-dup-kb": 15, "R13-foreign": 11,
+    "R14-devnote": 2 });
+  const total = walk(DEEP).reduce((s, p) => s + fs.statSync(path.join(DEEP, p)).size, 0);
+  assert.ok(total <= 3.5 * 1024 * 1024, "deep/ total " + total + " B");
+});
