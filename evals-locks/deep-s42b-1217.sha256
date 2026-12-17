@@ -1,0 +1,4 @@
+# locked 2026-12-17T15:51:57Z (tools/eval-guard.mjs lock, 2 files)
+ecbe39d84ce3bfd9a01cb386b00c45e8c413ff7e88164b3583da8964a290770b  tests/unit/deep-s42b-1217.test.js
+a73408d29be8b652f0e2878ed1b95d36d2e32b548c9f7091f8ba69caec5e6c62  NOTE.txt
+# field only NOTE.txt (lock 2026-12-17T15:51:57Z: no repo file uses it)

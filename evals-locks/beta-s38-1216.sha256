@@ -5,3 +5,9 @@ f2f98c877323e552781c4eb0c43d0c22f1485055b5672db7f26b0219b5e87ae6  relock6/tests/
 fcb7ea86620888805d58783a75332e98fbe5eeb619a2aaff1d348e1e890c45f8  tests/unit/beta-s38-1216.test.js  # repo file (same commit as lock 2026-12-17T06:40:11Z; field: ~/LENSIQ-field/evals/beta-s38-1216/relock6/tests/unit/beta-s38-1216.test.js)
 f2f98c877323e552781c4eb0c43d0c22f1485055b5672db7f26b0219b5e87ae6  tests/e2e/beta-s38-1216.e2e.mjs  # repo file (same commit as lock 2026-12-17T06:40:11Z; field: ~/LENSIQ-field/evals/beta-s38-1216/relock6/tests/e2e/beta-s38-1216.e2e.mjs)
 # field only relock6/REASON.txt (lock 2026-12-17T06:40:11Z: no repo file uses it)
+# RE-LOCK relock7 (2026-12-17, branch deep-s42b-1217, owner entries 162 / 163 / 164 / 170, 132 item 5): relock7 (2026-12-17, slot S42b, branch deep-s42b-1217 on main e56be713). OWNER-APPROVED: owner inbox entries 162 / 163 / 164 ("Build fortune-deep.js behind a ne... full reason: ~/LENSIQ-field/evals/beta-s38-1216/relock7/REASON.txt
+# locked 2026-12-17T15:52:08Z (tools/eval-guard.mjs lock, 2 files)
+76bf5f874eaaec6215379e7e1c84b98949c15153f43e4a1bb8e9a67ff473da30  relock7/tests/unit/beta-s38-1216.test.js
+60ff9f6e3c4e940b42982a3777e377dd49e38f12dbfa9ea8d0dda39a7b1304dc  relock7/REASON.txt
+76bf5f874eaaec6215379e7e1c84b98949c15153f43e4a1bb8e9a67ff473da30  tests/unit/beta-s38-1216.test.js  # repo file (same commit as lock 2026-12-17T15:52:08Z; field: ~/LENSIQ-field/evals/beta-s38-1216/relock7/tests/unit/beta-s38-1216.test.js)
+# field only relock7/REASON.txt (lock 2026-12-17T15:52:08Z: no repo file uses it)

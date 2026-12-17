@@ -33,3 +33,9 @@ c51b68194720ced0120c1b0b98d6fb130a022f87dcfc1b3f5c9595bdad1c7ea5  relock11/tests
 ba5330dd69fa01c6af217781bc611749061e2941c6aa36484083952e48142f7c  relock11/REASON.txt
 c51b68194720ced0120c1b0b98d6fb130a022f87dcfc1b3f5c9595bdad1c7ea5  tests/unit/gate-notice-headroom.test.js  # repo file (same commit as lock 2026-12-17T06:40:01Z; field: ~/LENSIQ-field/evals/headroom-gate-1208/relock11/tests/unit/gate-notice-headroom.test.js)
 # field only relock11/REASON.txt (lock 2026-12-17T06:40:01Z: no repo file uses it)
+# RE-LOCK relock12 (2026-12-17, branch deep-s42b-1217, owner entries 162 / 163 / 164 / 170, 132 item 5): relock12 (2026-12-17, slot S42b, branch deep-s42b-1217 on main e56be713). OWNER-APPROVED: owner inbox entries 162 / 163 / 164 ("Build fortune-deep.js behind a n... full reason: ~/LENSIQ-field/evals/headroom-gate-1208/relock12/REASON.txt
+# locked 2026-12-17T15:52:08Z (tools/eval-guard.mjs lock, 2 files)
+b5a3191db7f11c2b267e86f705f90707decc8711737e4186fcb0755525ad911f  relock12/tests/unit/gate-notice-headroom.test.js
+5271cd2532f61a9db1e86f1fb2c0a16edae2ab91af3f197fec07ed4edcba32af  relock12/REASON.txt
+b5a3191db7f11c2b267e86f705f90707decc8711737e4186fcb0755525ad911f  tests/unit/gate-notice-headroom.test.js  # repo file (same commit as lock 2026-12-17T15:52:08Z; field: ~/LENSIQ-field/evals/headroom-gate-1208/relock12/tests/unit/gate-notice-headroom.test.js)
+# field only relock12/REASON.txt (lock 2026-12-17T15:52:08Z: no repo file uses it)
