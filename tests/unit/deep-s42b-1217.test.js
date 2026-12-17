@@ -4,6 +4,9 @@
 // NEW script fortune-deep.js behind a NEW OFF switch LENSIQ_FORTUNE_DEEP (default false; only the ?beta=1 block turns it on).
 // FIXED TEST SET written and locked (~/LENSIQ-field/evals/deep-s42b-1217/, evals-locks/deep-s42b-1217.sha256) BEFORE the code.
 // Synthetic facts built with the pages' own buildFacts; the real deep/ files; a stand-in DOM and fetch; no network.
+// RE-LOCK relock1 (2026-12-18, slot S42b deep-s42b2-1217, Fable content review of 6edda960 note B, OWNER-APPROVED scope: entries 164 / 170;
+//   ~/LENSIQ-field/evals/deep-s42b-1217/relock1/): S4 keys also carry the page's own item name (facts label); new S10f: a card name the
+//   filters refuse as data text (Death) still heads its block, the library's own text still passes the filters. Stricter: nothing loosened.
 //   S1 lensiq-config.js: LENSIQ_FORTUNE_DEEP has its own default-false line; a normal visitor gets false and no script; a kiosk /
 //      booth load and a customer bundle never turn it on
 //   S2 ?beta=1 turns it on and appends fortune-deep.js?v=1 once on tarot / horoscope / zodiac only; never twice; never on any other
@@ -25,6 +28,8 @@
 //      area open, the other 6 as closed <details> fetched only when opened; every string by textContent (innerHTML would throw);
 //      a question hook that looks like a link stays plain text; only same-origin GET of deep/*.json; a language with no data,
 //      the crisis / calm state or a missing file draws nothing and throws nothing; free mode draws one area only
+//   S10f (relock1, Fable note B) the heading of each item is the page's own item name, so a card name the filters refuse as data
+//      text still heads its block; the library's text itself must still pass the filters; Thai page labels only on a Thai reading
 //   S11 tools/build-site.mjs (owner entry 170 item 3): the public site publishes deep/index.json and the area files (not the
 //      manifest); a customer bundle publishes nothing under deep/
 const test = require("node:test");
@@ -143,12 +148,18 @@ test("S3 source: textContent only, no link, one same-origin GET, no storage or b
 /* ---------------- pure part ---------------- */
 const tarotFacts = (picks, topic = "love", spread = "three") => TR.buildFacts(picks, topic, spread, {});
 test("S4 keysOf: the reading's own items; nothing for the period layer, a pair reading or other pages", () => {
-  const t = DP.keysOf(tarotFacts([{ id: "m00", rev: false }, { id: "cups03", rev: true }, { id: "swords10", rev: false }]));
-  assert.deepEqual(t, { system: "tarot", keys: [{ item: "m00", orient: "upright" }, { item: "cups03", orient: "reversed" }, { item: "swords10", orient: "upright" }] });
+  // relock1 (Fable note B): every key also carries the page's own item name (the facts item's label, from the page KB)
+  const lab = (f, re) => f.items.find(it => re.test(it.id)).label;
+  const tf = tarotFacts([{ id: "m00", rev: false }, { id: "cups03", rev: true }, { id: "swords10", rev: false }]);
+  assert.deepEqual(DP.keysOf(tf), { system: "tarot", keys: [{ item: "m00", orient: "upright", name: lab(tf, /\.m00$/) },
+    { item: "cups03", orient: "reversed", name: lab(tf, /\.cups03\.r$/) }, { item: "swords10", orient: "upright", name: lab(tf, /\.swords10$/) }] });
+  assert.match(lab(tf, /\.cups03\.r$/), /กลับหัว/, "the page's label names a reversed card");
   const TKB = require(path.join(ROOT, "tarot-kb.js"));
   assert.equal(TKB.cards.length, 78);
   for (const c of TKB.cards) for (const rev of [false, true]) {
-    assert.deepEqual(DP.keysOf(tarotFacts([{ id: c.id, rev }], "money", "one")), { system: "tarot", keys: [{ item: c.id, orient: rev ? "reversed" : "upright" }] }, c.id);
+    const f1 = tarotFacts([{ id: c.id, rev }], "money", "one"), nm = lab(f1, /^card\./);
+    assert.ok(nm && nm.length <= 80, c.id + ": the page names the card");
+    assert.deepEqual(DP.keysOf(f1), { system: "tarot", keys: [{ item: c.id, orient: rev ? "reversed" : "upright", name: nm }] }, c.id);
   }
   const cel = TR.buildFacts(["m01", "m02", "m03", "m04", "m05", "m06", "m07", "m08", "m09", "m10"].map((id, i) => ({ id, rev: i % 2 === 1 })), "general", "celtic", {});
   const k = DP.keysOf(cel);
@@ -157,15 +168,15 @@ test("S4 keysOf: the reading's own items; nothing for the period layer, a pair r
   const order = k.keys.map(x => cel.items.findIndex(it => it.id.includes("." + x.item)));
   assert.deepEqual(order, order.slice().sort((a, b) => a - b), "spread order");
   for (let a = 0; a < 12; a++) {
-    const z = DP.keysOf(ZD.buildFacts(ZD.annual(a, 2026, 1960 + a), "work", {}));
-    assert.deepEqual(z, { system: "zodiac", keys: [{ item: "animal." + ZD.annual(a, 2026, 1960 + a).animal, orient: "na" }] }, "animal " + a);
+    const zf = ZD.buildFacts(ZD.annual(a, 2026, 1960 + a), "work", {});
+    assert.deepEqual(DP.keysOf(zf), { system: "zodiac", keys: [{ item: "animal." + ZD.annual(a, 2026, 1960 + a).animal, orient: "na", name: lab(zf, /^animal\./) }] }, "animal " + a);
     assert.equal(DP.keysOf(ZD.periodFacts(a, { branch: (a + 3) % 12 }, {})), null, "period layer: nothing");
   }
   const days = new Set();
   for (let d = 1; d <= 14; d++) {
     const f = HS.buildFacts(HS.analyze({ y: 1990, m: 5, d, time: { h: 8 + (d % 12), mi: 30 } }), { topic: "money" });
     const id = f.items.find(it => /^thai\.day\.\d$/.test(it.id)).id;
-    assert.deepEqual(DP.keysOf(f), { system: "birthday", keys: [{ item: id, orient: "na" }] });
+    assert.deepEqual(DP.keysOf(f), { system: "birthday", keys: [{ item: id, orient: "na", name: lab(f, /^thai\.day\./) }] });
     days.add(id);
   }
   assert.ok(days.size >= 7, "every weekday seen: " + [...days]);
@@ -465,6 +476,28 @@ test("S10e free mode (switch on without beta): one area, the teaser view, no oth
   const pts = sec.querySelectorAll(".lq-deep-points")[0];
   assert.ok(pts && pts.children.length === 1, "one teaser (no paid layer loaded: no caution test)");
   assert.doesNotMatch(sec.textContent, PRICE);
+});
+
+test("S10f relock1 (Fable note B): a card name the filters refuse as data text (ความตาย) still heads its block, from the page's own label", async () => {
+  const love = deepFile(DP.fileOf(INDEX, "tarot", "th", "love"));
+  const two = ["m13", "m00", "m01", "m02", "m03"].filter(id => love.items[id] && love.items[id].upright).slice(0, 2);
+  assert.ok(two.includes("m13") || !love.items.m13, "test data: Death first when it has a row");
+  const p = page({ filter: t => !/ความตาย/.test(t) });
+  const f = tarotFacts(two.map(id => ({ id, rev: false })), "love");
+  await p.reading(f);
+  const sec = deepBlock(p.container)[0];
+  assert.ok(sec, "drawn");
+  const names = sec.querySelectorAll(".lq-deep-name").map(h => h.textContent);
+  const want = two.map(id => f.items.find(it => it.id.endsWith("." + id)).label);
+  assert.deepEqual(names, want, "every heading is the page's own card name, none empty");
+  for (const n of names) assert.ok(n.trim().length > 0);
+  assert.ok(!sec.querySelectorAll(".lq-deep-why, .lq-deep-points li, .lq-deep-time, .lq-deep-actions li, .lq-deep-hooks li").some(e => /ความตาย/.test(e.textContent)),
+    "the library's own text still passes the filters (refused text is not shown)");
+  const en = page({ lang: "en", files: { "index.json": JSON.stringify({ v: 1, files: { tarot: { en: { love: INDEX.files.tarot.th.love.replace("/th/", "/en/") } } } }),
+    ["tarot/en/love.json"]: JSON.stringify({ ...love, lang: "en" }) } });
+  await en.reading(f);
+  const enNames = (deepBlock(en.container)[0] || { querySelectorAll: () => [] }).querySelectorAll(".lq-deep-name").map(h => h.textContent);
+  assert.ok(!enNames.some(n => want.includes(n)), "not Thai page labels on a non-Thai reading");
 });
 
 /* ---------------- build-site (owner entry 170 item 3) ---------------- */
