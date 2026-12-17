@@ -257,3 +257,18 @@ open and every other area as a closed `<details>` whose `deep/<system>/<lang>/<a
 is opened; beta = the full rows (nothing locked, no price). A language, area or item the index or file does not have = nothing
 drawn for it. Not drawn in the crisis / calm state. `deep/` is published by `tools/build-site.mjs` on the public site only, never
 in a customer bundle. Tests: tests/unit/deep-s42b-1217.test.js.
+
+## Comments moved out of lensiq-config.js (2026-12-17, slot S42b, page weight: privacy.html headroom H1)
+
+Word for word, with the line each stood on before the move; no code changed.
+
+- line 28: `// period layer "ดวงช่วงนี้" (owner inbox 2026-11-21 entries 19/21/26; fortune-period.js): OFF for customers until the owner turns it on`
+- line 30: `// deep reading library "อ่านเจาะลึก" (owner inbox 162-164 / 170, fortune-deep.js + deep/*.json): OFF; only the ?beta=1 block turns it on`
+- line 54: `// Face reading on the tier-1 face model (MediaPipe Face Landmarker, LICENSES/TIERS.md M2) instead of face-api.js (M16/M17, tier 2,`
+- line 55: `// legal item L23). Off: faceread.html keeps face-api.js until the owner decides (outbox 2026-11-23, item 18). lensiq-face-mesh68.js.`
+- line 56: `// On localhost a test or a measurement may pick the engine with ?frengine=mp|faceapi (never on the live site).`
+- line 169: `// tester link (owner entry 158): ?beta=1 / ?beta=0 for THIS browser only ("lq-beta"); the defaults above stay off: docs/CONFIG-NOTES.md`
+- line 182: `// deep reading library (owner entries 164 / 170)  [was after: W.LENSIQ_FORTUNE_DEEP = true;]`
+- line 186: `// nav.js runs before this file on the fortune pages, so it saw the paid switch off: load the paid layer here (entry 159)`
+- line 189: `// deep reading library (owner entries 164 / 170): the pages whose systems have library data today (tarot, birth day, zodiac)`
+- line 195: `// UX round switch (owner entry 113), off for customers; LQUX.on() = switch or dev mode: docs/CONFIG-NOTES.md`
