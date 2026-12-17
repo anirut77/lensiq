@@ -14,6 +14,10 @@
 //  F1 MATCHER, trailing follow-up tail with NO context: a whole question ending in "แล้ว…ล่ะ" / "…呢" is matched on its question part;
 //     a bare follow-up ("แล้วเดือนหน้าล่ะ", "แล้วการเงินล่ะ") without context stays "none"; with context the follow-up rules are unchanged;
 //     crisis net and distress still come first; a sensitive intent still needs its own thresholds
+// RE-LOCK 3 (2026-12-18, slot S39f, owner entry 171: the owner / CTO-checked EN / ZH phrasings imported as phrasings_en / phrasings_zh):
+//   P2's pins are taken on each intent line without those two new fields (the same pins, byte-for-byte as relock 2), and the two fields
+//   get their own pin (LANG, langHash): every field of every intent line stays pinned (equal strictness). Everything else byte-for-byte.
+//   Field: ~/LENSIQ-field/evals/hoochat-s33-1215/relock3/REASON.txt.
 const test = require("node:test");
 const assert = require("node:assert/strict");
 const { join } = require("node:path");
@@ -104,12 +108,23 @@ test("P1 applyRound: intent lines only, phrasings appended in order, other lines
 });
 
 // ---------- P2 ----------
+/** S39f (owner entry 171): the EN / ZH phrasings of every intent (sorted by id), pinned; the Thai pins below leave these two fields out */
+function langHash(files) {
+  const rows = [];
+  for (const f of files) for (const l of f.text.split("\n")) { if (!l.trim()) continue; const r = JSON.parse(l); if (r.type === "intent") rows.push(r); }
+  rows.sort((a, b) => (a.id < b.id ? -1 : 1));
+  const h = createHash("sha256");
+  for (const r of rows) h.update(r.id + "\n" + JSON.stringify({ en: r.phrasings_en || [], zh: r.phrasings_zh || [] }) + "\n");
+  return h.digest("hex");
+}
+const thaiOf = r => { const c = { ...r }; delete c.phrasings_en; delete c.phrasings_zh; return c; };
 const PIN = {
   nonIntent: "22764478376120123c6bd583e99a3d5f20719426e437d325cd635f748bad4b84", // topics + answers of bank-r1, file by file
   // relock1 / relock2 (S36b, owner entry 155 parked 119, pin only): the reviewed keyword changes of bank-r3 are in the intent lines; the
   // same lines with keywords blanked, the phrasings and every other field are pinned unchanged by tests/unit/hoochat-s36b-1215.test.js K1
   intents25: "946f96938a62a4036cccf27893a45b7913cda5bf40582f607d12e6f33ea6afee", // intent lines of bank-r3 (first 25 phrasings)
-  sensitive: "e89df75443dce68b058ae53f231b1670f5b79bbf7c49e8bc276ccbbd2cc2d0a7"  // hoochat/bank-v2/sensitive.jsonl of bank-r1
+  sensitive: "e89df75443dce68b058ae53f231b1670f5b79bbf7c49e8bc276ccbbd2cc2d0a7", // hoochat/bank-v2/sensitive.jsonl of bank-r1
+  lang: "689935e35b223256078892dac8f437bda104078e1374a7c16ec1158b8ad32cce" // relock 3: phrasings_en / phrasings_zh of every intent (S39f import)
 };
 const GREW = ["business.close_business", "business.partner_trust", "business.sales_decline", "family.sibling_conflict", "family.want_child",
   "health.self_care", "health.sleep_stress", "love.frequent_arguments", "luck_merit.auspicious_objects", "luck_merit.daily_lucky_numbers",
@@ -130,7 +145,7 @@ test("P2 repo bank after round 2: answers, topics and the sensitive file untouch
     if (!l.trim()) continue;
     const r = JSON.parse(l);
     if (r.type !== "intent") { h.update(f.name + "\n" + l + "\n"); assert.notEqual(r.status, "approved"); continue; }
-    hi.update(f.name + "\n" + JSON.stringify({ ...r, phrasings: r.phrasings.slice(0, 25) }) + "\n");
+    hi.update(f.name + "\n" + JSON.stringify({ ...thaiOf(r), phrasings: r.phrasings.slice(0, 25) }) + "\n");
     total += r.phrasings.length;
     assert.ok(r.phrasings.length <= 200, r.id);
     if (r.phrasings.length > 25) added[r.id] = r.phrasings.length - 25;
@@ -138,6 +153,7 @@ test("P2 repo bank after round 2: answers, topics and the sensitive file untouch
   }
   assert.equal(h.digest("hex"), PIN.nonIntent, "topics and answers byte-for-byte as bank-r1");
   assert.equal(hi.digest("hex"), PIN.intents25, "every intent keeps its bank-r1 fields and first 25 phrasings");
+  assert.equal(langHash(files), PIN.lang, "phrasings_en / phrasings_zh as imported (S39f)");
   assert.equal(sha(readFileSync(join(BANK_DIR, "sensitive.jsonl"))), PIN.sensitive, "sensitive.jsonl untouched");
   assert.deepEqual(Object.keys(added).sort(), GREW);
   assert.equal(total, 1825 + 832);

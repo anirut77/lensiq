@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // tools/hoochat-eval.mjs — measures the หมอฮู้ on-device matcher (owner entry 146 item 2) on a testset: intent accuracy, clarify rate,
 // wrong answers and wrong answers on sensitive rows. Targets: >= 85 % correct, <= 10 % clarify, 0 wrong on sensitive.
-//   node tools/hoochat-eval.mjs --phase <phase> --bank <file.jsonl | folder>[,<more>] --testset <testset.jsonl> [--lang th] [--json]
+//   node tools/hoochat-eval.mjs --phase <phase> --bank <file.jsonl | folder>[,<more>] --testset <testset.jsonl> [--lang th|en|zh|auto] [--json]
 // Every input must be LOCKED first (owner rule 2026-11-13): copy it to ~/LENSIQ-field/evals/<phase>/, lock it with
 // tools/eval-guard.mjs lock, commit the lock, then measure; this tool calls assertLocked() and refuses otherwise.
 // A folder is read for *.jsonl except testset*.jsonl; nothing under a "_bad" folder or named "_redo-*" is ever read.
@@ -11,6 +11,8 @@
 // thresholds / slang / keywords are tuned, never on a testset).
 // S39 (owner entry 157): also the bank's precision when it answers, the share asked back (clarify or none: the friendly ask-back), and
 // per expected sensitive intent / per row language (rows may carry "lang"); ids and counts only.
+// S39f (owner entry 171): --lang auto = each row is matched on the index of ITS OWN language (hoochat-match.js langOfText, the core's
+// rule: Thai letters -> th, Chinese -> zh, Latin -> en); per language also the clarify / none (fallback) / wrong / sensitive-wrong counts.
 //   node tools/hoochat-eval.mjs --phase <phase> --bank <...> --loo [--json]
 // Bank schema: docs/HOOCHAT-BANK-V2.md. Tests: tests/unit/hoochat-s28b-1214.test.js (M7, E1), tests/unit/hoochat-s29-1214.test.js (E2).
 import { readFileSync, readdirSync, statSync } from "node:fs";
@@ -51,19 +53,23 @@ export function measure(o) {
   const M = require(join(MODULE, "hoochat-match.js")), T = require(join(MODULE, "hoochat-topic.js"));
   const NET = require(join(REPO, "fortune-crisis-net.js"));
   const bank = M.parseBank(o.bank.map(f => readFileSync(f, "utf8")));
-  const ix = M.buildIndex(bank, { lang: o.lang || "th" });
+  const auto = o.lang === "auto";
+  const ix = M.buildIndex(bank, { lang: auto ? "th" : o.lang || "th" });
   const rows = readFileSync(o.testset, "utf8").split(/\r?\n/).filter(l => l.trim()).map((l, i) => {
     try { return JSON.parse(l); } catch { throw new Error(`testset line ${i + 1}: not JSON`); }
   });
-  const report = M.evaluate(ix, rows, { classify: T.classify, crisis: t => !!NET.check(t), detail: true });
+  const deps = { classify: T.classify, crisis: t => !!NET.check(t), detail: true };
+  const report = auto ? evaluateAuto(M, bank, rows, deps) : M.evaluate(ix, rows, deps);
   const sum = summarize(report.detail);
   // S39: per expected intent for the sensitive rows (a sensitive v2 intent or a safety kind) and per row language, ids only
   const isSens = g => g.startsWith("@") ? g !== "@oos" : !!(ix.intents[g] && ix.intents[g].sensitive);
   const perSensitive = {}, perLang = {};
   report.detail.forEach((d, i) => {
     const row = rows[i] || {};
-    const L = perLang[row.lang || "-"] = perLang[row.lang || "-"] || { n: 0, correct: 0, bankAnswered: 0, bankRight: 0, askBack: 0 };
+    const L = perLang[row.lang || "-"] = perLang[row.lang || "-"] || { n: 0, correct: 0, bankAnswered: 0, bankRight: 0, askBack: 0, clarify: 0, none: 0, wrong: 0, wrongSensitive: 0 };
     L.n++; if (d.ok) L.correct++; if (d.action === "answer") { L.bankAnswered++; if (d.ok) L.bankRight++; } if (d.action === "clarify" || d.action === "none") L.askBack++;
+    if (d.action === "clarify") L.clarify++; if (d.action === "none") L.none++;
+    if (report.wrongIds.includes(d.id)) { L.wrong++; if (report.wrongSensitiveIds.includes(d.id)) L.wrongSensitive++; }
     if (!isSens(d.gold)) return;
     const S = perSensitive[d.gold] = perSensitive[d.gold] || { n: 0, right: 0, askBack: 0, wrong: 0, got: {} };
     S.n++;
@@ -72,6 +78,24 @@ export function measure(o) {
   delete report.detail;
   return { report, perTopic: sum.perTopic, perSensitive, perLang, confusions: sum.confusions, bankErrors: bank.errors.map(e => ({ file: e.file >= 0 ? basename(o.bank[e.file]) : "-", line: e.line, id: e.id, problems: e.problems })),
     intents: Object.keys(ix.intents).length, answers: bank.answers.length };
+}
+
+/** --lang auto: evaluate each language's rows on that language's index and merge the reports (row order kept)
+ *  @param {any} M the matcher @param {any} bank parsed @param {any[]} rows @param {any} deps */
+export function evaluateAuto(M, bank, rows, deps) {
+  const groups = new Map();
+  rows.forEach((r, i) => { const l = M.langOfText(r.text, "th"); if (!groups.has(l)) groups.set(l, []); groups.get(l).push(i); });
+  const out = { total: 0, inScope: 0, correct: 0, clarify: 0, fallback: 0, wrong: 0, wrongIds: [], wrongSensitive: 0, wrongSensitiveIds: [], oos: 0, oosAnswered: 0,
+    monthWrong: 0, bankAnswered: 0, bankRight: 0, askBack: 0, detail: new Array(rows.length) };
+  for (const [l, idx] of groups) {
+    const R = M.evaluate(M.buildIndex(bank, { lang: l }), idx.map(i => rows[i]), deps);
+    for (const k of Object.keys(out)) if (typeof out[k] === "number") out[k] += R[k];
+    out.wrongIds.push(...R.wrongIds); out.wrongSensitiveIds.push(...R.wrongSensitiveIds);
+    R.detail.forEach((d, j) => { out.detail[idx[j]] = d; });
+  }
+  const r3 = x => Math.round(x * 1000) / 1000;
+  return Object.assign(out, { accuracy: out.inScope ? r3(out.correct / out.inScope) : 0, clarifyRate: out.total ? r3(out.clarify / out.total) : 0,
+    bankPrecision: out.bankAnswered ? r3(out.bankRight / out.bankAnswered) : 0, askBackRate: out.total ? r3(out.askBack / out.total) : 0 });
 }
 
 /** per-topic counts and confusions of detail rows {id, gold, got, action, ok} (ids only) @param {any[]} detail */
@@ -129,7 +153,7 @@ function main(argv) {
     return;
   }
   if (!phase || !arg("bank") || !testset) {
-    console.error("usage: node tools/hoochat-eval.mjs --phase <phase> --bank <file|folder>[,...] --testset <testset.jsonl> [--lang th] [--json]");
+    console.error("usage: node tools/hoochat-eval.mjs --phase <phase> --bank <file|folder>[,...] --testset <testset.jsonl> [--lang th|en|zh|auto] [--json]");
     process.exit(2);
   }
   let bank;
@@ -152,7 +176,8 @@ function main(argv) {
   console.log(`wrong answers ${R.wrong}${R.wrong ? " (ids: " + R.wrongIds.join(", ") + ")" : ""} · old-path fallback ${R.fallback} · out of scope answered ${R.oosAnswered} · month wrong ${R.monthWrong}`);
   for (const [t, p] of Object.entries(out.perTopic)) console.log(`  ${t.padEnd(12)} n ${p.n}  right ${p.correct}  clarify ${p.clarify}  wrong ${p.wrong}  none ${p.none}`);
   for (const [g, x] of Object.entries(out.perSensitive)) console.log(`  sensitive ${g.padEnd(30)} n ${x.n}  right ${x.right}  asked back ${x.askBack}  wrong ${x.wrong}${x.wrong ? " " + JSON.stringify(x.got) : ""}`);
-  for (const [l, x] of Object.entries(out.perLang)) console.log(`  lang ${l.padEnd(4)} n ${x.n}  right ${x.correct}  bank answers ${x.bankAnswered} (right ${x.bankRight})  asked back ${x.askBack}`);
+  for (const [l, x] of Object.entries(out.perLang)) console.log(`  lang ${l.padEnd(4)} n ${x.n}  right ${x.correct}  bank answers ${x.bankAnswered} (right ${x.bankRight})  asked back ${x.askBack}` +
+    ` (clarify ${x.clarify ?? 0}, none ${x.none ?? 0})  wrong ${x.wrong ?? 0} (sensitive ${x.wrongSensitive ?? 0})`);
   for (const c of out.confusions.slice(0, 10)) console.log(`  confusion ${c.gold} -> ${c.got} x${c.n}`);
   for (const e of out.bankErrors.slice(0, 20)) console.log(`bank error ${e.file}:${e.line} ${e.id ?? ""} ${e.problems.join("; ")}`);
 }

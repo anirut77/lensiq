@@ -544,7 +544,18 @@
     return missing ? null : { bubbles: bubbles, ask: ask };
   }
 
-  var api = { THRESHOLDS: THRESHOLDS, GATE: GATE, MIX: MIX, feats: feats, normalize: normalize, monthOf: monthOf, isFollowUp: isFollowUp, questionHead: questionHead, grams: grams, validateAnswer: validateAnswer,
+  /** S39f (owner entry 171): the language of a question by its letters: any Thai letter -> "th", else any Chinese character -> "zh", else any
+   *  Latin letter -> "en", else the fallback (the page language) @param {string} text @param {string} [fallback] */
+  function langOfText(text, fallback) {
+    var t = String(text == null ? "" : text);
+    if (/[\u0E00-\u0E7F]/.test(t)) return "th";
+    if (/[\u3400-\u9fff]/.test(t)) return "zh";
+    if (/[a-z]/i.test(t)) return "en";
+    return LANGS.indexOf(fallback) >= 0 ? /** @type {string} */ (fallback) : "th";
+  }
+
+  var api = { THRESHOLDS: THRESHOLDS, langOfText: langOfText,
+    GATE: GATE, MIX: MIX, feats: feats, normalize: normalize, monthOf: monthOf, isFollowUp: isFollowUp, questionHead: questionHead, grams: grams, validateAnswer: validateAnswer,
     parseBank: parseBank, buildIndex: buildIndex, scoreAll: scoreAll, match: match, route: route, evaluate: evaluate, pickAnswer: pickAnswer,
     fillBubbles: fillBubbles, MARKS: MARKS, GAMBLE_CARE: GAMBLE_CARE, gambleCare: gambleCare, askBack: askBack, topicIntents: topicIntents };
   if (isNode) module.exports = api; else root.LQHooMatch = api;

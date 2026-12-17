@@ -120,13 +120,17 @@
     /** empty the cache when the profile is not the one its answers were made for @param {any} p */
     var claimCache = function (p) { var w = ownerOf(p); if (w !== cacheOwner) { cache = {}; cacheOwner = w; } };
 
-    /** the v2 index (built once per bank object; null without a v2 bank) */
-    var v2 = { raw: null, ix: null };
-    function v2index() {
-      var raw = o.bankV2 || W.LQHooBankV2;
+    /** the v2 index of a language (default: the page's; built once per bank object and language; null without a v2 bank)
+     *  S39f (owner entry 171): the chart matcher takes the language of the QUESTION (Mt.langOfText), so an English or Chinese question is
+     *  matched on the English / Chinese phrasings whatever the page language; care / gambling answers keep the page language
+     *  @param {string} [l] */
+    var v2 = { raw: null, bank: null, by: {} };
+    function v2index(l) {
+      var raw = o.bankV2 || W.LQHooBankV2, k = l || lang;
       if (!raw || !Mt) return null;
-      if (v2.raw !== raw) v2 = { raw: raw, ix: Mt.buildIndex(typeof raw === "string" || Array.isArray(raw) ? Mt.parseBank(raw) : raw, { lang: lang }) };
-      return v2.ix;
+      if (v2.raw !== raw) v2 = { raw: raw, bank: typeof raw === "string" || Array.isArray(raw) ? Mt.parseBank(raw) : raw, by: {} };
+      if (!v2.by[k]) v2.by[k] = Mt.buildIndex(v2.bank, { lang: k });
+      return v2.by[k];
     }
     /** a care intent's answer (S29, owner entry 147: the sensitive v2 intents): v2 bubbles without birth data and free of charge, with the
      *  help panel (ฝากใจ + hotlines) when the intent asks for it; with no usable answer (customers see approved rows only) the fixed
@@ -231,7 +235,7 @@
         return Promise.resolve(git ? careAnswer(gix, git, cls, free) : gambleFixed(cls, free));
       }
       // v2: the on-device matcher for chart questions (only with a v2 bank); the context is taken and given back only by a v2 answer
-      var ix = cls.kind === "chart" ? v2index() : null, mres = null, ctx = convo;
+      var ix = cls.kind === "chart" ? v2index(Mt && typeof Mt.langOfText === "function" ? Mt.langOfText(text, lang) : lang) : null, mres = null, ctx = convo;
       convo = null;
       // S39: a tapped TOPIC chip of the ask-back: that topic's intents as chips (best first for the question that was asked back)
       if (ix && opt && typeof opt.topic === "string" && ix.topics[opt.topic] && !opt.intent) {

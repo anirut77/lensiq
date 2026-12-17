@@ -38,6 +38,10 @@
 //   ("วางแผนขยายครอบครัวปีนี้ดีไหม") an ask-back whose FIRST chip is the correct intent is also accepted (directly and through the route);
 //   an answer must still be the correct intent. Every other M3 row and every other assertion byte-for-byte as relock 2.
 //   Field: ~/LENSIQ-field/evals/hoochat-s36b-1215/relock3/REASON.txt.
+// RE-LOCK 4 (2026-12-18, slot S39f, owner entry 171: the owner / CTO-checked EN / ZH phrasings imported as phrasings_en / phrasings_zh):
+//   K1's pins are taken on each intent line without those two new fields (the same pins, byte-for-byte as relock 3), and the two fields
+//   get their own pin (PIN.lang, langHash): every field of every intent line stays pinned (equal strictness). Everything else byte-for-byte.
+//   Field: ~/LENSIQ-field/evals/hoochat-s36b-1215/relock4/REASON.txt.
 const test = require("node:test");
 const assert = require("node:assert/strict");
 const { join } = require("node:path");
@@ -60,8 +64,20 @@ const PIN = {
   noKeywords: "00a4c303d7c2e818775cb45f873e6ad82b920ece03a10fc493cdf71cf2c22b7d", // intent lines of bank-r2 with keywords blanked
   sensitive: "e89df75443dce68b058ae53f231b1670f5b79bbf7c49e8bc276ccbbd2cc2d0a7", // hoochat/bank-v2/sensitive.jsonl (bank-r1 / r2)
   keywordsR2: "66c58433c01a0d0f6a705e74be66179bf2a07eec642c46a43cc73af1a90cbd51", // every intent's keywords, bank-r2
-  keywordsR3: "956c81ecdb56f5dc2b3e18371d133d3ca90f71b18b8d43f2d5396eebc59d1da6"  // every intent's keywords, bank-r3 (this round)
+  keywordsR3: "956c81ecdb56f5dc2b3e18371d133d3ca90f71b18b8d43f2d5396eebc59d1da6", // every intent's keywords, bank-r3 (this round)
+  lang: "689935e35b223256078892dac8f437bda104078e1374a7c16ec1158b8ad32cce" // relock 4: phrasings_en / phrasings_zh of every intent (S39f import)
 };
+/** S39f (owner entry 171): the EN / ZH phrasings of every intent (sorted by id), pinned; the Thai pins below leave these two fields out */
+function langHash(files) {
+  const rows = [];
+  for (const f of files) for (const l of f.text.split("\n")) { if (!l.trim()) continue; const r = JSON.parse(l); if (r.type === "intent") rows.push(r); }
+  rows.sort((a, b) => (a.id < b.id ? -1 : 1));
+  const h = createHash("sha256");
+  for (const r of rows) h.update(r.id + "\n" + JSON.stringify({ en: r.phrasings_en || [], zh: r.phrasings_zh || [] }) + "\n");
+  return h.digest("hex");
+}
+const thaiOf = r => { const c = { ...r }; delete c.phrasings_en; delete c.phrasings_zh; return c; };
+
 /** the reviewed keyword changes of this round (bank-r2 -> bank-r3); additions are appended in this order */
 const KW = {
   "business.close_business": { add: ["เลิกทำธุรกิจ", "เลิกทำแบรนด์", "เลิกทำร้าน", "เลิกค้าขาย", "วางมือ"] },
@@ -91,7 +107,7 @@ test("K1 bank-r3: only the reviewed keywords changed; topics, answers, phrasings
     if (!l.trim()) continue;
     const r = JSON.parse(l);
     if (r.type !== "intent") { h.update(f.name + "\n" + l + "\n"); continue; }
-    hn.update(f.name + "\n" + JSON.stringify({ ...r, keywords: null }) + "\n");
+    hn.update(f.name + "\n" + JSON.stringify({ ...thaiOf(r), keywords: null }) + "\n");
     hk.update(r.id + "\n" + JSON.stringify(r.keywords || []) + "\n");
     // the bank-r2 keywords, rebuilt from this round's list
     const x = KW[r.id], kw = r.keywords || [];
@@ -108,6 +124,7 @@ test("K1 bank-r3: only the reviewed keywords changed; topics, answers, phrasings
   }
   assert.equal(h.digest("hex"), PIN.nonIntent, "topics and answers byte-for-byte");
   assert.equal(hn.digest("hex"), PIN.noKeywords, "every intent line as bank-r2 apart from keywords (phrasings, labels, flags)");
+  assert.equal(langHash(files), PIN.lang, "phrasings_en / phrasings_zh as imported (S39f)");
   assert.equal(createHash("sha256").update(readFileSync(join(BANK_DIR, "sensitive.jsonl"))).digest("hex"), PIN.sensitive, "sensitive.jsonl untouched");
   assert.equal(hk2.digest("hex"), PIN.keywordsR2, "removing this round's changes gives back the bank-r2 keywords exactly");
   assert.equal(hk.digest("hex"), PIN.keywordsR3, "bank-r3 keywords pinned");
