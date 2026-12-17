@@ -70,6 +70,12 @@
 //   ("S42b fortune-deep.js": deep/ shipped on the public site only) and 162-164, 132 item 5; ~/LENSIQ-field/evals/ux-s10f-art4-1213/relock21/):
 // F6: the digest re-pinned for tools/build-site.mjs only (one ALLOW line for the deep reading library files + deep/ in isDevOnly:
 //   public test site only, never a customer bundle). Pins only: no assertion changed, nothing removed.
+// RE-LOCK relock22 (2026-12-18, slot S42b deep-s42b2-1217 on deep-s42b-1217 2b9a13f3, OWNER-APPROVED: owner inbox entries 164 / 170
+//   (S42b deep reading library) and 162-164, 132 item 5 (pins take labelled relocks); ~/LENSIQ-field/evals/ux-s10f-art4-1213/relock22/):
+// F6:
+//   the digest re-pinned for lensiq-config.js only: its full-line // comments (and one trailing comment) moved word for word
+//   into docs/CONFIG-NOTES.md to cut page weight (e2e headroom-1208 H1, privacy.html); same syntax tree, no code byte changed.
+//   Pins only: no assertion changed, nothing removed.
 "use strict";
 const test = require("node:test");
 const assert = require("node:assert/strict");
@@ -255,7 +261,8 @@ test("F6 switch OFF: zero byte change; inert when off on a system page", () => {
     "cat-health.html", "cat-hr.html", "cat-marketing.html", "cat-security.html", "cat-studio.html"].concat(PAGES.map(p => p + ".html"));
   const d = crypto.createHash("sha256");
   for (const f of FILES) d.update(f + "\0" + sha(f) + "\n");
-  assert.equal(d.digest("hex"), "28273d617339727456d3658fa448802a4fd25907a7154f4bba2e59031dfe0715", "pages + scripts as on main " +
+  assert.equal(d.digest("hex"), "58c10e932e95dbe2ee239219fad0735545f47348c4037422bce278144b0a0f7a", "pages + scripts as on main " +
+    "(S42b2 relock22: lensiq-config.js comments moved to docs, same syntax tree, owner entries 164 / 170; " +
     "(S42b relock21: tools/build-site.mjs deep/ ALLOW line + dev-only, owner entry 170 item 3; " +
     "(S42b relock20: lensiq-config.js LENSIQ_FORTUNE_DEEP line + beta-only loader, ?v=34 on the pages, owner entries 164 / 170; " +
     "S38 relock19: lensiq-config.js beta block + ?v=33 on the pages, build-site option B, owner entries 158 / 159 / 167; " +

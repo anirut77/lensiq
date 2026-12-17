@@ -79,6 +79,12 @@
 // K9:
 //   pins only: the tools/build-site.mjs sha256 pin re-pinned to its new bytes (one ALLOW line for deep/<system>/<lang>/<area>.json +
 //   deep/index.json, and deep/ added to isDevOnly so a customer bundle never carries it). No assertion changed, no pin removed.
+// RE-LOCK relock24 (2026-12-18, slot S42b deep-s42b2-1217 on deep-s42b-1217 2b9a13f3, OWNER-APPROVED: owner inbox entries 164 / 170
+//   (S42b deep reading library) and 162-164, 132 item 5 (pins take labelled relocks); ~/LENSIQ-field/evals/ux-s10c-deck-1213/relock24/):
+// K9:
+//   pins only: the lensiq-config.js sha256 pin re-pinned to its new bytes: its full-line // comments (and one trailing comment) moved word for word
+//   into docs/CONFIG-NOTES.md to cut page weight (e2e headroom-1208 H1, privacy.html); same syntax tree (tools/move-comments.mjs --same),
+//   no code byte changed. No assertion changed, no pin removed.
 "use strict";
 const test = require("node:test");
 const assert = require("node:assert/strict");
@@ -304,7 +310,7 @@ test("K9 readings byte-identical: tarot / share / brand / switch files unchanged
     // (P'Hoo / 胡哥, "วันควรระวัง", "Coming soon" / "即将推出"); every other pin unchanged
     "lensiq-ux-brand.js": "a76248ec565c797f5e4f3eb706abc28303666d583185656fb7da077bc8d45827",
     "lensiq-ux-today.js": "a317e3b747d9f5877d4811db2de464b90e2fcd29d411b9c5b3d420de4e4a03eb",
-    "lensiq-config.js": "f4aaa992ec178cd291e3d1e73cedec960431eb83fa3a52f1a661e4bf910d08a0",
+    "lensiq-config.js": "73023a00a01cdcf268ff55ab792350c85ac40b9ce42b0f87993a1629da0b5f48",
     "nav.js": "a845a62e0b65b9957e5bdcfba15b8303a39072ab9e372c1dc0254c347e6fd3f0",
     // RE-LOCK 5: build-site.mjs re-pinned to its owner-approved bytes (inbox 132 item 4: fakjai/ + art/ on the test site only)
     "tools/build-site.mjs": "949cda3f2ca6905f3fe1e0b9a9d4d6b16d2a8e59d760f3565bd519e0734c0497"

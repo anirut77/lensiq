@@ -75,3 +75,8 @@ e0c13fd62ca1509a2dd342f5719baa95a9555eff9758cb6854960002254b8a71  relock22/tests
 4b40835b8501190c2bbefa61d96306629b552fd5cdd1545740fa145bba30a65c  relock22/REASON.txt
 e0c13fd62ca1509a2dd342f5719baa95a9555eff9758cb6854960002254b8a71  tests/unit/ux-s10e-deck-1213.test.js  # repo file (same commit as lock 2026-12-17T15:53:27Z; field: ~/LENSIQ-field/evals/ux-s10e-deck-1213/relock22/tests/unit/ux-s10e-deck-1213.test.js)
 # field only relock22/REASON.txt (lock 2026-12-17T15:53:27Z: no repo file uses it)
+# RE-LOCK relock23 (2026-12-18, branch deep-s42b2-1217, owner entries 164 / 170, 132 item 5): relock23 (2026-12-18, slot S42b, branch deep-s42b2-1217 on deep-s42b-1217 2b9a13f3). OWNER-APPROVED: owner inbox entries ... full reason: ~/LENSIQ-field/evals/ux-s10e-deck-1213/relock23/REASON.txt
+# locked 2026-12-17T17:15:18Z (tools/eval-guard.mjs lock, 2 files)
+033aafba604da746205f8da926e3ccea9f91d57e2f714aee1bdfc010a95d2787  relock23/tests/unit/ux-s10e-deck-1213.test.js
+51d16630abe1bad147557165056e055dc0240be2555cae6731415d334c33301f  relock23/REASON.txt
+033aafba604da746205f8da926e3ccea9f91d57e2f714aee1bdfc010a95d2787  tests/unit/ux-s10e-deck-1213.test.js  # repo file (same commit as lock 2026-12-17T17:15:18Z; field: ~/LENSIQ-field/evals/ux-s10e-deck-1213/relock23/tests/unit/ux-s10e-deck-1213.test.js)
