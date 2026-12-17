@@ -248,3 +248,12 @@ check on input and on send: a crisis phrase sets the crisis state and sends noth
 migration 0023 (table beta_feedback) must be applied to EVERY Worker environment deployed from this code, not only lensiq-test:
 retention.js purges beta_feedback in the shared daily maintenance and health.js expects 0023 (runbook section 2). Tests:
 tests/unit/beta-s38-1216.test.js, tests/e2e/beta-s38-1216.e2e.mjs.
+
+Deep reading library (owner inbox 162 / 163 / 164 / 170, slot S42b): `window.LENSIQ_FORTUNE_DEEP` (default false). Only the
+`?beta=1` block above turns it on, and in beta the config appends `fortune-deep.js?v=1` once on tarot.html, horoscope.html and
+zodiac.html (the systems with data in `deep/index.json` today: tarot, birth day, zodiac; palm / face once their data is
+imported). Off = no script, no `deep/*.json` request, today's pages. On: after the reading, "อ่านเจาะลึก" with the chosen area
+open and every other area as a closed `<details>` whose `deep/<system>/<lang>/<area>.json` is fetched (same-origin GET) when it
+is opened; beta = the full rows (nothing locked, no price). A language, area or item the index or file does not have = nothing
+drawn for it. Not drawn in the crisis / calm state. `deep/` is published by `tools/build-site.mjs` on the public site only, never
+in a customer bundle. Tests: tests/unit/deep-s42b-1217.test.js.

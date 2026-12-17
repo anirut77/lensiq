@@ -27,6 +27,8 @@ window.LENSIQ_FORTUNE_CAUTIONS_DRAFTS = window.LENSIQ_FORTUNE_CAUTIONS_DRAFTS ==
 
 // period layer "ดวงช่วงนี้" (owner inbox 2026-11-21 entries 19/21/26; fortune-period.js): OFF for customers until the owner turns it on
 window.LENSIQ_FORTUNE_PERIOD = window.LENSIQ_FORTUNE_PERIOD === true;
+// deep reading library "อ่านเจาะลึก" (owner inbox 162-164 / 170, fortune-deep.js + deep/*.json): OFF; only the ?beta=1 block turns it on
+window.LENSIQ_FORTUNE_DEEP = window.LENSIQ_FORTUNE_DEEP === true;
 
 window.LENSIQ_COMPAT_V2 = window.LENSIQ_COMPAT_V2 === true;
 
@@ -177,12 +179,15 @@ window.LENSIQ_FORTUNE_THEME = window.LENSIQ_FORTUNE_THEME || "a";
   if (!on) return;
   ["LENSIQ_UX_ON", "LENSIQ_FORTUNE_PAID", "LENSIQ_FORTUNE_PLAN", "LENSIQ_FORTUNE_PERIOD", "LENSIQ_FORTUNE_CAUTIONS", "LENSIQ_FORTUNE_SOURCES",
     "LENSIQ_COMPAT_V2", "LENSIQ_PALM_V2", "LENSIQ_FACEREAD_TIER1", "LENSIQ_PET_ZODIAC"].forEach(function (k) { W[k] = true; });
+  W.LENSIQ_FORTUNE_DEEP = true; // deep reading library (owner entries 164 / 170)
   if (!d || typeof location === "undefined") return;
   var me = /** @type {any} */ (d.currentScript), dir = me && me.src ? me.src.replace(/[^/]*$/, "") : "", P = location.pathname;
   var add = function (/** @type {string} */ f) { var s = d.createElement("script"); s.src = dir + f; s.async = false; (d.head || d.documentElement).appendChild(s); };
   // nav.js runs before this file on the fortune pages, so it saw the paid switch off: load the paid layer here (entry 159)
   if (/\/(faceread|palm|horoscope|tarot|fengshui|numbers|iching|zodiac|astro|dream|bazi|taksa|lek7|lifegraph)\.html$/.test(P) && !W.LQPaid &&
     !d.querySelector('script[src*="fortune-paid.js"]')) { add("fortune-negstate.js?v=1"); add("fortune-paid.js?v=1"); }
+  // deep reading library (owner entries 164 / 170): the pages whose systems have library data today (tarot, birth day, zodiac)
+  if (/\/(tarot|horoscope|zodiac)\.html$/.test(P) && !d.querySelector('script[src*="fortune-deep.js"]')) add("fortune-deep.js?v=1");
   if (d.querySelector('script[src*="lensiq-beta.js"]')) return;
   if (/\/(faceread|palm|horoscope|tarot|iching|bazi|taksa|lek7|numbers|fengshui|dream|zodiac|compat|astro|lifegraph|planner|luckycolor|petread|report)\.html$/.test(P)) add("lensiq-beta.js?v=1");
 })(/** @type {any} */ (window), typeof document === "undefined" ? null : document);

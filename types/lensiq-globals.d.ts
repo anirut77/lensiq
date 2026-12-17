@@ -108,6 +108,8 @@ interface Window {
   /** paid depth on the fortune pages (owner order 2026-11-15, design only): off unless exactly true */
   LENSIQ_FORTUNE_PAID?: boolean;
   LENSIQ_FORTUNE_PERIOD?: boolean;
+  /** deep reading library (fortune-deep.js, owner inbox 164 / 170): off unless exactly true; only the ?beta=1 block of lensiq-config.js sets it */
+  LENSIQ_FORTUNE_DEEP?: boolean;
   /** UX round (owner entry 113): the ONE customer switch, off unless exactly true; LQUX.on() = switch or dev mode (lensiq-config.js / lensiq-ux.js) */
   LENSIQ_UX_ON?: boolean;
   LQUX?: any;
