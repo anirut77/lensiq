@@ -61,6 +61,11 @@
 // and 132 item 5 (?v relocks); ~/LENSIQ-field/evals/ux-s10f-art4-1213/relock19/): F6: the digest re-pinned for lensiq-config.js (beta block), its ?v=33 on
 // the pages and tools/build-site.mjs (option B).
 // Pins only: every assertion and every other pin unchanged; normal visitors (no ?beta=1) get the same switches as on main.
+// RE-LOCK relock20 (2026-12-17, slot S42b deep-s42b-1217 on main e56be713, OWNER-APPROVED: owner inbox entries 162 / 163 /
+//   164 ("Build fortune-deep.js behind a new OFF switch, beta turns it on") / 170 item 3, and 132 item 5 (?v and similar pins
+//   take labelled relocks); ~/LENSIQ-field/evals/ux-s10f-art4-1213/relock20/):
+// F6: the digest re-pinned for lensiq-config.js (LENSIQ_FORTUNE_DEEP default-false line + one beta-only loader line for
+//   fortune-deep.js) and its ?v=34 on the pages. Pins only: no assertion changed, nothing removed. Numbered past repo and field.
 "use strict";
 const test = require("node:test");
 const assert = require("node:assert/strict");
@@ -246,8 +251,9 @@ test("F6 switch OFF: zero byte change; inert when off on a system page", () => {
     "cat-health.html", "cat-hr.html", "cat-marketing.html", "cat-security.html", "cat-studio.html"].concat(PAGES.map(p => p + ".html"));
   const d = crypto.createHash("sha256");
   for (const f of FILES) d.update(f + "\0" + sha(f) + "\n");
-  assert.equal(d.digest("hex"), "bb92f638721bd13662fd48691dedcb861b2bd8d67b22ce6b4547a4b270c788d3", "pages + scripts as on main " +
-    "(S38 relock19: lensiq-config.js beta block + ?v=33 on the pages, build-site option B, owner entries 158 / 159 / 167; " +
+  assert.equal(d.digest("hex"), "ac8afb5a2f8b4276d0eb79e64c46a8a6722af9982dff5a8874f4968b20c65a3c", "pages + scripts as on main " +
+    "(S42b relock20: lensiq-config.js LENSIQ_FORTUNE_DEEP line + beta-only loader, ?v=34 on the pages, owner entries 164 / 170; " +
+    "S38 relock19: lensiq-config.js beta block + ?v=33 on the pages, build-site option B, owner entries 158 / 159 / 167; " +
     "S34c relock15: lensiq-ux.js art ?v=5 only; S34 relock14: lensiq-ux.js art ?v=4 only; S23c relock11: i18n ?v on tarot / horoscope / booth .html; S15 relock2: build-site, " +
     "lensiq-ux.js; S21 relock3: booth / faceread / teamface .html, owner entry 140; S20 relock5: lensiq-facevault.js ?v=2 on " +
     "attendance / booth / customers / exam / exam-hall / exam-lab)");

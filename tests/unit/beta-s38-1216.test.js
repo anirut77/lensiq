@@ -68,6 +68,13 @@
 //   - item 2: C13 added: the comment box is created with createElement("textarea") (visible to the crisis scanners), carries
 //     data-lq-crisis-live, is checked on input and again on send before the one fetch, and is not sent where no crisis net is
 //     loaded; its inventory row (.lq-beta textarea, maxlength 300, phrase) and docs row exist. C7's payload and its 300 cap unchanged.
+// RE-LOCK relock7 (2026-12-17, slot S42b deep-s42b-1217 on main e56be713, OWNER-APPROVED: owner inbox entries 162 / 163 /
+//   164 ("Build fortune-deep.js behind a new OFF switch, beta turns it on") / 170 item 3, and 132 item 5 (?v and similar pins
+//   take labelled relocks); ~/LENSIQ-field/evals/beta-s38-1216/relock7/):
+//   BETA_ON gains exactly one owner-approved switch, LENSIQ_FORTUNE_DEEP (owner entry 164: "a new OFF switch, beta turns it on").
+//   Stricter or equal: C1 now also requires its own default-false line and false for a normal visitor; C2 still requires that ONLY
+//   the approved list (now with it) differs from a normal visitor; C3 / C4 (kiosk, booth, customer bundle: off) cover it too.
+//   No assertion removed or loosened; the e2e half is unchanged.
 const test = require("node:test");
 const assert = require("node:assert/strict");
 const fs = require("node:fs");
@@ -83,7 +90,8 @@ const read = f => fs.readFileSync(path.join(ROOT, f), "utf8");
 const THAI = /[\u0E00-\u0E7F]/;
 const FIELDS = ["lang", "page", "rating", "section", "text", "ts", "version"];
 const BETA_ON = ["LENSIQ_UX_ON", "LENSIQ_FORTUNE_PAID", "LENSIQ_FORTUNE_PLAN", "LENSIQ_FORTUNE_PERIOD", "LENSIQ_FORTUNE_CAUTIONS",
-  "LENSIQ_FORTUNE_SOURCES", "LENSIQ_COMPAT_V2", "LENSIQ_PALM_V2", "LENSIQ_FACEREAD_TIER1", "LENSIQ_PET_ZODIAC"];
+  "LENSIQ_FORTUNE_SOURCES", "LENSIQ_COMPAT_V2", "LENSIQ_PALM_V2", "LENSIQ_FACEREAD_TIER1", "LENSIQ_PET_ZODIAC",
+  "LENSIQ_FORTUNE_DEEP"]; // relock7 (owner entries 164 / 170): the deep reading switch, default false, on only in beta
 const READING_PAGES = ["faceread", "palm", "horoscope", "tarot", "iching", "bazi", "taksa", "lek7", "numbers", "fengshui", "dream", "zodiac",
   "compat", "astro", "lifegraph", "planner", "luckycolor", "petread", "report"];
 // synthetic contact shapes, built at run time (no phone- or e-mail-shaped literal in the repo)
