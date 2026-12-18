@@ -46,7 +46,7 @@ export const ALLOW = [
   /^share\/og-[a-z]+\.png$/,     // share preview images, one per category (tools/share-src/)
   /^LICENSE$/, /^LICENSES\/[^/]+$/, // attribution notices for the bundled third-party models/libraries
   /^dev-updates\/[\w-]+\.(html|js|css|json)$/, // dev-only "updated" dots (owner inbox 91/92): public test site only, never a customer bundle
-  /^deep\/(index|[a-z]+\/(th|en|zh)\/[a-z]+)\.json$/, // deep reading library of fortune-deep.js (owner inbox 170 item 3): public TEST site only (dev-only below)
+  /^deep\/(index|[a-z][a-z0-9]*\/(th|en|zh)\/[a-z]+)\.json$/, // deep reading library of fortune-deep.js (owner inbox 170 item 3): public TEST site only (dev-only below)
   // owner inbox 132.4: the venting module and the new art on the public TEST site only (dev-only below: never a customer bundle)
   /^fakjai\/[\w-]+\.(html|js|css)$/, /^art\/(ux|brand)\/[\w-]+\.(avif|webp|png|jpg)$/
 ];
