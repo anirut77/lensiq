@@ -155,7 +155,8 @@ test("D4 switch OFF: budget pages and cat-* pages keep their bytes; MODULES as o
     "cat-security.html": "3f02aa7bf11c821e675ac32b1e28e99ef57d70ecb001bbc97253c08d48f21612",
     "cat-studio.html": "0994347eb3deba681c0e5f3b3aacbfa58654d04c9edb55b2373d58564616340e",
     "nav.js": "a845a62e0b65b9957e5bdcfba15b8303a39072ab9e372c1dc0254c347e6fd3f0",
-    "tools/build-site.mjs": "949cda3f2ca6905f3fe1e0b9a9d4d6b16d2a8e59d760f3565bd519e0734c0497" // relock1: owner inbox 132 item 4
+    // relock18 (S42h, owner entry 176, parked 151): build-site re-pinned: deep/ system segment [a-z][a-z0-9]* (lek7), nothing else
+    "tools/build-site.mjs": "bb9835e1c2b5f0254091b92a90fd8fe244ecd4e66beb13f246c569f7fc297eac" // relock1: owner inbox 132 item 4
   };
   for (const [f, h] of Object.entries(PIN)) assert.equal(sha(f), h, f + " bytes as on main 41d0baae (build-site: S15 relock1)");
   const mods = /var MODULES = \[([^\]]*)\]/.exec(read("lensiq-ux.js"));

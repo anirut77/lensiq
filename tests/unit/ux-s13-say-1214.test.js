@@ -499,7 +499,8 @@ test("A8 switch OFF: zero bytes, zero requests; speech never touched", () => {
     "lensiq-ux.js": "2fbf9039838292d19a40ea743e2e2ba347289742dad283864b027b379881a324", // relock12 (?v=4 only), relock14 (?v=5 only)
     "lensiq-config.js": "73023a00a01cdcf268ff55ab792350c85ac40b9ce42b0f87993a1629da0b5f48",
     "nav.js": "a845a62e0b65b9957e5bdcfba15b8303a39072ab9e372c1dc0254c347e6fd3f0",
-    "tools/build-site.mjs": "949cda3f2ca6905f3fe1e0b9a9d4d6b16d2a8e59d760f3565bd519e0734c0497",
+    // relock22 (S42h, owner entry 176, parked 151): build-site re-pinned: deep/ system segment [a-z][a-z0-9]* (lek7), nothing else
+    "tools/build-site.mjs": "bb9835e1c2b5f0254091b92a90fd8fe244ecd4e66beb13f246c569f7fc297eac",
   };
   // relock3 (S19 language batch, owner entry 137): zodiac / numbers / iching / dream.html carry the S19 ?v bumps; other pins as on main b2137093
   for (const [f, h] of Object.entries(PIN)) assert.equal(sha(f), h, f + " bytes as on main b2137093");

@@ -29,7 +29,9 @@ const TOOL = path.join(ROOT, "tools", "deep-import.mjs");
 const D = () => import(pathToFileURL(TOOL).href);
 const DP = require(path.join(ROOT, "fortune-deep.js"));
 const AREAS = ["overview", "love", "work", "money", "wellbeing", "family", "study"];
-const SYSTEMS = ["tarot", "birthday", "zodiac"];
+// relock1 (S42h, owner entries 173 / 175 / 176, parked 151): deep/ holds the eleven importer systems; fortune-deep.js reads READS
+const SYSTEMS = ["tarot", "birthday", "zodiac", "palm", "face", "astro", "compat", "iching", "pet", "taksa", "lek7"];
+const READS = ["tarot", "birthday", "zodiac", "palm", "face"];
 const FOREIGN10 = ["tarot.m02.wellbeing.upright", "tarot.m05.wellbeing.reversed", "tarot.m12.wellbeing.upright", "tarot.m13.wellbeing.reversed",
   "tarot.m16.work.upright", "tarot.wands06.wellbeing.reversed", "tarot.wands08.wellbeing.reversed", "tarot.wands10.wellbeing.upright",
   "tarot.cups06.work.upright", "tarot.cups07.work.reversed"];
@@ -104,7 +106,8 @@ test("E4 no developer note in any user-facing text or item_th; every row carries
 test("E5 index.json and the disk agree; the path shape; build-site publishes exactly the index and the indexed files", async () => {
   const listed = [];
   for (const [system, L] of Object.entries(INDEX.files)) for (const [lang, A] of Object.entries(L)) for (const [area, f] of Object.entries(A)) {
-    assert.match(f, /^[a-z]+\/(th|en|zh)\/[a-z]+\.json\?v=[0-9a-f]{12}$/, f);
+    assert.match(f, /^[a-z][a-z0-9]*\/(th|en|zh)\/[a-z]+\.json\?v=[0-9a-f]{12}$/, f); // relock1: lek7 (entry 176)
+    assert.ok(SYSTEMS.includes(system), system);
     const rel = f.replace(/\?.*$/, "");
     assert.equal(rel, system + "/" + lang + "/" + area + ".json");
     assert.ok(AREAS.includes(area), area);
@@ -112,7 +115,7 @@ test("E5 index.json and the disk agree; the path shape; build-site publishes exa
     listed.push(rel);
   }
   assert.deepEqual(walk(DEEP), listed.concat(["index.json", "manifest.json"]).sort(), "every file on disk is indexed (plus index and manifest)");
-  const ALLOW = /^deep\/(index|[a-z]+\/(th|en|zh)\/[a-z]+)\.json$/;
+  const ALLOW = /^deep\/(index|[a-z][a-z0-9]*\/(th|en|zh)\/[a-z]+)\.json$/; // relock1: the owner-approved pattern (entry 176)
   assert.ok(fs.readFileSync(path.join(ROOT, "tools", "build-site.mjs"), "utf8").includes(ALLOW.source), "build-site pattern unchanged");
   for (const p of walk(DEEP)) assert.equal(ALLOW.test("deep/" + p), p !== "manifest.json", p);
   const B = await import(pathToFileURL(path.join(ROOT, "tools", "build-site.mjs")).href);
@@ -135,10 +138,13 @@ test("E6 the manifest holds no row text", () => {
 });
 
 test("E7 deep/ holds tarot / birthday / zodiac only; systems the page never asks for draw nothing", () => {
+  // relock1: exactly the eleven imported systems, in importer order, in the index, the manifest and on disk
   assert.deepEqual(Object.keys(INDEX.files), SYSTEMS);
   assert.deepEqual(Object.keys(MAN.systems), SYSTEMS);
   assert.deepEqual(Object.keys(INDEX.orientations), SYSTEMS);
-  for (const s of ["palm", "face"]) assert.equal(DP.fileOf(INDEX, s, "th", "love"), null, s + " (S42b S6)");
+  assert.deepEqual([...new Set(walk(DEEP).filter(p => p.includes("/")).map(p => p.split("/")[0]))].sort(), SYSTEMS.slice().sort());
+  // relock1: palm / face are indexed (fileOf finds them) but their domains give no keys below; batch-4 systems resolve to nothing
+  for (const s of SYSTEMS.filter(x => !READS.includes(x))) for (const a of AREAS) assert.equal(DP.fileOf(INDEX, s, "th", a), null, s + " " + a);
   for (const bad of [{ domain: "palm", items: [{ id: "life.long" }] }, { domain: "faceread", items: [{ id: "brow.sword" }] },
     { domain: "face", items: [{ id: "brow.sword" }] }, { domain: "astro", items: [{ id: "sun.aries" }] }]) assert.equal(DP.keysOf(bad), null, bad.domain);
   const more = JSON.parse(JSON.stringify(INDEX));
@@ -146,24 +152,28 @@ test("E7 deep/ holds tarot / birthday / zodiac only; systems the page never asks
   more.files.horoscope = { th: { love: "horoscope/th/love.json?v=abcdef123456" } };
   for (const s of ["astro", "horoscope"]) assert.equal(DP.fileOf(more, s, "th", "love"), null, s);
   for (const s of SYSTEMS) for (const a of AREAS) assert.equal(DP.fileOf(more, s, "th", a), DP.fileOf(INDEX, s, "th", a), s + " " + a);
-  for (const s of SYSTEMS) for (const a of AREAS) assert.ok(DP.fileOf(INDEX, s, "th", a), s + " " + a + " indexed");
+  for (const s of READS) for (const a of AREAS) assert.ok(DP.fileOf(INDEX, s, "th", a), s + " " + a + " indexed");
 });
 
 test("E8 this import: counts per system, draft status, rejected ids listed, total size", () => {
   const count = s => ROWS.filter(r => r.system === s && r.lang === "th").length;
-  assert.deepEqual(SYSTEMS.map(count), [1016, 55, 76]);
-  assert.equal(ROWS.length, 1147);
-  assert.equal(MAN.totals.rows, 1147);
+  // relock1 (standing approval, owner entry 173): the counts of the S42h import (base + fix devnotes + fix3 layers, --strict)
+  assert.deepEqual(SYSTEMS.map(count), [1089, 56, 84, 260, 338, 205, 141, 209, 132, 381, 63]);
+  assert.equal(ROWS.length, 2958);
+  assert.equal(MAN.totals.rows, 2958);
   assert.ok(ROWS.every(r => r.status === "draft"), "every row is a draft");
   assert.ok(ROWS.every(r => r.lang === "th"), "Thai only in this import");
-  assert.equal(MAN.import.rejected.length, 85);
+  assert.equal(MAN.import.rejected.length, 53);
   const have = new Set(ROWS.map(r => r.row_id));
   for (const x of MAN.import.rejected) assert.ok(!have.has(x.row_id), "rejected but committed: " + x.row_id);
-  for (const id of FOREIGN10) assert.ok(!have.has(id), id);
+  // relock1: the 10 rows came back as fix3 replacement rows; E1 (strict) and E3 (no foreign script in a TH row) hold for them
+  for (const id of FOREIGN10) assert.ok(!have.has(id) || ROWS.filter(r => r.row_id === id).every(r => !textsOf(r).some(t => /[֐-׿؀-ۿЀ-ӿ가-힯぀-ヿ一-鿿]/.test(t))), id);
   const byRule = {};
   for (const x of MAN.import.rejected) for (const r of x.rules) byRule[r] = (byRule[r] || 0) + 1;
-  assert.deepEqual(byRule, { "R08-unsafe": 51, "R09-certainty": 3, "R09-medical": 1, "R12-dup-exact": 6, "R12-dup-kb": 15, "R13-foreign": 11,
-    "R14-devnote": 2 });
+  assert.deepEqual(byRule, { "R02-ambiguous": 24, "R02-item": 6, "R02-system": 2, "R04-key": 9, "R04-row_id": 14, "R08-unsafe": 15, "R09-certainty": 3,
+    "R13-foreign": 1 });
   const total = walk(DEEP).reduce((s, p) => s + fs.statSync(path.join(DEEP, p)).size, 0);
-  assert.ok(total <= 3.5 * 1024 * 1024, "deep/ total " + total + " B");
+  // relock1 (owner entry 176, parked 151): cap raised to fit batch 4 (lazy-loaded on tap, never precached); per-file caps of
+  // S42a D12 (600 KB raw / 150 KB gzip) unchanged
+  assert.ok(total <= 8 * 1024 * 1024, "deep/ total " + total + " B");
 });

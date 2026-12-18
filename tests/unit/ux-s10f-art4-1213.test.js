@@ -261,8 +261,9 @@ test("F6 switch OFF: zero byte change; inert when off on a system page", () => {
     "cat-health.html", "cat-hr.html", "cat-marketing.html", "cat-security.html", "cat-studio.html"].concat(PAGES.map(p => p + ".html"));
   const d = crypto.createHash("sha256");
   for (const f of FILES) d.update(f + "\0" + sha(f) + "\n");
-  assert.equal(d.digest("hex"), "58c10e932e95dbe2ee239219fad0735545f47348c4037422bce278144b0a0f7a", "pages + scripts as on main " +
-    "(S42b2 relock22: lensiq-config.js comments moved to docs, same syntax tree, owner entries 164 / 170; " +
+  assert.equal(d.digest("hex"), "834bb1f2a50a9ac2e39c879921fb76810cadf75f7464b1a4518248b76c673945", "pages + scripts as on main " +
+    "(S42h relock23: tools/build-site.mjs deep/ system segment [a-z][a-z0-9]* for lek7, owner entry 176; " +
+    "S42b2 relock22: lensiq-config.js comments moved to docs, same syntax tree, owner entries 164 / 170; " +
     "(S42b relock21: tools/build-site.mjs deep/ ALLOW line + dev-only, owner entry 170 item 3; " +
     "(S42b relock20: lensiq-config.js LENSIQ_FORTUNE_DEEP line + beta-only loader, ?v=34 on the pages, owner entries 164 / 170; " +
     "S38 relock19: lensiq-config.js beta block + ?v=33 on the pages, build-site option B, owner entries 158 / 159 / 167; " +
