@@ -483,14 +483,26 @@ export function validate(parsed, opts = {}) {
   // coverage per system x lang present in the input (a key is present when a structurally whole row names it, even a
   // rejected one: rejected rows are listed on their own). COVER: the required areas, then other areas of the 7 up to count;
   // a missing other area is named <system>.<id>.any<k>.<orientation>.<lang>
+  const missing = coverageMissing(items.filter(it => it.ok).map(it => it.row), kb);
+  const errors = [];
+  for (const it of items) for (const rule of [...it.rules].sort()) errors.push({ file: it.file, line: it.line, row_id: safeId(it.row.row_id), rule });
+  for (const k of missing) errors.push({ file: null, line: null, row_id: k, rule: "R05-coverage" });
+  // the status is the importer's own: an accepted row is a draft, whatever the input said (the input object is not changed)
+  const acceptedSrc = items.filter(it => it.ok && it.rules.size === 0).map(it => it.row);
+  const accepted = acceptedSrc.map(r => r.status === "draft" ? r : { ...r, status: "draft" });
+  return { accepted, acceptedSrc, errors, warnings, missing, rows: items.length };
+}
+/** coverage gaps of structurally whole rows (validate's R05 rule; S42h: also run on the accepted rows alone, for the manifest)
+ *  @param {any[]} rows @returns {string[]} missing keys <system>.<id>.<area or any<k>>.<orientation>.<lang> */
+export function coverageMissing(rows, kb = loadKB()) {
   const missing = [];
-  const present = new Set(items.filter(it => it.ok && sysOf(it.row.system) && LANGS.includes(it.row.lang)).map(it => it.row.system + "|" + it.row.lang));
+  const present = new Set(rows.filter(r => sysOf(r.system) && LANGS.includes(r.lang)).map(r => r.system + "|" + r.lang));
   const have = new Map();
-  for (const it of items) {
-    if (!it.ok || !AREAS.includes(it.row.area)) continue;
-    const k = [it.row.system, it.row.item_id, it.row.orientation, it.row.lang].join("|");
+  for (const r of rows) {
+    if (!AREAS.includes(r.area)) continue;
+    const k = [r.system, r.item_id, r.orientation, r.lang].join("|");
     if (!have.has(k)) have.set(k, new Set());
-    have.get(k).add(it.row.area);
+    have.get(k).add(r.area);
   }
   for (const sl of [...present].sort((a, b) => cmpSL(a, b))) {
     const [system, lang] = sl.split("|"), cov = COVER[system];
@@ -508,14 +520,9 @@ export function validate(parsed, opts = {}) {
       missing.push(...perArea.map(x => x[2]), ...extra.map(x => x[2]));
     }
   }
-  const errors = [];
-  for (const it of items) for (const rule of [...it.rules].sort()) errors.push({ file: it.file, line: it.line, row_id: safeId(it.row.row_id), rule });
-  for (const k of missing) errors.push({ file: null, line: null, row_id: k, rule: "R05-coverage" });
-  // the status is the importer's own: an accepted row is a draft, whatever the input said (the input object is not changed)
-  const acceptedSrc = items.filter(it => it.ok && it.rules.size === 0).map(it => it.row);
-  const accepted = acceptedSrc.map(r => r.status === "draft" ? r : { ...r, status: "draft" });
-  return { accepted, acceptedSrc, errors, warnings, missing, rows: items.length };
+  return missing;
 }
+
 /** a row id fit to print (ids only: never free text that a broken row may carry in that field) */
 const safeId = v => typeof v === "string" && /^[A-Za-z0-9_.-]{1,120}$/.test(v) ? v : null;
 function cmpSL(a, b) {
@@ -762,7 +769,9 @@ export function run(argv, log = console.log) {
   if (tsvPath) report.rejectsTsv = rejected.reduce((n, x) => n + x.rules.length, 0);
   const failed = res.errors.length > 0;
   if (outDir && (!failed || partial)) {
-    const files = build(res.accepted, { rejected, missing: res.missing }, { kb });
+    // S42h: the manifest also names the gaps the rejected rows leave (coverage of the accepted rows alone), after the input's
+    const known = new Set(res.missing), missing = res.missing.concat(coverageMissing(res.accepted, kb).filter(k => !known.has(k)));
+    const files = build(res.accepted, { rejected, missing }, { kb });
     writeTree(resolve(outDir), files);
     report.written = [...files].map(([p, b]) => ({ path: p, bytes: b.length, gzip: gzipSync(b, { level: 9 }).length }));
   }
