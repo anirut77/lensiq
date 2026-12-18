@@ -325,7 +325,8 @@ test("D8 determinism: input order changes neither the errors nor the bytes", asy
   for (const [p, b] of b1) assert.ok(b.equals(b2.get(p)), p);
 });
 
-const FILE_RE = /^(index|manifest)\.json$|^(tarot|birthday|zodiac|palm|face)\/(th|en|zh)\/(overview|love|work|money|wellbeing|family|study)\.json$/;
+// relock1 (S42h, owner entry 176, parked 151): the eleven importer systems (batch 4 adds astro / compat / iching / pet / taksa / lek7)
+const FILE_RE = /^(index|manifest)\.json$|^(tarot|birthday|zodiac|palm|face|astro|compat|iching|pet|taksa|lek7)\/(th|en|zh)\/(overview|love|work|money|wellbeing|family|study)\.json$/;
 
 test("D9 never split by item: one file per system x language x area", async () => {
   const d = await D();
@@ -338,7 +339,11 @@ test("D9 never split by item: one file per system x language x area", async () =
   const ids = Object.keys(d.SYSTEMS).flatMap(s => kb[s].ids);
   for (const p of walk(DEEP)) {
     assert.match(p, FILE_RE, "deep/" + p);
-    for (const id of ids) assert.ok(!p.includes(id + ".") && !p.includes(id + "/"), "deep/" + p + " names item " + id);
+    // relock1: the system folder is checked by FILE_RE (an exact system name: "lek7/" is not iching hexagram "7"); the rest of the
+    // path never names an item
+    const rest = p.includes("/") ? p.slice(p.indexOf("/") + 1) : p;
+    assert.ok(!p.includes("/") || Object.keys(d.SYSTEMS).includes(p.slice(0, p.indexOf("/"))), "deep/" + p + ": system folder");
+    for (const id of ids) assert.ok(!rest.includes(id + ".") && !rest.includes(id + "/"), "deep/" + p + " names item " + id);
   }
 });
 

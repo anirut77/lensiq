@@ -196,7 +196,8 @@ test("E5 switch OFF: zero new requests and zero byte change on the pages; readin
     "tarot.html": "e8529683ab4618db3df4a73aa3c4ca6d40e3f34c47e25dfa26db80f665d078de", // relock8 (S23c: ?v of zh-fortune-tarot.js / zh-kb-siamsee.js only)
     "lek7.html": "56e90954bff8e82223c4ca41fe927d344bad895146237f80af05bf91998b9aba", // relock8 (S23c: ?v of zh-fortune-lifecal.js / zh-kb-lifecal.js only)
     "nav.js": "a845a62e0b65b9957e5bdcfba15b8303a39072ab9e372c1dc0254c347e6fd3f0",
-    "tools/build-site.mjs": "949cda3f2ca6905f3fe1e0b9a9d4d6b16d2a8e59d760f3565bd519e0734c0497", // relock2 (owner inbox 132.4)
+    // relock24 (S42h, owner entry 176, parked 151): build-site re-pinned: deep/ system segment [a-z][a-z0-9]* (lek7), nothing else
+    "tools/build-site.mjs": "bb9835e1c2b5f0254091b92a90fd8fe244ecd4e66beb13f246c569f7fc297eac", // relock2 (owner inbox 132.4)
     "lensiq-ux.js": "2fbf9039838292d19a40ea743e2e2ba347289742dad283864b027b379881a324", // relock2 (132.5: art ?v=2 only), relock11 (?v=4 only), relock15 (?v=5 only)
     "lensiq-config.js": "73023a00a01cdcf268ff55ab792350c85ac40b9ce42b0f87993a1629da0b5f48",
     "tarot-kb.js": "2925fc289569f90a2673bc57c606ddbbee58bba890b610fd3832bab121a3d308",

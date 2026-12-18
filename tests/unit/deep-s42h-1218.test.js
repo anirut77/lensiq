@@ -1,0 +1,226 @@
+"use strict";
+// tests/unit/deep-s42h-1218.test.js — slot S42h, owner entries 173 / 175 / 176: deep/ re-imported with all eleven systems (tarot,
+// birthday, zodiac, palm, face + batch 4: astro, compat, iching, pet, taksa, lek7) from the Codex base files and two replacement
+// layers (content/deep/fix/*-devnotes.jsonl, then content/deep/fix3/*.jsonl), under --strict --partial. Written and locked
+// BEFORE the tool change and the import (~/LENSIQ-field/evals/deep-s42h-1218/, evals-locks/deep-s42h-1218.sha256). The S42a-S42g
+// tests stay as locked or take the owner-approved relocks of entry 176 (S42a D9, S42b S6, S42e E5 / E7 / E8 + the build-site
+// pattern for lek7); R01-R14 and --strict are not loosened. No row text in this file.
+//
+// The import, reproducible (read-only copies of ~/Desktop/LENSIQ-review/content/deep/ in a scratch folder X):
+//   cp content/deep/*-all.jsonl X/base/            (tarot birth zodiac palm face astro compat iching pet taksa lek7)
+//   cp content/deep/fix/{tarot,birth,palm,zodiac}-devnotes.jsonl X/fix/   (fix/face-devnotes.jsonl does not parse: its rows are
+//                                                    joined by a literal backslash-n; fix3/face-devnotes.jsonl is its re-save)
+//   cp content/deep/fix3/*.jsonl X/fix3/
+//   node tools/deep-layers.mjs --in X/base --layer X/fix --layer X/fix3 --out X/merged
+//   node tools/deep-import.mjs --in X/merged --strict --partial --out deep --rejects-tsv ux/deep-rejects-batch5.tsv
+// (content/deep/fix/*-rejects-*.jsonl are not a layer: 113 of their 139 ids are replaced again by fix3, the coordinator's job
+// names fix devnotes + fix3 only.)
+//   H1 tools/deep-layers.mjs: layers in order (a later layer wins), one layer holding different rows for one id is a conflict
+//      (that layer leaves the id as it was, reported), identical repeats count once, orphans are reported and never added,
+//      unreadable lines are reported, lines no layer replaces keep their own bytes (duplicated base ids too), replacement lines
+//      are copied verbatim; the report holds ids, files, lines and counts only
+//   H2 the importer's manifest also names the coverage gaps that rejected rows leave (the gaps of the accepted rows alone), so
+//      every gap of the committed rows is reported (S42a D11 on overview + 2 systems); validate() and the report are unchanged
+//   H3 the committed deep/: exactly the eleven systems in index, manifest and on disk, in importer order; counts of this import
+//   H4 every committed row passes the importer CLI with --strict (0 row errors); no duplicate row_id / key; every row a draft
+//      in Thai with item_th; no developer note; no foreign script in a TH row; the manifest holds no row text
+//   H5 shipping: build-site publishes exactly deep/index.json + every indexed file (lek7 included: the approved pattern), never
+//      the manifest, nothing for a customer bundle; sw.js / pages / nav.js / lensiq-config.js never name deep/
+//   H6 fortune-deep.js reads only its own systems: the six batch-4 systems draw nothing (fileOf null even though indexed); palm /
+//      face / other domains give no keys (keysOf null), so the pages draw nothing new
+const test = require("node:test");
+const assert = require("node:assert/strict");
+const fs = require("node:fs");
+const os = require("node:os");
+const path = require("node:path");
+const zlib = require("node:zlib");
+const { spawnSync } = require("node:child_process");
+const { pathToFileURL } = require("node:url");
+
+const ROOT = path.join(__dirname, "..", "..");
+const DEEP = path.join(ROOT, "deep");
+const TOOL = path.join(ROOT, "tools", "deep-import.mjs");
+const LAYERS = path.join(ROOT, "tools", "deep-layers.mjs");
+const D = () => import(pathToFileURL(TOOL).href);
+const DP = require(path.join(ROOT, "fortune-deep.js"));
+const AREAS = ["overview", "love", "work", "money", "wellbeing", "family", "study"];
+const ALL = ["tarot", "birthday", "zodiac", "palm", "face", "astro", "compat", "iching", "pet", "taksa", "lek7"];
+const NEW = ["astro", "compat", "iching", "pet", "taksa", "lek7"];
+
+const tmp = () => fs.mkdtempSync(path.join(os.tmpdir(), "deep-s42h-"));
+const run = (tool, args) => spawnSync(process.execPath, [tool, ...args], { encoding: "utf8", timeout: 240000 });
+const line = (id, t) => JSON.stringify({ row_id: id, why: t });
+function walk(d, base = d, out = []) {
+  for (const e of fs.readdirSync(d, { withFileTypes: true })) {
+    const p = path.join(d, e.name);
+    if (e.isDirectory()) walk(p, base, out); else out.push(path.relative(base, p).split(path.sep).join("/"));
+  }
+  return out.sort();
+}
+
+/* ---------------- synthetic rows (benign Thai word salad, deterministic) ---------------- */
+const WORDS = ("วางแผน ทบทวน จังหวะ ความตั้งใจ บันทึก สังเกต เป้าหมาย เพื่อนร่วมทาง มุมมอง ข้อตกลง เวลาว่าง สมาธิ หนังสือ บทสนทนา " +
+  "ความชัดเจน คำถาม รายการ ลำดับ เรียบง่าย สม่ำเสมอ อบอุ่น เปิดใจ ตารางเวลา ห้องทำงาน แผนสำรอง ความถนัด การฝึก ต้นไม้ ทางเดิน " +
+  "ดนตรี ภาพวาด ครอบครัว น้ำใจ รอยยิ้ม กาแฟ ระเบียง สายลม ทะเล ภูเขา ตะเกียง แสงเช้า สมุด ปากกา กระเป๋า จักรยาน สวนหลังบ้าน").split(" ");
+function rng(seed) {
+  let h = 2166136261;
+  for (const c of seed) h = Math.imul(h ^ c.charCodeAt(0), 16777619) >>> 0;
+  return () => { h = (h + 0x6d2b79f5) >>> 0; let t = h; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
+}
+function salad(seed, min) {
+  const r = rng(seed), out = [];
+  while ([...out.join(" ")].length < min) out.push(WORDS[Math.floor(r() * WORDS.length)]);
+  return out.join(" ");
+}
+function row(system, item, area) {
+  const base = [system, item, area, "na"].join("."), s = base + "|";
+  return { system, item_id: item, item_th: "รายการทดสอบ", area, orientation: "na", lang: "th", row_id: base, status: "draft",
+    why: salad(s + "why", 60), deep_points: [0, 1, 2, 3].map(i => salad(s + "dp" + i, 70)), time_hint: salad(s + "time", 30),
+    actions: [0, 1].map(i => salad(s + "act" + i, 35)), question_hooks: [0, 1].map(i => salad(s + "hook" + i, 25)) };
+}
+
+test("H1 tools/deep-layers.mjs: later layer wins, conflicts and orphans reported, untouched lines keep their bytes", () => {
+  const dir = tmp(), B = path.join(dir, "base"), L1 = path.join(dir, "l1"), L2 = path.join(dir, "l2"), OUT = path.join(dir, "out");
+  for (const d of [B, L1, L2]) fs.mkdirSync(d);
+  // base: a, b, c, d, a duplicated id x (two different lines), and a line with spacing the tool must keep as is
+  const base = [line("a", "a0"), line("b", "b0"), line("c", "c0"), line("x", "x-first"), line("x", "x-second"), "{ \"row_id\": \"d\",  \"why\": \"d0\" }"];
+  fs.writeFileSync(path.join(B, "s-all.jsonl"), base.join("\n") + "\n");
+  fs.writeFileSync(path.join(B, "_skip.jsonl"), line("a", "never") + "\n");
+  // layer 1: a and b replaced, c replaced twice with different text (conflict), an orphan, an unreadable line
+  fs.writeFileSync(path.join(L1, "f1.jsonl"), [line("a", "a1"), line("b", "b1"), line("c", "c1"), line("zz", "orphan")].join("\n") + "\n");
+  fs.writeFileSync(path.join(L1, "f2.jsonl"), [line("c", "c1-other"), "{broken"].join("\n") + "\n");
+  // layer 2: a again (later wins), b twice identical (counts once), spacing kept verbatim
+  const a2 = "{\"row_id\":\"a\",   \"why\":\"a2\"}";
+  fs.writeFileSync(path.join(L2, "g.jsonl"), [a2, line("b", "b2"), line("b", "b2")].join("\n") + "\n");
+  const o = run(LAYERS, ["--in", B, "--layer", L1, "--layer", L2, "--out", OUT, "--json"]);
+  assert.equal(o.status, 0, o.stderr);
+  const rep = JSON.parse(o.stdout);
+  assert.deepEqual(fs.readdirSync(OUT), ["s-all.jsonl"]);
+  const got = fs.readFileSync(path.join(OUT, "s-all.jsonl"), "utf8").split("\n").filter(Boolean);
+  assert.deepEqual(got, [a2, line("b", "b2"), line("c", "c0"), line("x", "x-first"), line("x", "x-second"), base[5]]);
+  assert.equal(rep.base, 6);
+  assert.deepEqual(rep.layers.map(r => [r.rows, r.replaced, r.conflicts, r.orphans, r.unreadable]),
+    [[6, 2, ["c"], ["zz"], ["f2.jsonl:2"]], [3, 2, [], [], []]]);
+  for (const t of ["a0", "a1", "a2", "b1", "c1", "orphan", "x-first"]) assert.ok(!o.stdout.includes("\"" + t + "\""), "row text in the report: " + t);
+  const plain = run(LAYERS, ["--in", B, "--layer", L1, "--out", OUT]);
+  assert.equal(plain.status, 0);
+  assert.match(plain.stdout, /conflict c /);
+  assert.ok(!plain.stdout.includes("c1-other"));
+  assert.equal(run(LAYERS, ["--in", B, "--out", OUT, "--layer"]).status, 2, "a --layer without a folder is a usage error");
+  fs.writeFileSync(path.join(OUT, "keep.txt"), "x");
+  assert.equal(run(LAYERS, ["--in", B, "--layer", L1, "--out", OUT]).status, 2, "refuses an out folder holding other files");
+});
+
+test("H2 the manifest names the coverage gaps that rejected rows leave; validate() and the report unchanged", async () => {
+  const d = await D(), kb = d.loadKB(), ids = kb.palm.ids.slice(0, 6), OTHER = AREAS.slice(1);
+  const rows = ids.flatMap((id, i) => ["overview", OTHER[i % 6], OTHER[(i + 2) % 6]].map(a => row("palm", id, a)));
+  const bad = rows.find(r => r.item_id === ids[2] && r.area !== "overview");
+  bad.deep_points[0] += " ดูไฟล์ notes.md"; // R14: the row is rejected, its area is a gap of the accepted rows
+  const dir = tmp(), IN = path.join(dir, "in"), OUT = path.join(dir, "deep");
+  fs.mkdirSync(IN);
+  fs.writeFileSync(path.join(IN, "palm-all.jsonl"), rows.map(r => JSON.stringify(r)).join("\n") + "\n");
+  const res = d.validate(rows.map((r, i) => ({ row: r, file: "palm-all.jsonl", line: i + 1 })), { strict: true });
+  const o = run(TOOL, ["--in", IN, "--out", OUT, "--strict", "--partial", "--json"]);
+  assert.equal(o.status, 1);
+  const rep = JSON.parse(o.stdout);
+  assert.equal(rep.missing, res.missing.length, "the report counts the input's gaps as before");
+  const man = JSON.parse(fs.readFileSync(path.join(OUT, "manifest.json"), "utf8"));
+  const gap = "palm." + ids[2] + ".any2.na.th";
+  assert.ok(!res.missing.includes(gap), "validate(): the rejected row still counts as present");
+  assert.deepEqual(man.import.missing.slice(0, res.missing.length), res.missing, "the input's gaps first, as before");
+  assert.ok(man.import.missing.includes(gap), "the gap left by the rejected row is named");
+  assert.deepEqual(d.coverageMissing(res.accepted, kb).filter(k => !res.missing.includes(k)), man.import.missing.slice(res.missing.length));
+  assert.equal(new Set(man.import.missing).size, man.import.missing.length, "no key twice");
+  assert.deepEqual(man.import.rejected.map(x => x.row_id), [bad.row_id]);
+  for (const t of [bad.why, ...bad.deep_points]) assert.ok(!o.stdout.includes(t) && !JSON.stringify(man).includes(t));
+});
+
+/* ---------------- the committed deep/ ---------------- */
+
+const json = rel => JSON.parse(fs.readFileSync(path.join(DEEP, rel), "utf8"));
+const INDEX = json("index.json"), MAN = json("manifest.json");
+function committed() {
+  const rows = [];
+  for (const [system, L] of Object.entries(INDEX.files)) for (const [lang, A] of Object.entries(L)) for (const [area, f] of Object.entries(A)) {
+    const j = json(f.replace(/\?.*$/, ""));
+    for (const [id, o] of Object.entries(j.items)) for (const [ori, r] of Object.entries(o)) rows.push({ system, item_id: id, area, orientation: ori, lang, ...r });
+  }
+  return rows;
+}
+const ROWS = committed();
+const textsOf = r => [r.why, ...r.deep_points, r.time_hint, ...r.actions, ...r.question_hooks];
+
+test("H3 deep/ holds exactly the eleven systems; counts of this import", () => {
+  assert.deepEqual(Object.keys(INDEX.files), ALL);
+  assert.deepEqual(Object.keys(INDEX.orientations), ALL);
+  assert.deepEqual(Object.keys(MAN.systems), ALL);
+  assert.deepEqual([...new Set(walk(DEEP).filter(p => p.includes("/")).map(p => p.split("/")[0]))].sort(), ALL.slice().sort());
+  const count = s => ROWS.filter(r => r.system === s).length;
+  assert.deepEqual(ALL.map(count), [1089, 56, 84, 260, 338, 205, 141, 209, 132, 381, 63]);
+  assert.equal(ROWS.length, 2958);
+  assert.equal(MAN.totals.rows, 2958);
+  assert.equal(MAN.import.rejected.length, 53);
+  const byRule = {};
+  for (const x of MAN.import.rejected) for (const r of x.rules) byRule[r] = (byRule[r] || 0) + 1;
+  assert.deepEqual(byRule, { "R02-ambiguous": 24, "R02-item": 6, "R02-system": 2, "R04-key": 9, "R04-row_id": 14, "R08-unsafe": 15, "R09-certainty": 3,
+    "R13-foreign": 1 });
+  assert.equal(MAN.import.missing.length, 31);
+  const have = new Set(ROWS.map(r => r.row_id));
+  for (const x of MAN.import.rejected) assert.ok(!have.has(x.row_id), "rejected but committed: " + x.row_id);
+});
+
+test("H4 every committed row passes the CLI with --strict; no duplicates; drafts in Thai with item_th; no dev note; manifest clean", async () => {
+  const d = await D(), dir = tmp();
+  fs.writeFileSync(path.join(dir, "deep.jsonl"), ROWS.map(r => JSON.stringify(r)).join("\n") + "\n");
+  const o = run(TOOL, ["--in", dir, "--strict", "--json"]);
+  const rep = JSON.parse(o.stdout);
+  assert.deepEqual(rep.errors.filter(e => e.rule !== "R05-coverage").map(e => e.rule + " " + e.row_id), []);
+  assert.equal(rep.accepted, ROWS.length);
+  const ids = new Set(), keys = new Set();
+  for (const r of ROWS) {
+    const k = [r.system, r.item_id, r.area, r.orientation, r.lang].join("|");
+    assert.ok(!ids.has(r.row_id) && !keys.has(k), "duplicate " + r.row_id);
+    ids.add(r.row_id); keys.add(k);
+    assert.equal(r.status, "draft");
+    assert.equal(r.lang, "th");
+    assert.ok(typeof r.item_th === "string" && r.item_th.trim() !== "", r.row_id);
+    for (const t of textsOf(r)) { assert.equal(d.devNote(t, "th"), false, r.row_id); assert.doesNotMatch(t, d.FOREIGN.th, r.row_id); }
+    assert.equal(d.devNote(r.item_th, "th"), false, r.row_id);
+  }
+  const raw = fs.readFileSync(path.join(DEEP, "manifest.json"), "utf8");
+  assert.doesNotMatch(raw, /[฀-๿一-鿿]/);
+  for (const r of ROWS) for (const t of textsOf(r)) assert.ok(!raw.includes(t), r.row_id);
+  // size: every area file within the S42a D12 caps; total stated in the S42e E8 relock
+  for (const p of walk(DEEP)) if (p.includes("/")) {
+    const b = fs.readFileSync(path.join(DEEP, p));
+    assert.ok(b.length <= 600 * 1024 && zlib.gzipSync(b, { level: 9 }).length <= 150 * 1024, p);
+  }
+});
+
+test("H5 build-site publishes exactly the index and the indexed files (lek7 included), never the manifest", async () => {
+  const B = await import(pathToFileURL(path.join(ROOT, "tools", "build-site.mjs")).href);
+  const src = fs.readFileSync(path.join(ROOT, "tools", "build-site.mjs"), "utf8");
+  assert.ok(src.includes("/^deep\\/(index|[a-z][a-z0-9]*\\/(th|en|zh)\\/[a-z]+)\\.json$/,"), "the owner-approved pattern (entry 176)");
+  const listed = [];
+  for (const [s, L] of Object.entries(INDEX.files)) for (const [l, A] of Object.entries(L)) for (const [a, f] of Object.entries(A)) {
+    assert.equal(f.replace(/\?.*$/, ""), s + "/" + l + "/" + a + ".json");
+    listed.push("deep/" + s + "/" + l + "/" + a + ".json");
+  }
+  assert.ok(listed.some(p => p.startsWith("deep/lek7/")));
+  const pub = B.publishedFiles(ROOT).filter(f => f.startsWith("deep/")).sort();
+  assert.deepEqual(pub, ["deep/index.json"].concat(listed).sort());
+  assert.deepEqual(B.customerFiles(B.publishedFiles(ROOT)).filter(f => f.startsWith("deep/")), []);
+  const sw = fs.readFileSync(path.join(ROOT, "sw.js"), "utf8");
+  assert.doesNotMatch(sw, /deep/i, "not precached");
+  for (const f of fs.readdirSync(ROOT).filter(n => n.endsWith(".html")).concat(["nav.js", "lensiq-config.js"])) {
+    assert.doesNotMatch(fs.readFileSync(path.join(ROOT, f), "utf8"), /["'`(/]deep\/|deep\/(index|manifest)\.json/, f);
+  }
+});
+
+test("H6 fortune-deep.js reads only its own systems: batch-4 systems and palm / face draw nothing", () => {
+  for (const s of NEW) for (const a of AREAS) assert.equal(DP.fileOf(INDEX, s, "th", a), null, s + " " + a);
+  for (const s of ["tarot", "birthday", "zodiac"]) for (const a of AREAS) assert.ok(DP.fileOf(INDEX, s, "th", a), s + " " + a);
+  for (const domain of ["palm", "faceread", "face", "astro", "compat", "iching", "pet", "petread", "taksa", "lek7", "lifecal"]) {
+    assert.equal(DP.keysOf({ domain, items: [{ id: "x.y" }, { id: "brown" }, { id: "1" }] }), null, domain);
+  }
+});

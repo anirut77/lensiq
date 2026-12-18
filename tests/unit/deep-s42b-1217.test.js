@@ -199,13 +199,20 @@ test("S6 fileOf: only what the index names; every indexed file exists; a missing
     const f = DP.fileOf(INDEX, s, "th", a);
     assert.match(f, new RegExp("^" + s + "/th/" + a + "\\.json\\?v=[0-9a-f]{6,}$"), s + " " + a);
   }
+  // relock2 (S42h, owner entry 176, parked 151): the index also lists systems fortune-deep.js does not read yet (batch 4: astro /
+  // compat / iching / pet / taksa / lek7): those resolve to nothing; every system it reads resolves to an existing file
+  const READS = ["tarot", "birthday", "zodiac", "palm", "face"];
+  assert.deepEqual(Object.keys(INDEX.files).filter(s => READS.includes(s)), READS, "the systems fortune-deep.js reads are indexed");
   for (const s of Object.keys(INDEX.files)) for (const l of Object.keys(INDEX.files[s])) for (const a of Object.keys(INDEX.files[s][l])) {
     const f = DP.fileOf(INDEX, s, l, a);
+    if (!READS.includes(s)) { assert.equal(f, null, "not read by fortune-deep.js: " + s + "/" + l + "/" + a); continue; }
     assert.ok(f && fs.existsSync(path.join(ROOT, "deep", f.replace(/\?.*$/, ""))), s + "/" + l + "/" + a);
     const without = JSON.parse(JSON.stringify(INDEX)); delete without.files[s][l];
     assert.equal(DP.fileOf(without, s, l, a), null, "no " + l + " for " + s);
   }
-  for (const s of ["palm", "face", "horoscope", "__proto__", "constructor"]) assert.equal(DP.fileOf(INDEX, s, "th", "love"), null, s);
+  for (const s of ["horoscope", "__proto__", "constructor", "astro", "compat", "iching", "pet", "taksa", "lek7"]) assert.equal(DP.fileOf(INDEX, s, "th", "love"), null, s);
+  // relock2: palm / face files are indexed now (fileOf finds them), but no page asks for them: their domains give no keys
+  for (const domain of ["palm", "faceread", "face"]) assert.equal(DP.keysOf({ domain, items: [{ id: "life.long" }, { id: "brow.sword" }] }), null, domain);
   const bad = p => ({ v: 1, files: { tarot: { th: { love: p } } } });
   for (const p of ["../secret.json", "tarot/th/../../x.json", "https://evil.example/tarot/th/love.json", "//evil.example/x.json", "tarot/th/work.json",
     "zodiac/th/love.json", "tarot/en/love.json", "tarot/th/love.json?v=zz", "tarot/th/love.js", "/tarot/th/love.json", 7, null]) {
@@ -510,7 +517,8 @@ test("S11 build-site: the public site publishes deep/index.json and the area fil
     assert.ok(deep.includes("deep/" + INDEX.files[s][l][a].replace(/\?.*$/, "")), s + "/" + l + "/" + a);
   }
   assert.ok(!deep.includes("deep/manifest.json"), "the manifest (rejected row ids) is not published");
-  for (const f of deep) assert.match(f, /^deep\/(index\.json|[a-z]+\/(th|en|zh)\/(overview|love|work|money|wellbeing|family|study)\.json)$/, f);
+  // relock2: the system segment as the owner-approved build-site pattern (entry 176: [a-z][a-z0-9]* for lek7)
+  for (const f of deep) assert.match(f, /^deep\/(index\.json|[a-z][a-z0-9]*\/(th|en|zh)\/(overview|love|work|money|wellbeing|family|study)\.json)$/, f);
   assert.deepEqual(B.customerFiles(files).filter(f => f.startsWith("deep/")), [], "customer bundle: nothing under deep/");
   for (const f of ["deep/index.json", "deep/tarot/th/love.json"]) assert.equal(B.isDevOnly(f), true, f + " is public-site only");
 });

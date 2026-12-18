@@ -76,7 +76,8 @@ const MAIN_ALLOW = [/^[^/]+\.html$/, /^[^/]+\.(js|css)$/, /^i18n\/[^/]+\.js$/, /
   /^(404\.html|sitemap\.xml|robots\.txt)$/, /^share\/og-[a-z]+\.png$/, /^LICENSE$/, /^LICENSES\/[^/]+$/, /^dev-updates\/[\w-]+\.(html|js|css|json)$/];
 const MAIN_DEV = f => /^dev-updates\//.test(f);
 // relock11 (owner entry 170 item 3): + the deep reading library files (index + one file per system / lang / area; never the manifest)
-const NEW_DIRS = /^(fakjai\/[\w-]+\.(html|js|css)|art\/(ux|brand)\/[\w-]+\.(avif|webp|png|jpg)|deep\/(index|[a-z]+\/(th|en|zh)\/[a-z]+)\.json)$/;
+// relock12 (S42h, owner entry 176, parked 151): the deep/ system segment as the approved build-site pattern ([a-z][a-z0-9]*: lek7)
+const NEW_DIRS = /^(fakjai\/[\w-]+\.(html|js|css)|art\/(ux|brand)\/[\w-]+\.(avif|webp|png|jpg)|deep\/(index|[a-z][a-z0-9]*\/(th|en|zh)\/[a-z]+)\.json)$/;
 const CATS = { "cat-education.html": ["education", "G05"], "cat-fortune.html": ["fortune", "G06"], "cat-health.html": ["health", "G07"],
   "cat-hr.html": ["hr", "G08"], "cat-marketing.html": ["marketing", "G09"], "cat-security.html": ["security", "G10"], "cat-studio.html": ["studio", "G11"] };
 const MAIN_MODULES = ["lensiq-ux-brand.js?v=1", "lensiq-ux-result.js?v=1", "lensiq-ux-ritual.js?v=1", "lensiq-ux-today.js?v=1",
