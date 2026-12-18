@@ -9,3 +9,9 @@ ccfcce27d2b3db463fa1acb2b6efc12a60dc9dbabb6ad5eda4d44f2a7d2eb4d3  NOTE.txt
 e052478db69b993f95bee7e1cb2a3928aa28dfbaf69f9dece91de5c21e3b986a  relock1/REASON.txt
 4ef3ddbfe70c61e4394b7ba3e2d63cb6a772c022bf9ce03a40ceee4486ec018e  tests/unit/deep-s42e-1218.test.js  # repo file (same commit as lock 2026-12-18T13:47:37Z; field: ~/LENSIQ-field/evals/deep-s42e-1218/relock1/tests/unit/deep-s42e-1218.test.js)
 # field only relock1/REASON.txt (lock 2026-12-18T13:47:37Z: no repo file uses it)
+# RE-LOCK relock2 (2026-12-18, branch deep-s42j-1218, owner entries 173 / 177): counts of the S42j import (fix4 layer) only ... full reason: ~/LENSIQ-field/evals/deep-s42e-1218/relock2/REASON.txt
+# locked 2026-12-18T15:53:53Z (tools/eval-guard.mjs lock, 2 files)
+19733c80956d827acd87726e16db8bfd19ad45bc962cfd91580da7481dc9af1e  relock2/tests/unit/deep-s42e-1218.test.js
+bfbe278e753190deef14646d55d6e0d1661faa70a33af0aedcc447e49f3b4e73  relock2/REASON.txt
+19733c80956d827acd87726e16db8bfd19ad45bc962cfd91580da7481dc9af1e  tests/unit/deep-s42e-1218.test.js  # repo file (same commit as lock 2026-12-18T15:53:53Z; field: ~/LENSIQ-field/evals/deep-s42e-1218/relock2/tests/unit/deep-s42e-1218.test.js)
+# field only relock2/REASON.txt (lock 2026-12-18T15:53:53Z: no repo file uses it)

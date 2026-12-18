@@ -156,15 +156,16 @@ test("H3 deep/ holds exactly the eleven systems; counts of this import", () => {
   assert.deepEqual(Object.keys(MAN.systems), ALL);
   assert.deepEqual([...new Set(walk(DEEP).filter(p => p.includes("/")).map(p => p.split("/")[0]))].sort(), ALL.slice().sort());
   const count = s => ROWS.filter(r => r.system === s).length;
-  assert.deepEqual(ALL.map(count), [1089, 56, 84, 260, 338, 205, 141, 209, 132, 381, 63]);
-  assert.equal(ROWS.length, 2958);
-  assert.equal(MAN.totals.rows, 2958);
-  assert.equal(MAN.import.rejected.length, 53);
+  // relock1 (S42j, standing approval owner entry 173; fix4 layer of entry 177): the counts of the S42j import
+  assert.deepEqual(ALL.map(count), [1089, 56, 84, 260, 338, 207, 141, 209, 134, 383, 63]);
+  assert.equal(ROWS.length, 2964);
+  assert.equal(MAN.totals.rows, 2964);
+  assert.equal(MAN.import.rejected.length, 47);
   const byRule = {};
   for (const x of MAN.import.rejected) for (const r of x.rules) byRule[r] = (byRule[r] || 0) + 1;
-  assert.deepEqual(byRule, { "R02-ambiguous": 24, "R02-item": 6, "R02-system": 2, "R04-key": 9, "R04-row_id": 14, "R08-unsafe": 15, "R09-certainty": 3,
+  assert.deepEqual(byRule, { "R02-ambiguous": 24, "R02-item": 6, "R02-system": 2, "R04-key": 9, "R04-row_id": 14, "R08-unsafe": 9, "R09-certainty": 3,
     "R13-foreign": 1 });
-  assert.equal(MAN.import.missing.length, 31);
+  assert.equal(MAN.import.missing.length, 25);
   const have = new Set(ROWS.map(r => r.row_id));
   for (const x of MAN.import.rejected) assert.ok(!have.has(x.row_id), "rejected but committed: " + x.row_id);
 });

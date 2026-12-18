@@ -158,19 +158,20 @@ test("E7 deep/ holds tarot / birthday / zodiac only; systems the page never asks
 test("E8 this import: counts per system, draft status, rejected ids listed, total size", () => {
   const count = s => ROWS.filter(r => r.system === s && r.lang === "th").length;
   // relock1 (standing approval, owner entry 173): the counts of the S42h import (base + fix devnotes + fix3 layers, --strict)
-  assert.deepEqual(SYSTEMS.map(count), [1089, 56, 84, 260, 338, 205, 141, 209, 132, 381, 63]);
-  assert.equal(ROWS.length, 2958);
-  assert.equal(MAN.totals.rows, 2958);
+  // relock2 (S42j, standing approval owner entry 173; fix4 layer of entry 177): the counts of the S42j import
+  assert.deepEqual(SYSTEMS.map(count), [1089, 56, 84, 260, 338, 207, 141, 209, 134, 383, 63]);
+  assert.equal(ROWS.length, 2964);
+  assert.equal(MAN.totals.rows, 2964);
   assert.ok(ROWS.every(r => r.status === "draft"), "every row is a draft");
   assert.ok(ROWS.every(r => r.lang === "th"), "Thai only in this import");
-  assert.equal(MAN.import.rejected.length, 53);
+  assert.equal(MAN.import.rejected.length, 47);
   const have = new Set(ROWS.map(r => r.row_id));
   for (const x of MAN.import.rejected) assert.ok(!have.has(x.row_id), "rejected but committed: " + x.row_id);
   // relock1: the 10 rows came back as fix3 replacement rows; E1 (strict) and E3 (no foreign script in a TH row) hold for them
   for (const id of FOREIGN10) assert.ok(!have.has(id) || ROWS.filter(r => r.row_id === id).every(r => !textsOf(r).some(t => /[֐-׿؀-ۿЀ-ӿ가-힯぀-ヿ一-鿿]/.test(t))), id);
   const byRule = {};
   for (const x of MAN.import.rejected) for (const r of x.rules) byRule[r] = (byRule[r] || 0) + 1;
-  assert.deepEqual(byRule, { "R02-ambiguous": 24, "R02-item": 6, "R02-system": 2, "R04-key": 9, "R04-row_id": 14, "R08-unsafe": 15, "R09-certainty": 3,
+  assert.deepEqual(byRule, { "R02-ambiguous": 24, "R02-item": 6, "R02-system": 2, "R04-key": 9, "R04-row_id": 14, "R08-unsafe": 9, "R09-certainty": 3,
     "R13-foreign": 1 });
   const total = walk(DEEP).reduce((s, p) => s + fs.statSync(path.join(DEEP, p)).size, 0);
   // relock1 (owner entry 176, parked 151): cap raised to fit batch 4 (lazy-loaded on tap, never precached); per-file caps of
