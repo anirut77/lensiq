@@ -1,3 +1,8 @@
+// RE-LOCK relock8 (2026-12-18, slot S38d, branch beta-s38d-1218 on main e31c0980, OWNER-APPROVED: owner inbox entries 158 / 159 / 167 / 173,
+//   parked 141 option (a); ~/LENSIQ-field/evals/beta-s38-1216/relock8/). Runbook section 3 applied: W1 now requires exactly one
+//   BETA_FEEDBACK = "test" line and the one route entry, both inside [env.test.vars], none in the customer template, and production
+//   BETA_FEEDBACK = "off" with no route (the switch behaviour checks are unchanged). W10 now also requires the committed wrangler.toml
+//   to be exactly the tool's output from the pre-enable list and the tool to be a no-op on it; every other W10 check unchanged.
 "use strict";
 // tests/unit/beta-s38-1216.test.js — slot S38, owner inbox entry 158 (approved 2026-12-16): the public tester link ?beta=1 and
 // the anonymous beta feedback. FIXED TEST SET written and locked (~/LENSIQ-field/evals/beta-s38-1216/,
@@ -379,9 +384,18 @@ test("W1 off unless BETA_FEEDBACK = \"test\"; the committed wrangler.toml does n
     assert.equal((await r.json()).code, "beta_feedback_off");
     assert.equal(statements, 0, "no beta_feedback statement while off");
   }
+  // relock8 (owner entry 173): switched on for the TEST deployment only. Exactly one BETA_FEEDBACK line and one route entry in
+  // wrangler.toml, both inside [env.test.vars]; the customer template ([vars]) has neither; production says "off" and has no route.
   const toml = read("backend/wrangler.toml");
-  assert.doesNotMatch(toml, /BETA_FEEDBACK/, "not switched on in the committed config");
-  assert.doesNotMatch(toml, /\/v1\/beta/, "route not in any committed PUBLIC_ROUTES");
+  const tv = toml.slice(toml.indexOf("[env.test.vars]")).split(/^\[(?!env\.test\.vars)/m)[0];
+  assert.deepEqual(toml.match(/^BETA_FEEDBACK\s*=.*$/gm), ['BETA_FEEDBACK = "test"'], "one switch line in wrangler.toml");
+  assert.deepEqual(tv.match(/^BETA_FEEDBACK\s*=.*$/gm), ['BETA_FEEDBACK = "test"'], "the switch is inside [env.test.vars]");
+  assert.equal((toml.match(/\/v1\/beta/g) || []).length, 1, "the route is named once in wrangler.toml");
+  assert.match(tv, /^PUBLIC_ROUTES = "[^"\n]*,\/v1\/beta\/feedback"$/m, "the route is in [env.test.vars] PUBLIC_ROUTES");
+  assert.doesNotMatch(toml.slice(0, toml.indexOf("[env.test.vars]")), /BETA_FEEDBACK|\/v1\/beta/, "customer template untouched");
+  const prod = read("backend/wrangler.production.toml");
+  assert.deepEqual(prod.match(/^BETA_FEEDBACK\s*=.*$/gm), ['BETA_FEEDBACK = "off"'], "production: off (owner entry 173)");
+  assert.doesNotMatch(prod, /\/v1\/beta/, "production: route not public");
 });
 
 test("W2 on: stored with exactly the payload columns + id + created_at; no IP, caller hash or user agent", async () => {
@@ -485,8 +499,15 @@ test("W9 migration 0023_beta_feedback.sql: in health.js with a probe; no IP / ha
 
 test("W10 enable tool: dry run by default, --owner-approved to apply, [env.test.vars] only, idempotent", async () => {
   const T = await import(path.join(ROOT, "tools", "beta-feedback-enable.mjs"));
-  const toml = read("backend/wrangler.toml");
+  // relock8 (owner entry 173): the committed wrangler.toml is now the tool's output. "toml" is the list before the enable
+  // (the committed file with the route, the note and the switch taken out), and the tool must turn it into the committed
+  // file byte for byte; on the committed file it is a no-op.
+  const committed = read("backend/wrangler.toml");
+  const toml = committed.replace(",/v1/beta/feedback\"", "\"").replace(/^# Tester-link feedback \(owner inbox 158;[^\n]*\nBETA_FEEDBACK = "test"\n/m, "");
+  assert.notEqual(toml, committed, "the committed file is enabled");
+  assert.equal(T.enableInToml(committed), committed, "no-op on the committed file");
   const out = T.enableInToml(toml);
+  assert.equal(out, committed, "the committed file is exactly the tool's output");
   assert.equal(T.enableInToml(out), out, "idempotent");
   const a = toml.split("\n"), b = out.split("\n");
   const removed = a.filter(l => !b.includes(l)), added = b.filter(l => !a.includes(l));

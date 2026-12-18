@@ -210,8 +210,10 @@ test("legacy /ack still marks a request handled (shown as contacted); the public
 test("form ON on the test deployment (explicit owner decision 2026-11-12): /v1/leads and the LINE test in PUBLIC_ROUTES; daily cap 50", async () => {
   const toml = readFileSync(join(ROOT, "backend", "wrangler.toml"), "utf8");
   const routes = [...toml.matchAll(/^PUBLIC_ROUTES\s*=\s*"([^"]*)"/gm)].map(m => m[1]);
-  assert.deepEqual(routes, ["/health,/health/deep,/health/notify-test,/v1/config,/v1/tester/check,/v1/leads,/v1/ai/*,/api/pc/*,/api/med/*"],
-    "only /v1/leads and /health/notify-test were added");
+  // RE-LOCK relock1 (2026-12-18, slot S38d, OWNER-APPROVED owner inbox 158 / 159 / 167 / 173; ~/LENSIQ-field/evals/leads/relock1/):
+  // the exact list gains "/v1/beta/feedback" (tester feedback, test deployment only). Still deepEqual on the whole list.
+  assert.deepEqual(routes, ["/health,/health/deep,/health/notify-test,/v1/config,/v1/tester/check,/v1/leads,/v1/ai/*,/api/pc/*,/api/med/*,/v1/beta/feedback"],
+    "only /v1/leads, /health/notify-test and (owner 173) /v1/beta/feedback were added");
   const test = toml.slice(toml.indexOf("[env.test.vars]"));
   assert.match(test, /^LEADS_GLOBAL_DAY = "50"$/m); assert.match(test, /^LEADS_DAYS = "180"$/m); assert.match(test, /^LEAD_NOTIFY_LINE_DAY = "50"$/m);
   const { call, env } = await setup({ PUBLIC_ROUTES: routes[0] });

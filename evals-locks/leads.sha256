@@ -59,3 +59,11 @@ aa124f53be41e62426c4dfdf04473d8b6f8cd6125d7830ca7dca0c092c77e28a  tests/unit/bac
 e179d7386ac5bfbff4d73a81313ea2bef02cc6a71b53dd925862a65ab5429757  relock-226/NOTE.txt
 52f383983fa96f5e1822d8045d9b1fe799c063503934520c5c89a7ef8c222785  tests/e2e/commercial.e2e.mjs  # repo file (same commit as lock 2026-11-22T00:32:50Z; field: ~/LENSIQ-field/evals/leads/relock-226/commercial.e2e.mjs)
 # field only relock-226/NOTE.txt (lock 2026-11-22T00:32:50Z: no repo file uses it)
+# locked 2026-12-18T08:45:20Z (tools/eval-guard.mjs lock, 3 files)
+ec0d6c2a9b483e7215235192baa8596cad572e2a480d47801b56c87f407cc418  relock1/tests/unit/backend-deploy-gate.test.js
+792dcec950ba1ab50e14b45132687a4b237b86ecfd9287a6811749673d37f16e  relock1/tests/unit/backend-leads-inbox.test.js
+4b4af9bc44d8bcd2ec81fa9cfe6c67d85e5ad66b4a5b7500ec266594672bc341  relock1/REASON.txt
+ec0d6c2a9b483e7215235192baa8596cad572e2a480d47801b56c87f407cc418  tests/unit/backend-deploy-gate.test.js  # repo file (same commit as lock 2026-12-18T08:45:20Z; field: ~/LENSIQ-field/evals/leads/relock1/tests/unit/backend-deploy-gate.test.js)
+792dcec950ba1ab50e14b45132687a4b237b86ecfd9287a6811749673d37f16e  tests/unit/backend-leads-inbox.test.js  # repo file (same commit as lock 2026-12-18T08:45:20Z; field: ~/LENSIQ-field/evals/leads/relock1/tests/unit/backend-leads-inbox.test.js)
+# field only relock1/REASON.txt (lock 2026-12-18T08:45:20Z: no repo file uses it)
+# RE-LOCK relock1 (lock above, 2026-12-18, branch beta-s38d-1218, owner entries 158 / 159 / 167 / 173): /v1/beta/feedback in the exact test-deployment PUBLIC_ROUTES lists of backend-deploy-gate and backend-leads-inbox; reason ~/LENSIQ-field/evals/leads/relock1/REASON.txt

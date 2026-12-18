@@ -8,3 +8,4 @@
 # No assertion, fixture or expectation was changed, removed or weakened (a wrapper around test() and one constant were added).
 # With the fix: the same skew sweep AT = 1..70: 0 failures of 70; 30 consecutive plain runs: 30 of 30 green (18 tests each).
 22145777b3198997ea9e93ec089766c04137bf11b476fdd19e44090699f2df00  tests/unit/backend-deploy-gate.test.js
+ec0d6c2a9b483e7215235192baa8596cad572e2a480d47801b56c87f407cc418  tests/unit/backend-deploy-gate.test.js  # repo file (re-locked in evals-locks/leads.sha256 at 2026-12-18T08:45:20Z, replaces 22145777b3198997ea9e93ec089766c04137bf11b476fdd19e44090699f2df00 of line 10; field: ~/LENSIQ-field/evals/leads/relock1/tests/unit/backend-deploy-gate.test.js)

@@ -11,3 +11,9 @@ f2f98c877323e552781c4eb0c43d0c22f1485055b5672db7f26b0219b5e87ae6  tests/e2e/beta
 60ff9f6e3c4e940b42982a3777e377dd49e38f12dbfa9ea8d0dda39a7b1304dc  relock7/REASON.txt
 76bf5f874eaaec6215379e7e1c84b98949c15153f43e4a1bb8e9a67ff473da30  tests/unit/beta-s38-1216.test.js  # repo file (same commit as lock 2026-12-17T15:52:08Z; field: ~/LENSIQ-field/evals/beta-s38-1216/relock7/tests/unit/beta-s38-1216.test.js)
 # field only relock7/REASON.txt (lock 2026-12-17T15:52:08Z: no repo file uses it)
+# locked 2026-12-18T08:45:20Z (tools/eval-guard.mjs lock, 2 files)
+309c3610126efa655340f62120023ce7750a594ce0df86b4a8818168a6954fa4  relock8/tests/unit/beta-s38-1216.test.js
+c406d667f749ef1ad09b6011c23e9e99e21a8edbd0fdf32284ceb06bf187aed7  relock8/REASON.txt
+309c3610126efa655340f62120023ce7750a594ce0df86b4a8818168a6954fa4  tests/unit/beta-s38-1216.test.js  # repo file (same commit as lock 2026-12-18T08:45:20Z; field: ~/LENSIQ-field/evals/beta-s38-1216/relock8/tests/unit/beta-s38-1216.test.js)
+# field only relock8/REASON.txt (lock 2026-12-18T08:45:20Z: no repo file uses it)
+# RE-LOCK relock8 (lock above, 2026-12-18, branch beta-s38d-1218, owner entries 158 / 159 / 167 / 173): W1 / W10 for the enabled test deployment, production off; reason ~/LENSIQ-field/evals/beta-s38-1216/relock8/REASON.txt

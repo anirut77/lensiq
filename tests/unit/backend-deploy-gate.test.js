@@ -490,7 +490,10 @@ test("B6 consent data: /v1/ai/providers names the pinned serving provider and pl
 // ---- the deployment's public route allow-list, D1 write budget, strict limits, Referer, admin ceiling ------------------
 
 // 2026-11-12, explicit owner decision: the quote form is ON (/v1/leads) and the owner's LINE test route is open
-const TEST_ROUTES = "/health,/health/deep,/health/notify-test,/v1/config,/v1/tester/check,/v1/leads,/v1/ai/*,/api/pc/*,/api/med/*";
+// RE-LOCK relock1 (2026-12-18, slot S38d, branch beta-s38d-1218, OWNER-APPROVED: owner inbox entries 158 / 159 / 167 / 173;
+// ~/LENSIQ-field/evals/leads/relock1/): the test deployment's exact list gains "/v1/beta/feedback" (runbook section 3,
+// tools/beta-feedback-enable.mjs). Still an exact list; every route not in it is still refused with zero D1 statements.
+const TEST_ROUTES = "/health,/health/deep,/health/notify-test,/v1/config,/v1/tester/check,/v1/leads,/v1/ai/*,/api/pc/*,/api/med/*,/v1/beta/feedback";
 /** env.DB replaced by a statement counter (the Worker's own meter): {reads, writes} of everything that runs on it. */
 async function counted(env) {
   const T = await import(B + "tester.js");
