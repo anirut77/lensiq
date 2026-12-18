@@ -79,6 +79,8 @@ LEAD_NOTIFY_LINE_DAY = "50"
 MERIT_INTEREST_FORM = "off"
 MERIT_INTEREST_DAYS = "90"
 MERIT_INTEREST_GLOBAL_DAY = "100"
+# Tester-link feedback (owner inbox 158 / 173): OFF in production; only "test" opens the tester feedback route (backend/src/beta-feedback.js).
+BETA_FEEDBACK = "off"
 ORG_ACCOUNTS = "off"
 TRYON = "off"
 # Gate camera receiver (owner inbox 82 path A): test deployment only; production stays "off" with no paired site.

@@ -261,7 +261,9 @@ DAILY_REQUEST_CAP = "20000"
 # are OFF here. /v1/config then reports analytics, sign-in and billing as off.
 # 2026-11-12 (owner decision, explicit): the quote form is ON: /v1/leads (Turnstile fail closed, 5 per caller per hour,
 # LEADS_GLOBAL_DAY a day, 180-day deletion) and the owner's LINE test /health/notify-test (Bearer HEALTH_TOKEN) are open.
-PUBLIC_ROUTES = "/health,/health/deep,/health/notify-test,/v1/config,/v1/tester/check,/v1/leads,/v1/ai/*,/api/pc/*,/api/med/*"
+PUBLIC_ROUTES = "/health,/health/deep,/health/notify-test,/v1/config,/v1/tester/check,/v1/leads,/v1/ai/*,/api/pc/*,/api/med/*,/v1/beta/feedback"
+# Tester-link feedback (owner inbox 158; backend/src/beta-feedback.js): anonymous ratings, 180-day deletion, rate limited.
+BETA_FEEDBACK = "test"
 # Budget of D1 write statements per UTC day caused by public routes (approximate: counted per isolate, stored every 10
 # requests). The Free plan gives the whole ACCOUNT 100,000 rows written a day, shared with the owner's other projects:
 # LENSIQ stops itself at about 5 % and answers 429 "try again tomorrow"; the owner gets an alert when that happens.
