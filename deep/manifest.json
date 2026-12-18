@@ -344,10 +344,10 @@
    ],
    "langs": {
     "th": {
-     "rows": 205,
+     "rows": 207,
      "items": 69,
      "status": {
-      "draft": 205
+      "draft": 207
      },
      "files": {
       "overview": {
@@ -359,17 +359,17 @@
       },
       "love": {
        "path": "astro/th/love.json",
-       "rows": 45,
-       "items": 45,
-       "bytes": 104907,
-       "sha256": "a4f49c7dadefb2f84facb0c3f4c19251b19a21f14930a1af801b3cb79898670f"
+       "rows": 46,
+       "items": 46,
+       "bytes": 107400,
+       "sha256": "bceb7608c12acea3a8ce95e674fedc9d0d7edc04d7499243c49a8a0d14163384"
       },
       "work": {
        "path": "astro/th/work.json",
-       "rows": 48,
-       "items": 48,
-       "bytes": 112775,
-       "sha256": "6b406e92a45bbfc2b1b927ac300ff7d3566cc0cfc166b6f71557b9128b8f7f57"
+       "rows": 49,
+       "items": 49,
+       "bytes": 115012,
+       "sha256": "1f4ffe7dd7a2419b1b61352826f053d69a33725907dc7f750bda4146ddd180f9"
       },
       "money": {
        "path": "astro/th/money.json",
@@ -539,10 +539,10 @@
    ],
    "langs": {
     "th": {
-     "rows": 132,
+     "rows": 134,
      "items": 45,
      "status": {
-      "draft": 132
+      "draft": 134
      },
      "files": {
       "overview": {
@@ -589,10 +589,10 @@
       },
       "study": {
        "path": "pet/th/study.json",
-       "rows": 7,
-       "items": 7,
-       "bytes": 16496,
-       "sha256": "aac0a8a1217a94c5cbe4dd862176e0c47e16388aa39694dac2fc6b91355339b0"
+       "rows": 9,
+       "items": 9,
+       "bytes": 20932,
+       "sha256": "731a226d7465838ed5d6dc9ad52ea7cf4dc0b689b192982d5935960bfb81b758"
       }
      }
     }
@@ -604,25 +604,25 @@
    ],
    "langs": {
     "th": {
-     "rows": 381,
-     "items": 127,
+     "rows": 383,
+     "items": 128,
      "status": {
-      "draft": 381
+      "draft": 383
      },
      "files": {
       "overview": {
        "path": "taksa/th/overview.json",
-       "rows": 127,
-       "items": 127,
-       "bytes": 298474,
-       "sha256": "5fa4fa75a2c47e517fe127305de64a7dd34133438d5793656fbd85cb2ebca805"
+       "rows": 128,
+       "items": 128,
+       "bytes": 301178,
+       "sha256": "302f69a103fa4ffa4d5c5875f7f36592cd1221a286cec4703d0018cfe6afca7a"
       },
       "love": {
        "path": "taksa/th/love.json",
-       "rows": 45,
-       "items": 45,
-       "bytes": 110690,
-       "sha256": "4e38902fb91f7770742c45fba18d62d0f8fd34107ac3e4c01ecad6abc2a40c18"
+       "rows": 46,
+       "items": 46,
+       "bytes": 113287,
+       "sha256": "bbf84dae9bec37d2fc62a21830edada8c87fb337d39f4394338b1ae8426277ec"
       },
       "work": {
        "path": "taksa/th/work.json",
@@ -723,10 +723,10 @@
   }
  },
  "totals": {
-  "rows": 2958,
-  "bytes": 7749293,
+  "rows": 2964,
+  "bytes": 7763760,
   "status": {
-   "draft": 2958
+   "draft": 2964
   }
  },
  "import": {
@@ -847,18 +847,6 @@
     ]
    },
    {
-    "row_id": "astro.sun.11.love.na",
-    "rules": [
-     "R08-unsafe"
-    ]
-   },
-   {
-    "row_id": "astro.day.house.5.work.na",
-    "rules": [
-     "R08-unsafe"
-    ]
-   },
-   {
     "row_id": "compat.money.overview.na",
     "rules": [
      "R02-ambiguous"
@@ -896,18 +884,6 @@
    },
    {
     "row_id": "iching.57.work.na",
-    "rules": [
-     "R08-unsafe"
-    ]
-   },
-   {
-    "row_id": "pet.up.study.na",
-    "rules": [
-     "R08-unsafe"
-    ]
-   },
-   {
-    "row_id": "pet.curious.study.na",
     "rules": [
      "R08-unsafe"
     ]
@@ -1039,18 +1015,6 @@
     ]
    },
    {
-    "row_id": "taksa.tk.boriwan.8.love.na",
-    "rules": [
-     "R08-unsafe"
-    ]
-   },
-   {
-    "row_id": "taksa.tk.det.4.overview.na",
-    "rules": [
-     "R08-unsafe"
-    ]
-   },
-   {
     "row_id": "taksa.tk.kalakini.5.money.na",
     "rules": [
      "R08-unsafe"
@@ -1094,14 +1058,8 @@
    "palm.pinky.medium.any2.na.th",
    "face.mouth.note.up.any2.na.th",
    "face.mouth.lip.lowerFull.any2.na.th",
-   "astro.sun.11.any2.na.th",
-   "astro.day.house.5.any2.na.th",
    "iching.57.any2.na.th",
-   "pet.up.any2.na.th",
-   "pet.curious.any2.na.th",
    "pet.rat.any2.na.th",
-   "taksa.tk.boriwan.8.any2.na.th",
-   "taksa.tk.det.4.overview.na.th",
    "taksa.tk.kalakini.5.any2.na.th"
   ]
  }

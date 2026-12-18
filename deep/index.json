@@ -104,8 +104,8 @@
   "astro": {
    "th": {
     "overview": "astro/th/overview.json?v=982eed76efe4",
-    "love": "astro/th/love.json?v=a4f49c7dadef",
-    "work": "astro/th/work.json?v=6b406e92a45b",
+    "love": "astro/th/love.json?v=bceb7608c12a",
+    "work": "astro/th/work.json?v=1f4ffe7dd7a2",
     "money": "astro/th/money.json?v=51ae307286aa",
     "wellbeing": "astro/th/wellbeing.json?v=586d714dabb7",
     "family": "astro/th/family.json?v=423bb3adb750",
@@ -142,13 +142,13 @@
     "money": "pet/th/money.json?v=e206a759eaec",
     "wellbeing": "pet/th/wellbeing.json?v=283c7ed014f2",
     "family": "pet/th/family.json?v=5f5a1daf2935",
-    "study": "pet/th/study.json?v=aac0a8a1217a"
+    "study": "pet/th/study.json?v=731a226d7465"
    }
   },
   "taksa": {
    "th": {
-    "overview": "taksa/th/overview.json?v=5fa4fa75a2c4",
-    "love": "taksa/th/love.json?v=4e38902fb91f",
+    "overview": "taksa/th/overview.json?v=302f69a103fa",
+    "love": "taksa/th/love.json?v=bbf84dae9bec",
     "work": "taksa/th/work.json?v=34434e641680",
     "money": "taksa/th/money.json?v=c25111a8de13",
     "wellbeing": "taksa/th/wellbeing.json?v=e4220e2598e4",
