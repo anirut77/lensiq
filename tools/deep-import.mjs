@@ -78,7 +78,14 @@ export const SYSTEMS = {
   birthday: { orient: ["na"], noDates: false },
   zodiac: { orient: ["na"], noDates: false },
   palm: { orient: ["na"], noDates: true },
-  face: { orient: ["na"], noDates: true }
+  face: { orient: ["na"], noDates: true },
+  // S42g (owner entry 174, batch 4); astro (transits, Saturn return) and taksa (Maha Taksa periods) compute a time
+  astro: { orient: ["na"], noDates: false },
+  compat: { orient: ["na"], noDates: true },
+  iching: { orient: ["na"], noDates: true },
+  pet: { orient: ["na"], noDates: true },
+  taksa: { orient: ["na"], noDates: false },
+  lek7: { orient: ["na"], noDates: true }
 };
 /** coverage per system: every area, or the required areas plus other areas of the 7 up to `count` distinct areas per item
  *  (palm / face batch 2: "overview" + 2 others that differ between items) */
@@ -87,7 +94,14 @@ export const COVER = {
   birthday: { required: AREAS, count: AREAS.length },
   zodiac: { required: AREAS, count: AREAS.length },
   palm: { required: ["overview"], count: 3 },
-  face: { required: ["overview"], count: 3 }
+  face: { required: ["overview"], count: 3 },
+  // S42g batch 4: delivered like palm / face, "overview" + 2 other areas per item
+  astro: { required: ["overview"], count: 3 },
+  compat: { required: ["overview"], count: 3 },
+  iching: { required: ["overview"], count: 3 },
+  pet: { required: ["overview"], count: 3 },
+  taksa: { required: ["overview"], count: 3 },
+  lek7: { required: ["overview"], count: 3 }
 };
 const own = (o, k) => typeof k === "string" && Object.prototype.hasOwnProperty.call(o, k);
 /** the system entry of a name, or null (never an Object.prototype member such as "constructor") */
@@ -145,6 +159,39 @@ export function loadKB() {
   for (const id of kb.palm.ids) kb.palm.text[id] = strings(P.interp[id]);
   kb.face = { ids: Object.keys(F.interp), text: {}, label: {} };
   for (const id of kb.face.ids) kb.face.text[id] = strings(F.interp[id]);
+  // S42g (owner entry 174, batch 4): astro / compat / iching / pet / taksa / lek7, ids as the pages name their facts
+  const AK = require(join(REPO, "astro-kb.js")), CK = require(join(REPO, "compat-kb.js")), IK = require(join(REPO, "iching-kb.js"));
+  const PK = require(join(REPO, "lensiq-pet-kb.js")), LK = require(join(REPO, "lifecal-kb.js"));
+  /** [id, KB text] pairs of a system, in KB order; an id listed twice, or named like an area, is ambiguous (never a valid id) */
+  const addSys = (name, pairs) => {
+    const seen = new Map();
+    for (const [id] of pairs) seen.set(id, (seen.get(id) || 0) + 1);
+    const ambiguous = new Set(pairs.map(p => p[0]).filter(id => seen.get(id) > 1 || AREAS.includes(id)));
+    const ok = pairs.filter(p => !ambiguous.has(p[0]));
+    kb[name] = { ids: ok.map(p => p[0]), text: {}, label: {}, ambiguous };
+    for (const [id, v] of ok) kb[name].text[id] = strings(v);
+  };
+  const signs = (pre, f) => AK.SIGNS.map((s, i) => [pre + i, f ? f(s, i) : s]);
+  // astro.js facts: natal sun / moon / ascendant sign, element, mode, sun = moon, today's moon house and sun sign, Saturn return
+  addSys("astro", [...signs("sun."), ...signs("moon."), ...signs("asc."), ...Object.keys(AK.ELEMENTS).map(k => ["el." + k, AK.ELEMENTS[k]]),
+    ...Object.keys(AK.MODES).map(k => ["mode." + k, AK.MODES[k]]), ["same.sun.moon", []], ...AK.HOUSES.map((h, i) => ["day.house." + i, h]),
+    ...signs("day.sun."), ["saturn.return", []]]);
+  // compat.js / compat-kb.js: the pair statements (S), the seven categories, the four methods, the two relation modes
+  addSys("compat", [...Object.keys(CK.S).map(k => [k, CK.S[k]]), ...CK.CATS.map(k => [k, CK.CAT[k]]),
+    ...Object.keys(CK.METHOD).map(k => [k, CK.METHOD[k]]), ["couple", []], ["team", []]]);
+  // iching-kb.js: the 64 hexagrams (King Wen number) and the six line positions
+  addSys("iching", [...Object.keys(IK.HEX).map(k => [k, IK.HEX[k]]), ...IK.LINE_POS.map((l, i) => ["line." + (i + 1), l])]);
+  // lensiq-pet-kb.js traits (species, coat, marks, eyes, ears, face, size, energy) + lensiq-pet-draw.js zodiac cards + secret
+  const ZOO = ["rat", "ox", "tiger", "rabbit", "dragon", "snake", "horse", "goat", "monkey", "rooster", "dog", "pig", "secret"];
+  addSys("pet", [...Object.keys(PK.species).map(k => [k, PK.species[k]]),
+    ...["coat", "marks", "eyes", "ears", "face", "size", "energy"].flatMap(g => Object.keys(PK.labels[g]).map(k => [k,
+      [PK.labels[g][k], g === "marks" ? [] : PK[g][k], g === "coat" ? PK.headline[k] : []]])), ...ZOO.map(k => [k, []])]);
+  // lifecal-kb.js: the eight Taksa positions x the eight planets (tk.<position>.<planet>), the Maha Taksa periods
+  // (maha.<planet>.<position>); lek7: the seven houses x tone
+  const BH = Object.keys(LK.BHUMI_TH), PL = Object.keys(LK.PLANET);
+  addSys("taksa", [...BH.flatMap(b => PL.map(p => ["tk." + b + "." + p, [LK.BHUMI_TH[b], LK.PLANET[p]]])),
+    ...PL.flatMap(p => BH.map(b => ["maha." + p + "." + b, [LK.BHUMI_TH[b], LK.PLANET[p]]]))]);
+  addSys("lek7", LK.HOUSE.flatMap((h, i) => ["favourable", "caution", "neutral"].map(t => ["l7." + i + "." + t, h])));
   for (const s of Object.keys(kb)) kb[s].index = new Map(kb[s].ids.map((id, i) => [id, i]));
   const FA = require(join(REPO, "fortune-ai.js"));
   kb.filters = { hardLimit: t => FA.straight.hardLimit(t), isSafe: t => FA.safety.isSafe(t), sentences: t => FA.safety.sentences(t) };
@@ -331,7 +378,7 @@ export function structureRules(r, kb) {
   const sys = sysOf(r.system), K = sys ? kb[r.system] : null;
   if (!sys) out.push("R02-system");
   else {
-    if (!K.index.has(r.item_id)) out.push("R02-item");
+    if (!K.index.has(r.item_id)) out.push(K.ambiguous && K.ambiguous.has(r.item_id) ? "R02-ambiguous" : "R02-item");
     else if (r.item_th && K.label[r.item_id] && !K.label[r.item_id](r.item_th.replace(/\s+/g, ""))) out.push("R02-label");
     if (!sys.orient.includes(r.orientation)) out.push("R03-orient");
   }
@@ -569,6 +616,7 @@ export const REASON_TH = {
   "R01-type": "ชนิดข้อมูลของช่องผิด",
   "R02-system": "ค่า system ไม่ใช่ระบบที่รู้จัก",
   "R02-item": "item_id ไม่มีใน KB",
+  "R02-ambiguous": "item_id ซ้ำกับรายการอื่นในระบบเดียวกันหรือตรงกับชื่อด้าน ต้องตั้ง id ใหม่ให้ไม่ซ้ำ",
   "R02-label": "item_th ไม่ตรงกับรายการใน KB",
   "R02-item_th": "ไม่มี item_th (ต้องมีเมื่อตรวจแบบเข้ม)",
   "R03-area": "ด้านไม่อยู่ในชุด overview/love/work/money/wellbeing/family/study",
