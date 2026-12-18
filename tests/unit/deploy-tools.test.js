@@ -131,7 +131,15 @@ test("B0 wrangler.toml: [env.test] names only LENSIQ's own new resources and car
     "D2: testing-only sources are on in the build and closed to everyone without the tester code");
   assert.deepEqual([t.vars.FREE_MODE, t.vars.BILLING_ENABLED, t.vars.OPN_ALLOW_LIVE, t.vars.GOOGLE_CLIENT_ID, t.vars.GO_LIVE_GATE], ["true", "false", "false", "", "enforce"]);
   assert.ok(Number(t.vars.DAILY_REQUEST_CAP) > 0 && Number(t.vars.DAILY_REQUEST_CAP) <= 25000, "LENSIQ uses at most a quarter of the account's 100,000 requests / day");
-  assert.deepEqual(Object.keys(t.topVars).filter(k => !(k in t.vars)), [], "vars are not inherited by an environment: none may be missing");
+  // RE-LOCK relock2 (2026-12-18, OWNER-APPROVED owner inbox entry 176 with 158 / 173; ~/LENSIQ-field/evals/leads/relock2/): the test
+  // Worker hit the Workers Free limit of 64 variables, so [env.test.vars] leaves out exactly 7 vars whose value equals the code
+  // default (proved per var in the locked tests/unit/vars-s38e-1218.test.js). "None may be missing" becomes: the missing keys are
+  // EXACTLY these 7 and the template's value of each is exactly the code default (so absent behaves the same); nothing else missing.
+  const DEFAULT_ONLY = { AUDIT_DAYS: "400", CSP_REPORT_DAYS: "90", CSP_REPORT_GLOBAL_DAY: "5000", MEMBER_LEDGER_DAYS: "400",
+    MERIT_INTEREST_GLOBAL_DAY: "100", RAW_EVENT_DAYS: "90", WEBHOOK_PAYLOAD_DAYS: "90" };
+  assert.deepEqual(Object.keys(t.topVars).filter(k => !(k in t.vars)).sort(), Object.keys(DEFAULT_ONLY).sort(),
+    "vars are not inherited by an environment: only the 7 default-valued vars may be missing (owner entry 176)");
+  for (const [k, v] of Object.entries(DEFAULT_ONLY)) assert.equal(t.topVars[k], v, k + ": the template value is the code default");
   assert.doesNotMatch(TOML, /^\s*AI_EVAL_LOCAL\s*=/m, "the local evaluation switch is never in wrangler.toml");
   assert.doesNotMatch(TOML, /^\s*(TESTER_ACCESS_CODE|SERVICE_OFF|SECRETS_KEK|OPENROUTER_API_KEY|TURNSTILE_SECRET|ADMIN_BOOTSTRAP_TOKEN)\s*=/m, "no secret in the file");
   assert.deepEqual(t.crons, ["17 3 * * *"], "one cron trigger only (5 per account, shared)");

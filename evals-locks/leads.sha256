@@ -67,3 +67,9 @@ ec0d6c2a9b483e7215235192baa8596cad572e2a480d47801b56c87f407cc418  tests/unit/bac
 792dcec950ba1ab50e14b45132687a4b237b86ecfd9287a6811749673d37f16e  tests/unit/backend-leads-inbox.test.js  # repo file (same commit as lock 2026-12-18T08:45:20Z; field: ~/LENSIQ-field/evals/leads/relock1/tests/unit/backend-leads-inbox.test.js)
 # field only relock1/REASON.txt (lock 2026-12-18T08:45:20Z: no repo file uses it)
 # RE-LOCK relock1 (lock above, 2026-12-18, branch beta-s38d-1218, owner entries 158 / 159 / 167 / 173): /v1/beta/feedback in the exact test-deployment PUBLIC_ROUTES lists of backend-deploy-gate and backend-leads-inbox; reason ~/LENSIQ-field/evals/leads/relock1/REASON.txt
+# locked 2026-12-18T13:32:58Z (tools/eval-guard.mjs lock, 2 files)
+22ab9c1616200e06a4555463522de543325b2483cd1cc11e2e1e5b1e93f3c3d8  relock2/tests/unit/deploy-tools.test.js
+09bb665112f7a4f7173655d69c43f6dcd28aae759e8ddb237fba09be1446bf99  relock2/REASON.txt
+22ab9c1616200e06a4555463522de543325b2483cd1cc11e2e1e5b1e93f3c3d8  tests/unit/deploy-tools.test.js  # repo file (same commit as lock 2026-12-18T13:32:58Z; field: ~/LENSIQ-field/evals/leads/relock2/tests/unit/deploy-tools.test.js)
+# field only relock2/REASON.txt (lock 2026-12-18T13:32:58Z: no repo file uses it)
+# RE-LOCK relock2 (lock above, 2026-12-18, branch beta-s38e-1218, owner entry 176 with 158 / 173): deploy-tools B0 missing template keys = exactly the 7 default-valued vars, values pinned; reason ~/LENSIQ-field/evals/leads/relock2/REASON.txt

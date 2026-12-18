@@ -59,3 +59,9 @@ b2ed6f6199f1debaeb364b0f97911639fdde943920e53564bb0a89fbb8280d6b  relock4/NOTE.t
 d8dfc0dcdb22a421dfb1c45733f4a866be35507817a91945b81890dca6d0dcef  relock5/REASON.txt
 32b25198afb3a037cf0805d15f0bef1cb5037edf1c95ae216914438eae3c6cdd  tests/unit/prod-tooling.test.js  # repo file (same commit as lock 2026-12-17T06:40:10Z; field: ~/LENSIQ-field/evals/prod-tooling/relock5/tests/unit/prod-tooling.test.js)
 # field only relock5/REASON.txt (lock 2026-12-17T06:40:10Z: no repo file uses it)
+# locked 2026-12-18T13:32:58Z (tools/eval-guard.mjs lock, 2 files)
+7eb2860bc276b0a0c7b9ed07366cb5937377e89b761c408fce0299264cbf01c6  relock6/tests/unit/prod-tooling.test.js
+16183df6e553cf0095d9e27d176910bbf365f206a8a6bc812409b7df14815e02  relock6/REASON.txt
+7eb2860bc276b0a0c7b9ed07366cb5937377e89b761c408fce0299264cbf01c6  tests/unit/prod-tooling.test.js  # repo file (same commit as lock 2026-12-18T13:32:58Z; field: ~/LENSIQ-field/evals/prod-tooling/relock6/tests/unit/prod-tooling.test.js)
+# field only relock6/REASON.txt (lock 2026-12-18T13:32:58Z: no repo file uses it)
+# RE-LOCK relock6 (lock above, 2026-12-18, branch beta-s38e-1218, owner entry 176 with 158 / 173): T1 production-only vars = exactly the 7 default-valued vars left out of [env.test.vars], values pinned; [env.test.vars] <= 54; reason ~/LENSIQ-field/evals/prod-tooling/relock6/REASON.txt

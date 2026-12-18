@@ -147,7 +147,20 @@ test("T1 wrangler.production.toml [env.production]: lensiq-prod names, every var
   assert.deepEqual([t.env, t.worker, t.d1], ["test", "lensiq-api-test", "lensiq-test"]);
   assert.deepEqual(Object.keys(t.topVars).filter(k => !(k in p.vars)), [], "vars are not inherited: every wrangler.toml [vars] key is in production");
   assert.deepEqual(Object.keys(t.vars).filter(k => !(k in p.vars)), [], "every [env.test.vars] key is repeated in production");
-  assert.deepEqual(Object.keys(p.vars).filter(k => !(k in t.vars)), [], "no production-only var");
+  // RE-LOCK 6 (relock6, 2026-12-18, OWNER-APPROVED owner inbox entry 176 "relock the test that pins the variable list, for that
+  // purpose only", with 158 / 173): the test Worker hit the Workers Free limit of 64 variables, so [env.test.vars] drops 7 vars
+  // whose value equals the code default (proved per var in the locked tests/unit/vars-s38e-1218.test.js). Production keeps them
+  // unchanged. "No production-only var" becomes: the production-only keys are EXACTLY these 7, each with exactly its code default
+  // value, and nothing else; [env.test.vars] stays at <= 54 text vars (so text vars + secrets stay under 64 with a margin).
+  const DEFAULT_ONLY_IN_PROD = { AUDIT_DAYS: "400", CSP_REPORT_DAYS: "90", CSP_REPORT_GLOBAL_DAY: "5000", MEMBER_LEDGER_DAYS: "400",
+    MERIT_INTEREST_GLOBAL_DAY: "100", RAW_EVENT_DAYS: "90", WEBHOOK_PAYLOAD_DAYS: "90" };
+  assert.deepEqual(Object.keys(p.vars).filter(k => !(k in t.vars)).sort(), Object.keys(DEFAULT_ONLY_IN_PROD).sort(),
+    "the only production-only vars are the 7 default-valued ones removed from the test list (owner entry 176)");
+  for (const [k, v] of Object.entries(DEFAULT_ONLY_IN_PROD)) {
+    assert.equal(p.vars[k], v, `[env.production.vars] ${k} is exactly its code default`);
+    assert.match(TOML_PROD, new RegExp(`^${k} = "${v}"$`, "m"), `${k}: the production line is unchanged`);
+  }
+  assert.ok(Object.keys(t.vars).length <= 54, "[env.test.vars] has " + Object.keys(t.vars).length + " text vars (at most 54: Workers Free allows 64 with the secrets)");
   const EXPECT = {
     FREE_MODE: "true", BILLING_ENABLED: "false", ALLOW_GUEST_CHECKOUT: "false", OPN_ALLOW_LIVE: "false", VAT_REGISTERED: "false", GO_LIVE_GATE: "enforce",
     LEGAL_TERMS_READY: "false", LEGAL_PRIVACY_READY: "false", REQUIRE_OWNER_TOTP: "true", MONEY_REAUTH: "", TESTER_GATE: "required", AI_ROUTE_PIN: "required",

@@ -1,0 +1,5 @@
+# locked 2026-12-18T13:32:58Z (tools/eval-guard.mjs lock, 2 files)
+2ce616d8198492fc27797a26fca366201b6cce031e5adce5ea7b275add5d20c7  tests/unit/vars-s38e-1218.test.js
+6e85f36538ba38105a6634159de841804fd223a75c7dbc2e13945cdf409335e1  NOTE.txt
+2ce616d8198492fc27797a26fca366201b6cce031e5adce5ea7b275add5d20c7  tests/unit/vars-s38e-1218.test.js  # repo file (same commit as lock 2026-12-18T13:32:58Z; field: ~/LENSIQ-field/evals/vars-s38e-1218/tests/unit/vars-s38e-1218.test.js)
+# field only NOTE.txt (lock 2026-12-18T13:32:58Z: no repo file uses it)
