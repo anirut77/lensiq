@@ -100,6 +100,10 @@
 // K9:
 //   pins only: lensiq-config.js (beta-only: the deep loader also names compat / petread, fortune-deep.js?v=4; +15 bytes) and its
 //   ?v=37 on the pages re-pinned to their new bytes. No assertion changed, no pin removed; normal visitors get the same scripts as on main.
+// RE-LOCK relock29 (2026-12-20, slot S43d integ-ux-s43d-1220 on main 43589540, OWNER-ORDERED: owner inbox entry 185, text readable
+//   at rest; ~/LENSIQ-field/evals/ux-s10c-deck-1213/relock29/): pin only: the sha256 of fortune-share.js re-pinned to its new bytes
+//   (its dark-theme .lq-sp-box colours removed at the source: the box stays white with its own dark text; -89 B). No assertion
+//   changed, no pin removed.
 "use strict";
 const test = require("node:test");
 const assert = require("node:assert/strict");
@@ -319,7 +323,8 @@ test("K9 readings byte-identical: tarot / share / brand / switch files unchanged
     "i18n/zh-fortune-tarot.js": "deadb2a818d90779aa18f92e734eb76ee3c43cfe160835e8ca2da44a6ca3083d",
     "i18n/zh-kb-tarot.js": "b529e21d70c2b33d5f2f5ee8e6b273b3d68dfc0c08766d2ddb4b255ce46dd86e",
     "i18n/en-kb-tarot.js": "208ecf78493f0f99c7d66a6a2d84a21aeced6a49cbe317899d32999e67c492a1",
-    "fortune-share.js": "dc031b22b88488834567416970b50fa18c7407440e05fa3eff67fb1c1a8de204",
+    // relock29 (S43d, owner entry 185): pin only: fortune-share.js without its dark-theme .lq-sp-box colours (-89 B)
+    "fortune-share.js": "d6cd91053f7438e2b85c6b115f14581308b6b8ab7eca343b0e978cdc2bddf6c7",
     "fortune-share-card.js": "e5aaeadd3122ebd0593303c88c4d4f6ae47d9c3f3b7b7f369dd09447fdb00e1a",
     // relock3 (2026-12-14, OWNER-APPROVED entry 132 items 1-3, slot S14): text-only bytes of these two switched-on modules
     // (P'Hoo / 胡哥, "วันควรระวัง", "Coming soon" / "即将推出"); every other pin unchanged

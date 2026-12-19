@@ -106,3 +106,8 @@ becac2378133260fd55915567f006d4be55e7c4070e58555f85679f00bcaefae  tests/unit/ux-
 34c6f397b01cf2ea387b0dc6b92bac2051878237c089ad23489aa3cc3e456cae  relock28/tests/unit/ux-s10c-deck-1213.test.js
 21ac5dc57253d2adccf75424b98b388d8664e764fb91c85737352010b4428568  relock28/REASON.txt
 34c6f397b01cf2ea387b0dc6b92bac2051878237c089ad23489aa3cc3e456cae  tests/unit/ux-s10c-deck-1213.test.js  # repo file (same commit as lock 2026-12-19T17:18:18Z; field: ~/LENSIQ-field/evals/ux-s10c-deck-1213/relock28/tests/unit/ux-s10c-deck-1213.test.js)
+# RE-LOCK relock29 (2026-12-20, branch integ-ux-s43d-1220, owner entry 185): pin only: fortune-share.js sha256 re-pinned (dark-theme .lq-sp-box colours removed at the source, -89 B); no assertion changed. Full reason: ~/LENSIQ-field/evals/ux-s10c-deck-1213/relock29/REASON.txt
+# locked 2026-12-19T22:57:29Z (tools/eval-guard.mjs lock, 2 files)
+f1588f41b8b52ea9acb0d1ae0d4b26e5817eff61cfede9ba12c081106b8acd02  relock29/tests/unit/ux-s10c-deck-1213.test.js
+caa3926c89bb750f25b3f3fc4bcb35d493869796d853f271c7fa7ddee96d76f1  relock29/REASON.txt
+f1588f41b8b52ea9acb0d1ae0d4b26e5817eff61cfede9ba12c081106b8acd02  tests/unit/ux-s10c-deck-1213.test.js  # repo file (same commit as lock 2026-12-19T22:57:29Z; field: ~/LENSIQ-field/evals/ux-s10c-deck-1213/relock29/tests/unit/ux-s10c-deck-1213.test.js)
