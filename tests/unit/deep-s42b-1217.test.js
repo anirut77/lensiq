@@ -7,6 +7,13 @@
 // RE-LOCK relock1 (2026-12-18, slot S42b deep-s42b2-1217, Fable content review of 6edda960 note B, OWNER-APPROVED scope: entries 164 / 170;
 //   ~/LENSIQ-field/evals/deep-s42b-1217/relock1/): S4 keys also carry the page's own item name (facts label); new S10f: a card name the
 //   filters refuse as data text (Death) still heads its block, the library's own text still passes the filters. Stricter: nothing loosened.
+// RE-LOCK relock3 (2026-12-19, slot S42i deep-s42i-1219, OWNER-APPROVED: owner inbox entries 176 / 181, "wire the systems with the S42b pattern";
+//   ~/LENSIQ-field/evals/deep-s42b-1217/relock3/): S2 the beta loader names exactly the 12 reading pages (tarot / horoscope /
+//   zodiac + palm / faceread / astro / iching / dream / numbers / taksa / lek7 / lifegraph) and fortune-deep.js?v=2; S4 palm life.long
+//   now gives its exact key (compat stays null); S6 the systems read are the 12 (compat / pet / luckycolor / planner resolve to nothing),
+//   palm / face give their exact keys, faceread none; S10d an English reading fetches nothing at all (was: the index only), and a
+//   system outside the 12 (compat, fengshui) makes no request. Every replaced assertion is equally strict or stricter.
+
 //   S1 lensiq-config.js: LENSIQ_FORTUNE_DEEP has its own default-false line; a normal visitor gets false and no script; a kiosk /
 //      booth load and a customer bundle never turn it on
 //   S2 ?beta=1 turns it on and appends fortune-deep.js?v=1 once on tarot / horoscope / zodiac only; never twice; never on any other
@@ -45,7 +52,7 @@ const TR = require(path.join(ROOT, "tarot.js"));
 const ZD = require(path.join(ROOT, "zodiac.js"));
 const HS = require(path.join(ROOT, "horoscope.js"));
 const AREAS = ["overview", "love", "work", "money", "wellbeing", "family", "study"];
-const DEEP_PAGES = ["tarot", "horoscope", "zodiac"];
+const DEEP_PAGES = ["tarot", "horoscope", "zodiac", "palm", "faceread", "astro", "iching", "dream", "numbers", "taksa", "lek7", "lifegraph"]; // relock3 (S42i)
 const THAI = /[\u0E00-\u0E7F]/;
 const PRICE = /\d+\s*(?:บาท|THB|元)|฿\s*\d|(?:บาท|THB|(?<!公)元)\s*\d|ราคา|price|价格/i;
 const INDEX = JSON.parse(read("deep/index.json"));
@@ -107,19 +114,19 @@ test("S1 the switch: its own default-false line; off for a normal visitor, a kio
   }
 });
 
-test("S2 beta: on, and fortune-deep.js?v=1 once on tarot / horoscope / zodiac only; no page, nav.js or sw.js names it", () => {
+test("S2 beta: on, and fortune-deep.js?v=2 once on the 12 reading pages only (relock3); no page, nav.js or sw.js names it", () => {
   for (const p of ALL_PAGES) {
     const name = p.replace(/\.html$/, "");
     const doc = fakeDoc();
     const win = runConfig({ doc, page: p, search: "?beta=1" });
     assert.equal(win.LENSIQ_FORTUNE_DEEP, true, p + ": on in beta");
     const s = scripts(doc).filter(x => /fortune-deep/.test(x));
-    assert.deepEqual(s, DEEP_PAGES.includes(name) ? ["fortune-deep.js?v=1"] : [], p + ": " + s.join(","));
+    assert.deepEqual(s, DEEP_PAGES.includes(name) ? ["fortune-deep.js?v=2"] : [], p + ": " + s.join(","));
     if (DEEP_PAGES.includes(name)) {
-      const again = fakeDoc(["fortune-deep.js?v=1"]);
+      const again = fakeDoc(["fortune-deep.js?v=2"]);
       runConfig({ doc: again, page: p, search: "?beta=1" });
       assert.deepEqual(scripts(again).filter(x => /fortune-deep/.test(x)), [], p + ": not twice");
-      const all = scripts(doc), i = all.indexOf("fortune-deep.js?v=1");
+      const all = scripts(doc), i = all.indexOf("fortune-deep.js?v=2");
       assert.ok(all.indexOf("fortune-paid.js?v=1") >= 0 && all.indexOf("fortune-paid.js?v=1") < i, p + ": after the paid layer");
     }
   }
@@ -180,7 +187,9 @@ test("S4 keysOf: the reading's own items; nothing for the period layer, a pair r
     days.add(id);
   }
   assert.ok(days.size >= 7, "every weekday seen: " + [...days]);
-  for (const bad of [null, {}, { domain: "tarot" }, { domain: "palm", items: [{ id: "life.long" }] }, { domain: "faceread", items: [] },
+  // relock3 (S42i): palm is read now: life.long gives exactly its own key; a domain outside the 12 (compat) gives nothing
+  assert.deepEqual(DP.keysOf({ domain: "palm", items: [{ id: "life.long" }] }), { system: "palm", one: true, keys: [{ item: "life.long", orient: "na", name: "" }] });
+  for (const bad of [null, {}, { domain: "tarot" }, { domain: "compat", items: [{ id: "life.long" }] }, { domain: "faceread", items: [] },
     { domain: "zodiac", variant: "pair", items: [{ id: "animal.1" }] }, { domain: "horoscope", items: [{ id: "cn.year.1.wood" }, { id: "thai.day.9" }] },
     { domain: "tarot", items: [{ id: "card.past.m99" }, { id: "spread.pattern" }] }, { domain: "__proto__", items: [{ id: "animal.1" }] },
     { domain: "zodiac", periodKB: {}, items: [{ id: "animal.1" }] }]) assert.equal(DP.keysOf(bad), null, JSON.stringify(bad));
@@ -201,7 +210,8 @@ test("S6 fileOf: only what the index names; every indexed file exists; a missing
   }
   // relock2 (S42h, owner entry 176, parked 151): the index also lists systems fortune-deep.js does not read yet (batch 4: astro /
   // compat / iching / pet / taksa / lek7): those resolve to nothing; every system it reads resolves to an existing file
-  const READS = ["tarot", "birthday", "zodiac", "palm", "face"];
+  // relock3 (S42i, owner entries 176 / 181): the 12 systems of the reading pages
+  const READS = ["tarot", "birthday", "zodiac", "palm", "face", "astro", "iching", "taksa", "lek7", "dream", "lifegraph", "numbers"];
   assert.deepEqual(Object.keys(INDEX.files).filter(s => READS.includes(s)), READS, "the systems fortune-deep.js reads are indexed");
   for (const s of Object.keys(INDEX.files)) for (const l of Object.keys(INDEX.files[s])) for (const a of Object.keys(INDEX.files[s][l])) {
     const f = DP.fileOf(INDEX, s, l, a);
@@ -210,9 +220,13 @@ test("S6 fileOf: only what the index names; every indexed file exists; a missing
     const without = JSON.parse(JSON.stringify(INDEX)); delete without.files[s][l];
     assert.equal(DP.fileOf(without, s, l, a), null, "no " + l + " for " + s);
   }
-  for (const s of ["horoscope", "__proto__", "constructor", "astro", "compat", "iching", "pet", "taksa", "lek7"]) assert.equal(DP.fileOf(INDEX, s, "th", "love"), null, s);
-  // relock2: palm / face files are indexed now (fileOf finds them), but no page asks for them: their domains give no keys
-  for (const domain of ["palm", "faceread", "face"]) assert.equal(DP.keysOf({ domain, items: [{ id: "life.long" }, { id: "brow.sword" }] }), null, domain);
+  for (const s of ["horoscope", "__proto__", "constructor", "compat", "pet", "luckycolor", "planner", "faceread", "bazi"]) assert.equal(DP.fileOf(INDEX, s, "th", "love"), null, s);
+  // relock3 (S42i): palm / face are read now: each gives exactly its own keys (every candidate, one item drawn); faceread is no domain
+  for (const domain of ["palm", "face"]) {
+    assert.deepEqual(DP.keysOf({ domain, items: [{ id: "life.long" }, { id: "brow.sword" }] }),
+      { system: domain, one: true, keys: [{ item: "life.long", orient: "na", name: "" }, { item: "brow.sword", orient: "na", name: "" }] }, domain);
+  }
+  assert.equal(DP.keysOf({ domain: "faceread", items: [{ id: "life.long" }, { id: "brow.sword" }] }), null, "faceread");
   const bad = p => ({ v: 1, files: { tarot: { th: { love: p } } } });
   for (const p of ["../secret.json", "tarot/th/../../x.json", "https://evil.example/tarot/th/love.json", "//evil.example/x.json", "tarot/th/work.json",
     "zodiac/th/love.json", "tarot/en/love.json", "tarot/th/love.json?v=zz", "tarot/th/love.js", "/tarot/th/love.json", 7, null]) {
@@ -433,7 +447,7 @@ test("S10d nothing drawn and nothing thrown: no data for the language, crisis / 
   const en = page({ lang: "en", files: { "index.json": JSON.stringify(noEn) } });
   await en.reading(facts);
   assert.equal(deepBlock(en.container).length, 0, "en: nothing");
-  assert.deepEqual(en.requests.map(r => new URL(r.url).pathname), ["/lq/deep/index.json"], "en: the index only");
+  assert.deepEqual(en.requests.map(r => new URL(r.url).pathname), [], "en: nothing fetched, not even the index (relock3: Thai rows only)");
   const cr = page({ allow: () => false });
   await cr.reading(facts);
   assert.equal(deepBlock(cr.container).length, 0, "crisis: nothing");
@@ -462,7 +476,7 @@ test("S10d nothing drawn and nothing thrown: no data for the language, crisis / 
   for (const f of later.listeners["lq-crisis"] || []) f();
   assert.equal(deepBlock(later.container).length, 0, "lq-crisis removes the block");
   const other = page();
-  await other.reading({ domain: "palm", topic: "love", items: [{ id: "life.long" }] });
+  await other.reading({ domain: "compat", topic: "love", items: [{ id: "life.long" }] }); // relock3: palm is read now; compat is not
   await other.reading({ domain: "fengshui", items: [] });
   assert.equal(other.requests.length, 0, "other systems: no request");
 });

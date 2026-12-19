@@ -85,6 +85,11 @@
 //   pins only: the lensiq-config.js sha256 pin re-pinned to its new bytes: its full-line // comments (and one trailing comment) moved word for word
 //   into docs/CONFIG-NOTES.md to cut page weight (e2e headroom-1208 H1, privacy.html); same syntax tree (tools/move-comments.mjs --same),
 //   no code byte changed. No assertion changed, no pin removed.
+// RE-LOCK relock26 (2026-12-19, slot S42i deep-s42i-1219 on main ddf09a84, OWNER-APPROVED: owner inbox entries 176 / 181 ("wire the systems
+//   with the S42b pattern") and 132 item 5 (pins take labelled relocks); ~/LENSIQ-field/evals/ux-s10c-deck-1213/relock26/):
+// K9:
+//   pins only: lensiq-config.js (its beta-only deep loader names 9 more reading pages + fortune-deep.js?v=2) and its ?v=35 on the pages
+//   re-pinned to their new bytes. No assertion changed, no pin removed; normal visitors get the same switches and scripts as on main.
 "use strict";
 const test = require("node:test");
 const assert = require("node:assert/strict");
@@ -296,7 +301,7 @@ test("K8 inert when off; nothing on the hub without the preview flag", () => {
 test("K9 readings byte-identical: tarot / share / brand / switch files unchanged; TAROT_KB untouched when on", () => {
   const sha = f => crypto.createHash("sha256").update(fs.readFileSync(path.join(ROOT, f))).digest("hex");
   const PIN = {
-    "tarot.html": "e8529683ab4618db3df4a73aa3c4ca6d40e3f34c47e25dfa26db80f665d078de", // relock12 (S23c: ?v of zh-fortune-tarot.js / zh-kb-siamsee.js only)
+    "tarot.html": "55684e51b894268f691134c08dab3541849e7eaf2efbf281b00db71bedf27547", // relock12 (S23c: ?v of zh-fortune-tarot.js / zh-kb-siamsee.js only)
     "tarot.js": "d1f0cbb6185cc98c5b4a840142c929b09247163e223733716acce4b4cc90bb4c",
     "tarot-kb.js": "2925fc289569f90a2673bc57c606ddbbee58bba890b610fd3832bab121a3d308",
     "tarot.css": "2a0a30f59a41f53f38adfcd6c3cf18cc9d6f504b4bae50fb4422291b654dcf20",
@@ -310,7 +315,7 @@ test("K9 readings byte-identical: tarot / share / brand / switch files unchanged
     // (P'Hoo / 胡哥, "วันควรระวัง", "Coming soon" / "即将推出"); every other pin unchanged
     "lensiq-ux-brand.js": "a76248ec565c797f5e4f3eb706abc28303666d583185656fb7da077bc8d45827",
     "lensiq-ux-today.js": "a317e3b747d9f5877d4811db2de464b90e2fcd29d411b9c5b3d420de4e4a03eb",
-    "lensiq-config.js": "73023a00a01cdcf268ff55ab792350c85ac40b9ce42b0f87993a1629da0b5f48",
+    "lensiq-config.js": "143b1a34491ba214467b9d6220d1a67114b8f20848e9c081130c47e0df4878b2",
     "nav.js": "a845a62e0b65b9957e5bdcfba15b8303a39072ab9e372c1dc0254c347e6fd3f0",
     // RE-LOCK 5: build-site.mjs re-pinned to its owner-approved bytes (inbox 132 item 4: fakjai/ + art/ on the test site only)
     // relock25 (S42h, owner entry 176, parked 151): build-site re-pinned: deep/ system segment [a-z][a-z0-9]* (lek7), nothing else

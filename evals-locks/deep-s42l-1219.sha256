@@ -3,3 +3,8 @@ ee1bff4f2e8bd5e87e364e6238152a73d65914bb886ebedaeabd159f4b2282c0  deep-s42l-1219
 b8037d179b021bb79c913c41e6c7b4d4a9218791cacc05fe4dec79577ffb0d47  NOTE.txt
 ee1bff4f2e8bd5e87e364e6238152a73d65914bb886ebedaeabd159f4b2282c0  tests/unit/deep-s42l-1219.test.js  # repo file (same commit as lock 2026-12-19T07:51:51Z; field: ~/LENSIQ-field/evals/deep-s42l-1219/deep-s42l-1219.test.js)
 # field only NOTE.txt (lock 2026-12-19T07:51:51Z: no repo file uses it)
+# RE-LOCK relock1 (2026-12-19, branch deep-s42i-1219, owner entries 176 / 181, 132 item 5): Scope flip, each replaced by an equally strict or stricter assertion, nothing deleted: L6 dream / lifegraph /  ... full reason: ~/LENSIQ-field/evals/deep-s42l-1219/relock1/REASON.txt
+# locked 2026-12-19T09:16:33Z (tools/eval-guard.mjs lock, 2 files)
+64badb49d6737615aabf111a9e48af94f417f5acbce4996ed144908ac01bbbe7  relock1/tests/unit/deep-s42l-1219.test.js
+d6cd19e8c69ea790db36650e7e8560465125a9954ea64e33cccf49273a1aae5d  relock1/REASON.txt
+64badb49d6737615aabf111a9e48af94f417f5acbce4996ed144908ac01bbbe7  tests/unit/deep-s42l-1219.test.js  # repo file (same commit as lock 2026-12-19T09:16:33Z; field: ~/LENSIQ-field/evals/deep-s42l-1219/relock1/tests/unit/deep-s42l-1219.test.js)

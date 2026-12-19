@@ -18,6 +18,11 @@
 //   take labelled relocks); ~/LENSIQ-field/evals/headroom-gate-1208/relock12/):
 //   H5: lensiq-config.js ?v 33 -> 34 only (the config gets the LENSIQ_FORTUNE_DEEP default-false line and its beta-only loader;
 //   the site-wide ?v bump makes testers fetch it). Nothing else.
+// RE-LOCK relock13 (2026-12-19, slot S42i deep-s42i-1219 on main ddf09a84, OWNER-APPROVED: owner inbox entries 176 / 181 ("wire the systems
+//   with the S42b pattern") and 132 item 5 (pins take labelled relocks); ~/LENSIQ-field/evals/headroom-gate-1208/relock13/):
+// H5:
+//   ?v only: the lensiq-config.js tag is ?v=35 (was ?v=34; its beta-only deep loader names 9 more reading pages).
+//   No other tag, no assertion changed.
 const test = require("node:test");
 const assert = require("node:assert/strict");
 const fs = require("node:fs");
@@ -74,5 +79,5 @@ test("H4 gate.css is unchanged", () => {
 });
 test("H5 script tags and ?v as on main", () => {
   const tags = [...html.matchAll(/<script src="([^"]+)"><\/script>/g)].map(m => m[1]);
-  assert.deepEqual(tags, ["lensiq-busy.js?v=5", "nav.js?v=47", "i18n/zh-gate.js?v=8", "gate-notice.js?v=2", "lensiq-config.js?v=34"]);
+  assert.deepEqual(tags, ["lensiq-busy.js?v=5", "nav.js?v=47", "i18n/zh-gate.js?v=8", "gate-notice.js?v=2", "lensiq-config.js?v=35"]);
 });

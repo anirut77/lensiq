@@ -28,6 +28,9 @@
 //      the manifest, nothing for a customer bundle; sw.js / pages / nav.js / lensiq-config.js never name deep/
 //   H6 fortune-deep.js reads only its own systems: the six batch-4 systems draw nothing (fileOf null even though indexed); palm /
 //      face / other domains give no keys (keysOf null), so the pages draw nothing new
+// RE-LOCK relock3 (2026-12-19, slot S42i deep-s42i-1219, OWNER-APPROVED: owner inbox entries 176 / 181, "wire the systems with the S42b pattern";
+//   ~/LENSIQ-field/evals/deep-s42h-1218/relock3/): H6 astro / iching / taksa / lek7 resolve to exactly the indexed file and palm / face / astro / iching /
+//   taksa / lek7 give exactly their own keys (were null); faceread / compat / pet / petread / lifecal still nothing.
 const test = require("node:test");
 const assert = require("node:assert/strict");
 const fs = require("node:fs");
@@ -221,9 +224,18 @@ test("H5 build-site publishes exactly the index and the indexed files (lek7 incl
 });
 
 test("H6 fortune-deep.js reads only its own systems: batch-4 systems and palm / face draw nothing", () => {
-  for (const s of NEW) for (const a of AREAS) assert.equal(DP.fileOf(INDEX, s, "th", a), null, s + " " + a);
+  // relock3 (S42i, owner entries 176 / 181): astro / iching / taksa / lek7 / palm / face are read now (exactly the indexed file, exactly
+  // their own keys); compat / pet and every domain outside the 12 still give nothing
+  for (const s of NEW) for (const a of AREAS) {
+    const named = ["astro", "iching", "taksa", "lek7"].includes(s) && INDEX.files[s].th[a] ? INDEX.files[s].th[a] : null;
+    assert.equal(DP.fileOf(INDEX, s, "th", a), named, s + " " + a);
+  }
   for (const s of ["tarot", "birthday", "zodiac"]) for (const a of AREAS) assert.ok(DP.fileOf(INDEX, s, "th", a), s + " " + a);
-  for (const domain of ["palm", "faceread", "face", "astro", "compat", "iching", "pet", "petread", "taksa", "lek7", "lifecal"]) {
+  const three = [{ item: "x.y", orient: "na", name: "" }, { item: "brown", orient: "na", name: "" }, { item: "1", orient: "na", name: "" }];
+  for (const domain of ["palm", "face", "astro", "iching", "taksa", "lek7"]) {
+    assert.deepEqual(DP.keysOf({ domain, items: [{ id: "x.y" }, { id: "brown" }, { id: "1" }] }), { system: domain, one: true, keys: three }, domain);
+  }
+  for (const domain of ["faceread", "compat", "pet", "petread", "lifecal"]) {
     assert.equal(DP.keysOf({ domain, items: [{ id: "x.y" }, { id: "brown" }, { id: "1" }] }), null, domain);
   }
 });

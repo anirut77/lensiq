@@ -17,6 +17,10 @@
 //      for palm / face / other domains, fileOf refuses a system outside its file pattern even when an index names it, and extra
 //      systems in an index change nothing for tarot / birthday / zodiac
 //   E8 this import: row counts per system (th), every row status draft, the rejected ids listed in the manifest, total size
+// RE-LOCK relock4 (2026-12-19, slot S42i deep-s42i-1219, OWNER-APPROVED: owner inbox entries 176 / 181, "wire the systems with the S42b pattern";
+//   ~/LENSIQ-field/evals/deep-s42e-1218/relock4/): E7 READS = the 12 systems of the reading pages; palm life.long / face brow.sword / astro
+//   sun.aries give exactly their own key (were null); faceread / compat / pet / luckycolor / planner give nothing; the injected index
+//   entry that must resolve to nothing is compat (was astro); every area of the 12 resolves except lek7 study (the library has none).
 const test = require("node:test");
 const assert = require("node:assert/strict");
 const fs = require("node:fs");
@@ -33,7 +37,8 @@ const AREAS = ["overview", "love", "work", "money", "wellbeing", "family", "stud
 // relock3 (S42l, owner entries 179 / 181): the sixteen importer systems (batch 5 adds dream / luckycolor / lifegraph / planner / numbers)
 const SYSTEMS = ["tarot", "birthday", "zodiac", "palm", "face", "astro", "compat", "iching", "pet", "taksa", "lek7", "dream", "luckycolor", "lifegraph",
   "planner", "numbers"];
-const READS = ["tarot", "birthday", "zodiac", "palm", "face"];
+// relock4 (S42i, owner entries 176 / 181): fortune-deep.js reads the 12 systems of the reading pages; compat / pet / luckycolor / planner not
+const READS = ["tarot", "birthday", "zodiac", "palm", "face", "astro", "iching", "taksa", "lek7", "dream", "lifegraph", "numbers"];
 const FOREIGN10 = ["tarot.m02.wellbeing.upright", "tarot.m05.wellbeing.reversed", "tarot.m12.wellbeing.upright", "tarot.m13.wellbeing.reversed",
   "tarot.m16.work.upright", "tarot.wands06.wellbeing.reversed", "tarot.wands08.wellbeing.reversed", "tarot.wands10.wellbeing.upright",
   "tarot.cups06.work.upright", "tarot.cups07.work.reversed"];
@@ -147,14 +152,19 @@ test("E7 deep/ holds tarot / birthday / zodiac only; systems the page never asks
   assert.deepEqual([...new Set(walk(DEEP).filter(p => p.includes("/")).map(p => p.split("/")[0]))].sort(), SYSTEMS.slice().sort());
   // relock1: palm / face are indexed (fileOf finds them) but their domains give no keys below; batch-4 systems resolve to nothing
   for (const s of SYSTEMS.filter(x => !READS.includes(x))) for (const a of AREAS) assert.equal(DP.fileOf(INDEX, s, "th", a), null, s + " " + a);
-  for (const bad of [{ domain: "palm", items: [{ id: "life.long" }] }, { domain: "faceread", items: [{ id: "brow.sword" }] },
-    { domain: "face", items: [{ id: "brow.sword" }] }, { domain: "astro", items: [{ id: "sun.aries" }] }]) assert.equal(DP.keysOf(bad), null, bad.domain);
+  // relock4 (S42i): palm / face / astro are read now: each gives exactly its own key; faceread and the systems outside the 12 give nothing
+  for (const [domain, id] of [["palm", "life.long"], ["face", "brow.sword"], ["astro", "sun.aries"]]) {
+    assert.deepEqual(DP.keysOf({ domain, items: [{ id }] }), { system: domain, one: true, keys: [{ item: id, orient: "na", name: "" }] }, domain);
+  }
+  for (const bad of [{ domain: "faceread", items: [{ id: "brow.sword" }] }, { domain: "compat", items: [{ id: "west.love" }] }, { domain: "pet", items: [{ id: "cat" }] },
+    { domain: "luckycolor", items: [{ id: "red" }] }, { domain: "planner", items: [{ id: "move" }] }]) assert.equal(DP.keysOf(bad), null, bad.domain);
   const more = JSON.parse(JSON.stringify(INDEX));
-  more.files.astro = { th: { love: "astro/th/love.json?v=abcdef123456" } };
+  more.files.compat = { th: { love: "compat/th/love.json?v=abcdef123456" } };
   more.files.horoscope = { th: { love: "horoscope/th/love.json?v=abcdef123456" } };
-  for (const s of ["astro", "horoscope"]) assert.equal(DP.fileOf(more, s, "th", "love"), null, s);
+  for (const s of ["compat", "horoscope"]) assert.equal(DP.fileOf(more, s, "th", "love"), null, s);
   for (const s of SYSTEMS) for (const a of AREAS) assert.equal(DP.fileOf(more, s, "th", a), DP.fileOf(INDEX, s, "th", a), s + " " + a);
-  for (const s of READS) for (const a of AREAS) assert.ok(DP.fileOf(INDEX, s, "th", a), s + " " + a + " indexed");
+  // relock4: every area of every system read resolves, except the one area the library has no file for (lek7 study)
+  for (const s of READS) for (const a of AREAS) assert.equal(!!DP.fileOf(INDEX, s, "th", a), !(s === "lek7" && a === "study"), s + " " + a + " indexed");
 });
 
 test("E8 this import: counts per system, draft status, rejected ids listed, total size", () => {

@@ -21,6 +21,9 @@
 //   K7 shipping shape: a build of new-system rows gives only <system>/<lang>/<area>.json + index.json + manifest.json;
 //      fortune-deep.js draws nothing for the new systems even when an index names them, and the old systems are unchanged
 //   K8 the reject list (--rejects-tsv) gives R02-ambiguous its own Thai reason and never row text
+// RE-LOCK relock2 (2026-12-19, slot S42i deep-s42i-1219, OWNER-APPROVED: owner inbox entries 176 / 181, "wire the systems with the S42b pattern";
+//   ~/LENSIQ-field/evals/deep-s42g-1218/relock2/): K7 astro / iching / taksa / lek7 resolve to exactly the file the built index names (were null);
+//   compat / pet still nothing; the other systems unchanged.
 const test = require("node:test");
 const assert = require("node:assert/strict");
 const fs = require("node:fs");
@@ -229,8 +232,12 @@ test("K7 shipping shape of new-system files; fortune-deep.js draws nothing for t
   const real = JSON.parse(fs.readFileSync(path.join(ROOT, "deep", "index.json"), "utf8"));
   const both = JSON.parse(JSON.stringify(real));
   Object.assign(both.files, index.files);
-  for (const s of NEW) for (const a of AREAS) assert.equal(DP.fileOf(both, s, "th", a), null, s + " " + a);
-  for (const s of Object.keys(real.files)) for (const a of AREAS) assert.equal(DP.fileOf(both, s, "th", a), DP.fileOf(real, s, "th", a), s + " " + a);
+  // relock2 (S42i, owner entries 176 / 181): astro / iching / taksa / lek7 are read now: exactly the file this index names; compat / pet nothing
+  for (const s of NEW) for (const a of AREAS) {
+    const named = ["astro", "iching", "taksa", "lek7"].includes(s) && index.files[s].th && index.files[s].th[a] ? index.files[s].th[a] : null;
+    assert.equal(DP.fileOf(both, s, "th", a), named, s + " " + a);
+  }
+  for (const s of Object.keys(real.files).filter(x => !NEW.includes(x))) for (const a of AREAS) assert.equal(DP.fileOf(both, s, "th", a), DP.fileOf(real, s, "th", a), s + " " + a);
   const man = files.get("manifest.json").toString("utf8");
   assert.doesNotMatch(man, /[฀-๿]/, "no row text in the manifest");
 });

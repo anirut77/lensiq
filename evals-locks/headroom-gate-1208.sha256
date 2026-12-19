@@ -39,3 +39,8 @@ b5a3191db7f11c2b267e86f705f90707decc8711737e4186fcb0755525ad911f  relock12/tests
 5271cd2532f61a9db1e86f1fb2c0a16edae2ab91af3f197fec07ed4edcba32af  relock12/REASON.txt
 b5a3191db7f11c2b267e86f705f90707decc8711737e4186fcb0755525ad911f  tests/unit/gate-notice-headroom.test.js  # repo file (same commit as lock 2026-12-17T15:52:08Z; field: ~/LENSIQ-field/evals/headroom-gate-1208/relock12/tests/unit/gate-notice-headroom.test.js)
 # field only relock12/REASON.txt (lock 2026-12-17T15:52:08Z: no repo file uses it)
+# RE-LOCK relock13 (2026-12-19, branch deep-s42i-1219, owner entries 176 / 181, 132 item 5): H5: ?v only: the lensiq-config.js tag ?v=34 -> ?v=35 (its beta-only deep loader names 9 more reading pages). N ... full reason: ~/LENSIQ-field/evals/headroom-gate-1208/relock13/REASON.txt
+# locked 2026-12-19T09:16:33Z (tools/eval-guard.mjs lock, 2 files)
+ac8058ed2c5d6b20d494b2e02bcedb55e028670dd9734bbbc5c32ad34ef2ad77  relock13/tests/unit/gate-notice-headroom.test.js
+e3b385b51018d13b287af936e65905f5f486ab6f926b80fd5cef330136f6af43  relock13/REASON.txt
+ac8058ed2c5d6b20d494b2e02bcedb55e028670dd9734bbbc5c32ad34ef2ad77  tests/unit/gate-notice-headroom.test.js  # repo file (same commit as lock 2026-12-19T09:16:33Z; field: ~/LENSIQ-field/evals/headroom-gate-1208/relock13/tests/unit/gate-notice-headroom.test.js)

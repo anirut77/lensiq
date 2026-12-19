@@ -30,6 +30,9 @@
 //   L5 numbers: no lottery wording in any committed row; every committed row passes the CLI with --strict
 //   L6 size and shipping: deep/ total within 11.5 MiB, per-file caps of S42a D12; build-site publishes every indexed file;
 //      fortune-deep.js draws nothing for the batch-5 systems
+// RE-LOCK relock1 (2026-12-19, slot S42i deep-s42i-1219, OWNER-APPROVED: owner inbox entries 176 / 181, "wire the systems with the S42b pattern";
+//   ~/LENSIQ-field/evals/deep-s42l-1219/relock1/): L6 dream / lifegraph / numbers resolve to exactly the indexed file and give exactly their own keys
+//   (dream: exact id + bare alt; numbers: its own ids only, sym.snake refused) (were null); luckycolor / planner still nothing.
 const test = require("node:test");
 const assert = require("node:assert/strict");
 const fs = require("node:fs");
@@ -230,6 +233,15 @@ test("L6 size and shipping: within 11.5 MiB; per-file caps; every indexed file p
   const listed = [];
   for (const [s, L] of Object.entries(INDEX.files)) for (const [l, A] of Object.entries(L)) for (const a of Object.keys(A)) listed.push("deep/" + s + "/" + l + "/" + a + ".json");
   assert.deepEqual(B.publishedFiles(ROOT).filter(f => f.startsWith("deep/")).sort(), ["deep/index.json"].concat(listed).sort());
-  for (const s of B5) for (const a of AREAS) assert.equal(DP.fileOf(INDEX, s, "th", a), null, s + " " + a);
-  for (const domain of ["dream", "luckycolor", "lifegraph", "planner", "numbers"]) assert.equal(DP.keysOf({ domain, items: [{ id: "sym.snake" }, { id: "pair.24" }] }), null, domain);
+  // relock1 (S42i, owner entries 176 / 181): dream / lifegraph / numbers are read now (exactly the indexed file, exactly their own keys);
+  // luckycolor / planner (no FortuneAI on their pages) still give nothing
+  for (const s of B5) for (const a of AREAS) {
+    const named = ["dream", "lifegraph", "numbers"].includes(s) && INDEX.files[s].th[a] ? INDEX.files[s].th[a] : null;
+    assert.equal(DP.fileOf(INDEX, s, "th", a), named, s + " " + a);
+  }
+  const two = { domain: "", items: [{ id: "sym.snake" }, { id: "pair.24" }] }, k = (item, alt) => Object.assign({ item, orient: "na", name: "" }, alt ? { alt } : {});
+  assert.deepEqual(DP.keysOf({ ...two, domain: "dream" }), { system: "dream", one: true, keys: [k("sym.snake", "snake"), k("pair.24")] });
+  assert.deepEqual(DP.keysOf({ ...two, domain: "lifegraph" }), { system: "lifegraph", one: true, keys: [k("sym.snake"), k("pair.24")] });
+  assert.deepEqual(DP.keysOf({ ...two, domain: "numbers" }), { system: "numbers", one: true, keys: [k("pair.24")] }, "numbers: its own ids only");
+  for (const domain of ["luckycolor", "planner"]) assert.equal(DP.keysOf({ ...two, domain }), null, domain);
 });

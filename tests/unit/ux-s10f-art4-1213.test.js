@@ -76,6 +76,11 @@
 //   the digest re-pinned for lensiq-config.js only: its full-line // comments (and one trailing comment) moved word for word
 //   into docs/CONFIG-NOTES.md to cut page weight (e2e headroom-1208 H1, privacy.html); same syntax tree, no code byte changed.
 //   Pins only: no assertion changed, nothing removed.
+// RE-LOCK relock24 (2026-12-19, slot S42i deep-s42i-1219 on main ddf09a84, OWNER-APPROVED: owner inbox entries 176 / 181 ("wire the systems
+//   with the S42b pattern") and 132 item 5 (pins take labelled relocks); ~/LENSIQ-field/evals/ux-s10f-art4-1213/relock24/):
+// F6:
+//   the one digest re-taken: pins only: lensiq-config.js (its beta-only deep loader names 9 more reading pages + fortune-deep.js?v=2) and its ?v=35 on the pages
+//   re-pinned to their new bytes. No assertion changed, no pin removed; normal visitors get the same switches and scripts as on main.
 "use strict";
 const test = require("node:test");
 const assert = require("node:assert/strict");
@@ -261,7 +266,7 @@ test("F6 switch OFF: zero byte change; inert when off on a system page", () => {
     "cat-health.html", "cat-hr.html", "cat-marketing.html", "cat-security.html", "cat-studio.html"].concat(PAGES.map(p => p + ".html"));
   const d = crypto.createHash("sha256");
   for (const f of FILES) d.update(f + "\0" + sha(f) + "\n");
-  assert.equal(d.digest("hex"), "834bb1f2a50a9ac2e39c879921fb76810cadf75f7464b1a4518248b76c673945", "pages + scripts as on main " +
+  assert.equal(d.digest("hex"), "00898d9f2cbb1a481576338d46c6d369351b79a2027b0e8a1f98d901be30f83f", "pages + scripts as on main " +
     "(S42h relock23: tools/build-site.mjs deep/ system segment [a-z][a-z0-9]* for lek7, owner entry 176; " +
     "S42b2 relock22: lensiq-config.js comments moved to docs, same syntax tree, owner entries 164 / 170; " +
     "(S42b relock21: tools/build-site.mjs deep/ ALLOW line + dev-only, owner entry 170 item 3; " +

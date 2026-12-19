@@ -21,3 +21,8 @@ bfbe278e753190deef14646d55d6e0d1661faa70a33af0aedcc447e49f3b4e73  relock2/REASON
 e189d992ab817342ea58f4ee27273b7edd1bde88895cee4623877614404684dd  relock3/REASON.txt
 87aa9125acb9a64279e77418660b246de13b952c9b4f1dd61ffddd2ed5e27084  tests/unit/deep-s42e-1218.test.js  # repo file (same commit as lock 2026-12-19T07:51:50Z; field: ~/LENSIQ-field/evals/deep-s42e-1218/relock3/tests/unit/deep-s42e-1218.test.js)
 # field only relock3/REASON.txt (lock 2026-12-19T07:51:50Z: no repo file uses it)
+# RE-LOCK relock4 (2026-12-19, branch deep-s42i-1219, owner entries 176 / 181, 132 item 5): Scope flip, each replaced by an equally strict or stricter assertion, nothing deleted: E7 READS 5 -> 12 system ... full reason: ~/LENSIQ-field/evals/deep-s42e-1218/relock4/REASON.txt
+# locked 2026-12-19T09:16:32Z (tools/eval-guard.mjs lock, 2 files)
+c398d5872301875bad20b8c181e2f8f7c42c6acb18937d373f4b127ed50fac96  relock4/tests/unit/deep-s42e-1218.test.js
+222d4f4e8461341aceb513cbcd685bb762b68d81954159c62ece6cd58ed8e881  relock4/REASON.txt
+c398d5872301875bad20b8c181e2f8f7c42c6acb18937d373f4b127ed50fac96  tests/unit/deep-s42e-1218.test.js  # repo file (same commit as lock 2026-12-19T09:16:32Z; field: ~/LENSIQ-field/evals/deep-s42e-1218/relock4/tests/unit/deep-s42e-1218.test.js)
