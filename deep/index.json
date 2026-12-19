@@ -74,46 +74,46 @@
   },
   "birthday": {
    "th": {
-    "overview": "birthday/th/overview.json?v=76683d8ddebd",
-    "love": "birthday/th/love.json?v=8df2842ee092",
-    "work": "birthday/th/work.json?v=c6daa01d3a7b",
-    "money": "birthday/th/money.json?v=9bb0e632f40f",
-    "wellbeing": "birthday/th/wellbeing.json?v=e8f21527f09f",
-    "family": "birthday/th/family.json?v=a1988b27ec1c",
-    "study": "birthday/th/study.json?v=0da62f58d402"
+    "overview": "birthday/th/overview.json?v=d999d460126f",
+    "love": "birthday/th/love.json?v=9c2774d512e0",
+    "work": "birthday/th/work.json?v=36b8e7e1f0cb",
+    "money": "birthday/th/money.json?v=3af8d38b773b",
+    "wellbeing": "birthday/th/wellbeing.json?v=a402d56b29db",
+    "family": "birthday/th/family.json?v=e8b93d39d528",
+    "study": "birthday/th/study.json?v=13416493015c"
    }
   },
   "zodiac": {
    "th": {
-    "overview": "zodiac/th/overview.json?v=f01d01f46903",
-    "love": "zodiac/th/love.json?v=c0cc655426a8",
-    "work": "zodiac/th/work.json?v=0549ab34981a",
-    "money": "zodiac/th/money.json?v=fabf4fc74da4",
-    "wellbeing": "zodiac/th/wellbeing.json?v=e9503c55ab00",
-    "family": "zodiac/th/family.json?v=95bf961f3abf",
-    "study": "zodiac/th/study.json?v=63ae930edbe2"
+    "overview": "zodiac/th/overview.json?v=9abf098a96cb",
+    "love": "zodiac/th/love.json?v=8681e06cdc0c",
+    "work": "zodiac/th/work.json?v=6f446f4eaf93",
+    "money": "zodiac/th/money.json?v=3e05fa3a3e21",
+    "wellbeing": "zodiac/th/wellbeing.json?v=063acb8da520",
+    "family": "zodiac/th/family.json?v=217564b90409",
+    "study": "zodiac/th/study.json?v=628f9aa108aa"
    }
   },
   "palm": {
    "th": {
-    "overview": "palm/th/overview.json?v=07fca00d33ef",
+    "overview": "palm/th/overview.json?v=a6bbb66126dc",
     "love": "palm/th/love.json?v=d0137b44b60d",
-    "work": "palm/th/work.json?v=bae811a12807",
-    "money": "palm/th/money.json?v=e1b1e390a9da",
+    "work": "palm/th/work.json?v=9e4f0446ebf1",
+    "money": "palm/th/money.json?v=114e4b97f585",
     "wellbeing": "palm/th/wellbeing.json?v=36901d008912",
-    "family": "palm/th/family.json?v=5ec714854052",
-    "study": "palm/th/study.json?v=41430c4b89fa"
+    "family": "palm/th/family.json?v=2ac547404dd9",
+    "study": "palm/th/study.json?v=229f5dddee76"
    }
   },
   "face": {
    "th": {
-    "overview": "face/th/overview.json?v=666268e804d8",
+    "overview": "face/th/overview.json?v=095a6963a430",
     "love": "face/th/love.json?v=ae0822b171b3",
-    "work": "face/th/work.json?v=72fd72dbcf77",
+    "work": "face/th/work.json?v=86ed394ea909",
     "money": "face/th/money.json?v=737894d66ec8",
     "wellbeing": "face/th/wellbeing.json?v=bf2e30e22051",
-    "family": "face/th/family.json?v=7e6cebda2924",
-    "study": "face/th/study.json?v=5fc1504e80ff"
+    "family": "face/th/family.json?v=20c42446025b",
+    "study": "face/th/study.json?v=0c247e32e840"
    }
   },
   "astro": {
@@ -152,7 +152,7 @@
   "pet": {
    "th": {
     "overview": "pet/th/overview.json?v=bcde8268ae48",
-    "love": "pet/th/love.json?v=3d42cbe60329",
+    "love": "pet/th/love.json?v=21a6ce85a787",
     "work": "pet/th/work.json?v=a0c920bf8127",
     "money": "pet/th/money.json?v=a8dd4fb65f73",
     "wellbeing": "pet/th/wellbeing.json?v=ea05dd2575f5",
@@ -183,7 +183,7 @@
   },
   "dream": {
    "th": {
-    "overview": "dream/th/overview.json?v=5672d036860a",
+    "overview": "dream/th/overview.json?v=2e4c3408f3d1",
     "love": "dream/th/love.json?v=ff33fba3e3c1",
     "work": "dream/th/work.json?v=f3b6cbdd70f4",
     "money": "dream/th/money.json?v=9abf5a6b6c09",
@@ -227,10 +227,10 @@
   },
   "numbers": {
    "th": {
-    "overview": "numbers/th/overview.json?v=7da05e43a239",
-    "love": "numbers/th/love.json?v=2540016f6826",
-    "work": "numbers/th/work.json?v=17f6a25503f8",
-    "money": "numbers/th/money.json?v=5253728fb89a",
+    "overview": "numbers/th/overview.json?v=481c2599d306",
+    "love": "numbers/th/love.json?v=7d3f6aa50d25",
+    "work": "numbers/th/work.json?v=979df7629d3f",
+    "money": "numbers/th/money.json?v=c1cf9f3d98dd",
     "wellbeing": "numbers/th/wellbeing.json?v=2de0ac28d05b",
     "family": "numbers/th/family.json?v=e9bb6dd6d8a1",
     "study": "numbers/th/study.json?v=9bb1d16cf1b9"
