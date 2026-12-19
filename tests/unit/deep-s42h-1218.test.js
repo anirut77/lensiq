@@ -37,6 +37,10 @@
 //   luckycolor / planner, both wired; 3 items per card for palm / face / numbers / taksa); ~/LENSIQ-field/evals/deep-s42h-1218/relock6/): H6 palm /
 //   face / taksa keys {pick: 3} (were {one: true}); astro /
 //   iching / lek7 stay {one: true}; the same three exact keys. Nothing else changed.
+// RE-LOCK relock7 (2026-12-19, slot S42o deep-s42o-1219, OWNER-APPROVED: owner inbox entry 183, phase 2: compat and pet wired through
+//   their pages' adapters; ~/LENSIQ-field/evals/deep-s42h-1218/relock7/): H6 compat / pet resolve to exactly the indexed file (were
+//   null) and give exactly the same three keys {one: true} (were null); faceread / petread / lifecal still nothing, plus the near-miss
+//   compat-v2. Equal or stricter.
 const test = require("node:test");
 const assert = require("node:assert/strict");
 const fs = require("node:fs");
@@ -235,16 +239,16 @@ test("H6 fortune-deep.js reads only its own systems: batch-4 systems and palm / 
   // relock3 (S42i, owner entries 176 / 181): astro / iching / taksa / lek7 / palm / face are read now (exactly the indexed file, exactly
   // their own keys); compat / pet and every domain outside the 12 still give nothing
   for (const s of NEW) for (const a of AREAS) {
-    const named = ["astro", "iching", "taksa", "lek7"].includes(s) && INDEX.files[s].th[a] ? INDEX.files[s].th[a] : null;
+    const named = INDEX.files[s].th[a] || null; // relock7 (S42o): compat / pet read too
     assert.equal(DP.fileOf(INDEX, s, "th", a), named, s + " " + a);
   }
   for (const s of ["tarot", "birthday", "zodiac"]) for (const a of AREAS) assert.ok(DP.fileOf(INDEX, s, "th", a), s + " " + a);
   const three = [{ item: "x.y", orient: "na", name: "" }, { item: "brown", orient: "na", name: "" }, { item: "1", orient: "na", name: "" }];
-  for (const domain of ["palm", "face", "astro", "iching", "taksa", "lek7"]) {
+  for (const domain of ["palm", "face", "astro", "iching", "taksa", "lek7", "compat", "pet"]) { // relock7: + compat / pet
     const n = ["palm", "face", "taksa"].includes(domain) ? { pick: 3 } : { one: true }; // relock6 (S42n): up to 3 items for palm / face / taksa
     assert.deepEqual(DP.keysOf({ domain, items: [{ id: "x.y" }, { id: "brown" }, { id: "1" }] }), Object.assign({ system: domain }, n, { keys: three }), domain);
   }
-  for (const domain of ["faceread", "compat", "pet", "petread", "lifecal"]) {
+  for (const domain of ["faceread", "compat-v2", "petread", "lifecal"]) { // relock7: compat / pet read now (above)
     assert.equal(DP.keysOf({ domain, items: [{ id: "x.y" }, { id: "brown" }, { id: "1" }] }), null, domain);
   }
 });

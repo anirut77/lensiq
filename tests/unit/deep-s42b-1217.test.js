@@ -44,6 +44,13 @@
 //   fortune-deep.js?v=3; on luckycolor / planner the script before it is fortune-ai.js (exactly once, and on no other page) instead of the
 //   paid layer; S4 / S6 palm / face keys {pick: 3} (were {one: true}); S6 READS + luckycolor / planner (exactly the indexed file), the
 //   must-be-null list keeps compat / pet / faceread / bazi and adds the near-miss names lucky / plan. Equal or stricter.
+// RE-LOCK relock5 (2026-12-19, slot S42o deep-s42o-1219, OWNER-APPROVED: owner inbox entry 183, phase 2: compat and pet wired through
+//   their pages' adapters; ~/LENSIQ-field/evals/deep-s42b-1217/relock5/): S2 the 16 reading pages (+ compat / petread) and
+//   fortune-deep.js?v=4; on compat / petread no paid layer and no fortune-ai.js from the config (the pages load it themselves), so
+//   fortune-deep.js is the first script the beta block adds there; S4 compat life.long gives exactly its own key {one: true} (was
+//   null), the null case keeps a near-miss domain (compat-v2); S6 READS = all 16 indexed systems (+ compat / pet, exactly the
+//   indexed file), compat / pet exactly their files (were null), the null list adds the near-miss names petread / compat-v2. S10d
+//   unchanged (a compat reading through FortuneAI still makes no request). Equal or stricter.
 const test = require("node:test");
 const assert = require("node:assert/strict");
 const fs = require("node:fs");
@@ -57,7 +64,8 @@ const TR = require(path.join(ROOT, "tarot.js"));
 const ZD = require(path.join(ROOT, "zodiac.js"));
 const HS = require(path.join(ROOT, "horoscope.js"));
 const AREAS = ["overview", "love", "work", "money", "wellbeing", "family", "study"];
-const DEEP_PAGES = ["tarot", "horoscope", "zodiac", "palm", "faceread", "astro", "iching", "dream", "numbers", "taksa", "lek7", "lifegraph", "luckycolor", "planner"]; // relock4 (S42n)
+const DEEP_PAGES = ["tarot", "horoscope", "zodiac", "palm", "faceread", "astro", "iching", "dream", "numbers", "taksa", "lek7", "lifegraph", "luckycolor", "planner",
+  "compat", "petread"]; // relock4 (S42n), relock5 (S42o)
 const THAI = /[\u0E00-\u0E7F]/;
 const PRICE = /\d+\s*(?:บาท|THB|元)|฿\s*\d|(?:บาท|THB|(?<!公)元)\s*\d|ราคา|price|价格/i;
 const INDEX = JSON.parse(read("deep/index.json"));
@@ -119,22 +127,25 @@ test("S1 the switch: its own default-false line; off for a normal visitor, a kio
   }
 });
 
-test("S2 beta: on, and fortune-deep.js?v=3 once on the 14 reading pages only (relock4); no page, nav.js or sw.js names it", () => {
+test("S2 beta: on, and fortune-deep.js?v=4 once on the 16 reading pages only (relock5); no page, nav.js or sw.js names it", () => {
   for (const p of ALL_PAGES) {
     const name = p.replace(/\.html$/, "");
     const doc = fakeDoc();
     const win = runConfig({ doc, page: p, search: "?beta=1" });
     assert.equal(win.LENSIQ_FORTUNE_DEEP, true, p + ": on in beta");
     const s = scripts(doc).filter(x => /fortune-deep/.test(x));
-    assert.deepEqual(s, DEEP_PAGES.includes(name) ? ["fortune-deep.js?v=3"] : [], p + ": " + s.join(","));
+    assert.deepEqual(s, DEEP_PAGES.includes(name) ? ["fortune-deep.js?v=4"] : [], p + ": " + s.join(","));
     if (DEEP_PAGES.includes(name)) {
-      const again = fakeDoc(["fortune-deep.js?v=3"]);
+      const again = fakeDoc(["fortune-deep.js?v=4"]);
       runConfig({ doc: again, page: p, search: "?beta=1" });
       assert.deepEqual(scripts(again).filter(x => /fortune-deep/.test(x)), [], p + ": not twice");
-      const all = scripts(doc), i = all.indexOf("fortune-deep.js?v=3");
+      const all = scripts(doc), i = all.indexOf("fortune-deep.js?v=4");
       // relock4: luckycolor / planner have no paid layer; there fortune-ai.js (its filters) comes first, exactly once
-      const first = ["luckycolor", "planner"].includes(name) ? all.find(x => /^fortune-ai\.js\?v=\d+$/.test(x)) : "fortune-paid.js?v=1";
-      assert.ok(first && all.indexOf(first) >= 0 && all.indexOf(first) < i, p + ": after " + first);
+      // relock5: compat / petread have no paid layer and get no fortune-ai.js from the config: fortune-deep.js is the first script added
+      const own2 = ["compat", "petread"].includes(name);
+      if (own2) assert.equal(i, 0, p + ": the first script the beta block adds: " + all.join(","));
+      const first = own2 ? null : ["luckycolor", "planner"].includes(name) ? all.find(x => /^fortune-ai\.js\?v=\d+$/.test(x)) : "fortune-paid.js?v=1";
+      if (!own2) assert.ok(first && all.indexOf(first) >= 0 && all.indexOf(first) < i, p + ": after " + first);
       assert.equal(all.filter(x => /^fortune-ai\.js/.test(x)).length, ["luckycolor", "planner"].includes(name) ? 1 : 0, p + ": fortune-ai.js only on luckycolor / planner");
     }
   }
@@ -197,10 +208,12 @@ test("S4 keysOf: the reading's own items; nothing for the period layer, a pair r
   assert.ok(days.size >= 7, "every weekday seen: " + [...days]);
   // relock3 (S42i): palm is read now: life.long gives exactly its own key; a domain outside the 12 (compat) gives nothing
   assert.deepEqual(DP.keysOf({ domain: "palm", items: [{ id: "life.long" }] }), { system: "palm", pick: 3, keys: [{ item: "life.long", orient: "na", name: "" }] }); // relock4
-  for (const bad of [null, {}, { domain: "tarot" }, { domain: "compat", items: [{ id: "life.long" }] }, { domain: "faceread", items: [] },
+  for (const bad of [null, {}, { domain: "tarot" }, { domain: "compat-v2", items: [{ id: "life.long" }] }, { domain: "faceread", items: [] },
     { domain: "zodiac", variant: "pair", items: [{ id: "animal.1" }] }, { domain: "horoscope", items: [{ id: "cn.year.1.wood" }, { id: "thai.day.9" }] },
     { domain: "tarot", items: [{ id: "card.past.m99" }, { id: "spread.pattern" }] }, { domain: "__proto__", items: [{ id: "animal.1" }] },
     { domain: "zodiac", periodKB: {}, items: [{ id: "animal.1" }] }]) assert.equal(DP.keysOf(bad), null, JSON.stringify(bad));
+  // relock5 (S42o): compat is read now (through its page's adapter): exactly its own key, one item per area
+  assert.deepEqual(DP.keysOf({ domain: "compat", items: [{ id: "life.long" }] }), { system: "compat", one: true, keys: [{ item: "life.long", orient: "na", name: "" }] });
 });
 
 test("S5 areas: 7 fixed; the chosen first, then the fixed order", () => {
@@ -220,6 +233,8 @@ test("S6 fileOf: only what the index names; every indexed file exists; a missing
   // compat / iching / pet / taksa / lek7): those resolve to nothing; every system it reads resolves to an existing file
   // relock3 (S42i, owner entries 176 / 181): the 12 systems of the reading pages
   const READS = ["tarot", "birthday", "zodiac", "palm", "face", "astro", "iching", "taksa", "lek7", "dream", "luckycolor", "lifegraph", "planner", "numbers"]; // relock4 (index order)
+  READS.splice(6, 0, "compat"); READS.splice(8, 0, "pet"); // relock5 (S42o): compat / pet read now, index order
+  assert.deepEqual(READS, Object.keys(INDEX.files), "relock5: every indexed system is read");
   assert.deepEqual(Object.keys(INDEX.files).filter(s => READS.includes(s)), READS, "the systems fortune-deep.js reads are indexed");
   for (const s of Object.keys(INDEX.files)) for (const l of Object.keys(INDEX.files[s])) for (const a of Object.keys(INDEX.files[s][l])) {
     const f = DP.fileOf(INDEX, s, l, a);
@@ -228,7 +243,8 @@ test("S6 fileOf: only what the index names; every indexed file exists; a missing
     const without = JSON.parse(JSON.stringify(INDEX)); delete without.files[s][l];
     assert.equal(DP.fileOf(without, s, l, a), null, "no " + l + " for " + s);
   }
-  for (const s of ["horoscope", "__proto__", "constructor", "compat", "pet", "faceread", "bazi", "lucky", "plan"]) assert.equal(DP.fileOf(INDEX, s, "th", "love"), null, s);
+  for (const s of ["horoscope", "__proto__", "constructor", "faceread", "bazi", "lucky", "plan", "petread", "compat-v2"]) assert.equal(DP.fileOf(INDEX, s, "th", "love"), null, s); // relock5
+  for (const s of ["compat", "pet"]) assert.equal(DP.fileOf(INDEX, s, "th", "love"), INDEX.files[s].th.love, s + " (relock5: read now, exactly the indexed file)");
   for (const s of ["luckycolor", "planner"]) assert.equal(DP.fileOf(INDEX, s, "th", "love"), INDEX.files[s].th.love, s + " (relock4: read now, exactly the indexed file)");
   // relock3 (S42i): palm / face are read now: each gives exactly its own keys (every candidate, one item drawn); faceread is no domain
   for (const domain of ["palm", "face"]) {
