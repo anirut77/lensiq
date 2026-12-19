@@ -279,11 +279,11 @@ three distinct items per area (the strongest that have a row, each with its own 
 S42o (owner inbox 183, 2026-12-19, phase 2): compat and petread are wired (sixteen pages, `fortune-deep.js?v=4`). Both pages already
 load fortune-ai.js (compat: a parser script; petread: the lazy tag its Read waits for), so the config only adds them to the loader.
 Each page hands its facts to `LQDeep.show` through its own `deep()`, which first checks the switch and the page's own state:
-compat-ui.js draws for pair readings only (the rows speak to "you two", so a group draws nothing) and never in its crisis, calm or
-distress state; petread.js draws only next to a real reading (`.fa-section`, no support / soft step) and never when `calm()` (crisis,
+compat-ui.js draws for the couple relation only (the rows are written for romantic couples, "คนรัก" / "แฟน"; Fable review 2026-12-20:
+family, friends, business, team and group readings draw nothing until relation-neutral rows exist) and never in its crisis, calm or
+distress state; petread.js (with the input of the reading just drawn) draws only next to a real reading (`.fa-section`, no support / soft step) and never when `calm()` (crisis,
 calm or distress). Ids: compat = the reading's signals strongest first, then `CAT.<category>` (bare category as alt; CAT.money /
-CAT.work are the qualified rows), then couple / team; topic by relation (couple love; business / partners / team work; family /
-household family; friends overview). Pet = the species and the traits the owner confirmed, as `<group>.<value>` (bare value as alt;
+CAT.work are the qualified rows), then couple; the love area opens first. Pet = the species and the traits the owner confirmed, as `<group>.<value>` (bare value as alt;
 species.dog / coat.brown / eyes.brown / ears.round / face.round are the qualified rows). Pet zodiac cards (`NAMES.*`, the twelve
 animals, secret) are never asked for: the card is a random draw and those rows speak to the owner as if born in that year. One item
 per area. compat / pet facts are taken from `LQDeep.show` only, never through a FortuneAI reading. Tests: tests/unit/deep-s42o-1219.test.js.

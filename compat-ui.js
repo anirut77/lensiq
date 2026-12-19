@@ -310,13 +310,13 @@
     drawEnd(r);
     deep(r, res);
   }
-  /* deep reading library (fortune-deep.js, ?beta=1 only, owner entry 183 phase 2): a pair reading's signals, strongest first, then the
-     seven categories and the relation; never for a group (its rows speak to two people) and never in the crisis / calm / distress state
+  /* deep reading library (fortune-deep.js, ?beta=1 only, owner entry 183 phase 2): a couple's signals, strongest first, then the seven
+     categories and "couple"; the rows are written for romantic couples, so only the couple relation draws (Fable review: never family,
+     friends, business, a team or a group until relation-neutral rows exist) and never in the crisis / calm / distress state
      (fortune-deep checks the page state again, and its filters need FortuneAI); with the switch off nothing happens */
-  const DEEP_TOPIC = { couple: "love", business: "work", partners: "work", team: "work", family: "family", household: "family" };
   function deep(r, res) {
     W.LQDeepPage = null;
-    if (W.LENSIQ_FORTUNE_DEEP !== true || !r || !res || res.kind !== "pair" || !res.methods || !res.categories) return;
+    if (W.LENSIQ_FORTUNE_DEEP !== true || !r || !res || res.kind !== "pair" || res.rel !== "couple" || !res.methods || !res.categories) return;
     const c = CR();
     if (crisisOn() || (c && ((c.calmOn && c.calmOn(D)) || (c.distress && c.distress(D))))) return;
     const sig = [];
@@ -324,8 +324,8 @@
     sig.sort((a, b) => (+b.w || 0) - (+a.w || 0));
     const items = sig.map((g, i) => ({ id: g.id, label: "", strength: 1 - i * 0.01 }))
       .concat(Object.keys(res.categories).map((k, i) => ({ id: "CAT." + k, label: "", strength: 0.5 - i * 0.01 })),
-        [{ id: res.rel === "team" ? "team" : "couple", label: "", strength: 0.1 }]);
-    const facts = { domain: "compat", topic: DEEP_TOPIC[res.rel] || "overall", items };
+        [{ id: "couple", label: "", strength: 0.1 }]);
+    const facts = { domain: "compat", topic: "love", items };
     W.LQDeepPage = { host: r, facts };
     if (W.LQDeep && W.LQDeep.show) W.LQDeep.show(r, facts);
   }
