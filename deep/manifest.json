@@ -19,10 +19,10 @@
    ],
    "langs": {
     "th": {
-     "rows": 1089,
+     "rows": 1092,
      "items": 78,
      "status": {
-      "draft": 1089
+      "draft": 1092
      },
      "files": {
       "overview": {
@@ -41,17 +41,17 @@
       },
       "work": {
        "path": "tarot/th/work.json",
-       "rows": 155,
+       "rows": 156,
        "items": 78,
-       "bytes": 424043,
-       "sha256": "f75b6b7f41c1e4748285591a947f9a17ef3a7207021034a3dd7708042a72ff2e"
+       "bytes": 426488,
+       "sha256": "8811ec3b1f5ac13fba71683bebaa05567b494cd63f4a2b9806deb55cdcacad1c"
       },
       "money": {
        "path": "tarot/th/money.json",
-       "rows": 155,
+       "rows": 156,
        "items": 78,
-       "bytes": 424388,
-       "sha256": "8f1282969d1f018d1380085af05bac3bf96e8cd4a8b727e5bc2116a56b9cf474"
+       "bytes": 426672,
+       "sha256": "9ba7c9f0d7bdc6f11454a3456faa9981d36d7a532de3de503a512f237d68d625"
       },
       "wellbeing": {
        "path": "tarot/th/wellbeing.json",
@@ -62,10 +62,10 @@
       },
       "family": {
        "path": "tarot/th/family.json",
-       "rows": 155,
+       "rows": 156,
        "items": 78,
-       "bytes": 426493,
-       "sha256": "7d0fd264fec4a4ab2e8d3f9470d266269421f3fed6a311ca15dee08ddd7751cf"
+       "bytes": 428756,
+       "sha256": "7eff0c9ed2f27006cf4f21b70a2511dc80121ed2a88b8b88c77eed7bd9ea9dfc"
       },
       "study": {
        "path": "tarot/th/study.json",
@@ -214,10 +214,10 @@
    ],
    "langs": {
     "th": {
-     "rows": 260,
+     "rows": 261,
      "items": 87,
      "status": {
-      "draft": 260
+      "draft": 261
      },
      "files": {
       "overview": {
@@ -250,10 +250,10 @@
       },
       "wellbeing": {
        "path": "palm/th/wellbeing.json",
-       "rows": 15,
-       "items": 15,
-       "bytes": 42128,
-       "sha256": "33b3454cb9685303c6c1649400babacf3a4baa49a2b376b1fd146f2c77d59d86"
+       "rows": 16,
+       "items": 16,
+       "bytes": 44547,
+       "sha256": "36901d008912403625c2884e9a527224c3d922862ad5decb81a1d5cfecb14758"
       },
       "family": {
        "path": "palm/th/family.json",
@@ -279,18 +279,18 @@
    ],
    "langs": {
     "th": {
-     "rows": 338,
-     "items": 111,
+     "rows": 340,
+     "items": 112,
      "status": {
-      "draft": 338
+      "draft": 340
      },
      "files": {
       "overview": {
        "path": "face/th/overview.json",
-       "rows": 111,
-       "items": 111,
-       "bytes": 307115,
-       "sha256": "9af5843204a406e08bdc6afe9a802e6cd4ce128b8c85f629832970e00e15c1aa"
+       "rows": 112,
+       "items": 112,
+       "bytes": 309411,
+       "sha256": "666268e804d8bab7f9bdc501061ea7fa97025e1da99950e506f68cf0fe3a8b5a"
       },
       "love": {
        "path": "face/th/love.json",
@@ -301,10 +301,10 @@
       },
       "work": {
        "path": "face/th/work.json",
-       "rows": 88,
-       "items": 88,
-       "bytes": 244386,
-       "sha256": "e7a4f51bc3f108462b1f11f71467d3a1db98ec631389ddd52302abd054010bac"
+       "rows": 89,
+       "items": 89,
+       "bytes": 246952,
+       "sha256": "72fd72dbcf771aa49efe0227344592b99a42d0b777518c6b3c8e17f4e3813825"
       },
       "money": {
        "path": "face/th/money.json",
@@ -474,10 +474,10 @@
    ],
    "langs": {
     "th": {
-     "rows": 209,
+     "rows": 210,
      "items": 70,
      "status": {
-      "draft": 209
+      "draft": 210
      },
      "files": {
       "overview": {
@@ -496,10 +496,10 @@
       },
       "work": {
        "path": "iching/th/work.json",
-       "rows": 61,
-       "items": 61,
-       "bytes": 150145,
-       "sha256": "4082d5239ade5728e65b4cd91e9b029f2944acab743f2aed6b7c73d74ce26a7f"
+       "rows": 62,
+       "items": 62,
+       "bytes": 152589,
+       "sha256": "d10ee2481cafe717b70992a89becacd2f3ad01c49e56fb8df78a6ec347cc1ef1"
       },
       "money": {
        "path": "iching/th/money.json",
@@ -539,10 +539,10 @@
    ],
    "langs": {
     "th": {
-     "rows": 134,
+     "rows": 135,
      "items": 45,
      "status": {
-      "draft": 134
+      "draft": 135
      },
      "files": {
       "overview": {
@@ -589,10 +589,10 @@
       },
       "study": {
        "path": "pet/th/study.json",
-       "rows": 9,
-       "items": 9,
-       "bytes": 20932,
-       "sha256": "731a226d7465838ed5d6dc9ad52ea7cf4dc0b689b192982d5935960bfb81b758"
+       "rows": 10,
+       "items": 10,
+       "bytes": 23225,
+       "sha256": "856fb6d6130238118b2ea91bb4b9d0dde3468a89ea8416048f5c8d78bd095e96"
       }
      }
     }
@@ -604,10 +604,10 @@
    ],
    "langs": {
     "th": {
-     "rows": 383,
+     "rows": 384,
      "items": 128,
      "status": {
-      "draft": 383
+      "draft": 384
      },
      "files": {
       "overview": {
@@ -633,10 +633,10 @@
       },
       "money": {
        "path": "taksa/th/money.json",
-       "rows": 68,
-       "items": 68,
-       "bytes": 164515,
-       "sha256": "c25111a8de138a68ccf6736ff67f7afe949740df52e90953c98c31c5a0a93001"
+       "rows": 69,
+       "items": 69,
+       "bytes": 166875,
+       "sha256": "6e565395bb820d61e193fa982c8a9196dd7f3d801523de366d80b7f567d9dc40"
       },
       "wellbeing": {
        "path": "taksa/th/wellbeing.json",
@@ -720,49 +720,346 @@
      }
     }
    }
+  },
+  "dream": {
+   "orientations": [
+    "na"
+   ],
+   "langs": {
+    "th": {
+     "rows": 323,
+     "items": 107,
+     "status": {
+      "draft": 323
+     },
+     "files": {
+      "overview": {
+       "path": "dream/th/overview.json",
+       "rows": 107,
+       "items": 107,
+       "bytes": 271324,
+       "sha256": "5672d036860aa873866167fa61ab4532a620cc976b7dbfdaeb323292b01bbdb2"
+      },
+      "love": {
+       "path": "dream/th/love.json",
+       "rows": 56,
+       "items": 56,
+       "bytes": 146207,
+       "sha256": "ff33fba3e3c1e4fcbd373efee1d30821588e8c0ed61b0830096468d597169291"
+      },
+      "work": {
+       "path": "dream/th/work.json",
+       "rows": 84,
+       "items": 84,
+       "bytes": 215485,
+       "sha256": "f3b6cbdd70f473df420d13560f5bb9992f56209b7258184c0867cc60366c6c7c"
+      },
+      "money": {
+       "path": "dream/th/money.json",
+       "rows": 42,
+       "items": 42,
+       "bytes": 108302,
+       "sha256": "9abf5a6b6c0988ab9b5b205cba9f7adf0698e17aa576a8c6c8e6e058e5ee7720"
+      },
+      "wellbeing": {
+       "path": "dream/th/wellbeing.json",
+       "rows": 20,
+       "items": 20,
+       "bytes": 52758,
+       "sha256": "99c5cf56900ad2c771cd25e57c19b2f013b9f990448e44e59387b27668573a1f"
+      },
+      "family": {
+       "path": "dream/th/family.json",
+       "rows": 7,
+       "items": 7,
+       "bytes": 18096,
+       "sha256": "fa514761902efd46be4146df48bf4d939273cb78387a1f39a63cc547da95acf4"
+      },
+      "study": {
+       "path": "dream/th/study.json",
+       "rows": 7,
+       "items": 7,
+       "bytes": 18979,
+       "sha256": "1996dae98e57c072c3b86f5f2ec9e4b04af58ccf9c30d2fa6c8fc5f6b4a952d7"
+      }
+     }
+    }
+   }
+  },
+  "luckycolor": {
+   "orientations": [
+    "na"
+   ],
+   "langs": {
+    "th": {
+     "rows": 99,
+     "items": 33,
+     "status": {
+      "draft": 99
+     },
+     "files": {
+      "overview": {
+       "path": "luckycolor/th/overview.json",
+       "rows": 33,
+       "items": 33,
+       "bytes": 77489,
+       "sha256": "12e6be2403887f172691fdb8e02b489a677cef61eb806d44d34c46d04d1dce59"
+      },
+      "love": {
+       "path": "luckycolor/th/love.json",
+       "rows": 14,
+       "items": 14,
+       "bytes": 35209,
+       "sha256": "f1f91543b1bf39413fa8eeab565f016c5ae2cfed6115f7927ad93b308be19fea"
+      },
+      "work": {
+       "path": "luckycolor/th/work.json",
+       "rows": 26,
+       "items": 26,
+       "bytes": 63201,
+       "sha256": "e224fac95c636f520355a6b91097f33fa28020eda20dbb3eb949ffaf7f1f9b76"
+      },
+      "money": {
+       "path": "luckycolor/th/money.json",
+       "rows": 13,
+       "items": 13,
+       "bytes": 31781,
+       "sha256": "22cc4c93d2249f08a63f198aafae267675d798c82bbd984767d67ef060072190"
+      },
+      "wellbeing": {
+       "path": "luckycolor/th/wellbeing.json",
+       "rows": 4,
+       "items": 4,
+       "bytes": 9784,
+       "sha256": "0d7a89de912a5560f5ab9212e39cc91d216bd757bc142e65f7ee3bcc7c86f321"
+      },
+      "family": {
+       "path": "luckycolor/th/family.json",
+       "rows": 4,
+       "items": 4,
+       "bytes": 9243,
+       "sha256": "aba69ae3a819d798fff5271523875b6de694811552fa079d542e0ee32fcb475d"
+      },
+      "study": {
+       "path": "luckycolor/th/study.json",
+       "rows": 5,
+       "items": 5,
+       "bytes": 12454,
+       "sha256": "d2ed75c3701a9ea0c27038d9a361517781cbb31f22698a76913747f64424bb3e"
+      }
+     }
+    }
+   }
+  },
+  "lifegraph": {
+   "orientations": [
+    "na"
+   ],
+   "langs": {
+    "th": {
+     "rows": 96,
+     "items": 32,
+     "status": {
+      "draft": 96
+     },
+     "files": {
+      "overview": {
+       "path": "lifegraph/th/overview.json",
+       "rows": 32,
+       "items": 32,
+       "bytes": 76257,
+       "sha256": "2658fa2df0d33c9429f7a5df74e6e56e269fd4bd82e7f0fc6845a412e9a79659"
+      },
+      "love": {
+       "path": "lifegraph/th/love.json",
+       "rows": 8,
+       "items": 8,
+       "bytes": 18895,
+       "sha256": "67440addbdb27b4782ac18796d3679a669d0082e68fc9ac7f9b3dd2723d5d8f1"
+      },
+      "work": {
+       "path": "lifegraph/th/work.json",
+       "rows": 24,
+       "items": 24,
+       "bytes": 57887,
+       "sha256": "11b1f1d2f7f49ccad9f829eb29fa77117e3f6625290eaa06061d0432a8afc020"
+      },
+      "money": {
+       "path": "lifegraph/th/money.json",
+       "rows": 12,
+       "items": 12,
+       "bytes": 29765,
+       "sha256": "54ef127b786efbe363c302b68c6f0755489f7580da5a72175c253088fc497f67"
+      },
+      "wellbeing": {
+       "path": "lifegraph/th/wellbeing.json",
+       "rows": 11,
+       "items": 11,
+       "bytes": 26541,
+       "sha256": "c16193d890556b1163881ee00efe475ef45f590500b108e3187eb1749e778e19"
+      },
+      "family": {
+       "path": "lifegraph/th/family.json",
+       "rows": 6,
+       "items": 6,
+       "bytes": 14107,
+       "sha256": "a68c1ec8cf5425f891c19b904794a381a800e6b6156c3521f10f402ff3523a75"
+      },
+      "study": {
+       "path": "lifegraph/th/study.json",
+       "rows": 3,
+       "items": 3,
+       "bytes": 6971,
+       "sha256": "a2abcb90f22f46396cbe276102b89741171ae1639d0e7bcf06b5c738e91d4929"
+      }
+     }
+    }
+   }
+  },
+  "planner": {
+   "orientations": [
+    "na"
+   ],
+   "langs": {
+    "th": {
+     "rows": 252,
+     "items": 84,
+     "status": {
+      "draft": 252
+     },
+     "files": {
+      "overview": {
+       "path": "planner/th/overview.json",
+       "rows": 84,
+       "items": 84,
+       "bytes": 210213,
+       "sha256": "eef9dbe14428e0cb4d4d3aeef6b507ee04e2fdb5abf28f29620bbb7ed73cd39e"
+      },
+      "love": {
+       "path": "planner/th/love.json",
+       "rows": 11,
+       "items": 11,
+       "bytes": 28409,
+       "sha256": "90e61f2222825a74e6b55b18c762a8b7022c01676cd619c69d90d351f868949a"
+      },
+      "work": {
+       "path": "planner/th/work.json",
+       "rows": 50,
+       "items": 50,
+       "bytes": 121932,
+       "sha256": "ad1c432e54efb3c3170bfbb31feb5018e48a234c473964a823b2b0fb9d7b4573"
+      },
+      "money": {
+       "path": "planner/th/money.json",
+       "rows": 31,
+       "items": 31,
+       "bytes": 78498,
+       "sha256": "e046809e3ee649a5408ae57050509fc05dd4e8da175fa9694d528e979859db9c"
+      },
+      "wellbeing": {
+       "path": "planner/th/wellbeing.json",
+       "rows": 22,
+       "items": 22,
+       "bytes": 53153,
+       "sha256": "d60923a811abd51d8a13d1b557dd95b8c2c50ebbf0e0da2ec59ff2c3b68cdec0"
+      },
+      "family": {
+       "path": "planner/th/family.json",
+       "rows": 43,
+       "items": 43,
+       "bytes": 109514,
+       "sha256": "7feac5eb1b7aef1aed99f7cfbec1a54dcee4fefa8ce476c96f683edb31391e36"
+      },
+      "study": {
+       "path": "planner/th/study.json",
+       "rows": 11,
+       "items": 11,
+       "bytes": 26937,
+       "sha256": "aafed2b0d50340e8dcc1435038162054ff4d0ccade009dd4757c831060bae89d"
+      }
+     }
+    }
+   }
+  },
+  "numbers": {
+   "orientations": [
+    "na"
+   ],
+   "langs": {
+    "th": {
+     "rows": 654,
+     "items": 218,
+     "status": {
+      "draft": 654
+     },
+     "files": {
+      "overview": {
+       "path": "numbers/th/overview.json",
+       "rows": 218,
+       "items": 218,
+       "bytes": 518202,
+       "sha256": "7da05e43a2399d9fa97510efaf3c4df8a13ecbce4711dbdf59e46da51ca49f2d"
+      },
+      "love": {
+       "path": "numbers/th/love.json",
+       "rows": 61,
+       "items": 61,
+       "bytes": 148882,
+       "sha256": "2540016f682683d2cf8f5a01c4607d9e7015be08bc6a0e84f7f360141881dac5"
+      },
+      "work": {
+       "path": "numbers/th/work.json",
+       "rows": 168,
+       "items": 168,
+       "bytes": 413178,
+       "sha256": "17f6a25503f8d149f45bd7bfe8fdb3d9b732b2b8dce1caf5309ea8bbd7a61609"
+      },
+      "money": {
+       "path": "numbers/th/money.json",
+       "rows": 89,
+       "items": 89,
+       "bytes": 217157,
+       "sha256": "5253728fb89aefc27bcbd6ed9fb159f633ab99eb43dfcb5982c28e92ec1995dd"
+      },
+      "wellbeing": {
+       "path": "numbers/th/wellbeing.json",
+       "rows": 51,
+       "items": 51,
+       "bytes": 123720,
+       "sha256": "2de0ac28d05b5bed58e0c0dbf233025baed219697a9520f478d903dfcc0627ed"
+      },
+      "family": {
+       "path": "numbers/th/family.json",
+       "rows": 28,
+       "items": 28,
+       "bytes": 69645,
+       "sha256": "e9bb6dd6d8a1e4280ba13512148a07d099461096da903305b9f0c2bdc6c4c40c"
+      },
+      "study": {
+       "path": "numbers/th/study.json",
+       "rows": 39,
+       "items": 39,
+       "bytes": 99870,
+       "sha256": "9bb1d16cf1b918346adf9dde49c319756fd0e85af9aaa75e0e923aa1ca4a3640"
+      }
+     }
+    }
+   }
   }
  },
  "totals": {
-  "rows": 2964,
-  "bytes": 7763760,
+  "rows": 4397,
+  "bytes": 11305175,
   "status": {
-   "draft": 2964
+   "draft": 4397
   }
  },
  "import": {
   "rejected": [
    {
-    "row_id": "tarot.wands14.money.upright",
-    "rules": [
-     "R08-unsafe",
-     "R09-certainty"
-    ]
-   },
-   {
-    "row_id": "tarot.cups12.family.reversed",
-    "rules": [
-     "R08-unsafe",
-     "R13-foreign"
-    ]
-   },
-   {
-    "row_id": "tarot.pentacles04.work.upright",
-    "rules": [
-     "R08-unsafe",
-     "R09-certainty"
-    ]
-   },
-   {
     "row_id": "palm.life.short.work.na",
     "rules": [
      "R08-unsafe"
-    ]
-   },
-   {
-    "row_id": "palm.life.joined.wellbeing.na",
-    "rules": [
-     "R08-unsafe",
-     "R09-certainty"
     ]
    },
    {
@@ -847,191 +1144,153 @@
     ]
    },
    {
-    "row_id": "compat.money.overview.na",
+    "row_id": "compat.CAT.money.overview.na",
     "rules": [
-     "R02-ambiguous"
+     "R02-item"
     ]
    },
    {
-    "row_id": "compat.work.overview.na",
+    "row_id": "compat.CAT.work.overview.na",
     "rules": [
-     "R02-ambiguous"
+     "R02-item"
     ]
    },
    {
-    "row_id": "compat.work.work.na",
+    "row_id": "compat.CAT.work.work.na",
     "rules": [
-     "R02-ambiguous"
+     "R02-item"
     ]
    },
    {
-    "row_id": "compat.money.money.na",
+    "row_id": "compat.CAT.money.money.na",
     "rules": [
-     "R02-ambiguous"
+     "R02-item"
     ]
    },
    {
-    "row_id": "compat.money.family.na",
+    "row_id": "compat.CAT.money.family.na",
     "rules": [
-     "R02-ambiguous"
+     "R02-item"
     ]
    },
    {
-    "row_id": "compat.work.study.na",
+    "row_id": "compat.CAT.work.study.na",
     "rules": [
-     "R02-ambiguous"
+     "R02-item"
     ]
    },
    {
-    "row_id": "iching.57.work.na",
+    "row_id": "pet.NAMES.dog.overview.na",
+    "rules": [
+     "R02-item"
+    ]
+   },
+   {
+    "row_id": "pet.coat.brown.overview.na",
+    "rules": [
+     "R02-item"
+    ]
+   },
+   {
+    "row_id": "pet.ears.round.overview.na",
+    "rules": [
+     "R02-item"
+    ]
+   },
+   {
+    "row_id": "pet.eyes.brown.overview.na",
+    "rules": [
+     "R02-item"
+    ]
+   },
+   {
+    "row_id": "pet.face.round.overview.na",
+    "rules": [
+     "R02-item"
+    ]
+   },
+   {
+    "row_id": "pet.species.dog.overview.na",
+    "rules": [
+     "R02-item"
+    ]
+   },
+   {
+    "row_id": "pet.NAMES.dog.love.na",
+    "rules": [
+     "R02-item"
+    ]
+   },
+   {
+    "row_id": "pet.coat.brown.love.na",
+    "rules": [
+     "R02-item"
+    ]
+   },
+   {
+    "row_id": "pet.ears.round.love.na",
+    "rules": [
+     "R02-item"
+    ]
+   },
+   {
+    "row_id": "pet.eyes.brown.love.na",
+    "rules": [
+     "R02-item"
+    ]
+   },
+   {
+    "row_id": "pet.species.dog.money.na",
+    "rules": [
+     "R02-item"
+    ]
+   },
+   {
+    "row_id": "pet.face.round.wellbeing.na",
+    "rules": [
+     "R02-item"
+    ]
+   },
+   {
+    "row_id": "pet.NAMES.dog.family.na",
+    "rules": [
+     "R02-item"
+    ]
+   },
+   {
+    "row_id": "pet.coat.brown.family.na",
+    "rules": [
+     "R02-item"
+    ]
+   },
+   {
+    "row_id": "pet.eyes.brown.family.na",
+    "rules": [
+     "R02-item"
+    ]
+   },
+   {
+    "row_id": "pet.face.round.family.na",
+    "rules": [
+     "R02-item"
+    ]
+   },
+   {
+    "row_id": "pet.species.dog.family.na",
+    "rules": [
+     "R02-item"
+    ]
+   },
+   {
+    "row_id": "pet.ears.round.study.na",
+    "rules": [
+     "R02-item"
+    ]
+   },
+   {
+    "row_id": "dream.sym.ex.overview.na",
     "rules": [
      "R08-unsafe"
-    ]
-   },
-   {
-    "row_id": "pet.rat.study.na",
-    "rules": [
-     "R08-unsafe"
-    ]
-   },
-   {
-    "row_id": "pet.brown.overview.na",
-    "rules": [
-     "R02-ambiguous"
-    ]
-   },
-   {
-    "row_id": "pet.brown.overview.na",
-    "rules": [
-     "R02-ambiguous",
-     "R04-key",
-     "R04-row_id"
-    ]
-   },
-   {
-    "row_id": "pet.dog.overview.na",
-    "rules": [
-     "R02-ambiguous"
-    ]
-   },
-   {
-    "row_id": "pet.dog.overview.na",
-    "rules": [
-     "R02-ambiguous",
-     "R04-key",
-     "R04-row_id"
-    ]
-   },
-   {
-    "row_id": "pet.round.overview.na",
-    "rules": [
-     "R02-ambiguous"
-    ]
-   },
-   {
-    "row_id": "pet.round.overview.na",
-    "rules": [
-     "R02-ambiguous",
-     "R04-key",
-     "R04-row_id"
-    ]
-   },
-   {
-    "row_id": "pet.brown.love.na",
-    "rules": [
-     "R02-ambiguous"
-    ]
-   },
-   {
-    "row_id": "pet.brown.love.na",
-    "rules": [
-     "R02-ambiguous",
-     "R04-key",
-     "R04-row_id"
-    ]
-   },
-   {
-    "row_id": "pet.dog.love.na",
-    "rules": [
-     "R02-ambiguous"
-    ]
-   },
-   {
-    "row_id": "pet.round.love.na",
-    "rules": [
-     "R02-ambiguous"
-    ]
-   },
-   {
-    "row_id": "pet.dog.money.na",
-    "rules": [
-     "R02-ambiguous"
-    ]
-   },
-   {
-    "row_id": "pet.round.wellbeing.na",
-    "rules": [
-     "R02-ambiguous"
-    ]
-   },
-   {
-    "row_id": "pet.brown.family.na",
-    "rules": [
-     "R02-ambiguous"
-    ]
-   },
-   {
-    "row_id": "pet.brown.family.na",
-    "rules": [
-     "R02-ambiguous",
-     "R04-key",
-     "R04-row_id"
-    ]
-   },
-   {
-    "row_id": "pet.dog.family.na",
-    "rules": [
-     "R02-ambiguous"
-    ]
-   },
-   {
-    "row_id": "pet.dog.family.na",
-    "rules": [
-     "R02-ambiguous",
-     "R04-key",
-     "R04-row_id"
-    ]
-   },
-   {
-    "row_id": "pet.round.family.na",
-    "rules": [
-     "R02-ambiguous"
-    ]
-   },
-   {
-    "row_id": "pet.round.study.na",
-    "rules": [
-     "R02-ambiguous"
-    ]
-   },
-   {
-    "row_id": "taksa.tk.kalakini.5.money.na",
-    "rules": [
-     "R08-unsafe"
-    ]
-   },
-   {
-    "row_id": "face.eye.elephant.overview.na",
-    "rules": [
-     "R02-system",
-     "R04-row_id"
-    ]
-   },
-   {
-    "row_id": "face.eye.dragon.work.na",
-    "rules": [
-     "R02-system",
-     "R04-row_id"
     ]
    }
   ],
@@ -1044,23 +1303,15 @@
    "face.chin.pointed.overview.na.th",
    "face.chin.pointed.any1.na.th",
    "face.chin.pointed.any2.na.th",
-   "face.eye.dragon.any2.na.th",
-   "face.eye.elephant.overview.na.th",
    "face.eye.note.normal.overview.na.th",
    "face.eye.note.normal.any1.na.th",
    "face.eye.note.normal.any2.na.th",
-   "tarot.wands14.money.upright.th",
-   "tarot.cups12.family.reversed.th",
-   "tarot.pentacles04.work.upright.th",
    "palm.life.short.any2.na.th",
-   "palm.life.joined.any2.na.th",
    "palm.minor.bracelet.no.any2.na.th",
    "palm.pinky.medium.any2.na.th",
    "face.mouth.note.up.any2.na.th",
    "face.mouth.lip.lowerFull.any2.na.th",
-   "iching.57.any2.na.th",
-   "pet.rat.any2.na.th",
-   "taksa.tk.kalakini.5.any2.na.th"
+   "dream.sym.ex.overview.na.th"
   ]
  }
 }
