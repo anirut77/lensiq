@@ -27,6 +27,11 @@
 //   luckycolor / planner, both wired; 3 items per card for palm / face / numbers / taksa); ~/LENSIQ-field/evals/deep-s42e-1218/relock7/): E7 READS + luckycolor / planner; palm / face keys {pick: 3}
 //   (were {one: true}, astro stays one); luckycolor red / planner move: null -> exactly their own key; the null cases are now the near-miss
 //   domains lucky / plan with faceread / compat / pet. Equal or stricter.
+// RE-LOCK relock8 (2026-12-19, slot S42o deep-s42o-1219, OWNER-APPROVED: owner inbox entry 183, phase 2: compat and pet wired through
+//   their pages' adapters; ~/LENSIQ-field/evals/deep-s42e-1218/relock8/): E7 READS + compat / pet (= all 16 indexed systems); compat
+//   west.love / pet cat: null -> exactly their own key {one: true}; the null cases keep faceread / lucky / plan and add the near-miss
+//   domains petread / compat-v2; the index-injection check keeps horoscope and uses fengshui for an unread system, and an injected
+//   compat file is now taken exactly. Equal or stricter.
 const test = require("node:test");
 const assert = require("node:assert/strict");
 const fs = require("node:fs");
@@ -44,7 +49,8 @@ const AREAS = ["overview", "love", "work", "money", "wellbeing", "family", "stud
 const SYSTEMS = ["tarot", "birthday", "zodiac", "palm", "face", "astro", "compat", "iching", "pet", "taksa", "lek7", "dream", "luckycolor", "lifegraph",
   "planner", "numbers"];
 // relock4 (S42i, owner entries 176 / 181): fortune-deep.js reads the 12 systems of the reading pages; compat / pet / luckycolor / planner not
-const READS = ["tarot", "birthday", "zodiac", "palm", "face", "astro", "iching", "taksa", "lek7", "dream", "lifegraph", "numbers", "luckycolor", "planner"]; // relock7
+const READS = ["tarot", "birthday", "zodiac", "palm", "face", "astro", "iching", "taksa", "lek7", "dream", "lifegraph", "numbers", "luckycolor", "planner",
+  "compat", "pet"]; // relock7, relock8 (S42o)
 const FOREIGN10 = ["tarot.m02.wellbeing.upright", "tarot.m05.wellbeing.reversed", "tarot.m12.wellbeing.upright", "tarot.m13.wellbeing.reversed",
   "tarot.m16.work.upright", "tarot.wands06.wellbeing.reversed", "tarot.wands08.wellbeing.reversed", "tarot.wands10.wellbeing.upright",
   "tarot.cups06.work.upright", "tarot.cups07.work.reversed"];
@@ -163,16 +169,24 @@ test("E7 deep/ holds tarot / birthday / zodiac only; systems the page never asks
     const n = domain === "astro" ? { one: true } : { pick: 3 }; // relock7 (S42n): palm / face show up to 3 items
     assert.deepEqual(DP.keysOf({ domain, items: [{ id }] }), Object.assign({ system: domain }, n, { keys: [{ item: id, orient: "na", name: "" }] }), domain);
   }
-  for (const bad of [{ domain: "faceread", items: [{ id: "brow.sword" }] }, { domain: "compat", items: [{ id: "west.love" }] }, { domain: "pet", items: [{ id: "cat" }] },
+  for (const bad of [{ domain: "faceread", items: [{ id: "brow.sword" }] }, { domain: "compat-v2", items: [{ id: "west.love" }] }, { domain: "petread", items: [{ id: "cat" }] },
     { domain: "lucky", items: [{ id: "red" }] }, { domain: "plan", items: [{ id: "move" }] }]) assert.equal(DP.keysOf(bad), null, bad.domain);
   // relock7 (S42n): luckycolor / planner are read now: exactly their own key
   assert.deepEqual(DP.keysOf({ domain: "luckycolor", items: [{ id: "red" }] }), { system: "luckycolor", one: true, keys: [{ item: "red", orient: "na", name: "" }] });
   assert.deepEqual(DP.keysOf({ domain: "planner", items: [{ id: "move" }] }), { system: "planner", one: true, keys: [{ item: "move", orient: "na", name: "" }] });
+  // relock8 (S42o): compat / pet are read now: exactly their own key
+  assert.deepEqual(DP.keysOf({ domain: "compat", items: [{ id: "west.love" }] }), { system: "compat", one: true, keys: [{ item: "west.love", orient: "na", name: "" }] });
+  assert.deepEqual(DP.keysOf({ domain: "pet", items: [{ id: "cat" }] }), { system: "pet", one: true, keys: [{ item: "cat", orient: "na", name: "" }] });
+  assert.deepEqual(READS.slice().sort(), SYSTEMS.slice().sort(), "relock8: every indexed system is read");
   const more = JSON.parse(JSON.stringify(INDEX));
-  more.files.compat = { th: { love: "compat/th/love.json?v=abcdef123456" } };
+  more.files.fengshui = { th: { love: "fengshui/th/love.json?v=abcdef123456" } }; // relock8: an unread system (compat is read now)
   more.files.horoscope = { th: { love: "horoscope/th/love.json?v=abcdef123456" } };
-  for (const s of ["compat", "horoscope"]) assert.equal(DP.fileOf(more, s, "th", "love"), null, s);
+  for (const s of ["fengshui", "horoscope"]) assert.equal(DP.fileOf(more, s, "th", "love"), null, s);
   for (const s of SYSTEMS) for (const a of AREAS) assert.equal(DP.fileOf(more, s, "th", a), DP.fileOf(INDEX, s, "th", a), s + " " + a);
+  const inj = JSON.parse(JSON.stringify(INDEX));
+  inj.files.compat = { th: { love: "compat/th/love.json?v=abcdef123456" } };
+  assert.equal(DP.fileOf(inj, "compat", "th", "love"), "compat/th/love.json?v=abcdef123456", "relock8: compat read now: exactly the named file");
+  assert.equal(DP.fileOf(inj, "compat", "th", "work"), null, "relock8: an area the index does not name: nothing");
   // relock4: every area of every system read resolves, except the one area the library has no file for (lek7 study)
   for (const s of READS) for (const a of AREAS) assert.equal(!!DP.fileOf(INDEX, s, "th", a), !(s === "lek7" && a === "study"), s + " " + a + " indexed");
 });

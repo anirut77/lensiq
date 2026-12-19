@@ -66,6 +66,11 @@
 // D4:
 //   pins only: lensiq-config.js (beta-only: fortune-ai.js on luckycolor / planner, the deep loader names them, fortune-deep.js?v=3) and its
 //   ?v=36 on the pages re-pinned to their new bytes. No assertion changed, no pin removed; normal visitors get the same scripts as on main.
+// RE-LOCK relock21 (2026-12-19, slot S42o deep-s42o-1219 on main ca9edb63, OWNER-APPROVED: owner inbox entry 183 (phase 2: compat and pet
+//   wired) and 132 item 5 (pins take labelled relocks); ~/LENSIQ-field/evals/ux-s10d-deck-1213/relock21/):
+// D4:
+//   pins only: lensiq-config.js (beta-only: the deep loader also names compat / petread, fortune-deep.js?v=4; +15 bytes) and its
+//   ?v=37 on the pages re-pinned to their new bytes. No assertion changed, no pin removed; normal visitors get the same scripts as on main.
 "use strict";
 const test = require("node:test");
 const assert = require("node:assert/strict");
@@ -153,17 +158,17 @@ test("D3 G05-G11 encoded (540 / 1080, AVIF + WebP + JPEG), wired as the cat-page
 
 test("D4 switch OFF: budget pages and cat-* pages keep their bytes; MODULES as on main (?v=1 pinned); nav.js / build-site untouched", () => {
   const PIN = {
-    "help.html": "787a98cfbd68bada789fb5b525e93ac66458b0269c0994556a975320016ff955",
-    "fortune.html": "a3df4edbdc54027a43d5eb1b1dee1299d503b6d836ef47020c15545b6b96086f", // relock7 (S23c: ?v of zh-fortune-hub.js only)
-    "tarot.html": "7625c052c6e9009e4bbe0421688f1da83e052a1f2298e74ef8e8927cb116256d", // relock7 (S23c: ?v of zh-fortune-tarot.js / zh-kb-siamsee.js only)
-    "lek7.html": "4300bee0d22a6623fccd0f0355a06a5c01a08e85179af11a9215af99bb2d4bc7", // relock7 (S23c: ?v of zh-fortune-lifecal.js / zh-kb-lifecal.js only)
-    "cat-education.html": "8b1eec25b4c47c6a6ce4dffe5d84873bb35a22e662e552e84357add314e03aef",
-    "cat-fortune.html": "00ae270be2692928a6af1b4c5e5fc7dffc011c8f49cd08522b47baf1b622ab82",
-    "cat-health.html": "bcc98c9c212587070e09b44122010377b8da3fa6257187c0126a336d1edc03cc",
-    "cat-hr.html": "442ee64aa6e337e8170a9f127f57e76035cfa6632e991ae7aa86f178d28f95e3",
-    "cat-marketing.html": "82f2994c87c6bb654bd781434c81e8716f9176aee4f207971d09e7c37ec3d407",
-    "cat-security.html": "45604fa6f1c123828cbd0d01ddefde61e58ff03dfded1d4d221095e6158b1c28",
-    "cat-studio.html": "6d75cf735b94957519c68ec0c32235d79fcc839cc6d44857dd0d34a9587fab49",
+    "help.html": "0155cfdc2c567d3357895db9fe1578b25e644269ab9dde217091469641c7d510",
+    "fortune.html": "e6c532e8e07b8c2cfc35d41788d4f95a3fa72a634836fa47f678821dac09f1ad", // relock7 (S23c: ?v of zh-fortune-hub.js only)
+    "tarot.html": "2575ba073a7ed89c1b2b0ddddd2e7c3ac236e426bad06b77a9fad1b96cdb0c5e", // relock7 (S23c: ?v of zh-fortune-tarot.js / zh-kb-siamsee.js only)
+    "lek7.html": "045ec5342592d8f8d291ce31ef4d0beb52df6e5ec71af206c1418abb58559722", // relock7 (S23c: ?v of zh-fortune-lifecal.js / zh-kb-lifecal.js only)
+    "cat-education.html": "1e0ddb5ffdf03f4af90cea02c6a4fb2b9a3639d84a2e92c6c848a69682a6e310",
+    "cat-fortune.html": "1eab1850961f068f8d7a38d279ff308a6ace1ad8d6d737c337b8d5c2f0f2e776",
+    "cat-health.html": "6b21331950be958259c72bacc68993f20ffe6c82f1f6c56b97c2ea31c06bac61",
+    "cat-hr.html": "01fe59b46da122fa7645836427f6ae843542c26370d5fb8872a78ebf261ec2c8",
+    "cat-marketing.html": "4dc4f974a0bcd33804fbf46212f9b9a5d47d8d653cf5add32fbbff2919e4937e",
+    "cat-security.html": "077ab0dd05b9ceba7ca2a42f0ef7ba9d193ba8fd9ccb4770d89b51b1595fd395",
+    "cat-studio.html": "fdc9fb4d1935257d8a3f8b3ac78197b61200311b94dd849d2fc6e1a56d54c7bc",
     "nav.js": "a845a62e0b65b9957e5bdcfba15b8303a39072ab9e372c1dc0254c347e6fd3f0",
     // relock18 (S42h, owner entry 176, parked 151): build-site re-pinned: deep/ system segment [a-z][a-z0-9]* (lek7), nothing else
     "tools/build-site.mjs": "bb9835e1c2b5f0254091b92a90fd8fe244ecd4e66beb13f246c569f7fc297eac" // relock1: owner inbox 132 item 4

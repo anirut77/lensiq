@@ -24,6 +24,9 @@
 // RE-LOCK relock2 (2026-12-19, slot S42i deep-s42i-1219, OWNER-APPROVED: owner inbox entries 176 / 181, "wire the systems with the S42b pattern";
 //   ~/LENSIQ-field/evals/deep-s42g-1218/relock2/): K7 astro / iching / taksa / lek7 resolve to exactly the file the built index names (were null);
 //   compat / pet still nothing; the other systems unchanged.
+// RE-LOCK relock4 (2026-12-19, slot S42o deep-s42o-1219, OWNER-APPROVED: owner inbox entry 183, phase 2: compat and pet wired through
+//   their pages' adapters; ~/LENSIQ-field/evals/deep-s42g-1218/relock4/): K7 compat / pet resolve to exactly the file the built index
+//   names (were null), like astro / iching / taksa / lek7; the other systems unchanged. Equal or stricter.
 const test = require("node:test");
 const assert = require("node:assert/strict");
 const fs = require("node:fs");
@@ -239,8 +242,9 @@ test("K7 shipping shape of new-system files; fortune-deep.js draws nothing for t
   const both = JSON.parse(JSON.stringify(real));
   Object.assign(both.files, index.files);
   // relock2 (S42i, owner entries 176 / 181): astro / iching / taksa / lek7 are read now: exactly the file this index names; compat / pet nothing
+  assert.ok(NEW.includes("compat") && NEW.includes("pet"), "relock4: compat / pet are among them");
   for (const s of NEW) for (const a of AREAS) {
-    const named = ["astro", "iching", "taksa", "lek7"].includes(s) && index.files[s].th && index.files[s].th[a] ? index.files[s].th[a] : null;
+    const named = index.files[s].th && index.files[s].th[a] ? index.files[s].th[a] : null; // relock4 (S42o): compat / pet read too
     assert.equal(DP.fileOf(both, s, "th", a), named, s + " " + a);
   }
   for (const s of Object.keys(real.files).filter(x => !NEW.includes(x))) for (const a of AREAS) assert.equal(DP.fileOf(both, s, "th", a), DP.fileOf(real, s, "th", a), s + " " + a);

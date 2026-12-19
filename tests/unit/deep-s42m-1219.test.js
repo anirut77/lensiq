@@ -15,6 +15,10 @@
 //   M3 the fourteen other systems' files are byte-identical to the S42l import (digest per system)
 //   M4 the committed compat / pet rows pass the CLI with --strict and the site filters; deep/ total within 11.5 MiB and the
 //      per-file caps of S42a D12; fortune-deep.js still draws nothing for compat / pet
+// RE-LOCK relock1 (2026-12-19, slot S42o deep-s42o-1219, OWNER-APPROVED: owner inbox entry 183, phase 2: compat and pet wired through
+//   their pages' adapters; ~/LENSIQ-field/evals/deep-s42m-1219/relock1/): M4 fortune-deep.js resolves compat / pet to exactly the
+//   indexed file of every area (was null) and the qualified ids reach their exact rows; the rows, filters, size and caps checks are
+//   unchanged. Equal or stricter.
 const test = require("node:test");
 const assert = require("node:assert/strict");
 const fs = require("node:fs");
@@ -137,7 +141,7 @@ test("M3 the fourteen other systems' files are byte-identical to the S42l import
   assert.deepEqual(got, PIN);
 });
 
-test("M4 compat / pet rows pass --strict and the site filters; size; fortune-deep draws nothing for compat / pet", async () => {
+test("M4 compat / pet rows pass --strict and the site filters; size; fortune-deep reads compat / pet exactly (relock1)", async () => {
   const d = await D(), kb = d.loadKB();
   const rows = ROWS.filter(r => r.system === "compat" || r.system === "pet");
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), "deep-s42m-"));
@@ -159,5 +163,13 @@ test("M4 compat / pet rows pass --strict and the site filters; size; fortune-dee
     if (String(p).includes(path.sep)) assert.ok(b.length <= 600 * 1024 && zlib.gzipSync(b, { level: 9 }).length <= 150 * 1024, p);
   }
   assert.ok(total <= 11.5 * 1024 * 1024, "deep/ total " + total);
-  for (const s of ["compat", "pet"]) for (const a of AREAS) assert.equal(DP.fileOf(INDEX, s, "th", a), null, s + " " + a);
+  // relock1 (S42o, owner entry 183 phase 2): read now: exactly the indexed file; the qualified ids reach their exact rows
+  for (const s of ["compat", "pet"]) for (const a of AREAS) assert.equal(DP.fileOf(INDEX, s, "th", a), INDEX.files[s].th[a], s + " " + a);
+  for (const s of ["compat", "pet"]) for (const id of QUALIFIED[s].filter(x => !/^NAMES\./.test(x))) {
+    const K = DP.keysOf({ domain: s, items: [{ id, strength: 1 }] });
+    const a = AREAS.find(x => K && DP.rowsFor(JSON.parse(fs.readFileSync(path.join(DEEP, DP.fileOf(INDEX, s, "th", x).replace(/\?.*$/, "")), "utf8")), K.keys, () => true, true).length);
+    assert.ok(a, s + " " + id + " reaches a row");
+    const j = JSON.parse(fs.readFileSync(path.join(DEEP, DP.fileOf(INDEX, s, "th", a).replace(/\?.*$/, "")), "utf8"));
+    assert.equal(DP.rowsFor(j, K.keys, () => true, true)[0].item, id, s + " " + id + ": the exact qualified row");
+  }
 });
