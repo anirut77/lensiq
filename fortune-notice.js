@@ -47,8 +47,7 @@
     "button.lq-more:hover{background:rgba(103,79,242,.08)}button.lq-more:focus-visible{outline:3px solid #674ff2;outline-offset:2px}" +
     ".lq-notice .lq-notice-more{display:none}.lq-notice.lq-open .lq-notice-more{display:inline}" +
     ".lq-notice button.lq-more{min-height:44px;padding:.2em .9em;margin:.2em 0 0 .4em;font-size:.88em;vertical-align:middle}" +
-    "@media print{.lq-notice .lq-notice-more{display:block!important}button.lq-more{display:none!important}}" +
-    "@media (prefers-color-scheme:dark){button.lq-more{color:#c9bcff;border-color:rgba(201,188,255,.5)}}";
+    "@media print{.lq-notice .lq-notice-more{display:block!important}button.lq-more{display:none!important}}";
   let uid = 0;
   function ensureStyle(doc) {
     try {
