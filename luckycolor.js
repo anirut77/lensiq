@@ -61,6 +61,18 @@
     for (const b of /** @type {NodeListOf<HTMLElement>} */ (document.querySelectorAll(".lc-goal"))) b.setAttribute("aria-pressed", String(b.dataset.goal === st.goal));
     $("#daySel").value = st.day;
     renderPeriod();
+    deep(box.parentElement, d, r);
+  }
+  /* deep reading library (fortune-deep.js, ?beta=1 only, owner entry 183): the goal, today's two bhumi, the day and its colours, strongest
+     first; with the switch off (every normal visitor) nothing happens */
+  function deep(host, d, r) {
+    if (window.LENSIQ_FORTUNE_DEEP !== true || !host) return;
+    const items = [{ id: "GOALS." + st.goal, label: goalN(st.goal) }, { id: r.primary.bhumi, label: "ภูมิ" + bhumiN(r.primary.bhumi) },
+      { id: r.secondary.bhumi, label: "ภูมิ" + bhumiN(r.secondary.bhumi) }, { id: L.PLANETS[d].key, label: dayN(d) }]
+      .concat(r.primary.families.map(k => ({ id: k, label: "สี" + fam(k) }))).map((x, i) => Object.assign(x, { strength: 1 - i * 0.05 }));
+    const facts = { domain: "luckycolor", topic: st.goal === "support" ? "overall" : st.goal, items };
+    window.LQDeepPage = { host, facts };
+    if (window.LQDeep && window.LQDeep.show) window.LQDeep.show(host, facts);
   }
   /* period layer "ดวงช่วงนี้" (fortune-period.js; only when LQPeriod.enabled(), window.LENSIQ_FORTUNE_PERIOD): this page has no base
      reading (no birth data); the block states the Thai date and today's colours for the chosen goal (advice only, hidden when calm) */

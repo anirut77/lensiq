@@ -267,6 +267,15 @@ page's own `pair.<2 digits>` / `sum.<n>` / `pattern.*` / `kala` (the facts sent 
 nothing. Not wired: compat and pet (phase 2), luckycolor and planner (those pages do not load FortuneAI; parked for the owner).
 Tests: tests/unit/deep-s42i-1219.test.js.
 
+S42n (owner inbox 183, 2026-12-19, parked 157 option ก): luckycolor and planner are wired (fourteen pages, `fortune-deep.js?v=3`).
+On those two pages the beta block first appends `fortune-ai.js?v=49` (only if FortuneAI is not already there; normal visitors
+and customer bundles never get it from here) so the deep library's safety filters run; scripts added with `async = false` run in
+the order added, so FortuneAI is ready before fortune-deep. The pages hand their facts to `LQDeep.show(host, facts)`
+(or `window.LQDeepPage` when the library loads later). Ids: luckycolor `GOALS.<goal>` (work / money / love) else the bare id;
+planner `pl.ev.<event>` (work) else the bare event id; then the best day's reasons. palm, face, numbers and taksa now show up to
+three distinct items per area (the strongest that have a row, each with its own heading); the other systems keep one. Keep
+`fortune-ai.js?v=` in lensiq-config.js equal to the pages' version (tests/unit/deep-s42n-1219.test.js N1 checks it).
+
 ## Comments moved out of lensiq-config.js (2026-12-17, slot S42b, page weight: privacy.html headroom H1)
 
 Word for word, with the line each stood on before the move; no code changed.

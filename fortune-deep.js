@@ -17,7 +17,9 @@
  * Network: same-origin GET of deep/*.json only (credentials same-origin, no body, no query besides the index's ?v=).
  * S42i (owner entries 176 / 181): the nine systems above with the S42b pattern; one strongest item that has a row per area (tarot:
  * up to 5 cards); deep/ holds Thai rows only, so an English / Chinese / unknown-language reading draws nothing and fetches nothing.
- * Locked tests: tests/unit/deep-s42b-1217.test.js, tests/unit/deep-s42i-1219.test.js (evals-locks/). */
+ * S42n (owner entry 183): luckycolor / planner (no FortuneAI reading: the page hands its facts to LQDeep.show, and the beta block
+ * loads fortune-ai.js there so the filters work); palm / face / numbers / taksa show up to 3 items per area, each with its heading.
+ * Locked tests: tests/unit/deep-s42b-1217.test.js, deep-s42i-1219.test.js, deep-s42n-1219.test.js (evals-locks/). */
 (function (root) {
   "use strict";
   /** @type {any} */
@@ -27,9 +29,14 @@
   var LANGS = ["th", "en", "zh"];
   /** page facts domain -> deep library system */
   var SYSTEM_OF = { tarot: "tarot", horoscope: "birthday", zodiac: "zodiac", palm: "palm", face: "face", astro: "astro", iching: "iching", dream: "dream",
-    numbers: "numbers", taksa: "taksa", lek7: "lek7", lifegraph: "lifegraph" };
+    numbers: "numbers", taksa: "taksa", lek7: "lek7", lifegraph: "lifegraph", luckycolor: "luckycolor", planner: "planner" };
+  /** the page's own id prefix the library leaves out (the exact id is tried first, then the bare one) */
+  var ALT = { dream: /^sym\./, planner: /^pl\.ev\./, luckycolor: /^GOALS\./ };
+  /** up to 3 items per area (owner entry 183); the other S42i systems 1 */
+  var PICK = { palm: 3, face: 3, numbers: 3, taksa: 3 };
   var MAX = { why: 400, point: 400, time: 240, action: 300, hook: 240, label: 80, points: 5, actions: 3, hooks: 2, cards: 5, cand: 24 };
-  var FILE_RE = /^(tarot|birthday|zodiac|palm|face|astro|iching|dream|numbers|taksa|lek7|lifegraph)\/(th|en|zh)\/(overview|love|work|money|wellbeing|family|study)\.json(\?v=[0-9a-f]{6,64})?$/;
+  var FILE_RE = new RegExp("^(tarot|birthday|zodiac|palm|face|astro|iching|dream|numbers|taksa|lek7|lifegraph|luckycolor|planner)\\/(th|en|zh)\\/" +
+    "(overview|love|work|money|wellbeing|family|study)\\.json(\\?v=[0-9a-f]{6,64})?$");
   var ITEM_RE = /^[A-Za-z0-9._-]{1,48}$/;
   /** a tarot position item of tarot.js buildFacts: card.<position>.<card id>[.r]; card ids m00-m21 and the four suits 01-14 */
   var CARD_RE = /^card\.[A-Za-z0-9_-]+\.(m(?:[01]\d|2[01])|(?:wands|cups|swords|pentacles)(?:0[1-9]|1[0-4]))(\.r)?$/;
@@ -87,8 +94,8 @@
       else if (system === "zodiac" && (m = /^animal\.(\d|1[01])$/.exec(id))) k = { item: "animal." + m[1], orient: "na" };
       else if (system === "numbers") { if (ai ? /^(pattern\.[a-z]+|kala)$/.test(id) : /^(pair\.\d\d|sum\.\d+|pattern\.[a-z]+|kala)$/.test(id)) k = { item: id, orient: "na" }; }
       else if (system === "iching") k = { item: id.replace(/^hex\./, ""), orient: "na" };
-      else if (system === "dream") { m = /^theme\.(.+)$/.exec(id); k = m ? { item: "TOPICS." + m[1], orient: "na" } : { item: id, orient: "na", alt: id.replace(/^sym\./, "") }; }
-      else if (one) k = { item: id, orient: "na" };
+      else if (system === "dream" && (m = /^theme\.(.+)$/.exec(id))) k = { item: "TOPICS." + m[1], orient: "na" };
+      else if (one) k = { item: id, orient: "na", alt: ALT[system] ? id.replace(ALT[system], "") : "" };
       if (!k || !ITEM_RE.test(k.item) || seen[k.item + "|" + k.orient]) return;
       seen[k.item + "|" + k.orient] = 1;
       var x = { item: k.item, orient: k.orient, name: str(it.label, MAX.label, function () { return true; }), w: typeof it.strength === "number" ? it.strength : 0, i: i };
@@ -97,10 +104,10 @@
     });
     if (!out.length) return null;
     // tarot: the strongest cards, in spread order; S42i systems: every candidate, strongest first (the area file's first row is drawn)
-    var keep = out.slice().sort(function (a, b) { return b.w - a.w || a.i - b.i; }).slice(0, system === "tarot" ? MAX.cards : one ? MAX.cand : 1);
+    var keep = out.slice().sort(function (a, b) { return b.w - a.w || a.i - b.i; }).slice(0, system === "tarot" ? MAX.cards : one ? MAX.cand : 1), n = PICK[system] || 1;
     if (!one) keep.sort(function (a, b) { return a.i - b.i; });
     var K = { system: system, keys: keep.map(function (x) { var y = { item: x.item, orient: x.orient, name: x.name }; if (x.alt) /** @type {any} */ (y).alt = x.alt; return y; }) };
-    if (one) /** @type {any} */ (K).one = true;
+    if (one) /** @type {any} */ (K)[n > 1 ? "pick" : "one"] = n > 1 ? n : true;
     return K;
   }
   /** the file of one system / lang / area named by the index, or null (never a path the index does not name)
@@ -143,14 +150,15 @@
       time: str(row.time_hint, MAX.time, ok), actions: list(row.actions, MAX.actions, MAX.action, ok), hooks: list(row.question_hooks, MAX.hooks, MAX.hook, ok) };
     return r.why || r.points.length ? r : null;
   }
-  /** the rows of one area file for the reading's keys, in the keys' order; one: only the first key that has a row (dream: the exact
-   *  id first, then alt, the bare symbol id) @param {any} file @param {Array<{item: string, orient: string, name?: string, alt?: string}>} keys
-   *  @param {(t: string) => boolean} ok @param {boolean} [one] */
-  function rowsFor(file, keys, ok, one) {
-    var own = Object.prototype.hasOwnProperty, out = [];
-    for (var i = 0; i < keys.length && !(one && out.length); i++) {
+  /** the rows of one area file for the reading's keys, in the keys' order; limit: true = the first key that has a row, n = the first n
+   *  distinct items with a row (the exact id first, then alt, the bare id) @param {any} file
+   *  @param {Array<{item: string, orient: string, name?: string, alt?: string}>} keys @param {(t: string) => boolean} ok @param {boolean|number} [limit] */
+  function rowsFor(file, keys, ok, limit) {
+    var own = Object.prototype.hasOwnProperty, out = [], cap = limit === true ? 1 : typeof limit === "number" && limit > 0 ? limit : Infinity, got = {};
+    for (var i = 0; i < keys.length && out.length < cap; i++) {
       var k = keys[i], id = own.call(file.items, k.item) ? k.item : k.alt && own.call(file.items, k.alt) ? k.alt : "";
-      if (!id || !ITEM_RE.test(id)) continue;
+      if (!id || !ITEM_RE.test(id) || got[id + "|" + k.orient]) continue;
+      got[id + "|" + k.orient] = 1;
       var it = file.items[id];
       if (!it || typeof it !== "object" || !own.call(it, k.orient)) continue;
       var r = cleanRow(it[k.orient], ok);
@@ -218,7 +226,7 @@
     return get("index.json").then(function (index) {
       var f = fileOf(index, K.system, lang, area);
       if (!f) return [];
-      return get(f).then(function (j) { return validFile(j, K.system, lang, area) ? rowsFor(j, K.keys, ok, K.one === true) : []; });
+      return get(f).then(function (j) { return validFile(j, K.system, lang, area) ? rowsFor(j, K.keys, ok, K.one === true || K.pick) : []; });
     }).catch(function () { return []; });
   }
   /** caution-like points: fortune-paid's own split (rule a) when it is loaded, else none @param {string} lang */
@@ -274,7 +282,7 @@
   /** draw the block for one rendered reading @param {any} container @param {any} K @param {string} lang @param {string} first */
   function draw(container, K, lang, first) {
     var tok = (container.__lqDeepTok = (container.__lqDeepTok || 0) + 1), T = /** @type {any} */ (TEXT)[lang], mode = modeOf(W);
-    var order = areaOrder(first), many = !K.one && K.keys.length > 1;
+    var order = areaOrder(first), many = K.pick > 1 || (!K.one && K.keys.length > 1);
     load(K, lang, order[0]).then(function (rows) {
       if (tok !== container.__lqDeepTok || !container.isConnected || !rows.length || !allowed()) return; // nothing for the chosen area: no block
       style();
@@ -307,15 +315,23 @@
   /** FortuneAI render hook @param {any} c @param {any} result */
   function decorate(c, result) {
     if (!c || c.nodeType !== 1) return;
+    paint(c, result && !result.crisis && result.source !== "support" ? FACTS.get(result) : null, result && result.lang);
+  }
+  /** clear the host's block, then draw for facts (null = nothing) @param {any} c @param {any} facts @param {any} l */
+  function paint(c, facts, l) {
     [].slice.call(c.querySelectorAll(".lq-deep")).forEach(function (/** @type {any} */ e) { e.remove(); });
     c.__lqDeepTok = (c.__lqDeepTok || 0) + 1;
-    if (!result || result.crisis || result.source === "support" || !allowed()) return;
-    var facts = FACTS.get(result), K = keysOf(facts);
+    var K = facts && allowed() ? keysOf(facts) : null;
     if (!K) return;
-    var lang = langOf(result.lang || (W.LQI18N && W.LQI18N.lang) || D.documentElement.lang);
+    var lang = langOf(l || (W.LQI18N && W.LQI18N.lang) || D.documentElement.lang);
     if (lang !== "th") return; // deep/ holds Thai rows only: another language draws nothing and fetches nothing
     draw(c, K, lang, areaOf(facts.topic));
   }
+  /** a page without a FortuneAI reading (luckycolor / planner) hands over its facts and its host: LQDeep.show(host, facts); the
+   *  latest one set before this file ran is window.LQDeepPage {host, facts} @param {any} host @param {any} facts */
+  W.LQDeep.show = function (host, facts) {
+    try { if (host && host.nodeType === 1 && facts && /^(luckycolor|planner)$/.test(facts.domain)) paint(host, facts, ""); } catch (e) { /* keep the page */ }
+  };
   var HOOK = { decorate: function (/** @type {any} */ c, /** @type {any} */ orig) { try { decorate(c, orig); } catch (e) { /* keep the reading */ } } };
   /** remember facts -> result (memory only) and register the hook, once FortuneAI exists */
   function wire() {
@@ -345,5 +361,6 @@
       else poll();
     }
   } catch (e) { /* the page keeps its reading */ }
+  try { var pg = W.LQDeepPage; if (pg) W.LQDeep.show(pg.host, pg.facts); } catch (e) { /* none */ }
   W.addEventListener("lq-crisis", function () { [].slice.call(D.querySelectorAll(".lq-deep")).forEach(function (/** @type {any} */ e) { e.remove(); }); });
 })(typeof window !== "undefined" ? window : globalThis);
