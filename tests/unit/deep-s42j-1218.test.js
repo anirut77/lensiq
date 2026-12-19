@@ -23,10 +23,13 @@ const { pathToFileURL } = require("node:url");
 const ROOT = path.join(__dirname, "..", "..");
 const DEEP = path.join(ROOT, "deep");
 const D = () => import(pathToFileURL(path.join(ROOT, "tools", "deep-import.mjs")).href);
-const ALL = ["tarot", "birthday", "zodiac", "palm", "face", "astro", "compat", "iching", "pet", "taksa", "lek7"];
+// relock1 (S42l, owner entries 173 / 179 / 180 / 182): the sixteen importer systems
+const ALL = ["tarot", "birthday", "zodiac", "palm", "face", "astro", "compat", "iching", "pet", "taksa", "lek7", "dream", "luckycolor", "lifegraph",
+  "planner", "numbers"];
 const FIX4 = ["astro.sun.11.love.na", "astro.day.house.5.work.na", "iching.57.work.na", "pet.up.study.na", "pet.curious.study.na", "pet.rat.study.na",
   "taksa.tk.boriwan.8.love.na", "taksa.tk.det.4.overview.na", "taksa.tk.kalakini.5.money.na"];
-const STILL_R08 = ["iching.57.work.na", "pet.rat.study.na", "taksa.tk.kalakini.5.money.na"];
+// relock1 (S42l, owner entries 180 / 182): fix5 rewrites the three rows fix4 left R08-unsafe; none stays rejected
+const STILL_R08 = [];
 
 const json = rel => JSON.parse(fs.readFileSync(path.join(DEEP, rel), "utf8"));
 const INDEX = json("index.json"), MAN = json("manifest.json");
@@ -44,15 +47,15 @@ const textsOf = r => [r.why, ...r.deep_points, r.time_hint, ...r.actions, ...r.q
 test("J1 counts of this import", () => {
   assert.deepEqual(Object.keys(INDEX.files), ALL);
   const count = s => ROWS.filter(r => r.system === s).length;
-  assert.deepEqual(ALL.map(count), [1089, 56, 84, 260, 338, 207, 141, 209, 134, 383, 63]);
-  assert.equal(ROWS.length, 2964);
-  assert.equal(MAN.totals.rows, 2964);
-  assert.equal(MAN.import.rejected.length, 47);
+  // relock1 (S42l, standing approval owner entry 173): the counts of the S42l import
+  assert.deepEqual(ALL.map(count), [1092, 56, 84, 261, 340, 207, 141, 210, 135, 384, 63, 323, 99, 96, 252, 654]);
+  assert.equal(ROWS.length, 4397);
+  assert.equal(MAN.totals.rows, 4397);
+  assert.equal(MAN.import.rejected.length, 39);
   const byRule = {};
   for (const x of MAN.import.rejected) for (const r of x.rules) byRule[r] = (byRule[r] || 0) + 1;
-  assert.deepEqual(byRule, { "R02-ambiguous": 24, "R02-item": 6, "R02-system": 2, "R04-key": 9, "R04-row_id": 14, "R08-unsafe": 9, "R09-certainty": 3,
-    "R13-foreign": 1 });
-  assert.equal(MAN.import.missing.length, 25);
+  assert.deepEqual(byRule, { "R02-item": 30, "R04-key": 3, "R04-row_id": 6, "R08-unsafe": 3 });
+  assert.equal(MAN.import.missing.length, 17);
   const have = new Set(ROWS.map(r => r.row_id));
   for (const x of MAN.import.rejected) assert.ok(!have.has(x.row_id), "rejected but committed: " + x.row_id);
 });
@@ -73,7 +76,8 @@ test("J2 the 9 fix4 ids: committed, or listed as R08-unsafe", () => {
 test("J3 the committed fix4 rows pass --strict and the site filters", async () => {
   const d = await D(), kb = d.loadKB();
   const rows = ROWS.filter(r => FIX4.includes(r.row_id));
-  assert.equal(rows.length, 6);
+  // relock1 (S42l): all 9 fix4 ids are committed
+  assert.equal(rows.length, 9);
   const res = d.validate(rows.map((r, i) => ({ row: r, file: "deep", line: i + 1 })), { strict: true });
   assert.deepEqual(res.errors.filter(e => e.rule !== "R05-coverage").map(e => e.rule + " " + e.row_id), []);
   for (const r of rows) for (const t of textsOf(r)) {

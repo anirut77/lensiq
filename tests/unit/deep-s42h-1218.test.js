@@ -44,7 +44,9 @@ const LAYERS = path.join(ROOT, "tools", "deep-layers.mjs");
 const D = () => import(pathToFileURL(TOOL).href);
 const DP = require(path.join(ROOT, "fortune-deep.js"));
 const AREAS = ["overview", "love", "work", "money", "wellbeing", "family", "study"];
-const ALL = ["tarot", "birthday", "zodiac", "palm", "face", "astro", "compat", "iching", "pet", "taksa", "lek7"];
+// relock2 (S42l, owner entries 179 / 181): the sixteen importer systems
+const ALL = ["tarot", "birthday", "zodiac", "palm", "face", "astro", "compat", "iching", "pet", "taksa", "lek7", "dream", "luckycolor", "lifegraph",
+  "planner", "numbers"];
 const NEW = ["astro", "compat", "iching", "pet", "taksa", "lek7"];
 
 const tmp = () => fs.mkdtempSync(path.join(os.tmpdir(), "deep-s42h-"));
@@ -157,15 +159,15 @@ test("H3 deep/ holds exactly the eleven systems; counts of this import", () => {
   assert.deepEqual([...new Set(walk(DEEP).filter(p => p.includes("/")).map(p => p.split("/")[0]))].sort(), ALL.slice().sort());
   const count = s => ROWS.filter(r => r.system === s).length;
   // relock1 (S42j, standing approval owner entry 173; fix4 layer of entry 177): the counts of the S42j import
-  assert.deepEqual(ALL.map(count), [1089, 56, 84, 260, 338, 207, 141, 209, 134, 383, 63]);
-  assert.equal(ROWS.length, 2964);
-  assert.equal(MAN.totals.rows, 2964);
-  assert.equal(MAN.import.rejected.length, 47);
+  // relock2 (S42l, standing approval owner entry 173; batch 5 + fix5 of entries 179 / 180 / 181): the counts of the S42l import
+  assert.deepEqual(ALL.map(count), [1092, 56, 84, 261, 340, 207, 141, 210, 135, 384, 63, 323, 99, 96, 252, 654]);
+  assert.equal(ROWS.length, 4397);
+  assert.equal(MAN.totals.rows, 4397);
+  assert.equal(MAN.import.rejected.length, 39);
   const byRule = {};
   for (const x of MAN.import.rejected) for (const r of x.rules) byRule[r] = (byRule[r] || 0) + 1;
-  assert.deepEqual(byRule, { "R02-ambiguous": 24, "R02-item": 6, "R02-system": 2, "R04-key": 9, "R04-row_id": 14, "R08-unsafe": 9, "R09-certainty": 3,
-    "R13-foreign": 1 });
-  assert.equal(MAN.import.missing.length, 25);
+  assert.deepEqual(byRule, { "R02-item": 30, "R04-key": 3, "R04-row_id": 6, "R08-unsafe": 3 });
+  assert.equal(MAN.import.missing.length, 17);
   const have = new Set(ROWS.map(r => r.row_id));
   for (const x of MAN.import.rejected) assert.ok(!have.has(x.row_id), "rejected but committed: " + x.row_id);
 });

@@ -72,8 +72,10 @@ const jsonl = rows => rows.map(r => JSON.stringify(r)).join("\n") + "\n";
 
 test("K1 the five old systems keep their entries and order; the six new ones follow with overview + 2 coverage", async () => {
   const d = await D();
-  assert.deepEqual(Object.keys(d.SYSTEMS), OLD.concat(NEW));
-  assert.deepEqual(Object.keys(d.COVER), OLD.concat(NEW));
+  // relock1 (S42l, owner entries 179 / 181): batch 5 follows the eleven
+  const B5 = ["dream", "luckycolor", "lifegraph", "planner", "numbers"];
+  assert.deepEqual(Object.keys(d.SYSTEMS), OLD.concat(NEW, B5));
+  assert.deepEqual(Object.keys(d.COVER), OLD.concat(NEW, B5));
   assert.deepEqual(d.SYSTEMS.tarot, { orient: ["upright", "reversed"], noDates: true });
   assert.deepEqual(d.SYSTEMS.birthday, { orient: ["na"], noDates: false });
   assert.deepEqual(d.SYSTEMS.zodiac, { orient: ["na"], noDates: false });

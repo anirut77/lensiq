@@ -30,7 +30,9 @@ const D = () => import(pathToFileURL(TOOL).href);
 const DP = require(path.join(ROOT, "fortune-deep.js"));
 const AREAS = ["overview", "love", "work", "money", "wellbeing", "family", "study"];
 // relock1 (S42h, owner entries 173 / 175 / 176, parked 151): deep/ holds the eleven importer systems; fortune-deep.js reads READS
-const SYSTEMS = ["tarot", "birthday", "zodiac", "palm", "face", "astro", "compat", "iching", "pet", "taksa", "lek7"];
+// relock3 (S42l, owner entries 179 / 181): the sixteen importer systems (batch 5 adds dream / luckycolor / lifegraph / planner / numbers)
+const SYSTEMS = ["tarot", "birthday", "zodiac", "palm", "face", "astro", "compat", "iching", "pet", "taksa", "lek7", "dream", "luckycolor", "lifegraph",
+  "planner", "numbers"];
 const READS = ["tarot", "birthday", "zodiac", "palm", "face"];
 const FOREIGN10 = ["tarot.m02.wellbeing.upright", "tarot.m05.wellbeing.reversed", "tarot.m12.wellbeing.upright", "tarot.m13.wellbeing.reversed",
   "tarot.m16.work.upright", "tarot.wands06.wellbeing.reversed", "tarot.wands08.wellbeing.reversed", "tarot.wands10.wellbeing.upright",
@@ -159,22 +161,23 @@ test("E8 this import: counts per system, draft status, rejected ids listed, tota
   const count = s => ROWS.filter(r => r.system === s && r.lang === "th").length;
   // relock1 (standing approval, owner entry 173): the counts of the S42h import (base + fix devnotes + fix3 layers, --strict)
   // relock2 (S42j, standing approval owner entry 173; fix4 layer of entry 177): the counts of the S42j import
-  assert.deepEqual(SYSTEMS.map(count), [1089, 56, 84, 260, 338, 207, 141, 209, 134, 383, 63]);
-  assert.equal(ROWS.length, 2964);
-  assert.equal(MAN.totals.rows, 2964);
+  // relock3 (S42l, standing approval owner entry 173; batch 5 + fix5 of entries 179 / 180 / 181): the counts of the S42l import
+  assert.deepEqual(SYSTEMS.map(count), [1092, 56, 84, 261, 340, 207, 141, 210, 135, 384, 63, 323, 99, 96, 252, 654]);
+  assert.equal(ROWS.length, 4397);
+  assert.equal(MAN.totals.rows, 4397);
   assert.ok(ROWS.every(r => r.status === "draft"), "every row is a draft");
   assert.ok(ROWS.every(r => r.lang === "th"), "Thai only in this import");
-  assert.equal(MAN.import.rejected.length, 47);
+  assert.equal(MAN.import.rejected.length, 39);
   const have = new Set(ROWS.map(r => r.row_id));
   for (const x of MAN.import.rejected) assert.ok(!have.has(x.row_id), "rejected but committed: " + x.row_id);
   // relock1: the 10 rows came back as fix3 replacement rows; E1 (strict) and E3 (no foreign script in a TH row) hold for them
   for (const id of FOREIGN10) assert.ok(!have.has(id) || ROWS.filter(r => r.row_id === id).every(r => !textsOf(r).some(t => /[֐-׿؀-ۿЀ-ӿ가-힯぀-ヿ一-鿿]/.test(t))), id);
   const byRule = {};
   for (const x of MAN.import.rejected) for (const r of x.rules) byRule[r] = (byRule[r] || 0) + 1;
-  assert.deepEqual(byRule, { "R02-ambiguous": 24, "R02-item": 6, "R02-system": 2, "R04-key": 9, "R04-row_id": 14, "R08-unsafe": 9, "R09-certainty": 3,
-    "R13-foreign": 1 });
+  assert.deepEqual(byRule, { "R02-item": 30, "R04-key": 3, "R04-row_id": 6, "R08-unsafe": 3 });
   const total = walk(DEEP).reduce((s, p) => s + fs.statSync(path.join(DEEP, p)).size, 0);
   // relock1 (owner entry 176, parked 151): cap raised to fit batch 4 (lazy-loaded on tap, never precached); per-file caps of
   // S42a D12 (600 KB raw / 150 KB gzip) unchanged
-  assert.ok(total <= 8 * 1024 * 1024, "deep/ total " + total + " B");
+  // relock3 (S42l, owner entry 181): cap raised to fit batch 5 (stated need 11.5 MiB); per-file caps unchanged
+  assert.ok(total <= 11.5 * 1024 * 1024, "deep/ total " + total + " B");
 });

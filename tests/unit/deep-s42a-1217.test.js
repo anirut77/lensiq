@@ -326,7 +326,8 @@ test("D8 determinism: input order changes neither the errors nor the bytes", asy
 });
 
 // relock1 (S42h, owner entry 176, parked 151): the eleven importer systems (batch 4 adds astro / compat / iching / pet / taksa / lek7)
-const FILE_RE = /^(index|manifest)\.json$|^(tarot|birthday|zodiac|palm|face|astro|compat|iching|pet|taksa|lek7)\/(th|en|zh)\/(overview|love|work|money|wellbeing|family|study)\.json$/;
+// relock2 (S42l, owner entries 179 / 181): the sixteen importer systems (batch 5 adds dream / luckycolor / lifegraph / planner / numbers)
+const FILE_RE = /^(index|manifest)\.json$|^(tarot|birthday|zodiac|palm|face|astro|compat|iching|pet|taksa|lek7|dream|luckycolor|lifegraph|planner|numbers)\/(th|en|zh)\/(overview|love|work|money|wellbeing|family|study)\.json$/;
 
 test("D9 never split by item: one file per system x language x area", async () => {
   const d = await D();

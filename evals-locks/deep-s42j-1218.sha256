@@ -3,3 +3,9 @@
 e7d854ac90b46ff265b13d81674f610314af93eb00154656fafc6aaafd03b450  NOTE.txt
 9c50cca8f80041081c46e43f5ed68c7ca3b15e13b5658a9b88fa1bea0b2ba92a  tests/unit/deep-s42j-1218.test.js  # repo file (same commit as lock 2026-12-18T15:53:53Z; field: ~/LENSIQ-field/evals/deep-s42j-1218/deep-s42j-1218.test.js)
 # field only NOTE.txt (lock 2026-12-18T15:53:53Z: no repo file uses it)
+# RE-LOCK relock1 (2026-12-19, branch deep-s42l-1219, owner entries 173 / 180 / 182): outcome only: ALL 11->16, J1 counts, J2 all 9 fix4 ids committed, J3 9 rows ... full reason: ~/LENSIQ-field/evals/deep-s42j-1218/relock1/REASON.txt
+# locked 2026-12-19T07:51:50Z (tools/eval-guard.mjs lock, 2 files)
+fa04529234d9384cb8f85da0fb065636483266e8f05f3f6e9643d7a17192fe35  relock1/tests/unit/deep-s42j-1218.test.js
+0c8facb58624373b187c766572b589a12b35e542966ca5b133b5e439cc2b639f  relock1/REASON.txt
+fa04529234d9384cb8f85da0fb065636483266e8f05f3f6e9643d7a17192fe35  tests/unit/deep-s42j-1218.test.js  # repo file (same commit as lock 2026-12-19T07:51:50Z; field: ~/LENSIQ-field/evals/deep-s42j-1218/relock1/tests/unit/deep-s42j-1218.test.js)
+# field only relock1/REASON.txt (lock 2026-12-19T07:51:50Z: no repo file uses it)

@@ -9,3 +9,9 @@ d4ef9b9ff0c70a8f01084762c2729cd904c401bec63e411beb4dd5f97b48dac5  tests/unit/dee
 3440c8b0790b66ebc2a5d6d40c5436765e28210a2e6a94c5178a64b327402a3b  relock1/REASON.txt
 0b34020d4112bb19937923955fb68e35120951bcd2e2b7c8339ef8a93a433173  tests/unit/deep-s42a-1217.test.js  # repo file (same commit as lock 2026-12-18T13:47:37Z; field: ~/LENSIQ-field/evals/deep-s42a-1217/relock1/tests/unit/deep-s42a-1217.test.js)
 # field only relock1/REASON.txt (lock 2026-12-18T13:47:37Z: no repo file uses it)
+# RE-LOCK relock2 (2026-12-19, branch deep-s42l-1219, owner entries 179 / 181): D9 FILE_RE adds the five batch-5 systems only ... full reason: ~/LENSIQ-field/evals/deep-s42a-1217/relock2/REASON.txt
+# locked 2026-12-19T07:51:50Z (tools/eval-guard.mjs lock, 2 files)
+fec14bf0624ba9aae6c6a5d6417033099bbb6fe41bfb76dc1806c017c70fe234  relock2/tests/unit/deep-s42a-1217.test.js
+237ae77a7e4b2e85c34567f8bb554e603287c1a87ec842bcc85d8096c4c41d66  relock2/REASON.txt
+fec14bf0624ba9aae6c6a5d6417033099bbb6fe41bfb76dc1806c017c70fe234  tests/unit/deep-s42a-1217.test.js  # repo file (same commit as lock 2026-12-19T07:51:50Z; field: ~/LENSIQ-field/evals/deep-s42a-1217/relock2/tests/unit/deep-s42a-1217.test.js)
+# field only relock2/REASON.txt (lock 2026-12-19T07:51:50Z: no repo file uses it)
