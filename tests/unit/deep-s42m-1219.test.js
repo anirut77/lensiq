@@ -15,8 +15,10 @@
 //   M3 the fourteen other systems' files are byte-identical to the S42l import (digest per system)
 //   M4 the committed compat / pet rows pass the CLI with --strict and the site filters; deep/ total within 11.5 MiB and the
 //      per-file caps of S42a D12; fortune-deep.js still draws nothing for compat / pet
-// RE-LOCK relock1 (2026-12-19, slot S42o deep-s42o-1219, OWNER-APPROVED: owner inbox entry 183, phase 2: compat and pet wired through
-//   their pages' adapters; ~/LENSIQ-field/evals/deep-s42m-1219/relock1/): M4 fortune-deep.js resolves compat / pet to exactly the
+// (rebased on main 3a483694 as branch deep-s42o2-1219: this lock keeps every S42p relock2 assertion and adds the S42o ones;
+//   the unmerged branch deep-s42o-1219 had them as relock1)
+// RE-LOCK relock3 (2026-12-19, slot S42o deep-s42o-1219, OWNER-APPROVED: owner inbox entry 183, phase 2: compat and pet wired through
+//   their pages' adapters; ~/LENSIQ-field/evals/deep-s42m-1219/relock3/): M4 fortune-deep.js resolves compat / pet to exactly the
 //   indexed file of every area (was null) and the qualified ids reach their exact rows; the rows, filters, size and caps checks are
 //   unchanged. Equal or stricter.
 const test = require("node:test");
@@ -143,7 +145,7 @@ test("M3 the fourteen other systems' files are byte-identical to the S42l import
   assert.deepEqual(got, PIN);
 });
 
-test("M4 compat / pet rows pass --strict and the site filters; size; fortune-deep reads compat / pet exactly (relock1)", async () => {
+test("M4 compat / pet rows pass --strict and the site filters; size; fortune-deep reads compat / pet exactly (relock3)", async () => {
   const d = await D(), kb = d.loadKB();
   const rows = ROWS.filter(r => r.system === "compat" || r.system === "pet");
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), "deep-s42m-"));
@@ -165,7 +167,7 @@ test("M4 compat / pet rows pass --strict and the site filters; size; fortune-dee
     if (String(p).includes(path.sep)) assert.ok(b.length <= 600 * 1024 && zlib.gzipSync(b, { level: 9 }).length <= 150 * 1024, p);
   }
   assert.ok(total <= 11.5 * 1024 * 1024, "deep/ total " + total);
-  // relock1 (S42o, owner entry 183 phase 2): read now: exactly the indexed file; the qualified ids reach their exact rows
+  // relock3 (S42o, owner entry 183 phase 2): read now: exactly the indexed file; the qualified ids reach their exact rows
   for (const s of ["compat", "pet"]) for (const a of AREAS) assert.equal(DP.fileOf(INDEX, s, "th", a), INDEX.files[s].th[a], s + " " + a);
   for (const s of ["compat", "pet"]) for (const id of QUALIFIED[s].filter(x => !/^NAMES\./.test(x))) {
     const K = DP.keysOf({ domain: s, items: [{ id, strength: 1 }] });
