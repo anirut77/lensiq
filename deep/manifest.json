@@ -409,18 +409,18 @@
    ],
    "langs": {
     "th": {
-     "rows": 141,
-     "items": 47,
+     "rows": 147,
+     "items": 49,
      "status": {
-      "draft": 141
+      "draft": 147
      },
      "files": {
       "overview": {
        "path": "compat/th/overview.json",
-       "rows": 47,
-       "items": 47,
-       "bytes": 117668,
-       "sha256": "f3cc344669ba0e90c8e97a6ad77811f17a77173150511003640fba1bbe1f293e"
+       "rows": 49,
+       "items": 49,
+       "bytes": 122494,
+       "sha256": "317cf782a2268377e9734fd452a7c0b9b3be0bad60c6e640219e7838134c28ef"
       },
       "love": {
        "path": "compat/th/love.json",
@@ -431,17 +431,17 @@
       },
       "work": {
        "path": "compat/th/work.json",
-       "rows": 17,
-       "items": 17,
-       "bytes": 43757,
-       "sha256": "df9618c2b13c6b16cae8357e3dc1e66600970374d584652c1de848202b7abecd"
+       "rows": 18,
+       "items": 18,
+       "bytes": 46332,
+       "sha256": "085739c5c3cd8992de9f447e82d9bc72a2e1d6f42507900aa57335a0937fb0c5"
       },
       "money": {
        "path": "compat/th/money.json",
-       "rows": 12,
-       "items": 12,
-       "bytes": 33119,
-       "sha256": "84fa984f586d6ca3881f2107f342e456bf36c939c4a1eede2ac21b8e785b9be1"
+       "rows": 13,
+       "items": 13,
+       "bytes": 35595,
+       "sha256": "34cfa4da69079d1246e5ce61ae83105ec52472cc50e039efa16ceca0c36e8973"
       },
       "wellbeing": {
        "path": "compat/th/wellbeing.json",
@@ -452,17 +452,17 @@
       },
       "family": {
        "path": "compat/th/family.json",
-       "rows": 28,
-       "items": 28,
-       "bytes": 72600,
-       "sha256": "f06edf4631bdf32de2885eb2f999b9ce4bfa2828f0d12502d22826f768397a16"
+       "rows": 29,
+       "items": 29,
+       "bytes": 75231,
+       "sha256": "d7d8456d601d57287ffac16d54de13f2844a39eed7fc9f0834ab5d81175c6d00"
       },
       "study": {
        "path": "compat/th/study.json",
-       "rows": 2,
-       "items": 2,
-       "bytes": 5334,
-       "sha256": "7e57ba17dc13b68d7e0f9e39bf1c247e0d51cc81d5c39c6f97a42ff4fb4e0bbe"
+       "rows": 3,
+       "items": 3,
+       "bytes": 7696,
+       "sha256": "cbf26e452de66a3a62fbae56ee6164d4fff68a07c9dade7a3ae6474097c00457"
       }
      }
     }
@@ -539,25 +539,25 @@
    ],
    "langs": {
     "th": {
-     "rows": 135,
-     "items": 45,
+     "rows": 153,
+     "items": 51,
      "status": {
-      "draft": 135
+      "draft": 153
      },
      "files": {
       "overview": {
        "path": "pet/th/overview.json",
-       "rows": 45,
-       "items": 45,
-       "bytes": 101724,
-       "sha256": "5a0d4de578e1268890d6a9c5a4819935601da5fcaf605ecfde6f339b6d815b92"
+       "rows": 51,
+       "items": 51,
+       "bytes": 115127,
+       "sha256": "bcde8268ae489156c43e8eec5921dc3c12b21afe4c843666c3904d3719978d85"
       },
       "love": {
        "path": "pet/th/love.json",
-       "rows": 19,
-       "items": 19,
-       "bytes": 42763,
-       "sha256": "14b2d47e5e9fdb4d91e45fc1a525efc5283587c93efdbc62afc76c848187eb13"
+       "rows": 23,
+       "items": 23,
+       "bytes": 51992,
+       "sha256": "3d42cbe603299459f9d390605bce20ac790e2adfd209fe8b2a8db36ae4b57af9"
       },
       "work": {
        "path": "pet/th/work.json",
@@ -568,31 +568,31 @@
       },
       "money": {
        "path": "pet/th/money.json",
-       "rows": 6,
-       "items": 6,
-       "bytes": 14912,
-       "sha256": "e206a759eaec0e52a2e519ec1f9590cb996096390b1f6e27f4b9498147befd55"
+       "rows": 7,
+       "items": 7,
+       "bytes": 17265,
+       "sha256": "a8dd4fb65f73548cf63c5db52e7e55764d6125a5babf5edc19ca51e6b1cae099"
       },
       "wellbeing": {
        "path": "pet/th/wellbeing.json",
-       "rows": 21,
-       "items": 21,
-       "bytes": 48371,
-       "sha256": "283c7ed014f2b08dc02d2f6e99327c1e0fa575329c761b7425476f45fefdddb1"
+       "rows": 22,
+       "items": 22,
+       "bytes": 50775,
+       "sha256": "ea05dd2575f5d4ef50c0cf6c10b1ca9739865afada302e48e87163bc0f2c6bba"
       },
       "family": {
        "path": "pet/th/family.json",
-       "rows": 23,
-       "items": 23,
-       "bytes": 54831,
-       "sha256": "5f5a1daf29353637a8157818cb7ded0f5683465c0affa38cffdb591061af16a1"
+       "rows": 28,
+       "items": 28,
+       "bytes": 66684,
+       "sha256": "5afaf6ff89c19107671aad0f087ed0e1633f964ddd9f5e6b3f30026cd41f7d99"
       },
       "study": {
        "path": "pet/th/study.json",
-       "rows": 10,
-       "items": 10,
-       "bytes": 23225,
-       "sha256": "856fb6d6130238118b2ea91bb4b9d0dde3468a89ea8416048f5c8d78bd095e96"
+       "rows": 11,
+       "items": 11,
+       "bytes": 25686,
+       "sha256": "aef0ac85db5c214242989d42a24a1e9e9e7a3d46eadb5a6b2db740c0743a9c1a"
       }
      }
     }
@@ -1048,10 +1048,10 @@
   }
  },
  "totals": {
-  "rows": 4397,
-  "bytes": 11305175,
+  "rows": 4421,
+  "bytes": 11361748,
   "status": {
-   "draft": 4397
+   "draft": 4421
   }
  },
  "import": {
@@ -1139,150 +1139,6 @@
    },
    {
     "row_id": "face.chin.narrow.study.na",
-    "rules": [
-     "R02-item"
-    ]
-   },
-   {
-    "row_id": "compat.CAT.money.overview.na",
-    "rules": [
-     "R02-item"
-    ]
-   },
-   {
-    "row_id": "compat.CAT.work.overview.na",
-    "rules": [
-     "R02-item"
-    ]
-   },
-   {
-    "row_id": "compat.CAT.work.work.na",
-    "rules": [
-     "R02-item"
-    ]
-   },
-   {
-    "row_id": "compat.CAT.money.money.na",
-    "rules": [
-     "R02-item"
-    ]
-   },
-   {
-    "row_id": "compat.CAT.money.family.na",
-    "rules": [
-     "R02-item"
-    ]
-   },
-   {
-    "row_id": "compat.CAT.work.study.na",
-    "rules": [
-     "R02-item"
-    ]
-   },
-   {
-    "row_id": "pet.NAMES.dog.overview.na",
-    "rules": [
-     "R02-item"
-    ]
-   },
-   {
-    "row_id": "pet.coat.brown.overview.na",
-    "rules": [
-     "R02-item"
-    ]
-   },
-   {
-    "row_id": "pet.ears.round.overview.na",
-    "rules": [
-     "R02-item"
-    ]
-   },
-   {
-    "row_id": "pet.eyes.brown.overview.na",
-    "rules": [
-     "R02-item"
-    ]
-   },
-   {
-    "row_id": "pet.face.round.overview.na",
-    "rules": [
-     "R02-item"
-    ]
-   },
-   {
-    "row_id": "pet.species.dog.overview.na",
-    "rules": [
-     "R02-item"
-    ]
-   },
-   {
-    "row_id": "pet.NAMES.dog.love.na",
-    "rules": [
-     "R02-item"
-    ]
-   },
-   {
-    "row_id": "pet.coat.brown.love.na",
-    "rules": [
-     "R02-item"
-    ]
-   },
-   {
-    "row_id": "pet.ears.round.love.na",
-    "rules": [
-     "R02-item"
-    ]
-   },
-   {
-    "row_id": "pet.eyes.brown.love.na",
-    "rules": [
-     "R02-item"
-    ]
-   },
-   {
-    "row_id": "pet.species.dog.money.na",
-    "rules": [
-     "R02-item"
-    ]
-   },
-   {
-    "row_id": "pet.face.round.wellbeing.na",
-    "rules": [
-     "R02-item"
-    ]
-   },
-   {
-    "row_id": "pet.NAMES.dog.family.na",
-    "rules": [
-     "R02-item"
-    ]
-   },
-   {
-    "row_id": "pet.coat.brown.family.na",
-    "rules": [
-     "R02-item"
-    ]
-   },
-   {
-    "row_id": "pet.eyes.brown.family.na",
-    "rules": [
-     "R02-item"
-    ]
-   },
-   {
-    "row_id": "pet.face.round.family.na",
-    "rules": [
-     "R02-item"
-    ]
-   },
-   {
-    "row_id": "pet.species.dog.family.na",
-    "rules": [
-     "R02-item"
-    ]
-   },
-   {
-    "row_id": "pet.ears.round.study.na",
     "rules": [
      "R02-item"
     ]

@@ -129,13 +129,13 @@
   },
   "compat": {
    "th": {
-    "overview": "compat/th/overview.json?v=f3cc344669ba",
+    "overview": "compat/th/overview.json?v=317cf782a226",
     "love": "compat/th/love.json?v=88a1005a4db9",
-    "work": "compat/th/work.json?v=df9618c2b13c",
-    "money": "compat/th/money.json?v=84fa984f586d",
+    "work": "compat/th/work.json?v=085739c5c3cd",
+    "money": "compat/th/money.json?v=34cfa4da6907",
     "wellbeing": "compat/th/wellbeing.json?v=53ee93fba867",
-    "family": "compat/th/family.json?v=f06edf4631bd",
-    "study": "compat/th/study.json?v=7e57ba17dc13"
+    "family": "compat/th/family.json?v=d7d8456d601d",
+    "study": "compat/th/study.json?v=cbf26e452de6"
    }
   },
   "iching": {
@@ -151,13 +151,13 @@
   },
   "pet": {
    "th": {
-    "overview": "pet/th/overview.json?v=5a0d4de578e1",
-    "love": "pet/th/love.json?v=14b2d47e5e9f",
+    "overview": "pet/th/overview.json?v=bcde8268ae48",
+    "love": "pet/th/love.json?v=3d42cbe60329",
     "work": "pet/th/work.json?v=a0c920bf8127",
-    "money": "pet/th/money.json?v=e206a759eaec",
-    "wellbeing": "pet/th/wellbeing.json?v=283c7ed014f2",
-    "family": "pet/th/family.json?v=5f5a1daf2935",
-    "study": "pet/th/study.json?v=856fb6d61302"
+    "money": "pet/th/money.json?v=a8dd4fb65f73",
+    "wellbeing": "pet/th/wellbeing.json?v=ea05dd2575f5",
+    "family": "pet/th/family.json?v=5afaf6ff89c1",
+    "study": "pet/th/study.json?v=aef0ac85db5c"
    }
   },
   "taksa": {
