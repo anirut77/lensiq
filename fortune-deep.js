@@ -1,6 +1,7 @@
 /* fortune-deep.js — the deep reading library on the reading pages (owner inbox 162 / 163 / 164 / 170, slot S42b). OFF switch.
  * Switch: window.LENSIQ_FORTUNE_DEEP === true (lensiq-config.js, default false). Only the ?beta=1 tester block turns it on, and
- * only that block loads this file (tarot / horoscope / zodiac pages; never kiosk / booth, never a customer bundle). A normal
+ * only that block loads this file (the reading pages of SYSTEM_OF: tarot / horoscope / zodiac, S42i: palm / faceread / astro /
+ * iching / dream / numbers / taksa / lek7 / lifegraph; never kiosk / booth, never a customer bundle). A normal
  * visitor never fetches this file or any deep/*.json, and the page stays exactly as it is.
  * Data: deep/index.json + deep/<system>/<lang>/<area>.json, written by tools/deep-import.mjs (S42a). One file per area, never per
  * item, so a request tells the server only the area. Only systems, languages and areas named in the index are fetched; a missing
@@ -14,7 +15,9 @@
  * Safety: every string is inserted with textContent (never innerHTML), question hooks are plain text (never links), every string
  * passes FortuneAI's hard-limit and safety filters or is dropped; the crisis / calm state draws nothing and removes the block.
  * Network: same-origin GET of deep/*.json only (credentials same-origin, no body, no query besides the index's ?v=).
- * Locked test: tests/unit/deep-s42b-1217.test.js (evals-locks/deep-s42b-1217.sha256). */
+ * S42i (owner entries 176 / 181): the nine systems above with the S42b pattern; one strongest item that has a row per area (tarot:
+ * up to 5 cards); deep/ holds Thai rows only, so an English / Chinese / unknown-language reading draws nothing and fetches nothing.
+ * Locked tests: tests/unit/deep-s42b-1217.test.js, tests/unit/deep-s42i-1219.test.js (evals-locks/). */
 (function (root) {
   "use strict";
   /** @type {any} */
@@ -23,9 +26,10 @@
   var AREAS = ["overview", "love", "work", "money", "wellbeing", "family", "study"];
   var LANGS = ["th", "en", "zh"];
   /** page facts domain -> deep library system */
-  var SYSTEM_OF = { tarot: "tarot", horoscope: "birthday", zodiac: "zodiac" };
-  var MAX = { why: 400, point: 400, time: 240, action: 300, hook: 240, label: 80, points: 5, actions: 3, hooks: 2, cards: 5 };
-  var FILE_RE = /^(tarot|birthday|zodiac|palm|face)\/(th|en|zh)\/(overview|love|work|money|wellbeing|family|study)\.json(\?v=[0-9a-f]{6,64})?$/;
+  var SYSTEM_OF = { tarot: "tarot", horoscope: "birthday", zodiac: "zodiac", palm: "palm", face: "face", astro: "astro", iching: "iching", dream: "dream",
+    numbers: "numbers", taksa: "taksa", lek7: "lek7", lifegraph: "lifegraph" };
+  var MAX = { why: 400, point: 400, time: 240, action: 300, hook: 240, label: 80, points: 5, actions: 3, hooks: 2, cards: 5, cand: 24 };
+  var FILE_RE = /^(tarot|birthday|zodiac|palm|face|astro|iching|dream|numbers|taksa|lek7|lifegraph)\/(th|en|zh)\/(overview|love|work|money|wellbeing|family|study)\.json(\?v=[0-9a-f]{6,64})?$/;
   var ITEM_RE = /^[A-Za-z0-9._-]{1,48}$/;
   /** a tarot position item of tarot.js buildFacts: card.<position>.<card id>[.r]; card ids m00-m21 and the four suits 01-14 */
   var CARD_RE = /^card\.[A-Za-z0-9_-]+\.(m(?:[01]\d|2[01])|(?:wands|cups|swords|pentacles)(?:0[1-9]|1[0-4]))(\.r)?$/;
@@ -54,8 +58,8 @@
   };
 
   /* ---------------- pure part (also used by the unit test) ---------------- */
-  /** @param {any} l @returns {"th"|"en"|"zh"} */
-  var langOf = function (l) { l = String(l || ""); return /^zh/i.test(l) ? "zh" : /^en/i.test(l) ? "en" : "th"; };
+  /** th / en / zh; any other language -> null (nothing drawn) @param {any} l @returns {"th"|"en"|"zh"|null} */
+  var langOf = function (l) { l = String(l || ""); return /^zh/i.test(l) ? "zh" : /^en/i.test(l) ? "en" : /^th/i.test(l) ? "th" : null; };
   /** the page's topic -> one of the 7 areas (overall -> overview; anything unknown -> overview) @param {any} topic */
   function areaOf(topic) {
     var t = String(topic || "");
@@ -71,21 +75,33 @@
     if (!facts || typeof facts !== "object" || !Array.isArray(facts.items)) return null;
     var system = Object.prototype.hasOwnProperty.call(SYSTEM_OF, facts.domain) ? /** @type {any} */ (SYSTEM_OF)[facts.domain] : null;
     if (!system || facts.variant || facts.periodKB || facts.periodLead) return null;
-    /** @type {Array<{item: string, orient: string, w: number, i: number}>} */
+    var one = !/^(tarot|birthday|zodiac)$/.test(system), ai = false;
+    // numbers.js: the facts sent with AI consent carry a bare "sum" and positional pair ids (pair.1 = the first pair, not digits)
+    if (system === "numbers") facts.items.forEach(function (/** @type {any} */ it) { if (it && it.id === "sum") ai = true; });
+    /** @type {Array<{item: string, orient: string, name: string, alt?: string, w: number, i: number}>} */
     var out = [], seen = {};
     facts.items.forEach(function (/** @type {any} */ it, /** @type {number} */ i) {
       var id = String((it && it.id) || ""), m, k = null;
       if (system === "tarot" && (m = CARD_RE.exec(id))) k = { item: m[1], orient: m[2] ? "reversed" : "upright" };
       else if (system === "birthday" && (m = /^thai\.day\.([0-7])$/.exec(id))) k = { item: "thai.day." + m[1], orient: "na" };
       else if (system === "zodiac" && (m = /^animal\.(\d|1[01])$/.exec(id))) k = { item: "animal." + m[1], orient: "na" };
-      if (!k || seen[k.item + "|" + k.orient]) return;
+      else if (system === "numbers") { if (ai ? /^(pattern\.[a-z]+|kala)$/.test(id) : /^(pair\.\d\d|sum\.\d+|pattern\.[a-z]+|kala)$/.test(id)) k = { item: id, orient: "na" }; }
+      else if (system === "iching") k = { item: id.replace(/^hex\./, ""), orient: "na" };
+      else if (system === "dream") { m = /^theme\.(.+)$/.exec(id); k = m ? { item: "TOPICS." + m[1], orient: "na" } : { item: id, orient: "na", alt: id.replace(/^sym\./, "") }; }
+      else if (one) k = { item: id, orient: "na" };
+      if (!k || !ITEM_RE.test(k.item) || seen[k.item + "|" + k.orient]) return;
       seen[k.item + "|" + k.orient] = 1;
-      out.push({ item: k.item, orient: k.orient, name: str(it.label, MAX.label, function () { return true; }), w: typeof it.strength === "number" ? it.strength : 0, i: i });
+      var x = { item: k.item, orient: k.orient, name: str(it.label, MAX.label, function () { return true; }), w: typeof it.strength === "number" ? it.strength : 0, i: i };
+      if (k.alt && k.alt !== k.item) /** @type {any} */ (x).alt = k.alt;
+      out.push(x);
     });
     if (!out.length) return null;
-    var keep = out.slice().sort(function (a, b) { return b.w - a.w || a.i - b.i; }).slice(0, system === "tarot" ? MAX.cards : 1);
-    keep.sort(function (a, b) { return a.i - b.i; });
-    return { system: system, keys: keep.map(function (x) { return { item: x.item, orient: x.orient, name: x.name }; }) };
+    // tarot: the strongest cards, in spread order; S42i systems: every candidate, strongest first (the area file's first row is drawn)
+    var keep = out.slice().sort(function (a, b) { return b.w - a.w || a.i - b.i; }).slice(0, system === "tarot" ? MAX.cards : one ? MAX.cand : 1);
+    if (!one) keep.sort(function (a, b) { return a.i - b.i; });
+    var K = { system: system, keys: keep.map(function (x) { var y = { item: x.item, orient: x.orient, name: x.name }; if (x.alt) /** @type {any} */ (y).alt = x.alt; return y; }) };
+    if (one) /** @type {any} */ (K).one = true;
+    return K;
   }
   /** the file of one system / lang / area named by the index, or null (never a path the index does not name)
    *  @param {any} index @param {string} system @param {string} lang @param {string} area */
@@ -127,17 +143,18 @@
       time: str(row.time_hint, MAX.time, ok), actions: list(row.actions, MAX.actions, MAX.action, ok), hooks: list(row.question_hooks, MAX.hooks, MAX.hook, ok) };
     return r.why || r.points.length ? r : null;
   }
-  /** the rows of one area file for the reading's keys, in the keys' order @param {any} file @param {Array<{item: string, orient: string}>} keys
-   *  @param {(t: string) => boolean} ok */
-  function rowsFor(file, keys, ok) {
+  /** the rows of one area file for the reading's keys, in the keys' order; one: only the first key that has a row (dream: the exact
+   *  id first, then alt, the bare symbol id) @param {any} file @param {Array<{item: string, orient: string, name?: string, alt?: string}>} keys
+   *  @param {(t: string) => boolean} ok @param {boolean} [one] */
+  function rowsFor(file, keys, ok, one) {
     var own = Object.prototype.hasOwnProperty, out = [];
-    for (var i = 0; i < keys.length; i++) {
-      var k = keys[i];
-      if (!ITEM_RE.test(k.item) || !own.call(file.items, k.item)) continue;
-      var it = file.items[k.item];
+    for (var i = 0; i < keys.length && !(one && out.length); i++) {
+      var k = keys[i], id = own.call(file.items, k.item) ? k.item : k.alt && own.call(file.items, k.alt) ? k.alt : "";
+      if (!id || !ITEM_RE.test(id)) continue;
+      var it = file.items[id];
       if (!it || typeof it !== "object" || !own.call(it, k.orient)) continue;
       var r = cleanRow(it[k.orient], ok);
-      if (r) out.push({ item: k.item, orient: k.orient, name: k.name || "", row: r });
+      if (r) out.push({ item: id, orient: k.orient, name: k.name || "", row: r });
     }
     return out;
   }
@@ -201,7 +218,7 @@
     return get("index.json").then(function (index) {
       var f = fileOf(index, K.system, lang, area);
       if (!f) return [];
-      return get(f).then(function (j) { return validFile(j, K.system, lang, area) ? rowsFor(j, K.keys, ok) : []; });
+      return get(f).then(function (j) { return validFile(j, K.system, lang, area) ? rowsFor(j, K.keys, ok, K.one === true) : []; });
     }).catch(function () { return []; });
   }
   /** caution-like points: fortune-paid's own split (rule a) when it is loaded, else none @param {string} lang */
@@ -257,7 +274,7 @@
   /** draw the block for one rendered reading @param {any} container @param {any} K @param {string} lang @param {string} first */
   function draw(container, K, lang, first) {
     var tok = (container.__lqDeepTok = (container.__lqDeepTok || 0) + 1), T = /** @type {any} */ (TEXT)[lang], mode = modeOf(W);
-    var order = areaOrder(first), many = K.keys.length > 1;
+    var order = areaOrder(first), many = !K.one && K.keys.length > 1;
     load(K, lang, order[0]).then(function (rows) {
       if (tok !== container.__lqDeepTok || !container.isConnected || !rows.length || !allowed()) return; // nothing for the chosen area: no block
       style();
@@ -296,6 +313,7 @@
     var facts = FACTS.get(result), K = keysOf(facts);
     if (!K) return;
     var lang = langOf(result.lang || (W.LQI18N && W.LQI18N.lang) || D.documentElement.lang);
+    if (lang !== "th") return; // deep/ holds Thai rows only: another language draws nothing and fetches nothing
     draw(c, K, lang, areaOf(facts.topic));
   }
   var HOOK = { decorate: function (/** @type {any} */ c, /** @type {any} */ orig) { try { decorate(c, orig); } catch (e) { /* keep the reading */ } } };

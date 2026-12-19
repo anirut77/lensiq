@@ -258,6 +258,15 @@ is opened; beta = the full rows (nothing locked, no price). A language, area or 
 drawn for it. Not drawn in the crisis / calm state. `deep/` is published by `tools/build-site.mjs` on the public site only, never
 in a customer bundle. Tests: tests/unit/deep-s42b-1217.test.js.
 
+S42i (owner inbox 176 / 181, 2026-12-19): the same switch and beta loader now append `fortune-deep.js?v=2` on twelve reading
+pages: tarot, horoscope, zodiac, palm, faceread, astro, iching, dream, numbers, taksa, lek7 and lifegraph. For the nine new
+systems the block shows one item per area: the strongest item of the reading that has a row in that area's file. Id mapping:
+iching `hex.N` -> `N`; dream: the exact id first, then the bare symbol id, and `theme.<t>` -> `TOPICS.<t>`; numbers: only the
+page's own `pair.<2 digits>` / `sum.<n>` / `pattern.*` / `kala` (the facts sent with AI consent carry positional pair ids and a bare
+`sum`, which never draw). `deep/` holds Thai rows only, so an English, Chinese or other-language reading draws nothing and fetches
+nothing. Not wired: compat and pet (phase 2), luckycolor and planner (those pages do not load FortuneAI; parked for the owner).
+Tests: tests/unit/deep-s42i-1219.test.js.
+
 ## Comments moved out of lensiq-config.js (2026-12-17, slot S42b, page weight: privacy.html headroom H1)
 
 Word for word, with the line each stood on before the move; no code changed.

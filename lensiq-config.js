@@ -179,7 +179,7 @@ window.LENSIQ_FORTUNE_THEME = window.LENSIQ_FORTUNE_THEME || "a";
   var add = function (/** @type {string} */ f) { var s = d.createElement("script"); s.src = dir + f; s.async = false; (d.head || d.documentElement).appendChild(s); };
   if (/\/(faceread|palm|horoscope|tarot|fengshui|numbers|iching|zodiac|astro|dream|bazi|taksa|lek7|lifegraph)\.html$/.test(P) && !W.LQPaid &&
     !d.querySelector('script[src*="fortune-paid.js"]')) { add("fortune-negstate.js?v=1"); add("fortune-paid.js?v=1"); }
-  if (/\/(tarot|horoscope|zodiac)\.html$/.test(P) && !d.querySelector('script[src*="fortune-deep.js"]')) add("fortune-deep.js?v=1");
+  if (/\/(tarot|horoscope|zodiac|palm|faceread|astro|iching|dream|numbers|taksa|lek7|lifegraph)\.html$/.test(P) && !d.querySelector('script[src*="fortune-deep.js"]')) add("fortune-deep.js?v=2");
   if (d.querySelector('script[src*="lensiq-beta.js"]')) return;
   if (/\/(faceread|palm|horoscope|tarot|iching|bazi|taksa|lek7|numbers|fengshui|dream|zodiac|compat|astro|lifegraph|planner|luckycolor|petread|report)\.html$/.test(P)) add("lensiq-beta.js?v=1");
 })(/** @type {any} */ (window), typeof document === "undefined" ? null : document);
