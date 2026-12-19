@@ -1,0 +1,4 @@
+# locked 2026-12-19T22:55:00Z (tools/eval-guard.mjs lock, 2 files)
+a56d42469ef355de60c01a71e59fa69fdb5ee66383d062af1de04f88e2b66855  contrast-s43d-1220.e2e.mjs
+b18d3918bdcc487b7a9c2b4dd827770266967263721cf78707383eaceeae4ca7  NOTE.txt
+a56d42469ef355de60c01a71e59fa69fdb5ee66383d062af1de04f88e2b66855  tests/e2e/contrast-s43d-1220.e2e.mjs  # repo file (same commit as lock 2026-12-19T22:55:00Z; field: ~/LENSIQ-field/evals/contrast-s43d-1220/contrast-s43d-1220.e2e.mjs)
