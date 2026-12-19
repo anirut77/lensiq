@@ -45,6 +45,9 @@ html.lq-ft-read .fk-head .lead,html.lq-ft-read .fr-head .lead,html.lq-ft-read .p
 html.lq-ft-read .rp-hero .lead{color:var(--ftm)}
 html.lq-ft-read .rp-hero .lq-top{color:var(--ftm)}
 html.lq-ft-read .rp-hero .lq-top a,html.lq-ft-read .rp-hero .lq-top button{color:var(--ftg)}
+/* dark OS theme (owner entry 185): the reading paper stays light, so the "read more" chips keep their day ink; the dark-theme
+   lavender that fortune-notice.js / fortune-read.js inject (#c9bcff) was about 1.6:1 on the paper */
+@media (prefers-color-scheme:dark){html.lq-ft-read button.lq-more{color:#4b36c9;border-color:rgba(103,79,242,.45)}}
 
 /* phones: the band stays compact so the main action of every page is on the first screen (fortune-top-compact) */
 @media (max-width:560px){
