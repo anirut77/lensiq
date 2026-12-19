@@ -1,3 +1,8 @@
 # locked 2026-12-19T17:18:16Z (tools/eval-guard.mjs lock, 2 files)
 150e315b1bd27259e731003db23e17f1999e3dc11d02d8cb564cb3916daafc0a  tests/unit/deep-s42o-1219.test.js
 31fd233ebd2e5e529b4e4ef5eebc69cff4a00c4dad4098486cb884ec400fed22  NOTE.txt
+# RE-LOCK relock1 (2026-12-20, branch deep-s42o4-1220, owner entry 183 + Fable review of 4ce2c9a2): compat draws for the couple relation only (O4 / O3 / O8 / new O9); pet facts from the reading input (O5) ... full reason: ~/LENSIQ-field/evals/deep-s42o-1219/relock1/REASON.txt
+# locked 2026-12-19T19:55:00Z (tools/eval-guard.mjs lock, 2 files)
+1bb2205e61c194e344ada67bd14bab3b089ffcb00d2aa9ad3986fb1828eb8fcb  relock1/tests/unit/deep-s42o-1219.test.js
+46bbd948d0aed4b790c9d3033e3cc36ee44ab42a961ec00dd477efcab9319265  relock1/REASON.txt
+1bb2205e61c194e344ada67bd14bab3b089ffcb00d2aa9ad3986fb1828eb8fcb  tests/unit/deep-s42o-1219.test.js  # repo file (same commit as lock 2026-12-19T19:55:00Z; field: ~/LENSIQ-field/evals/deep-s42o-1219/relock1/tests/unit/deep-s42o-1219.test.js)

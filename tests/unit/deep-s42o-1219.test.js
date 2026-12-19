@@ -24,6 +24,15 @@
 //      without FortuneAI's filters nothing passes; compat / pet facts through a FortuneAI reading (the render hook) draw nothing
 //   O7 languages: English / Chinese / other on compat / pet: nothing drawn, nothing fetched
 //   O8 crisis / calm / support (and the lq-crisis event) on compat / pet: nothing drawn, nothing fetched
+// RE-LOCK relock1 (2026-12-20, slot S42o fix deep-s42o4-1220 on integ-deep-s42o3-1219, OWNER-APPROVED: owner inbox entry 183 + the Fable
+//   content review of 4ce2c9a2 (blocking: the compat rows are written for romantic couples, "คนรัก" / "แฟน" / "ชีวิตคู่", and were drawn
+//   for family / friends / business); ~/LENSIQ-field/evals/deep-s42o-1219/relock1/): O4 only the couple relation draws (facts exactly
+//   as before: topic love, "couple" last); business / partners / team / family / household / friends now draw nothing and clear
+//   LQDeepPage (were: topic by relation), a group still nothing; O3 the real compat.js readings: couple reaches rows in >= 5 areas,
+//   business / family / team give no facts at all (stricter); O5 the pet facts come from the input of the reading just drawn (read()
+//   passes inp; deep() never reads the form again), same exact items; O8 the second compat case is a couple reading with no signals
+//   (team gives no facts now); new O9 every relation through the page: couple -> rows, every other relation and a group -> no block,
+//   no request. Equal or stricter in what it forbids; nothing deleted.
 const test = require("node:test");
 const assert = require("node:assert/strict");
 const fs = require("node:fs");
@@ -158,11 +167,12 @@ test("O3 every id the pages can send reaches a row; the qualified rows are hit e
   const cat = keys("pet", ["species.cat"]).keys[0];
   assert.equal(DP.rowsFor(file("pet", "overview"), [cat], yes, true)[0].item, "cat", "species.cat -> the bare cat row");
   // real compat.js pair readings (four relations), the facts compat-ui.js deep() builds: every one reaches rows in several areas
-  const L = require(path.join(ROOT, "compat.js")), A = astronomy(), deep = compatDeep({});
-  for (const [i, rel] of ["couple", "business", "family", "team"].entries()) {
+  const L = require(path.join(ROOT, "compat.js")), A = astronomy();
+  for (const [i, rel] of ["couple", "business", "family", "team"].entries()) { // relock1: only couple draws
     const pa = L.person({ y: 1980 + i, m: 3 + i, d: 5 + i, time: { h: 8, mi: 30 }, tz: 7 }, { astronomy: A });
     const pb = L.person({ y: 1990 - i, m: 11 - i, d: 20 - i, time: null, tz: 7 }, { astronomy: A });
-    const f = deep.run(L.pair(pa, pb, { rel }));
+    const f = compatDeep().run(L.pair(pa, pb, { rel })); // relock1: a fresh page per relation
+    if (rel !== "couple") { assert.equal(f, null, rel + ": the rows are written for couples: no facts"); continue; }
     assert.ok(f && f.domain === "compat", rel);
     const K = DP.keysOf(f), hit = AREAS.filter(a => DP.rowsFor(file("compat", a), K.keys, yes, true).length);
     assert.ok(hit.length >= 5, rel + ": rows in " + hit.join(","));
@@ -178,8 +188,8 @@ function astronomy() {
   return (AE = ctx.Astronomy);
 }
 const bodyOf = (src, start) => { const i = src.indexOf(start); assert.ok(i >= 0, start); return src.slice(i, src.indexOf("\n  }\n", src.indexOf("function deep(", i)) + 4); };
-const COMPAT_SRC = bodyOf(read("compat-ui.js"), "  const DEEP_TOPIC = ");
-const PET_SRC = bodyOf(read("petread.js"), "  function deep(box) {");
+const COMPAT_SRC = bodyOf(read("compat-ui.js"), "  function deep(r, res) {"); // relock1: DEEP_TOPIC removed
+const PET_SRC = bodyOf(read("petread.js"), "  function deep(box, inp) {"); // relock1
 function compatDeep({ on = true, crisis = false, calm = false, distress = false, show = true } = {}) {
   const shown = [], W = { LENSIQ_FORTUNE_DEEP: on, LQDeepPage: "old" }, D = {};
   if (show) W.LQDeep = { show: (h, f) => shown.push([h, f]) };
@@ -192,8 +202,9 @@ function petDeep({ on = true, calm = false, section = true, support = false, spe
   const shown = [], W = { LENSIQ_FORTUNE_DEEP: on, LQDeepPage: "old", LQDeep: { show: (h, f) => shown.push([h, f]) } };
   const tr = traits || { marks: ["spots", "whitepaws"], coat: "brown", eyes: "brown", ears: null, face: "round", size: "small", energy: "calm" };
   const box = { querySelector: s => (s === ".fa-section" ? (section ? {} : null) : support ? {} : null) };
-  const deep = new Function("W", "calm", "values", PET_SRC + "\nreturn deep;")(W, () => calm, () => ({ species, traits: tr }));
-  return { W, shown, box, run: () => { deep(box); return shown.length ? shown[shown.length - 1][1] : null; } };
+  // relock1: the input of the reading just drawn (inp); the form (values) answers something else to prove it is never read again
+  const deep = new Function("W", "calm", "values", PET_SRC + "\nreturn deep;")(W, () => calm, () => ({ species: "cat", traits: { marks: ["spots"] } }));
+  return { W, shown, box, run: () => { deep(box, { species, name: "", traits: tr }); return shown.length ? shown[shown.length - 1][1] : null; } };
 }
 const sig = (id, w) => ({ m: "thai", id, cats: ["communication"], pol: "fit", w });
 const pairRes = rel => ({ kind: "pair", rel, methods: { thai: { signals: [sig("thai.day.mitr", 2), sig("thai.year.six", 1)] },
@@ -205,10 +216,10 @@ test("O4 compat-ui.js deep(): switch, pair only, its own crisis / calm / distres
     { id: "bazi.combo", label: "", strength: 1 }, { id: "thai.day.mitr", label: "", strength: 0.99 }, { id: "thai.year.six", label: "", strength: 0.98 },
     ...CK.CATS.map((c, i) => ({ id: "CAT." + c, label: "", strength: 0.5 - i * 0.01 })), { id: "couple", label: "", strength: 0.1 }] });
   assert.deepEqual(ok.W.LQDeepPage, { host: ok.host, facts: f }); assert.equal(ok.shown[0][0], ok.host);
-  for (const [rel, topic, mode] of [["business", "work", "couple"], ["partners", "work", "couple"], ["team", "work", "team"], ["family", "family", "couple"],
-    ["household", "family", "couple"], ["friends", "overall", "couple"]]) {
-    const g = compatDeep().run(pairRes(rel));
-    assert.equal(g.topic, topic, rel); assert.equal(g.items[g.items.length - 1].id, mode, rel);
+  // relock1 (Fable review): the rows are written for romantic couples: every other relation draws nothing and clears LQDeepPage
+  for (const rel of ["business", "partners", "team", "family", "household", "friends", "", undefined, "Couple"]) {
+    const g = compatDeep();
+    assert.equal(g.run(pairRes(rel)), null, String(rel)); assert.equal(g.W.LQDeepPage, null, rel + ": cleared"); assert.equal(g.shown.length, 0, String(rel));
   }
   for (const [o, res, why] of [[{ on: false }, pairRes("couple"), "switch off"], [{ on: "true" }, pairRes("couple"), "switch not exactly true"],
     [{ crisis: true }, pairRes("couple"), "its own crisis state"], [{ calm: true }, pairRes("couple"), "calm"], [{ distress: true }, pairRes("couple"), "distress"],
@@ -223,7 +234,8 @@ test("O4 compat-ui.js deep(): switch, pair only, its own crisis / calm / distres
   assert.match(src, /if \(ok\) \{ drawEnd\(r\); deep\(r, res\); return; \}/, "v2 path");
   assert.match(src, /\n {4}fitMap\(\);\n {4}drawEnd\(r\);\n {4}deep\(r, res\);\n {2}\}/, "v1 path");
   assert.doesNotMatch(COMPAT_SRC, /innerHTML|fetch|localStorage|sendBeacon|textContent/, "no markup, network or storage");
-  assert.match(COMPAT_SRC, /if \(W\.LENSIQ_FORTUNE_DEEP !== true \|\| !r \|\| !res \|\| res\.kind !== "pair"/);
+  assert.match(COMPAT_SRC, /if \(W\.LENSIQ_FORTUNE_DEEP !== true \|\| !r \|\| !res \|\| res\.kind !== "pair" \|\| res\.rel !== "couple"/); // relock1
+  assert.doesNotMatch(COMPAT_SRC, /"team"|DEEP_TOPIC/, "relock1: no other relation is mapped");
 });
 test("O5 petread.js deep(): switch; crisis / calm / no reading / support or soft step draw nothing; the confirmed traits only", () => {
   const ok = petDeep(), f = ok.run();
@@ -239,7 +251,9 @@ test("O5 petread.js deep(): switch; crisis / calm / no reading / support or soft
   }
   for (const z of ZOO) assert.doesNotMatch(PET_SRC, new RegExp('"(NAMES\\.)?' + z + '"'), "never a zodiac card id: " + z);
   assert.doesNotMatch(PET_SRC, /NAMES|innerHTML|fetch|localStorage|sendBeacon|textContent/, "no zodiac card, markup, network or storage");
-  assert.match(read("petread.js"), /\n {4}afterRender\(\);\n {4}deep\(box\);\n/, "right after afterRender() in read()");
+  assert.match(read("petread.js"), /\n {4}afterRender\(\);\n {4}deep\(box, inp\);\n/, "right after afterRender() in read(), with its input (relock1)");
+  assert.doesNotMatch(PET_SRC, /values\(|checked\(|querySelectorAll\(/, "relock1: never reads the form again");
+  assert.equal(petDeep().run().items[0].id, "species.dog", "relock1: the reading's species, not the form's");
   assert.ok(read("petread.js").includes("const calm = () => { const c = CR(); return crisisOn() || " +
     "!!(c && ((c.calmOn && c.calmOn(document)) || (c.distress && c.distress(document)))); };"),
     "calm() covers crisis, calm and distress");
@@ -358,7 +372,9 @@ test("O7 languages on compat / pet: English, Chinese or other draws nothing and 
 });
 
 test("O8 crisis / calm / support: nothing drawn, nothing fetched; lq-crisis removes the block (compat, pet)", async () => {
-  for (const f of [compatFacts("couple"), compatFacts("team"), petFacts()]) {
+  const bareCouple = compatDeep().run(Object.assign(pairRes("couple"), { methods: { thai: { signals: [] } } })); // relock1: was team
+  assert.equal(bareCouple.items.length, CK.CATS.length + 1, "a couple with no signals: the categories and couple");
+  for (const f of [compatFacts("couple"), bareCouple, petFacts()]) {
     const cr = page({ allow: () => false });
     await cr.show(f);
     assert.equal(deepBlock(cr.container).length, 0, f.domain + ": crisis"); assert.equal(cr.requests.length, 0, f.domain + ": crisis, no request");
@@ -378,4 +394,25 @@ test("O8 crisis / calm / support: nothing drawn, nothing fetched; lq-crisis remo
     for (const g of later.listeners["lq-crisis"] || []) g();
     assert.equal(deepBlock(later.container).length, 0, f.domain + ": lq-crisis removes the block");
   }
+});
+
+test("O9 compat relations through the page: couple draws rows; every other relation and a group draw nothing and fetch nothing", async () => {
+  const L = require(path.join(ROOT, "compat.js")), A = astronomy();
+  const pa = L.person({ y: 1984, m: 6, d: 9, time: { h: 9, mi: 15 }, tz: 7 }, { astronomy: A });
+  const pb = L.person({ y: 1987, m: 2, d: 23, time: null, tz: 7 }, { astronomy: A });
+  const pc = L.person({ y: 1958, m: 10, d: 2, time: null, tz: 7 }, { astronomy: A });
+  for (const rel of ["couple", "business", "partners", "team", "family", "household", "friends"]) {
+    const d = compatDeep(), p = page();
+    d.run(L.pair(pa, rel === "family" ? pc : pb, { rel }));
+    const f = d.W.LQDeepPage ? d.W.LQDeepPage.facts : null;
+    if (f) await p.show(f);
+    if (rel === "couple") {
+      assert.equal(deepBlock(p.container).length, 1, "couple: drawn");
+      assert.ok(p.requests.length >= 2 && deepBlock(p.container)[0].querySelectorAll(".lq-deep-item").length === 1, "couple: one row in the open area");
+    } else {
+      assert.equal(f, null, rel + ": no facts"); assert.equal(deepBlock(p.container).length, 0, rel); assert.equal(p.requests.length, 0, rel + ": no request");
+    }
+  }
+  const g = compatDeep();
+  assert.equal(g.run(L.group([pa, pb, pc], { rel: "team" })), null, "group: nothing"); assert.equal(g.W.LQDeepPage, null);
 });
