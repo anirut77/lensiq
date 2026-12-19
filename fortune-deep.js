@@ -19,7 +19,9 @@
  * up to 5 cards); deep/ holds Thai rows only, so an English / Chinese / unknown-language reading draws nothing and fetches nothing.
  * S42n (owner entry 183): luckycolor / planner (no FortuneAI reading: the page hands its facts to LQDeep.show, and the beta block
  * loads fortune-ai.js there so the filters work); palm / face / numbers / taksa show up to 3 items per area, each with its heading.
- * Locked tests: tests/unit/deep-s42b-1217.test.js, deep-s42i-1219.test.js, deep-s42n-1219.test.js (evals-locks/). */
+ * S42o (owner entry 183, phase 2): compat (pair readings) and petread hand their facts to LQDeep.show the same way; their
+ * pages already load fortune-ai.js. Pet zodiac cards (NAMES.*) are never asked for: their rows speak to the owner.
+ * Locked tests: tests/unit/deep-s42b-1217.test.js, deep-s42i-1219.test.js, deep-s42n-1219.test.js, deep-s42o-1219.test.js. */
 (function (root) {
   "use strict";
   /** @type {any} */
@@ -29,13 +31,15 @@
   var LANGS = ["th", "en", "zh"];
   /** page facts domain -> deep library system */
   var SYSTEM_OF = { tarot: "tarot", horoscope: "birthday", zodiac: "zodiac", palm: "palm", face: "face", astro: "astro", iching: "iching", dream: "dream",
-    numbers: "numbers", taksa: "taksa", lek7: "lek7", lifegraph: "lifegraph", luckycolor: "luckycolor", planner: "planner" };
+    numbers: "numbers", taksa: "taksa", lek7: "lek7", lifegraph: "lifegraph", luckycolor: "luckycolor", planner: "planner",
+    compat: "compat", pet: "pet" };
   /** the page's own id prefix the library leaves out (the exact id is tried first, then the bare one) */
-  var ALT = { dream: /^sym\./, planner: /^pl\.ev\./, luckycolor: /^GOALS\./ };
+  var ALT = { dream: /^sym\./, planner: /^pl\.ev\./, luckycolor: /^GOALS\./, compat: /^CAT\./,
+    pet: /^(species|coat|marks|eyes|ears|face|size|energy)\./ };
   /** up to 3 items per area (owner entry 183); the other S42i systems 1 */
   var PICK = { palm: 3, face: 3, numbers: 3, taksa: 3 };
   var MAX = { why: 400, point: 400, time: 240, action: 300, hook: 240, label: 80, points: 5, actions: 3, hooks: 2, cards: 5, cand: 24 };
-  var FILE_RE = new RegExp("^(tarot|birthday|zodiac|palm|face|astro|iching|dream|numbers|taksa|lek7|lifegraph|luckycolor|planner)\\/(th|en|zh)\\/" +
+  var FILE_RE = new RegExp("^(tarot|birthday|zodiac|palm|face|astro|iching|dream|numbers|taksa|lek7|lifegraph|luckycolor|planner|compat|pet)\\/(th|en|zh)\\/" +
     "(overview|love|work|money|wellbeing|family|study)\\.json(\\?v=[0-9a-f]{6,64})?$");
   var ITEM_RE = /^[A-Za-z0-9._-]{1,48}$/;
   /** a tarot position item of tarot.js buildFacts: card.<position>.<card id>[.r]; card ids m00-m21 and the four suits 01-14 */
@@ -315,7 +319,9 @@
   /** FortuneAI render hook @param {any} c @param {any} result */
   function decorate(c, result) {
     if (!c || c.nodeType !== 1) return;
-    paint(c, result && !result.crisis && result.source !== "support" ? FACTS.get(result) : null, result && result.lang);
+    var f = result && !result.crisis && result.source !== "support" ? FACTS.get(result) : null;
+    // compat / pet facts come only from their pages' adapters (LQDeep.show), never through a FortuneAI reading
+    paint(c, f && !/^(compat|pet)$/.test(f.domain) ? f : null, result && result.lang);
   }
   /** clear the host's block, then draw for facts (null = nothing) @param {any} c @param {any} facts @param {any} l */
   function paint(c, facts, l) {
@@ -327,10 +333,10 @@
     if (lang !== "th") return; // deep/ holds Thai rows only: another language draws nothing and fetches nothing
     draw(c, K, lang, areaOf(facts.topic));
   }
-  /** a page without a FortuneAI reading (luckycolor / planner) hands over its facts and its host: LQDeep.show(host, facts); the
+  /** a page without a FortuneAI reading (luckycolor / planner; S42o: compat, petread's own reading) hands over its facts and its host: LQDeep.show(host, facts); the
    *  latest one set before this file ran is window.LQDeepPage {host, facts} @param {any} host @param {any} facts */
   W.LQDeep.show = function (host, facts) {
-    try { if (host && host.nodeType === 1 && facts && /^(luckycolor|planner)$/.test(facts.domain)) paint(host, facts, ""); } catch (e) { /* keep the page */ }
+    try { if (host && host.nodeType === 1 && facts && /^(luckycolor|planner|compat|pet)$/.test(facts.domain)) paint(host, facts, ""); } catch (e) { /* keep the page */ }
   };
   var HOOK = { decorate: function (/** @type {any} */ c, /** @type {any} */ orig) { try { decorate(c, orig); } catch (e) { /* keep the reading */ } } };
   /** remember facts -> result (memory only) and register the hook, once FortuneAI exists */

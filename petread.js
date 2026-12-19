@@ -255,7 +255,22 @@
     else { box.textContent = ""; for (const s of res.sections) { const h = document.createElement("h3"); h.textContent = s.title; box.appendChild(h);
       for (const p of s.paragraphs) { const e = document.createElement("p"); e.textContent = p; box.appendChild(e); } } }
     afterRender();
+    deep(box);
     if (!quiet) { const h = $("#petResH"); try { h.focus({ preventScroll: false }); } catch (e) { /* old engine */ } }
+  }
+  /* deep reading library (fortune-deep.js, ?beta=1 only, owner entry 183 phase 2): the species and the traits the owner confirmed, in
+     the page's order; only next to a real reading on a normal page (never crisis / calm / distress / a soft step); never the zodiac
+     cards (their rows speak to the owner, not the pet); with the switch off nothing happens */
+  function deep(box) {
+    W.LQDeepPage = null;
+    if (W.LENSIQ_FORTUNE_DEEP !== true || !box || calm()) return;
+    if (!box.querySelector(".fa-section") || box.querySelector(".fa-support, .fa-soft")) return;
+    const v = values(), t = v.traits, ids = [["species", v.species], ["coat", t.coat]].concat(t.marks.map(k => ["marks", k]),
+      ["eyes", "ears", "face", "size", "energy"].map(g => [g, t[g]]));
+    const items = ids.filter(x => x[1]).map((x, i) => ({ id: x[0] + "." + x[1], label: "", strength: 1 - i * 0.05 }));
+    const facts = { domain: "pet", topic: "overall", items };
+    W.LQDeepPage = { host: box, facts };
+    if (W.LQDeep && W.LQDeep.show) W.LQDeep.show(box, facts);
   }
   // the card only next to a real reading on a normal page: never in the crisis / calm state (v3) or next to a soft step
   function afterRender() {
