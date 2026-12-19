@@ -48,8 +48,7 @@
     "button.lq-more:hover{background:rgba(103,79,242,.08)}button.lq-more:focus-visible{outline:3px solid #674ff2;outline-offset:2px}" +
     ".lq-notice .lq-notice-more{display:none}.lq-notice.lq-open .lq-notice-more{display:inline}" +
     ".lq-notice button.lq-more{min-height:44px;padding:.2em .9em;margin:.2em 0 0 .4em;font-size:.88em;vertical-align:middle}" +
-    "@media print{.lq-notice .lq-notice-more{display:block!important}button.lq-more{display:none!important}}" +
-    "@media (prefers-color-scheme:dark){button.lq-more{color:#c9bcff;border-color:rgba(201,188,255,.5)}}";
+    "@media print{.lq-notice .lq-notice-more{display:block!important}button.lq-more{display:none!important}}";
   let uid = 0;
   function ensureStyle(doc) {
     try {
@@ -353,8 +352,7 @@
     ".fa-summary li{line-height:1.55}.fa-summary li b{display:inline-block;min-width:5.5em;margin-right:.4em;color:#4b36c9;font-weight:600}" +
     ".fa-plan{border:1px solid rgba(34,160,90,.3);background:rgba(34,160,90,.06);border-radius:14px;padding:.75em 1em;margin:.3em 0 1.1em}" +
     ".fa-plan h3{margin:0 0 .4em;font-size:1rem}.fa-plan ol{margin:0;padding-left:1.2em;display:grid;gap:.4em;line-height:1.55}" +
-    ".fa-reminder{margin:1.1em 0 .3em;padding:.7em .9em;border-left:3px solid rgba(103,79,242,.45);font-size:.92em;line-height:1.6;opacity:.9}" +
-    "@media (prefers-color-scheme:dark){.fa-summary li b{color:#b9abff}}";
+    ".fa-reminder{margin:1.1em 0 .3em;padding:.7em .9em;border-left:3px solid rgba(103,79,242,.45);font-size:.92em;line-height:1.6;opacity:.9}";
   const CSS = ".fa-section{scroll-margin-top:96px}.fa-section>p,.fa-section .lq-more-body>p{margin:.55em 0;line-height:1.75}" +
     ".fa-section .lq-gist{font-weight:500}.fa-section .lq-caution{border-left:3px solid rgba(214,120,0,.55);padding-left:.7em}" +
     ".lq-more-body{display:none}.lq-more-body.lq-open{display:block}" +
@@ -370,8 +368,7 @@
     ".lq-sw-chip{display:inline-block;width:1.15em;height:1.15em;border-radius:50%;border:1px solid rgba(0,0,0,.3);flex:none}" +
     ".lq-belief{flex-basis:100%;font-size:.84em;opacity:.78}" +
     "html[data-lq-crisis] [data-lq-remedy]{display:none!important}" +
-    "@media print{.lq-more-body{display:block!important}}" +
-    "@media (prefers-color-scheme:dark){.lq-toc a{background:transparent}.lq-icon{color:#b9abff}}";
+    "@media print{.lq-more-body{display:block!important}}";
   let uid = 0;
   function ensureStyle(doc) {
     try {
