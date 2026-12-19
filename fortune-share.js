@@ -253,7 +253,6 @@
     ".lq-sp-box label{display:flex;align-items:center;gap:.5em;min-height:44px;font-size:.95rem}.lq-sp-box input[type=checkbox]{width:22px;height:22px;flex:none}" +
     ".lq-sp-note{font-size:.82rem;opacity:.8;margin:.3em 0 .8em;line-height:1.5}" +
     ".lq-sp-acts{display:grid;gap:.5em}.lq-sp-acts button{min-height:44px;width:100%}" +
-    "@media (prefers-color-scheme:dark){.lq-sp-box{background:#161b36;color:#eef1ff}}" +
     "@media print{" +
     "body.lq-printing>*:not(#lqPrint){display:none!important}" +
     "#siteNav,header.nav,.lq-helpbar,nav,button,select,input,textarea,.lq-toc,[data-lq-sp-bar],[data-lq-sp-opt],[data-lq-sp-photo],.lq-sp-dlg,dialog,.toast{display:none!important}" +
