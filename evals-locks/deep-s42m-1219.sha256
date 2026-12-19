@@ -14,3 +14,8 @@ c62ad95fc070c333ef20f3a45f9fc143b01d98adc49ee3a45787f6c36ea38726  tests/unit/dee
 f15165d2e8ca009c70a2a8fc107226a302e6fbc56e183f469309788591925f4e  relock1/tests/unit/deep-s42m-1219.test.js
 58e91cc887e6ef311acba00a532cce40d0b20b38ec7fc84d599fbceb42dba0fa  relock1/REASON.txt
 f15165d2e8ca009c70a2a8fc107226a302e6fbc56e183f469309788591925f4e  tests/unit/deep-s42m-1219.test.js  # repo file (same commit as lock 2026-12-19T17:18:17Z; field: ~/LENSIQ-field/evals/deep-s42m-1219/relock1/tests/unit/deep-s42m-1219.test.js)
+# RE-LOCK relock3 (2026-12-19, branch deep-s42o2-1219, owner entry 183): S42p relock2 assertions kept + S42o compat / pet exact flips (was relock1 on deep-s42o-1219) ... full reason: ~/LENSIQ-field/evals/deep-s42m-1219/relock3/REASON.txt
+# locked 2026-12-19T18:35:43Z (tools/eval-guard.mjs lock, 2 files)
+24ba7cf57f728bee746bb50ac5951bdb91b894d5a1a211fb411aee0e2c663d3d  relock3/tests/unit/deep-s42m-1219.test.js
+509e310cf7cbf8a40500f5d60f5014734c2517a1f268944a895e17c172b76219  relock3/REASON.txt
+24ba7cf57f728bee746bb50ac5951bdb91b894d5a1a211fb411aee0e2c663d3d  tests/unit/deep-s42m-1219.test.js  # repo file (same commit as lock 2026-12-19T18:35:43Z; field: ~/LENSIQ-field/evals/deep-s42m-1219/relock3/tests/unit/deep-s42m-1219.test.js)
