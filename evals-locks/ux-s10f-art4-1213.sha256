@@ -94,3 +94,8 @@ f490f61f903d36279cebe362720c71d44b42f6ab9cda5f9e923d687f8251086a  tests/unit/ux-
 1c45369d68c05222eada353d5d2016ef7d3a3b0ee2050c9801f0ac95153e6ff6  relock25/tests/unit/ux-s10f-art4-1213.test.js
 50b8bf7f8c8006d56412b20e7d5eabb6fc602b90476ef5af2590fb8cf54c7114  relock25/REASON.txt
 1c45369d68c05222eada353d5d2016ef7d3a3b0ee2050c9801f0ac95153e6ff6  tests/unit/ux-s10f-art4-1213.test.js  # repo file (same commit as lock 2026-12-19T14:51:39Z; field: ~/LENSIQ-field/evals/ux-s10f-art4-1213/relock25/tests/unit/ux-s10f-art4-1213.test.js)
+# RE-LOCK relock26 (2026-12-19, branch deep-s42o-1219, owner entry 183 phase 2, 132 item 5): F6 (one digest): Pins only: sha256 / digest pins of lensiq-config.js (beta-only: the deep loader also names co ... full reason: ~/LENSIQ-field/evals/ux-s10f-art4-1213/relock26/REASON.txt
+# locked 2026-12-19T17:18:18Z (tools/eval-guard.mjs lock, 2 files)
+e0f76101ba00cd84d1225f8d90f349aab08b51b964ae7ea5e50ed1ff4eb1ebdf  relock26/tests/unit/ux-s10f-art4-1213.test.js
+866185083f50f14def3e9ec08ab91216ae75787771c2f23030a829a2fd3d2f46  relock26/REASON.txt
+e0f76101ba00cd84d1225f8d90f349aab08b51b964ae7ea5e50ed1ff4eb1ebdf  tests/unit/ux-s10f-art4-1213.test.js  # repo file (same commit as lock 2026-12-19T17:18:18Z; field: ~/LENSIQ-field/evals/ux-s10f-art4-1213/relock26/tests/unit/ux-s10f-art4-1213.test.js)

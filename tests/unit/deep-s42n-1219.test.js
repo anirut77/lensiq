@@ -21,6 +21,11 @@
 //      than 3; two keys that resolve to the same row count once; the other systems one item; numbers AI-mode no pair / sum
 //   N7 languages: English / Chinese / other on luckycolor / planner: nothing drawn, nothing fetched
 //   N8 crisis / calm / support (and the lq-crisis event) on luckycolor / planner and the 3-item systems: nothing drawn, nothing fetched
+// RE-LOCK relock1 (2026-12-19, slot S42o deep-s42o-1219, OWNER-APPROVED: owner inbox entry 183, phase 2: compat and pet wired through
+//   their pages' adapters; ~/LENSIQ-field/evals/deep-s42n-1219/relock1/): N1 fortune-deep.js?v=4 (was ?v=3) on the 16 reading pages
+//   (+ compat / petread); fortune-ai.js from the config still exactly luckycolor / planner; N2 compat / pet: null -> exactly their own
+//   keys {one: true}, the null list adds the near-miss compat-v2, compat / pet exactly their files (were null); N5 show() also takes
+//   compat / pet facts (an id with no row draws no block), the null list swaps compat for the near-miss compat-v2. Equal or stricter.
 const test = require("node:test");
 const assert = require("node:assert/strict");
 const fs = require("node:fs");
@@ -35,7 +40,8 @@ const PL = require(path.join(ROOT, "lensiq-planner.js"));
 require(path.join(ROOT, "lensiq-planner-occ.js"));
 const LL = require(path.join(ROOT, "lensiq-luckycolor.js"));
 const AREAS = ["overview", "love", "work", "money", "wellbeing", "family", "study"];
-const PAGES = ["tarot", "horoscope", "zodiac", "palm", "faceread", "astro", "iching", "dream", "numbers", "taksa", "lek7", "lifegraph", "luckycolor", "planner"];
+const PAGES = ["tarot", "horoscope", "zodiac", "palm", "faceread", "astro", "iching", "dream", "numbers", "taksa", "lek7", "lifegraph", "luckycolor", "planner",
+  "compat", "petread"]; // relock1 (S42o)
 const INDEX = JSON.parse(read("deep/index.json"));
 const deepFile = rel => JSON.parse(read("deep/" + rel.replace(/\?.*$/, "")));
 const own = (o, k) => Object.prototype.hasOwnProperty.call(o, k);
@@ -74,7 +80,7 @@ const ALL_PAGES = fs.readdirSync(ROOT).filter(f => f.endsWith(".html"));
 const deepScripts = doc => scripts(doc).filter(s => /fortune-deep/.test(s));
 const faScripts = doc => scripts(doc).filter(s => /fortune-ai/.test(s));
 
-test("N1 config: off by default; never kiosk / booth / customer bundle; beta: fortune-ai.js then fortune-deep.js?v=3 on luckycolor / planner", async () => {
+test("N1 config: off by default; never kiosk / booth / customer bundle; beta: fortune-ai.js then fortune-deep.js?v=4 on luckycolor / planner", async () => {
   assert.ok(FA_V, "tarot.html names fortune-ai.js?v=");
   for (const p of ALL_PAGES) {
     const doc = fakeDoc();
@@ -95,8 +101,8 @@ test("N1 config: off by default; never kiosk / booth / customer bundle; beta: fo
       assert.deepEqual(faScripts(doc).concat(deepScripts(doc)), [], "customer bundle " + name);
     }
     const doc = fakeDoc(), all = (runConfig({ doc, page: name + ".html", search: "?beta=1" }), scripts(doc));
-    const a = all.indexOf("fortune-ai.js?v=" + FA_V), b = all.indexOf("fortune-deep.js?v=3");
-    assert.ok(a >= 0 && b > a, name + ": fortune-ai.js?v=" + FA_V + " then fortune-deep.js?v=3: " + all.join(","));
+    const a = all.indexOf("fortune-ai.js?v=" + FA_V), b = all.indexOf("fortune-deep.js?v=4");
+    assert.ok(a >= 0 && b > a, name + ": fortune-ai.js?v=" + FA_V + " then fortune-deep.js?v=4: " + all.join(","));
     assert.equal(all.filter(s => /fortune-(ai|deep)/.test(s)).length, 2, name + ": once each");
     const had = fakeDoc();
     runConfig({ doc: had, page: name + ".html", search: "?beta=1", fa: true });
@@ -109,9 +115,9 @@ test("N1 config: off by default; never kiosk / booth / customer bundle; beta: fo
     const name = p.replace(/\.html$/, "");
     if (!["luckycolor", "planner"].includes(name)) assert.deepEqual(faScripts(doc), [], p + ": no fortune-ai.js from the config");
     const s = deepScripts(doc);
-    if (s.length) { deepOn.push(name); assert.deepEqual(s, ["fortune-deep.js?v=3"], p); }
+    if (s.length) { deepOn.push(name); assert.deepEqual(s, ["fortune-deep.js?v=4"], p); }
   }
-  assert.deepEqual(deepOn.sort(), PAGES.slice().sort(), "fortune-deep.js?v=3 on exactly the 14 reading pages");
+  assert.deepEqual(deepOn.sort(), PAGES.slice().sort(), "fortune-deep.js?v=4 on exactly the 16 reading pages (relock1)");
   for (const f of ALL_PAGES.concat(["nav.js", "sw.js"])) assert.doesNotMatch(read(f), /fortune-deep|["'`(/]deep\/|deep\/(index|manifest)\.json/, f);
   for (const f of ["luckycolor.html", "planner.html"]) assert.doesNotMatch(read(f), /fortune-ai\.js/, f + ": the page itself never names fortune-ai.js");
 });
@@ -137,13 +143,16 @@ test("N2 keysOf: luckycolor / planner with the bare id as alt; palm / face / num
   for (const d of ["astro", "iching", "dream", "lek7", "lifegraph"]) assert.equal(keys(d, [it("x.y", 0.9)]).one, true, d + ": one item");
   for (const d of ["astro", "iching", "dream", "lek7", "lifegraph", "luckycolor", "planner"]) assert.equal(keys(d, [it("x.y", 0.9)]).pick, undefined, d);
   assert.deepEqual(keys("zodiac", [it("animal.3", 0.8)]), { system: "zodiac", keys: [kk("animal.3", "ชื่อ animal.3")] }, "S42b shape unchanged");
-  for (const d of ["compat", "pet", "petread", "bazi", "fengshui", "siamsee", "faceread", "lucky", "plan", "__proto__"]) {
+  for (const d of ["compat-v2", "petread", "bazi", "fengshui", "siamsee", "faceread", "lucky", "plan", "__proto__"]) { // relock1
     assert.equal(keys(d, [it("GOALS.work", 1), it("pl.ev.work", 1), it("move", 1), it("red", 1)]), null, d);
   }
+  // relock1 (S42o): compat / pet are read now: exactly their own keys
+  for (const d of ["compat", "pet"]) assert.deepEqual(keys(d, [it("GOALS.work", 1), it("pl.ev.work", 0.9), it("move", 0.8), it("red", 0.7)]),
+    { system: d, one: true, keys: ["GOALS.work", "pl.ev.work", "move", "red"].map(x => kk(x, "ชื่อ " + x)) }, d);
   for (const d of ["luckycolor", "planner"]) for (const extra of [{ variant: "pair" }, { periodKB: {} }, { periodLead: [] }]) assert.equal(keys(d, [it("move", 1)], extra), null, d);
   for (const a of AREAS) {
     for (const s of ["luckycolor", "planner"]) assert.equal(DP.fileOf(INDEX, s, "th", a), INDEX.files[s].th[a] || null, s + " " + a);
-    for (const s of ["compat", "pet"]) assert.equal(DP.fileOf(INDEX, s, "th", a), null, s + " " + a + ": not in this slot");
+    for (const s of ["compat", "pet"]) assert.equal(DP.fileOf(INDEX, s, "th", a), INDEX.files[s].th[a], s + " " + a + ": read in phase 2 (relock1)");
   }
 });
 
@@ -297,9 +306,12 @@ test("N5 show(): exact rows for luckycolor / planner; a page set before load is 
   await flush();
   assert.equal(deepBlock(early.early.host).length, 1, "the facts set before fortune-deep.js ran are drawn when it loads");
   const other = page();
-  for (const d of ["palm", "tarot", "zodiac", "compat", "numbers"]) await other.show({ domain: d, topic: "work", items: [{ id: "life.long", strength: 1 }, { id: "animal.1", strength: 1 }] });
+  for (const d of ["palm", "tarot", "zodiac", "compat-v2", "numbers"]) await other.show({ domain: d, topic: "work", items: [{ id: "life.long", strength: 1 }, { id: "animal.1", strength: 1 }] });
   assert.equal(deepBlock(other.container).length, 0, "show() takes only luckycolor / planner facts");
   assert.equal(other.requests.length, 0);
+  const cp = page(); // relock1 (S42o): show() takes compat facts too; ids with no compat row draw no block
+  await cp.show({ domain: "compat", topic: "work", items: [{ id: "life.long", strength: 1 }, { id: "animal.1", strength: 1 }] });
+  assert.equal(deepBlock(cp.container).length, 0, "compat: no row for these ids, no block");
   const nof = page({ noFilter: true });
   await nof.show(luckyFacts("money", 2));
   assert.equal(deepBlock(nof.container).length, 0, "no FortuneAI filters: nothing passes, no block");

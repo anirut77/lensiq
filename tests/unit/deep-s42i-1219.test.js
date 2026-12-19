@@ -28,6 +28,12 @@
 //   still nothing; I4 palm / face / numbers / taksa {pick: 3} (were {one: true}), luckycolor / planner: null -> exact keys, the null list keeps
 //   compat / pet + near-miss lucky / plan; I5 + up to 3 distinct rows for the pick systems (stricter); I6 the pick systems show both rows
 //   in order (were one), the others one. Equal or stricter.
+// RE-LOCK relock2 (2026-12-19, slot S42o deep-s42o-1219, OWNER-APPROVED: owner inbox entry 183, phase 2: compat and pet wired through
+//   their pages' adapters; ~/LENSIQ-field/evals/deep-s42i-1219/relock2/): I2 the 16 reading pages (+ compat / petread) and
+//   fortune-deep.js?v=4; on compat / petread it is the first script the beta block adds (no paid layer, no fortune-ai.js from the
+//   config); I3 SYSTEM_OF + compat / pet (exactly their files, were null); I4 compat / pet: null -> exactly their own keys {one: true},
+//   OUTSIDE drops compat / pet and adds the near-miss names petread / compat-v2; I5 the sampled set still the 12 (compat / pet have
+//   no buildFacts: deep-s42o O3 samples them). Equal or stricter.
 const test = require("node:test");
 const assert = require("node:assert/strict");
 const fs = require("node:fs");
@@ -46,10 +52,12 @@ const DR = require(path.join(ROOT, "dream.js")), DKB = require(path.join(ROOT, "
 const LC = require(path.join(ROOT, "lifecal.js")), K = require(path.join(ROOT, "lifecal-kb.js"));
 const AREAS = ["overview", "love", "work", "money", "wellbeing", "family", "study"];
 const NEW = { palm: "palm", face: "face", astro: "astro", iching: "iching", dream: "dream", numbers: "numbers", taksa: "taksa", lek7: "lek7", lifegraph: "lifegraph" };
-const SYSTEM_OF = Object.assign({ tarot: "tarot", horoscope: "birthday", zodiac: "zodiac" }, NEW, { luckycolor: "luckycolor", planner: "planner" }); // relock1 (S42n)
+const SYSTEM_OF = Object.assign({ tarot: "tarot", horoscope: "birthday", zodiac: "zodiac" }, NEW, { luckycolor: "luckycolor", planner: "planner" },
+  { compat: "compat", pet: "pet" }); // relock1 (S42n), relock2 (S42o)
 const PICK3 = ["palm", "face", "numbers", "taksa"]; // relock1 (S42n, owner entry 183): up to 3 items per area
-const PAGES = ["tarot", "horoscope", "zodiac", "palm", "faceread", "astro", "iching", "dream", "numbers", "taksa", "lek7", "lifegraph", "luckycolor", "planner"]; // relock1
-const OUTSIDE = ["compat", "pet", "lucky", "plan", "bazi", "fengshui", "siamsee", "faceread", "report", "__proto__", "constructor"];
+const PAGES = ["tarot", "horoscope", "zodiac", "palm", "faceread", "astro", "iching", "dream", "numbers", "taksa", "lek7", "lifegraph", "luckycolor", "planner",
+  "compat", "petread"]; // relock1, relock2 (S42o)
+const OUTSIDE = ["petread", "compat-v2", "lucky", "plan", "bazi", "fengshui", "siamsee", "faceread", "report", "__proto__", "constructor"];
 const INDEX = JSON.parse(read("deep/index.json"));
 const deepFile = rel => JSON.parse(read("deep/" + rel.replace(/\?.*$/, "")));
 const own = (o, k) => Object.prototype.hasOwnProperty.call(o, k);
@@ -106,7 +114,7 @@ test("I1 off by default on every page; kiosk / booth and a customer bundle never
   }
 });
 
-test("I2 ?beta=1: fortune-deep.js?v=3 once, after the paid layer (luckycolor / planner: after fortune-ai.js), on exactly the 14 reading pages (relock1)", () => {
+test("I2 ?beta=1: fortune-deep.js?v=4 once, after the paid layer (luckycolor / planner: after fortune-ai.js; compat / petread: first), on the 16 pages", () => {
   const got = [];
   for (const p of ALL_PAGES) {
     const doc = fakeDoc(), win = runConfig({ doc, page: p, search: "?beta=1" });
@@ -114,14 +122,16 @@ test("I2 ?beta=1: fortune-deep.js?v=3 once, after the paid layer (luckycolor / p
     const s = deepScripts(doc), name = p.replace(/\.html$/, "");
     if (!s.length) continue;
     got.push(name);
-    assert.deepEqual(s, ["fortune-deep.js?v=3"], p);
+    assert.deepEqual(s, ["fortune-deep.js?v=4"], p);
     const all = scripts(doc), first = ["luckycolor", "planner"].includes(name) ? all.find(x => /^fortune-ai\.js\?v=\d+$/.test(x)) : "fortune-paid.js?v=1";
-    assert.ok(first && all.indexOf(first) >= 0 && all.indexOf(first) < all.indexOf("fortune-deep.js?v=3"), p + ": after " + first);
-    const again = fakeDoc(["fortune-deep.js?v=3"]);
+    // relock2: compat / petread: no paid layer, no fortune-ai.js from the config (the pages load it): the first script added
+    if (["compat", "petread"].includes(name)) assert.equal(all.indexOf("fortune-deep.js?v=4"), 0, p + ": " + all.join(","));
+    else assert.ok(first && all.indexOf(first) >= 0 && all.indexOf(first) < all.indexOf("fortune-deep.js?v=4"), p + ": after " + first);
+    const again = fakeDoc(["fortune-deep.js?v=4"]);
     runConfig({ doc: again, page: p, search: "?beta=1" });
     assert.deepEqual(deepScripts(again), [], p + ": not twice");
   }
-  assert.deepEqual(got.sort(), PAGES.slice().sort(), "exactly the 14 reading pages");
+  assert.deepEqual(got.sort(), PAGES.slice().sort(), "exactly the 16 reading pages");
   for (const f of ALL_PAGES.concat(["nav.js", "sw.js"])) assert.doesNotMatch(read(f), /fortune-deep|["'`(/]deep\/|deep\/(index|manifest)\.json/, f);
 });
 
@@ -138,10 +148,11 @@ test("I3 SYSTEM_OF / FILE_RE: the 12 systems exactly; fileOf finds their Thai fi
     if (Object.values(SYSTEM_OF).includes(s)) continue;
     for (const l of Object.keys(INDEX.files[s])) for (const a of Object.keys(INDEX.files[s][l])) assert.equal(DP.fileOf(INDEX, s, l, a), null, s + "/" + l + "/" + a);
   }
-  for (const s of ["compat", "pet"]) { // relock1: luckycolor / planner are read now (the SYSTEM_OF loop above: exactly their files)
+  for (const s of ["compat", "pet"]) { // relock1: luckycolor / planner are read now; relock2 (S42o): compat / pet too, exactly their files
     assert.ok(own(INDEX.files, s), s + " is indexed");
-    for (const a of AREAS) assert.equal(DP.fileOf(INDEX, s, "th", a), null, s + " " + a + ": not read in phase 1");
+    for (const a of AREAS) assert.equal(DP.fileOf(INDEX, s, "th", a), INDEX.files[s].th[a], s + " " + a + ": read in phase 2");
   }
+  assert.deepEqual(Object.values(SYSTEM_OF).slice().sort(), Object.keys(INDEX.files).slice().sort(), "relock2: every indexed system is read");
   for (const s of ["horoscope", "faceread", "bazi", "__proto__", "constructor"]) assert.equal(DP.fileOf(INDEX, s, "th", "love"), null, s);
 });
 
@@ -192,6 +203,9 @@ test("I4 keysOf per system: the mapping, the numbers AI-mode refusal, one item (
   for (const d of OUTSIDE) assert.equal(keys(d, [it("sym.snake", 0.9), it("pair.24", 0.9), it("brown", 0.9), it("1", 0.9), it("bazi", 0.9)]), null, d);
   // relock1 (S42n): luckycolor / planner are read now: exactly their own keys (identity; no alt for ids without the page prefix)
   for (const d of ["luckycolor", "planner"]) assert.deepEqual(keys(d, [it("sym.snake", 0.9), it("pair.24", 0.9), it("brown", 0.9), it("1", 0.9), it("bazi", 0.9)]),
+    { system: d, one: true, keys: ["sym.snake", "pair.24", "brown", "1", "bazi"].map(x => k(x, "ชื่อ " + x)) }, d);
+  // relock2 (S42o): compat / pet are read now: exactly their own keys (no alt for ids without a group prefix)
+  for (const d of ["compat", "pet"]) assert.deepEqual(keys(d, [it("sym.snake", 0.9), it("pair.24", 0.9), it("brown", 0.9), it("1", 0.9), it("bazi", 0.9)]),
     { system: d, one: true, keys: ["sym.snake", "pair.24", "brown", "1", "bazi"].map(x => k(x, "ชื่อ " + x)) }, d);
   assert.ok(DP.MAX.cand >= 12, "enough candidates for the one-item systems");
 });
@@ -248,7 +262,8 @@ test("I5 the 12 pages' own buildFacts reach rows: every reading has keys and a r
     assert.ok(any, d + ": a row in some area");
   }
   // relock1: luckycolor / planner have no buildFacts corpus; their data are sampled in tests/unit/deep-s42n-1219.test.js N3
-  assert.deepEqual(Object.keys(st).sort(), Object.keys(SYSTEM_OF).filter(x => !["luckycolor", "planner"].includes(x)).sort(), "the 12 systems sampled");
+  // relock2: compat / pet neither (their pages' adapters build the facts): sampled in tests/unit/deep-s42o-1219.test.js O3
+  assert.deepEqual(Object.keys(st).sort(), Object.keys(SYSTEM_OF).filter(x => !["luckycolor", "planner", "compat", "pet"].includes(x)).sort(), "the 12 systems sampled");
   for (const [d, r] of Object.entries(st)) assert.ok(r.topic / r.n >= 0.75, d + ": the topic area has a row for " + r.topic + "/" + r.n);
 });
 
