@@ -63,6 +63,7 @@
   "consistency-5.e2e.mjs": 85,
   "consistency-6.e2e.mjs": 82,
   "contrast-s43-1220.e2e.mjs": 90,
+  "contrast-s43c-1220.e2e.mjs": 75,
   "crash-guard.e2e.mjs": 5,
   "creative.e2e.mjs": 3,
   "crisis-escape-guard-field.e2e.mjs": 77,
