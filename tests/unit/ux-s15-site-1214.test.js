@@ -56,6 +56,11 @@
 // H9:
 //   the digest re-taken: pins only: lensiq-config.js (its beta-only deep loader names 9 more reading pages + fortune-deep.js?v=2) and its ?v=35 on the pages
 //   re-pinned to their new bytes. No assertion changed, no pin removed; normal visitors get the same switches and scripts as on main.
+// RE-LOCK relock14 (2026-12-19, slot S42n deep-s42n-1219 on main 3a080366, OWNER-APPROVED: owner inbox entry 183 (fortune-ai.js in beta on
+//   luckycolor / planner, both wired) and 132 item 5 (pins take labelled relocks); ~/LENSIQ-field/evals/ux-s15-site-1214/relock14/):
+// H9:
+//   pins only: lensiq-config.js (beta-only: fortune-ai.js on luckycolor / planner, the deep loader names them, fortune-deep.js?v=3) and its
+//   ?v=36 on the pages re-pinned to their new bytes. No assertion changed, no pin removed; normal visitors get the same scripts as on main.
 "use strict";
 const test = require("node:test");
 const assert = require("node:assert/strict");
@@ -292,13 +297,13 @@ test("H8 tools/ux-pages-codes.mjs: G05-G11 on their cat-*.html rows, none unplac
 
 test("H9 no new page hook: cat pages, fakjai.html, nav.js keep their main bytes", () => {
   const PIN = {
-    "cat-education.html": "d0e90021700baf67db782ca40199f5c4d715386a6a2d62e9f76b0cc31dee4e03",
-    "cat-fortune.html": "8b30862b47ddb4caaa4dc1feb951d30f19b7160cfd99a350d2c1efb9cf6bf5b7",
-    "cat-health.html": "b4334d2e581ec03573c50800afd7c6ed565581f99c47013a568ce5cc16e4d30c",
-    "cat-hr.html": "5109bcc49dc2401ce9a328f6507b3b7d45bb84d24388731305ca36fbe5c53c33",
-    "cat-marketing.html": "5e64325759a4a3db3f429b1b1113251e9e44cab87032e09b240fb18b8981c639",
-    "cat-security.html": "be0b87abb0184c5393319eda3e95e5862e26e63a9bb39b36ca1415d21c708199",
-    "cat-studio.html": "e842c0ff73b2b199b16b19d0a359d061286fa7b8024238708ee26a4f16f44f97",
+    "cat-education.html": "8b1eec25b4c47c6a6ce4dffe5d84873bb35a22e662e552e84357add314e03aef",
+    "cat-fortune.html": "00ae270be2692928a6af1b4c5e5fc7dffc011c8f49cd08522b47baf1b622ab82",
+    "cat-health.html": "bcc98c9c212587070e09b44122010377b8da3fa6257187c0126a336d1edc03cc",
+    "cat-hr.html": "442ee64aa6e337e8170a9f127f57e76035cfa6632e991ae7aa86f178d28f95e3",
+    "cat-marketing.html": "82f2994c87c6bb654bd781434c81e8716f9176aee4f207971d09e7c37ec3d407",
+    "cat-security.html": "45604fa6f1c123828cbd0d01ddefde61e58ff03dfded1d4d221095e6158b1c28",
+    "cat-studio.html": "6d75cf735b94957519c68ec0c32235d79fcc839cc6d44857dd0d34a9587fab49",
     "nav.js": "a845a62e0b65b9957e5bdcfba15b8303a39072ab9e372c1dc0254c347e6fd3f0"
   };
   for (const [f, h] of Object.entries(PIN)) assert.equal(sha(f), h, f);

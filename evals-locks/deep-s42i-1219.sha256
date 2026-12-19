@@ -1,3 +1,8 @@
 # locked 2026-12-19T09:16:32Z (tools/eval-guard.mjs lock, 2 files)
 29a2735e0cfd880fe738652194ab3cf7fa57475047028a1e0f8b927864673631  tests/unit/deep-s42i-1219.test.js
 51b898f058654535c78ca367a797b3cd09893e1e12ed189ba1967c3fce858b81  NOTE.txt
+# RE-LOCK relock1 (2026-12-19, branch deep-s42n-1219, owner entry 183, 132 item 5): Scope flip / 1-item -> 3-item, each replaced by an equally strict or stricter exact assertion, nothing deleted ... full reason: ~/LENSIQ-field/evals/deep-s42i-1219/relock1/REASON.txt
+# locked 2026-12-19T14:51:38Z (tools/eval-guard.mjs lock, 2 files)
+f6e53ccf2efbb6e74ab5e16d4e7cccd142475d4f4949ef44fa3eb46f20cf6806  relock1/tests/unit/deep-s42i-1219.test.js
+49bd5baa922bd00d067cd1dd5aa0835770d8904fe385005bd5ff8a4a995576e9  relock1/REASON.txt
+f6e53ccf2efbb6e74ab5e16d4e7cccd142475d4f4949ef44fa3eb46f20cf6806  tests/unit/deep-s42i-1219.test.js  # repo file (same commit as lock 2026-12-19T14:51:38Z; field: ~/LENSIQ-field/evals/deep-s42i-1219/relock1/tests/unit/deep-s42i-1219.test.js)
