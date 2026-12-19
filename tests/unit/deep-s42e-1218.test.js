@@ -21,8 +21,10 @@
 //   ~/LENSIQ-field/evals/deep-s42e-1218/relock4/): E7 READS = the 12 systems of the reading pages; palm life.long / face brow.sword / astro
 //   sun.aries give exactly their own key (were null); faceread / compat / pet / luckycolor / planner give nothing; the injected index
 //   entry that must resolve to nothing is compat (was astro); every area of the 12 resolves except lek7 study (the library has none).
-// RE-LOCK relock6 (2026-12-19, slot S42n deep-s42n-1219, OWNER-APPROVED: owner inbox entry 183 (parked 157 option ก: fortune-ai.js in beta on
-//   luckycolor / planner, both wired; 3 items per card for palm / face / numbers / taksa); ~/LENSIQ-field/evals/deep-s42e-1218/relock6/): E7 READS + luckycolor / planner; palm / face keys {pick: 3}
+// (rebased on main ad0c1f56 as branch deep-s42n2-1219: this lock keeps every S42m relock5 assertion and adds the S42n ones;
+//   the unmerged branch deep-s42n-1219 had them as relock6)
+// RE-LOCK relock7 (2026-12-19, slot S42n deep-s42n-1219, OWNER-APPROVED: owner inbox entry 183 (parked 157 option ก: fortune-ai.js in beta on
+//   luckycolor / planner, both wired; 3 items per card for palm / face / numbers / taksa); ~/LENSIQ-field/evals/deep-s42e-1218/relock7/): E7 READS + luckycolor / planner; palm / face keys {pick: 3}
 //   (were {one: true}, astro stays one); luckycolor red / planner move: null -> exactly their own key; the null cases are now the near-miss
 //   domains lucky / plan with faceread / compat / pet. Equal or stricter.
 const test = require("node:test");
@@ -42,7 +44,7 @@ const AREAS = ["overview", "love", "work", "money", "wellbeing", "family", "stud
 const SYSTEMS = ["tarot", "birthday", "zodiac", "palm", "face", "astro", "compat", "iching", "pet", "taksa", "lek7", "dream", "luckycolor", "lifegraph",
   "planner", "numbers"];
 // relock4 (S42i, owner entries 176 / 181): fortune-deep.js reads the 12 systems of the reading pages; compat / pet / luckycolor / planner not
-const READS = ["tarot", "birthday", "zodiac", "palm", "face", "astro", "iching", "taksa", "lek7", "dream", "lifegraph", "numbers", "luckycolor", "planner"]; // relock6
+const READS = ["tarot", "birthday", "zodiac", "palm", "face", "astro", "iching", "taksa", "lek7", "dream", "lifegraph", "numbers", "luckycolor", "planner"]; // relock7
 const FOREIGN10 = ["tarot.m02.wellbeing.upright", "tarot.m05.wellbeing.reversed", "tarot.m12.wellbeing.upright", "tarot.m13.wellbeing.reversed",
   "tarot.m16.work.upright", "tarot.wands06.wellbeing.reversed", "tarot.wands08.wellbeing.reversed", "tarot.wands10.wellbeing.upright",
   "tarot.cups06.work.upright", "tarot.cups07.work.reversed"];
@@ -158,12 +160,12 @@ test("E7 deep/ holds tarot / birthday / zodiac only; systems the page never asks
   for (const s of SYSTEMS.filter(x => !READS.includes(x))) for (const a of AREAS) assert.equal(DP.fileOf(INDEX, s, "th", a), null, s + " " + a);
   // relock4 (S42i): palm / face / astro are read now: each gives exactly its own key; faceread and the systems outside the 12 give nothing
   for (const [domain, id] of [["palm", "life.long"], ["face", "brow.sword"], ["astro", "sun.aries"]]) {
-    const n = domain === "astro" ? { one: true } : { pick: 3 }; // relock6 (S42n): palm / face show up to 3 items
+    const n = domain === "astro" ? { one: true } : { pick: 3 }; // relock7 (S42n): palm / face show up to 3 items
     assert.deepEqual(DP.keysOf({ domain, items: [{ id }] }), Object.assign({ system: domain }, n, { keys: [{ item: id, orient: "na", name: "" }] }), domain);
   }
   for (const bad of [{ domain: "faceread", items: [{ id: "brow.sword" }] }, { domain: "compat", items: [{ id: "west.love" }] }, { domain: "pet", items: [{ id: "cat" }] },
     { domain: "lucky", items: [{ id: "red" }] }, { domain: "plan", items: [{ id: "move" }] }]) assert.equal(DP.keysOf(bad), null, bad.domain);
-  // relock6 (S42n): luckycolor / planner are read now: exactly their own key
+  // relock7 (S42n): luckycolor / planner are read now: exactly their own key
   assert.deepEqual(DP.keysOf({ domain: "luckycolor", items: [{ id: "red" }] }), { system: "luckycolor", one: true, keys: [{ item: "red", orient: "na", name: "" }] });
   assert.deepEqual(DP.keysOf({ domain: "planner", items: [{ id: "move" }] }), { system: "planner", one: true, keys: [{ item: "move", orient: "na", name: "" }] });
   const more = JSON.parse(JSON.stringify(INDEX));
