@@ -284,7 +284,7 @@
       // review F6: a v2 failure falls back to the v1 reading below (which keeps the closing 1323 line); the error goes to the console only
       let ok = false;
       try { ok = !!W.LQCompatV2.render(r, { res, rep, names, lang: lang(), tier: rep.tier, doc: D }); } catch (e) { try { console.error("compat v2 view failed; showing v1", e); } catch (x) { /* no console */ } }
-      if (ok) { drawEnd(r); return; }
+      if (ok) { drawEnd(r); deep(r, res); return; }
       r.innerHTML = "";
     }
     const ov = D.createElement("div");
@@ -308,6 +308,26 @@
     r.appendChild(cats);
     fitMap();
     drawEnd(r);
+    deep(r, res);
+  }
+  /* deep reading library (fortune-deep.js, ?beta=1 only, owner entry 183 phase 2): a pair reading's signals, strongest first, then the
+     seven categories and the relation; never for a group (its rows speak to two people) and never in the crisis / calm / distress state
+     (fortune-deep checks the page state again, and its filters need FortuneAI); with the switch off nothing happens */
+  const DEEP_TOPIC = { couple: "love", business: "work", partners: "work", team: "work", family: "family", household: "family" };
+  function deep(r, res) {
+    W.LQDeepPage = null;
+    if (W.LENSIQ_FORTUNE_DEEP !== true || !r || !res || res.kind !== "pair" || !res.methods || !res.categories) return;
+    const c = CR();
+    if (crisisOn() || (c && ((c.calmOn && c.calmOn(D)) || (c.distress && c.distress(D))))) return;
+    const sig = [];
+    Object.keys(res.methods).forEach(m => (res.methods[m].signals || []).forEach(g => { if (g && typeof g.id === "string") sig.push(g); }));
+    sig.sort((a, b) => (+b.w || 0) - (+a.w || 0));
+    const items = sig.map((g, i) => ({ id: g.id, label: "", strength: 1 - i * 0.01 }))
+      .concat(Object.keys(res.categories).map((k, i) => ({ id: "CAT." + k, label: "", strength: 0.5 - i * 0.01 })),
+        [{ id: res.rel === "team" ? "team" : "couple", label: "", strength: 0.1 }]);
+    const facts = { domain: "compat", topic: DEEP_TOPIC[res.rel] || "overall", items };
+    W.LQDeepPage = { host: r, facts };
+    if (W.LQDeep && W.LQDeep.show) W.LQDeep.show(r, facts);
   }
   function drawEnd(r) {
     // crisis v3 rule d: on a crisis / calm page the one closing line ends the reading
