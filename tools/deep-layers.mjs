@@ -3,7 +3,15 @@
 // owner entries 175 / 176). The importer's --replace takes one folder; the deep library has two (content/deep/fix/ and
 // content/deep/fix3/), applied in order, so a row id replaced by both takes the later layer.
 //
-//   node tools/deep-layers.mjs --in BASE [--reid DIR] --layer DIR [--layer DIR ...] --out DIR [--json]
+//   node tools/deep-layers.mjs --in BASE [--reid DIR] --layer DIR [--layer DIR | --add DIR ...] [--drop FILE] --out DIR [--json]
+//
+// --add DIR (S42p, owner entry 184: Codex fix6 rejects-batch8): a layer in the same ordered list as --layer, with one
+// difference: a row id the current rows do not hold is ADDED (as a file of its own named like the layer file, which must not
+// be a base file name) instead of being reported as an orphan; reported as "added". Replacement, conflict and unreadable rules
+// as --layer.
+// --drop FILE (S42p, fix6 dropped.txt): after every layer, each line of FILE whose first tab-separated field is a row id drops
+// EVERY output line with that id; reported: listed, dropped lines, ids not found (drop-missing). A first line naming the
+// columns ("row_id" / "old_row_id") is a header, in FILE and in the re-id maps.
 //
 // --reid DIR (S42l, owner entries 180 / 182: Codex fix5 re-id of ambiguous ids): every <name>-reid-map.tsv of DIR
 // ("old_row_id<TAB>new_row_id<TAB>source") drops EVERY base line holding an old row id, and the *.jsonl rows of DIR (one row
@@ -70,51 +78,84 @@ export function applyReid(base, rows, maps) {
 /** the map lines of the *-reid-map.tsv files of a folder: [old, new] */
 export function readMaps(dir) {
   return readdirSync(dir).filter(n => n.endsWith("-reid-map.tsv") && !n.startsWith("_")).sort()
-    .flatMap(n => readFileSync(join(dir, n), "utf8").split("\n").map(l => l.replace(/\r$/, "").split("\t")).filter(c => c.length >= 2 && ID.test(c[0]) && ID.test(c[1])));
+    .flatMap(n => readFileSync(join(dir, n), "utf8").split("\n").map(l => l.replace(/\r$/, "").split("\t")).filter(c => c.length >= 2 && ID.test(c[0]) && ID.test(c[1]) && !HEADER.has(c[0])));
 }
 
-export function applyLayers(base, layers) {
+const HEADER = new Set(["row_id", "old_row_id"]);
+/** the row ids of a drop list (first tab-separated field of each line; header and unusable lines skipped) */
+export function readDrop(file) {
+  return [...new Set(readFileSync(file, "utf8").split("\n").map(l => l.replace(/\r$/, "").split("\t")[0].trim()).filter(id => ID.test(id) && !HEADER.has(id)))];
+}
+
+/** drop every line of the listed row ids from layered files @returns {{files: any[], report: any}} */
+export function applyDrop(files, ids, idOf) {
+  const want = new Set(ids), seen = new Set(), r = { listed: want.size, dropped: 0, missing: [] };
+  const out = files.map(f => ({ file: f.file, lines: f.lines.filter(t => { const id = idOf(t); if (id && want.has(id)) { seen.add(id); r.dropped++; return false; } return true; }) }));
+  r.missing = [...want].filter(id => !seen.has(id)).sort();
+  return { files: out, report: r };
+}
+
+export function applyLayers(base, layers, adds = []) {
   const cur = new Map(); // row id -> current text
   for (const f of base) for (const l of f.lines) if (l.id && !cur.has(l.id)) cur.set(l.id, l.text);
   const touched = new Set(), report = { base: base.reduce((s, f) => s + f.lines.length, 0), layers: [] };
+  const extra = []; // files of added rows: {file, ids: []}
   layers.forEach((layer, li) => {
+    const add = !!adds[li];
     const r = { layer: li + 1, rows: 0, replaced: 0, same: 0, conflicts: [], orphans: [], unreadable: [] };
-    const byId = new Map();
+    if (add) r.added = [];
+    const byId = new Map(), fileOf = new Map();
     for (const f of layer) for (const l of f.lines) {
       r.rows++;
       if (!l.id) { r.unreadable.push(f.file + ":" + l.n); continue; }
-      if (!byId.has(l.id)) byId.set(l.id, []);
+      if (!byId.has(l.id)) { byId.set(l.id, []); fileOf.set(l.id, f.file); }
       byId.get(l.id).push(l.text);
     }
     for (const [id, texts] of byId) {
-      if (!cur.has(id)) { r.orphans.push(id); continue; }
+      if (!cur.has(id) && !add) { r.orphans.push(id); continue; }
       if (new Set(texts).size > 1) { r.conflicts.push(id); continue; }
+      if (!cur.has(id)) {
+        const name = fileOf.get(id);
+        if (base.some(f => f.file === name)) throw new Error("added-row file name also in the base: " + name);
+        let x = extra.find(e => e.file === name);
+        if (!x) extra.push((x = { file: name, ids: [] }));
+        x.ids.push(id);
+        cur.set(id, texts[0]); touched.add(id); r.added.push(id);
+        continue;
+      }
       if (cur.get(id) === texts[0]) r.same++;
       cur.set(id, texts[0]);
       touched.add(id);
       r.replaced++;
     }
     r.conflicts.sort(); r.orphans.sort();
+    if (add) r.added.sort();
     report.layers.push(r);
   });
   const files = base.map(f => ({ file: f.file, lines: f.lines.map(l => (l.id && touched.has(l.id) ? cur.get(l.id) : l.text)) }));
+  for (const x of extra) files.push({ file: x.file, lines: x.ids.map(id => cur.get(id)) });
   return { files, report };
 }
 
 export function run(argv, log = console.log) {
   const val = k => { const i = argv.indexOf(k); return i >= 0 ? argv[i + 1] : null; };
-  const layers = argv.flatMap((a, i) => (a === "--layer" ? [argv[i + 1]] : []));
-  const inDir = val("--in"), out = val("--out"), reid = val("--reid");
-  const usage = "usage: node tools/deep-layers.mjs --in BASE [--reid DIR] --layer DIR [--layer DIR ...] --out DIR [--json]";
-  if (argv.includes("--reid") && !reid) { log(usage); return { code: 2 }; }
+  const order = argv.flatMap((a, i) => (a === "--layer" || a === "--add" ? [[argv[i + 1], a === "--add"]] : []));
+  const layers = order.map(o => o[0]), adds = order.map(o => o[1]);
+  const inDir = val("--in"), out = val("--out"), reid = val("--reid"), drop = val("--drop");
+  const usage = "usage: node tools/deep-layers.mjs --in BASE [--reid DIR] --layer DIR [--layer DIR | --add DIR ...] [--drop FILE] --out DIR [--json]";
+  if ((argv.includes("--reid") && !reid) || (argv.includes("--drop") && !(drop && existsSync(resolve(drop)) && statSync(resolve(drop)).isFile()))) { log(usage); return { code: 2 }; }
   if (!inDir || !out || layers.some(d => !d) || [inDir, ...layers, ...(reid ? [reid] : [])].some(d => !(existsSync(resolve(d)) && statSync(resolve(d)).isDirectory()))) {
     log(usage);
     return { code: 2 };
   }
   let base = readLayer(resolve(inDir)), reidReport = null;
   if (reid) ({ base, report: reidReport } = applyReid(base, readLayer(resolve(reid)), readMaps(resolve(reid))));
-  const { files, report } = applyLayers(base, layers.map(d => readLayer(resolve(d))));
+  let { files, report } = applyLayers(base, layers.map(d => readLayer(resolve(d))), adds);
   if (reidReport) report.reid = reidReport;
+  if (drop) {
+    const idOf = t => { try { const r = JSON.parse(t); return r && typeof r.row_id === "string" ? r.row_id : null; } catch { return null; } };
+    ({ files, report: report.drop } = applyDrop(files, readDrop(resolve(drop)), idOf));
+  }
   const o = resolve(out);
   if (existsSync(o)) {
     const other = readdirSync(o).filter(n => !n.endsWith(".jsonl"));
@@ -138,6 +179,11 @@ export function run(argv, log = console.log) {
       for (const id of r.conflicts) log("    conflict " + id + " (different rows for one id in this layer: left as before)");
       for (const id of r.orphans) log("    orphan " + id);
       for (const x of r.unreadable) log("    unreadable " + x);
+      if (r.added) { log("    " + r.added.length + " row(s) added (--add)"); for (const id of r.added) log("    added " + id); }
+    }
+    if (report.drop) {
+      log("  drop: " + report.drop.listed + " id(s) listed, " + report.drop.dropped + " line(s) dropped, " + report.drop.missing.length + " not found");
+      for (const id of report.drop.missing) log("    drop-missing " + id);
     }
   }
   return { code: 0, report };
