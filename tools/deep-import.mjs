@@ -178,7 +178,9 @@ export function loadKB() {
   // S42l (owner entries 180 / 182, Codex fix5 re-id): with qualify, an id that would be ambiguous, or that a deep/ path could
   // name (id + "." or id + "/" inside index.json, manifest.json or <lang>/<area>.json: an area name, "ex" of index.json), is
   // valid only in its qualified form <group>.<id> (pairs are [id, text, group]); the bare form stays ambiguous (R02-ambiguous).
-  // The S42g systems keep the S42g rule (locked deep-s42g-1218 K2 / K4).
+  // The S42g systems keep the S42g rule (locked deep-s42g-1218 K2 / K4), except compat and pet: S42m (owner entry 183, parked 156
+  // option ก) gives them the qualified rule too, with the groups of their KB tables (compat CAT.work / CAT.money; pet
+  // species.dog / NAMES.dog, coat.brown / eyes.brown, ears.round / face.round), as Codex fix5 *-reid-map.tsv names them.
   const TAILS = ["index.json", "manifest.json", ...LANGS.flatMap(l => AREAS.map(a => l + "/" + a + ".json"))];
   const pathy = id => TAILS.some(t => t.includes(id + ".") || t.includes(id + "/"));
   const addSys = (name, pairs, qualify = false) => {
@@ -196,15 +198,15 @@ export function loadKB() {
     ...Object.keys(AK.MODES).map(k => ["mode." + k, AK.MODES[k]]), ["same.sun.moon", []], ...AK.HOUSES.map((h, i) => ["day.house." + i, h]),
     ...signs("day.sun."), ["saturn.return", []]]);
   // compat.js / compat-kb.js: the pair statements (S), the seven categories, the four methods, the two relation modes
-  addSys("compat", [...Object.keys(CK.S).map(k => [k, CK.S[k]]), ...CK.CATS.map(k => [k, CK.CAT[k]]),
-    ...Object.keys(CK.METHOD).map(k => [k, CK.METHOD[k]]), ["couple", []], ["team", []]]);
+  addSys("compat", [...Object.keys(CK.S).map(k => [k, CK.S[k], "S"]), ...CK.CATS.map(k => [k, CK.CAT[k], "CAT"]),
+    ...Object.keys(CK.METHOD).map(k => [k, CK.METHOD[k], "METHOD"]), ["couple", [], "MODE"], ["team", [], "MODE"]], true);
   // iching-kb.js: the 64 hexagrams (King Wen number) and the six line positions
   addSys("iching", [...Object.keys(IK.HEX).map(k => [k, IK.HEX[k]]), ...IK.LINE_POS.map((l, i) => ["line." + (i + 1), l])]);
   // lensiq-pet-kb.js traits (species, coat, marks, eyes, ears, face, size, energy) + lensiq-pet-draw.js zodiac cards + secret
   const ZOO = ["rat", "ox", "tiger", "rabbit", "dragon", "snake", "horse", "goat", "monkey", "rooster", "dog", "pig", "secret"];
-  addSys("pet", [...Object.keys(PK.species).map(k => [k, PK.species[k]]),
+  addSys("pet", [...Object.keys(PK.species).map(k => [k, PK.species[k], "species"]),
     ...["coat", "marks", "eyes", "ears", "face", "size", "energy"].flatMap(g => Object.keys(PK.labels[g]).map(k => [k,
-      [PK.labels[g][k], g === "marks" ? [] : PK[g][k], g === "coat" ? PK.headline[k] : []]])), ...ZOO.map(k => [k, []])]);
+      [PK.labels[g][k], g === "marks" ? [] : PK[g][k], g === "coat" ? PK.headline[k] : []], g])), ...ZOO.map(k => [k, [], "NAMES"])], true);
   // lifecal-kb.js: the eight Taksa positions x the eight planets (tk.<position>.<planet>), the Maha Taksa periods
   // (maha.<planet>.<position>); lek7: the seven houses x tone
   const BH = Object.keys(LK.BHUMI_TH), PL = Object.keys(LK.PLANET);
