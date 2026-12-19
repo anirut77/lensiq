@@ -31,6 +31,10 @@
 // RE-LOCK relock3 (2026-12-19, slot S42i deep-s42i-1219, OWNER-APPROVED: owner inbox entries 176 / 181, "wire the systems with the S42b pattern";
 //   ~/LENSIQ-field/evals/deep-s42h-1218/relock3/): H6 astro / iching / taksa / lek7 resolve to exactly the indexed file and palm / face / astro / iching /
 //   taksa / lek7 give exactly their own keys (were null); faceread / compat / pet / petread / lifecal still nothing.
+// RE-LOCK relock5 (2026-12-19, slot S42n deep-s42n-1219, OWNER-APPROVED: owner inbox entry 183 (parked 157 option ก: fortune-ai.js in beta on
+//   luckycolor / planner, both wired; 3 items per card for palm / face / numbers / taksa); ~/LENSIQ-field/evals/deep-s42h-1218/relock5/): H6 palm /
+//   face / taksa keys {pick: 3} (were {one: true}); astro /
+//   iching / lek7 stay {one: true}; the same three exact keys. Nothing else changed.
 const test = require("node:test");
 const assert = require("node:assert/strict");
 const fs = require("node:fs");
@@ -233,7 +237,8 @@ test("H6 fortune-deep.js reads only its own systems: batch-4 systems and palm / 
   for (const s of ["tarot", "birthday", "zodiac"]) for (const a of AREAS) assert.ok(DP.fileOf(INDEX, s, "th", a), s + " " + a);
   const three = [{ item: "x.y", orient: "na", name: "" }, { item: "brown", orient: "na", name: "" }, { item: "1", orient: "na", name: "" }];
   for (const domain of ["palm", "face", "astro", "iching", "taksa", "lek7"]) {
-    assert.deepEqual(DP.keysOf({ domain, items: [{ id: "x.y" }, { id: "brown" }, { id: "1" }] }), { system: domain, one: true, keys: three }, domain);
+    const n = ["palm", "face", "taksa"].includes(domain) ? { pick: 3 } : { one: true }; // relock5 (S42n): up to 3 items for palm / face / taksa
+    assert.deepEqual(DP.keysOf({ domain, items: [{ id: "x.y" }, { id: "brown" }, { id: "1" }] }), Object.assign({ system: domain }, n, { keys: three }), domain);
   }
   for (const domain of ["faceread", "compat", "pet", "petread", "lifecal"]) {
     assert.equal(DP.keysOf({ domain, items: [{ id: "x.y" }, { id: "brown" }, { id: "1" }] }), null, domain);

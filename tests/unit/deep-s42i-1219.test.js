@@ -22,6 +22,12 @@
 //   I7 languages: deep/ holds Thai rows only; an English, Chinese or unknown-language reading draws nothing and fetches nothing
 //      (not even the index); langOf: th / en / zh, anything else null
 //   I8 crisis / calm / support unchanged: nothing drawn and nothing fetched; the lq-crisis event removes a drawn block
+// RE-LOCK relock1 (2026-12-19, slot S42n deep-s42n-1219, OWNER-APPROVED: owner inbox entry 183 (parked 157 option ก: fortune-ai.js in beta on
+//   luckycolor / planner, both wired; 3 items per card for palm / face / numbers / taksa); ~/LENSIQ-field/evals/deep-s42i-1219/relock1/): I2 / I1 the 14 reading pages (+ luckycolor / planner),
+//   fortune-deep.js?v=3, there after fortune-ai.js (no paid layer); I3 SYSTEM_OF + luckycolor / planner (exactly their files), compat / pet
+//   still nothing; I4 palm / face / numbers / taksa {pick: 3} (were {one: true}), luckycolor / planner: null -> exact keys, the null list keeps
+//   compat / pet + near-miss lucky / plan; I5 + up to 3 distinct rows for the pick systems (stricter); I6 the pick systems show both rows
+//   in order (were one), the others one. Equal or stricter.
 const test = require("node:test");
 const assert = require("node:assert/strict");
 const fs = require("node:fs");
@@ -40,9 +46,10 @@ const DR = require(path.join(ROOT, "dream.js")), DKB = require(path.join(ROOT, "
 const LC = require(path.join(ROOT, "lifecal.js")), K = require(path.join(ROOT, "lifecal-kb.js"));
 const AREAS = ["overview", "love", "work", "money", "wellbeing", "family", "study"];
 const NEW = { palm: "palm", face: "face", astro: "astro", iching: "iching", dream: "dream", numbers: "numbers", taksa: "taksa", lek7: "lek7", lifegraph: "lifegraph" };
-const SYSTEM_OF = Object.assign({ tarot: "tarot", horoscope: "birthday", zodiac: "zodiac" }, NEW);
-const PAGES = ["tarot", "horoscope", "zodiac", "palm", "faceread", "astro", "iching", "dream", "numbers", "taksa", "lek7", "lifegraph"];
-const OUTSIDE = ["compat", "pet", "luckycolor", "planner", "bazi", "fengshui", "siamsee", "faceread", "report", "__proto__", "constructor"];
+const SYSTEM_OF = Object.assign({ tarot: "tarot", horoscope: "birthday", zodiac: "zodiac" }, NEW, { luckycolor: "luckycolor", planner: "planner" }); // relock1 (S42n)
+const PICK3 = ["palm", "face", "numbers", "taksa"]; // relock1 (S42n, owner entry 183): up to 3 items per area
+const PAGES = ["tarot", "horoscope", "zodiac", "palm", "faceread", "astro", "iching", "dream", "numbers", "taksa", "lek7", "lifegraph", "luckycolor", "planner"]; // relock1
+const OUTSIDE = ["compat", "pet", "lucky", "plan", "bazi", "fengshui", "siamsee", "faceread", "report", "__proto__", "constructor"];
 const INDEX = JSON.parse(read("deep/index.json"));
 const deepFile = rel => JSON.parse(read("deep/" + rel.replace(/\?.*$/, "")));
 const own = (o, k) => Object.prototype.hasOwnProperty.call(o, k);
@@ -99,7 +106,7 @@ test("I1 off by default on every page; kiosk / booth and a customer bundle never
   }
 });
 
-test("I2 ?beta=1: fortune-deep.js?v=2 once, after the paid layer, on exactly the 12 reading pages; nothing names it elsewhere", () => {
+test("I2 ?beta=1: fortune-deep.js?v=3 once, after the paid layer (luckycolor / planner: after fortune-ai.js), on exactly the 14 reading pages (relock1)", () => {
   const got = [];
   for (const p of ALL_PAGES) {
     const doc = fakeDoc(), win = runConfig({ doc, page: p, search: "?beta=1" });
@@ -107,14 +114,14 @@ test("I2 ?beta=1: fortune-deep.js?v=2 once, after the paid layer, on exactly the
     const s = deepScripts(doc), name = p.replace(/\.html$/, "");
     if (!s.length) continue;
     got.push(name);
-    assert.deepEqual(s, ["fortune-deep.js?v=2"], p);
-    const all = scripts(doc);
-    assert.ok(all.indexOf("fortune-paid.js?v=1") >= 0 && all.indexOf("fortune-paid.js?v=1") < all.indexOf("fortune-deep.js?v=2"), p + ": after the paid layer");
-    const again = fakeDoc(["fortune-deep.js?v=2"]);
+    assert.deepEqual(s, ["fortune-deep.js?v=3"], p);
+    const all = scripts(doc), first = ["luckycolor", "planner"].includes(name) ? all.find(x => /^fortune-ai\.js\?v=\d+$/.test(x)) : "fortune-paid.js?v=1";
+    assert.ok(first && all.indexOf(first) >= 0 && all.indexOf(first) < all.indexOf("fortune-deep.js?v=3"), p + ": after " + first);
+    const again = fakeDoc(["fortune-deep.js?v=3"]);
     runConfig({ doc: again, page: p, search: "?beta=1" });
     assert.deepEqual(deepScripts(again), [], p + ": not twice");
   }
-  assert.deepEqual(got.sort(), PAGES.slice().sort(), "exactly the 12 reading pages");
+  assert.deepEqual(got.sort(), PAGES.slice().sort(), "exactly the 14 reading pages");
   for (const f of ALL_PAGES.concat(["nav.js", "sw.js"])) assert.doesNotMatch(read(f), /fortune-deep|["'`(/]deep\/|deep\/(index|manifest)\.json/, f);
 });
 
@@ -131,7 +138,7 @@ test("I3 SYSTEM_OF / FILE_RE: the 12 systems exactly; fileOf finds their Thai fi
     if (Object.values(SYSTEM_OF).includes(s)) continue;
     for (const l of Object.keys(INDEX.files[s])) for (const a of Object.keys(INDEX.files[s][l])) assert.equal(DP.fileOf(INDEX, s, l, a), null, s + "/" + l + "/" + a);
   }
-  for (const s of ["compat", "pet", "luckycolor", "planner"]) {
+  for (const s of ["compat", "pet"]) { // relock1: luckycolor / planner are read now (the SYSTEM_OF loop above: exactly their files)
     assert.ok(own(INDEX.files, s), s + " is indexed");
     for (const a of AREAS) assert.equal(DP.fileOf(INDEX, s, "th", a), null, s + " " + a + ": not read in phase 1");
   }
@@ -145,9 +152,10 @@ test("I4 keysOf per system: the mapping, the numbers AI-mode refusal, one item (
   const k = (item, name, alt) => Object.assign({ item, orient: "na", name }, alt ? { alt } : {});
   // identity systems: every candidate, strongest first, one: true
   assert.deepEqual(keys("palm", [it("life.long", 0.5), it("heart.deep", 0.9), it("head.short", 0.7)]),
-    { system: "palm", one: true, keys: [k("heart.deep", "ชื่อ heart.deep"), k("head.short", "ชื่อ head.short"), k("life.long", "ชื่อ life.long")] });
+    { system: "palm", pick: 3, keys: [k("heart.deep", "ชื่อ heart.deep"), k("head.short", "ชื่อ head.short"), k("life.long", "ชื่อ life.long")] }); // relock1
   for (const [domain, id] of [["face", "brow.sword"], ["astro", "sun.3"], ["taksa", "tk.sri.4"], ["lek7", "l7.2.caution"], ["lifegraph", "lg.maha.5"]]) {
-    assert.deepEqual(keys(domain, [it(id, 0.8)]), { system: NEW[domain], one: true, keys: [k(id, "ชื่อ " + id)] }, domain);
+    const n = PICK3.includes(domain) ? { pick: 3 } : { one: true }; // relock1: face / taksa up to 3 items
+    assert.deepEqual(keys(domain, [it(id, 0.8)]), Object.assign({ system: NEW[domain] }, n, { keys: [k(id, "ชื่อ " + id)] }), domain);
   }
   // iching: hex.N -> N; the other items stay as they are
   assert.deepEqual(keys("iching", [it("hex.12", 0.9), it("line.3", 0.8), it("tri.lower.kan", 0.7)]),
@@ -158,12 +166,12 @@ test("I4 keysOf per system: the mapping, the numbers AI-mode refusal, one item (
       k("mood.sad", "ชื่อ mood.sad")] });
   // numbers: the page's own ids only
   assert.deepEqual(keys("numbers", [it("pair.24", 0.9), it("sum.42", 0.8), it("pattern.run", 0.5), it("kala", 0.3), it("pair.7", 0.95), it("pairs", 1), it("sum.x", 1)]),
-    { system: "numbers", one: true, keys: [k("pair.24", "ชื่อ pair.24"), k("sum.42", "ชื่อ sum.42"), k("pattern.run", "ชื่อ pattern.run"), k("kala", "ชื่อ kala")] });
+    { system: "numbers", pick: 3, keys: [k("pair.24", "ชื่อ pair.24"), k("sum.42", "ชื่อ sum.42"), k("pattern.run", "ชื่อ pattern.run"), k("kala", "ชื่อ kala")] });
   // numbers with AI consent (a bare "sum" in the facts): positional pair ids and the bare sum never draw; pattern / kala still do
   assert.equal(keys("numbers", [it("pair.1", 0.9), it("pair.2", 0.8), it("sum", 0.7)]), null, "AI-mode: nothing");
   assert.equal(keys("numbers", [it("pair.12", 0.9), it("sum", 0.7)]), null, "AI-mode: a two-digit position is still a position");
   assert.deepEqual(keys("numbers", [it("pair.1", 0.9), it("sum", 0.7), it("pattern.mirror", 0.5), it("kala", 0.4)]),
-    { system: "numbers", one: true, keys: [k("pattern.mirror", "ชื่อ pattern.mirror"), k("kala", "ชื่อ kala")] });
+    { system: "numbers", pick: 3, keys: [k("pattern.mirror", "ชื่อ pattern.mirror"), k("kala", "ชื่อ kala")] });
   // the engine itself: AI-mode facts never give a pair or sum key; local facts give the page's own pair.<2 digits> / sum.<n>
   for (let i = 0; i < 40; i++) {
     const r = NM.analyzePhone("08" + String((i * 7919 + 1234567) % 1e8).padStart(8, "0"));
@@ -182,6 +190,9 @@ test("I4 keysOf per system: the mapping, the numbers AI-mode refusal, one item (
     assert.equal(keys(d, [it("a/b", 0.9), it("x".repeat(60), 0.9)]), null, d + ": ids outside the item pattern");
   }
   for (const d of OUTSIDE) assert.equal(keys(d, [it("sym.snake", 0.9), it("pair.24", 0.9), it("brown", 0.9), it("1", 0.9), it("bazi", 0.9)]), null, d);
+  // relock1 (S42n): luckycolor / planner are read now: exactly their own keys (identity; no alt for ids without the page prefix)
+  for (const d of ["luckycolor", "planner"]) assert.deepEqual(keys(d, [it("sym.snake", 0.9), it("pair.24", 0.9), it("brown", 0.9), it("1", 0.9), it("bazi", 0.9)]),
+    { system: d, one: true, keys: ["sym.snake", "pair.24", "brown", "1", "bazi"].map(x => k(x, "ชื่อ " + x)) }, d);
   assert.ok(DP.MAX.cand >= 12, "enough candidates for the one-item systems");
 });
 
@@ -229,13 +240,15 @@ test("I5 the 12 pages' own buildFacts reach rows: every reading has keys and a r
     for (const a of AREAS) {
       const F = file(Kx.system, a);
       if (!F) continue;
-      const rows = DP.rowsFor(F, Kx.keys, () => true, Kx.one === true);
+      const rows = DP.rowsFor(F, Kx.keys, () => true, Kx.one === true || Kx.pick);
       if (Kx.one) assert.ok(rows.length <= 1, d + " " + a + ": one item");
+      if (Kx.pick) { assert.equal(Kx.pick, 3, d); assert.ok(rows.length <= 3 && new Set(rows.map(x => x.item)).size === rows.length, d + " " + a + ": up to 3 distinct"); }
       if (rows.length) { any = true; if (a === want) r.topic++; }
     }
     assert.ok(any, d + ": a row in some area");
   }
-  assert.deepEqual(Object.keys(st).sort(), Object.keys(SYSTEM_OF).sort(), "the 12 systems sampled");
+  // relock1: luckycolor / planner have no buildFacts corpus; their data are sampled in tests/unit/deep-s42n-1219.test.js N3
+  assert.deepEqual(Object.keys(st).sort(), Object.keys(SYSTEM_OF).filter(x => !["luckycolor", "planner"].includes(x)).sort(), "the 12 systems sampled");
   for (const [d, r] of Object.entries(st)) assert.ok(r.topic / r.n >= 0.75, d + ": the topic area has a row for " + r.topic + "/" + r.n);
 });
 
@@ -312,7 +325,7 @@ const paths = p => p.requests.map(r => new URL(r.url).pathname.replace(/^\/lq\/d
 test("I6 on the page: one block with one item for a nine-system reading; dream exact then bare; numbers AI-mode draws no pair / sum", async () => {
   for (const [domain, file] of Object.entries(NEW)) {
     const F = deepFile(DP.fileOf(INDEX, file, "th", "work"));
-    const ids = Object.keys(F.items).slice(0, 2);
+    const ids = Object.keys(F.items).filter(id => domain !== "numbers" || /^(pair\.\d\d|sum\.\d+|pattern\.[a-z]+|kala)$/.test(id)).slice(0, 2);
     const raw = ids.map(id => (domain === "iching" && /^\d+$/.test(id) ? "hex." + id : id));
     const p = page();
     await p.reading(facts1(domain, ["zz.no.row"].concat(raw)));
@@ -320,8 +333,9 @@ test("I6 on the page: one block with one item for a nine-system reading; dream e
     assert.equal(sec.length, 1, domain + ": one block");
     assert.equal(sec[0].getAttribute("data-system"), file);
     const items = sec[0].querySelectorAll(".lq-deep-area")[0].querySelectorAll(".lq-deep-item");
-    assert.equal(items.length, 1, domain + ": one item (the strongest that has a row)");
-    assert.ok(items[0].textContent.includes(F.items[ids[0]].na.why.trim()), domain + ": the first candidate with a row");
+    // relock1 (S42n): palm / face / numbers / taksa show both candidates with a row (up to 3), in order; the others one item
+    assert.equal(items.length, PICK3.includes(domain) ? 2 : 1, domain + ": items");
+    items.forEach((x, i) => assert.ok(x.textContent.includes(F.items[ids[i]].na.why.trim()), domain + ": candidate " + i + " with a row"));
     assert.deepEqual(paths(p), ["index.json", file + "/th/work.json"], domain + ": the index and the chosen area only");
   }
   const DF = deepFile(DP.fileOf(INDEX, "dream", "th", "money"));

@@ -44,3 +44,8 @@ b5a3191db7f11c2b267e86f705f90707decc8711737e4186fcb0755525ad911f  tests/unit/gat
 ac8058ed2c5d6b20d494b2e02bcedb55e028670dd9734bbbc5c32ad34ef2ad77  relock13/tests/unit/gate-notice-headroom.test.js
 e3b385b51018d13b287af936e65905f5f486ab6f926b80fd5cef330136f6af43  relock13/REASON.txt
 ac8058ed2c5d6b20d494b2e02bcedb55e028670dd9734bbbc5c32ad34ef2ad77  tests/unit/gate-notice-headroom.test.js  # repo file (same commit as lock 2026-12-19T09:16:33Z; field: ~/LENSIQ-field/evals/headroom-gate-1208/relock13/tests/unit/gate-notice-headroom.test.js)
+# RE-LOCK relock14 (2026-12-19, branch deep-s42n-1219, owner entry 183, 132 item 5): H5: ?v only: lensiq-config.js ?v=35 -> ?v=36. No other tag or assertion changed. ... full reason: ~/LENSIQ-field/evals/headroom-gate-1208/relock14/REASON.txt
+# locked 2026-12-19T14:51:40Z (tools/eval-guard.mjs lock, 2 files)
+a67c91acf1ecb5f606958b786e1a013779119efc9ad44c8ebf2f1799038e2d69  relock14/tests/unit/gate-notice-headroom.test.js
+1bb628b07b2d91d1b0f63ba93166e7051d21bae9a210b285ee3a1daae8882783  relock14/REASON.txt
+a67c91acf1ecb5f606958b786e1a013779119efc9ad44c8ebf2f1799038e2d69  tests/unit/gate-notice-headroom.test.js  # repo file (same commit as lock 2026-12-19T14:51:40Z; field: ~/LENSIQ-field/evals/headroom-gate-1208/relock14/tests/unit/gate-notice-headroom.test.js)
