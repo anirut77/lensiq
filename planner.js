@@ -195,7 +195,7 @@ if (typeof window !== "undefined" && typeof document !== "undefined" && document
     var host = $("#plResult");
     if (window.LENSIQ_FORTUNE_DEEP !== true || !host) return;
     var best = st.res.slice().sort(function (a, b) { return b.score - a.score; })[0], items = [{ id: "pl.ev." + st.ev, label: eventName(st.ev), strength: 1 }];
-    (best ? best.reasons : []).forEach(function (r, i) { items.push({ id: r.id, strength: 0.9 - i * 0.05 }); });
+    (best ? best.reasons : []).forEach(function (r, i) { items.push({ id: r.id, label: "", strength: 0.9 - i * 0.05 }); });
     var facts = { domain: "planner", topic: "overall", items: items };
     window.LQDeepPage = { host: host, facts: facts };
     if (window.LQDeep && window.LQDeep.show) window.LQDeep.show(host, facts);

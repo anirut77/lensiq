@@ -110,6 +110,9 @@ interface Window {
   LENSIQ_FORTUNE_PERIOD?: boolean;
   /** deep reading library (fortune-deep.js, owner inbox 164 / 170): off unless exactly true; only the ?beta=1 block of lensiq-config.js sets it */
   LENSIQ_FORTUNE_DEEP?: boolean;
+  /** fortune-deep.js (owner entry 183): LQDeep.show(host, facts) for luckycolor / planner; LQDeepPage = facts left for a later load */
+  LQDeep?: any;
+  LQDeepPage?: any;
   /** UX round (owner entry 113): the ONE customer switch, off unless exactly true; LQUX.on() = switch or dev mode (lensiq-config.js / lensiq-ux.js) */
   LENSIQ_UX_ON?: boolean;
   LQUX?: any;
