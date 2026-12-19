@@ -48,13 +48,14 @@ test("J1 counts of this import", () => {
   assert.deepEqual(Object.keys(INDEX.files), ALL);
   const count = s => ROWS.filter(r => r.system === s).length;
   // relock1 (S42l, standing approval owner entry 173): the counts of the S42l import
-  assert.deepEqual(ALL.map(count), [1092, 56, 84, 261, 340, 207, 141, 210, 135, 384, 63, 323, 99, 96, 252, 654]);
-  assert.equal(ROWS.length, 4397);
-  assert.equal(MAN.totals.rows, 4397);
-  assert.equal(MAN.import.rejected.length, 39);
+  // relock2 (S42m, owner entry 183 + standing approval 173): the counts of the S42m import (24 compat / pet re-id rows accepted)
+  assert.deepEqual(ALL.map(count), [1092, 56, 84, 261, 340, 207, 147, 210, 153, 384, 63, 323, 99, 96, 252, 654]);
+  assert.equal(ROWS.length, 4421);
+  assert.equal(MAN.totals.rows, 4421);
+  assert.equal(MAN.import.rejected.length, 15);
   const byRule = {};
   for (const x of MAN.import.rejected) for (const r of x.rules) byRule[r] = (byRule[r] || 0) + 1;
-  assert.deepEqual(byRule, { "R02-item": 30, "R04-key": 3, "R04-row_id": 6, "R08-unsafe": 3 });
+  assert.deepEqual(byRule, { "R02-item": 6, "R04-key": 3, "R04-row_id": 6, "R08-unsafe": 3 });
   assert.equal(MAN.import.missing.length, 17);
   const have = new Set(ROWS.map(r => r.row_id));
   for (const x of MAN.import.rejected) assert.ok(!have.has(x.row_id), "rejected but committed: " + x.row_id);

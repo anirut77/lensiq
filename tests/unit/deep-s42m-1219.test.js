@@ -1,0 +1,163 @@
+"use strict";
+// tests/unit/deep-s42m-1219.test.js — slot S42m, OWNER APPROVED entry 183 (2026-12-19, parked 156 option ก), standing approval 173
+// for import counts: compat and pet accept the full key-path ids of Codex fix5 (content/deep/fix5/{pet,compat}-reid-map.tsv), so
+// the 24 re-id rows (pet 18, compat 6) that S42l left rejected as R02-item are committed. Written and locked BEFORE the tool
+// change and the import (~/LENSIQ-field/evals/deep-s42m-1219/, evals-locks/deep-s42m-1219.sha256). R01-R14 and --strict are not
+// loosened; the importer rules of the other fourteen systems are unchanged. No row text in this file.
+//
+// The import: the S42l procedure unchanged (command sequence in tests/unit/deep-s42l-1219.test.js), rejects list
+// ux/deep-rejects-batch9.tsv.
+//   M1 compat / pet use the qualified-id rule of batch 5 with the groups of their KB tables: compat CAT.money / CAT.work, pet
+//      species.dog / NAMES.dog, coat.brown / eyes.brown, ears.round / face.round are valid; the bare forms stay R02-ambiguous;
+//      a qualified form the KB does not hold is R02-item; id counts compat 49, pet 51; the other systems' ids unchanged
+//   M2 the committed deep/: compat 147, pet 153 (the 24 re-id rows in, none listed rejected), 4421 rows, 15 rejected by rule,
+//      17 missing keys; no committed row on a bare ambiguous id
+//   M3 the fourteen other systems' files are byte-identical to the S42l import (digest per system)
+//   M4 the committed compat / pet rows pass the CLI with --strict and the site filters; deep/ total within 11.5 MiB and the
+//      per-file caps of S42a D12; fortune-deep.js still draws nothing for compat / pet
+const test = require("node:test");
+const assert = require("node:assert/strict");
+const fs = require("node:fs");
+const os = require("node:os");
+const path = require("node:path");
+const zlib = require("node:zlib");
+const crypto = require("node:crypto");
+const { spawnSync } = require("node:child_process");
+const { pathToFileURL } = require("node:url");
+
+const ROOT = path.join(__dirname, "..", "..");
+const DEEP = path.join(ROOT, "deep");
+const TOOL = path.join(ROOT, "tools", "deep-import.mjs");
+const D = () => import(pathToFileURL(TOOL).href);
+const DP = require(path.join(ROOT, "fortune-deep.js"));
+const AREAS = ["overview", "love", "work", "money", "wellbeing", "family", "study"];
+const ALL = ["tarot", "birthday", "zodiac", "palm", "face", "astro", "compat", "iching", "pet", "taksa", "lek7", "dream", "luckycolor", "lifegraph",
+  "planner", "numbers"];
+const QUALIFIED = { compat: ["CAT.money", "CAT.work"], pet: ["species.dog", "NAMES.dog", "coat.brown", "eyes.brown", "ears.round", "face.round"] };
+const BARE = { compat: ["money", "work"], pet: ["brown", "dog", "round"] };
+
+/* ---------------- synthetic rows (benign Thai word salad, deterministic; as deep-s42h / s42l) ---------------- */
+const WORDS = ("วางแผน ทบทวน จังหวะ ความตั้งใจ บันทึก สังเกต เป้าหมาย เพื่อนร่วมทาง มุมมอง ข้อตกลง เวลาว่าง สมาธิ หนังสือ บทสนทนา " +
+  "ความชัดเจน คำถาม รายการ ลำดับ เรียบง่าย สม่ำเสมอ อบอุ่น เปิดใจ ตารางเวลา ห้องทำงาน แผนสำรอง ความถนัด การฝึก ต้นไม้ ทางเดิน " +
+  "ดนตรี ภาพวาด ครอบครัว น้ำใจ รอยยิ้ม กาแฟ ระเบียง สายลม ทะเล ภูเขา ตะเกียง แสงเช้า สมุด ปากกา กระเป๋า จักรยาน สวนหลังบ้าน").split(" ");
+function rng(seed) {
+  let h = 2166136261;
+  for (const c of seed) h = Math.imul(h ^ c.charCodeAt(0), 16777619) >>> 0;
+  return () => { h = (h + 0x6d2b79f5) >>> 0; let t = h; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
+}
+function salad(seed, min) {
+  const r = rng(seed), out = [];
+  while ([...out.join(" ")].length < min) out.push(WORDS[Math.floor(r() * WORDS.length)]);
+  return out.join(" ");
+}
+function row(system, item, area) {
+  const base = [system, item, area, "na"].join("."), s = base + "|";
+  return { system, item_id: item, item_th: "รายการทดสอบ", area, orientation: "na", lang: "th", row_id: base, status: "draft",
+    why: salad(s + "why", 60), deep_points: [0, 1, 2, 3].map(i => salad(s + "dp" + i, 70)), time_hint: salad(s + "time", 30),
+    actions: [0, 1].map(i => salad(s + "act" + i, 35)), question_hooks: [0, 1].map(i => salad(s + "hook" + i, 25)) };
+}
+const wrap = rows => rows.map((r, i) => ({ row: r, file: "syn.jsonl", line: i + 1 }));
+const nonCoverage = res => res.errors.filter(e => e.rule !== "R05-coverage");
+
+test("M1 compat / pet: the full key-path ids are valid, bare ids stay ambiguous, the other systems' ids unchanged", async () => {
+  const d = await D(), kb = d.loadKB();
+  assert.deepEqual(ALL.map(s => kb[s].ids.length), [78, 8, 12, 87, 115, 69, 49, 70, 51, 128, 21, 108, 33, 32, 84, 218]);
+  for (const s of ["compat", "pet"]) {
+    assert.deepEqual(kb[s].ids.filter(id => QUALIFIED[s].includes(id)).sort(), QUALIFIED[s].slice().sort(), s);
+    assert.deepEqual([...kb[s].ambiguous].sort(), BARE[s], s);
+    assert.equal(new Set(kb[s].ids).size, kb[s].ids.length, s + ": unique");
+  }
+  const one = r => nonCoverage(d.validate(wrap([r]), { strict: true })).map(e => e.rule);
+  for (const s of ["compat", "pet"]) {
+    for (const id of QUALIFIED[s]) assert.deepEqual(one(row(s, id, "overview")), [], s + " " + id);
+    for (const id of BARE[s]) {
+      const rules = one(row(s, id, "overview"));
+      assert.ok(rules.includes("R02-ambiguous") && !rules.includes("R02-item"), s + " " + id);
+    }
+  }
+  for (const [s, id] of [["pet", "eyes.dog"], ["pet", "species.brown"], ["pet", "NAMES.cat"], ["compat", "CAT.love"], ["compat", "S.money"], ["pet", "cat.dog"]]) {
+    assert.ok(one(row(s, id, "overview")).includes("R02-item"), s + " " + id);
+  }
+  // the other ids of compat / pet keep their bare form
+  for (const id of ["cat", "black", "tabby", "rat", "secret", "up", "fold"]) assert.ok(kb.pet.index.has(id), id);
+  for (const id of ["communication", "values", "daily", "decisions", "longterm", "couple", "team"]) assert.ok(kb.compat.index.has(id), id);
+});
+
+/* ---------------- the committed deep/ ---------------- */
+const json = rel => JSON.parse(fs.readFileSync(path.join(DEEP, rel), "utf8"));
+const INDEX = json("index.json"), MAN = json("manifest.json");
+function committed() {
+  const rows = [];
+  for (const [system, L] of Object.entries(INDEX.files)) for (const [lang, A] of Object.entries(L)) for (const [area, f] of Object.entries(A)) {
+    const j = json(f.replace(/\?.*$/, ""));
+    for (const [id, o] of Object.entries(j.items)) for (const [ori, r] of Object.entries(o)) rows.push({ system, item_id: id, area, orientation: ori, lang, ...r });
+  }
+  return rows;
+}
+const ROWS = committed();
+const textsOf = r => [r.why, ...r.deep_points, r.time_hint, ...r.actions, ...r.question_hooks];
+const REID = r => (QUALIFIED[r.system] || []).includes(r.item_id);
+
+test("M2 the committed deep/: compat / pet re-id rows in; counts; rejects by rule", () => {
+  assert.deepEqual(Object.keys(INDEX.files), ALL);
+  const count = s => ROWS.filter(r => r.system === s).length;
+  assert.deepEqual(ALL.map(count), [1092, 56, 84, 261, 340, 207, 147, 210, 153, 384, 63, 323, 99, 96, 252, 654]);
+  assert.equal(ROWS.length, 4421);
+  assert.equal(MAN.totals.rows, 4421);
+  const reid = ROWS.filter(REID);
+  assert.deepEqual([reid.filter(r => r.system === "pet").length, reid.filter(r => r.system === "compat").length], [18, 6]);
+  for (const s of ["compat", "pet"]) for (const id of QUALIFIED[s]) assert.ok(ROWS.some(r => r.system === s && r.item_id === id && r.area === "overview"), s + " " + id);
+  assert.equal(MAN.import.rejected.length, 15);
+  const byRule = {};
+  for (const x of MAN.import.rejected) for (const r of x.rules) byRule[r] = (byRule[r] || 0) + 1;
+  assert.deepEqual(byRule, { "R02-item": 6, "R04-key": 3, "R04-row_id": 6, "R08-unsafe": 3 });
+  assert.deepEqual(MAN.import.rejected.filter(x => /^(pet|compat)\./.test(x.row_id)), [], "no compat / pet row rejected");
+  assert.equal(MAN.import.missing.length, 17);
+  const have = new Set(ROWS.map(r => r.row_id));
+  for (const x of MAN.import.rejected) assert.ok(!have.has(x.row_id), "rejected but committed: " + x.row_id);
+  for (const s of ["compat", "pet"]) for (const r of ROWS.filter(x => x.system === s)) assert.ok(!BARE[s].includes(r.item_id), r.row_id);
+});
+
+test("M3 the fourteen other systems' files are byte-identical to the S42l import", () => {
+  const PIN = { tarot: "4jtQBNinupWrPNUanT3uSe", birthday: "mFiWfIv5d1l1LPmPj4OAI-", zodiac: "aeaXNYgR_iepaqZ72npdWx", palm: "eaUaquRM130awOSHL8cAqR",
+    face: "9EJhPY5qhoUt-QMrEKscfZ", astro: "sGXUzQAIxuRbBR8IAjS4ut", iching: "qP-Z3sT0TR6D9UnRQ7rOG3", taksa: "Stvg4416nc6vGBArbf2KBT",
+    lek7: "g0nkYjcghN6QTZFuSZAq3u", dream: "u1NQwl7gMu_NuHKbAhuvZc", luckycolor: "lmyBJIaG7nwbblGNz5dMOe", lifegraph: "g_C-HPx2w_n5NVfiU3s9lm",
+    planner: "jHXmqsg9qvxeQZWfx0SzwA", numbers: "qVTbLFIm-P1ZsxYbErNEET" };
+  const got = {};
+  for (const [s, L] of Object.entries(INDEX.files)) {
+    if (s === "pet" || s === "compat") continue;
+    const h = crypto.createHash("sha256");
+    for (const l of Object.keys(L).sort()) for (const a of Object.keys(L[l]).sort()) {
+      const p = L[l][a].replace(/\?.*$/, "");
+      h.update(p + "\0");
+      h.update(fs.readFileSync(path.join(DEEP, p)));
+    }
+    got[s] = h.digest("base64url").slice(0, 22);
+  }
+  assert.deepEqual(got, PIN);
+});
+
+test("M4 compat / pet rows pass --strict and the site filters; size; fortune-deep draws nothing for compat / pet", async () => {
+  const d = await D(), kb = d.loadKB();
+  const rows = ROWS.filter(r => r.system === "compat" || r.system === "pet");
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), "deep-s42m-"));
+  fs.writeFileSync(path.join(dir, "deep.jsonl"), rows.map(r => JSON.stringify(r)).join("\n") + "\n");
+  const o = spawnSync(process.execPath, [TOOL, "--in", dir, "--strict", "--json"], { encoding: "utf8", timeout: 240000 });
+  const rep = JSON.parse(o.stdout);
+  assert.deepEqual(rep.errors.filter(e => e.rule !== "R05-coverage").map(e => e.rule + " " + e.row_id), []);
+  assert.equal(rep.accepted, rows.length);
+  for (const r of rows.filter(REID)) for (const t of textsOf(r)) {
+    assert.ok(!kb.filters.hardLimit(t), r.row_id);
+    assert.ok(kb.filters.isSafe(t), r.row_id);
+  }
+  let total = 0;
+  for (const p of fs.readdirSync(DEEP, { recursive: true })) {
+    const f = path.join(DEEP, p);
+    if (!fs.statSync(f).isFile()) continue;
+    const b = fs.readFileSync(f);
+    total += b.length;
+    if (String(p).includes(path.sep)) assert.ok(b.length <= 600 * 1024 && zlib.gzipSync(b, { level: 9 }).length <= 150 * 1024, p);
+  }
+  assert.ok(total <= 11.5 * 1024 * 1024, "deep/ total " + total);
+  for (const s of ["compat", "pet"]) for (const a of AREAS) assert.equal(DP.fileOf(INDEX, s, "th", a), null, s + " " + a);
+});

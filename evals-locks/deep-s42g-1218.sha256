@@ -14,3 +14,9 @@
 5a4a78ffffd4a4678b76cafc49ed0e3fb363de6243c28597f08ef8ba2a2c21e5  relock2/tests/unit/deep-s42g-1218.test.js
 ead1f63d5c2112f0ec043155e7dc6297bef52ed315f71a1880f3adb6fd8be1c2  relock2/REASON.txt
 5a4a78ffffd4a4678b76cafc49ed0e3fb363de6243c28597f08ef8ba2a2c21e5  tests/unit/deep-s42g-1218.test.js  # repo file (same commit as lock 2026-12-19T09:16:32Z; field: ~/LENSIQ-field/evals/deep-s42g-1218/relock2/tests/unit/deep-s42g-1218.test.js)
+# RE-LOCK relock3 (2026-12-19, branch deep-s42m-1219, owner entry 183): K2 id counts compat 49 / pet 51 + qualified ids valid; K4 eyes.brown accepted when qualified ... full reason: ~/LENSIQ-field/evals/deep-s42g-1218/relock3/REASON.txt
+# locked 2026-12-19T14:40:51Z (tools/eval-guard.mjs lock, 2 files)
+9f7a54804ced1369d5fca727ecd20d086345ef7b44d084bb58b920d63858ae23  relock3/tests/unit/deep-s42g-1218.test.js
+f4351dbaa09b753b76a3177ff9ff95ec2824ae34b66424758db87c8bfc64a160  relock3/REASON.txt
+9f7a54804ced1369d5fca727ecd20d086345ef7b44d084bb58b920d63858ae23  tests/unit/deep-s42g-1218.test.js  # repo file (same commit as lock 2026-12-19T14:40:51Z; field: ~/LENSIQ-field/evals/deep-s42g-1218/relock3/tests/unit/deep-s42g-1218.test.js)
+# field only relock3/REASON.txt (lock 2026-12-19T14:40:51Z: no repo file uses it)

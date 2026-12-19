@@ -94,7 +94,8 @@ test("K1 the five old systems keep their entries and order; the six new ones fol
 
 test("K2 item ids come from the repo KBs; ambiguous ids are never valid; lek7 shape; old ids unchanged", async () => {
   const d = await D(), kb = d.loadKB();
-  assert.deepEqual(NEW.map(s => kb[s].ids.length), [69, 47, 70, 45, 128, 21]);
+  // relock3 (S42m, owner entry 183): compat / pet accept the full key-path forms of their shared ids: compat 47 -> 49, pet 45 -> 51
+  assert.deepEqual(NEW.map(s => kb[s].ids.length), [69, 49, 70, 51, 128, 21]);
   for (const s of NEW) {
     assert.equal(new Set(kb[s].ids).size, kb[s].ids.length, s + ": unique");
     for (const id of kb[s].ids) {
@@ -105,6 +106,9 @@ test("K2 item ids come from the repo KBs; ambiguous ids are never valid; lek7 sh
   }
   assert.deepEqual([...kb.compat.ambiguous].sort(), ["money", "work"]);
   assert.deepEqual([...kb.pet.ambiguous].sort(), ["brown", "dog", "round"]);
+  // relock3 (S42m, owner entry 183): the bare forms above stay ambiguous; the qualified forms are valid ids
+  for (const id of ["CAT.money", "CAT.work"]) assert.ok(kb.compat.index.has(id), id);
+  for (const id of ["species.dog", "NAMES.dog", "coat.brown", "eyes.brown", "ears.round", "face.round"]) assert.ok(kb.pet.index.has(id), id);
   for (const s of ["astro", "iching", "taksa", "lek7"]) assert.deepEqual([...kb[s].ambiguous], [], s);
   // astro: 12 signs x sun / moon / ascendant / today's sun, 4 elements, 3 modes, 12 moon houses, sun = moon, Saturn return
   const AK = require(path.join(ROOT, "astro-kb.js"));
@@ -162,8 +166,10 @@ test("K4 id / orientation / area / item_th guards of the new systems", async () 
   const one = (r, strict = true) => nonCoverage(d.validate(wrap([r]), { strict })).map(e => e.rule);
   for (const bad of ["l7.7.favourable", "l7.0.good", "l7.0", "l7.-1.caution", "l7.0.favourable.x"]) assert.ok(one(row("lek7", bad, "overview")).includes("R02-item"), bad);
   assert.deepEqual(one(row("lek7", "l7.6.neutral", "overview")), []);
-  for (const [s, id] of [["iching", "65"], ["iching", "01"], ["astro", "sun.12"], ["taksa", "tk.ayu.9"], ["taksa", "maha.ayu.1"], ["pet", "eyes.brown"],
+  for (const [s, id] of [["iching", "65"], ["iching", "01"], ["astro", "sun.12"], ["taksa", "tk.ayu.9"], ["taksa", "maha.ayu.1"], ["pet", "eyes.dog"],
     ["compat", "constructor"], ["pet", "__proto__"]]) assert.ok(one(row(s, id, "overview")).includes("R02-item"), s + " " + id);
+  // relock3 (S42m, owner entry 183): eyes.brown is a valid qualified id now (accepted); eyes.dog, not in the KB, takes its R02-item place
+  assert.deepEqual(one(row("pet", "eyes.brown", "overview")), []);
   for (const [s, id] of [["compat", "work"], ["compat", "money"], ["pet", "brown"], ["pet", "round"], ["pet", "dog"]]) {
     const rules = one(row(s, id, "overview"));
     assert.ok(rules.includes("R02-ambiguous") && !rules.includes("R02-item"), s + " " + id + ": " + rules.join(","));

@@ -126,7 +126,7 @@ test("L2 the importer knows 16 systems; batch-5 ids from the engines; qualified 
   assert.deepEqual(B5.map(s => d.SYSTEMS[s].noDates), [true, true, false, false, true]);
   assert.deepEqual(B5.map(s => kb[s].ids.length), [108, 33, 32, 84, 218]);
   assert.deepEqual(["tarot", "birthday", "zodiac", "palm", "face", "astro", "compat", "iching", "pet", "taksa", "lek7"].map(s => kb[s].ids.length),
-    [78, 8, 12, 87, 115, 69, 47, 70, 45, 128, 21], "the eleven earlier systems keep their ids");
+    [78, 8, 12, 87, 115, 69, 49, 70, 51, 128, 21], "the eleven earlier systems keep their ids (relock2, S42m owner 183: compat 47->49, pet 45->51)");
   const DK = require(path.join(ROOT, "dream-kb.js"));
   for (const x of DK.SYMBOLS) if (!["ex", "money"].includes(x.id)) assert.ok(kb.dream.index.has(x.id), x.id);
   for (const id of ["sym.ex", "sym.money", "TOPICS.love", "TOPICS.work", "TOPICS.money", "overall"]) assert.ok(kb.dream.index.has(id), id);
@@ -182,20 +182,21 @@ test("L4 the committed deep/: 16 systems, counts, rejects, re-id outcome", async
   assert.deepEqual(Object.keys(INDEX.files), ALL);
   assert.deepEqual(Object.keys(MAN.systems), ALL);
   const count = s => ROWS.filter(r => r.system === s).length;
-  assert.deepEqual(ALL.map(count), [1092, 56, 84, 261, 340, 207, 141, 210, 135, 384, 63, 323, 99, 96, 252, 654]);
-  assert.equal(ROWS.length, 4397);
-  assert.equal(MAN.totals.rows, 4397);
-  assert.equal(MAN.import.rejected.length, 39);
+  // relock2 (S42m, owner entry 183 + standing approval 173): the counts of the S42m import (24 compat / pet re-id rows accepted)
+  assert.deepEqual(ALL.map(count), [1092, 56, 84, 261, 340, 207, 147, 210, 153, 384, 63, 323, 99, 96, 252, 654]);
+  assert.equal(ROWS.length, 4421);
+  assert.equal(MAN.totals.rows, 4421);
+  assert.equal(MAN.import.rejected.length, 15);
   const byRule = {};
   for (const x of MAN.import.rejected) for (const r of x.rules) byRule[r] = (byRule[r] || 0) + 1;
-  assert.deepEqual(byRule, { "R02-item": 30, "R04-key": 3, "R04-row_id": 6, "R08-unsafe": 3 });
+  assert.deepEqual(byRule, { "R02-item": 6, "R04-key": 3, "R04-row_id": 6, "R08-unsafe": 3 });
   assert.equal(MAN.import.missing.length, 17);
   const have = new Set(ROWS.map(r => r.row_id)), rej = new Map(MAN.import.rejected.map(x => [x.row_id, x.rules]));
   for (const x of MAN.import.rejected) assert.ok(!have.has(x.row_id), "rejected but committed: " + x.row_id);
-  // the pet / compat re-id rows (full key paths) stay out: deep-s42g K2 / K4 locked (owner 181)
-  const reidOut = [...rej.keys()].filter(id => /^pet\.(species|coat|eyes|ears|face|NAMES)\.|^compat\.CAT\./.test(id));
-  assert.equal(reidOut.length, 24);
-  for (const id of reidOut) assert.deepEqual(rej.get(id), ["R02-item"], id);
+  // relock2 (S42m, owner entry 183): the pet / compat re-id rows (full key paths) are accepted: all 24 committed, none listed rejected
+  const reidRe = /^pet\.(species|coat|eyes|ears|face|NAMES)\.|^compat\.CAT\./;
+  assert.deepEqual([...rej.keys()].filter(id => reidRe.test(id)), []);
+  assert.equal([...have].filter(id => reidRe.test(id)).length, 24);
   // no committed row on an ambiguous id; the batch-5 qualified ids are in
   for (const r of ROWS) assert.ok(kb[r.system].index.has(r.item_id) && !(kb[r.system].ambiguous || new Set()).has(r.item_id), r.row_id);
   for (const id of ["dream.sym.money.overview.na", "dream.TOPICS.love.overview.na", "luckycolor.GOALS.work.overview.na", "planner.pl.ev.work.overview.na"]) {
@@ -210,7 +211,8 @@ test("L4 the committed deep/: 16 systems, counts, rejects, re-id outcome", async
 });
 
 test("L5 numbers: no lottery wording; every committed row passes the CLI with --strict", () => {
-  const LOTTO = /หวย|เลขเด็ด|สลาก|ล[ออ็]ตเตอรี่|ถูกรางวัล|เสี่ยงโชค|(?:แทง|ซื้อ)เลข|เลขนำโชค|พนัน|lotter|彩票/i;
+  // relock2 (S42m): the class missed the spelling with mai taikhu + o ang; both spellings, with or without the tone mark
+  const LOTTO = /หวย|เลขเด็ด|สลาก|ล[อ็]{1,2}ตเตอร[ีิ]่?|ถูกรางวัล|เสี่ยงโชค|(?:แทง|ซื้อ)เลข|เลขนำโชค|พนัน|lotter|彩票/i;
   const nums = ROWS.filter(r => r.system === "numbers");
   assert.equal(nums.length, 654);
   for (const r of nums) assert.doesNotMatch(textsOf(r).concat(r.item_th).join(" "), LOTTO, r.row_id);

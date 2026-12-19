@@ -8,3 +8,9 @@ ee1bff4f2e8bd5e87e364e6238152a73d65914bb886ebedaeabd159f4b2282c0  tests/unit/dee
 64badb49d6737615aabf111a9e48af94f417f5acbce4996ed144908ac01bbbe7  relock1/tests/unit/deep-s42l-1219.test.js
 d6cd19e8c69ea790db36650e7e8560465125a9954ea64e33cccf49273a1aae5d  relock1/REASON.txt
 64badb49d6737615aabf111a9e48af94f417f5acbce4996ed144908ac01bbbe7  tests/unit/deep-s42l-1219.test.js  # repo file (same commit as lock 2026-12-19T09:16:33Z; field: ~/LENSIQ-field/evals/deep-s42l-1219/relock1/tests/unit/deep-s42l-1219.test.js)
+# RE-LOCK relock2 (2026-12-19, branch deep-s42m-1219, owner entries 173 / 183): L2 id counts, L4 counts + re-id rows accepted, L5 lottery regex adds the ล็อตเตอรี่ spelling ... full reason: ~/LENSIQ-field/evals/deep-s42l-1219/relock2/REASON.txt
+# locked 2026-12-19T14:40:51Z (tools/eval-guard.mjs lock, 2 files)
+820cf9bd2b5c10fa07ec9fa40d640125efbb400e3205226050824b3ee8eae37a  relock2/tests/unit/deep-s42l-1219.test.js
+ab6af2d777fc50fe6b64875aeaa46af9c55b06f87f806c68585896a811da73e6  relock2/REASON.txt
+820cf9bd2b5c10fa07ec9fa40d640125efbb400e3205226050824b3ee8eae37a  tests/unit/deep-s42l-1219.test.js  # repo file (same commit as lock 2026-12-19T14:40:51Z; field: ~/LENSIQ-field/evals/deep-s42l-1219/relock2/tests/unit/deep-s42l-1219.test.js)
+# field only relock2/REASON.txt (lock 2026-12-19T14:40:51Z: no repo file uses it)
