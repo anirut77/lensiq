@@ -85,7 +85,13 @@ export const SYSTEMS = {
   iching: { orient: ["na"], noDates: true },
   pet: { orient: ["na"], noDates: true },
   taksa: { orient: ["na"], noDates: false },
-  lek7: { orient: ["na"], noDates: true }
+  lek7: { orient: ["na"], noDates: true },
+  // S42l (owner entries 179 / 181 / 182, batch 5); lifegraph (life periods) and planner (auspicious dates) compute a time
+  dream: { orient: ["na"], noDates: true },
+  luckycolor: { orient: ["na"], noDates: true },
+  lifegraph: { orient: ["na"], noDates: false },
+  planner: { orient: ["na"], noDates: false },
+  numbers: { orient: ["na"], noDates: true }
 };
 /** coverage per system: every area, or the required areas plus other areas of the 7 up to `count` distinct areas per item
  *  (palm / face batch 2: "overview" + 2 others that differ between items) */
@@ -101,7 +107,13 @@ export const COVER = {
   iching: { required: ["overview"], count: 3 },
   pet: { required: ["overview"], count: 3 },
   taksa: { required: ["overview"], count: 3 },
-  lek7: { required: ["overview"], count: 3 }
+  lek7: { required: ["overview"], count: 3 },
+  // S42l batch 5: delivered like batch 4, "overview" + 2 other areas per item
+  dream: { required: ["overview"], count: 3 },
+  luckycolor: { required: ["overview"], count: 3 },
+  lifegraph: { required: ["overview"], count: 3 },
+  planner: { required: ["overview"], count: 3 },
+  numbers: { required: ["overview"], count: 3 }
 };
 const own = (o, k) => typeof k === "string" && Object.prototype.hasOwnProperty.call(o, k);
 /** the system entry of a name, or null (never an Object.prototype member such as "constructor") */
@@ -163,10 +175,17 @@ export function loadKB() {
   const AK = require(join(REPO, "astro-kb.js")), CK = require(join(REPO, "compat-kb.js")), IK = require(join(REPO, "iching-kb.js"));
   const PK = require(join(REPO, "lensiq-pet-kb.js")), LK = require(join(REPO, "lifecal-kb.js"));
   /** [id, KB text] pairs of a system, in KB order; an id listed twice, or named like an area, is ambiguous (never a valid id) */
-  const addSys = (name, pairs) => {
+  // S42l (owner entries 180 / 182, Codex fix5 re-id): with qualify, an id that would be ambiguous, or that a deep/ path could
+  // name (id + "." or id + "/" inside index.json, manifest.json or <lang>/<area>.json: an area name, "ex" of index.json), is
+  // valid only in its qualified form <group>.<id> (pairs are [id, text, group]); the bare form stays ambiguous (R02-ambiguous).
+  // The S42g systems keep the S42g rule (locked deep-s42g-1218 K2 / K4).
+  const TAILS = ["index.json", "manifest.json", ...LANGS.flatMap(l => AREAS.map(a => l + "/" + a + ".json"))];
+  const pathy = id => TAILS.some(t => t.includes(id + ".") || t.includes(id + "/"));
+  const addSys = (name, pairs, qualify = false) => {
     const seen = new Map();
     for (const [id] of pairs) seen.set(id, (seen.get(id) || 0) + 1);
-    const ambiguous = new Set(pairs.map(p => p[0]).filter(id => seen.get(id) > 1 || AREAS.includes(id)));
+    const ambiguous = new Set(pairs.map(p => p[0]).filter(id => seen.get(id) > 1 || AREAS.includes(id) || (qualify && pathy(id))));
+    if (qualify) pairs = pairs.map(p => (ambiguous.has(p[0]) ? [p[2] + "." + p[0], p[1]] : p));
     const ok = pairs.filter(p => !ambiguous.has(p[0]));
     kb[name] = { ids: ok.map(p => p[0]), text: {}, label: {}, ambiguous };
     for (const [id, v] of ok) kb[name].text[id] = strings(v);
@@ -192,6 +211,33 @@ export function loadKB() {
   addSys("taksa", [...BH.flatMap(b => PL.map(p => ["tk." + b + "." + p, [LK.BHUMI_TH[b], LK.PLANET[p]]])),
     ...PL.flatMap(p => BH.map(b => ["maha." + p + "." + b, [LK.BHUMI_TH[b], LK.PLANET[p]]]))]);
   addSys("lek7", LK.HOUSE.flatMap((h, i) => ["favourable", "caution", "neutral"].map(t => ["l7." + i + "." + t, h])));
+  // S42l batch 5 (owner entry 179), ids as the engines name their facts / table keys:
+  // dream-kb.js: the symbols (group "sym", as dream.js names them) and the four topics (group "TOPICS")
+  const DK = require(join(REPO, "dream-kb.js"));
+  addSys("dream", [...DK.SYMBOLS.map(x => [x.id, [x.th, x.o, x.x], "sym"]), ...Object.keys(DK.TOPICS).map(k => [k, DK.TOPICS[k], "TOPICS"])], true);
+  // lensiq-luckycolor.js: the eight day planets, the colour families, the eight Taksa positions, the goals (group "GOALS")
+  const LC = require(join(REPO, "lensiq-luckycolor.js"));
+  addSys("luckycolor", [...LC.PLANETS.map(x => [x.key, [], "PLANETS"]), ...Object.keys(LC.FAMILIES).map(k => [k, [], "FAMILIES"]),
+    ...LC.BHUMI.map(k => [k, [], "BHUMI"]), ...Object.keys(LC.GOALS).map(k => [k, [], "GOALS"])], true);
+  // lifegraph (lifecal-kb.js): now / next per domain, Maha Taksa per planet, the luck pillars (ten gods), the turning points
+  const tones = ["favourable", "neutral", "caution"];
+  addSys("lifegraph", [...LK.DOMS.flatMap(d => tones.map(t => ["lg.now." + d + "." + t, [LK.DOM_TH[d], LK.DOM_LINE[d], LK.DOM_ACT[d]], "lg"])),
+    ...PL.map(p => ["lg.maha." + p, LK.PLANET[p], "lg"]), ...Object.keys(LK.GOD).map(g => ["lg.luck." + g, LK.GOD[g], "lg"]),
+    ...Object.keys(LK.TURN_LINE).map(t => ["lg.turn." + t, LK.TURN_LINE[t], "lg"]),
+    ...LK.DOMS.map(d => ["lg.next." + d, [LK.DOM_TH[d], LK.DOM_LINE[d], LK.DOM_ACT[d]], "lg"])], true);
+  // lensiq-planner.js + lensiq-planner-occ.js: the events (group "pl.ev", planner.js's label keys), the occasions, the reason keys
+  const PP = require(join(REPO, "lensiq-planner.js")), PO = require(join(REPO, "lensiq-planner-occ.js"));
+  // (lensiq-planner-occ.js adds its occasions to lensiq-planner.js's tables when both load: each key once, events first)
+  const uniq = a => [...new Set(a)];
+  addSys("planner", [...uniq([...PP.EVENTS, ...Object.keys(PO.OCC)]).map(e => [e, (PP.WHY[e] || PO.WHY[e]), "pl.ev"]),
+    ...uniq([...Object.keys(PP.TH), ...Object.keys(PO.TH)]).map(k => [k, PP.TH[k] || PO.TH[k], "pl"])], true);
+  // numbers.js facts over numbers-kb.js: pair.<00-99>, sum.<0-99>, pair.<1-9> (ranked pairs), sum, pattern.<id>, kala
+  const NK = require(join(REPO, "numbers-kb.js"));
+  const two = Array.from({ length: 100 }, (_, i) => String(i).padStart(2, "0"));
+  const pk = p => (p[0] <= p[1] ? p[0] + p[1] : p[1] + p[0]);
+  addSys("numbers", [...two.map(p => ["pair." + p, NK.pairs[pk(p)], "numbers"]), ...two.map((_, i) => ["sum." + i, [], "numbers"]),
+    ...[1, 2, 3, 4, 5, 6, 7, 8, 9].map(i => ["pair." + i, [], "numbers"]), ["sum", [], "numbers"],
+    ...Object.keys(NK.patterns).map(k => ["pattern." + k, NK.patterns[k], "numbers"]), ["kala", [], "numbers"]], true);
   for (const s of Object.keys(kb)) kb[s].index = new Map(kb[s].ids.map((id, i) => [id, i]));
   const FA = require(join(REPO, "fortune-ai.js"));
   kb.filters = { hardLimit: t => FA.straight.hardLimit(t), isSafe: t => FA.safety.isSafe(t), sentences: t => FA.safety.sentences(t) };
