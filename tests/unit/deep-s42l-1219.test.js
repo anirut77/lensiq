@@ -189,14 +189,15 @@ test("L4 the committed deep/: 16 systems, counts, rejects, re-id outcome", async
   assert.deepEqual(Object.keys(MAN.systems), ALL);
   const count = s => ROWS.filter(r => r.system === s).length;
   // relock2 (S42m, owner entry 183 + standing approval 173): the counts of the S42m import (24 compat / pet re-id rows accepted)
-  assert.deepEqual(ALL.map(count), [1092, 56, 84, 261, 340, 207, 147, 210, 153, 384, 63, 323, 99, 96, 252, 654]);
-  assert.equal(ROWS.length, 4421);
-  assert.equal(MAN.totals.rows, 4421);
-  assert.equal(MAN.import.rejected.length, 15);
+  // relock5 (S42p, standing approval owner entry 173; fix6 of owner entry 184): the counts of the S42p import
+  assert.deepEqual(ALL.map(count), [1092, 56, 84, 267, 348, 207, 147, 210, 153, 384, 63, 324, 99, 96, 252, 624]);
+  assert.equal(ROWS.length, 4406);
+  assert.equal(MAN.totals.rows, 4406);
+  assert.equal(MAN.import.rejected.length, 0);
   const byRule = {};
   for (const x of MAN.import.rejected) for (const r of x.rules) byRule[r] = (byRule[r] || 0) + 1;
-  assert.deepEqual(byRule, { "R02-item": 6, "R04-key": 3, "R04-row_id": 6, "R08-unsafe": 3 });
-  assert.equal(MAN.import.missing.length, 17);
+  assert.deepEqual(byRule, {});
+  assert.equal(MAN.import.missing.length, 33);
   const have = new Set(ROWS.map(r => r.row_id)), rej = new Map(MAN.import.rejected.map(x => [x.row_id, x.rules]));
   for (const x of MAN.import.rejected) assert.ok(!have.has(x.row_id), "rejected but committed: " + x.row_id);
   // relock2 (S42m, owner entry 183): the pet / compat re-id rows (full key paths) are accepted: all 24 committed, none listed rejected
@@ -220,7 +221,7 @@ test("L5 numbers: no lottery wording; every committed row passes the CLI with --
   // relock2 (S42m): the class missed the spelling with mai taikhu + o ang; both spellings, with or without the tone mark
   const LOTTO = /หวย|เลขเด็ด|สลาก|ล[อ็]{1,2}ตเตอร[ีิ]่?|ถูกรางวัล|เสี่ยงโชค|(?:แทง|ซื้อ)เลข|เลขนำโชค|พนัน|lotter|彩票/i;
   const nums = ROWS.filter(r => r.system === "numbers");
-  assert.equal(nums.length, 654);
+  assert.equal(nums.length, 624); // relock5 (S42p, 173 / 184): numbers pair.1-9 and bare sum rows dropped (fix6)
   for (const r of nums) assert.doesNotMatch(textsOf(r).concat(r.item_th).join(" "), LOTTO, r.row_id);
   const dir = tmp();
   fs.writeFileSync(path.join(dir, "deep.jsonl"), ROWS.map(r => JSON.stringify(r)).join("\n") + "\n");

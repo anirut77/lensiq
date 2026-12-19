@@ -183,19 +183,20 @@ test("E8 this import: counts per system, draft status, rejected ids listed, tota
   // relock2 (S42j, standing approval owner entry 173; fix4 layer of entry 177): the counts of the S42j import
   // relock3 (S42l, standing approval owner entry 173; batch 5 + fix5 of entries 179 / 180 / 181): the counts of the S42l import
   // relock5 (S42m, owner entry 183 + standing approval 173): the counts of the S42m import (24 compat / pet re-id rows accepted)
-  assert.deepEqual(SYSTEMS.map(count), [1092, 56, 84, 261, 340, 207, 147, 210, 153, 384, 63, 323, 99, 96, 252, 654]);
-  assert.equal(ROWS.length, 4421);
-  assert.equal(MAN.totals.rows, 4421);
+  // relock9 (S42p, standing approval owner entry 173; fix6 of owner entry 184): the counts of the S42p import
+  assert.deepEqual(SYSTEMS.map(count), [1092, 56, 84, 267, 348, 207, 147, 210, 153, 384, 63, 324, 99, 96, 252, 624]);
+  assert.equal(ROWS.length, 4406);
+  assert.equal(MAN.totals.rows, 4406);
   assert.ok(ROWS.every(r => r.status === "draft"), "every row is a draft");
   assert.ok(ROWS.every(r => r.lang === "th"), "Thai only in this import");
-  assert.equal(MAN.import.rejected.length, 15);
+  assert.equal(MAN.import.rejected.length, 0);
   const have = new Set(ROWS.map(r => r.row_id));
   for (const x of MAN.import.rejected) assert.ok(!have.has(x.row_id), "rejected but committed: " + x.row_id);
   // relock1: the 10 rows came back as fix3 replacement rows; E1 (strict) and E3 (no foreign script in a TH row) hold for them
   for (const id of FOREIGN10) assert.ok(!have.has(id) || ROWS.filter(r => r.row_id === id).every(r => !textsOf(r).some(t => /[֐-׿؀-ۿЀ-ӿ가-힯぀-ヿ一-鿿]/.test(t))), id);
   const byRule = {};
   for (const x of MAN.import.rejected) for (const r of x.rules) byRule[r] = (byRule[r] || 0) + 1;
-  assert.deepEqual(byRule, { "R02-item": 6, "R04-key": 3, "R04-row_id": 6, "R08-unsafe": 3 });
+  assert.deepEqual(byRule, {});
   const total = walk(DEEP).reduce((s, p) => s + fs.statSync(path.join(DEEP, p)).size, 0);
   // relock1 (owner entry 176, parked 151): cap raised to fit batch 4 (lazy-loaded on tap, never precached); per-file caps of
   // S42a D12 (600 KB raw / 150 KB gzip) unchanged

@@ -101,28 +101,30 @@ const REID = r => (QUALIFIED[r.system] || []).includes(r.item_id);
 test("M2 the committed deep/: compat / pet re-id rows in; counts; rejects by rule", () => {
   assert.deepEqual(Object.keys(INDEX.files), ALL);
   const count = s => ROWS.filter(r => r.system === s).length;
-  assert.deepEqual(ALL.map(count), [1092, 56, 84, 261, 340, 207, 147, 210, 153, 384, 63, 323, 99, 96, 252, 654]);
-  assert.equal(ROWS.length, 4421);
-  assert.equal(MAN.totals.rows, 4421);
+  // relock2 (S42p, standing approval owner entry 173; fix6 of owner entry 184): the counts of the S42p import
+  assert.deepEqual(ALL.map(count), [1092, 56, 84, 267, 348, 207, 147, 210, 153, 384, 63, 324, 99, 96, 252, 624]);
+  assert.equal(ROWS.length, 4406);
+  assert.equal(MAN.totals.rows, 4406);
   const reid = ROWS.filter(REID);
   assert.deepEqual([reid.filter(r => r.system === "pet").length, reid.filter(r => r.system === "compat").length], [18, 6]);
   for (const s of ["compat", "pet"]) for (const id of QUALIFIED[s]) assert.ok(ROWS.some(r => r.system === s && r.item_id === id && r.area === "overview"), s + " " + id);
-  assert.equal(MAN.import.rejected.length, 15);
+  assert.equal(MAN.import.rejected.length, 0);
   const byRule = {};
   for (const x of MAN.import.rejected) for (const r of x.rules) byRule[r] = (byRule[r] || 0) + 1;
-  assert.deepEqual(byRule, { "R02-item": 6, "R04-key": 3, "R04-row_id": 6, "R08-unsafe": 3 });
+  assert.deepEqual(byRule, {});
   assert.deepEqual(MAN.import.rejected.filter(x => /^(pet|compat)\./.test(x.row_id)), [], "no compat / pet row rejected");
-  assert.equal(MAN.import.missing.length, 17);
+  assert.equal(MAN.import.missing.length, 33);
   const have = new Set(ROWS.map(r => r.row_id));
   for (const x of MAN.import.rejected) assert.ok(!have.has(x.row_id), "rejected but committed: " + x.row_id);
   for (const s of ["compat", "pet"]) for (const r of ROWS.filter(x => x.system === s)) assert.ok(!BARE[s].includes(r.item_id), r.row_id);
 });
 
 test("M3 the fourteen other systems' files are byte-identical to the S42l import", () => {
-  const PIN = { tarot: "4jtQBNinupWrPNUanT3uSe", birthday: "mFiWfIv5d1l1LPmPj4OAI-", zodiac: "aeaXNYgR_iepaqZ72npdWx", palm: "eaUaquRM130awOSHL8cAqR",
-    face: "9EJhPY5qhoUt-QMrEKscfZ", astro: "sGXUzQAIxuRbBR8IAjS4ut", iching: "qP-Z3sT0TR6D9UnRQ7rOG3", taksa: "Stvg4416nc6vGBArbf2KBT",
-    lek7: "g0nkYjcghN6QTZFuSZAq3u", dream: "u1NQwl7gMu_NuHKbAhuvZc", luckycolor: "lmyBJIaG7nwbblGNz5dMOe", lifegraph: "g_C-HPx2w_n5NVfiU3s9lm",
-    planner: "jHXmqsg9qvxeQZWfx0SzwA", numbers: "qVTbLFIm-P1ZsxYbErNEET" };
+  // relock2 (S42p, 173 / 184): birthday / zodiac / palm / face / dream / numbers digests follow the S42p import (fix6); the other eight unchanged
+  const PIN = { tarot: "4jtQBNinupWrPNUanT3uSe", birthday: "LmsFNjdUjH90twi2hDlrGJ", zodiac: "ItAhicse1ASoUw_YAByIlY", palm: "NvxtWu63CH3fLr98GXBy0Z",
+    face: "BlTj0Ac8wzfWvMFsXha9J1", astro: "sGXUzQAIxuRbBR8IAjS4ut", iching: "qP-Z3sT0TR6D9UnRQ7rOG3", taksa: "Stvg4416nc6vGBArbf2KBT",
+    lek7: "g0nkYjcghN6QTZFuSZAq3u", dream: "rrPwjM8CLAe7w4hLkyrZSc", luckycolor: "lmyBJIaG7nwbblGNz5dMOe", lifegraph: "g_C-HPx2w_n5NVfiU3s9lm",
+    planner: "jHXmqsg9qvxeQZWfx0SzwA", numbers: "AD52wsYqHfaljEzm-ulZCl" };
   const got = {};
   for (const [s, L] of Object.entries(INDEX.files)) {
     if (s === "pet" || s === "compat") continue;

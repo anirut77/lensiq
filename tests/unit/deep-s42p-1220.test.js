@@ -1,0 +1,156 @@
+"use strict";
+// tests/unit/deep-s42p-1220.test.js — slot S42p, owner entry 184 (Codex fix6), standing approval 173 for import counts.
+// Written and locked BEFORE the tool change and the import (~/LENSIQ-field/evals/deep-s42p-1220/, evals-locks/deep-s42p-1220.sha256).
+// R01-R14 and --strict are not loosened; the importer is unchanged. No row text in this file.
+//
+// The import, reproducible (read-only copies of ~/Desktop/LENSIQ-review/content/deep/ in scratch folders X):
+//   the S42l folders (base, fix, fix3, fix4, fix5, fix3dupes) as in tests/unit/deep-s42l-1219.test.js, and
+//   cp content/deep/fix5/*-reid.jsonl content/deep/fix5/*-reid-map.tsv content/deep/fix6/numbers-pairs.jsonl X/reid/
+//   cp content/deep/fix6/numbers-pairs-map.tsv X/reid/numbers-pairs-reid-map.tsv      (its header line is skipped)
+//   cp content/deep/fix6/rejects-batch8.jsonl X/fix6rej/
+//   cp content/deep/fix6/clean-*.jsonl X/fix6clean/
+//   cat content/deep/fix6/dropped.txt X/superseded.txt > X/drop-all.txt
+//     superseded.txt: the 12 malformed row ids that rejects-batch8 re-issues under corrected row ids (same text: left in, each
+//     pair is an R12 duplicate and the corrected palm rows are rejected): palm.minor.sun.yes / palm.minor.marriage.no /
+//     palm.pinky.long / palm.pinky.medium / face.mouth.note.up / face.mouth.lip.lowerFull .social.na, face.chin.narrow.{overview,
+//     work,study}.na, face.chin.wide.{overview,work,family}.na
+//   node tools/deep-layers.mjs --in X/base --reid X/reid --layer X/fix --layer X/fix3 --layer X/fix4 --layer X/fix5 \
+//     --layer X/fix3dupes --add X/fix6rej --layer X/fix6clean --drop X/drop-all.txt --out X/merged
+//   node tools/deep-import.mjs --in X/merged --strict --partial --out deep --rejects-tsv ux/deep-rejects-batch10.tsv
+// The numbers-pairs re-id map moves the three bare "sum" rows to sum.45 / sum.14 / sum.56 row ids that already hold rows: re-id
+// clash, so the bare rows are dropped and the existing rows are kept (not overwritten).
+//   P1 tools/deep-layers.mjs: --add (a layer that adds the row ids it does not find), --drop FILE (after every layer), a header
+//      line in a re-id map or a drop list is skipped; --layer unchanged
+//   P2 the committed deep/: counts per system, nothing rejected, coverage gaps; numbers pair.1-9 and the bare "sum" rows gone,
+//      sum.45 / sum.14 / sum.56 kept; the 15 rejects-batch8 rows committed, the 12 superseded ids neither committed nor listed
+//   P3 writer / developer wording: the four systems Codex cleaned (birthday, zodiac, palm, pet) hold none of the author-style
+//      phrases removed there; no row anywhere names the content bank or a day code (ordinary uses of คลัง, such as stock in a
+//      store room or a treasury, stay allowed)
+//   P4 size: deep/ total within 11.5 MiB; per-file caps of S42a D12; digests of the six systems fix6 changed
+const test = require("node:test");
+const assert = require("node:assert/strict");
+const fs = require("node:fs");
+const os = require("node:os");
+const path = require("node:path");
+const zlib = require("node:zlib");
+const crypto = require("node:crypto");
+const { spawnSync } = require("node:child_process");
+
+const ROOT = path.join(__dirname, "..", "..");
+const DEEP = path.join(ROOT, "deep");
+const LAYERS = path.join(ROOT, "tools", "deep-layers.mjs");
+const ALL = ["tarot", "birthday", "zodiac", "palm", "face", "astro", "compat", "iching", "pet", "taksa", "lek7", "dream", "luckycolor", "lifegraph",
+  "planner", "numbers"];
+const line = (id, t) => JSON.stringify({ row_id: id, why: t });
+const run = args => spawnSync(process.execPath, [LAYERS, ...args], { encoding: "utf8", timeout: 120000 });
+
+test("P1 deep-layers --add, --drop and header lines", () => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), "deep-s42p-")), B = path.join(dir, "base"), A = path.join(dir, "add"), C = path.join(dir, "clean");
+  const R = path.join(dir, "reid"), OUT = path.join(dir, "out"), DROP = path.join(dir, "drop.txt");
+  for (const d of [B, A, C, R]) fs.mkdirSync(d);
+  fs.writeFileSync(path.join(B, "s-all.jsonl"), [line("s.a", "a0"), line("s.b", "b0"), line("s.c", "c0"), line("s.c", "c1"), line("s.d", "d0"), line("s.e", "e0")].join("\n") + "\n");
+  // re-id map with a header line; s.e -> s.d clashes (kept), s.e dropped
+  fs.writeFileSync(path.join(R, "s-reid-map.tsv"), "old_row_id\tnew_row_id\tfile:line\ns.e\ts.d\tkb.js:1\n");
+  fs.writeFileSync(path.join(R, "s-x.jsonl"), line("s.d", "t-clash") + "\n");
+  // --add: replaces s.a, adds s.n (own file), a conflict for s.q (two rows) is neither added nor applied
+  fs.writeFileSync(path.join(A, "fix.jsonl"), [line("s.a", "t-a1"), line("s.n", "t-n"), line("s.q", "t-q1"), line("s.q", "t-q2")].join("\n") + "\n");
+  // a plain layer after it: s.n can be replaced now; s.z is an orphan (never added by --layer)
+  fs.writeFileSync(path.join(C, "c.jsonl"), [line("s.n", "t-n2"), line("s.z", "t-z")].join("\n") + "\n");
+  // drop list with a header line: s.c (both lines) dropped, s.y not found
+  fs.writeFileSync(DROP, "row_id\treason\ns.c\tpositional only\ns.y\tgone\n");
+  const o = run(["--in", B, "--reid", R, "--add", A, "--layer", C, "--drop", DROP, "--out", OUT, "--json"]);
+  assert.equal(o.status, 0, o.stderr);
+  const rep = JSON.parse(o.stdout);
+  assert.deepEqual(fs.readdirSync(OUT).sort(), ["fix.jsonl", "s-all.jsonl", "s-x.jsonl"]);
+  const read = f => fs.readFileSync(path.join(OUT, f), "utf8").split("\n").filter(Boolean);
+  assert.deepEqual(read("s-all.jsonl"), [line("s.a", "t-a1"), line("s.b", "b0"), line("s.d", "d0")]);
+  assert.deepEqual(read("fix.jsonl"), [line("s.n", "t-n2")]);
+  assert.deepEqual(read("s-x.jsonl"), []);
+  assert.deepEqual([rep.reid.maps, rep.reid.dropped, rep.reid.clash, rep.reid.orphan], [1, 1, ["s.d"], []]);
+  assert.deepEqual([rep.layers[0].replaced, rep.layers[0].added, rep.layers[0].conflicts, rep.layers[0].orphans], [1, ["s.n"], ["s.q"], []]);
+  assert.deepEqual([rep.layers[1].replaced, rep.layers[1].orphans, rep.layers[1].added], [1, ["s.z"], undefined]);
+  assert.deepEqual(rep.drop, { listed: 2, dropped: 2, missing: ["s.y"] });
+  for (const t of ["a0", "t-a1", "t-n", "t-q1", "t-clash", "t-z"]) assert.ok(!o.stdout.includes("\"" + t + "\""), "row text: " + t);
+  // an added row whose file name is also a base file name is refused
+  fs.writeFileSync(path.join(A, "s-all.jsonl"), line("s.m", "t-m") + "\n");
+  assert.notEqual(run(["--in", B, "--add", A, "--out", OUT]).status, 0);
+  assert.equal(run(["--in", B, "--layer", C, "--out", OUT, "--drop"]).status, 2, "--drop without a file");
+  assert.equal(run(["--in", B, "--layer", C, "--out", OUT, "--drop", path.join(dir, "none.txt")]).status, 2, "--drop with a missing file");
+});
+
+/* ---------------- the committed deep/ ---------------- */
+const json = rel => JSON.parse(fs.readFileSync(path.join(DEEP, rel), "utf8"));
+const INDEX = json("index.json"), MAN = json("manifest.json");
+function committed() {
+  const rows = [];
+  for (const [system, L] of Object.entries(INDEX.files)) for (const [lang, A] of Object.entries(L)) for (const [area, f] of Object.entries(A)) {
+    const j = json(f.replace(/\?.*$/, ""));
+    for (const [id, o] of Object.entries(j.items)) for (const [ori, r] of Object.entries(o)) rows.push({ system, item_id: id, area, orientation: ori, lang, ...r });
+  }
+  return rows;
+}
+const ROWS = committed();
+const textsOf = r => [r.why, ...r.deep_points, r.time_hint, ...r.actions, ...r.question_hooks];
+const FIX = ["palm.life.short.work.na", "palm.minor.sun.yes.study.na", "palm.minor.marriage.no.family.na", "palm.minor.bracelet.no.money.na",
+  "palm.pinky.long.family.na", "palm.pinky.medium.family.na", "face.mouth.note.up.family.na", "face.mouth.lip.lowerFull.family.na",
+  "face.chin.pointed.overview.na", "face.chin.broad.overview.na", "face.chin.pointed.work.na", "face.chin.broad.work.na", "face.chin.broad.family.na",
+  "face.chin.pointed.study.na", "dream.sym.ex.overview.na"];
+const SUPERSEDED = ["palm.minor.sun.yes.social.na", "palm.minor.marriage.no.social.na", "palm.pinky.long.social.na", "palm.pinky.medium.social.na",
+  "face.mouth.note.up.social.na", "face.mouth.lip.lowerFull.social.na", "face.chin.narrow.overview.na", "face.chin.wide.overview.na",
+  "face.chin.narrow.work.na", "face.chin.wide.work.na", "face.chin.wide.family.na", "face.chin.narrow.study.na"];
+
+test("P2 the committed deep/: counts, no rejects, numbers positional rows gone, fix rows in", () => {
+  assert.deepEqual(Object.keys(INDEX.files), ALL);
+  const count = s => ROWS.filter(r => r.system === s).length;
+  assert.deepEqual(ALL.map(count), [1092, 56, 84, 267, 348, 207, 147, 210, 153, 384, 63, 324, 99, 96, 252, 624]);
+  assert.equal(ROWS.length, 4406);
+  assert.equal(MAN.totals.rows, 4406);
+  assert.deepEqual(MAN.import.rejected, []);
+  assert.equal(MAN.import.missing.length, 33);
+  // numbers: pair.1-9 (27 rows, dropped.txt) and the three bare "sum" rows are gone; their keys are coverage gaps now
+  assert.deepEqual(ROWS.filter(r => r.system === "numbers" && /^(pair\.[1-9]|sum)$/.test(r.item_id)).map(r => r.row_id), []);
+  for (const id of ["pair.1", "pair.5", "pair.9", "sum"]) assert.ok(MAN.import.missing.includes("numbers." + id + ".overview.na.th"), id);
+  const have = new Set(ROWS.map(r => r.row_id));
+  for (const id of ["numbers.sum.45.overview.na", "numbers.sum.14.work.na", "numbers.sum.56.money.na"]) assert.ok(have.has(id), id + " kept");
+  for (const id of ["numbers.pair.01.overview.na", "numbers.pair.10.overview.na"]) assert.ok(have.has(id), id + ": two-digit pairs untouched");
+  for (const id of FIX) assert.ok(have.has(id), id);
+  for (const id of SUPERSEDED) assert.ok(!have.has(id), id);
+});
+
+test("P3 writer / developer wording is gone where Codex cleaned it; ordinary words stay allowed", () => {
+  const FOUR = ["birthday", "zodiac", "palm", "pet"];
+  const AUTHOR = ["โดยไม่วินิจฉัย", "โดยไม่ชี้นำการลงทุน", "ความหมายเดิม", "คำอ่านนี้", "ในคำอ่าน", "รหัส"];
+  for (const r of ROWS.filter(x => FOUR.includes(x.system))) {
+    const t = textsOf(r).join(" ");
+    for (const p of AUTHOR) assert.ok(!t.includes(p), r.row_id + ": " + p);
+  }
+  // naming the content bank or a day code, anywhere (precise forms only: "stock in the store room" or "treasury" are not matched)
+  const BANK = /รหัสวัน|(?:ใช้|อ้าง|อ้างอิง|ตาม)รหัส|คลัง(?:วันเกิด|ความหมาย|ระบุ|นี้|เป็น|ที่|เพื่อ|\s*คือ)|จากคลัง/;
+  for (const r of ROWS) assert.doesNotMatch(textsOf(r).join(" "), BANK, r.row_id);
+  assert.doesNotMatch("เทียบยอดของในคลังกับใบส่งของ คลังทรัพย์", BANK, "ordinary uses stay allowed");
+});
+
+test("P4 size within 11.5 MiB and the per-file caps; the six changed systems' digests", () => {
+  let total = 0;
+  for (const p of fs.readdirSync(DEEP, { recursive: true })) {
+    const f = path.join(DEEP, p);
+    if (!fs.statSync(f).isFile()) continue;
+    const b = fs.readFileSync(f);
+    total += b.length;
+    if (String(p).includes(path.sep)) assert.ok(b.length <= 600 * 1024 && zlib.gzipSync(b, { level: 9 }).length <= 150 * 1024, p);
+  }
+  assert.ok(total <= 11.5 * 1024 * 1024, "deep/ total " + total);
+  const PIN = { birthday: "LmsFNjdUjH90twi2hDlrGJ", zodiac: "ItAhicse1ASoUw_YAByIlY", palm: "NvxtWu63CH3fLr98GXBy0Z", face: "BlTj0Ac8wzfWvMFsXha9J1",
+    dream: "rrPwjM8CLAe7w4hLkyrZSc", numbers: "AD52wsYqHfaljEzm-ulZCl" };
+  const got = {};
+  for (const s of Object.keys(PIN)) {
+    const L = INDEX.files[s], h = crypto.createHash("sha256");
+    for (const l of Object.keys(L).sort()) for (const a of Object.keys(L[l]).sort()) {
+      const p = L[l][a].replace(/\?.*$/, "");
+      h.update(p + "\0");
+      h.update(fs.readFileSync(path.join(DEEP, p)));
+    }
+    got[s] = h.digest("base64url").slice(0, 22);
+  }
+  assert.deepEqual(got, PIN);
+});
