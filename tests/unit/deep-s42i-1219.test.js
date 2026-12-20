@@ -34,6 +34,11 @@
 //   config); I3 SYSTEM_OF + compat / pet (exactly their files, were null); I4 compat / pet: null -> exactly their own keys {one: true},
 //   OUTSIDE drops compat / pet and adds the near-miss names petread / compat-v2; I5 the sampled set still the 12 (compat / pet have
 //   no buildFacts: deep-s42o O3 samples them). Equal or stricter.
+// RE-LOCK relock3 (2026-12-20, slot S44b deep-s44b-1220, OWNER APPROVED entry 189 (2026-12-20): EN / ZH rows for tarot / birthday /
+//   zodiac / palm / face under ?beta=1; ~/LENSIQ-field/evals/deep-s42i-1219/relock3/): I2 fortune-deep.js?v=5 (was ?v=4), same pages
+//   and order; I7 an English / Chinese reading of those five reads the index and only its own language's files, and any block it
+//   draws carries that language (was: nothing, no request); every other system in EN / ZH and every other language still draw and
+//   fetch nothing.
 const test = require("node:test");
 const assert = require("node:assert/strict");
 const fs = require("node:fs");
@@ -114,7 +119,7 @@ test("I1 off by default on every page; kiosk / booth and a customer bundle never
   }
 });
 
-test("I2 ?beta=1: fortune-deep.js?v=4 once, after the paid layer (luckycolor / planner: after fortune-ai.js; compat / petread: first), on the 16 pages", () => {
+test("I2 ?beta=1: fortune-deep.js?v=5 once, after the paid layer (luckycolor / planner: after fortune-ai.js; compat / petread: first), on the 16 pages", () => {
   const got = [];
   for (const p of ALL_PAGES) {
     const doc = fakeDoc(), win = runConfig({ doc, page: p, search: "?beta=1" });
@@ -122,12 +127,12 @@ test("I2 ?beta=1: fortune-deep.js?v=4 once, after the paid layer (luckycolor / p
     const s = deepScripts(doc), name = p.replace(/\.html$/, "");
     if (!s.length) continue;
     got.push(name);
-    assert.deepEqual(s, ["fortune-deep.js?v=4"], p);
+    assert.deepEqual(s, ["fortune-deep.js?v=5"], p);
     const all = scripts(doc), first = ["luckycolor", "planner"].includes(name) ? all.find(x => /^fortune-ai\.js\?v=\d+$/.test(x)) : "fortune-paid.js?v=1";
     // relock2: compat / petread: no paid layer, no fortune-ai.js from the config (the pages load it): the first script added
-    if (["compat", "petread"].includes(name)) assert.equal(all.indexOf("fortune-deep.js?v=4"), 0, p + ": " + all.join(","));
-    else assert.ok(first && all.indexOf(first) >= 0 && all.indexOf(first) < all.indexOf("fortune-deep.js?v=4"), p + ": after " + first);
-    const again = fakeDoc(["fortune-deep.js?v=4"]);
+    if (["compat", "petread"].includes(name)) assert.equal(all.indexOf("fortune-deep.js?v=5"), 0, p + ": " + all.join(","));
+    else assert.ok(first && all.indexOf(first) >= 0 && all.indexOf(first) < all.indexOf("fortune-deep.js?v=5"), p + ": after " + first);
+    const again = fakeDoc(["fortune-deep.js?v=5"]);
     runConfig({ doc: again, page: p, search: "?beta=1" });
     assert.deepEqual(deepScripts(again), [], p + ": not twice");
   }
@@ -367,13 +372,21 @@ test("I6 on the page: one block with one item for a nine-system reading; dream e
   assert.equal(ai.requests.length, 0, "numbers AI-mode: no request");
 });
 
-test("I7 languages: Thai rows only; English, Chinese or another language draws nothing and fetches nothing", async () => {
+test("I7 languages: EN / ZH rows for the five systems only (relock3); any other language, or EN / ZH elsewhere, draws and fetches nothing", async () => {
   assert.equal(DP.langOf("th"), "th"); assert.equal(DP.langOf("th-TH"), "th"); assert.equal(DP.langOf("en-GB"), "en"); assert.equal(DP.langOf("zh-Hans"), "zh");
   for (const l of ["ja", "ko", "vi", "lo", "my", "", null, undefined, "x-th"]) assert.equal(DP.langOf(l), null, String(l));
+  const FIVE = { tarot: "tarot", horoscope: "birthday", zodiac: "zodiac", palm: "palm", face: "face" }; // relock3 (S44b, owner entry 189)
   for (const lang of ["en", "zh", "ja", "fr"]) for (const domain of Object.keys(SYSTEM_OF)) {
     const p = page({ lang });
     p.doc.documentElement.attrs.lang = lang;
     await p.reading(facts1(domain, ["animal.1", "card.past.m00", "thai.day.1", "life.long", "hex.1", "sym.snake", "pair.24", "tk.sri.1", "l7.1.neutral", "lg.maha.1"]));
+    if (["en", "zh"].includes(lang) && Object.prototype.hasOwnProperty.call(FIVE, domain)) {
+      const got = paths(p);
+      assert.equal(got[0], "index.json", lang + " " + domain + ": the index first");
+      for (const f of got.slice(1)) assert.ok(f.startsWith(FIVE[domain] + "/" + lang + "/"), lang + " " + domain + ": only its own language's files: " + f);
+      for (const b of deepBlock(p.container)) assert.equal(b.getAttribute("lang"), lang === "zh" ? "zh-Hans" : "en", lang + " " + domain);
+      continue;
+    }
     assert.equal(deepBlock(p.container).length, 0, lang + " " + domain + ": nothing");
     assert.equal(p.requests.length, 0, lang + " " + domain + ": no request, not even the index");
   }

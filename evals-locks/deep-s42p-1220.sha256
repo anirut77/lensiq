@@ -3,3 +3,9 @@ c7822d1b23d64a5722148ce265dcfe0ca336b507730ef1c51c6f6d9cf023b9e9  deep-s42p-1220
 6c5a0d233e0d8c1496d7b06175a87c6e8ba2a0393f76b72030cea9661928a5b2  NOTE.txt
 c7822d1b23d64a5722148ce265dcfe0ca336b507730ef1c51c6f6d9cf023b9e9  tests/unit/deep-s42p-1220.test.js  # repo file (same commit as lock 2026-12-19T17:22:54Z; field: ~/LENSIQ-field/evals/deep-s42p-1220/deep-s42p-1220.test.js)
 # field only NOTE.txt (lock 2026-12-19T17:22:54Z: no repo file uses it)
+# RE-LOCK relock2 (2026-12-20, branch integ-deep-s44b-1220, OWNER APPROVED owner entry 189): EN / ZH deep rows (S44b) ... full reason: ~/LENSIQ-field/evals/deep-s42p-1220/relock2/REASON.txt
+# locked 2026-12-20T03:29:20Z (tools/eval-guard.mjs lock, 2 files)
+12e5a94388663c8d102b3e879c7f44afc683ad6288a02a7c0b201723b20a5d1c  relock2/tests/unit/deep-s42p-1220.test.js
+48c1c10f42d0f6693162f99d2db21a776234e4d71f5b0f5b3e816f539062c655  relock2/REASON.txt
+12e5a94388663c8d102b3e879c7f44afc683ad6288a02a7c0b201723b20a5d1c  tests/unit/deep-s42p-1220.test.js  # repo file (same commit as lock 2026-12-20T03:29:20Z; field: ~/LENSIQ-field/evals/deep-s42p-1220/relock2/tests/unit/deep-s42p-1220.test.js)
+# field only relock2/REASON.txt (lock 2026-12-20T03:29:20Z: no repo file uses it)

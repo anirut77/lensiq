@@ -14,6 +14,11 @@
 //   J1 counts of this import per system, total, rejected rows by rule, missing coverage keys
 //   J2 the 9 fix4 ids: 6 are committed now, the 3 still refused by the site filter are listed in the manifest as R08-unsafe only
 //   J3 the committed fix4 rows pass the importer with --strict (0 row errors) and every text passes the site filters
+// RE-LOCK relock4 (2026-12-20, slot S44b deep-s44b-1220 on main 067d6ead, OWNER APPROVED: owner entry 189 (2026-12-20): EN / ZH deep
+//   rows for tarot / birthday / zodiac / palm / face under ?beta=1, per-language R07 table, item_name optional, deep/ cap 17 MiB;
+//   ~/LENSIQ-field/evals/deep-s42j-1218/relock4/): J1 Thai counts unchanged (count restricted to th) + EN / ZH counts per system; rows
+//   4406 -> 7753; rejected 0 -> 347; byRule {} -> {R08-unsafe 332, R09-finance 18, R08-hardlimit 14, R09-medical 2, R09-purchase 3};
+//   missing 33 -> 378.
 const test = require("node:test");
 const assert = require("node:assert/strict");
 const fs = require("node:fs");
@@ -46,18 +51,21 @@ const textsOf = r => [r.why, ...r.deep_points, r.time_hint, ...r.actions, ...r.q
 
 test("J1 counts of this import", () => {
   assert.deepEqual(Object.keys(INDEX.files), ALL);
-  const count = s => ROWS.filter(r => r.system === s).length;
+  const count = s => ROWS.filter(r => r.system === s && r.lang === "th").length; // relock4 (S44b): Thai rows; EN / ZH below
   // relock1 (S42l, standing approval owner entry 173): the counts of the S42l import
   // relock2 (S42m, owner entry 183 + standing approval 173): the counts of the S42m import (24 compat / pet re-id rows accepted)
   // relock3 (S42p, standing approval owner entry 173; fix6 of owner entry 184): the counts of the S42p import
   assert.deepEqual(ALL.map(count), [1092, 56, 84, 267, 348, 207, 147, 210, 153, 384, 63, 324, 99, 96, 252, 624]);
-  assert.equal(ROWS.length, 4406);
-  assert.equal(MAN.totals.rows, 4406);
-  assert.equal(MAN.import.rejected.length, 0);
+  // relock4 (S44b, OWNER APPROVED entry 189): + the EN / ZH rows of the five systems; the Thai counts above unchanged
+  const lc = (s, l) => ROWS.filter(r => r.system === s && r.lang === l).length;
+  assert.deepEqual(["tarot", "birthday", "zodiac", "palm", "face"].map(s => [lc(s, "en"), lc(s, "zh")]), [[888, 1066], [49, 56], [73, 84], [226, 262], [299, 344]]);
+  assert.equal(ROWS.length, 7753);
+  assert.equal(MAN.totals.rows, 7753);
+  assert.equal(MAN.import.rejected.length, 347); // relock4: EN / ZH rows failing R08 / R09 stay rejected (S46)
   const byRule = {};
   for (const x of MAN.import.rejected) for (const r of x.rules) byRule[r] = (byRule[r] || 0) + 1;
-  assert.deepEqual(byRule, {});
-  assert.equal(MAN.import.missing.length, 33);
+  assert.deepEqual(byRule, { "R08-unsafe": 332, "R09-finance": 18, "R08-hardlimit": 14, "R09-medical": 2, "R09-purchase": 3 }); // relock4
+  assert.equal(MAN.import.missing.length, 378); // relock4: + the EN / ZH coverage gaps
   const have = new Set(ROWS.map(r => r.row_id));
   for (const x of MAN.import.rejected) assert.ok(!have.has(x.row_id), "rejected but committed: " + x.row_id);
 });

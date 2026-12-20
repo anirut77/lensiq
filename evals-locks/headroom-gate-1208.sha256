@@ -54,3 +54,9 @@ a67c91acf1ecb5f606958b786e1a013779119efc9ad44c8ebf2f1799038e2d69  tests/unit/gat
 fe5b05d500fc97c049ae85a440baf17e1caca763f8ff0fa8fb35dc29546d687d  relock15/tests/unit/gate-notice-headroom.test.js
 b396ddbf69c91677053c609e94514b80d0b60add90b3660a395ec1e933dd080d  relock15/REASON.txt
 fe5b05d500fc97c049ae85a440baf17e1caca763f8ff0fa8fb35dc29546d687d  tests/unit/gate-notice-headroom.test.js  # repo file (same commit as lock 2026-12-19T17:18:19Z; field: ~/LENSIQ-field/evals/headroom-gate-1208/relock15/tests/unit/gate-notice-headroom.test.js)
+# RE-LOCK relock16 (2026-12-20, branch integ-deep-s44b-1220, OWNER APPROVED owner entry 189): EN / ZH deep rows (S44b) ... full reason: ~/LENSIQ-field/evals/headroom-gate-1208/relock16/REASON.txt
+# locked 2026-12-20T03:29:20Z (tools/eval-guard.mjs lock, 2 files)
+b6992514a057ebdea5ff6c10bc5ccedfb08c79745a2264ce9763f82dd0be3d82  relock16/tests/unit/gate-notice-headroom.test.js
+72d44d4b3d3048a1233e81048a60bc1ebe8bc647b333b1840b063d05d44b17f7  relock16/REASON.txt
+b6992514a057ebdea5ff6c10bc5ccedfb08c79745a2264ce9763f82dd0be3d82  tests/unit/gate-notice-headroom.test.js  # repo file (same commit as lock 2026-12-20T03:29:20Z; field: ~/LENSIQ-field/evals/headroom-gate-1208/relock16/tests/unit/gate-notice-headroom.test.js)
+# field only relock16/REASON.txt (lock 2026-12-20T03:29:20Z: no repo file uses it)

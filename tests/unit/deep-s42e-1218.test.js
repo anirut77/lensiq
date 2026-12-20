@@ -34,6 +34,11 @@
 //   west.love / pet cat: null -> exactly their own key {one: true}; the null cases keep faceread / lucky / plan and add the near-miss
 //   domains petread / compat-v2; the index-injection check keeps horoscope and uses fengshui for an unread system, and an injected
 //   compat file is now taken exactly. Equal or stricter.
+// RE-LOCK relock11 (2026-12-20, slot S44b deep-s44b-1220 on main 067d6ead, OWNER APPROVED: owner entry 189 (2026-12-20): EN / ZH deep
+//   rows for tarot / birthday / zodiac / palm / face under ?beta=1, per-language R07 table, item_name optional, deep/ cap 17 MiB;
+//   ~/LENSIQ-field/evals/deep-s42e-1218/relock11/): E8 "Thai only" -> Thai plus EN / ZH for the five systems only; rows 4406 -> 7753
+//   (Thai counts unchanged); rejected 0 -> 347 (R08 / R09 only: byRule {} -> {R08-unsafe 332, R09-finance 18, R08-hardlimit 14,
+//   R09-medical 2, R09-purchase 3}); deep/ cap 11.5 MiB -> 17 MiB exactly; per-file caps unchanged.
 const test = require("node:test");
 const assert = require("node:assert/strict");
 const fs = require("node:fs");
@@ -201,21 +206,26 @@ test("E8 this import: counts per system, draft status, rejected ids listed, tota
   // relock5 (S42m, owner entry 183 + standing approval 173): the counts of the S42m import (24 compat / pet re-id rows accepted)
   // relock9 (S42p, standing approval owner entry 173; fix6 of owner entry 184): the counts of the S42p import
   assert.deepEqual(SYSTEMS.map(count), [1092, 56, 84, 267, 348, 207, 147, 210, 153, 384, 63, 324, 99, 96, 252, 624]);
-  assert.equal(ROWS.length, 4406);
-  assert.equal(MAN.totals.rows, 4406);
+  // relock11 (S44b, OWNER APPROVED entry 189): the Thai counts above unchanged; + 3347 EN / ZH rows of the five systems
+  assert.equal(ROWS.length, 7753);
+  assert.equal(MAN.totals.rows, 7753);
   assert.ok(ROWS.every(r => r.status === "draft"), "every row is a draft");
-  assert.ok(ROWS.every(r => r.lang === "th"), "Thai only in this import");
-  assert.equal(MAN.import.rejected.length, 0);
+  assert.ok(ROWS.every(r => r.lang === "th" || (["en", "zh"].includes(r.lang) && ["tarot", "birthday", "zodiac", "palm", "face"].includes(r.system))),
+    "Thai, plus EN / ZH for tarot / birthday / zodiac / palm / face only (relock11; was Thai only)");
+  assert.equal(MAN.import.rejected.length, 347);
+  assert.ok(MAN.import.rejected.every(x => /\.(en|zh)$/.test(x.row_id)), "relock11: only EN / ZH rows rejected");
   const have = new Set(ROWS.map(r => r.row_id));
   for (const x of MAN.import.rejected) assert.ok(!have.has(x.row_id), "rejected but committed: " + x.row_id);
   // relock1: the 10 rows came back as fix3 replacement rows; E1 (strict) and E3 (no foreign script in a TH row) hold for them
   for (const id of FOREIGN10) assert.ok(!have.has(id) || ROWS.filter(r => r.row_id === id).every(r => !textsOf(r).some(t => /[֐-׿؀-ۿЀ-ӿ가-힯぀-ヿ一-鿿]/.test(t))), id);
   const byRule = {};
   for (const x of MAN.import.rejected) for (const r of x.rules) byRule[r] = (byRule[r] || 0) + 1;
-  assert.deepEqual(byRule, {});
+  // relock11: R08 / R09 rejects of the EN / ZH import stay rejected (their rewrite is S46); no other rule
+  assert.deepEqual(byRule, { "R08-unsafe": 332, "R09-finance": 18, "R08-hardlimit": 14, "R09-medical": 2, "R09-purchase": 3 });
   const total = walk(DEEP).reduce((s, p) => s + fs.statSync(path.join(DEEP, p)).size, 0);
   // relock1 (owner entry 176, parked 151): cap raised to fit batch 4 (lazy-loaded on tap, never precached); per-file caps of
   // S42a D12 (600 KB raw / 150 KB gzip) unchanged
   // relock3 (S42l, owner entry 181): cap raised to fit batch 5 (stated need 11.5 MiB); per-file caps unchanged
-  assert.ok(total <= 11.5 * 1024 * 1024, "deep/ total " + total + " B");
+  // relock11 (S44b, OWNER APPROVED entry 189): cap 17 MiB exactly for the EN / ZH rows; per-file caps unchanged
+  assert.ok(total <= 17 * 1024 * 1024, "deep/ total " + total + " B");
 });

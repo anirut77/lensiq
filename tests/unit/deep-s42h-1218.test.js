@@ -43,6 +43,12 @@
 //   their pages' adapters; ~/LENSIQ-field/evals/deep-s42h-1218/relock9/): H6 compat / pet resolve to exactly the indexed file (were
 //   null) and give exactly the same three keys {one: true} (were null); faceread / petread / lifecal still nothing, plus the near-miss
 //   compat-v2. Equal or stricter.
+// RE-LOCK relock10 (2026-12-20, slot S44b deep-s44b-1220 on main 067d6ead, OWNER APPROVED: owner entry 189 (2026-12-20): EN / ZH deep
+//   rows for tarot / birthday / zodiac / palm / face under ?beta=1, per-language R07 table, item_name optional, deep/ cap 17 MiB;
+//   ~/LENSIQ-field/evals/deep-s42h-1218/relock10/): H3 Thai counts unchanged + EN / ZH counts per system (tarot 888 / 1066, birthday 49 /
+//   56, zodiac 73 / 84, palm 226 / 262, face 299 / 344; none elsewhere); rows 4406 -> 7753; rejected 0 -> 347 (R08 / R09 only); missing
+//   33 -> 378. H4 lang "th" -> th, or en / zh for the five systems with a non-empty item_name free of dev notes; dev-note and script
+//   rules per the row's own language (devNote(t, lang), FOREIGN[lang]); item_th still required.
 const test = require("node:test");
 const assert = require("node:assert/strict");
 const fs = require("node:fs");
@@ -172,19 +178,23 @@ test("H3 deep/ holds exactly the eleven systems; counts of this import", () => {
   assert.deepEqual(Object.keys(INDEX.orientations), ALL);
   assert.deepEqual(Object.keys(MAN.systems), ALL);
   assert.deepEqual([...new Set(walk(DEEP).filter(p => p.includes("/")).map(p => p.split("/")[0]))].sort(), ALL.slice().sort());
-  const count = s => ROWS.filter(r => r.system === s).length;
+  const count = s => ROWS.filter(r => r.system === s && r.lang === "th").length; // relock10 (S44b): the Thai rows; EN / ZH below
   // relock1 (S42j, standing approval owner entry 173; fix4 layer of entry 177): the counts of the S42j import
   // relock2 (S42l, standing approval owner entry 173; batch 5 + fix5 of entries 179 / 180 / 181): the counts of the S42l import
   // relock4 (S42m, owner entry 183 + standing approval 173): the counts of the S42m import (24 compat / pet re-id rows accepted)
   // relock8 (S42p, standing approval owner entry 173; fix6 of owner entry 184): the counts of the S42p import
   assert.deepEqual(ALL.map(count), [1092, 56, 84, 267, 348, 207, 147, 210, 153, 384, 63, 324, 99, 96, 252, 624]);
-  assert.equal(ROWS.length, 4406);
-  assert.equal(MAN.totals.rows, 4406);
-  assert.equal(MAN.import.rejected.length, 0);
+  // relock10 (S44b, OWNER APPROVED entry 189): + the EN / ZH rows of tarot / birthday / zodiac / palm / face (nothing else changed)
+  const lc = (s, l) => ROWS.filter(r => r.system === s && r.lang === l).length;
+  assert.deepEqual(["tarot", "birthday", "zodiac", "palm", "face"].map(s => [lc(s, "en"), lc(s, "zh")]), [[888, 1066], [49, 56], [73, 84], [226, 262], [299, 344]]);
+  assert.equal(ROWS.filter(r => r.lang !== "th" && !["tarot", "birthday", "zodiac", "palm", "face"].includes(r.system)).length, 0);
+  assert.equal(ROWS.length, 7753);
+  assert.equal(MAN.totals.rows, 7753);
+  assert.equal(MAN.import.rejected.length, 347);
   const byRule = {};
   for (const x of MAN.import.rejected) for (const r of x.rules) byRule[r] = (byRule[r] || 0) + 1;
-  assert.deepEqual(byRule, {});
-  assert.equal(MAN.import.missing.length, 33);
+  assert.deepEqual(byRule, { "R08-unsafe": 332, "R09-finance": 18, "R08-hardlimit": 14, "R09-medical": 2, "R09-purchase": 3 }, "relock10: R08 / R09 only");
+  assert.equal(MAN.import.missing.length, 378);
   const have = new Set(ROWS.map(r => r.row_id));
   for (const x of MAN.import.rejected) assert.ok(!have.has(x.row_id), "rejected but committed: " + x.row_id);
 });
@@ -202,9 +212,11 @@ test("H4 every committed row passes the CLI with --strict; no duplicates; drafts
     assert.ok(!ids.has(r.row_id) && !keys.has(k), "duplicate " + r.row_id);
     ids.add(r.row_id); keys.add(k);
     assert.equal(r.status, "draft");
-    assert.equal(r.lang, "th");
+    // relock10 (S44b, OWNER APPROVED entry 189): Thai, or EN / ZH for the five systems with item_name; each row's own script rule
+    assert.ok(r.lang === "th" || (["en", "zh"].includes(r.lang) && ["tarot", "birthday", "zodiac", "palm", "face"].includes(r.system)), r.row_id);
+    if (r.lang !== "th") assert.ok(typeof r.item_name === "string" && r.item_name.trim() !== "" && !d.devNote(r.item_name, r.lang), r.row_id);
     assert.ok(typeof r.item_th === "string" && r.item_th.trim() !== "", r.row_id);
-    for (const t of textsOf(r)) { assert.equal(d.devNote(t, "th"), false, r.row_id); assert.doesNotMatch(t, d.FOREIGN.th, r.row_id); }
+    for (const t of textsOf(r)) { assert.equal(d.devNote(t, r.lang), false, r.row_id); assert.doesNotMatch(t, d.FOREIGN[r.lang], r.row_id); }
     assert.equal(d.devNote(r.item_th, "th"), false, r.row_id);
   }
   const raw = fs.readFileSync(path.join(DEEP, "manifest.json"), "utf8");
