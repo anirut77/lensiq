@@ -83,7 +83,10 @@ if (typeof window !== "undefined" && typeof document !== "undefined" && document
     if (page === "lifegraph") { R.west = LC.progressedSunChanges(b); R.curves = KB.lifeCurves(R.bazi, R.taksa, R.west); }
     st.res = R;
   }
-  var pz = function (p) { return '<span class="lc-gz"><b style="--c:' + EL_TXT[LC.STEM_EL[p.stem]] + '">' + LC.STEMS[p.stem] + '</b><b style="--c:' + EL_TXT[LC.BRANCH_EL[p.branch]] + '">' + LC.BRANCHES[p.branch] + "</b></span>"; };
+  var pz = function (p) {
+    return '<span class="lc-gz"><b style="--c:' + EL_TXT[LC.STEM_EL[p.stem]] + '">' + LC.STEMS[p.stem] +
+      '</b><b style="--c:' + EL_TXT[LC.BRANCH_EL[p.branch]] + '">' + LC.BRANCHES[p.branch] + "</b></span>";
+  };
   var bar = function (label, v, col) { return '<div class="elbar"><span>' + esc(label) + '</span><i style="--w:' + Math.max(2, v) + "%;--c:" + col + '"></i><b>' + v + "%</b></div>"; };
 
   /* ---------- 八字 ---------- */
