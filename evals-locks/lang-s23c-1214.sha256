@@ -8,3 +8,8 @@
 820fe55fd0ffafd26946732522b5de40ec9ad73988d961c85989803b288e4e7d  relock3/tests/unit/lang-s23c-1214.test.js
 aa40434fad8e4ff2a478f0f2766a3be46d1a628b21324e4f0c1f012f009264b8  relock3/REASON.txt
 820fe55fd0ffafd26946732522b5de40ec9ad73988d961c85989803b288e4e7d  tests/unit/lang-s23c-1214.test.js  # repo file (same commit as lock 2026-12-20T01:22:34Z; field: ~/LENSIQ-field/evals/lang-s23c-1214/relock3/tests/unit/lang-s23c-1214.test.js)
+# RE-LOCK relock4 (2026-12-20, branch integ-ux-s43e-1220, OWNER-APPROVED owner entry 187 / parked 161): S12 pin only: lifecal-ui.js sha256 re-pinned after a format-only wrap of pz() (no Thai text or logic change); no assertion changed. Full reason: ~/LENSIQ-field/evals/lang-s23c-1214/relock4/REASON.txt
+# locked 2026-12-20T01:24:22Z (tools/eval-guard.mjs lock, 2 files)
+e3d550d673f11d5b561d8d56db6f7e4cf005778377db214ca79940a4779e28f4  relock4/tests/unit/lang-s23c-1214.test.js
+24254edb39efb4202d626a36b51d519a812900b96a928e867780eec0dbff1a77  relock4/REASON.txt
+e3d550d673f11d5b561d8d56db6f7e4cf005778377db214ca79940a4779e28f4  tests/unit/lang-s23c-1214.test.js  # repo file (same commit as lock 2026-12-20T01:24:22Z; field: ~/LENSIQ-field/evals/lang-s23c-1214/relock4/tests/unit/lang-s23c-1214.test.js)
