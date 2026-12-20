@@ -33,6 +33,15 @@
 //   / ZH): tarot IpEtVLCskprmFfRVVK1pVP -> Y6T0TzAnovcTVIIFJevCvA, palm 9eqOb8q7L67MiHd9q25bQa -> sIlI5xuqxZAJFH9qVHhbGr, face
 //   TUnW7-Khb3V72BNOHRK2lB -> hym8z4S-T1sKYEcIQkl5WC, dream rrPwjM8CLAe7w4hLkyrZSc -> SoxMHYZgoodx83j97TPIgu (the S45 relock4 value);
 //   birthday / zodiac unchanged from relock5. Digest-only; no count or assertion changed.
+// RE-LOCK relock7 (2026-12-20, slot S46 deep-s46-1220 on main 0b99931f, owner entry 190 (Codex fixlang, 343 EN / ZH rows rewritten for
+//   R08 / R09) + standing approval 173; importer and rules unchanged; ~/LENSIQ-field/evals/deep-s42m-1219/relock7/): M2 rows 7753 -> 7953
+//   (Thai unchanged); EN / ZH tarot 888 / 1066 -> 1016 / 1087, birthday 49 / 56 -> 51 / 56, zodiac 73 / 84 -> 74 / 84, palm 226 / 262 ->
+//   238 / 266, face 299 / 344 -> 327 / 348; rejected 347 -> 149; byRule R08 / R09 map -> {R04-replace-orphan 2, R08-unsafe 132, R07-deep
+//   6, R07-action 3, R09-finance 2, R09-purchase 3, R08-hardlimit 2, R09-medical 1} (R07 of rewritten rows under the unchanged EN / ZH
+//   table; 2 fixlang ids naming no base row); missing 378 -> 184. M3 digests (all languages): tarot Y6T0TzAnovcTVIIFJevCvA ->
+//   SGUNRLUQF7fV3CNR3d22Gx, birthday knSPjnXQR-z4kG3Wwag-OR -> IE7Da1dDVW6fhmGPuOMnWE, zodiac cbWGhsBz9iX4MeKiwcWRJP ->
+//   Nec2BwxLRnxy4NiVS5aZdL, palm sIlI5xuqxZAJFH9qVHhbGr -> 0vOja3zIRy498KmkNqkIxp, face hym8z4S-T1sKYEcIQkl5WC -> Wso3TR4P1NZH8RDUOYjJrJ
+//   (the other systems unchanged). Count / digest only.
 const test = require("node:test");
 const assert = require("node:assert/strict");
 const fs = require("node:fs");
@@ -123,18 +132,18 @@ test("M2 the committed deep/: compat / pet re-id rows in; counts; rejects by rul
   assert.deepEqual(ALL.map(count), [1092, 56, 84, 267, 348, 207, 147, 210, 153, 384, 63, 324, 99, 96, 252, 624]);
   // relock5 (S44b, OWNER APPROVED entry 189): + the EN / ZH rows of the five systems; the Thai counts above unchanged
   const lc = (s, l) => ROWS.filter(r => r.system === s && r.lang === l).length;
-  assert.deepEqual(["tarot", "birthday", "zodiac", "palm", "face"].map(s => [lc(s, "en"), lc(s, "zh")]), [[888, 1066], [49, 56], [73, 84], [226, 262], [299, 344]]);
-  assert.equal(ROWS.length, 7753);
-  assert.equal(MAN.totals.rows, 7753);
+  assert.deepEqual(["tarot", "birthday", "zodiac", "palm", "face"].map(s => [lc(s, "en"), lc(s, "zh")]), [[1016, 1087], [51, 56], [74, 84], [238, 266], [327, 348]]);
+  assert.equal(ROWS.length, 7953);
+  assert.equal(MAN.totals.rows, 7953);
   const reid = ROWS.filter(REID);
   assert.deepEqual([reid.filter(r => r.system === "pet").length, reid.filter(r => r.system === "compat").length], [18, 6]);
   for (const s of ["compat", "pet"]) for (const id of QUALIFIED[s]) assert.ok(ROWS.some(r => r.system === s && r.item_id === id && r.area === "overview"), s + " " + id);
-  assert.equal(MAN.import.rejected.length, 347); // relock5: EN / ZH rows failing R08 / R09 stay rejected (S46)
+  assert.equal(MAN.import.rejected.length, 149); // relock5: EN / ZH rows failing R08 / R09 stay rejected (S46)
   const byRule = {};
   for (const x of MAN.import.rejected) for (const r of x.rules) byRule[r] = (byRule[r] || 0) + 1;
-  assert.deepEqual(byRule, { "R08-unsafe": 332, "R09-finance": 18, "R08-hardlimit": 14, "R09-medical": 2, "R09-purchase": 3 }); // relock5
+  assert.deepEqual(byRule, { "R04-replace-orphan": 2, "R08-unsafe": 132, "R07-deep": 6, "R07-action": 3, "R09-finance": 2, "R09-purchase": 3, "R08-hardlimit": 2, "R09-medical": 1 }); // relock5
   assert.deepEqual(MAN.import.rejected.filter(x => /^(pet|compat)\./.test(x.row_id)), [], "no compat / pet row rejected");
-  assert.equal(MAN.import.missing.length, 378); // relock5: + the EN / ZH coverage gaps
+  assert.equal(MAN.import.missing.length, 184); // relock5: + the EN / ZH coverage gaps
   const have = new Set(ROWS.map(r => r.row_id));
   for (const x of MAN.import.rejected) assert.ok(!have.has(x.row_id), "rejected but committed: " + x.row_id);
   for (const s of ["compat", "pet"]) for (const r of ROWS.filter(x => x.system === s)) assert.ok(!BARE[s].includes(r.item_id), r.row_id);
@@ -144,8 +153,8 @@ test("M3 the fourteen other systems' files are byte-identical to the S42l import
   // relock2 (S42p, 173 / 184): birthday / zodiac / palm / face / dream / numbers digests follow the S42p import (fix6); the other eight unchanged
   // relock4 (S45, 173 / 188): tarot / palm / face / dream digests follow the S45 import (fix7)
   // relock5 (S44b, entry 189) + relock6 (S44c, on main 38dd8df0): all languages; tarot / palm / face = fix7 Thai + EN / ZH, dream = fix7
-  const PIN = { tarot: "Y6T0TzAnovcTVIIFJevCvA", birthday: "knSPjnXQR-z4kG3Wwag-OR", zodiac: "cbWGhsBz9iX4MeKiwcWRJP", palm: "sIlI5xuqxZAJFH9qVHhbGr",
-    face: "hym8z4S-T1sKYEcIQkl5WC", astro: "sGXUzQAIxuRbBR8IAjS4ut", iching: "qP-Z3sT0TR6D9UnRQ7rOG3", taksa: "Stvg4416nc6vGBArbf2KBT",
+  const PIN = { tarot: "SGUNRLUQF7fV3CNR3d22Gx", birthday: "IE7Da1dDVW6fhmGPuOMnWE", zodiac: "Nec2BwxLRnxy4NiVS5aZdL", palm: "0vOja3zIRy498KmkNqkIxp",
+    face: "Wso3TR4P1NZH8RDUOYjJrJ", astro: "sGXUzQAIxuRbBR8IAjS4ut", iching: "qP-Z3sT0TR6D9UnRQ7rOG3", taksa: "Stvg4416nc6vGBArbf2KBT",
     lek7: "g0nkYjcghN6QTZFuSZAq3u", dream: "SoxMHYZgoodx83j97TPIgu", luckycolor: "lmyBJIaG7nwbblGNz5dMOe", lifegraph: "g_C-HPx2w_n5NVfiU3s9lm",
     planner: "jHXmqsg9qvxeQZWfx0SzwA", numbers: "AD52wsYqHfaljEzm-ulZCl" };
   const got = {};

@@ -58,3 +58,15 @@ ad0c5c75a2d10a3f422e57a1866214330ba8b1b3d32c671868fcd82099758c64  relock9/REASON
 a15b32c2a8e9cfc97678518713de03216e704c22cf4fec4afa2a50253a0d1c8a  relock10/REASON.txt
 701464909f2cd6f63d1aa7748e6c7a0d40334e5c635fb5aa8cbec15807240a89  tests/unit/deep-s42h-1218.test.js  # repo file (same commit as lock 2026-12-20T03:29:19Z; field: ~/LENSIQ-field/evals/deep-s42h-1218/relock10/tests/unit/deep-s42h-1218.test.js)
 # field only relock10/REASON.txt (lock 2026-12-20T03:29:19Z: no repo file uses it)
+# RE-LOCK relock11 (2026-12-20, branch integ-deep-s46-1220 on main 0b99931f, owner entry 190 + standing approval 173): S46 fixlang import, count / digest only ... full reason: ~/LENSIQ-field/evals/deep-s42h-1218/relock11/REASON.txt
+# locked 2026-12-20T14:08:05Z (tools/eval-guard.mjs lock, 2 files)
+c70380c95e30333d9b597ba5ff57152dff694a062a46c4499b72667f055dd802  relock11/tests/unit/deep-s42h-1218.test.js
+917397c9aa413fc05521439fc36cde6fb511285ea4a39ee2a92a0cb28bd42b39  relock11/REASON.txt
+c70380c95e30333d9b597ba5ff57152dff694a062a46c4499b72667f055dd802  tests/unit/deep-s42h-1218.test.js  # repo file (same commit as lock 2026-12-20T14:08:05Z; field: ~/LENSIQ-field/evals/deep-s42h-1218/relock11/tests/unit/deep-s42h-1218.test.js)
+# field only relock11/REASON.txt (lock 2026-12-20T14:08:05Z: no repo file uses it)
+# RE-LOCK relock12 (2026-12-20, branch integ-deep-s46-1220 on main 0b99931f, owner entry 190 + standing approval 173): S46 fixlang import, count / digest only ... full reason: ~/LENSIQ-field/evals/deep-s42h-1218/relock12/REASON.txt
+# locked 2026-12-20T14:09:13Z (tools/eval-guard.mjs lock, 2 files)
+9a81f5607d9b53edd3f9a1fcc50d0eae328a26b58b2f57e786b89dc70dbaae40  relock12/tests/unit/deep-s42h-1218.test.js
+9275bf6c67265b372192b9c101fa5c13ece1a3200640844dec83f5e1b986a606  relock12/REASON.txt
+9a81f5607d9b53edd3f9a1fcc50d0eae328a26b58b2f57e786b89dc70dbaae40  tests/unit/deep-s42h-1218.test.js  # repo file (same commit as lock 2026-12-20T14:09:13Z; field: ~/LENSIQ-field/evals/deep-s42h-1218/relock12/tests/unit/deep-s42h-1218.test.js)
+# field only relock12/REASON.txt (lock 2026-12-20T14:09:13Z: no repo file uses it)

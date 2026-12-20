@@ -38,6 +38,10 @@
 //   9eqOb8q7L67MiHd9q25bQa -> sIlI5xuqxZAJFH9qVHhbGr, face TUnW7-Khb3V72BNOHRK2lB -> hym8z4S-T1sKYEcIQkl5WC, dream rrPwjM8CLAe7w4hLkyrZSc
 //   -> SoxMHYZgoodx83j97TPIgu (the S45 relock1 value); test title "within 11.5 MiB" -> "within 17 MiB" (the assertion has been 17 MiB
 //   since relock2). Digest / title only.
+// RE-LOCK relock4 (2026-12-20, slot S46 deep-s46-1220 on main 0b99931f, owner entry 190 (Codex fixlang, 343 EN / ZH rows rewritten for
+//   R08 / R09) + standing approval 173; importer and rules unchanged; ~/LENSIQ-field/evals/deep-s42p-1220/relock4/): P2 rows, EN / ZH
+//   counts, rejected 347 -> 149, missing 378 -> 184, the allowed rejected-rule pattern /^R0[89]-/ -> /^(R0[789]-|R04-replace-orphan$)/.
+//   P4 digests birthday / zodiac / palm / face as in deep-s42m relock7. Count / digest only.
 const test = require("node:test");
 const assert = require("node:assert/strict");
 const fs = require("node:fs");
@@ -116,12 +120,12 @@ test("P2 the committed deep/: counts, no rejects, numbers positional rows gone, 
   assert.deepEqual(ALL.map(count), [1092, 56, 84, 267, 348, 207, 147, 210, 153, 384, 63, 324, 99, 96, 252, 624]);
   // relock2 (S44b, OWNER APPROVED entry 189): + the EN / ZH rows of the five systems; the Thai counts above unchanged
   const lc = (s, l) => ROWS.filter(r => r.system === s && r.lang === l).length;
-  assert.deepEqual(["tarot", "birthday", "zodiac", "palm", "face"].map(s => [lc(s, "en"), lc(s, "zh")]), [[888, 1066], [49, 56], [73, 84], [226, 262], [299, 344]]);
-  assert.equal(ROWS.length, 7753);
-  assert.equal(MAN.totals.rows, 7753);
-  assert.equal(MAN.import.rejected.length, 347); // relock2: EN / ZH rows failing R08 / R09 stay rejected (S46)
-  assert.ok(MAN.import.rejected.every(x => /\.(en|zh)$/.test(x.row_id) && x.rules.every(r => /^R0[89]-/.test(r))));
-  assert.equal(MAN.import.missing.length, 378); // relock2: + the EN / ZH coverage gaps
+  assert.deepEqual(["tarot", "birthday", "zodiac", "palm", "face"].map(s => [lc(s, "en"), lc(s, "zh")]), [[1016, 1087], [51, 56], [74, 84], [238, 266], [327, 348]]);
+  assert.equal(ROWS.length, 7953);
+  assert.equal(MAN.totals.rows, 7953);
+  assert.equal(MAN.import.rejected.length, 149); // relock2: EN / ZH rows failing R08 / R09 stay rejected (S46)
+  assert.ok(MAN.import.rejected.every(x => /\.(en|zh)$/.test(x.row_id) && x.rules.every(r => /^(R0[789]-|R04-replace-orphan$)/.test(r))));
+  assert.equal(MAN.import.missing.length, 184); // relock2: + the EN / ZH coverage gaps
   // numbers: pair.1-9 (27 rows, dropped.txt) and the three bare "sum" rows are gone; their keys are coverage gaps now
   assert.deepEqual(ROWS.filter(r => r.system === "numbers" && /^(pair\.[1-9]|sum)$/.test(r.item_id)).map(r => r.row_id), []);
   for (const id of ["pair.1", "pair.5", "pair.9", "sum"]) assert.ok(MAN.import.missing.includes("numbers." + id + ".overview.na.th"), id);
@@ -157,7 +161,7 @@ test("P4 size within 17 MiB and the per-file caps; the six changed systems' dige
   assert.ok(total <= 17 * 1024 * 1024, "deep/ total " + total); // relock2 (OWNER APPROVED entry 189): 17 MiB exactly
   // relock1 (S45, 173 / 188): palm / face / dream digests follow the S45 import (fix7)
   // relock2 (S44b, entry 189) + relock3 (S44c, on main 38dd8df0): all languages; palm / face = fix7 Thai + EN / ZH, dream = fix7
-  const PIN = { birthday: "knSPjnXQR-z4kG3Wwag-OR", zodiac: "cbWGhsBz9iX4MeKiwcWRJP", palm: "sIlI5xuqxZAJFH9qVHhbGr", face: "hym8z4S-T1sKYEcIQkl5WC",
+  const PIN = { birthday: "IE7Da1dDVW6fhmGPuOMnWE", zodiac: "Nec2BwxLRnxy4NiVS5aZdL", palm: "0vOja3zIRy498KmkNqkIxp", face: "Wso3TR4P1NZH8RDUOYjJrJ",
     dream: "SoxMHYZgoodx83j97TPIgu", numbers: "AD52wsYqHfaljEzm-ulZCl" };
   const got = {};
   for (const s of Object.keys(PIN)) {
