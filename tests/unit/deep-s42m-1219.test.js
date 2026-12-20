@@ -127,9 +127,10 @@ test("M2 the committed deep/: compat / pet re-id rows in; counts; rejects by rul
 
 test("M3 the fourteen other systems' files are byte-identical to the S42l import", () => {
   // relock2 (S42p, 173 / 184): birthday / zodiac / palm / face / dream / numbers digests follow the S42p import (fix6); the other eight unchanged
-  const PIN = { tarot: "4jtQBNinupWrPNUanT3uSe", birthday: "LmsFNjdUjH90twi2hDlrGJ", zodiac: "ItAhicse1ASoUw_YAByIlY", palm: "NvxtWu63CH3fLr98GXBy0Z",
-    face: "BlTj0Ac8wzfWvMFsXha9J1", astro: "sGXUzQAIxuRbBR8IAjS4ut", iching: "qP-Z3sT0TR6D9UnRQ7rOG3", taksa: "Stvg4416nc6vGBArbf2KBT",
-    lek7: "g0nkYjcghN6QTZFuSZAq3u", dream: "rrPwjM8CLAe7w4hLkyrZSc", luckycolor: "lmyBJIaG7nwbblGNz5dMOe", lifegraph: "g_C-HPx2w_n5NVfiU3s9lm",
+  // relock4 (S45, 173 / 188): tarot / palm / face / dream digests follow the S45 import (fix7)
+  const PIN = { tarot: "ZdtTG7r4xDN0gSUJxEYxV2", birthday: "LmsFNjdUjH90twi2hDlrGJ", zodiac: "ItAhicse1ASoUw_YAByIlY", palm: "YkCsw7CBsK8tGRxMl8A7Zl",
+    face: "WEKrb6_SkoKklNrXcQi9Hy", astro: "sGXUzQAIxuRbBR8IAjS4ut", iching: "qP-Z3sT0TR6D9UnRQ7rOG3", taksa: "Stvg4416nc6vGBArbf2KBT",
+    lek7: "g0nkYjcghN6QTZFuSZAq3u", dream: "SoxMHYZgoodx83j97TPIgu", luckycolor: "lmyBJIaG7nwbblGNz5dMOe", lifegraph: "g_C-HPx2w_n5NVfiU3s9lm",
     planner: "jHXmqsg9qvxeQZWfx0SzwA", numbers: "AD52wsYqHfaljEzm-ulZCl" };
   const got = {};
   for (const [s, L] of Object.entries(INDEX.files)) {

@@ -140,8 +140,9 @@ test("P4 size within 11.5 MiB and the per-file caps; the six changed systems' di
     if (String(p).includes(path.sep)) assert.ok(b.length <= 600 * 1024 && zlib.gzipSync(b, { level: 9 }).length <= 150 * 1024, p);
   }
   assert.ok(total <= 11.5 * 1024 * 1024, "deep/ total " + total);
-  const PIN = { birthday: "LmsFNjdUjH90twi2hDlrGJ", zodiac: "ItAhicse1ASoUw_YAByIlY", palm: "NvxtWu63CH3fLr98GXBy0Z", face: "BlTj0Ac8wzfWvMFsXha9J1",
-    dream: "rrPwjM8CLAe7w4hLkyrZSc", numbers: "AD52wsYqHfaljEzm-ulZCl" };
+  // relock1 (S45, 173 / 188): palm / face / dream digests follow the S45 import (fix7)
+  const PIN = { birthday: "LmsFNjdUjH90twi2hDlrGJ", zodiac: "ItAhicse1ASoUw_YAByIlY", palm: "YkCsw7CBsK8tGRxMl8A7Zl", face: "WEKrb6_SkoKklNrXcQi9Hy",
+    dream: "SoxMHYZgoodx83j97TPIgu", numbers: "AD52wsYqHfaljEzm-ulZCl" };
   const got = {};
   for (const s of Object.keys(PIN)) {
     const L = INDEX.files[s], h = crypto.createHash("sha256");

@@ -19,3 +19,9 @@ f15165d2e8ca009c70a2a8fc107226a302e6fbc56e183f469309788591925f4e  tests/unit/dee
 24ba7cf57f728bee746bb50ac5951bdb91b894d5a1a211fb411aee0e2c663d3d  relock3/tests/unit/deep-s42m-1219.test.js
 509e310cf7cbf8a40500f5d60f5014734c2517a1f268944a895e17c172b76219  relock3/REASON.txt
 24ba7cf57f728bee746bb50ac5951bdb91b894d5a1a211fb411aee0e2c663d3d  tests/unit/deep-s42m-1219.test.js  # repo file (same commit as lock 2026-12-19T18:35:43Z; field: ~/LENSIQ-field/evals/deep-s42m-1219/relock3/tests/unit/deep-s42m-1219.test.js)
+# RE-LOCK relock4 (2026-12-20, branch integ-deep-s45-1220, owner entries 173 / 188): M3 digests of tarot / palm / face / dream only ... full reason: ~/LENSIQ-field/evals/deep-s42m-1219/relock4/REASON.txt
+# locked 2026-12-20T02:37:49Z (tools/eval-guard.mjs lock, 2 files)
+5097ae26490297aabc92c09a0ad2960ba71857ef0e6836380bd22218a1eda809  relock4/tests/unit/deep-s42m-1219.test.js
+b41f4dd14f973a0e2bb6908a84c0d73a3de30e102010e88ae46ce4e67f730b12  relock4/REASON.txt
+5097ae26490297aabc92c09a0ad2960ba71857ef0e6836380bd22218a1eda809  tests/unit/deep-s42m-1219.test.js  # repo file (same commit as lock 2026-12-20T02:37:49Z; field: ~/LENSIQ-field/evals/deep-s42m-1219/relock4/tests/unit/deep-s42m-1219.test.js)
+# field only relock4/REASON.txt (lock 2026-12-20T02:37:49Z: no repo file uses it)

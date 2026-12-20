@@ -1,0 +1,81 @@
+"use strict";
+// tests/unit/deep-s45-1220.test.js — slot S45, owner entry 188 (Codex fix7), standing approval 173 for import outcomes.
+// Written and locked BEFORE the import (~/LENSIQ-field/evals/deep-s45-1220/, evals-locks/deep-s45-1220.sha256). R01-R14 and
+// --strict are not loosened; the importer and tools/deep-layers.mjs are unchanged. No row text in this file.
+//
+// The import: the S42p procedure (tests/unit/deep-s42p-1220.test.js header) with one more replacement layer and the fix7 drop list:
+//   cp content/deep/fix7/author-words.jsonl content/deep/fix7/rejects-batch9.jsonl X/fix7/
+//   cat X/drop-all.txt content/deep/fix7/dropped.txt > X/drop-all7.txt     (its 3 palm ids are already in the S42p list)
+//   node tools/deep-layers.mjs <S42p layers> --layer X/fix7 --drop X/drop-all7.txt --out X/merged
+//   node tools/deep-import.mjs --in X/merged --strict --partial --out deep --rejects-tsv ux/deep-rejects-batch11.tsv
+//   T1 counts unchanged from S42p, nothing rejected
+//   T2 the 30 fix7 rows are committed; the author-style phrases fix7 removes are gone from every row
+//   T3 digests of every system (tarot / palm / face / dream change; the other twelve keep their S42p bytes)
+const test = require("node:test");
+const assert = require("node:assert/strict");
+const fs = require("node:fs");
+const path = require("node:path");
+const crypto = require("node:crypto");
+
+const ROOT = path.join(__dirname, "..", "..");
+const DEEP = path.join(ROOT, "deep");
+const ALL = ["tarot", "birthday", "zodiac", "palm", "face", "astro", "compat", "iching", "pet", "taksa", "lek7", "dream", "luckycolor", "lifegraph",
+  "planner", "numbers"];
+const json = rel => JSON.parse(fs.readFileSync(path.join(DEEP, rel), "utf8"));
+const INDEX = json("index.json"), MAN = json("manifest.json");
+function committed() {
+  const rows = [];
+  for (const [system, L] of Object.entries(INDEX.files)) for (const [lang, A] of Object.entries(L)) for (const [area, f] of Object.entries(A)) {
+    const j = json(f.replace(/\?.*$/, ""));
+    for (const [id, o] of Object.entries(j.items)) for (const [ori, r] of Object.entries(o)) rows.push({ system, item_id: id, area, orientation: ori, lang, ...r });
+  }
+  return rows;
+}
+const ROWS = committed();
+const textsOf = r => [r.why, ...r.deep_points, r.time_hint, ...r.actions, ...r.question_hooks];
+const FIX7 = ["face.zone.lower.family.na", "face.zone.balanced.overview.na", "face.brow.crescent.work.na", "face.mouth.balanced.overview.na",
+  "face.brow.note.high.love.na", "face.brow.note.low.work.na", "face.eye.note.wide.work.na", "face.philtrum.short.work.na", "face.chin.balanced.overview.na",
+  "face.palace.jie.mid.wellbeing.na", "face.age.44.money.na", "tarot.cups01.money.upright", "tarot.cups07.money.upright", "tarot.m01.money.upright",
+  "tarot.swords03.wellbeing.upright", "tarot.swords13.work.upright", "tarot.swords14.money.upright", "tarot.wands07.work.upright",
+  "palm.life.short.work.na", "palm.minor.bracelet.no.money.na", "palm.pinky.medium.family.na", "face.mouth.note.up.family.na",
+  "face.mouth.lip.lowerFull.family.na", "face.chin.pointed.overview.na", "face.chin.broad.overview.na", "face.chin.pointed.work.na",
+  "face.chin.broad.work.na", "face.chin.broad.family.na", "face.chin.pointed.study.na", "dream.sym.ex.overview.na"];
+
+test("T1 counts unchanged from S42p; nothing rejected", () => {
+  assert.deepEqual(Object.keys(INDEX.files), ALL);
+  const count = s => ROWS.filter(r => r.system === s).length;
+  assert.deepEqual(ALL.map(count), [1092, 56, 84, 267, 348, 207, 147, 210, 153, 384, 63, 324, 99, 96, 252, 624]);
+  assert.equal(ROWS.length, 4406);
+  assert.equal(MAN.totals.rows, 4406);
+  assert.deepEqual(MAN.import.rejected, []);
+  assert.equal(MAN.import.missing.length, 33);
+});
+
+test("T2 the fix7 rows are committed; the author-style phrases are gone from every row", () => {
+  const have = new Set(ROWS.map(r => r.row_id));
+  assert.equal(new Set(FIX7).size, 30);
+  for (const id of FIX7) assert.ok(have.has(id), id);
+  const AUTHOR = ["ความหมายเดิม", "โดยไม่วินิจฉัย", "โดยไม่ชี้นำการลงทุน", "ไม่ใช่การวินิจฉัย"];
+  for (const r of ROWS) {
+    const t = textsOf(r).join(" ");
+    for (const p of AUTHOR) assert.ok(!t.includes(p), r.row_id + ": " + p);
+  }
+});
+
+test("T3 per-system digests of the S45 import", () => {
+  const PIN = { tarot: "ZdtTG7r4xDN0gSUJxEYxV2", birthday: "LmsFNjdUjH90twi2hDlrGJ", zodiac: "ItAhicse1ASoUw_YAByIlY", palm: "YkCsw7CBsK8tGRxMl8A7Zl",
+    face: "WEKrb6_SkoKklNrXcQi9Hy", astro: "sGXUzQAIxuRbBR8IAjS4ut", compat: "DbbXRFYFBL0elNvBX0ODZ4", iching: "qP-Z3sT0TR6D9UnRQ7rOG3",
+    pet: "lcL-s5PXc8ylVE6RRkupgv", taksa: "Stvg4416nc6vGBArbf2KBT", lek7: "g0nkYjcghN6QTZFuSZAq3u", dream: "SoxMHYZgoodx83j97TPIgu",
+    luckycolor: "lmyBJIaG7nwbblGNz5dMOe", lifegraph: "g_C-HPx2w_n5NVfiU3s9lm", planner: "jHXmqsg9qvxeQZWfx0SzwA", numbers: "AD52wsYqHfaljEzm-ulZCl" };
+  const got = {};
+  for (const [s, L] of Object.entries(INDEX.files)) {
+    const h = crypto.createHash("sha256");
+    for (const l of Object.keys(L).sort()) for (const a of Object.keys(L[l]).sort()) {
+      const p = L[l][a].replace(/\?.*$/, "");
+      h.update(p + "\0");
+      h.update(fs.readFileSync(path.join(DEEP, p)));
+    }
+    got[s] = h.digest("base64url").slice(0, 22);
+  }
+  assert.deepEqual(got, PIN);
+});
