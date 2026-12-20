@@ -65,9 +65,9 @@
    "th": {
     "overview": "tarot/th/overview.json?v=b140e77eab30",
     "love": "tarot/th/love.json?v=1c5e87856301",
-    "work": "tarot/th/work.json?v=8811ec3b1f5a",
-    "money": "tarot/th/money.json?v=9ba7c9f0d7bd",
-    "wellbeing": "tarot/th/wellbeing.json?v=a1b8e71896c0",
+    "work": "tarot/th/work.json?v=b6663d858cf2",
+    "money": "tarot/th/money.json?v=66fdd34f9052",
+    "wellbeing": "tarot/th/wellbeing.json?v=421236f159d9",
     "family": "tarot/th/family.json?v=7eff0c9ed2f2",
     "study": "tarot/th/study.json?v=c7e172f82d72"
    }
@@ -98,8 +98,8 @@
    "th": {
     "overview": "palm/th/overview.json?v=a6bbb66126dc",
     "love": "palm/th/love.json?v=d0137b44b60d",
-    "work": "palm/th/work.json?v=9e4f0446ebf1",
-    "money": "palm/th/money.json?v=114e4b97f585",
+    "work": "palm/th/work.json?v=381eb173f81a",
+    "money": "palm/th/money.json?v=9593fbbac478",
     "wellbeing": "palm/th/wellbeing.json?v=36901d008912",
     "family": "palm/th/family.json?v=2ac547404dd9",
     "study": "palm/th/study.json?v=229f5dddee76"
@@ -107,12 +107,12 @@
   },
   "face": {
    "th": {
-    "overview": "face/th/overview.json?v=095a6963a430",
-    "love": "face/th/love.json?v=ae0822b171b3",
-    "work": "face/th/work.json?v=86ed394ea909",
-    "money": "face/th/money.json?v=737894d66ec8",
-    "wellbeing": "face/th/wellbeing.json?v=bf2e30e22051",
-    "family": "face/th/family.json?v=20c42446025b",
+    "overview": "face/th/overview.json?v=d45cfffe87a3",
+    "love": "face/th/love.json?v=a627ed37039b",
+    "work": "face/th/work.json?v=1ef5429e42be",
+    "money": "face/th/money.json?v=d92519568f82",
+    "wellbeing": "face/th/wellbeing.json?v=2d97f3bc6a72",
+    "family": "face/th/family.json?v=601fce8d9537",
     "study": "face/th/study.json?v=0c247e32e840"
    }
   },
@@ -183,7 +183,7 @@
   },
   "dream": {
    "th": {
-    "overview": "dream/th/overview.json?v=2e4c3408f3d1",
+    "overview": "dream/th/overview.json?v=8c1c97f6d994",
     "love": "dream/th/love.json?v=ff33fba3e3c1",
     "work": "dream/th/work.json?v=f3b6cbdd70f4",
     "money": "dream/th/money.json?v=9abf5a6b6c09",

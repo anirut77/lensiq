@@ -43,22 +43,22 @@
        "path": "tarot/th/work.json",
        "rows": 156,
        "items": 78,
-       "bytes": 426488,
-       "sha256": "8811ec3b1f5ac13fba71683bebaa05567b494cd63f4a2b9806deb55cdcacad1c"
+       "bytes": 426698,
+       "sha256": "b6663d858cf23e9caf2cc2eca3010bc807b87014e8b6c572bfb66073996eaf19"
       },
       "money": {
        "path": "tarot/th/money.json",
        "rows": 156,
        "items": 78,
-       "bytes": 426672,
-       "sha256": "9ba7c9f0d7bdc6f11454a3456faa9981d36d7a532de3de503a512f237d68d625"
+       "bytes": 426870,
+       "sha256": "66fdd34f90522eb75d3085c30b149bdaf8d0a923a2875ddca36c3f4c577896af"
       },
       "wellbeing": {
        "path": "tarot/th/wellbeing.json",
        "rows": 156,
        "items": 78,
-       "bytes": 432091,
-       "sha256": "a1b8e71896c0e0de115a58cd251c20626cfa53d13e82129562c6e97e919bf510"
+       "bytes": 432172,
+       "sha256": "421236f159d91af5fb7e9fd9467cb7f9c85f2f64d8e68ce4524e4a75b64f3edb"
       },
       "family": {
        "path": "tarot/th/family.json",
@@ -238,15 +238,15 @@
        "path": "palm/th/work.json",
        "rows": 67,
        "items": 67,
-       "bytes": 189356,
-       "sha256": "9e4f0446ebf15a7c7b7204049a84b86c1b4151458ef688ad0db994ede6fd2957"
+       "bytes": 189024,
+       "sha256": "381eb173f81a8e6dcc3f6fbbbfbd53823325e53798df925e64200415fc573a7b"
       },
       "money": {
        "path": "palm/th/money.json",
        "rows": 23,
        "items": 23,
-       "bytes": 65143,
-       "sha256": "114e4b97f585c1a1b6821f77eb362d9531e038d09668f5ec419385d697f37262"
+       "bytes": 64564,
+       "sha256": "9593fbbac47873ec16eeab97821483b6673f3d6ad0967d6b40e3736c1f81daae"
       },
       "wellbeing": {
        "path": "palm/th/wellbeing.json",
@@ -289,43 +289,43 @@
        "path": "face/th/overview.json",
        "rows": 114,
        "items": 114,
-       "bytes": 313191,
-       "sha256": "095a6963a4300c93135070ff08a448c331c0fc259d5c9382913dbfb2f7798e24"
+       "bytes": 313217,
+       "sha256": "d45cfffe87a33c04a307daabd23c8bb5081bfef59cfb9b490ec0d68571c1dfc3"
       },
       "love": {
        "path": "face/th/love.json",
        "rows": 54,
        "items": 54,
-       "bytes": 146076,
-       "sha256": "ae0822b171b35ebaa9cf0e80ecff572624d6af44bfa262bf0c7477f9478fdf0c"
+       "bytes": 146122,
+       "sha256": "a627ed37039b3389749ce3e79ff8845f77567280939b800ae231fef50477660f"
       },
       "work": {
        "path": "face/th/work.json",
        "rows": 91,
        "items": 91,
-       "bytes": 250757,
-       "sha256": "86ed394ea90980f55f606c8e797ebcfa30250f4d551c0a83dd21b6c0133a2ff9"
+       "bytes": 250827,
+       "sha256": "1ef5429e42be41ba595d37f7ea5d2f7504bda68e8c005db56a1138293a726a2c"
       },
       "money": {
        "path": "face/th/money.json",
        "rows": 23,
        "items": 23,
-       "bytes": 64404,
-       "sha256": "737894d66ec8a80c23a9d394ed90443dcc0b843288b6ccc786770ad1a1844d09"
+       "bytes": 64467,
+       "sha256": "d92519568f8240a90abae1044f98279d87d183052ab215f75da429d7284d8fdb"
       },
       "wellbeing": {
        "path": "face/th/wellbeing.json",
        "rows": 16,
        "items": 16,
-       "bytes": 43075,
-       "sha256": "bf2e30e22051fc7486cffc8c6fd241f98778b8af514ca32e055a47756b4a9abc"
+       "bytes": 43116,
+       "sha256": "2d97f3bc6a726acc4ed26c953bf4a2fb9fc926b2f4d0af2f748b2c7c768f1384"
       },
       "family": {
        "path": "face/th/family.json",
        "rows": 35,
        "items": 35,
-       "bytes": 91730,
-       "sha256": "20c42446025bbb6ae4fc84007c86bec83bfe5f2670fdf3c92322257b3527581a"
+       "bytes": 91772,
+       "sha256": "601fce8d95373e5a55988da0b0831c563321dc98eff3d06087ec6275af29ae1d"
       },
       "study": {
        "path": "face/th/study.json",
@@ -737,8 +737,8 @@
        "path": "dream/th/overview.json",
        "rows": 108,
        "items": 108,
-       "bytes": 273718,
-       "sha256": "2e4c3408f3d147adb87df3f9b7bbb616068a1bb0da66f0ef9d70c6c2b77accda"
+       "bytes": 273349,
+       "sha256": "8c1c97f6d994777aad5622dc68c4bd732cec8e780c3cab9922810cad31983ab3"
       },
       "love": {
        "path": "dream/th/love.json",
@@ -1049,7 +1049,7 @@
  },
  "totals": {
   "rows": 4406,
-  "bytes": 11333260,
+  "bytes": 11332757,
   "status": {
    "draft": 4406
   }
