@@ -72,22 +72,22 @@
     "study": "tarot/th/study.json?v=c7e172f82d72"
    },
    "en": {
-    "overview": "tarot/en/overview.json?v=27a154385ad0",
-    "love": "tarot/en/love.json?v=055becf77599",
-    "work": "tarot/en/work.json?v=18fb86cc11e2",
-    "money": "tarot/en/money.json?v=367fdd006b98",
-    "wellbeing": "tarot/en/wellbeing.json?v=37e684fff331",
-    "family": "tarot/en/family.json?v=bde9882247fe",
-    "study": "tarot/en/study.json?v=74f3f23c2ffc"
+    "overview": "tarot/en/overview.json?v=25c6facdd8f3",
+    "love": "tarot/en/love.json?v=e5575a91e406",
+    "work": "tarot/en/work.json?v=679c42527cf4",
+    "money": "tarot/en/money.json?v=b91a1bd71a2f",
+    "wellbeing": "tarot/en/wellbeing.json?v=f5cf645c7b3e",
+    "family": "tarot/en/family.json?v=f27cea99ad2c",
+    "study": "tarot/en/study.json?v=480137aedf1a"
    },
    "zh": {
-    "overview": "tarot/zh/overview.json?v=2cb4e5ae4760",
-    "love": "tarot/zh/love.json?v=5c27b2f61c81",
-    "work": "tarot/zh/work.json?v=6516a3d3faf3",
-    "money": "tarot/zh/money.json?v=26d6fa36786c",
+    "overview": "tarot/zh/overview.json?v=530e699f3a6f",
+    "love": "tarot/zh/love.json?v=3acc1b37d62f",
+    "work": "tarot/zh/work.json?v=abf17d0cc8c6",
+    "money": "tarot/zh/money.json?v=bdc5eb1e55d6",
     "wellbeing": "tarot/zh/wellbeing.json?v=0f00fc99f926",
-    "family": "tarot/zh/family.json?v=94a141f826d9",
-    "study": "tarot/zh/study.json?v=66483a7a33b5"
+    "family": "tarot/zh/family.json?v=7c42f2684d13",
+    "study": "tarot/zh/study.json?v=9143baee8401"
    }
   },
   "birthday": {
@@ -101,11 +101,11 @@
     "study": "birthday/th/study.json?v=13416493015c"
    },
    "en": {
-    "overview": "birthday/en/overview.json?v=a45b0fa73a58",
+    "overview": "birthday/en/overview.json?v=ac0cff0a73bd",
     "love": "birthday/en/love.json?v=cb8aecdb5527",
     "work": "birthday/en/work.json?v=7401a2649e13",
     "money": "birthday/en/money.json?v=5a6cef60a196",
-    "wellbeing": "birthday/en/wellbeing.json?v=f1ecb5800ff4",
+    "wellbeing": "birthday/en/wellbeing.json?v=20916fa0c5d0",
     "family": "birthday/en/family.json?v=84a81428c8b7",
     "study": "birthday/en/study.json?v=963c662cdd15"
    },
@@ -136,7 +136,7 @@
     "money": "zodiac/en/money.json?v=32ff28ff28ba",
     "wellbeing": "zodiac/en/wellbeing.json?v=e924c7a2293e",
     "family": "zodiac/en/family.json?v=f16184215d82",
-    "study": "zodiac/en/study.json?v=6b770f714811"
+    "study": "zodiac/en/study.json?v=c8856cdb5cb2"
    },
    "zh": {
     "overview": "zodiac/zh/overview.json?v=27651fdb4ab8",
@@ -159,19 +159,19 @@
     "study": "palm/th/study.json?v=229f5dddee76"
    },
    "en": {
-    "overview": "palm/en/overview.json?v=ada78b383c1f",
-    "love": "palm/en/love.json?v=194c6d56f182",
-    "work": "palm/en/work.json?v=7e9feba41140",
-    "money": "palm/en/money.json?v=46406eb8238c",
-    "wellbeing": "palm/en/wellbeing.json?v=747c9189aa90",
+    "overview": "palm/en/overview.json?v=7b700e1f89f4",
+    "love": "palm/en/love.json?v=0dd08126aa40",
+    "work": "palm/en/work.json?v=13c79bc41e7b",
+    "money": "palm/en/money.json?v=8fcca289bbf7",
+    "wellbeing": "palm/en/wellbeing.json?v=f6a0e9a872ab",
     "family": "palm/en/family.json?v=51995b27bb48",
-    "study": "palm/en/study.json?v=ac614fa35552"
+    "study": "palm/en/study.json?v=0c2a6898f243"
    },
    "zh": {
-    "overview": "palm/zh/overview.json?v=d36bfefe4f8e",
-    "love": "palm/zh/love.json?v=78e262af9c19",
+    "overview": "palm/zh/overview.json?v=0f25c783feab",
+    "love": "palm/zh/love.json?v=6f83a2c4adf5",
     "work": "palm/zh/work.json?v=65a1dcb3c5fc",
-    "money": "palm/zh/money.json?v=aafa1a995c6f",
+    "money": "palm/zh/money.json?v=2bedbc3b8997",
     "wellbeing": "palm/zh/wellbeing.json?v=327094b75f4a",
     "family": "palm/zh/family.json?v=027bf0db1a78",
     "study": "palm/zh/study.json?v=1a8dbe96cdd7"
@@ -188,21 +188,21 @@
     "study": "face/th/study.json?v=0c247e32e840"
    },
    "en": {
-    "overview": "face/en/overview.json?v=fd744c9eb787",
-    "love": "face/en/love.json?v=75b7c7290659",
-    "work": "face/en/work.json?v=88d643301656",
-    "money": "face/en/money.json?v=b701be1d2770",
-    "wellbeing": "face/en/wellbeing.json?v=d013e7f6376f",
-    "family": "face/en/family.json?v=d1c3179c1b73",
-    "study": "face/en/study.json?v=bd91d66c9988"
+    "overview": "face/en/overview.json?v=1530984c082d",
+    "love": "face/en/love.json?v=9d2656f0bef8",
+    "work": "face/en/work.json?v=31e2dc602829",
+    "money": "face/en/money.json?v=ad7a0fb358d1",
+    "wellbeing": "face/en/wellbeing.json?v=94e11e411357",
+    "family": "face/en/family.json?v=631e382ca01f",
+    "study": "face/en/study.json?v=f441a08c5876"
    },
    "zh": {
-    "overview": "face/zh/overview.json?v=cbbfdd42e304",
+    "overview": "face/zh/overview.json?v=f423d0fdad3c",
     "love": "face/zh/love.json?v=0e4aeea1380d",
     "work": "face/zh/work.json?v=91213f8f9dca",
-    "money": "face/zh/money.json?v=d0dd4ec08e55",
+    "money": "face/zh/money.json?v=9937f76e76c7",
     "wellbeing": "face/zh/wellbeing.json?v=b1317836adaa",
-    "family": "face/zh/family.json?v=17b8e6e538ca",
+    "family": "face/zh/family.json?v=545c33e6c729",
     "study": "face/zh/study.json?v=ca2099fd7ffc"
    }
   },

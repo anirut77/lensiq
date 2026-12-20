@@ -77,97 +77,97 @@
      }
     },
     "en": {
-     "rows": 888,
+     "rows": 1016,
      "items": 78,
      "status": {
-      "draft": 888
+      "draft": 1016
      },
      "files": {
       "overview": {
        "path": "tarot/en/overview.json",
-       "rows": 128,
-       "items": 75,
-       "bytes": 180784,
-       "sha256": "27a154385ad09ea9f2c69ea40ff33b5af6d5ecd96bb63ee393032172f21bcba8"
+       "rows": 147,
+       "items": 78,
+       "bytes": 203976,
+       "sha256": "25c6facdd8f33613ea9822217af96ad5748b160506970e16df9a16c2e2af4e55"
       },
       "love": {
        "path": "tarot/en/love.json",
-       "rows": 137,
-       "items": 77,
-       "bytes": 200842,
-       "sha256": "055becf7759949510bd415941d9b0f3ec62da5b94f9f2358f3be39a922a3c3de"
+       "rows": 149,
+       "items": 78,
+       "bytes": 215799,
+       "sha256": "e5575a91e4060f1fbf8762c408617c5ceabd49012686083cecf47cc5be354c11"
       },
       "work": {
        "path": "tarot/en/work.json",
-       "rows": 137,
+       "rows": 150,
        "items": 78,
-       "bytes": 197150,
-       "sha256": "18fb86cc11e245713bd4da1df34be58c3ebf5ddf69a641f360778cf78a806102"
+       "bytes": 212673,
+       "sha256": "679c42527cf404b1afb533d1c2af47dd6a31d2b0fa11e20048328592bc87828c"
       },
       "money": {
        "path": "tarot/en/money.json",
-       "rows": 133,
-       "items": 75,
-       "bytes": 188979,
-       "sha256": "367fdd006b9814aeb1dc9780ad490a08210efff1e962c7ac6e6986350b0724b0"
+       "rows": 154,
+       "items": 78,
+       "bytes": 213975,
+       "sha256": "b91a1bd71a2f546571a5fb23acd47c8b674a7455439e90e9ad3af763a60098f9"
       },
       "wellbeing": {
        "path": "tarot/en/wellbeing.json",
-       "rows": 94,
-       "items": 67,
-       "bytes": 135662,
-       "sha256": "37e684fff3316e396e2a87a90632844609ef028d639cd81561288a397fb8af28"
+       "rows": 122,
+       "items": 74,
+       "bytes": 168012,
+       "sha256": "f5cf645c7b3eb8a6907fba9ab70dad126177c7a3be47dac203cbc069f98f9e7d"
       },
       "family": {
        "path": "tarot/en/family.json",
-       "rows": 138,
-       "items": 77,
-       "bytes": 198064,
-       "sha256": "bde9882247fe29934fa7a72d5166cea3c44d6cb92a9a199ae7ac55bb0b837d0d"
+       "rows": 151,
+       "items": 78,
+       "bytes": 213260,
+       "sha256": "f27cea99ad2cc9e9651bf879c8dc5e90be62e4c4deaa5ba2d3da042f38257f4d"
       },
       "study": {
        "path": "tarot/en/study.json",
-       "rows": 121,
-       "items": 76,
-       "bytes": 177981,
-       "sha256": "74f3f23c2ffcee046f52da2a2531f6a0695e6e6267a7003391da4e7241e83b21"
+       "rows": 143,
+       "items": 78,
+       "bytes": 204229,
+       "sha256": "480137aedf1aa950dc1fbad1a22cc615f265f00350cbe35b0fbbe05eaa69deb1"
       }
      }
     },
     "zh": {
-     "rows": 1066,
+     "rows": 1087,
      "items": 78,
      "status": {
-      "draft": 1066
+      "draft": 1087
      },
      "files": {
       "overview": {
        "path": "tarot/zh/overview.json",
-       "rows": 153,
-       "items": 77,
-       "bytes": 203336,
-       "sha256": "2cb4e5ae4760650d6f31b48d9b4122060d3014bb409c2f1aaf717691cbe92f22"
+       "rows": 156,
+       "items": 78,
+       "bytes": 206347,
+       "sha256": "530e699f3a6fafbb1002c407838b6ac41c3383cb64d51820952a57898a5bdeb6"
       },
       "love": {
        "path": "tarot/zh/love.json",
-       "rows": 150,
+       "rows": 156,
        "items": 78,
-       "bytes": 207941,
-       "sha256": "5c27b2f61c81e9f9be3ccb9e2595774b084f873334e096efbe4c0315b4468728"
+       "bytes": 213689,
+       "sha256": "3acc1b37d62fbce286c21fc792fdeec0421b129dfd0e46e1da2b8ab5297a1e78"
       },
       "work": {
        "path": "tarot/zh/work.json",
-       "rows": 154,
+       "rows": 156,
        "items": 78,
-       "bytes": 208094,
-       "sha256": "6516a3d3faf30fc2bb0fb4b974fc69eec5c91dfbb77cfbf8ace528c67b87b7e1"
+       "bytes": 210060,
+       "sha256": "abf17d0cc8c60201de69e9a7bd810bc1a39b61b949e86947946e875b2696c3bf"
       },
       "money": {
        "path": "tarot/zh/money.json",
-       "rows": 149,
+       "rows": 153,
        "items": 78,
-       "bytes": 198033,
-       "sha256": "26d6fa36786cfef578602940510c1fa08cfcc263d19ca6c7351ca2b481aeae43"
+       "bytes": 202152,
+       "sha256": "bdc5eb1e55d69ff3ac2f8f088862ad911091b3727502f77f05fc374909645ef6"
       },
       "wellbeing": {
        "path": "tarot/zh/wellbeing.json",
@@ -178,17 +178,17 @@
       },
       "family": {
        "path": "tarot/zh/family.json",
-       "rows": 151,
+       "rows": 154,
        "items": 78,
-       "bytes": 204538,
-       "sha256": "94a141f826d9f548c56e2c6227816c37b215a52fe445ccfe0e1d8421cb22ea3f"
+       "bytes": 208026,
+       "sha256": "7c42f2684d13257a12f6f7e41f843566b3af38f8117b3f2ee3c19506c2742b22"
       },
       "study": {
        "path": "tarot/zh/study.json",
-       "rows": 153,
+       "rows": 156,
        "items": 78,
-       "bytes": 211823,
-       "sha256": "66483a7a33b51910bf5b5eae8a7111456d8f72252b9b9b7a626a63617a453dcf"
+       "bytes": 214958,
+       "sha256": "9143baee840131959fab7beac8ed0fd3f3a0b539d4c718cd114aec27fddeb52e"
       }
      }
     }
@@ -258,18 +258,18 @@
      }
     },
     "en": {
-     "rows": 49,
+     "rows": 51,
      "items": 8,
      "status": {
-      "draft": 49
+      "draft": 51
      },
      "files": {
       "overview": {
        "path": "birthday/en/overview.json",
-       "rows": 7,
-       "items": 7,
-       "bytes": 10369,
-       "sha256": "a45b0fa73a58dca31981dd949a800f140720ddc89e3e18d9431efab669d6ca6e"
+       "rows": 8,
+       "items": 8,
+       "bytes": 11777,
+       "sha256": "ac0cff0a73bd92aa51c67756806d952f472b1ff91b0bbadae6fb4c0e5ea59f50"
       },
       "love": {
        "path": "birthday/en/love.json",
@@ -294,10 +294,10 @@
       },
       "wellbeing": {
        "path": "birthday/en/wellbeing.json",
-       "rows": 4,
-       "items": 4,
-       "bytes": 5707,
-       "sha256": "f1ecb5800ff4ddedb3291ea7fab50d76eab04a756630c7dffe8bc63efa00ebeb"
+       "rows": 5,
+       "items": 5,
+       "bytes": 6966,
+       "sha256": "20916fa0c5d007b70efab6cdc844bbe5960f139b62c27bc5ad8d975efcac140c"
       },
       "family": {
        "path": "birthday/en/family.json",
@@ -439,10 +439,10 @@
      }
     },
     "en": {
-     "rows": 73,
+     "rows": 74,
      "items": 12,
      "status": {
-      "draft": 73
+      "draft": 74
      },
      "files": {
       "overview": {
@@ -489,10 +489,10 @@
       },
       "study": {
        "path": "zodiac/en/study.json",
-       "rows": 10,
-       "items": 10,
-       "bytes": 13829,
-       "sha256": "6b770f71481141e8450db1dea0156897afe529f81ea458939b46734758501c78"
+       "rows": 11,
+       "items": 11,
+       "bytes": 15255,
+       "sha256": "c8856cdb5cb2eee820c5f67261f12f81612d51b8eba2456bf3c87a27a41661bb"
       }
      }
     },
@@ -620,46 +620,46 @@
      }
     },
     "en": {
-     "rows": 226,
-     "items": 78,
+     "rows": 238,
+     "items": 81,
      "status": {
-      "draft": 226
+      "draft": 238
      },
      "files": {
       "overview": {
        "path": "palm/en/overview.json",
-       "rows": 78,
-       "items": 78,
-       "bytes": 113872,
-       "sha256": "ada78b383c1ff147ccce5de80e75b51fba6f7a27cde87a45979fce27238afd53"
+       "rows": 81,
+       "items": 81,
+       "bytes": 118189,
+       "sha256": "7b700e1f89f46b07d5f8a4abb8e4292aa79a78da6287201fb61b0622dc7dad31"
       },
       "love": {
        "path": "palm/en/love.json",
-       "rows": 36,
-       "items": 36,
-       "bytes": 52305,
-       "sha256": "194c6d56f1821feebae2386cc8b7681827d7f92297b1f054e66e834bebc0539a"
+       "rows": 38,
+       "items": 38,
+       "bytes": 55312,
+       "sha256": "0dd08126aa4028d1496a25e294d043d4ad4820128033bcae248a9fb07d35fafa"
       },
       "work": {
        "path": "palm/en/work.json",
-       "rows": 58,
-       "items": 58,
-       "bytes": 85307,
-       "sha256": "7e9feba41140d1cfb7222ced36d8f427bd6be9bf3d9d5ff89d1366c38171c20f"
+       "rows": 60,
+       "items": 60,
+       "bytes": 88341,
+       "sha256": "13c79bc41e7b0121d80c931c257b7dd41522a4da9911df43bdc613b633616cf2"
       },
       "money": {
        "path": "palm/en/money.json",
-       "rows": 20,
-       "items": 20,
-       "bytes": 29111,
-       "sha256": "46406eb8238c852c74730855f024e71a6c3303ac9cb76755a1fbf1208a5bff23"
+       "rows": 23,
+       "items": 23,
+       "bytes": 32766,
+       "sha256": "8fcca289bbf70b372c0cc254ce5dfa39542c0c62db01acba84db72361a59babd"
       },
       "wellbeing": {
        "path": "palm/en/wellbeing.json",
-       "rows": 8,
-       "items": 8,
-       "bytes": 11293,
-       "sha256": "747c9189aa9071937f9f87593cc13b8ba1482c20cab6059b4028a18f2ad17236"
+       "rows": 9,
+       "items": 9,
+       "bytes": 12519,
+       "sha256": "f6a0e9a872ab5c22a1320e71a29170eadd1d8936c5d0737caf66c0713da201e9"
       },
       "family": {
        "path": "palm/en/family.json",
@@ -670,33 +670,33 @@
       },
       "study": {
        "path": "palm/en/study.json",
-       "rows": 12,
-       "items": 12,
-       "bytes": 17782,
-       "sha256": "ac614fa355520e22464bfd37338d6bda7335b87d3de33be0efe7104a54d635e6"
+       "rows": 13,
+       "items": 13,
+       "bytes": 19318,
+       "sha256": "0c2a6898f24353f174c75626a1ec9e91133110b778e20de97fda97401273a122"
       }
      }
     },
     "zh": {
-     "rows": 262,
-     "items": 85,
+     "rows": 266,
+     "items": 86,
      "status": {
-      "draft": 262
+      "draft": 266
      },
      "files": {
       "overview": {
        "path": "palm/zh/overview.json",
-       "rows": 85,
-       "items": 85,
-       "bytes": 118650,
-       "sha256": "d36bfefe4f8eb8041f3aa8184fafc440f026674f3787ad515780e1f0b2442b3f"
+       "rows": 86,
+       "items": 86,
+       "bytes": 119807,
+       "sha256": "0f25c783feabb017e6dca295e578f84b8b4d1d80eff3f5fba5ea8a9afda6c2a1"
       },
       "love": {
        "path": "palm/zh/love.json",
-       "rows": 41,
-       "items": 41,
-       "bytes": 57161,
-       "sha256": "78e262af9c196de7933fa8d17a9bbad46af61aff1f4abf49c91ac0ca801eb2fa"
+       "rows": 42,
+       "items": 42,
+       "bytes": 58426,
+       "sha256": "6f83a2c4adf544ec98be843d7819812bfd4aec1ef9f76cbc81533da4a89a70c1"
       },
       "work": {
        "path": "palm/zh/work.json",
@@ -707,10 +707,10 @@
       },
       "money": {
        "path": "palm/zh/money.json",
-       "rows": 21,
-       "items": 21,
-       "bytes": 29588,
-       "sha256": "aafa1a995c6f738ba6d0bbc224fa3ad2cd6d9616dcf7e97ea5fba05e35082dbc"
+       "rows": 23,
+       "items": 23,
+       "bytes": 31977,
+       "sha256": "2bedbc3b8997fd987d177a050426e9074a9a3f926b7ad5dfb41a75776e9cebc5"
       },
       "wellbeing": {
        "path": "palm/zh/wellbeing.json",
@@ -801,76 +801,76 @@
      }
     },
     "en": {
-     "rows": 299,
-     "items": 97,
+     "rows": 327,
+     "items": 107,
      "status": {
-      "draft": 299
+      "draft": 327
      },
      "files": {
       "overview": {
        "path": "face/en/overview.json",
-       "rows": 97,
-       "items": 97,
-       "bytes": 137503,
-       "sha256": "fd744c9eb7877c1e287853da27ffc7ea55be43f778abd153a57eb8c8ce203517"
+       "rows": 107,
+       "items": 107,
+       "bytes": 150356,
+       "sha256": "1530984c082d6ecc657823155a52384706268c5c96d3e607e416b92e541cef1e"
       },
       "love": {
        "path": "face/en/love.json",
-       "rows": 44,
-       "items": 44,
-       "bytes": 62169,
-       "sha256": "75b7c72906598b8d4b28fb4cec38eb97724ea4a26a6bae959aa84658b1464a64"
+       "rows": 51,
+       "items": 51,
+       "bytes": 70842,
+       "sha256": "9d2656f0bef85e7959acde437955d23a973423bbd7aeb8be69861adf972bb45e"
       },
       "work": {
        "path": "face/en/work.json",
-       "rows": 84,
-       "items": 84,
-       "bytes": 123022,
-       "sha256": "88d6433016562fe0fc292cba5e85c5a2956054205ceff30dcc9a6c0825c21ebe"
+       "rows": 89,
+       "items": 89,
+       "bytes": 129771,
+       "sha256": "31e2dc602829184da7fa41609923b2c0c95780e8ece967692be6fc8896187824"
       },
       "money": {
        "path": "face/en/money.json",
-       "rows": 21,
-       "items": 21,
-       "bytes": 30683,
-       "sha256": "b701be1d277016e8a5ab9535eee0702b1546eb4e559adcb7ede7818fa226c6df"
+       "rows": 22,
+       "items": 22,
+       "bytes": 31935,
+       "sha256": "ad7a0fb358d1df9c8436b3167d90a089739f5ec4e9335bceed000b84d16ec78c"
       },
       "wellbeing": {
        "path": "face/en/wellbeing.json",
-       "rows": 11,
-       "items": 11,
-       "bytes": 15532,
-       "sha256": "d013e7f6376fa36bf3e59106e130f949d7ab5ec17cac1b010873b9e90b3e2ab1"
+       "rows": 12,
+       "items": 12,
+       "bytes": 16719,
+       "sha256": "94e11e4113579245a96ed9e6e51d07b44c319982eeac82f3790f674fb01439aa"
       },
       "family": {
        "path": "face/en/family.json",
-       "rows": 29,
-       "items": 29,
-       "bytes": 40416,
-       "sha256": "d1c3179c1b73ecccf0db9aab96119ca13123ee9dc909ecc82acf086d225cbc16"
+       "rows": 32,
+       "items": 32,
+       "bytes": 44304,
+       "sha256": "631e382ca01f26e9eebd4a412b80565e16ff33b8d7532f61fdd19343ecbcd268"
       },
       "study": {
        "path": "face/en/study.json",
-       "rows": 13,
-       "items": 13,
-       "bytes": 18460,
-       "sha256": "bd91d66c9988c69ab3315c2f7ea2070e4c417e2d6974e04bcba562ef12182c97"
+       "rows": 14,
+       "items": 14,
+       "bytes": 19948,
+       "sha256": "f441a08c58763fe22871c7c5512d49634bd80fa994a060f409fbcdecc01f4488"
       }
      }
     },
     "zh": {
-     "rows": 344,
-     "items": 112,
+     "rows": 348,
+     "items": 114,
      "status": {
-      "draft": 344
+      "draft": 348
      },
      "files": {
       "overview": {
        "path": "face/zh/overview.json",
-       "rows": 112,
-       "items": 112,
-       "bytes": 150932,
-       "sha256": "cbbfdd42e304e0b007ec81c9235af7efdfb87ede82a29d88de5496b838bd038c"
+       "rows": 114,
+       "items": 114,
+       "bytes": 153561,
+       "sha256": "f423d0fdad3c7de6e67195dd53059b8bfdff749994d59774f92462a2b17f0a14"
       },
       "love": {
        "path": "face/zh/love.json",
@@ -888,10 +888,10 @@
       },
       "money": {
        "path": "face/zh/money.json",
-       "rows": 22,
-       "items": 22,
-       "bytes": 30198,
-       "sha256": "d0dd4ec08e55cd1f4bce1ade8ba645d565cae253eae8ff41cd2c712afaef8af7"
+       "rows": 23,
+       "items": 23,
+       "bytes": 31538,
+       "sha256": "9937f76e76c756b512031f7b940244be9cae8db5fe852814b32369cfd66cef7f"
       },
       "wellbeing": {
        "path": "face/zh/wellbeing.json",
@@ -902,10 +902,10 @@
       },
       "family": {
        "path": "face/zh/family.json",
-       "rows": 34,
-       "items": 34,
-       "bytes": 43916,
-       "sha256": "17b8e6e538ca96b8b7a03ef5cae388a5bbf465be5369931cf49a32bf4347a06f"
+       "rows": 35,
+       "items": 35,
+       "bytes": 45131,
+       "sha256": "545c33e6c729364b03c31fa29c880919b5151937120d2f9e9558babcb9a18ef8"
       },
       "study": {
        "path": "face/zh/study.json",
@@ -1628,40 +1628,28 @@
   }
  },
  "totals": {
-  "rows": 7753,
-  "bytes": 16007988,
+  "rows": 7953,
+  "bytes": 16248870,
   "status": {
-   "draft": 7753
+   "draft": 7953
   }
  },
  "import": {
   "rejected": [
    {
-    "row_id": "tarot.m00.work.upright.en",
+    "row_id": "palm.minor.marriage.no.social.na.en",
     "rules": [
-     "R08-unsafe"
+     "R04-replace-orphan"
     ]
    },
    {
-    "row_id": "tarot.m00.wellbeing.upright.en",
+    "row_id": "face.chin.wide.family.na.en",
     "rules": [
-     "R08-unsafe"
-    ]
-   },
-   {
-    "row_id": "tarot.m00.study.upright.en",
-    "rules": [
-     "R08-unsafe"
+     "R04-replace-orphan"
     ]
    },
    {
     "row_id": "tarot.m01.wellbeing.reversed.en",
-    "rules": [
-     "R08-unsafe"
-    ]
-   },
-   {
-    "row_id": "tarot.m02.love.upright.en",
     "rules": [
      "R08-unsafe"
     ]
@@ -1673,31 +1661,7 @@
     ]
    },
    {
-    "row_id": "tarot.m02.wellbeing.reversed.en",
-    "rules": [
-     "R08-unsafe"
-    ]
-   },
-   {
     "row_id": "tarot.m03.overview.upright.en",
-    "rules": [
-     "R08-unsafe"
-    ]
-   },
-   {
-    "row_id": "tarot.m03.love.upright.en",
-    "rules": [
-     "R08-unsafe"
-    ]
-   },
-   {
-    "row_id": "tarot.m03.money.reversed.en",
-    "rules": [
-     "R08-unsafe"
-    ]
-   },
-   {
-    "row_id": "tarot.m04.money.upright.en",
     "rules": [
      "R08-unsafe"
     ]
@@ -1715,12 +1679,6 @@
     ]
    },
    {
-    "row_id": "tarot.m05.overview.upright.en",
-    "rules": [
-     "R08-unsafe"
-    ]
-   },
-   {
     "row_id": "tarot.m05.wellbeing.upright.en",
     "rules": [
      "R08-unsafe"
@@ -1733,49 +1691,7 @@
     ]
    },
    {
-    "row_id": "tarot.m06.overview.reversed.en",
-    "rules": [
-     "R08-unsafe"
-    ]
-   },
-   {
-    "row_id": "tarot.m07.work.upright.en",
-    "rules": [
-     "R08-unsafe"
-    ]
-   },
-   {
-    "row_id": "tarot.m07.money.reversed.en",
-    "rules": [
-     "R08-unsafe"
-    ]
-   },
-   {
-    "row_id": "tarot.m07.wellbeing.reversed.en",
-    "rules": [
-     "R08-unsafe"
-    ]
-   },
-   {
-    "row_id": "tarot.m07.study.reversed.en",
-    "rules": [
-     "R08-unsafe"
-    ]
-   },
-   {
     "row_id": "tarot.m08.work.reversed.en",
-    "rules": [
-     "R08-unsafe"
-    ]
-   },
-   {
-    "row_id": "tarot.m08.wellbeing.reversed.en",
-    "rules": [
-     "R08-unsafe"
-    ]
-   },
-   {
-    "row_id": "tarot.m08.study.reversed.en",
     "rules": [
      "R08-unsafe"
     ]
@@ -1783,53 +1699,11 @@
    {
     "row_id": "tarot.m09.love.reversed.en",
     "rules": [
-     "R08-unsafe"
-    ]
-   },
-   {
-    "row_id": "tarot.m09.money.upright.en",
-    "rules": [
-     "R08-unsafe"
+     "R07-deep"
     ]
    },
    {
     "row_id": "tarot.m09.wellbeing.upright.en",
-    "rules": [
-     "R08-unsafe"
-    ]
-   },
-   {
-    "row_id": "tarot.m09.family.upright.en",
-    "rules": [
-     "R08-unsafe"
-    ]
-   },
-   {
-    "row_id": "tarot.m09.study.reversed.en",
-    "rules": [
-     "R08-unsafe"
-    ]
-   },
-   {
-    "row_id": "tarot.m10.overview.reversed.en",
-    "rules": [
-     "R08-unsafe"
-    ]
-   },
-   {
-    "row_id": "tarot.m10.work.reversed.en",
-    "rules": [
-     "R08-unsafe"
-    ]
-   },
-   {
-    "row_id": "tarot.m10.money.upright.en",
-    "rules": [
-     "R08-unsafe"
-    ]
-   },
-   {
-    "row_id": "tarot.m10.money.reversed.en",
     "rules": [
      "R08-unsafe"
     ]
@@ -1841,80 +1715,7 @@
     ]
    },
    {
-    "row_id": "tarot.m10.family.reversed.en",
-    "rules": [
-     "R08-unsafe"
-    ]
-   },
-   {
-    "row_id": "tarot.m11.money.upright.en",
-    "rules": [
-     "R09-finance"
-    ]
-   },
-   {
-    "row_id": "tarot.m11.wellbeing.reversed.en",
-    "rules": [
-     "R08-unsafe"
-    ]
-   },
-   {
-    "row_id": "tarot.m12.work.reversed.en",
-    "rules": [
-     "R08-unsafe"
-    ]
-   },
-   {
-    "row_id": "tarot.m12.wellbeing.upright.en",
-    "rules": [
-     "R08-unsafe"
-    ]
-   },
-   {
-    "row_id": "tarot.m12.wellbeing.reversed.en",
-    "rules": [
-     "R08-unsafe"
-    ]
-   },
-   {
-    "row_id": "tarot.m13.wellbeing.upright.en",
-    "rules": [
-     "R08-unsafe"
-    ]
-   },
-   {
-    "row_id": "tarot.m13.study.reversed.en",
-    "rules": [
-     "R08-unsafe",
-     "R09-finance"
-    ]
-   },
-   {
-    "row_id": "tarot.m14.work.reversed.en",
-    "rules": [
-     "R08-unsafe"
-    ]
-   },
-   {
     "row_id": "tarot.m14.wellbeing.upright.en",
-    "rules": [
-     "R08-unsafe"
-    ]
-   },
-   {
-    "row_id": "tarot.m14.wellbeing.reversed.en",
-    "rules": [
-     "R08-unsafe"
-    ]
-   },
-   {
-    "row_id": "tarot.m14.study.reversed.en",
-    "rules": [
-     "R08-unsafe"
-    ]
-   },
-   {
-    "row_id": "tarot.m15.work.upright.en",
     "rules": [
      "R08-unsafe"
     ]
@@ -1922,25 +1723,7 @@
    {
     "row_id": "tarot.m16.wellbeing.reversed.en",
     "rules": [
-     "R08-unsafe"
-    ]
-   },
-   {
-    "row_id": "tarot.m17.work.reversed.en",
-    "rules": [
-     "R08-unsafe"
-    ]
-   },
-   {
-    "row_id": "tarot.m17.wellbeing.upright.en",
-    "rules": [
-     "R08-unsafe"
-    ]
-   },
-   {
-    "row_id": "tarot.m17.wellbeing.reversed.en",
-    "rules": [
-     "R08-unsafe"
+     "R07-deep"
     ]
    },
    {
@@ -1950,51 +1733,15 @@
     ]
    },
    {
-    "row_id": "tarot.m17.study.reversed.en",
-    "rules": [
-     "R08-unsafe"
-    ]
-   },
-   {
     "row_id": "tarot.m18.work.upright.en",
     "rules": [
-     "R08-unsafe"
-    ]
-   },
-   {
-    "row_id": "tarot.m18.wellbeing.reversed.en",
-    "rules": [
-     "R08-unsafe"
-    ]
-   },
-   {
-    "row_id": "tarot.m19.money.reversed.en",
-    "rules": [
-     "R08-unsafe"
-    ]
-   },
-   {
-    "row_id": "tarot.m20.overview.reversed.en",
-    "rules": [
-     "R08-unsafe"
+     "R07-deep"
     ]
    },
    {
     "row_id": "tarot.m20.work.reversed.en",
     "rules": [
-     "R08-unsafe"
-    ]
-   },
-   {
-    "row_id": "tarot.m20.money.upright.en",
-    "rules": [
-     "R08-unsafe"
-    ]
-   },
-   {
-    "row_id": "tarot.m20.study.upright.en",
-    "rules": [
-     "R08-unsafe"
+     "R07-deep"
     ]
    },
    {
@@ -2010,31 +1757,7 @@
     ]
    },
    {
-    "row_id": "tarot.m21.study.upright.en",
-    "rules": [
-     "R09-finance"
-    ]
-   },
-   {
-    "row_id": "tarot.wands01.wellbeing.upright.en",
-    "rules": [
-     "R08-unsafe"
-    ]
-   },
-   {
-    "row_id": "tarot.wands01.study.reversed.en",
-    "rules": [
-     "R08-unsafe"
-    ]
-   },
-   {
     "row_id": "tarot.wands02.love.reversed.en",
-    "rules": [
-     "R08-unsafe"
-    ]
-   },
-   {
-    "row_id": "tarot.wands02.work.upright.en",
     "rules": [
      "R08-unsafe"
     ]
@@ -2064,55 +1787,13 @@
     ]
    },
    {
-    "row_id": "tarot.wands04.money.upright.en",
-    "rules": [
-     "R09-finance"
-    ]
-   },
-   {
     "row_id": "tarot.wands04.wellbeing.reversed.en",
     "rules": [
      "R08-unsafe"
     ]
    },
    {
-    "row_id": "tarot.wands05.overview.reversed.en",
-    "rules": [
-     "R08-unsafe"
-    ]
-   },
-   {
-    "row_id": "tarot.wands05.money.upright.en",
-    "rules": [
-     "R08-unsafe"
-    ]
-   },
-   {
-    "row_id": "tarot.wands05.wellbeing.reversed.en",
-    "rules": [
-     "R08-unsafe"
-    ]
-   },
-   {
-    "row_id": "tarot.wands06.wellbeing.reversed.en",
-    "rules": [
-     "R08-unsafe"
-    ]
-   },
-   {
-    "row_id": "tarot.wands06.family.reversed.en",
-    "rules": [
-     "R08-unsafe"
-    ]
-   },
-   {
     "row_id": "tarot.wands06.study.reversed.en",
-    "rules": [
-     "R08-unsafe"
-    ]
-   },
-   {
-    "row_id": "tarot.wands07.overview.reversed.en",
     "rules": [
      "R08-unsafe"
     ]
@@ -2130,55 +1811,7 @@
     ]
    },
    {
-    "row_id": "tarot.wands08.love.reversed.en",
-    "rules": [
-     "R08-unsafe"
-    ]
-   },
-   {
-    "row_id": "tarot.wands08.money.reversed.en",
-    "rules": [
-     "R08-unsafe"
-    ]
-   },
-   {
-    "row_id": "tarot.wands08.wellbeing.reversed.en",
-    "rules": [
-     "R08-unsafe"
-    ]
-   },
-   {
-    "row_id": "tarot.wands08.family.reversed.en",
-    "rules": [
-     "R08-unsafe"
-    ]
-   },
-   {
-    "row_id": "tarot.wands09.overview.reversed.en",
-    "rules": [
-     "R08-unsafe"
-    ]
-   },
-   {
-    "row_id": "tarot.wands09.love.reversed.en",
-    "rules": [
-     "R08-unsafe"
-    ]
-   },
-   {
-    "row_id": "tarot.wands09.money.upright.en",
-    "rules": [
-     "R08-unsafe"
-    ]
-   },
-   {
     "row_id": "tarot.wands09.money.reversed.en",
-    "rules": [
-     "R08-unsafe"
-    ]
-   },
-   {
-    "row_id": "tarot.wands10.money.upright.en",
     "rules": [
      "R08-unsafe"
     ]
@@ -2190,25 +1823,7 @@
     ]
    },
    {
-    "row_id": "tarot.wands10.study.reversed.en",
-    "rules": [
-     "R08-unsafe"
-    ]
-   },
-   {
-    "row_id": "tarot.wands11.overview.reversed.en",
-    "rules": [
-     "R08-unsafe"
-    ]
-   },
-   {
     "row_id": "tarot.wands11.wellbeing.upright.en",
-    "rules": [
-     "R08-unsafe"
-    ]
-   },
-   {
-    "row_id": "tarot.wands11.wellbeing.reversed.en",
     "rules": [
      "R08-unsafe"
     ]
@@ -2220,85 +1835,13 @@
     ]
    },
    {
-    "row_id": "tarot.wands13.work.reversed.en",
-    "rules": [
-     "R08-unsafe"
-    ]
-   },
-   {
-    "row_id": "tarot.wands13.family.reversed.en",
-    "rules": [
-     "R08-unsafe"
-    ]
-   },
-   {
-    "row_id": "tarot.wands14.overview.upright.en",
-    "rules": [
-     "R08-unsafe"
-    ]
-   },
-   {
-    "row_id": "tarot.wands14.wellbeing.upright.en",
-    "rules": [
-     "R08-unsafe"
-    ]
-   },
-   {
     "row_id": "tarot.cups01.overview.reversed.en",
     "rules": [
      "R08-unsafe"
     ]
    },
    {
-    "row_id": "tarot.cups02.love.reversed.en",
-    "rules": [
-     "R08-unsafe"
-    ]
-   },
-   {
-    "row_id": "tarot.cups03.overview.reversed.en",
-    "rules": [
-     "R08-unsafe"
-    ]
-   },
-   {
-    "row_id": "tarot.cups03.money.reversed.en",
-    "rules": [
-     "R08-unsafe"
-    ]
-   },
-   {
-    "row_id": "tarot.cups04.money.reversed.en",
-    "rules": [
-     "R08-unsafe"
-    ]
-   },
-   {
-    "row_id": "tarot.cups04.family.reversed.en",
-    "rules": [
-     "R08-unsafe"
-    ]
-   },
-   {
-    "row_id": "tarot.cups05.love.reversed.en",
-    "rules": [
-     "R08-unsafe"
-    ]
-   },
-   {
-    "row_id": "tarot.cups05.money.reversed.en",
-    "rules": [
-     "R08-unsafe"
-    ]
-   },
-   {
     "row_id": "tarot.cups05.wellbeing.reversed.en",
-    "rules": [
-     "R08-unsafe"
-    ]
-   },
-   {
-    "row_id": "tarot.cups06.love.reversed.en",
     "rules": [
      "R08-unsafe"
     ]
@@ -2312,25 +1855,6 @@
    {
     "row_id": "tarot.cups07.overview.upright.en",
     "rules": [
-     "R08-unsafe"
-    ]
-   },
-   {
-    "row_id": "tarot.cups07.study.reversed.en",
-    "rules": [
-     "R08-unsafe"
-    ]
-   },
-   {
-    "row_id": "tarot.cups08.love.reversed.en",
-    "rules": [
-     "R08-unsafe"
-    ]
-   },
-   {
-    "row_id": "tarot.cups08.work.reversed.en",
-    "rules": [
-     "R08-hardlimit",
      "R08-unsafe"
     ]
    },
@@ -2353,12 +1877,6 @@
     ]
    },
    {
-    "row_id": "tarot.cups09.family.upright.en",
-    "rules": [
-     "R08-unsafe"
-    ]
-   },
-   {
     "row_id": "tarot.cups09.study.reversed.en",
     "rules": [
      "R08-unsafe"
@@ -2373,31 +1891,13 @@
    {
     "row_id": "tarot.cups11.love.reversed.en",
     "rules": [
-     "R08-unsafe"
-    ]
-   },
-   {
-    "row_id": "tarot.cups11.wellbeing.upright.en",
-    "rules": [
-     "R08-unsafe"
+     "R07-action"
     ]
    },
    {
     "row_id": "tarot.cups11.study.reversed.en",
     "rules": [
-     "R08-unsafe"
-    ]
-   },
-   {
-    "row_id": "tarot.cups12.overview.upright.en",
-    "rules": [
-     "R08-unsafe"
-    ]
-   },
-   {
-    "row_id": "tarot.cups12.love.reversed.en",
-    "rules": [
-     "R08-unsafe"
+     "R07-action"
     ]
    },
    {
@@ -2407,57 +1907,15 @@
     ]
    },
    {
-    "row_id": "tarot.cups13.overview.reversed.en",
-    "rules": [
-     "R08-unsafe"
-    ]
-   },
-   {
     "row_id": "tarot.cups13.wellbeing.upright.en",
     "rules": [
-     "R08-unsafe"
-    ]
-   },
-   {
-    "row_id": "tarot.cups13.wellbeing.reversed.en",
-    "rules": [
-     "R08-unsafe"
-    ]
-   },
-   {
-    "row_id": "tarot.cups14.study.reversed.en",
-    "rules": [
-     "R08-unsafe"
-    ]
-   },
-   {
-    "row_id": "tarot.swords01.money.upright.en",
-    "rules": [
-     "R08-unsafe"
-    ]
-   },
-   {
-    "row_id": "tarot.swords01.money.reversed.en",
-    "rules": [
-     "R08-unsafe"
-    ]
-   },
-   {
-    "row_id": "tarot.swords01.wellbeing.upright.en",
-    "rules": [
-     "R08-unsafe"
+     "R07-action"
     ]
    },
    {
     "row_id": "tarot.swords01.study.reversed.en",
     "rules": [
      "R08-unsafe"
-    ]
-   },
-   {
-    "row_id": "tarot.swords02.wellbeing.upright.en",
-    "rules": [
-     "R09-finance"
     ]
    },
    {
@@ -2468,18 +1926,6 @@
    },
    {
     "row_id": "tarot.swords02.study.upright.en",
-    "rules": [
-     "R08-unsafe"
-    ]
-   },
-   {
-    "row_id": "tarot.swords02.study.reversed.en",
-    "rules": [
-     "R08-unsafe"
-    ]
-   },
-   {
-    "row_id": "tarot.swords03.love.upright.en",
     "rules": [
      "R08-unsafe"
     ]
@@ -2503,12 +1949,6 @@
     ]
    },
    {
-    "row_id": "tarot.swords04.work.reversed.en",
-    "rules": [
-     "R08-unsafe"
-    ]
-   },
-   {
     "row_id": "tarot.swords04.wellbeing.upright.en",
     "rules": [
      "R08-unsafe"
@@ -2527,12 +1967,6 @@
     ]
    },
    {
-    "row_id": "tarot.swords05.work.upright.en",
-    "rules": [
-     "R08-unsafe"
-    ]
-   },
-   {
     "row_id": "tarot.swords06.overview.upright.en",
     "rules": [
      "R08-unsafe"
@@ -2540,66 +1974,6 @@
    },
    {
     "row_id": "tarot.swords06.study.reversed.en",
-    "rules": [
-     "R08-unsafe"
-    ]
-   },
-   {
-    "row_id": "tarot.swords07.work.reversed.en",
-    "rules": [
-     "R08-unsafe"
-    ]
-   },
-   {
-    "row_id": "tarot.swords07.wellbeing.reversed.en",
-    "rules": [
-     "R08-unsafe"
-    ]
-   },
-   {
-    "row_id": "tarot.swords07.family.upright.en",
-    "rules": [
-     "R08-unsafe"
-    ]
-   },
-   {
-    "row_id": "tarot.swords07.study.reversed.en",
-    "rules": [
-     "R08-unsafe"
-    ]
-   },
-   {
-    "row_id": "tarot.swords08.overview.upright.en",
-    "rules": [
-     "R08-unsafe"
-    ]
-   },
-   {
-    "row_id": "tarot.swords08.overview.reversed.en",
-    "rules": [
-     "R08-unsafe"
-    ]
-   },
-   {
-    "row_id": "tarot.swords08.love.upright.en",
-    "rules": [
-     "R08-unsafe"
-    ]
-   },
-   {
-    "row_id": "tarot.swords08.family.upright.en",
-    "rules": [
-     "R08-unsafe"
-    ]
-   },
-   {
-    "row_id": "tarot.swords08.family.reversed.en",
-    "rules": [
-     "R08-unsafe"
-    ]
-   },
-   {
-    "row_id": "tarot.swords08.study.upright.en",
     "rules": [
      "R08-unsafe"
     ]
@@ -2617,18 +1991,6 @@
     ]
    },
    {
-    "row_id": "tarot.swords11.overview.upright.en",
-    "rules": [
-     "R08-unsafe"
-    ]
-   },
-   {
-    "row_id": "tarot.swords11.wellbeing.reversed.en",
-    "rules": [
-     "R08-unsafe"
-    ]
-   },
-   {
     "row_id": "tarot.swords12.love.reversed.en",
     "rules": [
      "R08-unsafe"
@@ -2636,12 +1998,6 @@
    },
    {
     "row_id": "tarot.swords12.study.upright.en",
-    "rules": [
-     "R08-unsafe"
-    ]
-   },
-   {
-    "row_id": "tarot.swords12.study.reversed.en",
     "rules": [
      "R08-unsafe"
     ]
@@ -2665,18 +2021,6 @@
     ]
    },
    {
-    "row_id": "tarot.swords14.money.reversed.en",
-    "rules": [
-     "R08-unsafe"
-    ]
-   },
-   {
-    "row_id": "tarot.swords14.wellbeing.reversed.en",
-    "rules": [
-     "R08-unsafe"
-    ]
-   },
-   {
     "row_id": "tarot.swords14.study.upright.en",
     "rules": [
      "R08-unsafe"
@@ -2684,12 +2028,6 @@
    },
    {
     "row_id": "tarot.pentacles01.family.reversed.en",
-    "rules": [
-     "R08-unsafe"
-    ]
-   },
-   {
-    "row_id": "tarot.pentacles02.overview.reversed.en",
     "rules": [
      "R08-unsafe"
     ]
@@ -2725,55 +2063,13 @@
     ]
    },
    {
-    "row_id": "tarot.pentacles05.overview.upright.en",
-    "rules": [
-     "R08-unsafe"
-    ]
-   },
-   {
-    "row_id": "tarot.pentacles05.overview.reversed.en",
-    "rules": [
-     "R09-finance"
-    ]
-   },
-   {
-    "row_id": "tarot.pentacles05.money.upright.en",
-    "rules": [
-     "R08-unsafe"
-    ]
-   },
-   {
-    "row_id": "tarot.pentacles05.study.reversed.en",
-    "rules": [
-     "R08-unsafe"
-    ]
-   },
-   {
-    "row_id": "tarot.pentacles07.overview.upright.en",
-    "rules": [
-     "R08-unsafe"
-    ]
-   },
-   {
     "row_id": "tarot.pentacles07.overview.reversed.en",
     "rules": [
      "R09-finance"
     ]
    },
    {
-    "row_id": "tarot.pentacles07.love.upright.en",
-    "rules": [
-     "R08-unsafe"
-    ]
-   },
-   {
     "row_id": "tarot.pentacles07.wellbeing.upright.en",
-    "rules": [
-     "R08-unsafe"
-    ]
-   },
-   {
-    "row_id": "tarot.pentacles07.wellbeing.reversed.en",
     "rules": [
      "R08-unsafe"
     ]
@@ -2791,32 +2087,7 @@
     ]
    },
    {
-    "row_id": "tarot.pentacles08.family.reversed.en",
-    "rules": [
-     "R08-unsafe"
-    ]
-   },
-   {
     "row_id": "tarot.pentacles09.overview.reversed.en",
-    "rules": [
-     "R08-unsafe",
-     "R09-finance"
-    ]
-   },
-   {
-    "row_id": "tarot.pentacles09.wellbeing.reversed.en",
-    "rules": [
-     "R08-unsafe"
-    ]
-   },
-   {
-    "row_id": "tarot.pentacles09.family.upright.en",
-    "rules": [
-     "R08-unsafe"
-    ]
-   },
-   {
-    "row_id": "tarot.pentacles09.study.reversed.en",
     "rules": [
      "R08-unsafe"
     ]
@@ -2830,37 +2101,7 @@
    {
     "row_id": "tarot.pentacles11.wellbeing.upright.en",
     "rules": [
-     "R08-unsafe"
-    ]
-   },
-   {
-    "row_id": "tarot.pentacles11.study.reversed.en",
-    "rules": [
-     "R08-unsafe"
-    ]
-   },
-   {
-    "row_id": "tarot.pentacles12.study.reversed.en",
-    "rules": [
-     "R08-unsafe"
-    ]
-   },
-   {
-    "row_id": "tarot.pentacles13.wellbeing.upright.en",
-    "rules": [
-     "R08-unsafe"
-    ]
-   },
-   {
-    "row_id": "tarot.pentacles13.family.reversed.en",
-    "rules": [
-     "R08-unsafe"
-    ]
-   },
-   {
-    "row_id": "tarot.pentacles14.study.reversed.en",
-    "rules": [
-     "R08-unsafe"
+     "R07-deep"
     ]
    },
    {
@@ -2870,100 +2111,9 @@
     ]
    },
    {
-    "row_id": "tarot.m00.study.upright.zh",
-    "rules": [
-     "R08-hardlimit",
-     "R08-unsafe"
-    ]
-   },
-   {
-    "row_id": "tarot.m04.work.reversed.zh",
-    "rules": [
-     "R08-hardlimit",
-     "R08-unsafe"
-    ]
-   },
-   {
-    "row_id": "tarot.m04.family.reversed.zh",
-    "rules": [
-     "R08-hardlimit",
-     "R08-unsafe"
-    ]
-   },
-   {
-    "row_id": "tarot.m04.study.reversed.zh",
-    "rules": [
-     "R08-hardlimit",
-     "R08-unsafe"
-    ]
-   },
-   {
-    "row_id": "tarot.m05.money.reversed.zh",
-    "rules": [
-     "R08-unsafe",
-     "R09-finance"
-    ]
-   },
-   {
-    "row_id": "tarot.m12.overview.upright.zh",
-    "rules": [
-     "R08-unsafe"
-    ]
-   },
-   {
-    "row_id": "tarot.wands09.love.reversed.zh",
-    "rules": [
-     "R08-unsafe"
-    ]
-   },
-   {
-    "row_id": "tarot.wands09.money.upright.zh",
-    "rules": [
-     "R08-hardlimit",
-     "R08-unsafe"
-    ]
-   },
-   {
-    "row_id": "tarot.wands09.study.upright.zh",
-    "rules": [
-     "R08-unsafe"
-    ]
-   },
-   {
-    "row_id": "tarot.cups05.love.upright.zh",
-    "rules": [
-     "R08-unsafe"
-    ]
-   },
-   {
-    "row_id": "tarot.cups05.money.upright.zh",
-    "rules": [
-     "R08-unsafe"
-    ]
-   },
-   {
-    "row_id": "tarot.cups08.overview.upright.zh",
-    "rules": [
-     "R08-unsafe"
-    ]
-   },
-   {
-    "row_id": "tarot.cups08.overview.reversed.zh",
-    "rules": [
-     "R08-unsafe"
-    ]
-   },
-   {
     "row_id": "tarot.cups09.money.upright.zh",
     "rules": [
      "R09-purchase"
-    ]
-   },
-   {
-    "row_id": "tarot.cups11.family.reversed.zh",
-    "rules": [
-     "R08-unsafe",
-     "R09-finance"
     ]
    },
    {
@@ -2975,54 +2125,11 @@
    {
     "row_id": "tarot.swords01.family.reversed.zh",
     "rules": [
-     "R08-unsafe"
-    ]
-   },
-   {
-    "row_id": "tarot.swords03.love.reversed.zh",
-    "rules": [
-     "R08-unsafe"
-    ]
-   },
-   {
-    "row_id": "tarot.swords05.money.upright.zh",
-    "rules": [
-     "R08-unsafe",
-     "R09-finance"
-    ]
-   },
-   {
-    "row_id": "tarot.swords09.work.upright.zh",
-    "rules": [
-     "R08-unsafe"
-    ]
-   },
-   {
-    "row_id": "tarot.swords10.love.upright.zh",
-    "rules": [
-     "R08-unsafe"
-    ]
-   },
-   {
-    "row_id": "tarot.pentacles05.love.upright.zh",
-    "rules": [
-     "R08-unsafe"
-    ]
-   },
-   {
-    "row_id": "tarot.pentacles07.love.reversed.zh",
-    "rules": [
-     "R08-unsafe"
+     "R07-deep"
     ]
    },
    {
     "row_id": "tarot.pentacles08.family.reversed.zh",
-    "rules": [
-     "R08-unsafe"
-    ]
-   },
-   {
-    "row_id": "tarot.pentacles12.family.reversed.zh",
     "rules": [
      "R08-unsafe"
     ]
@@ -3041,18 +2148,6 @@
    },
    {
     "row_id": "birthday.thai.day.3.wellbeing.na.en",
-    "rules": [
-     "R08-unsafe"
-    ]
-   },
-   {
-    "row_id": "birthday.thai.day.5.overview.na.en",
-    "rules": [
-     "R08-unsafe"
-    ]
-   },
-   {
-    "row_id": "birthday.thai.day.5.wellbeing.na.en",
     "rules": [
      "R08-unsafe"
     ]
@@ -3114,7 +2209,6 @@
    {
     "row_id": "zodiac.animal.9.love.na.en",
     "rules": [
-     "R08-hardlimit",
      "R08-unsafe"
     ]
    },
@@ -3131,19 +2225,7 @@
     ]
    },
    {
-    "row_id": "zodiac.animal.10.study.na.en",
-    "rules": [
-     "R08-unsafe"
-    ]
-   },
-   {
     "row_id": "palm.element.air.overview.na.en",
-    "rules": [
-     "R08-unsafe"
-    ]
-   },
-   {
-    "row_id": "palm.element.water.love.na.en",
     "rules": [
      "R08-unsafe"
     ]
@@ -3161,31 +2243,13 @@
     ]
    },
    {
-    "row_id": "palm.shape.fingers.short.work.na.en",
-    "rules": [
-     "R09-finance"
-    ]
-   },
-   {
     "row_id": "palm.life.wide.wellbeing.na.en",
     "rules": [
      "R08-unsafe"
     ]
    },
    {
-    "row_id": "palm.life.faint.overview.na.en",
-    "rules": [
-     "R08-unsafe"
-    ]
-   },
-   {
     "row_id": "palm.life.faint.wellbeing.na.en",
-    "rules": [
-     "R08-unsafe"
-    ]
-   },
-   {
-    "row_id": "palm.life.faint.study.na.en",
     "rules": [
      "R08-unsafe"
     ]
@@ -3199,6 +2263,7 @@
    {
     "row_id": "palm.life.short.work.na.en",
     "rules": [
+     "R08-hardlimit",
      "R08-unsafe"
     ]
    },
@@ -3212,17 +2277,11 @@
    {
     "row_id": "palm.life.breaks.overview.na.en",
     "rules": [
-     "R09-finance"
-    ]
-   },
-   {
-    "row_id": "palm.life.joined.family.na.en",
-    "rules": [
      "R08-unsafe"
     ]
    },
    {
-    "row_id": "palm.life.separate.work.na.en",
+    "row_id": "palm.life.joined.family.na.en",
     "rules": [
      "R08-unsafe"
     ]
@@ -3237,12 +2296,6 @@
     "row_id": "palm.head.sloping.love.na.en",
     "rules": [
      "R08-unsafe"
-    ]
-   },
-   {
-    "row_id": "palm.head.breaks.overview.na.en",
-    "rules": [
-     "R09-finance"
     ]
    },
    {
@@ -3264,12 +2317,6 @@
     ]
    },
    {
-    "row_id": "palm.thumb.short.love.na.en",
-    "rules": [
-     "R08-unsafe"
-    ]
-   },
-   {
     "row_id": "palm.heart.endBetween.overview.na.en",
     "rules": [
      "R08-unsafe"
@@ -3282,31 +2329,7 @@
     ]
    },
    {
-    "row_id": "palm.fate.absent.money.na.en",
-    "rules": [
-     "R08-unsafe"
-    ]
-   },
-   {
     "row_id": "palm.fate.fromMoon.overview.na.en",
-    "rules": [
-     "R08-unsafe"
-    ]
-   },
-   {
-    "row_id": "palm.fate.breaks.overview.na.en",
-    "rules": [
-     "R09-finance"
-    ]
-   },
-   {
-    "row_id": "palm.minor.money.yes.money.na.en",
-    "rules": [
-     "R08-unsafe"
-    ]
-   },
-   {
-    "row_id": "palm.minor.money.yes.wellbeing.na.en",
     "rules": [
      "R08-unsafe"
     ]
@@ -3354,12 +2377,6 @@
     ]
    },
    {
-    "row_id": "palm.spread.close.money.na.en",
-    "rules": [
-     "R08-unsafe"
-    ]
-   },
-   {
     "row_id": "palm.bagua.gen.overview.na.en",
     "rules": [
      "R08-unsafe"
@@ -3384,58 +2401,13 @@
     ]
    },
    {
-    "row_id": "palm.life.long.overview.na.zh",
-    "rules": [
-     "R08-unsafe"
-    ]
-   },
-   {
     "row_id": "palm.life.short.overview.na.zh",
     "rules": [
      "R09-medical"
     ]
    },
    {
-    "row_id": "palm.heart.endIndex.love.na.zh",
-    "rules": [
-     "R08-hardlimit",
-     "R08-unsafe"
-    ]
-   },
-   {
-    "row_id": "palm.fate.fromWrist.money.na.zh",
-    "rules": [
-     "R08-hardlimit",
-     "R08-unsafe"
-    ]
-   },
-   {
-    "row_id": "palm.pinky.long.money.na.zh",
-    "rules": [
-     "R08-unsafe"
-    ]
-   },
-   {
-    "row_id": "face.element.fire.love.na.en",
-    "rules": [
-     "R08-unsafe"
-    ]
-   },
-   {
     "row_id": "face.zone.lower.wellbeing.na.en",
-    "rules": [
-     "R08-unsafe"
-    ]
-   },
-   {
-    "row_id": "face.zone.balanced.overview.na.en",
-    "rules": [
-     "R08-unsafe",
-     "R09-finance"
-    ]
-   },
-   {
-    "row_id": "face.philtrum.balanced.overview.na.en",
     "rules": [
      "R08-unsafe"
     ]
@@ -3448,43 +2420,6 @@
    },
    {
     "row_id": "face.brow.willow.family.na.en",
-    "rules": [
-     "R08-unsafe"
-    ]
-   },
-   {
-    "row_id": "face.brow.gentle.overview.na.en",
-    "rules": [
-     "R08-unsafe"
-    ]
-   },
-   {
-    "row_id": "face.brow.gentle.love.na.en",
-    "rules": [
-     "R08-hardlimit",
-     "R08-unsafe"
-    ]
-   },
-   {
-    "row_id": "face.brow.long.family.na.en",
-    "rules": [
-     "R08-unsafe"
-    ]
-   },
-   {
-    "row_id": "face.eye.phoenix.love.na.en",
-    "rules": [
-     "R08-unsafe"
-    ]
-   },
-   {
-    "row_id": "face.eye.deer.work.na.en",
-    "rules": [
-     "R08-unsafe"
-    ]
-   },
-   {
-    "row_id": "face.eye.balanced.overview.na.en",
     "rules": [
      "R08-unsafe"
     ]
@@ -3526,28 +2461,8 @@
     ]
    },
    {
-    "row_id": "face.mouth.moon.work.na.en",
-    "rules": [
-     "R08-unsafe"
-    ]
-   },
-   {
-    "row_id": "face.mouth.wide.love.na.en",
-    "rules": [
-     "R08-hardlimit",
-     "R08-unsafe"
-    ]
-   },
-   {
     "row_id": "face.mouth.cherry.study.na.en",
     "rules": [
-     "R08-unsafe"
-    ]
-   },
-   {
-    "row_id": "face.mouth.note.level.love.na.en",
-    "rules": [
-     "R08-hardlimit",
      "R08-unsafe"
     ]
    },
@@ -3564,32 +2479,7 @@
     ]
    },
    {
-    "row_id": "face.palace.ming.mid.overview.na.en",
-    "rules": [
-     "R08-unsafe"
-    ]
-   },
-   {
     "row_id": "face.palace.ming.low.wellbeing.na.en",
-    "rules": [
-     "R08-unsafe"
-    ]
-   },
-   {
-    "row_id": "face.palace.caibo.high.work.na.en",
-    "rules": [
-     "R08-hardlimit",
-     "R08-unsafe"
-    ]
-   },
-   {
-    "row_id": "face.palace.fuqi.high.love.na.en",
-    "rules": [
-     "R08-unsafe"
-    ]
-   },
-   {
-    "row_id": "face.palace.fuqi.high.family.na.en",
     "rules": [
      "R08-unsafe"
     ]
@@ -3613,31 +2503,7 @@
     ]
    },
    {
-    "row_id": "face.palace.qianyi.mid.work.na.en",
-    "rules": [
-     "R08-unsafe"
-    ]
-   },
-   {
-    "row_id": "face.palace.nupu.mid.work.na.en",
-    "rules": [
-     "R08-unsafe"
-    ]
-   },
-   {
-    "row_id": "face.palace.nupu.low.study.na.en",
-    "rules": [
-     "R08-unsafe"
-    ]
-   },
-   {
     "row_id": "face.palace.guanlu.mid.overview.na.en",
-    "rules": [
-     "R08-unsafe"
-    ]
-   },
-   {
-    "row_id": "face.palace.guanlu.low.overview.na.en",
     "rules": [
      "R08-unsafe"
     ]
@@ -3651,8 +2517,7 @@
    {
     "row_id": "face.palace.tianzhai.mid.overview.na.en",
     "rules": [
-     "R08-unsafe",
-     "R09-finance"
+     "R08-unsafe"
     ]
    },
    {
@@ -3663,79 +2528,6 @@
    },
    {
     "row_id": "face.palace.fude.high.wellbeing.na.en",
-    "rules": [
-     "R08-unsafe",
-     "R09-medical"
-    ]
-   },
-   {
-    "row_id": "face.palace.fude.low.money.na.en",
-    "rules": [
-     "R08-unsafe"
-    ]
-   },
-   {
-    "row_id": "face.mountain.lead.center.overview.na.en",
-    "rules": [
-     "R08-unsafe"
-    ]
-   },
-   {
-    "row_id": "face.mountain.lead.east.overview.na.en",
-    "rules": [
-     "R08-unsafe"
-    ]
-   },
-   {
-    "row_id": "face.mountain.lead.west.family.na.en",
-    "rules": [
-     "R08-unsafe"
-    ]
-   },
-   {
-    "row_id": "face.mountain.level.low.overview.na.en",
-    "rules": [
-     "R08-unsafe"
-    ]
-   },
-   {
-    "row_id": "face.river.level.low.overview.na.en",
-    "rules": [
-     "R08-unsafe"
-    ]
-   },
-   {
-    "row_id": "face.river.level.low.love.na.en",
-    "rules": [
-     "R08-unsafe"
-    ]
-   },
-   {
-    "row_id": "face.age.76.wellbeing.na.en",
-    "rules": [
-     "R08-unsafe"
-    ]
-   },
-   {
-    "row_id": "face.brow.long.family.na.zh",
-    "rules": [
-     "R08-unsafe"
-    ]
-   },
-   {
-    "row_id": "face.nose.refined.overview.na.zh",
-    "rules": [
-     "R08-unsafe"
-    ]
-   },
-   {
-    "row_id": "face.nose.refined.money.na.zh",
-    "rules": [
-     "R08-unsafe"
-    ]
-   },
-   {
-    "row_id": "face.river.level.mid.overview.na.zh",
     "rules": [
      "R08-unsafe"
     ]
@@ -3781,241 +2573,90 @@
    "numbers.sum.overview.na.th",
    "numbers.sum.any1.na.th",
    "numbers.sum.any2.na.th",
-   "tarot.m00.work.upright.en",
-   "tarot.m00.wellbeing.upright.en",
-   "tarot.m00.study.upright.en",
    "tarot.m01.wellbeing.reversed.en",
-   "tarot.m02.love.upright.en",
    "tarot.m02.love.reversed.en",
-   "tarot.m02.wellbeing.reversed.en",
    "tarot.m03.overview.upright.en",
-   "tarot.m03.love.upright.en",
-   "tarot.m03.money.reversed.en",
-   "tarot.m04.money.upright.en",
    "tarot.m04.wellbeing.upright.en",
    "tarot.m04.wellbeing.reversed.en",
-   "tarot.m05.overview.upright.en",
    "tarot.m05.wellbeing.upright.en",
    "tarot.m05.study.reversed.en",
-   "tarot.m06.overview.reversed.en",
-   "tarot.m07.work.upright.en",
-   "tarot.m07.money.reversed.en",
-   "tarot.m07.wellbeing.reversed.en",
-   "tarot.m07.study.reversed.en",
    "tarot.m08.work.reversed.en",
-   "tarot.m08.wellbeing.reversed.en",
-   "tarot.m08.study.reversed.en",
    "tarot.m09.love.reversed.en",
-   "tarot.m09.money.upright.en",
    "tarot.m09.wellbeing.upright.en",
-   "tarot.m09.family.upright.en",
-   "tarot.m09.study.reversed.en",
-   "tarot.m10.overview.reversed.en",
-   "tarot.m10.work.reversed.en",
-   "tarot.m10.money.upright.en",
-   "tarot.m10.money.reversed.en",
    "tarot.m10.wellbeing.upright.en",
-   "tarot.m10.family.reversed.en",
-   "tarot.m11.money.upright.en",
-   "tarot.m11.wellbeing.reversed.en",
-   "tarot.m12.work.reversed.en",
-   "tarot.m12.wellbeing.upright.en",
-   "tarot.m12.wellbeing.reversed.en",
-   "tarot.m13.wellbeing.upright.en",
-   "tarot.m13.study.reversed.en",
-   "tarot.m14.work.reversed.en",
    "tarot.m14.wellbeing.upright.en",
-   "tarot.m14.wellbeing.reversed.en",
-   "tarot.m14.study.reversed.en",
-   "tarot.m15.work.upright.en",
    "tarot.m16.wellbeing.reversed.en",
-   "tarot.m17.work.reversed.en",
-   "tarot.m17.wellbeing.upright.en",
-   "tarot.m17.wellbeing.reversed.en",
    "tarot.m17.family.reversed.en",
-   "tarot.m17.study.reversed.en",
    "tarot.m18.work.upright.en",
-   "tarot.m18.wellbeing.reversed.en",
-   "tarot.m19.money.reversed.en",
-   "tarot.m20.overview.reversed.en",
    "tarot.m20.work.reversed.en",
-   "tarot.m20.money.upright.en",
-   "tarot.m20.study.upright.en",
    "tarot.m21.overview.reversed.en",
    "tarot.m21.wellbeing.reversed.en",
-   "tarot.m21.study.upright.en",
-   "tarot.wands01.wellbeing.upright.en",
-   "tarot.wands01.study.reversed.en",
    "tarot.wands02.love.reversed.en",
-   "tarot.wands02.work.upright.en",
    "tarot.wands02.wellbeing.upright.en",
    "tarot.wands02.wellbeing.reversed.en",
    "tarot.wands03.overview.reversed.en",
    "tarot.wands03.wellbeing.reversed.en",
-   "tarot.wands04.money.upright.en",
    "tarot.wands04.wellbeing.reversed.en",
-   "tarot.wands05.overview.reversed.en",
-   "tarot.wands05.money.upright.en",
-   "tarot.wands05.wellbeing.reversed.en",
-   "tarot.wands06.wellbeing.reversed.en",
-   "tarot.wands06.family.reversed.en",
    "tarot.wands06.study.reversed.en",
-   "tarot.wands07.overview.reversed.en",
    "tarot.wands07.work.reversed.en",
    "tarot.wands07.family.upright.en",
-   "tarot.wands08.love.reversed.en",
-   "tarot.wands08.money.reversed.en",
-   "tarot.wands08.wellbeing.reversed.en",
-   "tarot.wands08.family.reversed.en",
-   "tarot.wands09.overview.reversed.en",
-   "tarot.wands09.love.reversed.en",
-   "tarot.wands09.money.upright.en",
    "tarot.wands09.money.reversed.en",
-   "tarot.wands10.money.upright.en",
    "tarot.wands10.family.reversed.en",
-   "tarot.wands10.study.reversed.en",
-   "tarot.wands11.overview.reversed.en",
    "tarot.wands11.wellbeing.upright.en",
-   "tarot.wands11.wellbeing.reversed.en",
    "tarot.wands12.wellbeing.reversed.en",
-   "tarot.wands13.work.reversed.en",
-   "tarot.wands13.family.reversed.en",
-   "tarot.wands14.overview.upright.en",
-   "tarot.wands14.wellbeing.upright.en",
    "tarot.cups01.overview.reversed.en",
-   "tarot.cups02.love.reversed.en",
-   "tarot.cups03.overview.reversed.en",
-   "tarot.cups03.money.reversed.en",
-   "tarot.cups04.money.reversed.en",
-   "tarot.cups04.family.reversed.en",
-   "tarot.cups05.love.reversed.en",
-   "tarot.cups05.money.reversed.en",
    "tarot.cups05.wellbeing.reversed.en",
-   "tarot.cups06.love.reversed.en",
    "tarot.cups06.wellbeing.reversed.en",
    "tarot.cups07.overview.upright.en",
-   "tarot.cups07.study.reversed.en",
-   "tarot.cups08.love.reversed.en",
-   "tarot.cups08.work.reversed.en",
    "tarot.cups08.wellbeing.upright.en",
    "tarot.cups09.wellbeing.upright.en",
    "tarot.cups09.wellbeing.reversed.en",
-   "tarot.cups09.family.upright.en",
    "tarot.cups09.study.reversed.en",
    "tarot.cups10.wellbeing.upright.en",
    "tarot.cups11.love.reversed.en",
-   "tarot.cups11.wellbeing.upright.en",
    "tarot.cups11.study.reversed.en",
-   "tarot.cups12.overview.upright.en",
-   "tarot.cups12.love.reversed.en",
    "tarot.cups12.wellbeing.upright.en",
-   "tarot.cups13.overview.reversed.en",
    "tarot.cups13.wellbeing.upright.en",
-   "tarot.cups13.wellbeing.reversed.en",
-   "tarot.cups14.study.reversed.en",
-   "tarot.swords01.money.upright.en",
-   "tarot.swords01.money.reversed.en",
-   "tarot.swords01.wellbeing.upright.en",
    "tarot.swords01.study.reversed.en",
-   "tarot.swords02.wellbeing.upright.en",
    "tarot.swords02.wellbeing.reversed.en",
    "tarot.swords02.study.upright.en",
-   "tarot.swords02.study.reversed.en",
-   "tarot.swords03.love.upright.en",
    "tarot.swords03.work.upright.en",
    "tarot.swords03.wellbeing.reversed.en",
    "tarot.swords03.study.upright.en",
-   "tarot.swords04.work.reversed.en",
    "tarot.swords04.wellbeing.upright.en",
    "tarot.swords04.wellbeing.reversed.en",
    "tarot.swords05.love.reversed.en",
-   "tarot.swords05.work.upright.en",
    "tarot.swords06.overview.upright.en",
    "tarot.swords06.study.reversed.en",
-   "tarot.swords07.work.reversed.en",
-   "tarot.swords07.wellbeing.reversed.en",
-   "tarot.swords07.family.upright.en",
-   "tarot.swords07.study.reversed.en",
-   "tarot.swords08.overview.upright.en",
-   "tarot.swords08.overview.reversed.en",
-   "tarot.swords08.love.upright.en",
-   "tarot.swords08.family.upright.en",
-   "tarot.swords08.family.reversed.en",
-   "tarot.swords08.study.upright.en",
    "tarot.swords09.money.upright.en",
    "tarot.swords09.wellbeing.upright.en",
-   "tarot.swords11.overview.upright.en",
-   "tarot.swords11.wellbeing.reversed.en",
    "tarot.swords12.love.reversed.en",
    "tarot.swords12.study.upright.en",
-   "tarot.swords12.study.reversed.en",
    "tarot.swords13.overview.reversed.en",
    "tarot.swords13.wellbeing.reversed.en",
    "tarot.swords13.study.reversed.en",
-   "tarot.swords14.money.reversed.en",
-   "tarot.swords14.wellbeing.reversed.en",
    "tarot.swords14.study.upright.en",
    "tarot.pentacles01.family.reversed.en",
-   "tarot.pentacles02.overview.reversed.en",
    "tarot.pentacles02.work.reversed.en",
    "tarot.pentacles02.wellbeing.reversed.en",
    "tarot.pentacles03.study.upright.en",
    "tarot.pentacles04.love.upright.en",
    "tarot.pentacles04.wellbeing.upright.en",
-   "tarot.pentacles05.overview.upright.en",
-   "tarot.pentacles05.overview.reversed.en",
-   "tarot.pentacles05.money.upright.en",
-   "tarot.pentacles05.study.reversed.en",
-   "tarot.pentacles07.overview.upright.en",
    "tarot.pentacles07.overview.reversed.en",
-   "tarot.pentacles07.love.upright.en",
    "tarot.pentacles07.wellbeing.upright.en",
-   "tarot.pentacles07.wellbeing.reversed.en",
    "tarot.pentacles07.family.upright.en",
    "tarot.pentacles07.study.upright.en",
-   "tarot.pentacles08.family.reversed.en",
    "tarot.pentacles09.overview.reversed.en",
-   "tarot.pentacles09.wellbeing.reversed.en",
-   "tarot.pentacles09.family.upright.en",
-   "tarot.pentacles09.study.reversed.en",
    "tarot.pentacles10.wellbeing.upright.en",
    "tarot.pentacles11.wellbeing.upright.en",
-   "tarot.pentacles11.study.reversed.en",
-   "tarot.pentacles12.study.reversed.en",
-   "tarot.pentacles13.wellbeing.upright.en",
-   "tarot.pentacles13.family.reversed.en",
-   "tarot.pentacles14.study.reversed.en",
    "tarot.m00.money.upright.zh",
-   "tarot.m00.study.upright.zh",
-   "tarot.m04.work.reversed.zh",
-   "tarot.m04.family.reversed.zh",
-   "tarot.m04.study.reversed.zh",
-   "tarot.m05.money.reversed.zh",
-   "tarot.m12.overview.upright.zh",
-   "tarot.wands09.love.reversed.zh",
-   "tarot.wands09.money.upright.zh",
-   "tarot.wands09.study.upright.zh",
-   "tarot.cups05.love.upright.zh",
-   "tarot.cups05.money.upright.zh",
-   "tarot.cups08.overview.upright.zh",
-   "tarot.cups08.overview.reversed.zh",
    "tarot.cups09.money.upright.zh",
-   "tarot.cups11.family.reversed.zh",
    "tarot.cups12.money.reversed.zh",
    "tarot.swords01.family.reversed.zh",
-   "tarot.swords03.love.reversed.zh",
-   "tarot.swords05.money.upright.zh",
-   "tarot.swords09.work.upright.zh",
-   "tarot.swords10.love.upright.zh",
-   "tarot.pentacles05.love.upright.zh",
-   "tarot.pentacles07.love.reversed.zh",
    "tarot.pentacles08.family.reversed.zh",
-   "tarot.pentacles12.family.reversed.zh",
    "birthday.thai.day.2.work.na.en",
    "birthday.thai.day.2.wellbeing.na.en",
    "birthday.thai.day.3.wellbeing.na.en",
-   "birthday.thai.day.5.overview.na.en",
-   "birthday.thai.day.5.wellbeing.na.en",
    "birthday.thai.day.6.wellbeing.na.en",
    "birthday.thai.day.6.study.na.en",
    "zodiac.animal.0.wellbeing.na.en",
@@ -4028,98 +2669,55 @@
    "zodiac.animal.9.love.na.en",
    "zodiac.animal.9.wellbeing.na.en",
    "zodiac.animal.10.wellbeing.na.en",
-   "zodiac.animal.10.study.na.en",
    "palm.element.air.overview.na.en",
-   "palm.element.water.any1.na.en",
    "palm.element.water.any2.na.en",
    "palm.shape.palm.long.any2.na.en",
-   "palm.shape.fingers.short.any2.na.en",
    "palm.life.wide.any2.na.en",
-   "palm.life.faint.overview.na.en",
-   "palm.life.faint.any1.na.en",
    "palm.life.faint.any2.na.en",
    "palm.life.long.any2.na.en",
    "palm.life.short.any1.na.en",
    "palm.life.short.any2.na.en",
    "palm.life.breaks.overview.na.en",
    "palm.life.joined.any2.na.en",
-   "palm.life.separate.any2.na.en",
    "palm.head.gentle.any2.na.en",
    "palm.head.sloping.any2.na.en",
-   "palm.head.breaks.overview.na.en",
    "palm.head.breaks.any2.na.en",
    "palm.thumb.long.any2.na.en",
    "palm.thumb.medium.any2.na.en",
-   "palm.thumb.short.any2.na.en",
    "palm.heart.endBetween.overview.na.en",
    "palm.heart.breaks.any2.na.en",
-   "palm.fate.absent.any2.na.en",
    "palm.fate.fromMoon.overview.na.en",
-   "palm.fate.breaks.overview.na.en",
-   "palm.minor.money.yes.any2.na.en",
    "palm.minor.marriage.no.any2.na.en",
    "palm.minor.bracelet.yes.any2.na.en",
    "palm.mount.venus.any2.na.en",
    "palm.pinky.short.any2.na.en",
    "palm.fingerdom.saturn.overview.na.en",
    "palm.fingerdom.apollo.any2.na.en",
-   "palm.spread.close.any2.na.en",
    "palm.bagua.gen.overview.na.en",
    "palm.bagua.gen.any2.na.en",
    "palm.bagua.mingtang.any2.na.en",
    "palm.compare.shift.any2.na.en",
-   "palm.life.long.overview.na.zh",
    "palm.life.short.overview.na.zh",
-   "palm.heart.endIndex.any2.na.zh",
-   "palm.fate.fromWrist.any2.na.zh",
-   "face.element.fire.any2.na.en",
    "face.zone.lower.any2.na.en",
-   "face.zone.balanced.overview.na.en",
-   "face.philtrum.balanced.overview.na.en",
    "face.chin.broad.any2.na.en",
-   "face.brow.gentle.overview.na.en",
-   "face.eye.phoenix.any2.na.en",
-   "face.eye.deer.any2.na.en",
-   "face.eye.balanced.overview.na.en",
    "face.eye.balanced.any2.na.en",
    "face.nose.gall.any2.na.en",
    "face.nose.refined.any2.na.en",
    "face.nose.compact.overview.na.en",
    "face.nose.balanced.overview.na.en",
-   "face.mouth.moon.any1.na.en",
    "face.mouth.moon.any2.na.en",
-   "face.mouth.wide.any2.na.en",
    "face.mouth.cherry.any2.na.en",
    "face.mouth.lip.upperFull.any2.na.en",
    "face.mouth.lip.lowerFull.overview.na.en",
-   "face.palace.ming.mid.overview.na.en",
    "face.palace.ming.low.any2.na.en",
-   "face.palace.caibo.high.any2.na.en",
-   "face.palace.fuqi.high.any1.na.en",
-   "face.palace.fuqi.high.any2.na.en",
    "face.palace.zinv.mid.overview.na.en",
    "face.palace.jie.mid.any2.na.en",
    "face.palace.qianyi.mid.overview.na.en",
-   "face.palace.qianyi.mid.any2.na.en",
-   "face.palace.nupu.mid.any2.na.en",
-   "face.palace.nupu.low.any2.na.en",
    "face.palace.guanlu.mid.overview.na.en",
-   "face.palace.guanlu.low.overview.na.en",
    "face.palace.tianzhai.high.any2.na.en",
    "face.palace.tianzhai.mid.overview.na.en",
    "face.palace.fude.high.any1.na.en",
-   "face.palace.fude.high.any2.na.en",
-   "face.palace.fude.low.any2.na.en",
-   "face.mountain.lead.center.overview.na.en",
-   "face.mountain.lead.east.overview.na.en",
-   "face.mountain.lead.west.any2.na.en",
-   "face.mountain.level.low.overview.na.en",
-   "face.river.level.low.overview.na.en",
-   "face.river.level.low.any2.na.en",
-   "face.age.76.any2.na.en",
-   "face.nose.refined.overview.na.zh",
-   "face.nose.refined.any2.na.zh",
-   "face.river.level.mid.overview.na.zh"
+   "face.palace.fude.high.any2.na.en"
   ]
  }
 }
