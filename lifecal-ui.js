@@ -13,6 +13,8 @@ if (typeof window !== "undefined" && typeof document !== "undefined" && document
   var months = ["มกราคม", "กุมภาพันธ์", "มีนาคม", "เมษายน", "พฤษภาคม", "มิถุนายน", "กรกฎาคม", "สิงหาคม", "กันยายน", "ตุลาคม", "พฤศจิกายน", "ธันวาคม"];
   var st = { b: null, res: null, msg: null };
   var EL_COL = ["#2f9e44", "#e8590c", "#b08900", "#868e96", "#1c7ed6"];
+  // element letters (large text, 3:1): earth and metal darkened the minimum for AA on the highlighted row (owner entry 187, parked 161)
+  var EL_TXT = ["#2f9e44", "#e8590c", "#ae8700", "#858d95", "#1c7ed6"];
   var EL_ZH = "木火土金水";
   var EL_EN = ["Wood", "Fire", "Earth", "Metal", "Water"];
   var elName = function (e) { return isZh() ? EL_ZH[e] : isEn() ? EL_EN[e] : KB.EL[e].th; };
@@ -81,7 +83,10 @@ if (typeof window !== "undefined" && typeof document !== "undefined" && document
     if (page === "lifegraph") { R.west = LC.progressedSunChanges(b); R.curves = KB.lifeCurves(R.bazi, R.taksa, R.west); }
     st.res = R;
   }
-  var pz = function (p) { return '<span class="lc-gz"><b style="--c:' + EL_COL[LC.STEM_EL[p.stem]] + '">' + LC.STEMS[p.stem] + '</b><b style="--c:' + EL_COL[LC.BRANCH_EL[p.branch]] + '">' + LC.BRANCHES[p.branch] + "</b></span>"; };
+  var pz = function (p) {
+    return '<span class="lc-gz"><b style="--c:' + EL_TXT[LC.STEM_EL[p.stem]] + '">' + LC.STEMS[p.stem] +
+      '</b><b style="--c:' + EL_TXT[LC.BRANCH_EL[p.branch]] + '">' + LC.BRANCHES[p.branch] + "</b></span>";
+  };
   var bar = function (label, v, col) { return '<div class="elbar"><span>' + esc(label) + '</span><i style="--w:' + Math.max(2, v) + "%;--c:" + col + '"></i><b>' + v + "%</b></div>"; };
 
   /* ---------- 八字 ---------- */
@@ -130,6 +135,8 @@ if (typeof window !== "undefined" && typeof document !== "undefined" && document
   var DOM_COL = { work: "#4b36c9", money: "#b08900", love: "#d6336c", care: "#0c8599" };
   var DOM_DASH = { work: "", money: "8 5", love: "2 4", care: "12 4 2 4" };
   var SYS_COL = { taksa: "#e8590c", bazi: "#2f9e44", west: "#1c7ed6" };
+  // badge backgrounds under white text: the same hues darkened the minimum for AA 4.5:1 (owner entry 187, parked 161)
+  var SYS_BG = { taksa: "#cc4e0b", bazi: "#28873a", west: "#1b79cd" };
   function chartSVG(C, age) {
     var W = 760, H = 340, L = 44, Rr = 14, Tp = 18, B = 40, x = function (a) { return L + a / 96 * (W - L - Rr); }, y = function (v) { return Tp + (100 - v) / 100 * (H - Tp - B); };
     var tid = "lcChartT", did = "lcChartD";
@@ -153,7 +160,7 @@ if (typeof window !== "undefined" && typeof document !== "undefined" && document
     h += '<h3 class="lc-h">' + esc(T("lc.peaksH", "จุดสูงสุดและช่วงที่ควรเดินอย่างรอบคอบ")) + '</h3><ul class="lc-peaks">' + C.peaks.map(function (p) { return "<li><b>" + esc(domName(p.dom)) + "</b> " + esc(T("lc.peakLine", "สูงสุดราวอายุ {a} · ควรระวังราวอายุ {b}", { a: p.peak, b: p.low })) + "</li>"; }).join("") + "</ul>";
     h += '<h3 class="lc-h">' + esc(T("lc.turnsH", "จุดเปลี่ยน (บอกระบบที่มา)")) + '</h3><ul class="lc-turns">' + C.turns.filter(function (t) { return t.age <= 96; }).map(function (t) {
       var what = t.sys === "taksa" ? T("lc.tTaksa", "เข้ามหาทักษาดาว{p} (ภูมิ{b})", { p: planetName(t.planet), b: bhumiName(t.bhumi) }) : t.sys === "bazi" ? T("lc.tBazi", "เข้าวัยจร {z} · {g}", { z: t.pillar, g: godName(t.god) }) : t.key === "saturn" ? T("lc.tSaturn", "รอบดาวเสาร์คืนตำแหน่ง (Saturn return)") : T("lc.tProg", "ดวงอาทิตย์จรเข้า{s}", { s: signName(t.sign) });
-      return '<li><span class="lc-sys" style="--c:' + SYS_COL[t.sys] + '">' + esc(sysName(t.sys)) + "</span> " + esc(T("lc.ageN", "อายุ {a}", { a: Math.round(t.age) })) + " · " + esc(what) + "</li>";
+      return '<li><span class="lc-sys" style="--c:' + SYS_BG[t.sys] + '">' + esc(sysName(t.sys)) + "</span> " + esc(T("lc.ageN", "อายุ {a}", { a: Math.round(t.age) })) + " · " + esc(what) + "</li>";
     }).join("") + "</ul>";
     // ตารางช่วงอายุ (ข้อมูลเดียวกับกราฟ — ทางเลือกสำหรับโปรแกรมอ่านหน้าจอ)
     h += '<div class="lc-scroll"><table class="lc-table lc-bands"><caption>' + esc(T("lc.bandsCap", "ระดับพลังเฉลี่ยทุก 6 ปี (0–100)")) + '</caption><thead><tr><th scope="col">' + esc(T("lc.ages", "อายุ")) + "</th>" + C.doms.map(function (d) { return '<th scope="col">' + esc(domName(d)) + "</th>"; }).join("") + '<th scope="col">' + esc(T("lc.from", "ที่มา")) + "</th></tr></thead><tbody>" +
