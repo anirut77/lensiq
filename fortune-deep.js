@@ -268,7 +268,7 @@
       // the library's item_th (filtered) only when the page gave none or the reading is not in Thai (the page labels are Thai)
       var label = (lang === "th" && x.name) || r.label;
       var name = label + (x.orient === "reversed" && label && label.indexOf(T.reversed) < 0 ? " (" + T.reversed + ")" : "");
-      if (many || name) box.appendChild(el("h5", "lq-deep-name", name));
+      if (name) box.appendChild(el("h5", "lq-deep-name", name)); // S44c: never an empty heading (a refused or missing item_name)
       if (r.why) { box.appendChild(el("p", "lq-deep-k", T.why)); box.appendChild(el("p", "lq-deep-why", r.why)); }
       ul(box, "lq-deep-points", mode === "full" ? T.points : T.teaser, r.points);
       if (r.time) { box.appendChild(el("p", "lq-deep-k", T.time)); box.appendChild(el("p", "lq-deep-time", r.time)); }
