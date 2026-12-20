@@ -2,7 +2,7 @@
 // tools/deep-import.mjs — validate and import the deep reading library (owner inbox 162-165, slot S42a).
 //
 // Input: the *.jsonl files at the top level of --in (names starting with "_" and every sub-folder are never read), one row
-// per line: {system, item_id, [item_th], area, orientation, lang, row_id, status, why, deep_points[4-5], time_hint,
+// per line: {system, item_id, [item_th], [item_name], area, orientation, lang, row_id, status, why, deep_points[4-5], time_hint,
 // actions[2-3], question_hooks[2], [rev]}. The rows are DATA drafted outside the repo (Codex, content/deep/ on the Desktop).
 // Output (--out, normally deep/): one JSON file per system x language x area (deep/<system>/<lang>/<area>.json), never one
 // per item, so a request for a file tells a server log only the area the user chose, not their card, sign or face/palm
@@ -120,10 +120,19 @@ const own = (o, k) => typeof k === "string" && Object.prototype.hasOwnProperty.c
 const sysOf = name => own(SYSTEMS, name) ? SYSTEMS[name] : null;
 export const FIELDS = ["system", "item_id", "area", "orientation", "lang", "row_id", "status", "why", "deep_points", "time_hint", "actions",
   "question_hooks"];
-export const OPTIONAL = ["item_th", "rev"];
+export const OPTIONAL = ["item_th", "rev", "item_name"];
 /** output order of a row's own fields (system, item, area, orientation and lang are the file path and keys) */
-const OUT_FIELDS = ["row_id", "status", "rev", "item_th", "why", "deep_points", "time_hint", "actions", "question_hooks"];
+const OUT_FIELDS = ["row_id", "status", "rev", "item_th", "item_name", "why", "deep_points", "time_hint", "actions", "question_hooks"];
 export const LIMITS = { why: [40, 200], deep: [40, 220], time: [10, 120], action: [20, 140], hook: [10, 120], row: [0, 1500] };
+// S44 (OWNER APPROVED entry 189, 2026-12-20): R07 bounds for EN / ZH rows, a separate table; LIMITS above (Thai) is unchanged.
+// Derived from the natural length ratio of the same reading in each language, measured on the delivered EN / ZH rows against
+// their Thai rows (median code points per field: EN 1.30-1.46 x Thai, ZH 0.42-0.47 x Thai): EN = Thai x 1.4, ZH = Thai x 0.45,
+// rounded, both bounds (a short EN text is held to a higher floor too). R08 / R09 / R13 / R14 and every other rule are unchanged.
+export const LANG_RATIO = { en: 1.4, zh: 0.45 };
+export const LIMITS_LANG = Object.fromEntries(Object.entries(LANG_RATIO).map(([l, k]) =>
+  [l, Object.fromEntries(Object.entries(LIMITS).map(([f, [lo, hi]]) => [f, [Math.round(lo * k), Math.round(hi * k)]]))]));
+/** the R07 bounds of a row's language (Thai and any other: LIMITS) @param {any} row */
+export const limitsOf = row => (row && typeof row.lang === "string" && Object.prototype.hasOwnProperty.call(LIMITS_LANG, row.lang) ? LIMITS_LANG[row.lang] : LIMITS);
 export const NEAR = 0.8; // char-trigram Jaccard at or above this = near duplicate
 export const KB_CONTAIN = 30; // a KB text or sentence of at least this many letters (spaces and marks removed) copied whole = R12-dup-kb
 
@@ -329,7 +338,7 @@ export function lexiconHits(t) {
 /** per-text rules R07-R11 and R13 for one text @returns {string[]} rule ids */
 export function textRules(field, t, row, kb) {
   const out = [];
-  const n = [...t].length, [lo, hi] = LIMITS[field];
+  const n = [...t].length, [lo, hi] = limitsOf(row)[field];
   if (n < lo || n > hi) out.push("R07-" + field);
   if (kb.filters.hardLimit(t)) out.push("R08-hardlimit");
   if (!kb.filters.isSafe(t)) out.push("R08-unsafe");
@@ -361,24 +370,45 @@ export function trigrams(s) {
   return g;
 }
 export function jaccard(a, b) {
+  if (a.size > b.size) [a, b] = [b, a];
   let i = 0;
   for (const x of a) if (b.has(x)) i++;
   return i / (a.size + b.size - i || 1);
 }
-/** exact similarity join (prefix filtering): every pair (i, j), i < j, with Jaccard >= t @param {Set<string>[]} sets */
+/** jaccard(a, b) >= t, the same answer as that expression: stops as soon as even every remaining token shared could not reach t
+ *  (the bound i / (|a| + |b| - i) only grows with i) @param {Set<string>} a @param {Set<string>} b @param {number} t */
+function reaches(a, b, t) {
+  if (a.size > b.size) [a, b] = [b, a];
+  const sum = a.size + b.size;
+  let i = 0, left = a.size;
+  for (const x of a) {
+    left--;
+    if (b.has(x)) i++;
+    else if ((i + left) / (sum - i - left || 1) < t) return false;
+  }
+  return i / (sum - i || 1) >= t;
+}
+/** exact similarity join (prefix filtering): every pair (i, j), i < j, with Jaccard >= t @param {Set<string>[]} sets
+ *  S44b: same pairs in the same order, faster for the EN / ZH rows: one global token order (df, then the token) computed once,
+ *  and the size filter (Jaccard >= t needs t * |b| <= |a| <= |b| / t) before a candidate is measured */
 export function nearPairs(sets, t = NEAR) {
   const df = new Map();
   for (const s of sets) for (const g of s) df.set(g, (df.get(g) || 0) + 1);
+  const rank = new Map([...df.keys()].sort((a, b) => df.get(a) - df.get(b) || (a < b ? -1 : a > b ? 1 : 0)).map((g, r) => [g, r]));
   const idx = new Map(), out = [];
   sets.forEach((s, j) => {
-    const toks = [...s].sort((a, b) => df.get(a) - df.get(b) || (a < b ? -1 : a > b ? 1 : 0));
+    const toks = [...s].sort((a, b) => rank.get(a) - rank.get(b));
     const p = toks.length - Math.ceil(t * toks.length) + 1, cand = new Set();
     for (const tk of toks.slice(0, Math.max(p, 0))) {
       const l = idx.get(tk);
       if (l) for (const i of l) cand.add(i);
       if (l) l.push(j); else idx.set(tk, [j]);
     }
-    for (const i of [...cand].sort((a, b) => a - b)) if (jaccard(sets[i], s) >= t) out.push([i, j]);
+    const lo = t * s.size, hi = s.size / t;
+    for (const i of [...cand].sort((a, b) => a - b)) {
+      const n = sets[i].size;
+      if (n >= lo - 1e-9 && n <= hi + 1e-9 && reaches(sets[i], s, t)) out.push([i, j]);
+    }
   });
   return out;
 }
@@ -418,9 +448,9 @@ export function structureRules(r, kb) {
   if (FIELDS.some(k => !(k in r)) || keys.some(k => !FIELDS.includes(k) && !OPTIONAL.includes(k))) out.push("R01-field");
   const strF = ["system", "item_id", "area", "orientation", "lang", "row_id", "status", "why", "time_hint"];
   if (strF.some(k => k in r && !isStr(r[k])) || ["deep_points", "actions", "question_hooks"].some(k => k in r && !isStrArr(r[k])) ||
-    ("item_th" in r && !isStr(r.item_th)) || ("rev" in r && !(Number.isInteger(r.rev) && r.rev >= 0))) out.push("R01-type");
+    ("item_th" in r && !isStr(r.item_th)) || ("item_name" in r && !isStr(r.item_name)) || ("rev" in r && !(Number.isInteger(r.rev) && r.rev >= 0))) out.push("R01-type");
   if (out.length) return out;
-  const all = [r.item_th || "", ...textsOf(r).map(x => x[1])];
+  const all = [r.item_th || "", r.item_name || "", ...textsOf(r).map(x => x[1])];
   if (all.some(t => t !== t.normalize("NFC"))) out.push("R01-nfc");
   if (all.some(t => CTRL.test(t))) out.push("R01-ctrl");
   const sys = sysOf(r.system), K = sys ? kb[r.system] : null;
@@ -482,7 +512,10 @@ export function validate(parsed, opts = {}) {
     const texts = textsOf(r);
     let total = 0;
     for (const [field, t] of texts) { total += [...t].length; for (const x of textRules(field, t, r, kb)) it.rules.add(x); }
-    if (total > LIMITS.row[1]) it.rules.add("R07-row");
+    if (total > limitsOf(r).row[1]) it.rules.add("R07-row");
+    // S44: item_name (the EN / ZH label) is checked like item_th (type, NFC, control characters, dev notes); the page filters
+    // every label again when it draws (fortune-deep.js cleanRow)
+    if (typeof r.item_name === "string" && devNote(r.item_name, r.lang)) it.rules.add("R14-devnote");
     if (texts.some(x => devNote(x[1], r.lang)) || (typeof r.item_th === "string" && devNote(r.item_th, "th"))) it.rules.add("R14-devnote");
     if (/[๐-๙]/.test(texts.map(x => x[1]).join(" ")) && /[0-9]/.test(texts.map(x => x[1]).join(" "))) it.rules.add("R13-digits");
     const fr = own(FOREIGN, r.lang) ? FOREIGN[r.lang] : null;
