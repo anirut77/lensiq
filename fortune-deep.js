@@ -16,7 +16,9 @@
  * passes FortuneAI's hard-limit and safety filters or is dropped; the crisis / calm state draws nothing and removes the block.
  * Network: same-origin GET of deep/*.json only (credentials same-origin, no body, no query besides the index's ?v=).
  * S42i (owner entries 176 / 181): the nine systems above with the S42b pattern; one strongest item that has a row per area (tarot:
- * up to 5 cards); deep/ holds Thai rows only, so an English / Chinese / unknown-language reading draws nothing and fetches nothing.
+ * up to 5 cards); an unknown-language reading draws nothing and fetches nothing.
+ * S44b (owner entry 189, OWNER APPROVED 2026-12-20): tarot / birthday / zodiac / palm / face also hold EN / ZH rows (LANGS_OF); an
+ * English / Chinese reading of those five draws its own language's rows (the heading from item_name), every other system Thai only.
  * S42n (owner entry 183): luckycolor / planner (no FortuneAI reading: the page hands its facts to LQDeep.show, and the beta block
  * loads fortune-ai.js there so the filters work); palm / face / numbers / taksa show up to 3 items per area, each with its heading.
  * S42o (owner entry 183, phase 2): compat (pair readings) and petread hand their facts to LQDeep.show the same way; their
@@ -36,6 +38,9 @@
   /** the page's own id prefix the library leaves out (the exact id is tried first, then the bare one) */
   var ALT = { dream: /^sym\./, planner: /^pl\.ev\./, luckycolor: /^GOALS\./, compat: /^CAT\./,
     pet: /^(species|coat|marks|eyes|ears|face|size|energy)\./ };
+  /** the languages each system's library holds (S44, owner entry 189): EN / ZH rows for these five, Thai only for the others; a
+   *  reading in a language its system does not hold draws nothing and fetches nothing */
+  var LANGS_OF = { tarot: LANGS, birthday: LANGS, zodiac: LANGS, palm: LANGS, face: LANGS };
   /** up to 3 items per area (owner entry 183); the other S42i systems 1 */
   var PICK = { palm: 3, face: 3, numbers: 3, taksa: 3 };
   var MAX = { why: 400, point: 400, time: 240, action: 300, hook: 240, label: 80, points: 5, actions: 3, hooks: 2, cards: 5, cand: 24 };
@@ -150,7 +155,7 @@
    *  @param {any} row @param {(t: string) => boolean} ok */
   function cleanRow(row, ok) {
     if (!row || typeof row !== "object" || Array.isArray(row)) return null;
-    var r = { label: str(row.item_th, MAX.label, ok), why: str(row.why, MAX.why, ok), points: list(row.deep_points, MAX.points, MAX.point, ok),
+    var r = { label: str(typeof row.item_name === "string" ? row.item_name : row.item_th, MAX.label, ok), why: str(row.why, MAX.why, ok), points: list(row.deep_points, MAX.points, MAX.point, ok),
       time: str(row.time_hint, MAX.time, ok), actions: list(row.actions, MAX.actions, MAX.action, ok), hooks: list(row.question_hooks, MAX.hooks, MAX.hook, ok) };
     return r.why || r.points.length ? r : null;
   }
@@ -185,7 +190,7 @@
     return { label: r.label, why: r.why, points: keep, time: r.time, actions: r.actions, hooks: [] };
   }
 
-  var api = { AREAS: AREAS, LANGS: LANGS, SYSTEM_OF: SYSTEM_OF, MAX: MAX, TEXT: TEXT, FILE_RE: FILE_RE, langOf: langOf, areaOf: areaOf, areaOrder: areaOrder,
+  var api = { AREAS: AREAS, LANGS: LANGS, LANGS_OF: LANGS_OF, SYSTEM_OF: SYSTEM_OF, MAX: MAX, TEXT: TEXT, FILE_RE: FILE_RE, langOf: langOf, areaOf: areaOf, areaOrder: areaOrder,
     keysOf: keysOf, fileOf: fileOf, validFile: validFile, cleanRow: cleanRow, rowsFor: rowsFor, modeOf: modeOf, freeView: freeView };
   if (isNode) { module.exports = api; return; }
   W.LQDeep = api;
@@ -330,7 +335,8 @@
     var K = facts && allowed() ? keysOf(facts) : null;
     if (!K) return;
     var lang = langOf(l || (W.LQI18N && W.LQI18N.lang) || D.documentElement.lang);
-    if (lang !== "th") return; // deep/ holds Thai rows only: another language draws nothing and fetches nothing
+    // S44: Thai for every system; EN / ZH only where the library holds them (LANGS_OF); anything else draws and fetches nothing
+    if (!lang || (Object.prototype.hasOwnProperty.call(LANGS_OF, K.system) ? LANGS_OF[K.system] : ["th"]).indexOf(lang) < 0) return;
     draw(c, K, lang, areaOf(facts.topic));
   }
   /** a page without a FortuneAI reading (luckycolor / planner; S42o: compat, petread's own reading) hands over its facts and its host: LQDeep.show(host, facts); the
