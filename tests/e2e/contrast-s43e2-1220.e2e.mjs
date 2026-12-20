@@ -20,6 +20,9 @@
 //      #2f9e44 / #1c7ed6; bazi element bars keep #2f9e44 / #e8590c / #b08900 / #868e96 / #1c7ed6
 // On main ba6d06d9: N1 fails (badges 3.45-4.20:1) and N2 fails (earth #b08900 2.93:1 and metal #868e96 2.97:1 on #f3f1fe);
 // N3 passes (guard).
+// RE-LOCK relock1 (2026-12-20, slot S43e2, OWNER-APPROVED owner inbox entry 187, parked 161;
+//   ~/LENSIQ-field/evals/contrast-s43e2-1220/relock1/): FORMAT ONLY, before the fix: the N2 check name was 202 characters on one
+//   line (format-check limit 200) and is now split over two lines; the name, every assertion, date and threshold are unchanged.
 import { assert } from "./cdp.mjs";
 
 const S = JSON.stringify;
@@ -171,7 +174,9 @@ export default async function ({ base, launch, check }) {
       assert(!bad.length, bad.join("\n"));
     });
 
-    await check("N2 bazi element letters .lc-gz b on the highlighted row: AA by their real size for four birth dates, all five element colours (TH / EN / ZH, light + dark, 390 + 1280 px)", async () => {
+    // relock1: this check name split over two lines (format-check: max 200 characters per line); same name, same assertions
+    await check("N2 bazi element letters .lc-gz b on the highlighted row: AA by their real size for four birth dates, " +
+      "all five element colours (TH / EN / ZH, light + dark, 390 + 1280 px)", async () => {
       const bad = [];
       for (const lang of ["th", "en", "zh"]) for (const theme of ["light", "dark"]) {
         const label = `bazi.html ${lang} ${theme}`, colours = new Set();

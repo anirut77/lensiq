@@ -2,3 +2,8 @@
 fb9715858ba59e611d617300ac7788ec562690a7c3a01012a9d5ea1548cbb567  contrast-s43e2-1220.e2e.mjs
 78fa80cc1bee2463d7c3ed7114bf7974cda886b36245ed63bf4f6cbcd3a9bc2e  NOTE.txt
 fb9715858ba59e611d617300ac7788ec562690a7c3a01012a9d5ea1548cbb567  tests/e2e/contrast-s43e2-1220.e2e.mjs  # repo file (same commit as lock 2026-12-20T02:00:32Z; field: ~/LENSIQ-field/evals/contrast-s43e2-1220/contrast-s43e2-1220.e2e.mjs)
+# RE-LOCK relock1 (2026-12-20, branch integ-ux-s43e2-1220, OWNER-APPROVED owner entry 187 / parked 161): FORMAT ONLY before the fix: N2 check name (202 chars) split over two lines for format-check; no assertion changed, nothing loosened. Full reason: ~/LENSIQ-field/evals/contrast-s43e2-1220/relock1/REASON.txt
+# locked 2026-12-20T02:01:26Z (tools/eval-guard.mjs lock, 2 files)
+937565dfe7e0d16f488a8db6b22f4ef4f796c689f518e5bc20e0b99251cf342a  relock1/tests/e2e/contrast-s43e2-1220.e2e.mjs
+f406ef30ac2c09145a50bd53e373a3d6bd7719c2390a4540cdc609646b1bf040  relock1/REASON.txt
+937565dfe7e0d16f488a8db6b22f4ef4f796c689f518e5bc20e0b99251cf342a  tests/e2e/contrast-s43e2-1220.e2e.mjs  # repo file (same commit as lock 2026-12-20T02:01:26Z; field: ~/LENSIQ-field/evals/contrast-s43e2-1220/relock1/tests/e2e/contrast-s43e2-1220.e2e.mjs)
