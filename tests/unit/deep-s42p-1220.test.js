@@ -27,6 +27,12 @@
 //      phrases removed there; no row anywhere names the content bank or a day code (ordinary uses of คลัง, such as stock in a
 //      store room or a treasury, stay allowed)
 //   P4 size: deep/ total within 11.5 MiB; per-file caps of S42a D12; digests of the six systems fix6 changed
+// RE-LOCK relock2 (2026-12-20, slot S44b deep-s44b-1220 on main 067d6ead, OWNER APPROVED: owner entry 189 (2026-12-20): EN / ZH deep
+//   rows for tarot / birthday / zodiac / palm / face under ?beta=1, per-language R07 table, item_name optional, deep/ cap 17 MiB;
+//   ~/LENSIQ-field/evals/deep-s42p-1220/relock2/): P2 Thai counts unchanged (count restricted to th) + EN / ZH counts; rows 4406 -> 7753;
+//   rejected [] -> 347 rows, every one EN / ZH with R08 / R09 rules only; missing 33 -> 378. P4 cap 11.5 MiB -> 17 MiB exactly; PIN (all
+//   languages) birthday LmsFNjdUjH90twi2hDlrGJ -> knSPjnXQR-z4kG3Wwag-OR, zodiac ItAhicse1ASoUw_YAByIlY -> cbWGhsBz9iX4MeKiwcWRJP, palm
+//   NvxtWu63CH3fLr98GXBy0Z -> 9eqOb8q7L67MiHd9q25bQa, face BlTj0Ac8wzfWvMFsXha9J1 -> TUnW7-Khb3V72BNOHRK2lB; dream / numbers unchanged.
 const test = require("node:test");
 const assert = require("node:assert/strict");
 const fs = require("node:fs");
@@ -101,12 +107,16 @@ const SUPERSEDED = ["palm.minor.sun.yes.social.na", "palm.minor.marriage.no.soci
 
 test("P2 the committed deep/: counts, no rejects, numbers positional rows gone, fix rows in", () => {
   assert.deepEqual(Object.keys(INDEX.files), ALL);
-  const count = s => ROWS.filter(r => r.system === s).length;
+  const count = s => ROWS.filter(r => r.system === s && r.lang === "th").length; // relock2 (S44b): Thai rows; EN / ZH below
   assert.deepEqual(ALL.map(count), [1092, 56, 84, 267, 348, 207, 147, 210, 153, 384, 63, 324, 99, 96, 252, 624]);
-  assert.equal(ROWS.length, 4406);
-  assert.equal(MAN.totals.rows, 4406);
-  assert.deepEqual(MAN.import.rejected, []);
-  assert.equal(MAN.import.missing.length, 33);
+  // relock2 (S44b, OWNER APPROVED entry 189): + the EN / ZH rows of the five systems; the Thai counts above unchanged
+  const lc = (s, l) => ROWS.filter(r => r.system === s && r.lang === l).length;
+  assert.deepEqual(["tarot", "birthday", "zodiac", "palm", "face"].map(s => [lc(s, "en"), lc(s, "zh")]), [[888, 1066], [49, 56], [73, 84], [226, 262], [299, 344]]);
+  assert.equal(ROWS.length, 7753);
+  assert.equal(MAN.totals.rows, 7753);
+  assert.equal(MAN.import.rejected.length, 347); // relock2: EN / ZH rows failing R08 / R09 stay rejected (S46)
+  assert.ok(MAN.import.rejected.every(x => /\.(en|zh)$/.test(x.row_id) && x.rules.every(r => /^R0[89]-/.test(r))));
+  assert.equal(MAN.import.missing.length, 378); // relock2: + the EN / ZH coverage gaps
   // numbers: pair.1-9 (27 rows, dropped.txt) and the three bare "sum" rows are gone; their keys are coverage gaps now
   assert.deepEqual(ROWS.filter(r => r.system === "numbers" && /^(pair\.[1-9]|sum)$/.test(r.item_id)).map(r => r.row_id), []);
   for (const id of ["pair.1", "pair.5", "pair.9", "sum"]) assert.ok(MAN.import.missing.includes("numbers." + id + ".overview.na.th"), id);
@@ -139,10 +149,9 @@ test("P4 size within 11.5 MiB and the per-file caps; the six changed systems' di
     total += b.length;
     if (String(p).includes(path.sep)) assert.ok(b.length <= 600 * 1024 && zlib.gzipSync(b, { level: 9 }).length <= 150 * 1024, p);
   }
-  assert.ok(total <= 11.5 * 1024 * 1024, "deep/ total " + total);
-  // relock1 (S45, 173 / 188): palm / face / dream digests follow the S45 import (fix7)
-  const PIN = { birthday: "LmsFNjdUjH90twi2hDlrGJ", zodiac: "ItAhicse1ASoUw_YAByIlY", palm: "YkCsw7CBsK8tGRxMl8A7Zl", face: "WEKrb6_SkoKklNrXcQi9Hy",
-    dream: "SoxMHYZgoodx83j97TPIgu", numbers: "AD52wsYqHfaljEzm-ulZCl" };
+  assert.ok(total <= 17 * 1024 * 1024, "deep/ total " + total); // relock2 (OWNER APPROVED entry 189): 17 MiB exactly
+  const PIN = { birthday: "knSPjnXQR-z4kG3Wwag-OR", zodiac: "cbWGhsBz9iX4MeKiwcWRJP", palm: "9eqOb8q7L67MiHd9q25bQa", face: "TUnW7-Khb3V72BNOHRK2lB",
+    dream: "rrPwjM8CLAe7w4hLkyrZSc", numbers: "AD52wsYqHfaljEzm-ulZCl" };
   const got = {};
   for (const s of Object.keys(PIN)) {
     const L = INDEX.files[s], h = crypto.createHash("sha256");

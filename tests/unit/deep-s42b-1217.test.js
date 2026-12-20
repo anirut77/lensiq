@@ -51,6 +51,10 @@
 //   null), the null case keeps a near-miss domain (compat-v2); S6 READS = all 16 indexed systems (+ compat / pet, exactly the
 //   indexed file), compat / pet exactly their files (were null), the null list adds the near-miss names petread / compat-v2. S10d
 //   unchanged (a compat reading through FortuneAI still makes no request). Equal or stricter.
+// RE-LOCK relock6 (2026-12-20, slot S44b deep-s44b-1220, OWNER APPROVED entry 189 (2026-12-20): EN / ZH rows for tarot / birthday /
+//   zodiac / palm / face under ?beta=1; ~/LENSIQ-field/evals/deep-s42b-1217/relock6/): S2 fortune-deep.js?v=5 (was ?v=4), same pages,
+//   same order; S10d an English zodiac reading with an index that names no EN file reads the index only and draws nothing (was: no
+//   request at all; zodiac holds EN rows now), and new: an English reading of a Thai-only system (astro) draws and fetches nothing.
 const test = require("node:test");
 const assert = require("node:assert/strict");
 const fs = require("node:fs");
@@ -127,19 +131,19 @@ test("S1 the switch: its own default-false line; off for a normal visitor, a kio
   }
 });
 
-test("S2 beta: on, and fortune-deep.js?v=4 once on the 16 reading pages only (relock5); no page, nav.js or sw.js names it", () => {
+test("S2 beta: on, and fortune-deep.js?v=5 once on the 16 reading pages only (relock5); no page, nav.js or sw.js names it", () => {
   for (const p of ALL_PAGES) {
     const name = p.replace(/\.html$/, "");
     const doc = fakeDoc();
     const win = runConfig({ doc, page: p, search: "?beta=1" });
     assert.equal(win.LENSIQ_FORTUNE_DEEP, true, p + ": on in beta");
     const s = scripts(doc).filter(x => /fortune-deep/.test(x));
-    assert.deepEqual(s, DEEP_PAGES.includes(name) ? ["fortune-deep.js?v=4"] : [], p + ": " + s.join(","));
+    assert.deepEqual(s, DEEP_PAGES.includes(name) ? ["fortune-deep.js?v=5"] : [], p + ": " + s.join(","));
     if (DEEP_PAGES.includes(name)) {
-      const again = fakeDoc(["fortune-deep.js?v=4"]);
+      const again = fakeDoc(["fortune-deep.js?v=5"]);
       runConfig({ doc: again, page: p, search: "?beta=1" });
       assert.deepEqual(scripts(again).filter(x => /fortune-deep/.test(x)), [], p + ": not twice");
-      const all = scripts(doc), i = all.indexOf("fortune-deep.js?v=4");
+      const all = scripts(doc), i = all.indexOf("fortune-deep.js?v=5");
       // relock4: luckycolor / planner have no paid layer; there fortune-ai.js (its filters) comes first, exactly once
       // relock5: compat / petread have no paid layer and get no fortune-ai.js from the config: fortune-deep.js is the first script added
       const own2 = ["compat", "petread"].includes(name);
@@ -472,7 +476,13 @@ test("S10d nothing drawn and nothing thrown: no data for the language, crisis / 
   const en = page({ lang: "en", files: { "index.json": JSON.stringify(noEn) } });
   await en.reading(facts);
   assert.equal(deepBlock(en.container).length, 0, "en: nothing");
-  assert.deepEqual(en.requests.map(r => new URL(r.url).pathname), [], "en: nothing fetched, not even the index (relock3: Thai rows only)");
+  // relock6 (S44b, owner entry 189): zodiac holds EN rows now, so an English reading reads the index; this index names no EN file
+  assert.deepEqual(en.requests.map(r => new URL(r.url).pathname), ["/lq/deep/index.json"], "en: the index only, no area file (relock6)");
+  const aw = deepFile(DP.fileOf(INDEX, "astro", "th", "work"));
+  const enAstro = page({ lang: "en" });
+  await enAstro.reading({ domain: "astro", topic: "work", items: [{ id: Object.keys(aw.items)[0], strength: 0.84 }] });
+  assert.equal(deepBlock(enAstro.container).length, 0, "astro en: nothing (relock6)");
+  assert.equal(enAstro.requests.length, 0, "astro en: nothing fetched, not even the index (relock6: a Thai-only system)");
   const cr = page({ allow: () => false });
   await cr.reading(facts);
   assert.equal(deepBlock(cr.container).length, 0, "crisis: nothing");

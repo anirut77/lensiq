@@ -39,6 +39,11 @@
 //   luckycolor / planner, both wired; 3 items per card for palm / face / numbers / taksa); ~/LENSIQ-field/evals/deep-s42l-1219/relock4/): L6
 //   luckycolor / planner: fileOf null -> exactly the indexed file,
 //   keysOf null -> exact keys (GOALS.support with alt support, pl.ev.move with alt move); numbers {pick: 3} (was {one: true}). Equal or stricter.
+// RE-LOCK relock6 (2026-12-20, slot S44b deep-s44b-1220 on main 067d6ead, OWNER APPROVED: owner entry 189 (2026-12-20): EN / ZH deep
+//   rows for tarot / birthday / zodiac / palm / face under ?beta=1, per-language R07 table, item_name optional, deep/ cap 17 MiB;
+//   ~/LENSIQ-field/evals/deep-s42l-1219/relock6/): L4 Thai counts unchanged (count restricted to th) + EN / ZH counts per system; rows
+//   4406 -> 7753; rejected 0 -> 347; byRule {} -> R08 / R09 map; missing 33 -> 378. L6 cap 11.5 MiB -> 17 MiB exactly; per-file caps
+//   unchanged.
 const test = require("node:test");
 const assert = require("node:assert/strict");
 const fs = require("node:fs");
@@ -187,17 +192,20 @@ test("L4 the committed deep/: 16 systems, counts, rejects, re-id outcome", async
   const d = await D(), kb = d.loadKB();
   assert.deepEqual(Object.keys(INDEX.files), ALL);
   assert.deepEqual(Object.keys(MAN.systems), ALL);
-  const count = s => ROWS.filter(r => r.system === s).length;
+  const count = s => ROWS.filter(r => r.system === s && r.lang === "th").length; // relock6 (S44b): Thai rows; EN / ZH below
   // relock2 (S42m, owner entry 183 + standing approval 173): the counts of the S42m import (24 compat / pet re-id rows accepted)
   // relock5 (S42p, standing approval owner entry 173; fix6 of owner entry 184): the counts of the S42p import
   assert.deepEqual(ALL.map(count), [1092, 56, 84, 267, 348, 207, 147, 210, 153, 384, 63, 324, 99, 96, 252, 624]);
-  assert.equal(ROWS.length, 4406);
-  assert.equal(MAN.totals.rows, 4406);
-  assert.equal(MAN.import.rejected.length, 0);
+  // relock6 (S44b, OWNER APPROVED entry 189): + the EN / ZH rows of the five systems; the Thai counts above unchanged
+  const lc = (s, l) => ROWS.filter(r => r.system === s && r.lang === l).length;
+  assert.deepEqual(["tarot", "birthday", "zodiac", "palm", "face"].map(s => [lc(s, "en"), lc(s, "zh")]), [[888, 1066], [49, 56], [73, 84], [226, 262], [299, 344]]);
+  assert.equal(ROWS.length, 7753);
+  assert.equal(MAN.totals.rows, 7753);
+  assert.equal(MAN.import.rejected.length, 347); // relock6: EN / ZH rows failing R08 / R09 stay rejected (S46)
   const byRule = {};
   for (const x of MAN.import.rejected) for (const r of x.rules) byRule[r] = (byRule[r] || 0) + 1;
-  assert.deepEqual(byRule, {});
-  assert.equal(MAN.import.missing.length, 33);
+  assert.deepEqual(byRule, { "R08-unsafe": 332, "R09-finance": 18, "R08-hardlimit": 14, "R09-medical": 2, "R09-purchase": 3 }); // relock6
+  assert.equal(MAN.import.missing.length, 378); // relock6: + the EN / ZH coverage gaps
   const have = new Set(ROWS.map(r => r.row_id)), rej = new Map(MAN.import.rejected.map(x => [x.row_id, x.rules]));
   for (const x of MAN.import.rejected) assert.ok(!have.has(x.row_id), "rejected but committed: " + x.row_id);
   // relock2 (S42m, owner entry 183): the pet / compat re-id rows (full key paths) are accepted: all 24 committed, none listed rejected
@@ -237,7 +245,7 @@ test("L6 size and shipping: within 11.5 MiB; per-file caps; every indexed file p
     total += b.length;
     if (p.includes("/")) assert.ok(b.length <= 600 * 1024 && zlib.gzipSync(b, { level: 9 }).length <= 150 * 1024, p);
   }
-  assert.ok(total <= 11.5 * 1024 * 1024, "deep/ total " + total);
+  assert.ok(total <= 17 * 1024 * 1024, "deep/ total " + total); // relock6 (OWNER APPROVED entry 189): 17 MiB exactly
   const B = await import(pathToFileURL(path.join(ROOT, "tools", "build-site.mjs")).href);
   const listed = [];
   for (const [s, L] of Object.entries(INDEX.files)) for (const [l, A] of Object.entries(L)) for (const a of Object.keys(A)) listed.push("deep/" + s + "/" + l + "/" + a + ".json");
