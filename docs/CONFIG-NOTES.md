@@ -288,6 +288,13 @@ species.dog / coat.brown / eyes.brown / ears.round / face.round are the qualifie
 animals, secret) are never asked for: the card is a random draw and those rows speak to the owner as if born in that year. One item
 per area. compat / pet facts are taken from `LQDeep.show` only, never through a FortuneAI reading. Tests: tests/unit/deep-s42o-1219.test.js.
 
+S44b / S44c (owner entry 189, OWNER APPROVED 2026-12-20): `fortune-deep.js?v=5` (was `?v=4`), still only in the `?beta=1` block with
+the switch OFF by default; pages load `lensiq-config.js?v=38`. `deep/` now also holds English and Chinese rows for tarot, birth
+day, zodiac, palm and face (`deep/<system>/en|zh/<area>.json`); an English / Chinese reading of those five draws its own
+language's rows, headed by the row's `item_name` (no heading when it is missing or refused by the filters); the other eleven
+systems stay Thai only and draw and fetch nothing in another language. The `deep/` size cap is 17 MiB (was 11.5 MiB); the
+per-file caps (600 KiB, 150 KiB gzip) are unchanged. Tests: tests/unit/deep-s44b-1220.test.js.
+
 ## Comments moved out of lensiq-config.js (2026-12-17, slot S42b, page weight: privacy.html headroom H1)
 
 Word for word, with the line each stood on before the move; no code changed.
