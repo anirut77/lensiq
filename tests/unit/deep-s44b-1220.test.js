@@ -20,6 +20,12 @@
 //      nothing fetched; switch off: nothing
 //   B7 shipping: lensiq-config.js loads fortune-deep.js?v=5 (was ?v=4) only in its ?beta=1 block; every page names
 //      lensiq-config.js?v=38 (was ?v=37)
+// RE-LOCK relock1 (2026-12-20, slot S44c deep-s44b-1220 rebuilt on main 38dd8df0 (S45 merged), OWNER APPROVED owner entry 189 + Fable
+//   content PASS on 45f7a352; ~/LENSIQ-field/evals/deep-s44b-1220/relock1/): B3 Thai digests now main 38dd8df0 (S45 fix7): tarot
+//   4jtQBNinupWrPNUanT3uSe -> ZdtTG7r4xDN0gSUJxEYxV2, palm NvxtWu63CH3fLr98GXBy0Z -> YkCsw7CBsK8tGRxMl8A7Zl, face BlTj0Ac8wzfWvMFsXha9J1
+//   -> WEKrb6_SkoKklNrXcQi9Hy, dream rrPwjM8CLAe7w4hLkyrZSc -> SoxMHYZgoodx83j97TPIgu; B5 EN / ZH digests unchanged. New B8 (Fable review
+//   of 45f7a352): a refused or empty item_name draws no empty heading, also in a multi-card spread; Thai page labels unchanged. page()
+//   stand-in takes a refuse list for the safety filter. Nothing else changed.
 const test = require("node:test");
 const assert = require("node:assert/strict");
 const fs = require("node:fs");
@@ -148,11 +154,12 @@ const digest = (s, langs) => {
 };
 test("B3 Thai unchanged; EN / ZH only for the five; counts; the R08 / R09 rejects listed and absent", () => {
   assert.deepEqual(Object.keys(INDEX.files), ALL);
-  const TH = { tarot: "4jtQBNinupWrPNUanT3uSe", birthday: "LmsFNjdUjH90twi2hDlrGJ", zodiac: "ItAhicse1ASoUw_YAByIlY", palm: "NvxtWu63CH3fLr98GXBy0Z",
-    face: "BlTj0Ac8wzfWvMFsXha9J1", astro: "sGXUzQAIxuRbBR8IAjS4ut", compat: "DbbXRFYFBL0elNvBX0ODZ4", iching: "qP-Z3sT0TR6D9UnRQ7rOG3",
-    pet: "lcL-s5PXc8ylVE6RRkupgv", taksa: "Stvg4416nc6vGBArbf2KBT", lek7: "g0nkYjcghN6QTZFuSZAq3u", dream: "rrPwjM8CLAe7w4hLkyrZSc",
+  // relock1 (S44c, on main 38dd8df0): the Thai files of main after S45 (fix7: tarot / palm / face / dream)
+  const TH = { tarot: "ZdtTG7r4xDN0gSUJxEYxV2", birthday: "LmsFNjdUjH90twi2hDlrGJ", zodiac: "ItAhicse1ASoUw_YAByIlY", palm: "YkCsw7CBsK8tGRxMl8A7Zl",
+    face: "WEKrb6_SkoKklNrXcQi9Hy", astro: "sGXUzQAIxuRbBR8IAjS4ut", compat: "DbbXRFYFBL0elNvBX0ODZ4", iching: "qP-Z3sT0TR6D9UnRQ7rOG3",
+    pet: "lcL-s5PXc8ylVE6RRkupgv", taksa: "Stvg4416nc6vGBArbf2KBT", lek7: "g0nkYjcghN6QTZFuSZAq3u", dream: "SoxMHYZgoodx83j97TPIgu",
     luckycolor: "lmyBJIaG7nwbblGNz5dMOe", lifegraph: "g_C-HPx2w_n5NVfiU3s9lm", planner: "jHXmqsg9qvxeQZWfx0SzwA", numbers: "AD52wsYqHfaljEzm-ulZCl" };
-  assert.deepEqual(Object.fromEntries(ALL.map(s => [s, digest(s, ["th"])])), TH, "Thai files byte-identical to main (S42p)");
+  assert.deepEqual(Object.fromEntries(ALL.map(s => [s, digest(s, ["th"])])), TH, "Thai files byte-identical to main (S45, relock1)");
   for (const s of ALL) assert.deepEqual(Object.keys(INDEX.files[s]), FIVE.includes(s) ? ["th", "en", "zh"] : ["th"], s);
   const count = (s, l) => ROWS.filter(r => r.system === s && r.lang === l).length;
   assert.deepEqual(ALL.map(s => count(s, "th")), [1092, 56, 84, 267, 348, 207, 147, 210, 153, 384, 63, 324, 99, 96, 252, 624]);
@@ -240,7 +247,7 @@ function makeDom() {
   return doc;
 }
 const flush = async () => { for (let i = 0; i < 20; i++) await new Promise(r => setImmediate(r)); };
-function page({ lang, on = true }) {
+function page({ lang, on = true, refuse = [] }) {
   const doc = makeDom();
   doc.documentElement.lang = lang; doc.documentElement.attrs.lang = lang;
   const requests = [], hooks = [];
@@ -253,7 +260,7 @@ function page({ lang, on = true }) {
   const FA = {
     interpret: facts => Promise.resolve({ lang, sections: [{ id: "overview", paragraphs: ["x"] }], domain: facts.domain }),
     registerHooks: h => { hooks.push(h); return () => {}; },
-    safety: { isSafe: () => true }, straight: { hardLimit: () => false }, crisis: { allow: () => true }
+    safety: { isSafe: t => !refuse.includes(t) }, straight: { hardLimit: () => false }, crisis: { allow: () => true }
   };
   const win = { document: doc, location: { href: "https://site.example/lq/tarot.html", origin: "https://site.example", pathname: "/lq/tarot.html" },
     fetch, FortuneAI: FA, LENSIQ_FORTUNE_DEEP: on, LENSIQ_BETA: true, addEventListener() {} };
@@ -312,4 +319,28 @@ test("B7 fortune-deep.js?v=5 in the beta block only; pages name lensiq-config.js
     n38 += t.split("lensiq-config.js?v=38").length - 1;
   }
   assert.equal(n38, 101);
+});
+
+/* ---------------- B8 (relock1, S44c, Fable review of 45f7a352): no empty item heading ---------------- */
+test("B8 a refused or empty item_name draws no empty heading, also in a multi-card spread; Thai page labels unchanged", async () => {
+  const F = file("tarot", "en", "work");
+  const two = Object.keys(F.items).filter(k => F.items[k].upright).slice(0, 2);
+  assert.equal(two.length, 2);
+  const facts = { domain: "tarot", topic: "work", items: two.map((k, i) => ({ id: "card.present." + k, strength: 0.9 - i * 0.1, label: "x" })) };
+  for (const refuse of [[F.items[two[0]].upright.item_name], [F.items[two[0]].upright.item_name, F.items[two[1]].upright.item_name]]) {
+    const p = page({ lang: "en", refuse });
+    await p.reading(facts);
+    const items = p.container.querySelectorAll(".lq-deep-area")[0].querySelectorAll(".lq-deep-item");
+    assert.equal(items.length, 2, "both cards drawn");
+    for (const h of p.container.querySelectorAll(".lq-deep-name")) assert.notEqual(h.textContent.trim(), "", "no empty heading");
+    for (const [i, k] of two.entries()) {
+      const it = items.find(x => x.textContent.includes(F.items[k].upright.why.trim()));
+      assert.ok(it, k + " drawn");
+      assert.equal(it.querySelectorAll(".lq-deep-name").length, refuse.includes(F.items[k].upright.item_name) ? 0 : 1, k + " heading " + i);
+    }
+  }
+  const th = page({ lang: "th" });
+  await th.reading(facts);
+  const names = th.container.querySelectorAll(".lq-deep-area")[0].querySelectorAll(".lq-deep-name");
+  assert.ok(names.length >= 1 && names.every(h => h.textContent.trim() === "x"), "Thai: the page's own label, as before");
 });

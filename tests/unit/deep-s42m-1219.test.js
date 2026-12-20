@@ -28,6 +28,11 @@
 //   IpEtVLCskprmFfRVVK1pVP, birthday LmsFNjdUjH90twi2hDlrGJ -> knSPjnXQR-z4kG3Wwag-OR, zodiac ItAhicse1ASoUw_YAByIlY ->
 //   cbWGhsBz9iX4MeKiwcWRJP, palm NvxtWu63CH3fLr98GXBy0Z -> 9eqOb8q7L67MiHd9q25bQa, face BlTj0Ac8wzfWvMFsXha9J1 -> TUnW7-Khb3V72BNOHRK2lB
 //   (Thai files byte-identical: deep-s44b B3). M4 cap 11.5 MiB -> 17 MiB exactly.
+// RE-LOCK relock6 (2026-12-20, slot S44c deep-s44b-1220 rebuilt on main 38dd8df0 (S45 merged), OWNER APPROVED owner entry 189 + Fable
+//   content PASS on 45f7a352; ~/LENSIQ-field/evals/deep-s42m-1219/relock6/): M3 PIN (all languages) on main 38dd8df0 (S45 fix7 + S44b EN
+//   / ZH): tarot IpEtVLCskprmFfRVVK1pVP -> Y6T0TzAnovcTVIIFJevCvA, palm 9eqOb8q7L67MiHd9q25bQa -> sIlI5xuqxZAJFH9qVHhbGr, face
+//   TUnW7-Khb3V72BNOHRK2lB -> hym8z4S-T1sKYEcIQkl5WC, dream rrPwjM8CLAe7w4hLkyrZSc -> SoxMHYZgoodx83j97TPIgu (the S45 relock4 value);
+//   birthday / zodiac unchanged from relock5. Digest-only; no count or assertion changed.
 const test = require("node:test");
 const assert = require("node:assert/strict");
 const fs = require("node:fs");
@@ -137,9 +142,11 @@ test("M2 the committed deep/: compat / pet re-id rows in; counts; rejects by rul
 
 test("M3 the fourteen other systems' files are byte-identical to the S42l import", () => {
   // relock2 (S42p, 173 / 184): birthday / zodiac / palm / face / dream / numbers digests follow the S42p import (fix6); the other eight unchanged
-  const PIN = { tarot: "IpEtVLCskprmFfRVVK1pVP", birthday: "knSPjnXQR-z4kG3Wwag-OR", zodiac: "cbWGhsBz9iX4MeKiwcWRJP", palm: "9eqOb8q7L67MiHd9q25bQa",
-    face: "TUnW7-Khb3V72BNOHRK2lB", astro: "sGXUzQAIxuRbBR8IAjS4ut", iching: "qP-Z3sT0TR6D9UnRQ7rOG3", taksa: "Stvg4416nc6vGBArbf2KBT",
-    lek7: "g0nkYjcghN6QTZFuSZAq3u", dream: "rrPwjM8CLAe7w4hLkyrZSc", luckycolor: "lmyBJIaG7nwbblGNz5dMOe", lifegraph: "g_C-HPx2w_n5NVfiU3s9lm",
+  // relock4 (S45, 173 / 188): tarot / palm / face / dream digests follow the S45 import (fix7)
+  // relock5 (S44b, entry 189) + relock6 (S44c, on main 38dd8df0): all languages; tarot / palm / face = fix7 Thai + EN / ZH, dream = fix7
+  const PIN = { tarot: "Y6T0TzAnovcTVIIFJevCvA", birthday: "knSPjnXQR-z4kG3Wwag-OR", zodiac: "cbWGhsBz9iX4MeKiwcWRJP", palm: "sIlI5xuqxZAJFH9qVHhbGr",
+    face: "hym8z4S-T1sKYEcIQkl5WC", astro: "sGXUzQAIxuRbBR8IAjS4ut", iching: "qP-Z3sT0TR6D9UnRQ7rOG3", taksa: "Stvg4416nc6vGBArbf2KBT",
+    lek7: "g0nkYjcghN6QTZFuSZAq3u", dream: "SoxMHYZgoodx83j97TPIgu", luckycolor: "lmyBJIaG7nwbblGNz5dMOe", lifegraph: "g_C-HPx2w_n5NVfiU3s9lm",
     planner: "jHXmqsg9qvxeQZWfx0SzwA", numbers: "AD52wsYqHfaljEzm-ulZCl" };
   const got = {};
   for (const [s, L] of Object.entries(INDEX.files)) {

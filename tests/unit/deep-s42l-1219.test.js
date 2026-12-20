@@ -44,6 +44,9 @@
 //   ~/LENSIQ-field/evals/deep-s42l-1219/relock6/): L4 Thai counts unchanged (count restricted to th) + EN / ZH counts per system; rows
 //   4406 -> 7753; rejected 0 -> 347; byRule {} -> R08 / R09 map; missing 33 -> 378. L6 cap 11.5 MiB -> 17 MiB exactly; per-file caps
 //   unchanged.
+// RE-LOCK relock7 (2026-12-20, slot S44c deep-s44b-1220 rebuilt on main 38dd8df0 (S45 merged), OWNER APPROVED owner entry 189 + Fable
+//   content PASS on 45f7a352; ~/LENSIQ-field/evals/deep-s42l-1219/relock7/): L6 test title only: "within 11.5 MiB" -> "within 17 MiB"
+//   (the assertion has been 17 MiB since relock6). No assertion changed.
 const test = require("node:test");
 const assert = require("node:assert/strict");
 const fs = require("node:fs");
@@ -238,7 +241,7 @@ test("L5 numbers: no lottery wording; every committed row passes the CLI with --
   assert.equal(rep.accepted, ROWS.length);
 });
 
-test("L6 size and shipping: within 11.5 MiB; per-file caps; every indexed file published; fortune-deep draws nothing for batch 5", async () => {
+test("L6 size and shipping: within 17 MiB; per-file caps; every indexed file published; fortune-deep draws nothing for batch 5", async () => {
   let total = 0;
   for (const p of walk(DEEP)) {
     const b = fs.readFileSync(path.join(DEEP, p));

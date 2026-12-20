@@ -33,6 +33,11 @@
 //   rejected [] -> 347 rows, every one EN / ZH with R08 / R09 rules only; missing 33 -> 378. P4 cap 11.5 MiB -> 17 MiB exactly; PIN (all
 //   languages) birthday LmsFNjdUjH90twi2hDlrGJ -> knSPjnXQR-z4kG3Wwag-OR, zodiac ItAhicse1ASoUw_YAByIlY -> cbWGhsBz9iX4MeKiwcWRJP, palm
 //   NvxtWu63CH3fLr98GXBy0Z -> 9eqOb8q7L67MiHd9q25bQa, face BlTj0Ac8wzfWvMFsXha9J1 -> TUnW7-Khb3V72BNOHRK2lB; dream / numbers unchanged.
+// RE-LOCK relock3 (2026-12-20, slot S44c deep-s44b-1220 rebuilt on main 38dd8df0 (S45 merged), OWNER APPROVED owner entry 189 + Fable
+//   content PASS on 45f7a352; ~/LENSIQ-field/evals/deep-s42p-1220/relock3/): P4 PIN (all languages) on main 38dd8df0: palm
+//   9eqOb8q7L67MiHd9q25bQa -> sIlI5xuqxZAJFH9qVHhbGr, face TUnW7-Khb3V72BNOHRK2lB -> hym8z4S-T1sKYEcIQkl5WC, dream rrPwjM8CLAe7w4hLkyrZSc
+//   -> SoxMHYZgoodx83j97TPIgu (the S45 relock1 value); test title "within 11.5 MiB" -> "within 17 MiB" (the assertion has been 17 MiB
+//   since relock2). Digest / title only.
 const test = require("node:test");
 const assert = require("node:assert/strict");
 const fs = require("node:fs");
@@ -140,7 +145,7 @@ test("P3 writer / developer wording is gone where Codex cleaned it; ordinary wor
   assert.doesNotMatch("เทียบยอดของในคลังกับใบส่งของ คลังทรัพย์", BANK, "ordinary uses stay allowed");
 });
 
-test("P4 size within 11.5 MiB and the per-file caps; the six changed systems' digests", () => {
+test("P4 size within 17 MiB and the per-file caps; the six changed systems' digests", () => {
   let total = 0;
   for (const p of fs.readdirSync(DEEP, { recursive: true })) {
     const f = path.join(DEEP, p);
@@ -150,8 +155,10 @@ test("P4 size within 11.5 MiB and the per-file caps; the six changed systems' di
     if (String(p).includes(path.sep)) assert.ok(b.length <= 600 * 1024 && zlib.gzipSync(b, { level: 9 }).length <= 150 * 1024, p);
   }
   assert.ok(total <= 17 * 1024 * 1024, "deep/ total " + total); // relock2 (OWNER APPROVED entry 189): 17 MiB exactly
-  const PIN = { birthday: "knSPjnXQR-z4kG3Wwag-OR", zodiac: "cbWGhsBz9iX4MeKiwcWRJP", palm: "9eqOb8q7L67MiHd9q25bQa", face: "TUnW7-Khb3V72BNOHRK2lB",
-    dream: "rrPwjM8CLAe7w4hLkyrZSc", numbers: "AD52wsYqHfaljEzm-ulZCl" };
+  // relock1 (S45, 173 / 188): palm / face / dream digests follow the S45 import (fix7)
+  // relock2 (S44b, entry 189) + relock3 (S44c, on main 38dd8df0): all languages; palm / face = fix7 Thai + EN / ZH, dream = fix7
+  const PIN = { birthday: "knSPjnXQR-z4kG3Wwag-OR", zodiac: "cbWGhsBz9iX4MeKiwcWRJP", palm: "sIlI5xuqxZAJFH9qVHhbGr", face: "hym8z4S-T1sKYEcIQkl5WC",
+    dream: "SoxMHYZgoodx83j97TPIgu", numbers: "AD52wsYqHfaljEzm-ulZCl" };
   const got = {};
   for (const s of Object.keys(PIN)) {
     const L = INDEX.files[s], h = crypto.createHash("sha256");

@@ -11,6 +11,12 @@
 //   T1 counts unchanged from S42p, nothing rejected
 //   T2 the 30 fix7 rows are committed; the author-style phrases fix7 removes are gone from every row
 //   T3 digests of every system (tarot / palm / face / dream change; the other twelve keep their S42p bytes)
+// RE-LOCK relock1 (2026-12-20, slot S44c deep-s44b-1220 rebuilt on main 38dd8df0 (S45 merged), OWNER APPROVED owner entry 189 + Fable
+//   content PASS on 45f7a352; ~/LENSIQ-field/evals/deep-s45-1220/relock1/): T1 Thai counts unchanged (count restricted to th) + EN / ZH
+//   counts (tarot 888 / 1066, birthday 49 / 56, zodiac 73 / 84, palm 226 / 262, face 299 / 344); rows 4406 -> 7753; rejected [] -> 347 EN
+//   / ZH rows, R08 / R09 only; missing 33 -> 378. T3 PIN (all languages): tarot ZdtTG7r4xDN0gSUJxEYxV2 -> Y6T0TzAnovcTVIIFJevCvA,
+//   birthday LmsFNjdUjH90twi2hDlrGJ -> knSPjnXQR-z4kG3Wwag-OR, zodiac ItAhicse1ASoUw_YAByIlY -> cbWGhsBz9iX4MeKiwcWRJP, palm
+//   YkCsw7CBsK8tGRxMl8A7Zl -> sIlI5xuqxZAJFH9qVHhbGr, face WEKrb6_SkoKklNrXcQi9Hy -> hym8z4S-T1sKYEcIQkl5WC. T2 unchanged.
 const test = require("node:test");
 const assert = require("node:assert/strict");
 const fs = require("node:fs");
@@ -41,14 +47,18 @@ const FIX7 = ["face.zone.lower.family.na", "face.zone.balanced.overview.na", "fa
   "face.mouth.lip.lowerFull.family.na", "face.chin.pointed.overview.na", "face.chin.broad.overview.na", "face.chin.pointed.work.na",
   "face.chin.broad.work.na", "face.chin.broad.family.na", "face.chin.pointed.study.na", "dream.sym.ex.overview.na"];
 
-test("T1 counts unchanged from S42p; nothing rejected", () => {
+test("T1 Thai counts unchanged from S42p; EN / ZH counts; only EN / ZH R08 / R09 rejects (relock1)", () => {
   assert.deepEqual(Object.keys(INDEX.files), ALL);
-  const count = s => ROWS.filter(r => r.system === s).length;
+  const count = s => ROWS.filter(r => r.system === s && r.lang === "th").length; // relock1 (S44c): the Thai rows, unchanged
   assert.deepEqual(ALL.map(count), [1092, 56, 84, 267, 348, 207, 147, 210, 153, 384, 63, 324, 99, 96, 252, 624]);
-  assert.equal(ROWS.length, 4406);
-  assert.equal(MAN.totals.rows, 4406);
-  assert.deepEqual(MAN.import.rejected, []);
-  assert.equal(MAN.import.missing.length, 33);
+  // relock1 (S44c, OWNER APPROVED entry 189): + the EN / ZH rows of the five systems; 347 EN / ZH rows rejected (R08 / R09 only)
+  const lc = (s, l) => ROWS.filter(r => r.system === s && r.lang === l).length;
+  assert.deepEqual(["tarot", "birthday", "zodiac", "palm", "face"].map(s => [lc(s, "en"), lc(s, "zh")]), [[888, 1066], [49, 56], [73, 84], [226, 262], [299, 344]]);
+  assert.equal(ROWS.length, 7753);
+  assert.equal(MAN.totals.rows, 7753);
+  assert.equal(MAN.import.rejected.length, 347);
+  assert.ok(MAN.import.rejected.every(x => /\.(en|zh)$/.test(x.row_id) && x.rules.every(r => /^R0[89]-/.test(r))));
+  assert.equal(MAN.import.missing.length, 378);
 });
 
 test("T2 the fix7 rows are committed; the author-style phrases are gone from every row", () => {
@@ -63,8 +73,9 @@ test("T2 the fix7 rows are committed; the author-style phrases are gone from eve
 });
 
 test("T3 per-system digests of the S45 import", () => {
-  const PIN = { tarot: "ZdtTG7r4xDN0gSUJxEYxV2", birthday: "LmsFNjdUjH90twi2hDlrGJ", zodiac: "ItAhicse1ASoUw_YAByIlY", palm: "YkCsw7CBsK8tGRxMl8A7Zl",
-    face: "WEKrb6_SkoKklNrXcQi9Hy", astro: "sGXUzQAIxuRbBR8IAjS4ut", compat: "DbbXRFYFBL0elNvBX0ODZ4", iching: "qP-Z3sT0TR6D9UnRQ7rOG3",
+  // relock1 (S44c): all languages; tarot / birthday / zodiac / palm / face = the fix7 Thai files + the EN / ZH files
+  const PIN = { tarot: "Y6T0TzAnovcTVIIFJevCvA", birthday: "knSPjnXQR-z4kG3Wwag-OR", zodiac: "cbWGhsBz9iX4MeKiwcWRJP", palm: "sIlI5xuqxZAJFH9qVHhbGr",
+    face: "hym8z4S-T1sKYEcIQkl5WC", astro: "sGXUzQAIxuRbBR8IAjS4ut", compat: "DbbXRFYFBL0elNvBX0ODZ4", iching: "qP-Z3sT0TR6D9UnRQ7rOG3",
     pet: "lcL-s5PXc8ylVE6RRkupgv", taksa: "Stvg4416nc6vGBArbf2KBT", lek7: "g0nkYjcghN6QTZFuSZAq3u", dream: "SoxMHYZgoodx83j97TPIgu",
     luckycolor: "lmyBJIaG7nwbblGNz5dMOe", lifegraph: "g_C-HPx2w_n5NVfiU3s9lm", planner: "jHXmqsg9qvxeQZWfx0SzwA", numbers: "AD52wsYqHfaljEzm-ulZCl" };
   const got = {};
