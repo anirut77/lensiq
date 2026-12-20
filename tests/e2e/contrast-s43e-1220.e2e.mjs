@@ -1,0 +1,179 @@
+// tests/e2e/contrast-s43e-1220.e2e.mjs — FIXED TEST SET, slot S43e, owner inbox entry 187 (2026-12-20): OWNER APPROVED parked item
+// 161 — darken the lifegraph system badges (span.lc-sys, white text on #2f9e44 / #e8590c / #1c7ed6 = 3.45 / 3.58 / 4.20:1) and
+// the bazi element letter colour (#b08900 on #f3f1fe = 2.93:1) by the MINIMUM needed for WCAG AA, same hue family, no other
+// colour change (follows owner entry 185, text readable at rest). NEW e2e file; contrast-s43 / s43c / s43d are unchanged.
+// Written and locked (~/LENSIQ-field/evals/contrast-s43e-1220/, evals-locks/contrast-s43e-1220.sha256) BEFORE the fix. Headless
+// Chrome, local server only, fixed viewports, fonts loaded and finite animations ended before each measurement. Synthetic
+// birth date (14 Feb 2533 BE).
+// Measured AT REST: every visible element holding its own text in the named area against the composited background under it
+// (same probe as contrast-s43d-1220); WCAG 2.1 AA 4.5:1, 3:1 for large text (>= 24 px, or >= 18.66 px bold), by the real
+// computed size and weight (the bazi letters are 19.2 px bold on a phone and 24 px on a desktop: large text).
+//   N1 lifegraph reading: every .lc-sys badge text AA (TH / EN / ZH, light + dark, 390 + 1280 px); at least 3 badges and all
+//      three systems (taksa / bazi / west) shown
+//   N2 bazi reading: every element letter (.lc-gz b) AA (TH / EN / ZH, light + dark, 390 + 1280 px); at least 8 letters
+//   N3 no other colour changes: lifegraph chart turn lines (.lc-turn) and legend lines keep the system colours #e8590c /
+//      #2f9e44 / #1c7ed6; bazi element bars keep #2f9e44 / #e8590c / #b08900 / #868e96 / #1c7ed6
+// On main ba6d06d9: N1 fails (badges 3.45-4.20:1) and N2 fails (an earth letter #b08900 on the highlighted row #f3f1fe, 2.93:1);
+// N3 passes (guard).
+import { assert } from "./cdp.mjs";
+
+const S = JSON.stringify;
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+const HTML_LANG = { th: "th", en: "en", zh: "zh-Hans" };
+
+// resting-state probe for the text inside window.__lqArea (runs in the page; returns { n, bad: [...], dimmed: [...] })
+const PROBE = `(() => {
+  const parse = s => { const m = /rgba?\\(\\s*([\\d.]+)[,\\s]+([\\d.]+)[,\\s]+([\\d.]+)(?:\\s*[,/]\\s*([\\d.]+%?))?\\s*\\)/.exec(s || "");
+    if (!m) return null; const a = m[4] == null ? 1 : m[4].endsWith("%") ? parseFloat(m[4]) / 100 : +m[4]; return [+m[1], +m[2], +m[3], a]; };
+  const over = (t, u) => [0, 1, 2].map(i => t[i] * t[3] + u[i] * (1 - t[3])).concat(1);
+  const lum = c => { const f = v => { v /= 255; return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); };
+    return 0.2126 * f(c[0]) + 0.7152 * f(c[1]) + 0.0722 * f(c[2]); };
+  const ratio = (a, b) => { const x = lum(a), y = lum(b); return (Math.max(x, y) + 0.05) / (Math.min(x, y) + 0.05); };
+  const hex = c => "#" + c.slice(0, 3).map(v => Math.round(v).toString(16).padStart(2, "0")).join("");
+  const stops = p => (p.match(/rgba?\\([^)]*\\)/g) || []).map(parse).filter(Boolean);
+  const SVG = "http://www.w3.org/2000/svg";
+  const cls = e => (typeof e.className === "string" ? e.className : (e.className && e.className.baseVal) || "").trim();
+  const tag = e => { let s = e.tagName.toLowerCase(); if (e.id) s += "#" + e.id; const c = cls(e).split(/\\s+/).filter(Boolean).slice(0, 3);
+    return c.length ? s + "." + c.join(".") : s; };
+  const where = e => { const p = []; for (let x = e; x && x.nodeType === 1 && p.length < 3; x = x.parentElement) p.unshift(tag(x)); return p.join(" > "); };
+  const canvas = () => { const cs = getComputedStyle(document.documentElement).colorScheme;
+    return /dark/.test(cs) && !/light/.test(cs) ? [18, 18, 18, 1] : [255, 255, 255, 1]; };
+  function backs(el) {
+    const layers = []; let unknown = "";
+    for (let e = el; e && e.nodeType === 1; e = e.parentElement) {
+      if (e.namespaceURI === SVG && e.tagName.toLowerCase() !== "svg") continue;
+      const cs = getComputedStyle(e), bc = parse(cs.backgroundColor) || [0, 0, 0, 0], img = cs.backgroundImage !== "none" ? cs.backgroundImage : "";
+      if (!img) { if (bc[3] > 0) { layers.push([bc]); if (bc[3] >= 0.99) break; } continue; }
+      const parts = []; let d = 0, cur = "";
+      for (const ch of img) { if (ch === "(") d++; if (ch === ")") d--; if (ch === "," && !d) { parts.push(cur); cur = ""; } else cur += ch; }
+      parts.push(cur);
+      const own = bc[3] > 0 ? [[bc]] : []; let opaque = bc[3] >= 0.99, img0 = false;
+      for (let i = parts.length - 1; i >= 0; i--) {
+        if (/url\\(/.test(parts[i])) { img0 = true; continue; }
+        const g = stops(parts[i]); if (!g.length) continue;
+        if (g.every(c => c[3] >= 0.99)) { own.length = 0; opaque = true; }
+        own.push(g);
+      }
+      if (img0 && !opaque) unknown = unknown || "image on " + tag(e);
+      for (let i = own.length - 1; i >= 0; i--) layers.push(own[i]);
+      if (opaque) break;
+    }
+    let res = [canvas()];
+    for (let i = layers.length - 1; i >= 0; i--) { const next = []; for (const u of res) for (const c of layers[i]) next.push(over(c, u)); res = next.slice(0, 64); }
+    return { res, unknown };
+  }
+  function shown(e) {
+    const r = e.getBoundingClientRect(); if (r.width < 1 || r.height < 1) return false;
+    for (let x = e; x && x.nodeType === 1; x = x.parentElement) { const cs = getComputedStyle(x);
+      if (cs.display === "none" || cs.visibility !== "visible" || +cs.opacity < 0.05) return false; }
+    return !e.closest('[hidden], [aria-hidden="true"], [inert]');
+  }
+  const disabled = e => { if (e.closest(":disabled, [aria-disabled=true]")) return true;
+    const l = e.closest("label"); return !!(l && l.control && l.control.disabled); };
+  const out = { n: 0, bad: [], dimmed: [] }, seen = new Set();
+  for (const area of document.querySelectorAll(window.__lqArea)) for (const e of [area, ...area.querySelectorAll("*")]) {
+    if (seen.has(e)) continue; seen.add(e);
+    if (e.closest("script, style, title, desc, option, textarea")) continue;
+    const svg = e.namespaceURI === SVG;
+    if (svg && !/^(text|tspan)$/i.test(e.tagName)) continue;
+    if (![...e.childNodes].some(t => t.nodeType === 3 && t.nodeValue.trim()) || !shown(e)) continue;
+    const cs = getComputedStyle(e), fill = svg ? null : parse(cs.webkitTextFillColor);
+    const fg = svg ? parse(cs.fill) : fill && fill[3] > 0 ? fill : parse(cs.color);
+    if (!fg) continue;
+    out.n++;
+    let op = 1; for (let x = e; x && x.nodeType === 1; x = x.parentElement) op *= +getComputedStyle(x).opacity;
+    const size = parseFloat(cs.fontSize), weight = parseInt(cs.fontWeight, 10) || 400, need = size >= 24 || (size >= 18.66 && weight >= 700) ? 3 : 4.5;
+    const { res, unknown } = backs(e); let w = null;
+    for (const bg of res) { let f = over(fg, bg); if (op < 1) f = over([f[0], f[1], f[2], op], bg);
+      const r = ratio(f, bg); if (!w || r < w.r) w = { r, fg: hex(f), bg: hex(bg) }; }
+    if (!w || (w.r >= need && !unknown)) continue;
+    const rec = where(e) + ' "' + [...e.childNodes].filter(t => t.nodeType === 3).map(t => t.nodeValue).join(" ").trim().replace(/\\s+/g, " ").slice(0, 30) +
+      '" ' + w.fg + " on " + w.bg + " " + w.r.toFixed(2) + ":1 (needs " + need + ")" + (unknown ? " unknown: " + unknown : "");
+    (disabled(e) ? out.dimmed : out.bad).push(rec);
+  }
+  return out;
+})()`;
+const SETTLE = `(async () => { try { await Promise.race([document.fonts.ready, new Promise(r => setTimeout(r, 3000))]); } catch (e) {}
+  await new Promise(r => setTimeout(r, 500));
+  const an = document.getAnimations().filter(a => { const t = a.effect && a.effect.getComputedTiming(); return t && isFinite(t.endTime) && t.endTime < 6000; });
+  await Promise.race([Promise.all(an.map(a => a.finished.catch(() => 0))), new Promise(r => setTimeout(r, 2500))]); return true; })()`;
+const readLife = `(async () => { const s = (id, v) => { const e = document.getElementById(id); e.value = v;
+    e.dispatchEvent(new Event("input", { bubbles: true })); e.dispatchEvent(new Event("change", { bubbles: true })); };
+  s("lcDay", "14"); s("lcMonth", "2"); s("lcYear", "2533"); document.getElementById("lcForm").requestSubmit();
+  for (let k = 0; k < 100 && document.getElementById("lcResult").hidden; k++) await new Promise(r => setTimeout(r, 100));
+  await new Promise(r => setTimeout(r, 600)); return !document.getElementById("lcResult").hidden; })()`;
+
+const size = (page, width) => page.send("Emulation.setDeviceMetricsOverride", { width, height: width < 600 ? 844 : 900, deviceScaleFactor: 1, mobile: width < 600 });
+async function open(browser, base, path, { lang = "th", theme = "light" } = {}) {
+  const page = await browser.newPage(null, { isolated: true, initScripts: [`try { localStorage.setItem("lq-lang", ${S(lang)}); } catch (e) {}`] });
+  await page.send("Emulation.setEmulatedMedia", { features: [{ name: "prefers-color-scheme", value: theme }] });
+  await size(page, 390);
+  await page.goto(`${base}/${path}?nosw`);
+  await page.waitFor(`document.readyState === "complete" && document.documentElement.lang === ${S(HTML_LANG[lang])}`, 15000);
+  await sleep(400);
+  return page;
+}
+/** read, then measure area at both widths; failures into bad[] */
+async function run(browser, base, bad, path, area, min, extra) {
+  for (const lang of ["th", "en", "zh"]) for (const theme of ["light", "dark"]) {
+    const label = `${path} ${lang} ${theme}`;
+    const page = await open(browser, base, path, { lang, theme });
+    try {
+      if (!(await page.evaluate(readLife))) { bad.push(`[${label}] no reading shown`); continue; }
+      for (const w of [390, 1280]) {
+        await size(page, w);
+        await sleep(250);
+        await page.evaluate(SETTLE);
+        await page.evaluate(`window.__lqArea = ${S(area)}`);
+        const r = await page.evaluate(PROBE);
+        if (r.n < min) bad.push(`[${label} ${w}px] only ${r.n} text element(s) measured in ${area}`);
+        for (const b of r.bad.concat(r.dimmed)) bad.push(`[${label} ${w}px] ${b}`);
+      }
+      if (extra) { const e = await page.evaluate(extra); if (e) bad.push(`[${label}] ${e}`); }
+    } finally { await page.close(); }
+  }
+}
+const SYSTEMS = `(() => { const s = new Set([...document.querySelectorAll(".lc-sys")].map(e => e.getAttribute("style") || ""));
+  return s.size >= 3 ? "" : "fewer than 3 system badge colours: " + [...s].join(" | "); })()`;
+const norm = v => String(v || "").trim().toLowerCase();
+const KEEP = `(() => { const n = ${norm.toString()}, bad = [];
+  const sys = ["#e8590c", "#2f9e44", "#1c7ed6"], el = ["#2f9e44", "#e8590c", "#b08900", "#868e96", "#1c7ed6"];
+  const turns = [...document.querySelectorAll(".lc-svg .lc-turn")].map(e => n(e.getAttribute("stroke")));
+  const legend = [...document.querySelectorAll(".lc-legend svg line")].map(e => n(e.getAttribute("stroke")));
+  const bars = [...document.querySelectorAll(".elbar i")].map(e => n(e.style.getPropertyValue("--c")));
+  if (document.querySelector(".lc-svg")) {
+    if (!turns.length || turns.some(c => !sys.includes(c))) bad.push("turn lines " + turns.join(","));
+    const lsys = legend.filter(c => sys.includes(c)); if (new Set(lsys).size !== 3) bad.push("legend system lines " + legend.join(","));
+  }
+  if (document.querySelector(".lc-pillars")) { if (bars.length !== 5 || bars.some((c, i) => c !== el[i])) bad.push("element bars " + bars.join(",")); }
+  return bad.join("; "); })()`;
+
+export default async function ({ base, launch, check }) {
+  const browser = await launch();
+  try {
+    await check("N1 lifegraph system badges .lc-sys: AA at rest (TH / EN / ZH, light + dark, 390 + 1280 px), all three systems shown", async () => {
+      const bad = [];
+      await run(browser, base, bad, "lifegraph.html", ".lc-sys", 3, SYSTEMS);
+      assert(!bad.length, bad.join("\n"));
+    });
+
+    await check("N2 bazi element letters .lc-gz b: AA at rest by their real size (TH / EN / ZH, light + dark, 390 + 1280 px)", async () => {
+      const bad = [];
+      await run(browser, base, bad, "bazi.html", ".lc-gz", 8);
+      assert(!bad.length, bad.join("\n"));
+    });
+
+    await check("N3 no other colour changes: lifegraph turn / legend lines and bazi element bars keep their colours", async () => {
+      const bad = [];
+      for (const path of ["lifegraph.html", "bazi.html"]) {
+        const page = await open(browser, base, path);
+        try {
+          if (!(await page.evaluate(readLife))) { bad.push(`[${path}] no reading shown`); continue; }
+          const e = await page.evaluate(KEEP);
+          if (e) bad.push(`[${path}] ${e}`);
+        } finally { await page.close(); }
+      }
+      assert(!bad.length, bad.join("\n"));
+    });
+  } finally { await browser.close(); }
+}
