@@ -301,6 +301,13 @@ pair rows (Thai only, same ids as compat). On compat.html the couple relation st
 business draw compatn (topic family / overview / work, no couple item); a group or any other relation draws nothing. English /
 Chinese compat pages draw and fetch nothing for compatn. Caps unchanged (17 MiB). Tests: tests/unit/deep-s47-1221.test.js.
 
+S49 (owner entry 195, OWNER APPROVED 2026-12-21): `fortune-deep.js?v=7` (was `?v=6`), still only in the `?beta=1` block with the
+switch OFF by default; pages load `lensiq-config.js?v=40`. `deep/` now also holds English and Chinese rows for astro, iching, compat
+and compatn, so `LANGS_OF` names nine systems with th / en / zh; an English / Chinese reading (or compat page) of those draws its own
+language's rows. compat-ui.js is unchanged (it already redraws on the language event). The `deep/` size cap is 24 MiB (was 17 MiB;
+files are lazy-loaded per system x language x area and never precached); the per-file caps are unchanged. Tests:
+tests/unit/deep-s49-1221.test.js.
+
 ## Comments moved out of lensiq-config.js (2026-12-17, slot S42b, page weight: privacy.html headroom H1)
 
 Word for word, with the line each stood on before the move; no code changed.
