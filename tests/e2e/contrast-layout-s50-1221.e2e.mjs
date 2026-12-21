@@ -18,6 +18,10 @@
 //      outside the screen width, no text clipped by an overflow-hidden box, and no empty heading
 // On main 2a533c7c: B1 fails (dark: the merit card turns #1b2140 while its heading keeps the page text #1e1844, 1.05:1), B2 fails
 // (fire glyphs and the Sun mark #e8590c 3.58:1, air glyphs #1c7ed6 4.20:1 on white); B3 passes (guard).
+// RE-LOCK relock1 (2026-12-21, slot S50, owner inbox entry 195; ~/LENSIQ-field/evals/contrast-layout-s50-1221/relock1/):
+//   FORMAT ONLY, before the fix and before any push: two code lines of 213 and 231 characters (format-check limit 200) are split
+//   over two lines each (the layout probe's scroller helper and the fill helper); same code, no check, page, threshold or count
+//   changed.
 import { assert } from "./cdp.mjs";
 import { FLOWS, sleep } from "./crisis-escape-guard-kit.mjs";
 
@@ -111,7 +115,8 @@ const LAYOUT = `(() => {
     return !e.closest('[hidden], [aria-hidden="true"], [inert]'); };
   const srOnly = e => { for (let x = e; x && x.nodeType === 1; x = x.parentElement) { const r = x.getBoundingClientRect(), cs = getComputedStyle(x);
     if ((r.width <= 2 || r.height <= 2) && (cs.overflow === "hidden" || cs.clip !== "auto" || cs.clipPath !== "none")) return true; } return false; };
-  const scroller = e => { for (let x = e.parentElement; x && x !== document.body; x = x.parentElement) { const o = getComputedStyle(x).overflowX; if (o === "auto" || o === "scroll") return true; } return false; };
+  const scroller = e => { for (let x = e.parentElement; x && x !== document.body; x = x.parentElement) {
+    const o = getComputedStyle(x).overflowX; if (o === "auto" || o === "scroll") return true; } return false; };
   const txt = e => [...e.childNodes].filter(t => t.nodeType === 3).map(t => t.nodeValue).join(" ").trim().replace(/\\s+/g, " ").slice(0, 30);
   out.overflow = document.documentElement.scrollWidth - iw;
   for (const e of document.body.querySelectorAll("*")) {
@@ -135,7 +140,9 @@ const LAYOUT = `(() => {
   }
   return out;
 })()`;
-const fill = (sel, v) => `(() => { const e = document.querySelector(${S(sel)}); e.value = ${S(v)}; e.dispatchEvent(new Event("input", { bubbles: true })); e.dispatchEvent(new Event("change", { bubbles: true })); return true; })()`;
+// relock1: the next line split over two lines (format-check: max 200 characters per line); same code
+const fill = (sel, v) => `(() => { const e = document.querySelector(${S(sel)}); e.value = ${S(v)};
+  e.dispatchEvent(new Event("input", { bubbles: true })); e.dispatchEvent(new Event("change", { bubbles: true })); return true; })()`;
 const EXTRA = {
   luckycolor: { url: "luckycolor.html", read: async p => {
     await p.evaluate(`document.querySelector('.lc-goal[data-goal="money"]').click()`); await p.evaluate(fill("#daySel", "5"));
