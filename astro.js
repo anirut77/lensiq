@@ -187,6 +187,8 @@ if (typeof window !== "undefined" && typeof document !== "undefined" && document
   var AS = window.Astro, KB = window.ASTRO_KB, FK = window.FortuneKit, HS = window.HSCore, HSKB = window.HSKB, $ = FK.$, esc = FK.esc;
   var st = { chart: null, sign: null };
   var EL_COL = { fire: "#e8590c", earth: "#8d6e3f", air: "#1c7ed6", water: "#5f3dc4" };
+  // wheel sign glyphs on the white ring (AA 4.5:1): fire and air use the owner entry 187 darker shades (S50, owner entry 195)
+  var EL_TXT = { fire: "#cc4e0b", earth: "#8d6e3f", air: "#1b79cd", water: "#5f3dc4" };
   var g = function (i) { return KB.SIGNS[i].gl + "︎"; };
   /* i18n: ภาษาไทยอยู่ในโค้ด ภาษาจีนอยู่ใน i18n/zh-fortune-astro.js (ข้อความ UI) และ i18n/zh-kb-astro.js (ความหมายราศี) */
   var T = function (k, th, v) { return window.LQI18N ? window.LQI18N.tf(k, th, v) : th.replace(/\{(\w+)\}/g, function (m, x) { return v && v[x] != null ? v[x] : m; }); };
@@ -242,18 +244,18 @@ if (typeof window !== "undefined" && typeof document !== "undefined" && document
     for (var i = 0; i < 12; i++) {
       var a0 = pt(i * 30, R), a1 = pt(i * 30, r), mid = pt(i * 30 + 15, (R + r) / 2), S = KB.SIGNS[i];
       out.push('<line x1="' + a0[0].toFixed(1) + '" y1="' + a0[1].toFixed(1) + '" x2="' + a1[0].toFixed(1) + '" y2="' + a1[1].toFixed(1) + '" stroke="#c9d0ea"/>');
-      out.push('<text x="' + mid[0].toFixed(1) + '" y="' + mid[1].toFixed(1) + '" text-anchor="middle" dominant-baseline="central" font-size="17" fill="' + EL_COL[S.el] + '">' + g(i) + "</text>");
+      out.push('<text x="' + mid[0].toFixed(1) + '" y="' + mid[1].toFixed(1) + '" text-anchor="middle" dominant-baseline="central" font-size="17" fill="' + EL_TXT[S.el] + '">' + g(i) + "</text>");
     }
     out.unshift('<circle cx="' + cx + '" cy="' + cy + '" r="' + R + '" fill="#fff" stroke="#b9c1dd"/><circle cx="' + cx + '" cy="' + cy + '" r="' + r + '" fill="#f5f7fc" stroke="#b9c1dd"/>');
-    var mark = function (p, sym, col, rad, lbl) {
+    var mark = function (p, sym, col, rad, lbl, disc) { // disc: the colour under the white symbol, when it differs from the line
       if (!p) return;
       var q = pt(p.lon, rad), e = pt(p.lon, r);
       out.push('<line x1="' + cx + '" y1="' + cy + '" x2="' + e[0].toFixed(1) + '" y2="' + e[1].toFixed(1) + '" stroke="' + col + '" stroke-width="1.5" opacity=".5"/>');
       var qx = q[0].toFixed(1), qy = q[1].toFixed(1);
-      out.push('<circle cx="' + qx + '" cy="' + qy + '" r="' + (lbl ? 19 : 15) + '" fill="' + col + '"/>' +
+      out.push('<circle cx="' + qx + '" cy="' + qy + '" r="' + (lbl ? 19 : 15) + '" fill="' + (disc || col) + '"/>' +
         '<text x="' + qx + '" y="' + qy + '" text-anchor="middle" dominant-baseline="central" font-size="16" fill="#fff" font-weight="600">' + sym + "</text>");
     };
-    mark(C.sun, "☉︎", "#e8590c", 88); mark(C.moon, "☽︎", "#5f3dc4", 62); mark(C.asc, "ASC", "#0891b2", 34, true); // ป้าย ASC 16 หน่วย (≥ 12 px ที่จอ 320 px) ในวงใหญ่ขึ้น
+    mark(C.sun, "☉︎", "#e8590c", 88, false, "#cc4e0b"); mark(C.moon, "☽︎", "#5f3dc4", 62); mark(C.asc, "ASC", "#0891b2", 34, true); // ป้าย ASC 16 หน่วย (≥ 12 px ที่จอ 320 px) ในวงใหญ่ขึ้น
     var aria = T("astro.wheelAria", "แผนภูมิราศี: อาทิตย์{sun} จันทร์{moon}", { sun: sn(C.sun.sign), moon: sn(C.moon.sign) }) + (C.asc ? T("astro.wheelAriaAsc", " ลัคนา{asc}", { asc: sn(C.asc.sign) }) : "");
     return '<svg class="as-wheel" viewBox="0 0 320 320" role="img" aria-label="' + esc(aria) + '">' + out.join("") + "</svg>";
   }

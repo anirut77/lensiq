@@ -98,9 +98,6 @@
       ".lq-merit-consent input{width:22px;height:22px;flex:none;margin-top:3px}" +
       ".lq-merit button{min-height:44px;min-width:44px;padding:8px 20px;border-radius:99px;border:0;background:#0e1430;color:#fff;font:inherit;cursor:pointer;justify-self:start}" +
       ".lq-merit button[disabled]{opacity:.55;cursor:default}.lq-merit-status{min-height:1.2em;font-size:.92rem;color:#0e7a4a}.lq-merit-status.bad{color:#b42318}" +
-      "@media (prefers-color-scheme:dark){.lq-merit-card{background:#1b2140;color:#eef0ff;border-color:#333a5c}.lq-merit select,.lq-merit input:not([type=checkbox])" +
-      "{background:#1b2140;color:#eef0ff;border-color:#4a5280}.lq-merit-where{color:#c3c8e6}.lq-merit-label{color:#b9abff}.lq-merit-badge{background:#4a3d00;color:#ffe08a}" +
-      ".lq-merit button{background:#b9abff;color:#0e1430}}" +
       "body[class*='-kiosk'] .lq-merit{display:none}@media print{.lq-merit-paid{display:none}}";
     (doc.head || doc.documentElement).appendChild(st);
   }
