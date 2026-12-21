@@ -32,6 +32,10 @@
 //   32, missing 50); EN / ZH rejects 149 -> 6 (inside the unchanged R07 / R08 / R09 pattern), Thai compatn rejects 11 -> 26 with the pattern WIDENED
 //   (listed for Fable): R02-item and R12-dup-exact added; T3 PIN tarot / birthday / zodiac / palm / face / compatn digests follow the import, the
 //   other 11 unchanged.
+// RE-LOCK relock5 (2026-12-21, slot S49 deep-s49-1221 on main 2a533c7c, OWNER APPROVED owner entry 195 (2026-12-21): EN / ZH rows for astro /
+//   iching / compat / compatn; ~/LENSIQ-field/evals/deep-s45-1220/relock5/): T1 Thai counts unchanged, EN / ZH counts of the four added, rows 8236 ->
+//   9594, rejected 32 -> 96, EN / ZH rejects 6 -> 70 with the pattern WIDENED (listed for Fable): R02-ambiguous, R10-latin, R14-devnote added;
+//   missing 50 -> 114; T3 PIN astro / iching / compat / compatn digests follow the import (Thai files unchanged), the other 13 unchanged.
 const test = require("node:test");
 const assert = require("node:assert/strict");
 const fs = require("node:fs");
@@ -69,15 +73,17 @@ test("T1 Thai counts unchanged from S42p; EN / ZH counts; only EN / ZH R08 / R09
   // relock1 (S44c, OWNER APPROVED entry 189): + the EN / ZH rows of the five systems; 347 EN / ZH rows rejected (R08 / R09 only)
   const lc = (s, l) => ROWS.filter(r => r.system === s && r.lang === l).length;
   assert.deepEqual(["tarot", "birthday", "zodiac", "palm", "face"].map(s => [lc(s, "en"), lc(s, "zh")]), [[1091, 1088], [56, 55], [84, 84], [267, 267], [348, 348]]);
-  assert.equal(ROWS.length, 8236); // relock3
-  assert.equal(MAN.totals.rows, 8236);
-  assert.equal(MAN.import.rejected.length, 32); // relock3: + 11 Thai compatn rows
+  assert.deepEqual(["astro", "iching", "compat", "compatn"].map(s => [lc(s, "en"), lc(s, "zh")]), [[202, 205], [191, 207], [140, 134], [141, 138]]); // relock5
+  assert.equal(ROWS.length, 9594); // relock5
+  assert.equal(MAN.totals.rows, 9594);
+  assert.equal(MAN.import.rejected.length, 96); // relock5; relock3: + 11 Thai compatn rows
   const cn = MAN.import.rejected.filter(x => /^compatn\..*\.na$/.test(x.row_id)), enzh = MAN.import.rejected.filter(x => !cn.includes(x));
   assert.equal(cn.length, 26); // relock4 (S48)
   assert.ok(cn.every(x => x.rules.every(r => /^(R0[78]-|R02-ambiguous$|R02-item$|R12-dup-exact$)/.test(r))), "relock3 / relock4: compatn rejects");
-  assert.equal(enzh.length, 6); // relock4
-  assert.ok(enzh.every(x => /\.(en|zh)$/.test(x.row_id) && x.rules.every(r => /^(R0[789]-|R04-replace-orphan$)/.test(r))));
-  assert.equal(MAN.import.missing.length, 50); // relock3: + 11 compatn keys
+  assert.equal(enzh.length, 70); // relock5
+  assert.ok(enzh.every(x => /\.(en|zh)$/.test(x.row_id) &&
+    x.rules.every(r => /^(R0[789]-|R04-replace-orphan$|R02-ambiguous$|R10-latin$|R14-devnote$)/.test(r)))); // relock5: pattern widened
+  assert.equal(MAN.import.missing.length, 114); // relock5; relock3: + 11 compatn keys
 });
 
 test("T2 the fix7 rows are committed; the author-style phrases are gone from every row", () => {
@@ -94,10 +100,10 @@ test("T2 the fix7 rows are committed; the author-style phrases are gone from eve
 test("T3 per-system digests of the S45 import", () => {
   // relock1 (S44c): all languages; tarot / birthday / zodiac / palm / face = the fix7 Thai files + the EN / ZH files
   const PIN = { tarot: "swRBkPgBS04S5fmUWmOQFR", birthday: "Fh3J7vVuPtAt8S5zauxEnY", zodiac: "AXSgFjUGCSQEALL3k-A6z8", palm: "_VwjMTZZcM_cYXb2zEhMWH",
-    face: "GcAzy5EmXoKIGgiaE5i5ik", astro: "sGXUzQAIxuRbBR8IAjS4ut", compat: "DbbXRFYFBL0elNvBX0ODZ4", iching: "qP-Z3sT0TR6D9UnRQ7rOG3",
+    face: "GcAzy5EmXoKIGgiaE5i5ik", astro: "GO7sZbHiZ0wyZh9CTawabu", compat: "lVA4JeaEauUPPUwQxKBQhl", iching: "oxA21QpLhrOrQFFBA4ZGCi",
     pet: "lcL-s5PXc8ylVE6RRkupgv", taksa: "Stvg4416nc6vGBArbf2KBT", lek7: "g0nkYjcghN6QTZFuSZAq3u", dream: "SoxMHYZgoodx83j97TPIgu",
     luckycolor: "lmyBJIaG7nwbblGNz5dMOe", lifegraph: "g_C-HPx2w_n5NVfiU3s9lm", planner: "jHXmqsg9qvxeQZWfx0SzwA", numbers: "AD52wsYqHfaljEzm-ulZCl",
-    compatn: "T22hHPXNCs9t1SwozbqdRH" }; // relock3: + compatn
+    compatn: "e29PaRM7RFMWnderiVarh1" }; // relock3: + compatn; relock5: astro / compat / iching / compatn
   const got = {};
   for (const [s, L] of Object.entries(INDEX.files)) {
     const h = crypto.createHash("sha256");

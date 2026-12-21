@@ -19,6 +19,11 @@
 //   inside the unchanged pattern), no replace orphan left (the 2 fixlang orphans came back with their fixed ids in fixlang3), Thai compatn rejects 11
 //   -> 26 with the pattern WIDENED (listed for Fable): R02-item and R12-dup-exact added; the EN / ZH id set 3547 -> 3688 with its digest; T3 the
 //   all-language digests of the five follow the import (Thai unchanged). T2 unchanged (every EN / ZH row still clean).
+// RE-LOCK relock3 (2026-12-21, slot S49 deep-s49-1221 on main 2a533c7c, OWNER APPROVED owner entry 195 (2026-12-21): EN / ZH rows for astro /
+//   iching / compat / compatn, deep/ cap 17 -> 24 MiB; ~/LENSIQ-field/evals/deep-s46-1220/relock3/): T1 Thai and the five's EN / ZH counts unchanged,
+//   EN / ZH counts of the four added, rows 8236 -> 9594, rejected 32 -> 96, EN / ZH rejects 6 -> 70 per system x language and by rule as imported,
+//   the EN / ZH rule pattern WIDENED (listed for Fable): R02-ambiguous, R10-latin, R14-devnote added; missing 50 -> 114; the EN / ZH id set 3688 ->
+//   5046 with its digest; T3 cap 24 MiB (digests of the five unchanged). T2 unchanged (every EN / ZH row, now 5046, still clean).
 const test = require("node:test");
 const assert = require("node:assert/strict");
 const fs = require("node:fs");
@@ -48,28 +53,33 @@ test("T1 counts per system x language; rejects per system x language and by rule
   const c = (s, l) => ROWS.filter(r => r.system === s && r.lang === l).length;
   assert.deepEqual(ALL.map(s => c(s, "th")), [1092, 56, 84, 267, 348, 207, 147, 210, 153, 384, 63, 324, 99, 96, 252, 624, 142]); // relock1: + compatn
   assert.deepEqual(FIVE.map(s => [c(s, "en"), c(s, "zh")]), [[1091, 1088], [56, 55], [84, 84], [267, 267], [348, 348]]);
-  assert.equal(ROWS.length, 8236); // relock1
-  assert.equal(MAN.totals.rows, 8236);
-  assert.equal(MAN.import.rejected.length, 32); // relock1: + 11 Thai compatn rows
+  assert.deepEqual(["astro", "iching", "compat", "compatn"].map(s => [c(s, "en"), c(s, "zh")]), [[202, 205], [191, 207], [140, 134], [141, 138]]); // relock3
+  assert.equal(ROWS.length, 9594); // relock3
+  assert.equal(MAN.totals.rows, 9594);
+  assert.equal(MAN.import.rejected.length, 96); // relock3; relock1: + 11 Thai compatn rows
   const cn = MAN.import.rejected.filter(x => /^compatn\..*\.na$/.test(x.row_id));
   assert.equal(cn.length, 26); // relock2 (S48)
   assert.ok(cn.every(x => x.rules.every(r => /^(R0[78]-|R02-ambiguous$|R02-item$|R12-dup-exact$)/.test(r))), "relock1 / relock2: compatn rejects");
   const rej = MAN.import.rejected.filter(x => !cn.includes(x)), per = {}, by = {};
-  assert.equal(rej.length, 6); // relock2
+  assert.equal(rej.length, 70); // relock3
   for (const x of rej) {
     const m = /^([a-z]+)\..*\.(en|zh)$/.exec(x.row_id);
     assert.ok(m, "only EN / ZH rows rejected");
     per[m[1] + "." + m[2]] = (per[m[1] + "." + m[2]] || 0) + 1;
-    for (const r of x.rules) { assert.match(r, /^(R04-replace-orphan|R07-|R08-|R09-)/, x.row_id); by[r] = (by[r] || 0) + 1; }
+    for (const r of x.rules) { // relock3: + R02-ambiguous / R10-latin / R14-devnote
+      assert.match(r, /^(R04-replace-orphan|R07-|R08-|R09-|R02-ambiguous$|R10-latin$|R14-devnote$)/, x.row_id); by[r] = (by[r] || 0) + 1;
+    }
   }
-  assert.deepEqual(per, { "tarot.en": 1, "tarot.zh": 4, "birthday.zh": 1 }); // relock2
-  assert.deepEqual(by, { "R08-unsafe": 5, "R07-why": 1 }); // relock2
+  assert.deepEqual(per, { "tarot.en": 1, "tarot.zh": 4, "birthday.zh": 1, "astro.en": 5, "astro.zh": 2, "compat.en": 7, "compat.zh": 13, "iching.en": 19,
+    "iching.zh": 3, "compatn.en": 6, "compatn.zh": 9 }); // relock3
+  assert.deepEqual(by, { "R08-unsafe": 22, "R07-why": 1, "R08-hardlimit": 5, "R02-ambiguous": 24, "R14-devnote": 18, "R09-finance": 1, "R10-latin": 4,
+    "R09-purchase": 1 }); // relock3
   assert.deepEqual(rej.filter(x => x.rules.includes("R04-replace-orphan")).map(x => x.row_id).sort(),
     []); // relock2: the 2 fixlang orphans came back with fixed ids (fixlang3)
-  assert.equal(MAN.import.missing.length, 50); // relock1: + 11 compatn keys
+  assert.equal(MAN.import.missing.length, 114); // relock3; relock1: + 11 compatn keys
   const ids = ROWS.filter(r => r.lang !== "th").map(r => r.row_id).sort();
-  assert.equal(ids.length, 3688); // relock2
-  assert.equal(crypto.createHash("sha256").update(ids.join("\n")).digest("base64url").slice(0, 22), "uBJsa26xFtx-_Q_I-cyRVl");
+  assert.equal(ids.length, 5046); // relock3
+  assert.equal(crypto.createHash("sha256").update(ids.join("\n")).digest("base64url").slice(0, 22), "nDyt6QK5clbQtahi6mt-eD"); // relock3
 });
 
 test("T2 every committed EN / ZH row is clean under R07 / R08 / R09 / R13 / R14; no rejected id committed", async () => {
@@ -85,7 +95,7 @@ test("T2 every committed EN / ZH row is clean under R07 / R08 / R09 / R13 / R14;
   for (const x of MAN.import.rejected) assert.ok(!have.has(x.row_id), "rejected and absent: " + x.row_id);
 });
 
-test("T3 size within 17 MiB and the per-file caps; per-system digests, Thai files unchanged", () => {
+test("T3 size within 24 MiB (relock3) and the per-file caps; per-system digests, Thai files unchanged", () => {
   let total = 0;
   for (const p of fs.readdirSync(DEEP, { recursive: true })) {
     const f = path.join(DEEP, p);
@@ -94,7 +104,7 @@ test("T3 size within 17 MiB and the per-file caps; per-system digests, Thai file
     total += b.length;
     if (String(p).includes(path.sep)) assert.ok(b.length <= 600 * 1024 && zlib.gzipSync(b, { level: 9 }).length <= 150 * 1024, p);
   }
-  assert.ok(total <= 17 * 1024 * 1024, "deep/ total " + total);
+  assert.ok(total <= 24 * 1024 * 1024, "deep/ total " + total); // relock3 (owner entry 195)
   const digest = (s, langs) => {
     const L = INDEX.files[s], h = crypto.createHash("sha256");
     for (const l of Object.keys(L).sort()) if (langs.includes(l)) for (const a of Object.keys(L[l]).sort()) {

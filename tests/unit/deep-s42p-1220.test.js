@@ -51,6 +51,11 @@
 //   rows 8236, rejected 32: EN / ZH 6, Thai compatn 26, missing 50); the compatn reject-rule pattern WIDENED (listed for Fable): R02-item and
 //   R12-dup-exact added (fix8 re-id'd copies of committed rows, CAT.<plain category> not a valid id); the EN / ZH pattern unchanged; P4 PIN digests
 //   of birthday / zodiac / palm / face follow the import (fixlang2 / fixlang3), dream / numbers unchanged.
+// RE-LOCK relock7 (2026-12-21, slot S49 deep-s49-1221 on main 2a533c7c, owner entry 195 (approved 2026-12-21): EN / ZH rows for astro / iching /
+//   compat / compatn, deep/ cap 17 -> 24 MiB; ~/LENSIQ-field/evals/deep-s42p-1220/relock7/): P2 the counts of the S49 import (Thai unchanged, rows
+//   9594, rejected 96: EN / ZH 6 -> 70, Thai compatn 26, missing 114); the EN / ZH reject-rule pattern WIDENED (listed for Fable): R02-ambiguous
+//   (bare compat / compatn money / work ids in EN / ZH), R10-latin (Latin letters in 4 ZH compat rows) and R14-devnote (18 EN iching line rows)
+//   added; P4 cap 17 -> 24 MiB (owner entry 195), digests of the six unchanged.
 const test = require("node:test");
 const assert = require("node:assert/strict");
 const fs = require("node:fs");
@@ -130,14 +135,14 @@ test("P2 the committed deep/: counts, no rejects, numbers positional rows gone, 
   // relock2 (S44b, OWNER APPROVED entry 189): + the EN / ZH rows of the five systems; the Thai counts above unchanged
   const lc = (s, l) => ROWS.filter(r => r.system === s && r.lang === l).length;
   assert.deepEqual(["tarot", "birthday", "zodiac", "palm", "face"].map(s => [lc(s, "en"), lc(s, "zh")]), [[1091, 1088], [56, 55], [84, 84], [267, 267], [348, 348]]);
-  assert.equal(ROWS.length, 8236); // relock5
-  assert.equal(MAN.totals.rows, 8236);
-  assert.equal(MAN.import.rejected.length, 32); // relock2: EN / ZH rows failing R08 / R09 stay rejected (S46); relock5: + 11 compatn
+  assert.equal(ROWS.length, 9594); // relock5
+  assert.equal(MAN.totals.rows, 9594);
+  assert.equal(MAN.import.rejected.length, 96); // relock2: EN / ZH rows failing R08 / R09 stay rejected (S46); relock5: + 11 compatn
   const enzh = MAN.import.rejected.filter(x => /\.(en|zh)$/.test(x.row_id)), cn = MAN.import.rejected.filter(x => /^compatn\..*\.na$/.test(x.row_id)); // relock5
-  assert.equal(enzh.length, 6); assert.equal(cn.length, 26); // relock6 (S48)
-  assert.ok(enzh.every(x => x.rules.every(r => /^(R0[789]-|R04-replace-orphan$)/.test(r))));
+  assert.equal(enzh.length, 70); assert.equal(cn.length, 26); // relock6 (S48), relock7 (S49)
+  assert.ok(enzh.every(x => x.rules.every(r => /^(R0[789]-|R04-replace-orphan$|R02-ambiguous$|R10-latin$|R14-devnote$)/.test(r)))); // relock7: + R02-ambiguous / R10-latin / R14-devnote
   assert.ok(cn.every(x => x.rules.every(r => /^(R0[78]-|R02-ambiguous$|R02-item$|R12-dup-exact$)/.test(r))), "relock5 / relock6: compatn rejects (+ R02-item / R12-dup-exact)");
-  assert.equal(MAN.import.missing.length, 50); // relock2: + the EN / ZH coverage gaps; relock5: + 11 compatn keys
+  assert.equal(MAN.import.missing.length, 114); // relock2: + the EN / ZH coverage gaps; relock5: + 11 compatn keys
   // numbers: pair.1-9 (27 rows, dropped.txt) and the three bare "sum" rows are gone; their keys are coverage gaps now
   assert.deepEqual(ROWS.filter(r => r.system === "numbers" && /^(pair\.[1-9]|sum)$/.test(r.item_id)).map(r => r.row_id), []);
   for (const id of ["pair.1", "pair.5", "pair.9", "sum"]) assert.ok(MAN.import.missing.includes("numbers." + id + ".overview.na.th"), id);
@@ -170,7 +175,7 @@ test("P4 size within 17 MiB and the per-file caps; the six changed systems' dige
     total += b.length;
     if (String(p).includes(path.sep)) assert.ok(b.length <= 600 * 1024 && zlib.gzipSync(b, { level: 9 }).length <= 150 * 1024, p);
   }
-  assert.ok(total <= 17 * 1024 * 1024, "deep/ total " + total); // relock2 (OWNER APPROVED entry 189): 17 MiB exactly
+  assert.ok(total <= 24 * 1024 * 1024, "deep/ total " + total); // relock2 (OWNER APPROVED entry 189): 17 MiB exactly
   // relock1 (S45, 173 / 188): palm / face / dream digests follow the S45 import (fix7)
   // relock2 (S44b, entry 189) + relock3 (S44c, on main 38dd8df0): all languages; palm / face = fix7 Thai + EN / ZH, dream = fix7
   const PIN = { birthday: "Fh3J7vVuPtAt8S5zauxEnY", zodiac: "AXSgFjUGCSQEALL3k-A6z8", palm: "_VwjMTZZcM_cYXb2zEhMWH", face: "GcAzy5EmXoKIGgiaE5i5ik",

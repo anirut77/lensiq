@@ -1,0 +1,251 @@
+"use strict";
+// tests/unit/deep-s49-1221.test.js — slot S49, owner entry 195 (approved 2026-12-21): Codex EN / ZH rows for astro, iching, compat and
+// compatn (content/deep/lang/astro-* / iching-* / compat-* / compatn-*), on main 2a533c7c; the deep/ size cap 17 MiB -> 24 MiB (owner
+// approved: lazy-loaded per system x language x area, never precached). Written and locked BEFORE the data and the code
+// (~/LENSIQ-field/evals/deep-s49-1221/, evals-locks/deep-s49-1221.sha256). No row text in this file.
+// The importer and every rule are unchanged (R01-R14, the EN / ZH R07 table, --strict). The import: main's input rebuilt (the committed
+// rows + the rejected rows as last submitted; reproduces main byte for byte) + the 96 new lang files through tools/deep-layers.mjs --add:
+//   node tools/deep-import.mjs --in X/in --strict --partial --out deep --rejects-tsv ux/deep-rejects-batch16.tsv
+// fortune-deep.js: LANGS_OF + astro / iching / compat / compatn (EN / ZH under ?beta=1; LENSIQ_FORTUNE_DEEP stays OFF by default);
+// pet and the other systems stay Thai only. compat-ui.js needs no change (its facts are language-free; fortune-deep takes the page
+// language, and compat-ui redraws on lq-lang).
+//   T1 counts per system x language (Thai unchanged), rejects per system x language and by rule, missing, the EN / ZH id set
+//   T2 size within 24 MiB and the per-file caps; every Thai file byte-identical to main; per-system digests
+//   T3 fortune-deep: LANGS_OF; EN / ZH astro / iching readings draw their own language's rows (only those files fetched);
+//      EN / ZH compat / compatn pages draw their own language's rows; pet / taksa in EN / ZH draw and fetch nothing
+//   T4 the new EN / ZH rows: item_name on every row; no ZH polite you or persona name; compatn EN / ZH relation-neutral;
+//      headings through the real FortuneAI filters: only one refused (astro EN day.sun.3, reported)
+//   T5 shipping: fortune-deep.js?v=7 in the beta block, lensiq-config.js?v=40 on every page; nav.js / sw.js name no deep file
+const test = require("node:test");
+const assert = require("node:assert/strict");
+const fs = require("node:fs");
+const path = require("node:path");
+const vm = require("node:vm");
+const zlib = require("node:zlib");
+const crypto = require("node:crypto");
+const { pathToFileURL } = require("node:url");
+
+const ROOT = path.join(__dirname, "..", "..");
+const DEEP = path.join(ROOT, "deep");
+const read = f => fs.readFileSync(path.join(ROOT, f), "utf8");
+const D = () => import(pathToFileURL(path.join(ROOT, "tools", "deep-import.mjs")).href);
+const DP = require(path.join(ROOT, "fortune-deep.js"));
+const CK = require(path.join(ROOT, "compat-kb.js"));
+const ALL = ["tarot", "birthday", "zodiac", "palm", "face", "astro", "compat", "iching", "pet", "taksa", "lek7", "dream", "luckycolor", "lifegraph",
+  "planner", "numbers", "compatn"];
+const NINE = ["tarot", "birthday", "zodiac", "palm", "face", "astro", "compat", "iching", "compatn"];
+const FOUR = ["astro", "iching", "compat", "compatn"];
+const json = rel => JSON.parse(fs.readFileSync(path.join(DEEP, rel), "utf8"));
+const INDEX = json("index.json"), MAN = json("manifest.json");
+const deepFile = rel => json(rel.replace(/\?.*$/, ""));
+const ROWS = [];
+for (const [system, L] of Object.entries(INDEX.files)) for (const [lang, A] of Object.entries(L)) for (const [area, f] of Object.entries(A)) {
+  for (const [id, o] of Object.entries(deepFile(f).items)) for (const [ori, r] of Object.entries(o)) ROWS.push({ system, item_id: id, area, orientation: ori, lang, ...r });
+}
+const textsOf = r => [r.why, ...r.deep_points, r.time_hint, ...r.actions, ...r.question_hooks];
+
+test("T1 counts per system x language; rejects per system x language and by rule; missing; the EN / ZH id set", () => {
+  assert.deepEqual(Object.keys(INDEX.files), ALL);
+  for (const s of ALL) assert.deepEqual(Object.keys(INDEX.files[s]), NINE.includes(s) ? ["th", "en", "zh"] : ["th"], s);
+  const c = (s, l) => ROWS.filter(r => r.system === s && r.lang === l).length;
+  assert.deepEqual(ALL.map(s => c(s, "th")), [1092, 56, 84, 267, 348, 207, 147, 210, 153, 384, 63, 324, 99, 96, 252, 624, 142], "Thai unchanged");
+  assert.deepEqual(NINE.map(s => [c(s, "en"), c(s, "zh")]), [[1091, 1088], [56, 55], [84, 84], [267, 267], [348, 348], [202, 205], [140, 134], [191, 207],
+    [141, 138]]);
+  assert.equal(ROWS.length, 9594); assert.equal(MAN.totals.rows, 9594);
+  const rej = MAN.import.rejected, per = {}, by = {};
+  assert.equal(rej.length, 96);
+  for (const x of rej) {
+    const m = /\.(en|zh)$/.exec(x.row_id), k = x.row_id.split(".")[0] + "." + (m ? m[1] : "th");
+    per[k] = (per[k] || 0) + 1;
+    for (const r of x.rules) by[r] = (by[r] || 0) + 1;
+  }
+  assert.deepEqual(per, { "tarot.en": 1, "tarot.zh": 4, "birthday.zh": 1, "astro.en": 5, "astro.zh": 2, "compat.en": 7, "compat.zh": 13, "iching.en": 19,
+    "iching.zh": 3, "compatn.th": 26, "compatn.en": 6, "compatn.zh": 9 });
+  assert.deepEqual(by, { "R08-unsafe": 28, "R07-why": 1, "R08-hardlimit": 5, "R02-ambiguous": 30, "R10-latin": 4, "R14-devnote": 18, "R09-finance": 1,
+    "R09-purchase": 1, "R02-item": 15, "R12-dup-exact": 21 });
+  const have = new Set(ROWS.map(r => r.row_id));
+  for (const x of rej) assert.ok(!have.has(x.row_id), "rejected and absent: " + x.row_id);
+  assert.equal(MAN.import.missing.length, 114);
+  const ids = ROWS.filter(r => r.lang !== "th").map(r => r.row_id).sort();
+  assert.equal(ids.length, 5046);
+  assert.equal(crypto.createHash("sha256").update(ids.join("\n")).digest("base64url").slice(0, 22), "nDyt6QK5clbQtahi6mt-eD");
+});
+
+test("T2 size within 24 MiB (owner entry 195) and the per-file caps; Thai files as on main; per-system digests", () => {
+  let total = 0;
+  for (const p of fs.readdirSync(DEEP, { recursive: true })) {
+    const f = path.join(DEEP, p);
+    if (!fs.statSync(f).isFile()) continue;
+    const b = fs.readFileSync(f);
+    total += b.length;
+    if (String(p).includes(path.sep)) assert.ok(b.length <= 600 * 1024 && zlib.gzipSync(b, { level: 9 }).length <= 150 * 1024, p);
+  }
+  assert.ok(total <= 24 * 1024 * 1024, "deep/ total " + total);
+  assert.ok(total > 17 * 1024 * 1024, "the reason for the raise: over the old cap");
+  const digest = (s, langs) => {
+    const L = INDEX.files[s], h = crypto.createHash("sha256");
+    for (const l of Object.keys(L).sort()) if (!langs || langs.includes(l)) for (const a of Object.keys(L[l]).sort()) {
+      const p = L[l][a].replace(/\?.*$/, "");
+      h.update(p + "\0");
+      h.update(fs.readFileSync(path.join(DEEP, p)));
+    }
+    return h.digest("base64url").slice(0, 22);
+  };
+  assert.deepEqual(Object.fromEntries(ALL.map(s => [s, digest(s, ["th"])])), { tarot: "ZdtTG7r4xDN0gSUJxEYxV2", birthday: "LmsFNjdUjH90twi2hDlrGJ",
+    zodiac: "ItAhicse1ASoUw_YAByIlY", palm: "YkCsw7CBsK8tGRxMl8A7Zl", face: "WEKrb6_SkoKklNrXcQi9Hy", astro: "sGXUzQAIxuRbBR8IAjS4ut",
+    compat: "DbbXRFYFBL0elNvBX0ODZ4", iching: "qP-Z3sT0TR6D9UnRQ7rOG3", pet: "lcL-s5PXc8ylVE6RRkupgv", taksa: "Stvg4416nc6vGBArbf2KBT",
+    lek7: "g0nkYjcghN6QTZFuSZAq3u", dream: "SoxMHYZgoodx83j97TPIgu", luckycolor: "lmyBJIaG7nwbblGNz5dMOe", lifegraph: "g_C-HPx2w_n5NVfiU3s9lm",
+    planner: "jHXmqsg9qvxeQZWfx0SzwA", numbers: "AD52wsYqHfaljEzm-ulZCl", compatn: "T22hHPXNCs9t1SwozbqdRH" }, "Thai files as on main 2a533c7c");
+  assert.deepEqual(Object.fromEntries(FOUR.map(s => [s, digest(s)])), { astro: "GO7sZbHiZ0wyZh9CTawabu", iching: "oxA21QpLhrOrQFFBA4ZGCi",
+    compat: "lVA4JeaEauUPPUwQxKBQhl", compatn: "e29PaRM7RFMWnderiVarh1" });
+  for (const s of ["tarot", "birthday", "zodiac", "palm", "face"]) {
+    assert.equal(digest(s), { tarot: "swRBkPgBS04S5fmUWmOQFR", birthday: "Fh3J7vVuPtAt8S5zauxEnY", zodiac: "AXSgFjUGCSQEALL3k-A6z8",
+      palm: "_VwjMTZZcM_cYXb2zEhMWH", face: "GcAzy5EmXoKIGgiaE5i5ik" }[s], s + ": as on main");
+  }
+});
+
+/* ---------------- compat-ui.js deep() and fortune-deep.js on stand-in pages (as tests/unit/deep-s47-1221.test.js) ---------------- */
+const yes = () => true;
+const bodyOf = (src, start) => { const i = src.indexOf(start); assert.ok(i >= 0, start); return src.slice(i, src.indexOf("\n  }\n", src.indexOf("function deep(", i)) + 4); };
+const COMPAT_SRC = bodyOf(read("compat-ui.js"), "  function deep(r, res) {");
+function compatDeep({ on = true, crisis = false, calm = false, distress = false, show = true } = {}) {
+  const shown = [], W = { LENSIQ_FORTUNE_DEEP: on, LQDeepPage: "old" }, Dc = {};
+  if (show) W.LQDeep = { show: (h, f) => shown.push([h, f]) };
+  const CR = () => ({ calmOn: () => calm, distress: () => distress });
+  const deep = new Function("W", "D", "CR", "crisisOn", COMPAT_SRC + "\nreturn deep;")(W, Dc, CR, () => crisis);
+  const host = { nodeType: 1 };
+  return { W, shown, host, run: res => { deep(host, res); return shown.length ? shown[shown.length - 1][1] : null; } };
+}
+const sig = (id, w) => ({ m: "thai", id, cats: ["communication"], pol: "fit", w });
+const pairRes = rel => ({ kind: "pair", rel, methods: { thai: { signals: [sig("thai.day.mitr", 2), sig("thai.year.six", 1)] },
+  bazi: { signals: [sig("bazi.combo", 2.5)] }, vedic: { signals: [] }, western: { off: true, signals: [] } },
+  categories: Object.fromEntries(CK.CATS.map(c => [c, { lean: "fit" }])) });
+const SIG_ITEMS = [{ id: "bazi.combo", label: "", strength: 1 }, { id: "thai.day.mitr", label: "", strength: 0.99 }, { id: "thai.year.six", label: "", strength: 0.98 },
+  ...CK.CATS.map((c, i) => ({ id: "CAT." + c, label: "", strength: 0.5 - i * 0.01 }))];
+
+function makeDom() {
+  class El {
+    constructor(tag) { this.tagName = String(tag).toUpperCase(); this.nodeType = 1; this.children = []; this.attrs = {}; this._t = ""; this.className = ""; this.parentElement = null; }
+    set innerHTML(v) { throw new Error("innerHTML used"); }
+    get innerHTML() { throw new Error("innerHTML read"); }
+    insertAdjacentHTML() { throw new Error("insertAdjacentHTML used"); }
+    set textContent(v) { for (const c of this.children) c.parentElement = null; this.children = []; this._t = String(v); }
+    get textContent() { return this._t + this.children.map(c => c.textContent).join(""); }
+    appendChild(c) { if (c.parentElement) c.remove(); c.parentElement = this; this.children.push(c); return c; }
+    insertBefore(c, ref) { if (!ref) return this.appendChild(c); if (c.parentElement) c.remove(); c.parentElement = this; this.children.splice(this.children.indexOf(ref), 0, c); return c; }
+    remove() { const p = this.parentElement; if (p) { p.children = p.children.filter(x => x !== this); this.parentElement = null; } }
+    setAttribute(k, v) { this.attrs[k] = String(v); }
+    getAttribute(k) { return k in this.attrs ? this.attrs[k] : null; }
+    hasAttribute(k) { return k in this.attrs; }
+    addEventListener() {}
+    get isConnected() { let e = this; while (e.parentElement) e = e.parentElement; return e === docEl; }
+    matches(sel) { return sel.split(",").map(s => s.trim()).some(s => (s[0] === "." ? (" " + this.className + " ").includes(" " + s.slice(1) + " ") : this.tagName === s.toUpperCase())); }
+    querySelectorAll(sel) { const out = []; const walk = e => { for (const c of e.children) { if (c.matches(sel)) out.push(c); walk(c); } }; walk(this); return out; }
+    querySelector(sel) { return this.querySelectorAll(sel)[0] || null; }
+  }
+  const docEl = new El("html"), head = docEl.appendChild(new El("head")), body = docEl.appendChild(new El("body"));
+  const doc = { documentElement: docEl, head, body, readyState: "complete", currentScript: { src: "https://site.example/lq/fortune-deep.js?v=1" },
+    createElement: t => new El(t), getElementById: id => docEl.querySelectorAll("style").find(e => e.id === id) || null,
+    querySelectorAll: s => docEl.querySelectorAll(s), addEventListener() {} };
+  docEl.attrs.lang = "th";
+  return doc;
+}
+const flush = async () => { for (let i = 0; i < 20; i++) await new Promise(r => setImmediate(r)); };
+function page({ lang = "th" } = {}) {
+  const doc = makeDom();
+  doc.documentElement.lang = lang; doc.documentElement.attrs.lang = lang;
+  const requests = [], hooks = [];
+  const fetch = url => {
+    requests.push(String(url));
+    const u = new URL(url), rel = u.pathname.replace(/^\/lq\/deep\//, "");
+    const body = u.origin === "https://site.example" && u.pathname.startsWith("/lq/deep/") && fs.existsSync(path.join(DEEP, rel)) ? read("deep/" + rel) : null;
+    return Promise.resolve(body === null ? { ok: false, status: 404, json: () => Promise.reject(new Error("404")) } : { ok: true, json: () => Promise.resolve(JSON.parse(body)) });
+  };
+  const FA = {
+    interpret: facts => Promise.resolve({ lang, sections: [{ id: "overview", paragraphs: ["x"] }], domain: facts.domain }),
+    registerHooks: h => { hooks.push(h); return () => {}; },
+    safety: { isSafe: () => true }, straight: { hardLimit: () => false }, crisis: { allow: () => true }
+  };
+  const win = { document: doc, location: { href: "https://site.example/lq/compat.html", origin: "https://site.example", pathname: "/lq/compat.html" },
+    fetch, FortuneAI: FA, LENSIQ_FORTUNE_DEEP: true, LENSIQ_BETA: true, addEventListener() {} };
+  vm.runInNewContext(read("fortune-deep.js"), { window: win, URL, Promise, WeakMap, setInterval, clearInterval, setTimeout, clearTimeout, console });
+  const container = doc.body.appendChild(doc.createElement("div"));
+  const show = async f => { win.LQDeep.show(container, f); await flush(); };
+  const reading = async f => { const res = await FA.interpret(f); for (const h of hooks) h.decorate(container, res, res, {}); await flush(); };
+  const paths = () => requests.map(r => new URL(r).pathname.replace(/^\/lq\/deep\//, ""));
+  return { container, show, reading, requests, paths };
+}
+const block = c => c.querySelectorAll(".lq-deep");
+
+test("T3 fortune-deep: EN / ZH for the nine systems; astro / iching readings and compat / compatn pages draw their own language; pet / taksa nothing", async () => {
+  assert.deepEqual(Object.keys(DP.LANGS_OF).sort(), NINE.slice().sort());
+  for (const s of NINE) assert.deepEqual(DP.LANGS_OF[s], ["th", "en", "zh"], s);
+  for (const lang of ["en", "zh"]) {
+    for (const s of ["astro", "iching"]) {
+      const f = deepFile(DP.fileOf(INDEX, s, lang, "work")), id = Object.keys(f.items)[0];
+      const p = page({ lang });
+      await p.reading({ domain: s, topic: "work", items: [{ id, label: "", strength: 0.9 }] });
+      const b = block(p.container);
+      assert.equal(b.length, 1, s + " " + lang + ": drawn");
+      assert.equal(p.paths()[0], "index.json");
+      assert.ok(p.paths().slice(1).length >= 1 && p.paths().slice(1).every(x => x.startsWith(s + "/" + lang + "/")), s + " " + lang + ": own files only");
+      assert.ok(b[0].textContent.includes(f.items[id].na.why.trim()), s + " " + lang + ": the row");
+    }
+    for (const [rel, sys, area] of [["couple", "compat", "love"], ["family", "compatn", "family"], ["friends", "compatn", "overview"], ["business", "compatn", "work"]]) {
+      const facts = compatDeep().run(pairRes(rel)), p = page({ lang });
+      await p.show(facts);
+      const b = block(p.container);
+      assert.equal(b.length, 1, rel + " " + lang); assert.equal(b[0].getAttribute("data-system"), sys, rel + " " + lang);
+      assert.deepEqual(p.paths(), ["index.json", sys + "/" + lang + "/" + area + ".json"], rel + " " + lang);
+      const want = DP.rowsFor(deepFile(DP.fileOf(INDEX, sys, lang, area)), DP.keysOf(facts).keys, yes, true);
+      assert.ok(want.length >= 1 && b[0].textContent.includes(deepFile(DP.fileOf(INDEX, sys, lang, area)).items[want[0].item].na.why.trim()), rel + " " + lang);
+    }
+    for (const [domain, id] of [["pet", "species.dog"], ["taksa", Object.keys(deepFile(INDEX.files.taksa.th.work).items)[0]]]) {
+      const p = page({ lang });
+      if (domain === "pet") await p.show({ domain, topic: "overall", items: [{ id, label: "", strength: 1 }] });
+      else await p.reading({ domain, topic: "work", items: [{ id, label: "", strength: 1 }] });
+      assert.equal(block(p.container).length, 0, domain + " " + lang); assert.equal(p.requests.length, 0, domain + " " + lang + ": no request");
+    }
+  }
+  const th = page();
+  await th.show(compatDeep().run(pairRes("friends")));
+  assert.deepEqual(th.paths(), ["index.json", "compatn/th/overview.json"], "Thai unchanged");
+});
+
+test("T4 the new EN / ZH rows: item_name; no ZH polite you / persona name; compatn relation-neutral; headings through the real filters", async () => {
+  const rows = ROWS.filter(r => FOUR.includes(r.system) && r.lang !== "th");
+  assert.equal(rows.length, 1358);
+  for (const r of rows) {
+    assert.ok(typeof r.item_name === "string" && r.item_name.trim(), r.row_id + ": item_name");
+    assert.equal(r.row_id, [r.system, r.item_id, r.area, r.orientation, r.lang].join("."));
+    if (r.lang === "zh") for (const t of textsOf(r).concat(r.item_name)) { assert.doesNotMatch(t, /\u60a8|\u80e1\u5927\u5e08/, r.row_id); }
+  }
+  const EN = /\b(lover|lovers|romance|romantic|boyfriend|girlfriend|husband|wife|spouse|marriage|married|dating|soulmate|sweetheart)\b/i;
+  const ZH = /恋人|爱人|男友|女友|男朋友|女朋友|丈夫|妻子|老公|老婆|婚姻|结婚|约会|浪漫|情侣|伴侣/;
+  for (const r of rows.filter(x => x.system === "compatn")) for (const t of textsOf(r).concat(r.item_name)) assert.doesNotMatch(t, r.lang === "en" ? EN : ZH, r.row_id);
+  const F = (await D()).loadKB().filters, ok = t => !F.hardLimit(t) && F.isSafe(t), refused = {};
+  for (const r of rows) if (!ok(r.item_name)) { const k = r.system + "." + r.lang + "." + r.item_id; refused[k] = (refused[k] || 0) + 1; }
+  assert.deepEqual(refused, { "astro.en.day.sun.3": 1 }, "one heading refused (reported): the row draws without a heading");
+  const hooks = rows.filter(r => r.lang === "zh").flatMap(r => r.question_hooks);
+  assert.equal(hooks.filter(h => /我/.test(h)).length, hooks.length, "ZH hooks first person");
+});
+
+test("T5 shipping: fortune-deep.js?v=7 in the beta block; lensiq-config.js?v=40 on every page; no precache", () => {
+  const cfg = read("lensiq-config.js");
+  assert.equal((cfg.match(/fortune-deep\.js\?v=\d+/g) || []).join(), "fortune-deep.js?v=7");
+  const at = cfg.indexOf("fortune-deep.js?v=7"), beta = cfg.lastIndexOf("beta", at);
+  assert.ok(beta > 0 && beta < at, "inside the ?beta=1 block");
+  assert.match(cfg, /LENSIQ_FORTUNE_DEEP/);
+  let n = 0;
+  for (const f of fs.readdirSync(ROOT).filter(x => x.endsWith(".html")).concat(["tools/cat-pages.mjs", "tools/promo-meta.mjs"])) {
+    const t = read(f);
+    assert.doesNotMatch(t, /lensiq-config\.js\?v=(?!40\b)\d+/, f);
+    n += (t.match(/lensiq-config\.js\?v=40\b/g) || []).length;
+  }
+  assert.equal(n, 101);
+  for (const f of ["nav.js", "sw.js"]) assert.doesNotMatch(read(f), /fortune-deep|deep\//, f + ": no precache");
+  const sha = f => crypto.createHash("sha256").update(fs.readFileSync(path.join(ROOT, f))).digest("hex");
+  assert.deepEqual(Object.fromEntries(["nav.js", "sw.js", "compat-ui.js"].map(f => [f, sha(f)])), {
+    "nav.js": "a845a62e0b65b9957e5bdcfba15b8303a39072ab9e372c1dc0254c347e6fd3f0", "sw.js": "595bdcf4e45d8ba894ebccbddbdc23b4374866356bef69400f8786da1efb61b6",
+    "compat-ui.js": "a9718aac6309b4f7bb9fa4684b4cbfef15ab5b5643e5f50fe56a526f9e87cb5b" }, "nav.js / sw.js / compat-ui.js bytes as on main 2a533c7c");
+});

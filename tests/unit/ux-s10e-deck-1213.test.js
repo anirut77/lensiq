@@ -107,6 +107,11 @@
 //   lensiq-config.js re-pinned to their new bytes: the pages' lensiq-config.js?v=38 -> ?v=39 (and compat.html compat-ui.js?v=5 -> ?v=6),
 //   lensiq-config.js fortune-deep.js?v=5 -> ?v=6; each changed file differs from main only in those ?v pins (checked); normal visitors get the same
 //   scripts as on main. No assertion changed, no pin removed.
+// RE-LOCK relock30 (2026-12-21, slot S49 deep-s49-1221 on main 2a533c7c, OWNER APPROVED owner entry 195 (2026-12-21): EN / ZH deep rows for astro /
+//   iching / compat / compatn under ?beta=1; ~/LENSIQ-field/evals/ux-s10e-deck-1213/relock30/): E5 pins only: 5 files (fortune.html / help.html /
+//   lek7.html ...) re-pinned to their new bytes: the pages' lensiq-config.js?v=39 -> ?v=40, lensiq-config.js fortune-deep.js?v=6 -> ?v=7; each
+//   changed file differs from main only in those ?v pins (checked); normal visitors get the same scripts as on main. No assertion changed, no pin
+//   removed.
 "use strict";
 const test = require("node:test");
 const assert = require("node:assert/strict");
@@ -215,15 +220,15 @@ test("E4 image set 4 (AP LK FS EB SM DY BD) never touches the deck (relock 1: wi
 
 test("E5 switch OFF: zero new requests and zero byte change on the pages; readings untouched", () => {
   const PIN = {
-    "help.html": "8bb5db26eb6dfa986c2e6950771fb805eb0ade1208e50363be5047f150bc0127",
-    "fortune.html": "fc06dbf53258b9d5e601dcd4ad471a84f280cac49f4c877f233687306b3e01e4", // relock8 (S23c: ?v of zh-fortune-hub.js only)
-    "tarot.html": "455a149f4ca58dc0f93955ecbd702b76c101f4f075fcb5a6cb762d17d4f494b8", // relock8 (S23c: ?v of zh-fortune-tarot.js / zh-kb-siamsee.js only)
-    "lek7.html": "77dc4302525f39dd3449097a7e20774065c10272948f8086d5f6b0bad380e299", // relock8 (S23c: ?v of zh-fortune-lifecal.js / zh-kb-lifecal.js only)
+    "help.html": "9ed55140ed7cc9b77d021b5261c7ad1e4cc1e8967e762bea92c65077cdb68251",
+    "fortune.html": "67d33ae44377e957fa61ee50c2ae2d2c8648f45dda46fd5e43ae7d9c7079568b", // relock8 (S23c: ?v of zh-fortune-hub.js only)
+    "tarot.html": "5e8b76b7d2d0347078814504c6c330b647b46078ce97ac2fcc6e8355956c5ef1", // relock8 (S23c: ?v of zh-fortune-tarot.js / zh-kb-siamsee.js only)
+    "lek7.html": "80ff7e3705ed28c375d91531fe5fefeb3f92541895b4e80d58a55a8f8bb9a087", // relock8 (S23c: ?v of zh-fortune-lifecal.js / zh-kb-lifecal.js only)
     "nav.js": "a845a62e0b65b9957e5bdcfba15b8303a39072ab9e372c1dc0254c347e6fd3f0",
     // relock24 (S42h, owner entry 176, parked 151): build-site re-pinned: deep/ system segment [a-z][a-z0-9]* (lek7), nothing else
     "tools/build-site.mjs": "bb9835e1c2b5f0254091b92a90fd8fe244ecd4e66beb13f246c569f7fc297eac", // relock2 (owner inbox 132.4)
     "lensiq-ux.js": "2fbf9039838292d19a40ea743e2e2ba347289742dad283864b027b379881a324", // relock2 (132.5: art ?v=2 only), relock11 (?v=4 only), relock15 (?v=5 only)
-    "lensiq-config.js": "52873af08aa4d870fa832028fd046097d7c490f66162629e47bfeb6cf11ea701",
+    "lensiq-config.js": "c5d1361e399f316fa36c0ad404d23292ba30624dd4cb531d682160c6f3ce9854",
     "tarot-kb.js": "2925fc289569f90a2673bc57c606ddbbee58bba890b610fd3832bab121a3d308",
     "tarot.js": "d1f0cbb6185cc98c5b4a840142c929b09247163e223733716acce4b4cc90bb4c",
     "vendor/tarot/CREDITS.txt": "bd29004c1689ba6a0ae03babacd5271f76fbafd5aa2c3aac4c6dabb632fd1b24"

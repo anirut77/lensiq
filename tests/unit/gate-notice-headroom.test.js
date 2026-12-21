@@ -37,6 +37,9 @@
 // RE-LOCK relock17 (2026-12-21, slot S47 deep-s47-1221 on main ec17c422, OWNER APPROVED owner entry 191 (2026-12-21): new system compatn,
 //   relation-neutral pair rows wired on compat.html; ~/LENSIQ-field/evals/headroom-gate-1208/relock17/): H5 ?v only: the lensiq-config.js tag is
 //   ?v=39 (was ?v=38). No other tag, no assertion changed.
+// RE-LOCK relock18 (2026-12-21, slot S49 deep-s49-1221 on main 2a533c7c, OWNER APPROVED owner entry 195 (2026-12-21): EN / ZH deep rows for astro /
+//   iching / compat / compatn under ?beta=1; ~/LENSIQ-field/evals/headroom-gate-1208/relock18/): H5 ?v only: the lensiq-config.js tag is ?v=40
+//   (was ?v=39). No other tag, no assertion changed.
 const test = require("node:test");
 const assert = require("node:assert/strict");
 const fs = require("node:fs");
@@ -93,5 +96,5 @@ test("H4 gate.css is unchanged", () => {
 });
 test("H5 script tags and ?v as on main", () => {
   const tags = [...html.matchAll(/<script src="([^"]+)"><\/script>/g)].map(m => m[1]);
-  assert.deepEqual(tags, ["lensiq-busy.js?v=5", "nav.js?v=47", "i18n/zh-gate.js?v=8", "gate-notice.js?v=2", "lensiq-config.js?v=39"]);
+  assert.deepEqual(tags, ["lensiq-busy.js?v=5", "nav.js?v=47", "i18n/zh-gate.js?v=8", "gate-notice.js?v=2", "lensiq-config.js?v=40"]);
 });
