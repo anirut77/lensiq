@@ -61,6 +61,10 @@
 //   relation-neutral pair rows, Thai only; ~/LENSIQ-field/evals/deep-s42h-1218/relock13/): ALL + compatn (17, last); H3 the counts of the S47 import:
 //   Thai counts + compatn 136 (the other 16 and EN / ZH unchanged), rows 7953 -> 8089, rejected 149 -> 160, byRule R08-unsafe 132 -> 137, R07-deep 6
 //   -> 7, + R02-ambiguous 6, missing 184 -> 195 (11 compatn keys). Equal or stricter.
+// RE-LOCK relock14 (2026-12-21, slot S48 deep-s48-1221 on main 6aa158cd, owner entries 192 / 193 + standing approval 173: Codex fix8 / fixlang2 /
+//   fixlang3 import, ~/LENSIQ-field/evals/deep-s42h-1218/relock14/): H3 the counts of the S48 import: Thai counts unchanged, compatn 136 -> 142, EN /
+//   ZH [[1016, 1087], [51, 56], [74, 84], [238, 266], [327, 348]] -> [[1091, 1088], [56, 55], [84, 84], [267, 267], [348, 348]], rows 8089 -> 8236,
+//   rejected 160 -> 32, byRule = the S48 map (R08-unsafe 11, R07-why 1, R02-item 15, R12-dup-exact 21, R02-ambiguous 6), missing 195 -> 50.
 const test = require("node:test");
 const assert = require("node:assert/strict");
 const fs = require("node:fs");
@@ -195,19 +199,18 @@ test("H3 deep/ holds exactly the eleven systems; counts of this import", () => {
   // relock2 (S42l, standing approval owner entry 173; batch 5 + fix5 of entries 179 / 180 / 181): the counts of the S42l import
   // relock4 (S42m, owner entry 183 + standing approval 173): the counts of the S42m import (24 compat / pet re-id rows accepted)
   // relock8 (S42p, standing approval owner entry 173; fix6 of owner entry 184): the counts of the S42p import
-  assert.deepEqual(ALL.map(count), [1092, 56, 84, 267, 348, 207, 147, 210, 153, 384, 63, 324, 99, 96, 252, 624, 136]); // relock13: + compatn
+  assert.deepEqual(ALL.map(count), [1092, 56, 84, 267, 348, 207, 147, 210, 153, 384, 63, 324, 99, 96, 252, 624, 142]); // relock13: + compatn
   // relock10 (S44b, OWNER APPROVED entry 189): + the EN / ZH rows of tarot / birthday / zodiac / palm / face (nothing else changed)
   const lc = (s, l) => ROWS.filter(r => r.system === s && r.lang === l).length;
-  assert.deepEqual(["tarot", "birthday", "zodiac", "palm", "face"].map(s => [lc(s, "en"), lc(s, "zh")]), [[1016, 1087], [51, 56], [74, 84], [238, 266], [327, 348]]);
+  assert.deepEqual(["tarot", "birthday", "zodiac", "palm", "face"].map(s => [lc(s, "en"), lc(s, "zh")]), [[1091, 1088], [56, 55], [84, 84], [267, 267], [348, 348]]);
   assert.equal(ROWS.filter(r => r.lang !== "th" && !["tarot", "birthday", "zodiac", "palm", "face"].includes(r.system)).length, 0);
-  assert.equal(ROWS.length, 8089); // relock13
-  assert.equal(MAN.totals.rows, 8089);
-  assert.equal(MAN.import.rejected.length, 160); // relock13: + 11 Thai compatn rows
+  assert.equal(ROWS.length, 8236); // relock13
+  assert.equal(MAN.totals.rows, 8236);
+  assert.equal(MAN.import.rejected.length, 32); // relock13: + 11 Thai compatn rows
   const byRule = {};
   for (const x of MAN.import.rejected) for (const r of x.rules) byRule[r] = (byRule[r] || 0) + 1;
-  assert.deepEqual(byRule, { "R04-replace-orphan": 2, "R08-unsafe": 137, "R07-deep": 7, "R07-action": 3, "R09-finance": 2, "R09-purchase": 3, "R02-ambiguous": 6,
-    "R08-hardlimit": 2, "R09-medical": 1 }, "relock10 / S46: R08 / R09, R07 of rewritten rows, 2 replace orphans");
-  assert.equal(MAN.import.missing.length, 195); // relock13: + 11 compatn keys
+  assert.deepEqual(byRule, { "R08-unsafe": 11, "R07-why": 1, "R02-item": 15, "R12-dup-exact": 21, "R02-ambiguous": 6 }, "relock10 / S46: R08 / R09, R07 of rewritten rows, 2 replace orphans");
+  assert.equal(MAN.import.missing.length, 50); // relock13: + 11 compatn keys
   const have = new Set(ROWS.map(r => r.row_id));
   for (const x of MAN.import.rejected) assert.ok(!have.has(x.row_id), "rejected but committed: " + x.row_id);
 });

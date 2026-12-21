@@ -20,6 +20,12 @@
 //   N7 shipping: fortune-deep.js?v=6 in the beta block, lensiq-config.js?v=39 on every page, compat-ui.js?v=6 on compat.html
 // RE-LOCK relock1 (2026-12-21, slot S47, same branch before push; ~/LENSIQ-field/evals/deep-s47-1221/relock1/): format only: one N7 line
 //   of 204 characters wrapped to the 200-character rule. No assertion changed.
+// RE-LOCK relock2 (2026-12-21, slot S48 deep-s48-1221 on main 6aa158cd, owner entries 192 / 193 + standing approval 173: Codex fix8 / fixlang2 /
+//   fixlang3 import, ~/LENSIQ-field/evals/deep-s47-1221/relock2/): N2 compatn 136 -> 142 rows (per area as imported), its id set + CAT.money /
+//   CAT.work (fix8), its rejects 11 -> 26 pinned by rule (R08-unsafe 6, R02-ambiguous 6, R02-item 15, R12-dup-exact 21: fix8 re-id'd copies under
+//   CAT.<plain category>, not a valid id; thai.year.same.family accepted now), totals 8236 / 32 / 50, compatn missing 11 -> 5, the five EN / ZH
+//   systems' and compatn digests follow the import (the 11 others unchanged); N5a CAT.money / CAT.work now reach their exact rows (CAT.money: money /
+//   family; CAT.work: overview / work / study), never the bare ambiguous id. Equal or stricter otherwise.
 const test = require("node:test");
 const assert = require("node:assert/strict");
 const fs = require("node:fs");
@@ -66,24 +72,27 @@ test("N2 committed data: 17 systems, compatn Thai only with 136 rows, its 11 rej
   assert.deepEqual(Object.keys(INDEX.files), ALL);
   assert.deepEqual(Object.keys(INDEX.files.compatn), ["th"]);
   const cn = ROWS.filter(r => r.system === "compatn");
-  assert.equal(cn.length, 136);
+  assert.equal(cn.length, 142); // relock2 (S48)
   assert.ok(cn.every(r => r.lang === "th" && r.orientation === "na" && r.status === "draft"));
-  assert.deepEqual(AREAS.map(a => cn.filter(r => r.area === a).length), [46, 27, 17, 12, 5, 27, 2]);
+  assert.deepEqual(AREAS.map(a => cn.filter(r => r.area === a).length), [47, 27, 18, 13, 5, 29, 3]); // relock2
   const ids = [...new Set(cn.map(r => r.item_id))].sort();
-  const want = Object.keys(CK.S).concat(CK.CATS.filter(c => c !== "money" && c !== "work"), ["couple", "team", "thai", "vedic", "western", "bazi"]).sort();
+  const want = Object.keys(CK.S).concat(CK.CATS.filter(c => c !== "money" && c !== "work"), ["couple", "team", "thai", "vedic", "western", "bazi"],
+    ["CAT.money", "CAT.work"]).sort(); // relock2: + CAT.money / CAT.work (fix8)
   assert.deepEqual(ids, want, "every compat id except CAT.money / CAT.work (rejected, Codex queue 99e)");
   const rej = MAN.import.rejected.filter(x => x.row_id.startsWith("compatn."));
-  assert.deepEqual(Object.fromEntries(rej.map(x => [x.row_id, x.rules.join(",")])), {
-    "compatn.thai.year.same.family.na": "R07-deep", "compatn.vedic.varna.love.na": "R08-unsafe", "compatn.vedic.yoni.love.na": "R08-unsafe",
-    "compatn.bazi.overview.na": "R08-unsafe", "compatn.couple.love.na": "R08-unsafe", "compatn.money.overview.na": "R02-ambiguous,R08-unsafe",
-    "compatn.work.overview.na": "R02-ambiguous", "compatn.work.work.na": "R02-ambiguous", "compatn.money.money.na": "R02-ambiguous",
-    "compatn.money.family.na": "R02-ambiguous", "compatn.work.study.na": "R02-ambiguous" });
+  // relock2 (S48): 26 compatn rejects, pinned by rule; the R08 ones by id
+  assert.equal(rej.length, 26);
+  const cby = {}; for (const x of rej) for (const r of x.rules) cby[r] = (cby[r] || 0) + 1;
+  assert.deepEqual(cby, { "R08-unsafe": 6, "R02-ambiguous": 6, "R02-item": 15, "R12-dup-exact": 21 });
+  assert.deepEqual(rej.filter(x => x.rules.includes("R08-unsafe")).map(x => x.row_id).sort(), ["compatn.CAT.money.overview.na", "compatn.bazi.overview.na",
+    "compatn.couple.love.na", "compatn.money.overview.na", "compatn.vedic.varna.love.na", "compatn.vedic.yoni.love.na"]);
+  assert.ok(rej.filter(x => x.rules.includes("R02-item")).every(x => /^compatn\.CAT\.(communication|values|daily|decisions|longterm)\./.test(x.row_id)));
   const have = new Set(ROWS.map(r => r.row_id));
   for (const x of MAN.import.rejected) assert.ok(!have.has(x.row_id), "rejected and absent: " + x.row_id);
-  assert.equal(ROWS.length, 8089); assert.equal(MAN.totals.rows, 8089);
-  assert.equal(MAN.import.rejected.length, 160);
-  assert.equal(MAN.import.missing.length, 195);
-  assert.equal(MAN.import.missing.filter(x => String(x).startsWith("compatn.")).length, 11);
+  assert.equal(ROWS.length, 8236); assert.equal(MAN.totals.rows, 8236); // relock2
+  assert.equal(MAN.import.rejected.length, 32);
+  assert.equal(MAN.import.missing.length, 50);
+  assert.equal(MAN.import.missing.filter(x => String(x).startsWith("compatn.")).length, 5);
   let total = 0;
   for (const p of fs.readdirSync(DEEP, { recursive: true })) {
     const f = path.join(DEEP, p);
@@ -102,11 +111,11 @@ test("N2 committed data: 17 systems, compatn Thai only with 136 rows, its 11 rej
     }
     return h.digest("base64url").slice(0, 22);
   };
-  assert.deepEqual(Object.fromEntries(ALL.map(s => [s, digest(s)])), { tarot: "SGUNRLUQF7fV3CNR3d22Gx", birthday: "IE7Da1dDVW6fhmGPuOMnWE",
-    zodiac: "Nec2BwxLRnxy4NiVS5aZdL", palm: "0vOja3zIRy498KmkNqkIxp", face: "Wso3TR4P1NZH8RDUOYjJrJ", astro: "sGXUzQAIxuRbBR8IAjS4ut",
+  assert.deepEqual(Object.fromEntries(ALL.map(s => [s, digest(s)])), { tarot: "swRBkPgBS04S5fmUWmOQFR", birthday: "Fh3J7vVuPtAt8S5zauxEnY",
+    zodiac: "AXSgFjUGCSQEALL3k-A6z8", palm: "_VwjMTZZcM_cYXb2zEhMWH", face: "GcAzy5EmXoKIGgiaE5i5ik", astro: "sGXUzQAIxuRbBR8IAjS4ut",
     compat: "DbbXRFYFBL0elNvBX0ODZ4", iching: "qP-Z3sT0TR6D9UnRQ7rOG3", pet: "lcL-s5PXc8ylVE6RRkupgv", taksa: "Stvg4416nc6vGBArbf2KBT",
     lek7: "g0nkYjcghN6QTZFuSZAq3u", dream: "SoxMHYZgoodx83j97TPIgu", luckycolor: "lmyBJIaG7nwbblGNz5dMOe", lifegraph: "g_C-HPx2w_n5NVfiU3s9lm",
-    planner: "jHXmqsg9qvxeQZWfx0SzwA", numbers: "AD52wsYqHfaljEzm-ulZCl", compatn: "2_j0HNMez3X0Vi4qmDNnKv" }, "16 systems as on main; compatn new");
+    planner: "jHXmqsg9qvxeQZWfx0SzwA", numbers: "AD52wsYqHfaljEzm-ulZCl", compatn: "T22hHPXNCs9t1SwozbqdRH" }, "16 systems as on main; compatn new");
 });
 
 test("N3 compatn rows are relation-neutral: no romantic-couple word in any reading text", () => {
@@ -179,7 +188,11 @@ test("N5a SYSTEM_OF / FILE_RE / fileOf / keysOf: compatn with CAT.<category> and
   for (const id of Object.keys(CK.S).concat(CK.CATS.filter(c => c !== "money" && c !== "work").map(c => "CAT." + c))) {
     assert.ok(anyArea(keys("compatn", [id]).keys[0]).length >= 1, "compatn " + id);
   }
-  for (const c of ["money", "work"]) assert.deepEqual(anyArea(kk("CAT." + c, c)), [], "CAT." + c + ": no row yet, never the bare ambiguous id");
+  // relock2 (S48): CAT.money / CAT.work rows arrived (fix8): exactly their own rows, never the bare ambiguous id
+  for (const [c, want] of [["money", ["money", "family"]], ["work", ["overview", "work", "study"]]]) {
+    assert.deepEqual(anyArea(kk("CAT." + c, c)), want, "CAT." + c);
+    for (const a of want) assert.equal(DP.rowsFor(file("compatn", a), [kk("CAT." + c, c)], yes, true)[0].item, "CAT." + c, "CAT." + c + " " + a + " exact");
+  }
 });
 
 function makeDom() {

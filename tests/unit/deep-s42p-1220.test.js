@@ -46,6 +46,11 @@
 //   relation-neutral pair rows, Thai only; ~/LENSIQ-field/evals/deep-s42p-1220/relock5/): ALL + compatn (17, last); P2 the counts of the S47 import:
 //   Thai counts + compatn 136 (the other 16 and EN / ZH unchanged), rows 7953 -> 8089, rejected 149 -> 160 (the EN / ZH rejects as before + 11 Thai
 //   compatn rows under R02-ambiguous / R07 / R08 only), missing 184 -> 195. Equal or stricter.
+// RE-LOCK relock6 (2026-12-21, slot S48 deep-s48-1221 on main 6aa158cd, owner entries 192 / 193 + standing approval 173: Codex fix8 / fixlang2 /
+//   fixlang3 import, ~/LENSIQ-field/evals/deep-s42p-1220/relock6/): P2 the counts of the S48 import (Thai unchanged, compatn 142, EN / ZH per system,
+//   rows 8236, rejected 32: EN / ZH 6, Thai compatn 26, missing 50); the compatn reject-rule pattern WIDENED (listed for Fable): R02-item and
+//   R12-dup-exact added (fix8 re-id'd copies of committed rows, CAT.<plain category> not a valid id); the EN / ZH pattern unchanged; P4 PIN digests
+//   of birthday / zodiac / palm / face follow the import (fixlang2 / fixlang3), dream / numbers unchanged.
 const test = require("node:test");
 const assert = require("node:assert/strict");
 const fs = require("node:fs");
@@ -121,18 +126,18 @@ const SUPERSEDED = ["palm.minor.sun.yes.social.na", "palm.minor.marriage.no.soci
 test("P2 the committed deep/: counts, no rejects, numbers positional rows gone, fix rows in", () => {
   assert.deepEqual(Object.keys(INDEX.files), ALL);
   const count = s => ROWS.filter(r => r.system === s && r.lang === "th").length; // relock2 (S44b): Thai rows; EN / ZH below
-  assert.deepEqual(ALL.map(count), [1092, 56, 84, 267, 348, 207, 147, 210, 153, 384, 63, 324, 99, 96, 252, 624, 136]); // relock5: + compatn
+  assert.deepEqual(ALL.map(count), [1092, 56, 84, 267, 348, 207, 147, 210, 153, 384, 63, 324, 99, 96, 252, 624, 142]); // relock5: + compatn
   // relock2 (S44b, OWNER APPROVED entry 189): + the EN / ZH rows of the five systems; the Thai counts above unchanged
   const lc = (s, l) => ROWS.filter(r => r.system === s && r.lang === l).length;
-  assert.deepEqual(["tarot", "birthday", "zodiac", "palm", "face"].map(s => [lc(s, "en"), lc(s, "zh")]), [[1016, 1087], [51, 56], [74, 84], [238, 266], [327, 348]]);
-  assert.equal(ROWS.length, 8089); // relock5
-  assert.equal(MAN.totals.rows, 8089);
-  assert.equal(MAN.import.rejected.length, 160); // relock2: EN / ZH rows failing R08 / R09 stay rejected (S46); relock5: + 11 compatn
+  assert.deepEqual(["tarot", "birthday", "zodiac", "palm", "face"].map(s => [lc(s, "en"), lc(s, "zh")]), [[1091, 1088], [56, 55], [84, 84], [267, 267], [348, 348]]);
+  assert.equal(ROWS.length, 8236); // relock5
+  assert.equal(MAN.totals.rows, 8236);
+  assert.equal(MAN.import.rejected.length, 32); // relock2: EN / ZH rows failing R08 / R09 stay rejected (S46); relock5: + 11 compatn
   const enzh = MAN.import.rejected.filter(x => /\.(en|zh)$/.test(x.row_id)), cn = MAN.import.rejected.filter(x => /^compatn\..*\.na$/.test(x.row_id)); // relock5
-  assert.equal(enzh.length, 149); assert.equal(cn.length, 11);
+  assert.equal(enzh.length, 6); assert.equal(cn.length, 26); // relock6 (S48)
   assert.ok(enzh.every(x => x.rules.every(r => /^(R0[789]-|R04-replace-orphan$)/.test(r))));
-  assert.ok(cn.every(x => x.rules.every(r => /^(R0[78]-|R02-ambiguous$)/.test(r))), "relock5: compatn rejects under R02-ambiguous / R07 / R08 only");
-  assert.equal(MAN.import.missing.length, 195); // relock2: + the EN / ZH coverage gaps; relock5: + 11 compatn keys
+  assert.ok(cn.every(x => x.rules.every(r => /^(R0[78]-|R02-ambiguous$|R02-item$|R12-dup-exact$)/.test(r))), "relock5 / relock6: compatn rejects (+ R02-item / R12-dup-exact)");
+  assert.equal(MAN.import.missing.length, 50); // relock2: + the EN / ZH coverage gaps; relock5: + 11 compatn keys
   // numbers: pair.1-9 (27 rows, dropped.txt) and the three bare "sum" rows are gone; their keys are coverage gaps now
   assert.deepEqual(ROWS.filter(r => r.system === "numbers" && /^(pair\.[1-9]|sum)$/.test(r.item_id)).map(r => r.row_id), []);
   for (const id of ["pair.1", "pair.5", "pair.9", "sum"]) assert.ok(MAN.import.missing.includes("numbers." + id + ".overview.na.th"), id);
@@ -168,7 +173,7 @@ test("P4 size within 17 MiB and the per-file caps; the six changed systems' dige
   assert.ok(total <= 17 * 1024 * 1024, "deep/ total " + total); // relock2 (OWNER APPROVED entry 189): 17 MiB exactly
   // relock1 (S45, 173 / 188): palm / face / dream digests follow the S45 import (fix7)
   // relock2 (S44b, entry 189) + relock3 (S44c, on main 38dd8df0): all languages; palm / face = fix7 Thai + EN / ZH, dream = fix7
-  const PIN = { birthday: "IE7Da1dDVW6fhmGPuOMnWE", zodiac: "Nec2BwxLRnxy4NiVS5aZdL", palm: "0vOja3zIRy498KmkNqkIxp", face: "Wso3TR4P1NZH8RDUOYjJrJ",
+  const PIN = { birthday: "Fh3J7vVuPtAt8S5zauxEnY", zodiac: "AXSgFjUGCSQEALL3k-A6z8", palm: "_VwjMTZZcM_cYXb2zEhMWH", face: "GcAzy5EmXoKIGgiaE5i5ik",
     dream: "SoxMHYZgoodx83j97TPIgu", numbers: "AD52wsYqHfaljEzm-ulZCl" };
   const got = {};
   for (const s of Object.keys(PIN)) {
