@@ -1625,13 +1625,78 @@
      }
     }
    }
+  },
+  "compatn": {
+   "orientations": [
+    "na"
+   ],
+   "langs": {
+    "th": {
+     "rows": 136,
+     "items": 46,
+     "status": {
+      "draft": 136
+     },
+     "files": {
+      "overview": {
+       "path": "compatn/th/overview.json",
+       "rows": 46,
+       "items": 46,
+       "bytes": 102595,
+       "sha256": "0ff4b95608ef22bfe85c4afd1d106b5ca8e78bd1b7dd9de8b3264632f9dc1ae4"
+      },
+      "love": {
+       "path": "compatn/th/love.json",
+       "rows": 27,
+       "items": 27,
+       "bytes": 60057,
+       "sha256": "b099a752ab55c13c52a89d2f498d72f42dc5e68e92a515d49bd1b2fc9c845d7a"
+      },
+      "work": {
+       "path": "compatn/th/work.json",
+       "rows": 17,
+       "items": 17,
+       "bytes": 38239,
+       "sha256": "7899819a77ba0827d1aa02383f66f247841c9faec404252eb80ce071b80075c3"
+      },
+      "money": {
+       "path": "compatn/th/money.json",
+       "rows": 12,
+       "items": 12,
+       "bytes": 28807,
+       "sha256": "ce9a2fd5f9da4323ba76ffc51cf24fdf06b07d5e34af0f1d58b42c6dbea8c01d"
+      },
+      "wellbeing": {
+       "path": "compatn/th/wellbeing.json",
+       "rows": 5,
+       "items": 5,
+       "bytes": 11487,
+       "sha256": "ffca9236085791dc9b928f945b106b6c16447565aa7cdfe54488458156cce889"
+      },
+      "family": {
+       "path": "compatn/th/family.json",
+       "rows": 27,
+       "items": 27,
+       "bytes": 61533,
+       "sha256": "f84553cd59c70784562a2ce4fa639f7d0b7649d8171aad612baa508280cc4751"
+      },
+      "study": {
+       "path": "compatn/th/study.json",
+       "rows": 2,
+       "items": 2,
+       "bytes": 4665,
+       "sha256": "d6fc1b3c50876d08e1dbb5f0f45f55bc07d907db96cbd4d5329fed116e3d69bf"
+      }
+     }
+    }
+   }
   }
  },
  "totals": {
-  "rows": 7953,
-  "bytes": 16248870,
+  "rows": 8089,
+  "bytes": 16556253,
   "status": {
-   "draft": 7953
+   "draft": 8089
   }
  },
  "import": {
@@ -2531,6 +2596,73 @@
     "rules": [
      "R08-unsafe"
     ]
+   },
+   {
+    "row_id": "compatn.thai.year.same.family.na",
+    "rules": [
+     "R07-deep"
+    ]
+   },
+   {
+    "row_id": "compatn.vedic.varna.love.na",
+    "rules": [
+     "R08-unsafe"
+    ]
+   },
+   {
+    "row_id": "compatn.vedic.yoni.love.na",
+    "rules": [
+     "R08-unsafe"
+    ]
+   },
+   {
+    "row_id": "compatn.bazi.overview.na",
+    "rules": [
+     "R08-unsafe"
+    ]
+   },
+   {
+    "row_id": "compatn.couple.love.na",
+    "rules": [
+     "R08-unsafe"
+    ]
+   },
+   {
+    "row_id": "compatn.money.overview.na",
+    "rules": [
+     "R02-ambiguous",
+     "R08-unsafe"
+    ]
+   },
+   {
+    "row_id": "compatn.work.overview.na",
+    "rules": [
+     "R02-ambiguous"
+    ]
+   },
+   {
+    "row_id": "compatn.work.work.na",
+    "rules": [
+     "R02-ambiguous"
+    ]
+   },
+   {
+    "row_id": "compatn.money.money.na",
+    "rules": [
+     "R02-ambiguous"
+    ]
+   },
+   {
+    "row_id": "compatn.money.family.na",
+    "rules": [
+     "R02-ambiguous"
+    ]
+   },
+   {
+    "row_id": "compatn.work.study.na",
+    "rules": [
+     "R02-ambiguous"
+    ]
    }
   ],
   "missing": [
@@ -2573,6 +2705,12 @@
    "numbers.sum.overview.na.th",
    "numbers.sum.any1.na.th",
    "numbers.sum.any2.na.th",
+   "compatn.CAT.money.overview.na.th",
+   "compatn.CAT.money.any1.na.th",
+   "compatn.CAT.money.any2.na.th",
+   "compatn.CAT.work.overview.na.th",
+   "compatn.CAT.work.any1.na.th",
+   "compatn.CAT.work.any2.na.th",
    "tarot.m01.wellbeing.reversed.en",
    "tarot.m02.love.reversed.en",
    "tarot.m03.overview.upright.en",
@@ -2717,7 +2855,12 @@
    "face.palace.tianzhai.high.any2.na.en",
    "face.palace.tianzhai.mid.overview.na.en",
    "face.palace.fude.high.any1.na.en",
-   "face.palace.fude.high.any2.na.en"
+   "face.palace.fude.high.any2.na.en",
+   "compatn.thai.year.same.any2.na.th",
+   "compatn.vedic.varna.any2.na.th",
+   "compatn.vedic.yoni.any2.na.th",
+   "compatn.bazi.overview.na.th",
+   "compatn.couple.any2.na.th"
   ]
  }
 }

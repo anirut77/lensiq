@@ -58,6 +58,9 @@
   ],
   "numbers": [
    "na"
+  ],
+  "compatn": [
+   "na"
   ]
  },
  "files": {
@@ -324,6 +327,17 @@
     "wellbeing": "numbers/th/wellbeing.json?v=2de0ac28d05b",
     "family": "numbers/th/family.json?v=e9bb6dd6d8a1",
     "study": "numbers/th/study.json?v=9bb1d16cf1b9"
+   }
+  },
+  "compatn": {
+   "th": {
+    "overview": "compatn/th/overview.json?v=0ff4b95608ef",
+    "love": "compatn/th/love.json?v=b099a752ab55",
+    "work": "compatn/th/work.json?v=7899819a77ba",
+    "money": "compatn/th/money.json?v=ce9a2fd5f9da",
+    "wellbeing": "compatn/th/wellbeing.json?v=ffca92360857",
+    "family": "compatn/th/family.json?v=f84553cd59c7",
+    "study": "compatn/th/study.json?v=d6fc1b3c5087"
    }
   }
  }
