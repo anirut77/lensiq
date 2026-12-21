@@ -181,7 +181,7 @@ window.LENSIQ_FORTUNE_THEME = window.LENSIQ_FORTUNE_THEME || "a";
     !d.querySelector('script[src*="fortune-paid.js"]')) { add("fortune-negstate.js?v=1"); add("fortune-paid.js?v=1"); }
   if (/\/(luckycolor|planner)\.html$/.test(P) && !W.FortuneAI) add("fortune-ai.js?v=49");
   if (/\/(tarot|horoscope|zodiac|palm|faceread|astro|iching|dream|numbers|taksa|lek7|lifegraph|luckycolor|planner|compat|petread)\.html$/.test(P) &&
-    !d.querySelector('script[src*="fortune-deep.js"]')) add("fortune-deep.js?v=6");
+    !d.querySelector('script[src*="fortune-deep.js"]')) add("fortune-deep.js?v=7");
   if (d.querySelector('script[src*="lensiq-beta.js"]')) return;
   if (/\/(faceread|palm|horoscope|tarot|iching|bazi|taksa|lek7|numbers|fengshui|dream|zodiac|compat|astro|lifegraph|planner|luckycolor|petread|report)\.html$/.test(P)) add("lensiq-beta.js?v=1");
 })(/** @type {any} */ (window), typeof document === "undefined" ? null : document);
