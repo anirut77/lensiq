@@ -91,7 +91,9 @@ export const SYSTEMS = {
   luckycolor: { orient: ["na"], noDates: true },
   lifegraph: { orient: ["na"], noDates: false },
   planner: { orient: ["na"], noDates: false },
-  numbers: { orient: ["na"], noDates: true }
+  numbers: { orient: ["na"], noDates: true },
+  // S47 (owner entry 191, OWNER APPROVED 2026-12-21): the relation-neutral pair rows (family / friends / business), compat's ids
+  compatn: { orient: ["na"], noDates: true }
 };
 /** coverage per system: every area, or the required areas plus other areas of the 7 up to `count` distinct areas per item
  *  (palm / face batch 2: "overview" + 2 others that differ between items) */
@@ -113,7 +115,8 @@ export const COVER = {
   luckycolor: { required: ["overview"], count: 3 },
   lifegraph: { required: ["overview"], count: 3 },
   planner: { required: ["overview"], count: 3 },
-  numbers: { required: ["overview"], count: 3 }
+  numbers: { required: ["overview"], count: 3 },
+  compatn: { required: ["overview"], count: 3 }
 };
 const own = (o, k) => typeof k === "string" && Object.prototype.hasOwnProperty.call(o, k);
 /** the system entry of a name, or null (never an Object.prototype member such as "constructor") */
@@ -207,8 +210,11 @@ export function loadKB() {
     ...Object.keys(AK.MODES).map(k => ["mode." + k, AK.MODES[k]]), ["same.sun.moon", []], ...AK.HOUSES.map((h, i) => ["day.house." + i, h]),
     ...signs("day.sun."), ["saturn.return", []]]);
   // compat.js / compat-kb.js: the pair statements (S), the seven categories, the four methods, the two relation modes
-  addSys("compat", [...Object.keys(CK.S).map(k => [k, CK.S[k], "S"]), ...CK.CATS.map(k => [k, CK.CAT[k], "CAT"]),
-    ...Object.keys(CK.METHOD).map(k => [k, CK.METHOD[k], "METHOD"]), ["couple", [], "MODE"], ["team", [], "MODE"]], true);
+  const compatPairs = [...Object.keys(CK.S).map(k => [k, CK.S[k], "S"]), ...CK.CATS.map(k => [k, CK.CAT[k], "CAT"]),
+    ...Object.keys(CK.METHOD).map(k => [k, CK.METHOD[k], "METHOD"]), ["couple", [], "MODE"], ["team", [], "MODE"]];
+  addSys("compat", compatPairs, true);
+  // S47 (owner entry 191): compatn, the same ids and the same qualified rule as compat (CAT.work / CAT.money)
+  addSys("compatn", compatPairs, true);
   // iching-kb.js: the 64 hexagrams (King Wen number) and the six line positions
   addSys("iching", [...Object.keys(IK.HEX).map(k => [k, IK.HEX[k]]), ...IK.LINE_POS.map((l, i) => ["line." + (i + 1), l])]);
   // lensiq-pet-kb.js traits (species, coat, marks, eyes, ears, face, size, energy) + lensiq-pet-draw.js zodiac cards + secret
