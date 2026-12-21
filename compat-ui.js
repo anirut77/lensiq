@@ -310,13 +310,16 @@
     drawEnd(r);
     deep(r, res);
   }
-  /* deep reading library (fortune-deep.js, ?beta=1 only, owner entry 183 phase 2): a couple's signals, strongest first, then the seven
-     categories and "couple"; the rows are written for romantic couples, so only the couple relation draws (Fable review: never family,
-     friends, business, a team or a group until relation-neutral rows exist) and never in the crisis / calm / distress state
-     (fortune-deep checks the page state again, and its filters need FortuneAI); with the switch off nothing happens */
+  /* deep reading library (fortune-deep.js, ?beta=1 only, owner entry 183 phase 2): a pair's signals, strongest first, then the seven
+     categories. The compat rows are written for romantic couples, so the couple relation draws compat (+ "couple" last, topic love);
+     S47 (owner entry 191): family / friends / business draw compatn, the relation-neutral rows (topic family / overview / work); a
+     group or any other relation draws nothing; never in the crisis / calm / distress state (fortune-deep checks the page state
+     again, and its filters need FortuneAI); with the switch off nothing happens */
   function deep(r, res) {
     W.LQDeepPage = null;
-    if (W.LENSIQ_FORTUNE_DEEP !== true || !r || !res || res.kind !== "pair" || res.rel !== "couple" || !res.methods || !res.categories) return;
+    const NEUTRAL = { family: "family", friends: "overview", business: "work" };
+    const couple = !!res && res.rel === "couple", topic = couple ? "love" : res && Object.prototype.hasOwnProperty.call(NEUTRAL, res.rel) ? NEUTRAL[res.rel] : "";
+    if (W.LENSIQ_FORTUNE_DEEP !== true || !r || !res || res.kind !== "pair" || !topic || !res.methods || !res.categories) return;
     const c = CR();
     if (crisisOn() || (c && ((c.calmOn && c.calmOn(D)) || (c.distress && c.distress(D))))) return;
     const sig = [];
@@ -324,8 +327,8 @@
     sig.sort((a, b) => (+b.w || 0) - (+a.w || 0));
     const items = sig.map((g, i) => ({ id: g.id, label: "", strength: 1 - i * 0.01 }))
       .concat(Object.keys(res.categories).map((k, i) => ({ id: "CAT." + k, label: "", strength: 0.5 - i * 0.01 })),
-        [{ id: "couple", label: "", strength: 0.1 }]);
-    const facts = { domain: "compat", topic: "love", items };
+        couple ? [{ id: "couple", label: "", strength: 0.1 }] : []);
+    const facts = { domain: couple ? "compat" : "compatn", topic, items };
     W.LQDeepPage = { host: r, facts };
     if (W.LQDeep && W.LQDeep.show) W.LQDeep.show(r, facts);
   }
