@@ -36,6 +36,14 @@
 // RE-LOCK relock2 (2026-12-20, slot S44b deep-s44b-1220 on main 067d6ead, OWNER APPROVED: owner entry 189 (2026-12-20): EN / ZH deep
 //   rows for tarot / birthday / zodiac / palm / face under ?beta=1, per-language R07 table, item_name optional, deep/ cap 17 MiB;
 //   ~/LENSIQ-field/evals/deep-s42o-1219/relock2/): O1 fortune-deep.js?v=4 -> ?v=5 (same pages, same order).
+// RE-LOCK relock3 (2026-12-21, slot S47 deep-s47-1221 on main ec17c422, OWNER APPROVED owner entry 191 (2026-12-21): new system compatn,
+//   relation-neutral pair rows, Thai only; ~/LENSIQ-field/evals/deep-s42o-1219/relock3/): O1 fortune-deep.js?v=5 -> ?v=6 (same pages, same order); O3
+//   the real compat.js readings: couple unchanged (compat rows in >= 5 areas), business / family now give compatn facts (no couple item) that reach
+//   compatn rows in >= 3 areas, team still no facts; O4 family / friends / business now draw compatn (topic family / overview / work, the same signal
+//   and category items, no couple item; LQDeepPage set), the couple facts exactly as before, business-like near misses (partners / team / household /
+//   empty / undefined / Couple) still nothing and cleared, the gate pattern now checks the relation map (!topic) instead of rel !== couple; O9 family
+//   / friends / business draw compatn rows (only compatn files), couple unchanged, partners / team / household and a group still no block and no
+//   request. Couple, group and unknown relations: unchanged.
 const test = require("node:test");
 const assert = require("node:assert/strict");
 const fs = require("node:fs");
@@ -89,7 +97,7 @@ const ALL_PAGES = fs.readdirSync(ROOT).filter(f => f.endsWith(".html"));
 const deepScripts = doc => scripts(doc).filter(s => /fortune-deep/.test(s));
 const faScripts = doc => scripts(doc).filter(s => /fortune-ai/.test(s));
 
-test("O1 config: off by default; never kiosk / booth / customer bundle; beta: fortune-deep.js?v=5 on the 16 reading pages", async () => {
+test("O1 config: off by default; never kiosk / booth / customer bundle; beta: fortune-deep.js?v=6 on the 16 reading pages", async () => {
   for (const p of ALL_PAGES) {
     const doc = fakeDoc();
     runConfig({ doc, page: p });
@@ -110,7 +118,7 @@ test("O1 config: off by default; never kiosk / booth / customer bundle; beta: fo
     }
     const doc = fakeDoc();
     runConfig({ doc, page: name + ".html", search: "?beta=1" });
-    assert.deepEqual(deepScripts(doc), ["fortune-deep.js?v=5"], name + ": once");
+    assert.deepEqual(deepScripts(doc), ["fortune-deep.js?v=6"], name + ": once");
     assert.deepEqual(faScripts(doc), [], name + ": the page loads fortune-ai.js itself");
   }
   const deepOn = [], faOn = [];
@@ -119,9 +127,9 @@ test("O1 config: off by default; never kiosk / booth / customer bundle; beta: fo
     runConfig({ doc, page: p, search: "?beta=1" });
     const name = p.replace(/\.html$/, ""), s = deepScripts(doc);
     if (faScripts(doc).length) faOn.push(name);
-    if (s.length) { deepOn.push(name); assert.deepEqual(s, ["fortune-deep.js?v=5"], p); }
+    if (s.length) { deepOn.push(name); assert.deepEqual(s, ["fortune-deep.js?v=6"], p); }
   }
-  assert.deepEqual(deepOn.sort(), PAGES.slice().sort(), "fortune-deep.js?v=5 on exactly the 16 reading pages");
+  assert.deepEqual(deepOn.sort(), PAGES.slice().sort(), "fortune-deep.js?v=6 on exactly the 16 reading pages");
   assert.deepEqual(faOn.sort(), ["luckycolor", "planner"], "fortune-ai.js from the config: luckycolor / planner only");
   assert.match(read("compat.html"), /\n<script src="fortune-ai\.js\?v=\d+"><\/script>\n/, "compat.html: fortune-ai.js as a parser script");
   assert.match(read("petread.html"), /\n<script type="text\/lq-lazy" src="fortune-ai\.js\?v=\d+"><\/script>\n/, "petread.html: the lazy tag");
@@ -175,10 +183,13 @@ test("O3 every id the pages can send reaches a row; the qualified rows are hit e
     const pa = L.person({ y: 1980 + i, m: 3 + i, d: 5 + i, time: { h: 8, mi: 30 }, tz: 7 }, { astronomy: A });
     const pb = L.person({ y: 1990 - i, m: 11 - i, d: 20 - i, time: null, tz: 7 }, { astronomy: A });
     const f = compatDeep().run(L.pair(pa, pb, { rel })); // relock1: a fresh page per relation
-    if (rel !== "couple") { assert.equal(f, null, rel + ": the rows are written for couples: no facts"); continue; }
-    assert.ok(f && f.domain === "compat", rel);
-    const K = DP.keysOf(f), hit = AREAS.filter(a => DP.rowsFor(file("compat", a), K.keys, yes, true).length);
-    assert.ok(hit.length >= 5, rel + ": rows in " + hit.join(","));
+    if (rel === "team") { assert.equal(f, null, rel + ": a group relation: no facts"); continue; }
+    // relock3 (S47, owner entry 191): business / family draw the relation-neutral compatn rows, never the couple item
+    const sys = rel === "couple" ? "compat" : "compatn";
+    assert.ok(f && f.domain === sys, rel);
+    assert.equal(f.items.some(x => x.id === "couple"), rel === "couple", rel);
+    const K = DP.keysOf(f), hit = AREAS.filter(a => DP.rowsFor(file(sys, a), K.keys, yes, true).length);
+    assert.ok(hit.length >= (rel === "couple" ? 5 : 3), rel + ": rows in " + hit.join(","));
   }
 });
 
@@ -220,7 +231,13 @@ test("O4 compat-ui.js deep(): switch, pair only, its own crisis / calm / distres
     ...CK.CATS.map((c, i) => ({ id: "CAT." + c, label: "", strength: 0.5 - i * 0.01 })), { id: "couple", label: "", strength: 0.1 }] });
   assert.deepEqual(ok.W.LQDeepPage, { host: ok.host, facts: f }); assert.equal(ok.shown[0][0], ok.host);
   // relock1 (Fable review): the rows are written for romantic couples: every other relation draws nothing and clears LQDeepPage
-  for (const rel of ["business", "partners", "team", "family", "household", "friends", "", undefined, "Couple"]) {
+  // relock3 (S47, owner entry 191): family / friends / business draw compatn, the relation-neutral rows; the same items, no couple item
+  for (const [rel, topic] of [["family", "family"], ["friends", "overview"], ["business", "work"]]) {
+    const g = compatDeep(), h = g.run(pairRes(rel));
+    assert.deepEqual(h, { domain: "compatn", topic, items: f.items.filter(x => x.id !== "couple") }, rel);
+    assert.deepEqual(g.W.LQDeepPage, { host: g.host, facts: h }, rel);
+  }
+  for (const rel of ["partners", "team", "household", "", undefined, "Couple"]) { // relock3: family / friends / business above
     const g = compatDeep();
     assert.equal(g.run(pairRes(rel)), null, String(rel)); assert.equal(g.W.LQDeepPage, null, rel + ": cleared"); assert.equal(g.shown.length, 0, String(rel));
   }
@@ -237,7 +254,8 @@ test("O4 compat-ui.js deep(): switch, pair only, its own crisis / calm / distres
   assert.match(src, /if \(ok\) \{ drawEnd\(r\); deep\(r, res\); return; \}/, "v2 path");
   assert.match(src, /\n {4}fitMap\(\);\n {4}drawEnd\(r\);\n {4}deep\(r, res\);\n {2}\}/, "v1 path");
   assert.doesNotMatch(COMPAT_SRC, /innerHTML|fetch|localStorage|sendBeacon|textContent/, "no markup, network or storage");
-  assert.match(COMPAT_SRC, /if \(W\.LENSIQ_FORTUNE_DEEP !== true \|\| !r \|\| !res \|\| res\.kind !== "pair" \|\| res\.rel !== "couple"/); // relock1
+  assert.match(COMPAT_SRC, /if \(W\.LENSIQ_FORTUNE_DEEP !== true \|\| !r \|\| !res \|\| res\.kind !== "pair" \|\| !topic/); // relock1, relock3 (the map)
+  assert.match(COMPAT_SRC, /const NEUTRAL = \{ family: "family", friends: "overview", business: "work" \};/, "relock3: exactly three relations map to compatn");
   assert.doesNotMatch(COMPAT_SRC, /"team"|DEEP_TOPIC/, "relock1: no other relation is mapped");
 });
 test("O5 petread.js deep(): switch; crisis / calm / no reading / support or soft step draw nothing; the confirmed traits only", () => {
@@ -399,7 +417,7 @@ test("O8 crisis / calm / support: nothing drawn, nothing fetched; lq-crisis remo
   }
 });
 
-test("O9 compat relations through the page: couple draws rows; every other relation and a group draw nothing and fetch nothing", async () => {
+test("O9 compat relations through the page: couple draws compat rows, family / friends / business compatn rows (relock3); the rest nothing", async () => {
   const L = require(path.join(ROOT, "compat.js")), A = astronomy();
   const pa = L.person({ y: 1984, m: 6, d: 9, time: { h: 9, mi: 15 }, tz: 7 }, { astronomy: A });
   const pb = L.person({ y: 1987, m: 2, d: 23, time: null, tz: 7 }, { astronomy: A });
@@ -409,7 +427,10 @@ test("O9 compat relations through the page: couple draws rows; every other relat
     d.run(L.pair(pa, rel === "family" ? pc : pb, { rel }));
     const f = d.W.LQDeepPage ? d.W.LQDeepPage.facts : null;
     if (f) await p.show(f);
-    if (rel === "couple") {
+    if (["family", "friends", "business"].includes(rel)) { // relock3 (S47, owner entry 191): the relation-neutral compatn rows
+      assert.equal(deepBlock(p.container).length, 1, rel + ": drawn"); assert.equal(deepBlock(p.container)[0].getAttribute("data-system"), "compatn", rel);
+      assert.ok(paths(p).slice(1).length >= 1 && paths(p).slice(1).every(x => x.startsWith("compatn/th/")), rel + ": only compatn files");
+    } else if (rel === "couple") {
       assert.equal(deepBlock(p.container).length, 1, "couple: drawn");
       assert.ok(p.requests.length >= 2 && deepBlock(p.container)[0].querySelectorAll(".lq-deep-item").length === 1, "couple: one row in the open area");
     } else {

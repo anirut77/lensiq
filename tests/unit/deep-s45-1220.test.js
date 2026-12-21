@@ -23,6 +23,10 @@
 //   T3 digests (all languages): tarot Y6T0TzAnovcTVIIFJevCvA -> SGUNRLUQF7fV3CNR3d22Gx, birthday knSPjnXQR-z4kG3Wwag-OR ->
 //   IE7Da1dDVW6fhmGPuOMnWE, zodiac cbWGhsBz9iX4MeKiwcWRJP -> Nec2BwxLRnxy4NiVS5aZdL, palm sIlI5xuqxZAJFH9qVHhbGr ->
 //   0vOja3zIRy498KmkNqkIxp, face hym8z4S-T1sKYEcIQkl5WC -> Wso3TR4P1NZH8RDUOYjJrJ. Count / digest only.
+// RE-LOCK relock3 (2026-12-21, slot S47 deep-s47-1221 on main ec17c422, OWNER APPROVED owner entry 191 (2026-12-21): new system compatn,
+//   relation-neutral pair rows, Thai only; ~/LENSIQ-field/evals/deep-s45-1220/relock3/): ALL + compatn (17, last); T1 Thai counts + compatn 136 (the
+//   16 unchanged), rows 7953 -> 8089, rejected 149 -> 160: the 149 EN / ZH rejects as before + 11 Thai compatn rows (R02-ambiguous / R07 / R08 only),
+//   missing 184 -> 195; T3 PIN + compatn (the 16 pins unchanged). Equal or stricter.
 const test = require("node:test");
 const assert = require("node:assert/strict");
 const fs = require("node:fs");
@@ -32,7 +36,7 @@ const crypto = require("node:crypto");
 const ROOT = path.join(__dirname, "..", "..");
 const DEEP = path.join(ROOT, "deep");
 const ALL = ["tarot", "birthday", "zodiac", "palm", "face", "astro", "compat", "iching", "pet", "taksa", "lek7", "dream", "luckycolor", "lifegraph",
-  "planner", "numbers"];
+  "planner", "numbers", "compatn"]; // relock3 (S47, owner entry 191)
 const json = rel => JSON.parse(fs.readFileSync(path.join(DEEP, rel), "utf8"));
 const INDEX = json("index.json"), MAN = json("manifest.json");
 function committed() {
@@ -56,15 +60,18 @@ const FIX7 = ["face.zone.lower.family.na", "face.zone.balanced.overview.na", "fa
 test("T1 Thai counts unchanged from S42p; EN / ZH counts; only EN / ZH R08 / R09 rejects (relock1)", () => {
   assert.deepEqual(Object.keys(INDEX.files), ALL);
   const count = s => ROWS.filter(r => r.system === s && r.lang === "th").length; // relock1 (S44c): the Thai rows, unchanged
-  assert.deepEqual(ALL.map(count), [1092, 56, 84, 267, 348, 207, 147, 210, 153, 384, 63, 324, 99, 96, 252, 624]);
+  assert.deepEqual(ALL.map(count), [1092, 56, 84, 267, 348, 207, 147, 210, 153, 384, 63, 324, 99, 96, 252, 624, 136]); // relock3: + compatn
   // relock1 (S44c, OWNER APPROVED entry 189): + the EN / ZH rows of the five systems; 347 EN / ZH rows rejected (R08 / R09 only)
   const lc = (s, l) => ROWS.filter(r => r.system === s && r.lang === l).length;
   assert.deepEqual(["tarot", "birthday", "zodiac", "palm", "face"].map(s => [lc(s, "en"), lc(s, "zh")]), [[1016, 1087], [51, 56], [74, 84], [238, 266], [327, 348]]);
-  assert.equal(ROWS.length, 7953);
-  assert.equal(MAN.totals.rows, 7953);
-  assert.equal(MAN.import.rejected.length, 149);
-  assert.ok(MAN.import.rejected.every(x => /\.(en|zh)$/.test(x.row_id) && x.rules.every(r => /^(R0[789]-|R04-replace-orphan$)/.test(r))));
-  assert.equal(MAN.import.missing.length, 184);
+  assert.equal(ROWS.length, 8089); // relock3
+  assert.equal(MAN.totals.rows, 8089);
+  assert.equal(MAN.import.rejected.length, 160); // relock3: + 11 Thai compatn rows
+  const cn = MAN.import.rejected.filter(x => /^compatn\..*\.na$/.test(x.row_id)), enzh = MAN.import.rejected.filter(x => !cn.includes(x));
+  assert.equal(cn.length, 11); assert.ok(cn.every(x => x.rules.every(r => /^(R0[78]-|R02-ambiguous$)/.test(r))), "relock3: compatn rejects");
+  assert.equal(enzh.length, 149);
+  assert.ok(enzh.every(x => /\.(en|zh)$/.test(x.row_id) && x.rules.every(r => /^(R0[789]-|R04-replace-orphan$)/.test(r))));
+  assert.equal(MAN.import.missing.length, 195); // relock3: + 11 compatn keys
 });
 
 test("T2 the fix7 rows are committed; the author-style phrases are gone from every row", () => {
@@ -83,7 +90,8 @@ test("T3 per-system digests of the S45 import", () => {
   const PIN = { tarot: "SGUNRLUQF7fV3CNR3d22Gx", birthday: "IE7Da1dDVW6fhmGPuOMnWE", zodiac: "Nec2BwxLRnxy4NiVS5aZdL", palm: "0vOja3zIRy498KmkNqkIxp",
     face: "Wso3TR4P1NZH8RDUOYjJrJ", astro: "sGXUzQAIxuRbBR8IAjS4ut", compat: "DbbXRFYFBL0elNvBX0ODZ4", iching: "qP-Z3sT0TR6D9UnRQ7rOG3",
     pet: "lcL-s5PXc8ylVE6RRkupgv", taksa: "Stvg4416nc6vGBArbf2KBT", lek7: "g0nkYjcghN6QTZFuSZAq3u", dream: "SoxMHYZgoodx83j97TPIgu",
-    luckycolor: "lmyBJIaG7nwbblGNz5dMOe", lifegraph: "g_C-HPx2w_n5NVfiU3s9lm", planner: "jHXmqsg9qvxeQZWfx0SzwA", numbers: "AD52wsYqHfaljEzm-ulZCl" };
+    luckycolor: "lmyBJIaG7nwbblGNz5dMOe", lifegraph: "g_C-HPx2w_n5NVfiU3s9lm", planner: "jHXmqsg9qvxeQZWfx0SzwA", numbers: "AD52wsYqHfaljEzm-ulZCl",
+    compatn: "2_j0HNMez3X0Vi4qmDNnKv" }; // relock3: + compatn
   const got = {};
   for (const [s, L] of Object.entries(INDEX.files)) {
     const h = crypto.createHash("sha256");

@@ -53,6 +53,10 @@
 //   238 / 266, face 299 / 344 -> 327 / 348; rejected 347 -> 149; byRule R08 / R09 map -> {R04-replace-orphan 2, R08-unsafe 132, R07-deep
 //   6, R07-action 3, R09-finance 2, R09-purchase 3, R08-hardlimit 2, R09-medical 1} (R07 of rewritten rows under the unchanged EN / ZH
 //   table; 2 fixlang ids naming no base row); missing 378 -> 184. Count-only.
+// RE-LOCK relock9 (2026-12-21, slot S47 deep-s47-1221 on main ec17c422, OWNER APPROVED owner entry 191 (2026-12-21): new system compatn,
+//   relation-neutral pair rows, Thai only; ~/LENSIQ-field/evals/deep-s42l-1219/relock9/): ALL + compatn (17, last; L2 the importer knows 17 systems);
+//   L4 the counts of the S47 import: Thai counts + compatn 136 (the other 16 and EN / ZH unchanged), rows 7953 -> 8089, rejected 149 -> 160, byRule
+//   R08-unsafe 132 -> 137, R07-deep 6 -> 7, + R02-ambiguous 6, missing 184 -> 195. Equal or stricter.
 const test = require("node:test");
 const assert = require("node:assert/strict");
 const fs = require("node:fs");
@@ -71,7 +75,7 @@ const DP = require(path.join(ROOT, "fortune-deep.js"));
 const AREAS = ["overview", "love", "work", "money", "wellbeing", "family", "study"];
 const ELEVEN = ["tarot", "birthday", "zodiac", "palm", "face", "astro", "compat", "iching", "pet", "taksa", "lek7"];
 const B5 = ["dream", "luckycolor", "lifegraph", "planner", "numbers"];
-const ALL = ELEVEN.concat(B5);
+const ALL = ELEVEN.concat(B5, ["compatn"]); // relock9 (S47, owner entry 191)
 
 const tmp = () => fs.mkdtempSync(path.join(os.tmpdir(), "deep-s42l-"));
 const run = (tool, args) => spawnSync(process.execPath, [tool, ...args], { encoding: "utf8", timeout: 240000 });
@@ -204,17 +208,18 @@ test("L4 the committed deep/: 16 systems, counts, rejects, re-id outcome", async
   const count = s => ROWS.filter(r => r.system === s && r.lang === "th").length; // relock6 (S44b): Thai rows; EN / ZH below
   // relock2 (S42m, owner entry 183 + standing approval 173): the counts of the S42m import (24 compat / pet re-id rows accepted)
   // relock5 (S42p, standing approval owner entry 173; fix6 of owner entry 184): the counts of the S42p import
-  assert.deepEqual(ALL.map(count), [1092, 56, 84, 267, 348, 207, 147, 210, 153, 384, 63, 324, 99, 96, 252, 624]);
+  assert.deepEqual(ALL.map(count), [1092, 56, 84, 267, 348, 207, 147, 210, 153, 384, 63, 324, 99, 96, 252, 624, 136]); // relock9: + compatn
   // relock6 (S44b, OWNER APPROVED entry 189): + the EN / ZH rows of the five systems; the Thai counts above unchanged
   const lc = (s, l) => ROWS.filter(r => r.system === s && r.lang === l).length;
   assert.deepEqual(["tarot", "birthday", "zodiac", "palm", "face"].map(s => [lc(s, "en"), lc(s, "zh")]), [[1016, 1087], [51, 56], [74, 84], [238, 266], [327, 348]]);
-  assert.equal(ROWS.length, 7953);
-  assert.equal(MAN.totals.rows, 7953);
-  assert.equal(MAN.import.rejected.length, 149); // relock6: EN / ZH rows failing R08 / R09 stay rejected (S46)
+  assert.equal(ROWS.length, 8089); // relock9
+  assert.equal(MAN.totals.rows, 8089);
+  assert.equal(MAN.import.rejected.length, 160); // relock6: EN / ZH rows failing R08 / R09 stay rejected (S46); relock9: + 11 compatn
   const byRule = {};
   for (const x of MAN.import.rejected) for (const r of x.rules) byRule[r] = (byRule[r] || 0) + 1;
-  assert.deepEqual(byRule, { "R04-replace-orphan": 2, "R08-unsafe": 132, "R07-deep": 6, "R07-action": 3, "R09-finance": 2, "R09-purchase": 3, "R08-hardlimit": 2, "R09-medical": 1 }); // relock6
-  assert.equal(MAN.import.missing.length, 184); // relock6: + the EN / ZH coverage gaps
+  assert.deepEqual(byRule, { "R04-replace-orphan": 2, "R08-unsafe": 137, "R07-deep": 7, "R07-action": 3, "R09-finance": 2, "R09-purchase": 3, "R08-hardlimit": 2, "R09-medical": 1,
+    "R02-ambiguous": 6 }); // relock6, relock9
+  assert.equal(MAN.import.missing.length, 195); // relock6: + the EN / ZH coverage gaps; relock9: + 11 compatn keys
   const have = new Set(ROWS.map(r => r.row_id)), rej = new Map(MAN.import.rejected.map(x => [x.row_id, x.rules]));
   for (const x of MAN.import.rejected) assert.ok(!have.has(x.row_id), "rejected but committed: " + x.row_id);
   // relock2 (S42m, owner entry 183): the pet / compat re-id rows (full key paths) are accepted: all 24 committed, none listed rejected

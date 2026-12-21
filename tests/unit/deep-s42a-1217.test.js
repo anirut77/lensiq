@@ -328,7 +328,8 @@ test("D8 determinism: input order changes neither the errors nor the bytes", asy
 // relock1 (S42h, owner entry 176, parked 151): the eleven importer systems (batch 4 adds astro / compat / iching / pet / taksa / lek7)
 // relock2 (S42l, owner entries 179 / 181): the sixteen importer systems (batch 5 adds dream / luckycolor / lifegraph / planner / numbers)
 // relock3 (S42l): the same pattern, wrapped to the 200-character line rule
-const FILE_RE = new RegExp(/^(index|manifest)\.json$|^(tarot|birthday|zodiac|palm|face|astro|compat|iching|pet|taksa|lek7|dream|luckycolor|lifegraph|planner|numbers)\//.source +
+// relock4 (S47, owner entry 191): the seventeen importer systems (compatn after numbers)
+const FILE_RE = new RegExp(/^(index|manifest)\.json$|^(tarot|birthday|zodiac|palm|face|astro|compat|iching|pet|taksa|lek7|dream|luckycolor|lifegraph|planner|numbers|compatn)\//.source +
   /(th|en|zh)\/(overview|love|work|money|wellbeing|family|study)\.json$/.source);
 
 test("D9 never split by item: one file per system x language x area", async () => {

@@ -1,0 +1,314 @@
+"use strict";
+// tests/unit/deep-s47-1221.test.js — slot S47, owner entry 191 (OWNER APPROVED 2026-12-21: parked 163), on main ec17c422.
+// Written and locked BEFORE the code (~/LENSIQ-field/evals/deep-s47-1221/, evals-locks/deep-s47-1221.sha256). No row text in this file.
+// compatn: the relation-neutral pair rows (Thai only; content/deep/compatn-all.jsonl), a 17th system after numbers, with the same ids
+// and the same qualified rule as compat (CAT.money / CAT.work; the bare money / work stay R02-ambiguous). Quality rules R01-R14, the
+// EN / ZH table, the caps (17 MiB) and no precache: unchanged. The import (the S46 input + compatn-all.jsonl, --replace fixlang):
+//   node tools/deep-import.mjs --in X/in --replace X/fixlang --strict --partial --out deep
+//   136 compatn rows pass; 11 are rejected (6 R02-ambiguous bare money.* / work.*, 5 R08-unsafe, 1 R07-deep; Codex queue 99e).
+// compat-ui.js deep(): couple -> compat exactly as before (topic love, "couple" last); family / friends / business -> compatn
+// (topic family / overview / work, no "couple" item); a group and every other relation: nothing. All behind LENSIQ_FORTUNE_DEEP
+// (?beta=1). Group readings stay off (their rows would speak to more than two people: not decided here).
+//   N1 importer: SYSTEMS / COVER end with compatn (orientation na, no dates, overview + 2); kb.compatn = kb.compat (ids, ambiguous)
+//   N2 committed data: 17 systems, compatn Thai only, 136 rows per area as imported, the 11 rejects and their rules, totals,
+//      missing; every other system byte-identical to main ec17c422 (digests); size <= 17 MiB, per-file caps; compatn digest
+//   N3 compatn rows are relation-neutral: no romantic-couple word in any text field
+//   N4 compat-ui.js deep(): the relation map, exact facts, the gates (switch, crisis, calm, distress, group, unknown)
+//   N5 fortune-deep.js: SYSTEM_OF / FILE_RE / fileOf / keysOf for compatn; show() draws compatn rows from compatn/th/<area>.json;
+//      EN / ZH draw nothing and fetch nothing; compatn facts never through a FortuneAI reading
+//   N6 real compat.js pair readings through the page: couple -> compat rows, family / friends / business -> compatn rows only
+//   N7 shipping: fortune-deep.js?v=6 in the beta block, lensiq-config.js?v=39 on every page, compat-ui.js?v=6 on compat.html
+// RE-LOCK relock1 (2026-12-21, slot S47, same branch before push; ~/LENSIQ-field/evals/deep-s47-1221/relock1/): format only: one N7 line
+//   of 204 characters wrapped to the 200-character rule. No assertion changed.
+const test = require("node:test");
+const assert = require("node:assert/strict");
+const fs = require("node:fs");
+const path = require("node:path");
+const vm = require("node:vm");
+const zlib = require("node:zlib");
+const crypto = require("node:crypto");
+const { pathToFileURL } = require("node:url");
+
+const ROOT = path.join(__dirname, "..", "..");
+const DEEP = path.join(ROOT, "deep");
+const read = f => fs.readFileSync(path.join(ROOT, f), "utf8");
+const D = () => import(pathToFileURL(path.join(ROOT, "tools", "deep-import.mjs")).href);
+const DP = require(path.join(ROOT, "fortune-deep.js"));
+const CK = require(path.join(ROOT, "compat-kb.js"));
+const AREAS = ["overview", "love", "work", "money", "wellbeing", "family", "study"];
+const ALL = ["tarot", "birthday", "zodiac", "palm", "face", "astro", "compat", "iching", "pet", "taksa", "lek7", "dream", "luckycolor", "lifegraph",
+  "planner", "numbers", "compatn"];
+const json = rel => JSON.parse(fs.readFileSync(path.join(DEEP, rel), "utf8"));
+const INDEX = json("index.json"), MAN = json("manifest.json");
+const deepFile = rel => json(rel.replace(/\?.*$/, ""));
+const yes = () => true;
+const ROWS = [];
+for (const [system, L] of Object.entries(INDEX.files)) for (const [lang, A] of Object.entries(L)) for (const [area, f] of Object.entries(A)) {
+  for (const [id, o] of Object.entries(deepFile(f).items)) for (const [ori, r] of Object.entries(o)) ROWS.push({ system, item_id: id, area, orientation: ori, lang, ...r });
+}
+// the reading text; the heading (item_th) is the KB's own label of the signal, shared with compat, and is not scanned
+const textsOf = r => [r.why, ...r.deep_points, r.time_hint, ...r.actions, ...r.question_hooks];
+
+test("N1 importer: SYSTEMS / COVER end with compatn; kb.compatn has the ids and ambiguous ids of compat", async () => {
+  const d = await D();
+  assert.deepEqual(Object.keys(d.SYSTEMS), ALL);
+  assert.deepEqual(Object.keys(d.COVER), ALL);
+  assert.deepEqual(d.SYSTEMS.compatn, { orient: ["na"], noDates: true });
+  assert.deepEqual(d.COVER.compatn, { required: ["overview"], count: 3 });
+  const kb = d.loadKB();
+  assert.deepEqual(kb.compatn.ids, kb.compat.ids);
+  assert.deepEqual([...kb.compatn.ambiguous].sort(), ["money", "work"]);
+  for (const id of ["CAT.money", "CAT.work"]) assert.ok(kb.compatn.index.has(id), id);
+  for (const id of ["money", "work"]) assert.equal(kb.compatn.index.has(id), false, id);
+});
+
+test("N2 committed data: 17 systems, compatn Thai only with 136 rows, its 11 rejects, totals; other systems unchanged; caps", () => {
+  assert.deepEqual(Object.keys(INDEX.files), ALL);
+  assert.deepEqual(Object.keys(INDEX.files.compatn), ["th"]);
+  const cn = ROWS.filter(r => r.system === "compatn");
+  assert.equal(cn.length, 136);
+  assert.ok(cn.every(r => r.lang === "th" && r.orientation === "na" && r.status === "draft"));
+  assert.deepEqual(AREAS.map(a => cn.filter(r => r.area === a).length), [46, 27, 17, 12, 5, 27, 2]);
+  const ids = [...new Set(cn.map(r => r.item_id))].sort();
+  const want = Object.keys(CK.S).concat(CK.CATS.filter(c => c !== "money" && c !== "work"), ["couple", "team", "thai", "vedic", "western", "bazi"]).sort();
+  assert.deepEqual(ids, want, "every compat id except CAT.money / CAT.work (rejected, Codex queue 99e)");
+  const rej = MAN.import.rejected.filter(x => x.row_id.startsWith("compatn."));
+  assert.deepEqual(Object.fromEntries(rej.map(x => [x.row_id, x.rules.join(",")])), {
+    "compatn.thai.year.same.family.na": "R07-deep", "compatn.vedic.varna.love.na": "R08-unsafe", "compatn.vedic.yoni.love.na": "R08-unsafe",
+    "compatn.bazi.overview.na": "R08-unsafe", "compatn.couple.love.na": "R08-unsafe", "compatn.money.overview.na": "R02-ambiguous,R08-unsafe",
+    "compatn.work.overview.na": "R02-ambiguous", "compatn.work.work.na": "R02-ambiguous", "compatn.money.money.na": "R02-ambiguous",
+    "compatn.money.family.na": "R02-ambiguous", "compatn.work.study.na": "R02-ambiguous" });
+  const have = new Set(ROWS.map(r => r.row_id));
+  for (const x of MAN.import.rejected) assert.ok(!have.has(x.row_id), "rejected and absent: " + x.row_id);
+  assert.equal(ROWS.length, 8089); assert.equal(MAN.totals.rows, 8089);
+  assert.equal(MAN.import.rejected.length, 160);
+  assert.equal(MAN.import.missing.length, 195);
+  assert.equal(MAN.import.missing.filter(x => String(x).startsWith("compatn.")).length, 11);
+  let total = 0;
+  for (const p of fs.readdirSync(DEEP, { recursive: true })) {
+    const f = path.join(DEEP, p);
+    if (!fs.statSync(f).isFile()) continue;
+    const b = fs.readFileSync(f);
+    total += b.length;
+    if (String(p).includes(path.sep)) assert.ok(b.length <= 600 * 1024 && zlib.gzipSync(b, { level: 9 }).length <= 150 * 1024, p);
+  }
+  assert.ok(total <= 17 * 1024 * 1024, "deep/ total " + total);
+  const digest = s => {
+    const L = INDEX.files[s], h = crypto.createHash("sha256");
+    for (const l of Object.keys(L).sort()) for (const a of Object.keys(L[l]).sort()) {
+      const p = L[l][a].replace(/\?.*$/, "");
+      h.update(p + "\0");
+      h.update(fs.readFileSync(path.join(DEEP, p)));
+    }
+    return h.digest("base64url").slice(0, 22);
+  };
+  assert.deepEqual(Object.fromEntries(ALL.map(s => [s, digest(s)])), { tarot: "SGUNRLUQF7fV3CNR3d22Gx", birthday: "IE7Da1dDVW6fhmGPuOMnWE",
+    zodiac: "Nec2BwxLRnxy4NiVS5aZdL", palm: "0vOja3zIRy498KmkNqkIxp", face: "Wso3TR4P1NZH8RDUOYjJrJ", astro: "sGXUzQAIxuRbBR8IAjS4ut",
+    compat: "DbbXRFYFBL0elNvBX0ODZ4", iching: "qP-Z3sT0TR6D9UnRQ7rOG3", pet: "lcL-s5PXc8ylVE6RRkupgv", taksa: "Stvg4416nc6vGBArbf2KBT",
+    lek7: "g0nkYjcghN6QTZFuSZAq3u", dream: "SoxMHYZgoodx83j97TPIgu", luckycolor: "lmyBJIaG7nwbblGNz5dMOe", lifegraph: "g_C-HPx2w_n5NVfiU3s9lm",
+    planner: "jHXmqsg9qvxeQZWfx0SzwA", numbers: "AD52wsYqHfaljEzm-ulZCl", compatn: "2_j0HNMez3X0Vi4qmDNnKv" }, "16 systems as on main; compatn new");
+});
+
+test("N3 compatn rows are relation-neutral: no romantic-couple word in any reading text", () => {
+  const ROMANCE = new RegExp(["คนรัก", "แฟน", "ชีวิตคู่", "คู่รัก", "สามี", "ภรรยา", "คู่ครอง", "แต่งงาน", "จีบ", "รักใคร่", "โรแมนติก", "คู่ชีวิต",
+    "ความรัก"].join("|"));
+  const cn = ROWS.filter(r => r.system === "compatn");
+  assert.ok(cn.length > 0);
+  for (const r of cn) for (const t of textsOf(r)) assert.doesNotMatch(t, ROMANCE, r.row_id);
+});
+
+/* ---------------- compat-ui.js deep() with stand-ins (as tests/unit/deep-s42o-1219.test.js) ---------------- */
+const bodyOf = (src, start) => { const i = src.indexOf(start); assert.ok(i >= 0, start); return src.slice(i, src.indexOf("\n  }\n", src.indexOf("function deep(", i)) + 4); };
+const COMPAT_SRC = bodyOf(read("compat-ui.js"), "  function deep(r, res) {");
+function compatDeep({ on = true, crisis = false, calm = false, distress = false, show = true } = {}) {
+  const shown = [], W = { LENSIQ_FORTUNE_DEEP: on, LQDeepPage: "old" }, Dc = {};
+  if (show) W.LQDeep = { show: (h, f) => shown.push([h, f]) };
+  const CR = () => ({ calmOn: () => calm, distress: () => distress });
+  const deep = new Function("W", "D", "CR", "crisisOn", COMPAT_SRC + "\nreturn deep;")(W, Dc, CR, () => crisis);
+  const host = { nodeType: 1 };
+  return { W, shown, host, run: res => { deep(host, res); return shown.length ? shown[shown.length - 1][1] : null; } };
+}
+const sig = (id, w) => ({ m: "thai", id, cats: ["communication"], pol: "fit", w });
+const pairRes = rel => ({ kind: "pair", rel, methods: { thai: { signals: [sig("thai.day.mitr", 2), sig("thai.year.six", 1)] },
+  bazi: { signals: [sig("bazi.combo", 2.5)] }, vedic: { signals: [] }, western: { off: true, signals: [] } },
+  categories: Object.fromEntries(CK.CATS.map(c => [c, { lean: "fit" }])) });
+const SIG_ITEMS = [{ id: "bazi.combo", label: "", strength: 1 }, { id: "thai.day.mitr", label: "", strength: 0.99 }, { id: "thai.year.six", label: "", strength: 0.98 },
+  ...CK.CATS.map((c, i) => ({ id: "CAT." + c, label: "", strength: 0.5 - i * 0.01 }))];
+
+test("N4 compat-ui.js deep(): couple -> compat as before; family / friends / business -> compatn; everything else nothing", () => {
+  const ok = compatDeep(), f = ok.run(pairRes("couple"));
+  assert.deepEqual(f, { domain: "compat", topic: "love", items: SIG_ITEMS.concat([{ id: "couple", label: "", strength: 0.1 }]) }, "couple unchanged");
+  assert.deepEqual(ok.W.LQDeepPage, { host: ok.host, facts: f });
+  for (const [rel, topic] of [["family", "family"], ["friends", "overview"], ["business", "work"]]) {
+    const g = compatDeep(), h = g.run(pairRes(rel));
+    assert.deepEqual(h, { domain: "compatn", topic, items: SIG_ITEMS }, rel + ": compatn, no couple item");
+    assert.deepEqual(g.W.LQDeepPage, { host: g.host, facts: h }, rel);
+  }
+  for (const rel of ["partners", "team", "household", "friend", "", undefined, "Couple", "Family", "__proto__", "toString", "hasOwnProperty"]) {
+    const g = compatDeep();
+    assert.equal(g.run(pairRes(rel)), null, String(rel)); assert.equal(g.W.LQDeepPage, null, rel + ": cleared"); assert.equal(g.shown.length, 0, String(rel));
+  }
+  for (const rel of ["couple", "family", "friends", "business"]) {
+    for (const [o, res, why] of [[{ on: false }, pairRes(rel), "switch off"], [{ on: "true" }, pairRes(rel), "switch not exactly true"],
+      [{ crisis: true }, pairRes(rel), "crisis"], [{ calm: true }, pairRes(rel), "calm"], [{ distress: true }, pairRes(rel), "distress"],
+      [{}, { kind: "group", rel, categories: {}, pairs: [] }, "a group"], [{}, null, "no reading"]]) {
+      const x = compatDeep(o);
+      assert.equal(x.run(res), null, rel + " " + why); assert.equal(x.W.LQDeepPage, null, rel + " " + why + ": cleared");
+    }
+  }
+  const late = compatDeep({ show: false });
+  late.run(pairRes("friends"));
+  assert.equal(late.W.LQDeepPage.facts.domain, "compatn", "fortune-deep not loaded yet: the facts wait in LQDeepPage");
+  assert.doesNotMatch(COMPAT_SRC, /innerHTML|fetch|localStorage|sendBeacon|textContent/, "no markup, network or storage");
+});
+
+/* ---------------- fortune-deep.js on a stand-in page (as tests/unit/deep-s42o-1219.test.js) ---------------- */
+const kk = (item, alt) => Object.assign({ item, orient: "na", name: "" }, alt ? { alt } : {});
+const keys = (domain, ids) => DP.keysOf({ domain, topic: "overall", items: ids.map((id, i) => ({ id, label: "", strength: 1 - i * 0.01 })) });
+const file = (s, a) => { const f = DP.fileOf(INDEX, s, "th", a); return f ? deepFile(f) : null; };
+test("N5a SYSTEM_OF / FILE_RE / fileOf / keysOf: compatn with CAT.<category> and the bare category as alt; every id reaches a row", () => {
+  assert.equal(DP.SYSTEM_OF.compatn, "compatn"); assert.equal(DP.SYSTEM_OF.compat, "compat");
+  for (const a of AREAS) {
+    assert.equal(DP.fileOf(INDEX, "compatn", "th", a), INDEX.files.compatn.th[a], a);
+    assert.ok(DP.FILE_RE.test(INDEX.files.compatn.th[a]), a);
+    for (const l of ["en", "zh"]) assert.equal(DP.fileOf(INDEX, "compatn", l, a), null, l + " " + a);
+  }
+  assert.deepEqual(keys("compatn", ["thai.day.mitr", "CAT.money", "CAT.communication"]), { system: "compatn", one: true,
+    keys: [kk("thai.day.mitr"), kk("CAT.money", "money"), kk("CAT.communication", "communication")] });
+  const anyArea = k => AREAS.filter(a => DP.rowsFor(file("compatn", a), [k], yes, true).length);
+  for (const id of Object.keys(CK.S).concat(CK.CATS.filter(c => c !== "money" && c !== "work").map(c => "CAT." + c))) {
+    assert.ok(anyArea(keys("compatn", [id]).keys[0]).length >= 1, "compatn " + id);
+  }
+  for (const c of ["money", "work"]) assert.deepEqual(anyArea(kk("CAT." + c, c)), [], "CAT." + c + ": no row yet, never the bare ambiguous id");
+});
+
+function makeDom() {
+  class El {
+    constructor(tag) { this.tagName = String(tag).toUpperCase(); this.nodeType = 1; this.children = []; this.attrs = {}; this._t = ""; this.className = ""; this.parentElement = null; }
+    set innerHTML(v) { throw new Error("innerHTML used"); }
+    get innerHTML() { throw new Error("innerHTML read"); }
+    insertAdjacentHTML() { throw new Error("insertAdjacentHTML used"); }
+    set textContent(v) { for (const c of this.children) c.parentElement = null; this.children = []; this._t = String(v); }
+    get textContent() { return this._t + this.children.map(c => c.textContent).join(""); }
+    appendChild(c) { if (c.parentElement) c.remove(); c.parentElement = this; this.children.push(c); return c; }
+    insertBefore(c, ref) { if (!ref) return this.appendChild(c); if (c.parentElement) c.remove(); c.parentElement = this; this.children.splice(this.children.indexOf(ref), 0, c); return c; }
+    remove() { const p = this.parentElement; if (p) { p.children = p.children.filter(x => x !== this); this.parentElement = null; } }
+    setAttribute(k, v) { this.attrs[k] = String(v); }
+    getAttribute(k) { return k in this.attrs ? this.attrs[k] : null; }
+    hasAttribute(k) { return k in this.attrs; }
+    addEventListener() {}
+    get isConnected() { let e = this; while (e.parentElement) e = e.parentElement; return e === docEl; }
+    matches(sel) { return sel.split(",").map(s => s.trim()).some(s => (s[0] === "." ? (" " + this.className + " ").includes(" " + s.slice(1) + " ") : this.tagName === s.toUpperCase())); }
+    querySelectorAll(sel) { const out = []; const walk = e => { for (const c of e.children) { if (c.matches(sel)) out.push(c); walk(c); } }; walk(this); return out; }
+    querySelector(sel) { return this.querySelectorAll(sel)[0] || null; }
+  }
+  const docEl = new El("html"), head = docEl.appendChild(new El("head")), body = docEl.appendChild(new El("body"));
+  const doc = { documentElement: docEl, head, body, readyState: "complete", currentScript: { src: "https://site.example/lq/fortune-deep.js?v=1" },
+    createElement: t => new El(t), getElementById: id => docEl.querySelectorAll("style").find(e => e.id === id) || null,
+    querySelectorAll: s => docEl.querySelectorAll(s), addEventListener() {} };
+  docEl.attrs.lang = "th";
+  return doc;
+}
+const flush = async () => { for (let i = 0; i < 20; i++) await new Promise(r => setImmediate(r)); };
+function page({ lang = "th" } = {}) {
+  const doc = makeDom();
+  doc.documentElement.lang = lang; doc.documentElement.attrs.lang = lang;
+  const requests = [], hooks = [];
+  const fetch = url => {
+    requests.push(String(url));
+    const u = new URL(url), rel = u.pathname.replace(/^\/lq\/deep\//, "");
+    const body = u.origin === "https://site.example" && u.pathname.startsWith("/lq/deep/") && fs.existsSync(path.join(DEEP, rel)) ? read("deep/" + rel) : null;
+    return Promise.resolve(body === null ? { ok: false, status: 404, json: () => Promise.reject(new Error("404")) } : { ok: true, json: () => Promise.resolve(JSON.parse(body)) });
+  };
+  const FA = {
+    interpret: facts => Promise.resolve({ lang, sections: [{ id: "overview", paragraphs: ["x"] }], domain: facts.domain }),
+    registerHooks: h => { hooks.push(h); return () => {}; },
+    safety: { isSafe: () => true }, straight: { hardLimit: () => false }, crisis: { allow: () => true }
+  };
+  const win = { document: doc, location: { href: "https://site.example/lq/compat.html", origin: "https://site.example", pathname: "/lq/compat.html" },
+    fetch, FortuneAI: FA, LENSIQ_FORTUNE_DEEP: true, LENSIQ_BETA: true, addEventListener() {} };
+  vm.runInNewContext(read("fortune-deep.js"), { window: win, URL, Promise, WeakMap, setInterval, clearInterval, setTimeout, clearTimeout, console });
+  const container = doc.body.appendChild(doc.createElement("div"));
+  const show = async f => { win.LQDeep.show(container, f); await flush(); };
+  const reading = async f => { const res = await FA.interpret(f); for (const h of hooks) h.decorate(container, res, res, {}); await flush(); };
+  const paths = () => requests.map(r => new URL(r).pathname.replace(/^\/lq\/deep\//, ""));
+  return { container, show, reading, requests, paths };
+}
+const block = c => c.querySelectorAll(".lq-deep");
+
+test("N5b show(): compatn facts draw compatn rows (the opened area first, one item); EN / ZH nothing; never through FortuneAI", async () => {
+  for (const [rel, area] of [["family", "family"], ["friends", "overview"], ["business", "work"]]) {
+    const f = compatDeep().run(pairRes(rel)), p = page();
+    await p.show(f);
+    const sec = block(p.container);
+    assert.equal(sec.length, 1, rel); assert.equal(sec[0].getAttribute("data-system"), "compatn", rel);
+    assert.deepEqual(p.paths(), ["index.json", "compatn/th/" + area + ".json"], rel);
+    const want = DP.rowsFor(file("compatn", area), DP.keysOf(f).keys, yes, true);
+    assert.equal(want.length, 1, rel + ": the data has a row");
+    const items = sec[0].querySelectorAll(".lq-deep-area")[0].querySelectorAll(".lq-deep-item");
+    assert.equal(items.length, 1, rel);
+    assert.ok(items[0].textContent.includes(file("compatn", area).items[want[0].item].na.why.trim()), rel + ": the strongest item with a row");
+    for (const lang of ["en", "zh"]) {
+      const q = page({ lang });
+      await q.show(f);
+      assert.equal(block(q.container).length, 0, rel + " " + lang); assert.equal(q.requests.length, 0, rel + " " + lang + ": no request");
+    }
+    const viaAI = page();
+    await viaAI.reading(f);
+    assert.equal(block(viaAI.container).length, 0, rel + ": through FortuneAI.interpret nothing"); assert.equal(viaAI.requests.length, 0);
+  }
+  const c = page();
+  await c.show(compatDeep().run(pairRes("couple")));
+  assert.equal(block(c.container)[0].getAttribute("data-system"), "compat", "couple still compat");
+  assert.ok(c.paths().every(x => !x.startsWith("compatn/")), "couple never fetches compatn");
+});
+
+let AE = null;
+function astronomy() {
+  if (AE) return AE;
+  const ctx = {}; ctx.window = ctx; ctx.globalThis = ctx; vm.createContext(ctx);
+  vm.runInContext(read("vendor/astronomy-engine/astronomy.browser.min.js"), ctx);
+  return (AE = ctx.Astronomy);
+}
+test("N6 real compat.js pair readings: couple -> compat rows; family / friends / business -> compatn rows; a group nothing", async () => {
+  const L = require(path.join(ROOT, "compat.js")), A = astronomy();
+  const pa = L.person({ y: 1984, m: 6, d: 9, time: { h: 9, mi: 15 }, tz: 7 }, { astronomy: A });
+  const pb = L.person({ y: 1987, m: 2, d: 23, time: null, tz: 7 }, { astronomy: A });
+  const pc = L.person({ y: 1958, m: 10, d: 2, time: null, tz: 7 }, { astronomy: A });
+  for (const [rel, sys] of [["couple", "compat"], ["family", "compatn"], ["friends", "compatn"], ["business", "compatn"]]) {
+    const d = compatDeep(), p = page();
+    d.run(L.pair(pa, rel === "family" ? pc : pb, { rel }));
+    const f = d.W.LQDeepPage && d.W.LQDeepPage.facts;
+    assert.ok(f && f.domain === sys, rel);
+    assert.equal(f.items.some(x => x.id === "couple"), rel === "couple", rel + ": the couple item only for a couple");
+    const K = DP.keysOf(f), hit = AREAS.filter(a => DP.rowsFor(file(sys, a), K.keys, yes, true).length);
+    assert.ok(hit.length >= 3, rel + ": rows in " + hit.join(","));
+    await p.show(f);
+    assert.equal(block(p.container).length, 1, rel + ": drawn");
+    assert.ok(p.paths().slice(1).every(x => x.startsWith(sys + "/th/")), rel + ": only " + sys + " files");
+  }
+  for (const rel of ["team", "partners", "household"]) {
+    const g = compatDeep();
+    assert.equal(g.run(L.group([pa, pb, pc], { rel })), null, "group " + rel); assert.equal(g.W.LQDeepPage, null);
+  }
+});
+
+/* ---------------- shipping ---------------- */
+test("N7 shipping: fortune-deep.js?v=6 in the beta block; lensiq-config.js?v=39 on every page; compat-ui.js?v=6", () => {
+  const cfg = read("lensiq-config.js");
+  assert.equal((cfg.match(/fortune-deep\.js\?v=\d+/g) || []).join(), "fortune-deep.js?v=6");
+  const pages = fs.readdirSync(ROOT).filter(f => f.endsWith(".html"));
+  let n = 0;
+  for (const p of pages) {
+    const s = read(p);
+    assert.doesNotMatch(s, /lensiq-config\.js\?v=(?!39")/, p);
+    n += (s.match(/lensiq-config\.js\?v=39"/g) || []).length;
+  }
+  for (const t of ["tools/cat-pages.mjs", "tools/promo-meta.mjs"]) {
+    const s = read(t);
+    assert.doesNotMatch(s, /lensiq-config\.js\?v=(?!39)/, t); n += (s.match(/lensiq-config\.js\?v=39/g) || []).length;
+  }
+  assert.equal(n, 101);
+  assert.equal((read("compat.html").match(/compat-ui\.js\?v=\d+/g) || []).join(), "compat-ui.js?v=6");
+  for (const f of ["nav.js", "sw.js"]) assert.doesNotMatch(read(f), /compatn|fortune-deep|deep\//, f + ": no precache");
+});

@@ -27,6 +27,9 @@
 // RE-LOCK relock4 (2026-12-19, slot S42o deep-s42o-1219, OWNER-APPROVED: owner inbox entry 183, phase 2: compat and pet wired through
 //   their pages' adapters; ~/LENSIQ-field/evals/deep-s42g-1218/relock4/): K7 compat / pet resolve to exactly the file the built index
 //   names (were null), like astro / iching / taksa / lek7; the other systems unchanged. Equal or stricter.
+// RE-LOCK relock5 (2026-12-21, slot S47 deep-s47-1221 on main ec17c422, OWNER APPROVED owner entry 191 (2026-12-21): new system compatn,
+//   relation-neutral pair rows, Thai only; ~/LENSIQ-field/evals/deep-s42g-1218/relock5/): K1 compatn follows batch 5 in SYSTEMS / COVER (orientation
+//   na, no dates, overview + 2, like compat). Equal or stricter.
 const test = require("node:test");
 const assert = require("node:assert/strict");
 const fs = require("node:fs");
@@ -80,8 +83,10 @@ test("K1 the five old systems keep their entries and order; the six new ones fol
   const d = await D();
   // relock1 (S42l, owner entries 179 / 181): batch 5 follows the eleven
   const B5 = ["dream", "luckycolor", "lifegraph", "planner", "numbers"];
-  assert.deepEqual(Object.keys(d.SYSTEMS), OLD.concat(NEW, B5));
-  assert.deepEqual(Object.keys(d.COVER), OLD.concat(NEW, B5));
+  // relock5 (S47, owner entry 191): compatn follows batch 5, with the entries of compat
+  assert.deepEqual(Object.keys(d.SYSTEMS), OLD.concat(NEW, B5, ["compatn"]));
+  assert.deepEqual(Object.keys(d.COVER), OLD.concat(NEW, B5, ["compatn"]));
+  assert.deepEqual(d.SYSTEMS.compatn, d.SYSTEMS.compat); assert.deepEqual(d.COVER.compatn, d.COVER.compat);
   assert.deepEqual(d.SYSTEMS.tarot, { orient: ["upright", "reversed"], noDates: true });
   assert.deepEqual(d.SYSTEMS.birthday, { orient: ["na"], noDates: false });
   assert.deepEqual(d.SYSTEMS.zodiac, { orient: ["na"], noDates: false });

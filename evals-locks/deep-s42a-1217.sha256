@@ -21,3 +21,9 @@ fec14bf0624ba9aae6c6a5d6417033099bbb6fe41bfb76dc1806c017c70fe234  tests/unit/dee
 399a5ff767cb7c538d7396dcfaf5ed6767b8fe21073e382f13b3e35f66de9828  relock3/REASON.txt
 7b93e8633b69c1cdaf914e66a0bb4022e2d62ca0e09002536af96207f966777a  tests/unit/deep-s42a-1217.test.js  # repo file (same commit as lock 2026-12-19T08:09:51Z; field: ~/LENSIQ-field/evals/deep-s42a-1217/relock3/tests/unit/deep-s42a-1217.test.js)
 # field only relock3/REASON.txt (lock 2026-12-19T08:09:51Z: no repo file uses it)
+# RE-LOCK relock4 (2026-12-21, branch integ-deep-s47-1221 on main ec17c422, OWNER APPROVED owner entry 191): S47 compatn, system list / counts / digests / pins only ... full reason: ~/LENSIQ-field/evals/deep-s42a-1217/relock4/REASON.txt
+# locked 2026-12-21T00:00:40Z (tools/eval-guard.mjs lock, 2 files)
+8968180189b6ca0a9c82c86a0a9cbc41e8b8a6bac28d19d674fc9595138fd47a  relock4/tests/unit/deep-s42a-1217.test.js
+1ee536ea9810272563038b20744cfe1248566d8086f1b98c1097d178c26fb874  relock4/REASON.txt
+8968180189b6ca0a9c82c86a0a9cbc41e8b8a6bac28d19d674fc9595138fd47a  tests/unit/deep-s42a-1217.test.js  # repo file (same commit as lock 2026-12-21T00:00:40Z; field: ~/LENSIQ-field/evals/deep-s42a-1217/relock4/tests/unit/deep-s42a-1217.test.js)
+# field only relock4/REASON.txt (lock 2026-12-21T00:00:40Z: no repo file uses it)

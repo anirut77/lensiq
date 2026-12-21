@@ -95,6 +95,10 @@
 //   rows for tarot / birthday / zodiac / palm / face under ?beta=1, per-language R07 table, item_name optional, deep/ cap 17 MiB;
 //   ~/LENSIQ-field/evals/ux-s10f-art4-1213/relock27/): F6 the combined pages + scripts digest 3eec405b... -> 76f5ff48... (lensiq-
 //   config.js fortune-deep.js?v=5 in the beta block, ?v=38 on the pages). No assertion changed.
+// RE-LOCK relock28 (2026-12-21, slot S47 deep-s47-1221 on main ec17c422, OWNER APPROVED owner entry 191 (2026-12-21): new system compatn,
+//   relation-neutral pair rows; ~/LENSIQ-field/evals/ux-s10f-art4-1213/relock28/): F6 the combined pages + scripts digest 76f5ff48... -> 4f7c32f3...:
+//   the pages' lensiq-config.js?v=38 -> ?v=39 (and compat.html compat-ui.js?v=5 -> ?v=6), lensiq-config.js fortune-deep.js?v=5 -> ?v=6; each changed
+//   file differs from main only in those ?v pins (checked); normal visitors get the same scripts as on main. No assertion changed, no pin removed.
 "use strict";
 const test = require("node:test");
 const assert = require("node:assert/strict");
@@ -280,7 +284,7 @@ test("F6 switch OFF: zero byte change; inert when off on a system page", () => {
     "cat-health.html", "cat-hr.html", "cat-marketing.html", "cat-security.html", "cat-studio.html"].concat(PAGES.map(p => p + ".html"));
   const d = crypto.createHash("sha256");
   for (const f of FILES) d.update(f + "\0" + sha(f) + "\n");
-  assert.equal(d.digest("hex"), "76f5ff48bee173278e0c0c4669476356aab9d7d1e33a310e6445682558e579f0", "pages + scripts as on main " +
+  assert.equal(d.digest("hex"), "4f7c32f328577872a8963b3295de4dd878e9ae493d5e2db5775497ef1121a547", "pages + scripts as on main " +
     "(S44b relock27: lensiq-config.js fortune-deep.js?v=5 in the beta block + ?v=38 on the pages, owner entry 189; " +
     "S42h relock23: tools/build-site.mjs deep/ system segment [a-z][a-z0-9]* for lek7, owner entry 176; " +
     "S42b2 relock22: lensiq-config.js comments moved to docs, same syntax tree, owner entries 164 / 170; " +

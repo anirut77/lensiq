@@ -69,3 +69,9 @@ bcb6053acf7cb6e09d09c00b7f33d0547b606c549425c7e4b4297d90e242e70e  tests/unit/ux-
 231fa1dac95bf2b9d59f19ea24e44cdbc9ffd9f8161de8bd14731f38a1f9377a  relock16/REASON.txt
 956c129982e05b449932630994f2a4c0e019e7b602b7d6e8540229463f6b7831  tests/unit/ux-s15-site-1214.test.js  # repo file (same commit as lock 2026-12-20T03:29:21Z; field: ~/LENSIQ-field/evals/ux-s15-site-1214/relock16/tests/unit/ux-s15-site-1214.test.js)
 # field only relock16/REASON.txt (lock 2026-12-20T03:29:21Z: no repo file uses it)
+# RE-LOCK relock17 (2026-12-21, branch integ-deep-s47-1221 on main ec17c422, OWNER APPROVED owner entry 191): S47 compatn, system list / counts / digests / pins only ... full reason: ~/LENSIQ-field/evals/ux-s15-site-1214/relock17/REASON.txt
+# locked 2026-12-21T00:10:45Z (tools/eval-guard.mjs lock, 2 files)
+461073f817acd454414a0394bf9178e836bdfacc28b61d183c27a36f61c38e8e  relock17/tests/unit/ux-s15-site-1214.test.js
+a23328a75210d5ff003ce513345737be934d318956d69bc6df27f0338fea2bfe  relock17/REASON.txt
+461073f817acd454414a0394bf9178e836bdfacc28b61d183c27a36f61c38e8e  tests/unit/ux-s15-site-1214.test.js  # repo file (same commit as lock 2026-12-21T00:10:45Z; field: ~/LENSIQ-field/evals/ux-s15-site-1214/relock17/tests/unit/ux-s15-site-1214.test.js)
+# field only relock17/REASON.txt (lock 2026-12-21T00:10:45Z: no repo file uses it)

@@ -42,6 +42,10 @@
 //   R08 / R09) + standing approval 173; importer and rules unchanged; ~/LENSIQ-field/evals/deep-s42p-1220/relock4/): P2 rows, EN / ZH
 //   counts, rejected 347 -> 149, missing 378 -> 184, the allowed rejected-rule pattern /^R0[89]-/ -> /^(R0[789]-|R04-replace-orphan$)/.
 //   P4 digests birthday / zodiac / palm / face as in deep-s42m relock7. Count / digest only.
+// RE-LOCK relock5 (2026-12-21, slot S47 deep-s47-1221 on main ec17c422, OWNER APPROVED owner entry 191 (2026-12-21): new system compatn,
+//   relation-neutral pair rows, Thai only; ~/LENSIQ-field/evals/deep-s42p-1220/relock5/): ALL + compatn (17, last); P2 the counts of the S47 import:
+//   Thai counts + compatn 136 (the other 16 and EN / ZH unchanged), rows 7953 -> 8089, rejected 149 -> 160 (the EN / ZH rejects as before + 11 Thai
+//   compatn rows under R02-ambiguous / R07 / R08 only), missing 184 -> 195. Equal or stricter.
 const test = require("node:test");
 const assert = require("node:assert/strict");
 const fs = require("node:fs");
@@ -55,7 +59,7 @@ const ROOT = path.join(__dirname, "..", "..");
 const DEEP = path.join(ROOT, "deep");
 const LAYERS = path.join(ROOT, "tools", "deep-layers.mjs");
 const ALL = ["tarot", "birthday", "zodiac", "palm", "face", "astro", "compat", "iching", "pet", "taksa", "lek7", "dream", "luckycolor", "lifegraph",
-  "planner", "numbers"];
+  "planner", "numbers", "compatn"]; // relock5 (S47, owner entry 191)
 const line = (id, t) => JSON.stringify({ row_id: id, why: t });
 const run = args => spawnSync(process.execPath, [LAYERS, ...args], { encoding: "utf8", timeout: 120000 });
 
@@ -117,15 +121,18 @@ const SUPERSEDED = ["palm.minor.sun.yes.social.na", "palm.minor.marriage.no.soci
 test("P2 the committed deep/: counts, no rejects, numbers positional rows gone, fix rows in", () => {
   assert.deepEqual(Object.keys(INDEX.files), ALL);
   const count = s => ROWS.filter(r => r.system === s && r.lang === "th").length; // relock2 (S44b): Thai rows; EN / ZH below
-  assert.deepEqual(ALL.map(count), [1092, 56, 84, 267, 348, 207, 147, 210, 153, 384, 63, 324, 99, 96, 252, 624]);
+  assert.deepEqual(ALL.map(count), [1092, 56, 84, 267, 348, 207, 147, 210, 153, 384, 63, 324, 99, 96, 252, 624, 136]); // relock5: + compatn
   // relock2 (S44b, OWNER APPROVED entry 189): + the EN / ZH rows of the five systems; the Thai counts above unchanged
   const lc = (s, l) => ROWS.filter(r => r.system === s && r.lang === l).length;
   assert.deepEqual(["tarot", "birthday", "zodiac", "palm", "face"].map(s => [lc(s, "en"), lc(s, "zh")]), [[1016, 1087], [51, 56], [74, 84], [238, 266], [327, 348]]);
-  assert.equal(ROWS.length, 7953);
-  assert.equal(MAN.totals.rows, 7953);
-  assert.equal(MAN.import.rejected.length, 149); // relock2: EN / ZH rows failing R08 / R09 stay rejected (S46)
-  assert.ok(MAN.import.rejected.every(x => /\.(en|zh)$/.test(x.row_id) && x.rules.every(r => /^(R0[789]-|R04-replace-orphan$)/.test(r))));
-  assert.equal(MAN.import.missing.length, 184); // relock2: + the EN / ZH coverage gaps
+  assert.equal(ROWS.length, 8089); // relock5
+  assert.equal(MAN.totals.rows, 8089);
+  assert.equal(MAN.import.rejected.length, 160); // relock2: EN / ZH rows failing R08 / R09 stay rejected (S46); relock5: + 11 compatn
+  const enzh = MAN.import.rejected.filter(x => /\.(en|zh)$/.test(x.row_id)), cn = MAN.import.rejected.filter(x => /^compatn\..*\.na$/.test(x.row_id)); // relock5
+  assert.equal(enzh.length, 149); assert.equal(cn.length, 11);
+  assert.ok(enzh.every(x => x.rules.every(r => /^(R0[789]-|R04-replace-orphan$)/.test(r))));
+  assert.ok(cn.every(x => x.rules.every(r => /^(R0[78]-|R02-ambiguous$)/.test(r))), "relock5: compatn rejects under R02-ambiguous / R07 / R08 only");
+  assert.equal(MAN.import.missing.length, 195); // relock2: + the EN / ZH coverage gaps; relock5: + 11 compatn keys
   // numbers: pair.1-9 (27 rows, dropped.txt) and the three bare "sum" rows are gone; their keys are coverage gaps now
   assert.deepEqual(ROWS.filter(r => r.system === "numbers" && /^(pair\.[1-9]|sum)$/.test(r.item_id)).map(r => r.row_id), []);
   for (const id of ["pair.1", "pair.5", "pair.9", "sum"]) assert.ok(MAN.import.missing.includes("numbers." + id + ".overview.na.th"), id);

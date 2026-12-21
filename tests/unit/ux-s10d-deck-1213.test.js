@@ -75,6 +75,11 @@
 //   rows for tarot / birthday / zodiac / palm / face under ?beta=1, per-language R07 table, item_name optional, deep/ cap 17 MiB;
 //   ~/LENSIQ-field/evals/ux-s10d-deck-1213/relock22/): D4 pins only: the pages whose lensiq-config.js tag is ?v=38 (help, fortune, lek7,
 //   tarot and the seven cat-* pages) re-pinned to their new bytes. No assertion changed, no pin removed.
+// RE-LOCK relock23 (2026-12-21, slot S47 deep-s47-1221 on main ec17c422, OWNER APPROVED owner entry 191 (2026-12-21): new system compatn,
+//   relation-neutral pair rows; ~/LENSIQ-field/evals/ux-s10d-deck-1213/relock23/): D4 pins only: the cat-* pages, fortune / help / lek7 / tarot.html
+//   re-pinned to their new bytes: the pages' lensiq-config.js?v=38 -> ?v=39 (and compat.html compat-ui.js?v=5 -> ?v=6), lensiq-config.js
+//   fortune-deep.js?v=5 -> ?v=6; each changed file differs from main only in those ?v pins (checked); normal visitors get the same scripts as on
+//   main. No assertion changed, no pin removed.
 "use strict";
 const test = require("node:test");
 const assert = require("node:assert/strict");
@@ -162,17 +167,17 @@ test("D3 G05-G11 encoded (540 / 1080, AVIF + WebP + JPEG), wired as the cat-page
 
 test("D4 switch OFF: budget pages and cat-* pages keep their bytes; MODULES as on main (?v=1 pinned); nav.js / build-site untouched", () => {
   const PIN = {
-    "help.html": "2ebffde7c3495cbe467d03a41787606437c1ff7d898d39dc9d6927b55837e0fc",
-    "fortune.html": "efcb2d3d852cfd9ecb07aaa6234de7ca0aebeabb6307716a6e2032e08e0aa5bd", // relock7 (S23c: ?v of zh-fortune-hub.js only)
-    "tarot.html": "ae982c5656cf11119b8074bbd11249c318adf69b854f226dfb64979008bd5bf7", // relock7 (S23c: ?v of zh-fortune-tarot.js / zh-kb-siamsee.js only)
-    "lek7.html": "b373f3bcddeb083980fbb8bec465e81d4ab6266e78e0ef12be3c30458620fac2", // relock7 (S23c: ?v of zh-fortune-lifecal.js / zh-kb-lifecal.js only)
-    "cat-education.html": "1d58c88b1ef2e6267f2f5811d5ab991fe56e9aeaf874288a8a2d77abab3ee7ef",
-    "cat-fortune.html": "a6a8430f883a27180c1fcb2777dbb7c00d97e2ba88b2cc76ed223fc01d0b6d12",
-    "cat-health.html": "f360ee711f0e1abf0d73a421d34e55c5dd40d434129f09ef1c6185f36d1fe28a",
-    "cat-hr.html": "219452bda59881b72ba6ef1b87f742f6d5dc85fcee6d3d2f407b3724c11dfa45",
-    "cat-marketing.html": "c01b9158277787aba4c5c8eddb9eb13e502b225f1960aedef2cd58ef84acf770",
-    "cat-security.html": "3e3567db262319bfe2eaccc9c9c60b03b2597680b139a364ea451d2ae406177b",
-    "cat-studio.html": "1f55776d03816fff341f3eebbfa981368ab30035f6e443eb621152988fe30d94",
+    "help.html": "8bb5db26eb6dfa986c2e6950771fb805eb0ade1208e50363be5047f150bc0127",
+    "fortune.html": "fc06dbf53258b9d5e601dcd4ad471a84f280cac49f4c877f233687306b3e01e4", // relock7 (S23c: ?v of zh-fortune-hub.js only)
+    "tarot.html": "455a149f4ca58dc0f93955ecbd702b76c101f4f075fcb5a6cb762d17d4f494b8", // relock7 (S23c: ?v of zh-fortune-tarot.js / zh-kb-siamsee.js only)
+    "lek7.html": "77dc4302525f39dd3449097a7e20774065c10272948f8086d5f6b0bad380e299", // relock7 (S23c: ?v of zh-fortune-lifecal.js / zh-kb-lifecal.js only)
+    "cat-education.html": "b368bbe460f09afaf6aeaffe474ea6c8c4563e4213d81a21556802ccc5682f9f",
+    "cat-fortune.html": "75e112a6ad0b440a58a816cf4d85c357f07fded9b92018cd0a2b8d068aea20b5",
+    "cat-health.html": "7dc41135ae4463bbb09bb6066d6c1774358058ea1d4f84f2d013c975dfa06a67",
+    "cat-hr.html": "68fc03394eb4e8a98e22b2ebe5bb6d30a64e074bb10510c216159fd67182c002",
+    "cat-marketing.html": "31782adf6c2164ba38a0842233f65ce256f258b2a090cbcf6ebd03f985e66740",
+    "cat-security.html": "d125bc7a8d79ad2e5f15ae6b200b2a07f6c3c76502a5ff32ad2e7ac2324b7d60",
+    "cat-studio.html": "3c6be725030ff45c5d1d3273608c1ee4f168dc2a7db31a9bdc06c57bcf010a6a",
     "nav.js": "a845a62e0b65b9957e5bdcfba15b8303a39072ab9e372c1dc0254c347e6fd3f0",
     // relock18 (S42h, owner entry 176, parked 151): build-site re-pinned: deep/ system segment [a-z][a-z0-9]* (lek7), nothing else
     "tools/build-site.mjs": "bb9835e1c2b5f0254091b92a90fd8fe244ecd4e66beb13f246c569f7fc297eac" // relock1: owner inbox 132 item 4

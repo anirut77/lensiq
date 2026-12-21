@@ -42,6 +42,11 @@
 //   SGUNRLUQF7fV3CNR3d22Gx, birthday knSPjnXQR-z4kG3Wwag-OR -> IE7Da1dDVW6fhmGPuOMnWE, zodiac cbWGhsBz9iX4MeKiwcWRJP ->
 //   Nec2BwxLRnxy4NiVS5aZdL, palm sIlI5xuqxZAJFH9qVHhbGr -> 0vOja3zIRy498KmkNqkIxp, face hym8z4S-T1sKYEcIQkl5WC -> Wso3TR4P1NZH8RDUOYjJrJ
 //   (the other systems unchanged). Count / digest only.
+// RE-LOCK relock8 (2026-12-21, slot S47 deep-s47-1221 on main ec17c422, OWNER APPROVED owner entry 191 (2026-12-21): new system compatn,
+//   relation-neutral pair rows, Thai only; ~/LENSIQ-field/evals/deep-s42m-1219/relock8/): ALL + compatn (17, last); M1 kb ids + compatn 49 (the ids
+//   of compat); M2 the counts of the S47 import: Thai counts + compatn 136 (the other 16 and EN / ZH unchanged), rows 7953 -> 8089, rejected 149 ->
+//   160, byRule R08-unsafe 132 -> 137, R07-deep 6 -> 7, + R02-ambiguous 6, missing 184 -> 195, still no compat / pet row rejected; M3 PIN + compatn
+//   (the 14 pins unchanged). Equal or stricter.
 const test = require("node:test");
 const assert = require("node:assert/strict");
 const fs = require("node:fs");
@@ -59,7 +64,7 @@ const D = () => import(pathToFileURL(TOOL).href);
 const DP = require(path.join(ROOT, "fortune-deep.js"));
 const AREAS = ["overview", "love", "work", "money", "wellbeing", "family", "study"];
 const ALL = ["tarot", "birthday", "zodiac", "palm", "face", "astro", "compat", "iching", "pet", "taksa", "lek7", "dream", "luckycolor", "lifegraph",
-  "planner", "numbers"];
+  "planner", "numbers", "compatn"]; // relock8 (S47, owner entry 191)
 const QUALIFIED = { compat: ["CAT.money", "CAT.work"], pet: ["species.dog", "NAMES.dog", "coat.brown", "eyes.brown", "ears.round", "face.round"] };
 const BARE = { compat: ["money", "work"], pet: ["brown", "dog", "round"] };
 
@@ -88,7 +93,7 @@ const nonCoverage = res => res.errors.filter(e => e.rule !== "R05-coverage");
 
 test("M1 compat / pet: the full key-path ids are valid, bare ids stay ambiguous, the other systems' ids unchanged", async () => {
   const d = await D(), kb = d.loadKB();
-  assert.deepEqual(ALL.map(s => kb[s].ids.length), [78, 8, 12, 87, 115, 69, 49, 70, 51, 128, 21, 108, 33, 32, 84, 218]);
+  assert.deepEqual(ALL.map(s => kb[s].ids.length), [78, 8, 12, 87, 115, 69, 49, 70, 51, 128, 21, 108, 33, 32, 84, 218, 49]); // relock8: + compatn (the ids of compat)
   for (const s of ["compat", "pet"]) {
     assert.deepEqual(kb[s].ids.filter(id => QUALIFIED[s].includes(id)).sort(), QUALIFIED[s].slice().sort(), s);
     assert.deepEqual([...kb[s].ambiguous].sort(), BARE[s], s);
@@ -129,21 +134,22 @@ test("M2 the committed deep/: compat / pet re-id rows in; counts; rejects by rul
   assert.deepEqual(Object.keys(INDEX.files), ALL);
   const count = s => ROWS.filter(r => r.system === s && r.lang === "th").length; // relock5 (S44b): Thai rows; EN / ZH below
   // relock2 (S42p, standing approval owner entry 173; fix6 of owner entry 184): the counts of the S42p import
-  assert.deepEqual(ALL.map(count), [1092, 56, 84, 267, 348, 207, 147, 210, 153, 384, 63, 324, 99, 96, 252, 624]);
+  assert.deepEqual(ALL.map(count), [1092, 56, 84, 267, 348, 207, 147, 210, 153, 384, 63, 324, 99, 96, 252, 624, 136]); // relock8: + compatn
   // relock5 (S44b, OWNER APPROVED entry 189): + the EN / ZH rows of the five systems; the Thai counts above unchanged
   const lc = (s, l) => ROWS.filter(r => r.system === s && r.lang === l).length;
   assert.deepEqual(["tarot", "birthday", "zodiac", "palm", "face"].map(s => [lc(s, "en"), lc(s, "zh")]), [[1016, 1087], [51, 56], [74, 84], [238, 266], [327, 348]]);
-  assert.equal(ROWS.length, 7953);
-  assert.equal(MAN.totals.rows, 7953);
+  assert.equal(ROWS.length, 8089); // relock8
+  assert.equal(MAN.totals.rows, 8089);
   const reid = ROWS.filter(REID);
   assert.deepEqual([reid.filter(r => r.system === "pet").length, reid.filter(r => r.system === "compat").length], [18, 6]);
   for (const s of ["compat", "pet"]) for (const id of QUALIFIED[s]) assert.ok(ROWS.some(r => r.system === s && r.item_id === id && r.area === "overview"), s + " " + id);
-  assert.equal(MAN.import.rejected.length, 149); // relock5: EN / ZH rows failing R08 / R09 stay rejected (S46)
+  assert.equal(MAN.import.rejected.length, 160); // relock5: EN / ZH rows failing R08 / R09 stay rejected (S46); relock8: + 11 compatn
   const byRule = {};
   for (const x of MAN.import.rejected) for (const r of x.rules) byRule[r] = (byRule[r] || 0) + 1;
-  assert.deepEqual(byRule, { "R04-replace-orphan": 2, "R08-unsafe": 132, "R07-deep": 6, "R07-action": 3, "R09-finance": 2, "R09-purchase": 3, "R08-hardlimit": 2, "R09-medical": 1 }); // relock5
+  assert.deepEqual(byRule, { "R04-replace-orphan": 2, "R08-unsafe": 137, "R07-deep": 7, "R07-action": 3, "R09-finance": 2, "R09-purchase": 3, "R08-hardlimit": 2, "R09-medical": 1,
+    "R02-ambiguous": 6 }); // relock5, relock8
   assert.deepEqual(MAN.import.rejected.filter(x => /^(pet|compat)\./.test(x.row_id)), [], "no compat / pet row rejected");
-  assert.equal(MAN.import.missing.length, 184); // relock5: + the EN / ZH coverage gaps
+  assert.equal(MAN.import.missing.length, 195); // relock5: + the EN / ZH coverage gaps; relock8: + 11 compatn keys
   const have = new Set(ROWS.map(r => r.row_id));
   for (const x of MAN.import.rejected) assert.ok(!have.has(x.row_id), "rejected but committed: " + x.row_id);
   for (const s of ["compat", "pet"]) for (const r of ROWS.filter(x => x.system === s)) assert.ok(!BARE[s].includes(r.item_id), r.row_id);
@@ -156,7 +162,7 @@ test("M3 the fourteen other systems' files are byte-identical to the S42l import
   const PIN = { tarot: "SGUNRLUQF7fV3CNR3d22Gx", birthday: "IE7Da1dDVW6fhmGPuOMnWE", zodiac: "Nec2BwxLRnxy4NiVS5aZdL", palm: "0vOja3zIRy498KmkNqkIxp",
     face: "Wso3TR4P1NZH8RDUOYjJrJ", astro: "sGXUzQAIxuRbBR8IAjS4ut", iching: "qP-Z3sT0TR6D9UnRQ7rOG3", taksa: "Stvg4416nc6vGBArbf2KBT",
     lek7: "g0nkYjcghN6QTZFuSZAq3u", dream: "SoxMHYZgoodx83j97TPIgu", luckycolor: "lmyBJIaG7nwbblGNz5dMOe", lifegraph: "g_C-HPx2w_n5NVfiU3s9lm",
-    planner: "jHXmqsg9qvxeQZWfx0SzwA", numbers: "AD52wsYqHfaljEzm-ulZCl" };
+    planner: "jHXmqsg9qvxeQZWfx0SzwA", numbers: "AD52wsYqHfaljEzm-ulZCl", compatn: "2_j0HNMez3X0Vi4qmDNnKv" }; // relock8: + compatn
   const got = {};
   for (const [s, L] of Object.entries(INDEX.files)) {
     if (s === "pet" || s === "compat") continue;

@@ -13,6 +13,9 @@
 //   now gives its exact key (compat stays null); S6 the systems read are the 12 (compat / pet / luckycolor / planner resolve to nothing),
 //   palm / face give their exact keys, faceread none; S10d an English reading fetches nothing at all (was: the index only), and a
 //   system outside the 12 (compat, fengshui) makes no request. Every replaced assertion is equally strict or stricter.
+// RE-LOCK relock7 (2026-12-21, slot S47 deep-s47-1221 on main ec17c422, OWNER APPROVED owner entry 191 (2026-12-21): new system compatn,
+//   relation-neutral pair rows, Thai only; ~/LENSIQ-field/evals/deep-s42b-1217/relock7/): S2 fortune-deep.js?v=6 (was ?v=5), same pages, same order;
+//   S6 READS = all 17 indexed systems (compatn last, index order), compatn resolves to exactly its indexed file. Equal or stricter.
 
 //   S1 lensiq-config.js: LENSIQ_FORTUNE_DEEP has its own default-false line; a normal visitor gets false and no script; a kiosk /
 //      booth load and a customer bundle never turn it on
@@ -131,19 +134,19 @@ test("S1 the switch: its own default-false line; off for a normal visitor, a kio
   }
 });
 
-test("S2 beta: on, and fortune-deep.js?v=5 once on the 16 reading pages only (relock5); no page, nav.js or sw.js names it", () => {
+test("S2 beta: on, and fortune-deep.js?v=6 once on the 16 reading pages only (relock5); no page, nav.js or sw.js names it", () => {
   for (const p of ALL_PAGES) {
     const name = p.replace(/\.html$/, "");
     const doc = fakeDoc();
     const win = runConfig({ doc, page: p, search: "?beta=1" });
     assert.equal(win.LENSIQ_FORTUNE_DEEP, true, p + ": on in beta");
     const s = scripts(doc).filter(x => /fortune-deep/.test(x));
-    assert.deepEqual(s, DEEP_PAGES.includes(name) ? ["fortune-deep.js?v=5"] : [], p + ": " + s.join(","));
+    assert.deepEqual(s, DEEP_PAGES.includes(name) ? ["fortune-deep.js?v=6"] : [], p + ": " + s.join(","));
     if (DEEP_PAGES.includes(name)) {
-      const again = fakeDoc(["fortune-deep.js?v=5"]);
+      const again = fakeDoc(["fortune-deep.js?v=6"]);
       runConfig({ doc: again, page: p, search: "?beta=1" });
       assert.deepEqual(scripts(again).filter(x => /fortune-deep/.test(x)), [], p + ": not twice");
-      const all = scripts(doc), i = all.indexOf("fortune-deep.js?v=5");
+      const all = scripts(doc), i = all.indexOf("fortune-deep.js?v=6");
       // relock4: luckycolor / planner have no paid layer; there fortune-ai.js (its filters) comes first, exactly once
       // relock5: compat / petread have no paid layer and get no fortune-ai.js from the config: fortune-deep.js is the first script added
       const own2 = ["compat", "petread"].includes(name);
@@ -238,6 +241,7 @@ test("S6 fileOf: only what the index names; every indexed file exists; a missing
   // relock3 (S42i, owner entries 176 / 181): the 12 systems of the reading pages
   const READS = ["tarot", "birthday", "zodiac", "palm", "face", "astro", "iching", "taksa", "lek7", "dream", "luckycolor", "lifegraph", "planner", "numbers"]; // relock4 (index order)
   READS.splice(6, 0, "compat"); READS.splice(8, 0, "pet"); // relock5 (S42o): compat / pet read now, index order
+  READS.push("compatn"); // relock7 (S47, owner entry 191): compatn read now, last in index order
   assert.deepEqual(READS, Object.keys(INDEX.files), "relock5: every indexed system is read");
   assert.deepEqual(Object.keys(INDEX.files).filter(s => READS.includes(s)), READS, "the systems fortune-deep.js reads are indexed");
   for (const s of Object.keys(INDEX.files)) for (const l of Object.keys(INDEX.files[s])) for (const a of Object.keys(INDEX.files[s][l])) {
@@ -248,7 +252,7 @@ test("S6 fileOf: only what the index names; every indexed file exists; a missing
     assert.equal(DP.fileOf(without, s, l, a), null, "no " + l + " for " + s);
   }
   for (const s of ["horoscope", "__proto__", "constructor", "faceread", "bazi", "lucky", "plan", "petread", "compat-v2"]) assert.equal(DP.fileOf(INDEX, s, "th", "love"), null, s); // relock5
-  for (const s of ["compat", "pet"]) assert.equal(DP.fileOf(INDEX, s, "th", "love"), INDEX.files[s].th.love, s + " (relock5: read now, exactly the indexed file)");
+  for (const s of ["compat", "pet", "compatn"]) assert.equal(DP.fileOf(INDEX, s, "th", "love"), INDEX.files[s].th.love, s + " (relock5: read now, exactly the indexed file)");
   for (const s of ["luckycolor", "planner"]) assert.equal(DP.fileOf(INDEX, s, "th", "love"), INDEX.files[s].th.love, s + " (relock4: read now, exactly the indexed file)");
   // relock3 (S42i): palm / face are read now: each gives exactly its own keys (every candidate, one item drawn); faceread is no domain
   for (const domain of ["palm", "face"]) {

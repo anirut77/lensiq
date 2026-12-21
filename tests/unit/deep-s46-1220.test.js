@@ -9,6 +9,10 @@
 //   T1 counts per system x language (Thai unchanged), rejects per system x language and by rule, the committed EN / ZH id set
 //   T2 every committed EN / ZH row clean under R07 / R08 / R09 / R13 / R14; no rejected id committed
 //   T3 size within 17 MiB and the per-file caps; per-system digests (Thai files unchanged)
+// RE-LOCK relock1 (2026-12-21, slot S47 deep-s47-1221 on main ec17c422, OWNER APPROVED owner entry 191 (2026-12-21): new system compatn,
+//   relation-neutral pair rows, Thai only; ~/LENSIQ-field/evals/deep-s46-1220/relock1/): ALL + compatn (17, last); T1 Thai counts + compatn 136 (the
+//   16 and EN / ZH unchanged), rows 7953 -> 8089, rejected 149 -> 160: the 149 EN / ZH rejects exactly as before (per system x language, by rule, the
+//   2 orphans) + 11 Thai compatn rows (R02-ambiguous / R07 / R08 only), missing 184 -> 195, the EN / ZH id-set digest unchanged. Equal or stricter.
 const test = require("node:test");
 const assert = require("node:assert/strict");
 const fs = require("node:fs");
@@ -21,7 +25,7 @@ const ROOT = path.join(__dirname, "..", "..");
 const DEEP = path.join(ROOT, "deep");
 const D = () => import(pathToFileURL(path.join(ROOT, "tools", "deep-import.mjs")).href);
 const ALL = ["tarot", "birthday", "zodiac", "palm", "face", "astro", "compat", "iching", "pet", "taksa", "lek7", "dream", "luckycolor", "lifegraph",
-  "planner", "numbers"];
+  "planner", "numbers", "compatn"]; // relock1 (S47, owner entry 191)
 const FIVE = ["tarot", "birthday", "zodiac", "palm", "face"];
 const json = rel => JSON.parse(fs.readFileSync(path.join(DEEP, rel), "utf8"));
 const INDEX = json("index.json"), MAN = json("manifest.json");
@@ -36,11 +40,14 @@ const textsOf = r => [["why", r.why], ...r.deep_points.map(t => ["deep", t]), ["
 test("T1 counts per system x language; rejects per system x language and by rule; the committed EN / ZH id set", () => {
   assert.deepEqual(Object.keys(INDEX.files), ALL);
   const c = (s, l) => ROWS.filter(r => r.system === s && r.lang === l).length;
-  assert.deepEqual(ALL.map(s => c(s, "th")), [1092, 56, 84, 267, 348, 207, 147, 210, 153, 384, 63, 324, 99, 96, 252, 624]);
+  assert.deepEqual(ALL.map(s => c(s, "th")), [1092, 56, 84, 267, 348, 207, 147, 210, 153, 384, 63, 324, 99, 96, 252, 624, 136]); // relock1: + compatn
   assert.deepEqual(FIVE.map(s => [c(s, "en"), c(s, "zh")]), [[1016, 1087], [51, 56], [74, 84], [238, 266], [327, 348]]);
-  assert.equal(ROWS.length, 7953);
-  assert.equal(MAN.totals.rows, 7953);
-  const rej = MAN.import.rejected, per = {}, by = {};
+  assert.equal(ROWS.length, 8089); // relock1
+  assert.equal(MAN.totals.rows, 8089);
+  assert.equal(MAN.import.rejected.length, 160); // relock1: + 11 Thai compatn rows
+  const cn = MAN.import.rejected.filter(x => /^compatn\..*\.na$/.test(x.row_id));
+  assert.equal(cn.length, 11); assert.ok(cn.every(x => x.rules.every(r => /^(R0[78]-|R02-ambiguous$)/.test(r))), "relock1: compatn rejects");
+  const rej = MAN.import.rejected.filter(x => !cn.includes(x)), per = {}, by = {};
   assert.equal(rej.length, 149);
   for (const x of rej) {
     const m = /^([a-z]+)\..*\.(en|zh)$/.exec(x.row_id);
@@ -53,7 +60,7 @@ test("T1 counts per system x language; rejects per system x language and by rule
     "R08-hardlimit": 2, "R09-medical": 1 });
   assert.deepEqual(rej.filter(x => x.rules.includes("R04-replace-orphan")).map(x => x.row_id).sort(),
     ["face.chin.wide.family.na.en", "palm.minor.marriage.no.social.na.en"]);
-  assert.equal(MAN.import.missing.length, 184);
+  assert.equal(MAN.import.missing.length, 195); // relock1: + 11 compatn keys
   const ids = ROWS.filter(r => r.lang !== "th").map(r => r.row_id).sort();
   assert.equal(ids.length, 3547);
   assert.equal(crypto.createHash("sha256").update(ids.join("\n")).digest("base64url").slice(0, 22), "BWKCoERFGrKh26EZuvN6vE");
