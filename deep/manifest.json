@@ -980,6 +980,122 @@
        "sha256": "ed41c1d077523bb66e3208c9a6a6647b61bb6be4881864de7135c20a3b76cd26"
       }
      }
+    },
+    "en": {
+     "rows": 202,
+     "items": 68,
+     "status": {
+      "draft": 202
+     },
+     "files": {
+      "overview": {
+       "path": "astro/en/overview.json",
+       "rows": 68,
+       "items": 68,
+       "bytes": 84013,
+       "sha256": "56434169b3898d5213ace268a260ed2703b02dd9dc08e93bb9664d60eae048df"
+      },
+      "love": {
+       "path": "astro/en/love.json",
+       "rows": 44,
+       "items": 44,
+       "bytes": 55194,
+       "sha256": "1d02d1b6bc4d54727ea7d59fcfceae4ef8725d3969e4694638a3092579050796"
+      },
+      "work": {
+       "path": "astro/en/work.json",
+       "rows": 49,
+       "items": 49,
+       "bytes": 63071,
+       "sha256": "d1c47eac8a2b4f81ecf1aa27c82f09f603a656d198595ff23ec3f90d3b1359c8"
+      },
+      "money": {
+       "path": "astro/en/money.json",
+       "rows": 12,
+       "items": 12,
+       "bytes": 15849,
+       "sha256": "50d08b08b88770a223f4ba12d4492fdec518f4bcbc6814c0a0637fe19cb04bcc"
+      },
+      "wellbeing": {
+       "path": "astro/en/wellbeing.json",
+       "rows": 19,
+       "items": 19,
+       "bytes": 24681,
+       "sha256": "c091ddf9d132b6b4d71f8d650ebb372d3d50ca2d8abeef8a5a4e3ae9aafe5aff"
+      },
+      "family": {
+       "path": "astro/en/family.json",
+       "rows": 4,
+       "items": 4,
+       "bytes": 5257,
+       "sha256": "92ae4ac0092a7fae972b494f8d9aacf8111e13e0195a3d173eaad708d9ba9cd4"
+      },
+      "study": {
+       "path": "astro/en/study.json",
+       "rows": 6,
+       "items": 6,
+       "bytes": 8026,
+       "sha256": "200b29f47c3f25b990c02d4bd224e0e5209f4f413f931914ac5c9d65567dc68f"
+      }
+     }
+    },
+    "zh": {
+     "rows": 205,
+     "items": 69,
+     "status": {
+      "draft": 205
+     },
+     "files": {
+      "overview": {
+       "path": "astro/zh/overview.json",
+       "rows": 69,
+       "items": 69,
+       "bytes": 79896,
+       "sha256": "aa0217729f7c544103caf8be3c37012bb794d397a418756792dcca8785beff9f"
+      },
+      "love": {
+       "path": "astro/zh/love.json",
+       "rows": 45,
+       "items": 45,
+       "bytes": 54073,
+       "sha256": "6470df734e25708447511087d45bf84db68271de4102ae1d2654a75701429945"
+      },
+      "work": {
+       "path": "astro/zh/work.json",
+       "rows": 49,
+       "items": 49,
+       "bytes": 58074,
+       "sha256": "f96f4ade763c77c20181f75b6ad3addeb37bef5bc469b1fa27b3864dda3dc959"
+      },
+      "money": {
+       "path": "astro/zh/money.json",
+       "rows": 11,
+       "items": 11,
+       "bytes": 13377,
+       "sha256": "25a039f5785b9dc42e70ae22048d01b8b89930ed8fef27bc890caacea045c459"
+      },
+      "wellbeing": {
+       "path": "astro/zh/wellbeing.json",
+       "rows": 19,
+       "items": 19,
+       "bytes": 23149,
+       "sha256": "3500ab3ae8a6d00a046a1288160b4b03dfb50cf43e92a6ab8749f38ba1592761"
+      },
+      "family": {
+       "path": "astro/zh/family.json",
+       "rows": 6,
+       "items": 6,
+       "bytes": 7117,
+       "sha256": "31d1c9be417ec73ba41000890296681f8dd54231410e8f5a325a620cdec8a9ab"
+      },
+      "study": {
+       "path": "astro/zh/study.json",
+       "rows": 6,
+       "items": 6,
+       "bytes": 7286,
+       "sha256": "2f0fd8e711124bc3db3b27810b159ed27b5eabc2364f2da5a8c75b648ed92b12"
+      }
+     }
     }
    }
   },
@@ -1045,6 +1161,122 @@
        "sha256": "cbf26e452de66a3a62fbae56ee6164d4fff68a07c9dade7a3ae6474097c00457"
       }
      }
+    },
+    "en": {
+     "rows": 140,
+     "items": 47,
+     "status": {
+      "draft": 140
+     },
+     "files": {
+      "overview": {
+       "path": "compat/en/overview.json",
+       "rows": 47,
+       "items": 47,
+       "bytes": 64011,
+       "sha256": "e9a488d6bd4b25da7b5c60fa06542f6046287bb5b25fe37d84d21f820dff5510"
+      },
+      "love": {
+       "path": "compat/en/love.json",
+       "rows": 30,
+       "items": 30,
+       "bytes": 41605,
+       "sha256": "4c1855cb8a4f4005d37732d5a0a3dcd5b1af2cf253a0fbc136accaeabc86f816"
+      },
+      "work": {
+       "path": "compat/en/work.json",
+       "rows": 17,
+       "items": 17,
+       "bytes": 24621,
+       "sha256": "ef970564a6fc60f1cd07a671dcb822580a5e882eca580d7f4cace7e9fce653e3"
+      },
+      "money": {
+       "path": "compat/en/money.json",
+       "rows": 12,
+       "items": 12,
+       "bytes": 17824,
+       "sha256": "406eb1bc0c7a385832ef1460afcd58e8273a031a60a789bf1ee1e17fd5c65aad"
+      },
+      "wellbeing": {
+       "path": "compat/en/wellbeing.json",
+       "rows": 5,
+       "items": 5,
+       "bytes": 6758,
+       "sha256": "3b7a932fde496d705eb6df6414480aaea86ab77cb5f73e5b526e1fb567bcb0af"
+      },
+      "family": {
+       "path": "compat/en/family.json",
+       "rows": 27,
+       "items": 27,
+       "bytes": 38879,
+       "sha256": "090997f86903ff1fb9efd05edafbd49b8858f7e95ec241d31d2545d4de2a728c"
+      },
+      "study": {
+       "path": "compat/en/study.json",
+       "rows": 2,
+       "items": 2,
+       "bytes": 3095,
+       "sha256": "fa6ac9e0cd654b68aaffccb6387da508b167ceb7fdbc5b36f04b4dd246957cda"
+      }
+     }
+    },
+    "zh": {
+     "rows": 134,
+     "items": 45,
+     "status": {
+      "draft": 134
+     },
+     "files": {
+      "overview": {
+       "path": "compat/zh/overview.json",
+       "rows": 45,
+       "items": 45,
+       "bytes": 56798,
+       "sha256": "e632ca1de2bca74fa85e07883677e1a6775ccfe9f6b9b9c0655e2623e3de6fc9"
+      },
+      "love": {
+       "path": "compat/zh/love.json",
+       "rows": 28,
+       "items": 28,
+       "bytes": 35915,
+       "sha256": "5f99e8f58e53a4a8a984754a28ddb5524664e2ce5eae7a2a72afe0d12d02de4e"
+      },
+      "work": {
+       "path": "compat/zh/work.json",
+       "rows": 17,
+       "items": 17,
+       "bytes": 22226,
+       "sha256": "ce5baa15d3663ba859ca261cad5b72e1a313eb57bb8c4f41739fe0e56d69ce83"
+      },
+      "money": {
+       "path": "compat/zh/money.json",
+       "rows": 11,
+       "items": 11,
+       "bytes": 14818,
+       "sha256": "f1018940ce4e6eb2c395530ac0f94e12942bb494387926f5a50150ba0f45b76d"
+      },
+      "wellbeing": {
+       "path": "compat/zh/wellbeing.json",
+       "rows": 5,
+       "items": 5,
+       "bytes": 6450,
+       "sha256": "86bfdf6df5210b5bf2eef66ee27c37b7283e73d89dfd54ced756d57ecf784c36"
+      },
+      "family": {
+       "path": "compat/zh/family.json",
+       "rows": 27,
+       "items": 27,
+       "bytes": 35222,
+       "sha256": "1b0e98da6b67c97497af4adb59cbf7e4abc1a48d9927b58d1bff5d556a78869f"
+      },
+      "study": {
+       "path": "compat/zh/study.json",
+       "rows": 1,
+       "items": 1,
+       "bytes": 1376,
+       "sha256": "4cce8215b7fd63cdc8cee2b1b820b6846900d1c44ee780b8cd76e2026aac1ebe"
+      }
+     }
     }
    }
   },
@@ -1108,6 +1340,122 @@
        "items": 4,
        "bytes": 9696,
        "sha256": "143fdb8293dd77e78311088b2b8599cf5de4063a6d53b55596658feecc69f45b"
+      }
+     }
+    },
+    "en": {
+     "rows": 191,
+     "items": 64,
+     "status": {
+      "draft": 191
+     },
+     "files": {
+      "overview": {
+       "path": "iching/en/overview.json",
+       "rows": 64,
+       "items": 64,
+       "bytes": 83170,
+       "sha256": "173b55185b24c53fede2dcd7b732faed3b1ded8a502a91c1fc9a4e9cab6ffd6e"
+      },
+      "love": {
+       "path": "iching/en/love.json",
+       "rows": 42,
+       "items": 42,
+       "bytes": 55307,
+       "sha256": "f202d1e6aa4bb4c15bc398d7194c5ad421d30599a252d3b0f453baffbc4735bd"
+      },
+      "work": {
+       "path": "iching/en/work.json",
+       "rows": 55,
+       "items": 55,
+       "bytes": 75658,
+       "sha256": "1bd4c8740d92b9ed3582e61ea638fa466aba21b97292e92664f6db8b869c4ac7"
+      },
+      "money": {
+       "path": "iching/en/money.json",
+       "rows": 22,
+       "items": 22,
+       "bytes": 29822,
+       "sha256": "19bf4760f1dba87cada186587b324ebd5b794169b94abcb6a725284d6742f079"
+      },
+      "wellbeing": {
+       "path": "iching/en/wellbeing.json",
+       "rows": 4,
+       "items": 4,
+       "bytes": 5510,
+       "sha256": "e2aa68bc16f63b77ef1ad81649e58b81fed5236e09dadeb146b6bd47d54438af"
+      },
+      "family": {
+       "path": "iching/en/family.json",
+       "rows": 2,
+       "items": 2,
+       "bytes": 2682,
+       "sha256": "fe1dd28d9c3d45c9a715f5bbefd49bd72b4af78516cdd43da4367bf6f639be86"
+      },
+      "study": {
+       "path": "iching/en/study.json",
+       "rows": 2,
+       "items": 2,
+       "bytes": 2766,
+       "sha256": "8aa03187416d2a5a79461c852108eca526a0300ed4d1169f435079e0e853e3bd"
+      }
+     }
+    },
+    "zh": {
+     "rows": 207,
+     "items": 69,
+     "status": {
+      "draft": 207
+     },
+     "files": {
+      "overview": {
+       "path": "iching/zh/overview.json",
+       "rows": 69,
+       "items": 69,
+       "bytes": 82072,
+       "sha256": "45389fc235775f663247279415f0a0109aca64b1847ff17efe57b221e500561c"
+      },
+      "love": {
+       "path": "iching/zh/love.json",
+       "rows": 44,
+       "items": 44,
+       "bytes": 54251,
+       "sha256": "5e026a1a6fe16f4e191a2ae63011a2e7f20f856dabedaff68004dc4acbb5758b"
+      },
+      "work": {
+       "path": "iching/zh/work.json",
+       "rows": 61,
+       "items": 61,
+       "bytes": 76362,
+       "sha256": "6eee42b7eb7a7e10c750345beb3ca78891ba5820a1e015e00dff4c4b828600f5"
+      },
+      "money": {
+       "path": "iching/zh/money.json",
+       "rows": 22,
+       "items": 22,
+       "bytes": 27070,
+       "sha256": "bf57af0902eec9e6d709be87c5da86ba9b82e19f27a480eeb8f174cb13f49f46"
+      },
+      "wellbeing": {
+       "path": "iching/zh/wellbeing.json",
+       "rows": 5,
+       "items": 5,
+       "bytes": 6270,
+       "sha256": "cbe5caaf8c8349da84da631f6faf9b092c9fba5f4528d1778b492d1ab6547093"
+      },
+      "family": {
+       "path": "iching/zh/family.json",
+       "rows": 3,
+       "items": 3,
+       "bytes": 3708,
+       "sha256": "ca9ac1669f7b34f3e84337a98d49eafa3b409b16ba79e2bc9b3b2b246983ef6f"
+      },
+      "study": {
+       "path": "iching/zh/study.json",
+       "rows": 3,
+       "items": 3,
+       "bytes": 3809,
+       "sha256": "213ccadd151c673de88a016f65496273eaba67a68f240a033bbfa66aa03cf1bc"
       }
      }
     }
@@ -1688,15 +2036,131 @@
        "sha256": "a896445e11cf5e6894e694f8d8fc0ebe9308ad7510db328cf1130625d0aecada"
       }
      }
+    },
+    "en": {
+     "rows": 141,
+     "items": 47,
+     "status": {
+      "draft": 141
+     },
+     "files": {
+      "overview": {
+       "path": "compatn/en/overview.json",
+       "rows": 47,
+       "items": 47,
+       "bytes": 57912,
+       "sha256": "77e7d40f2ee0a472c64a8692c724cead0d2e8f8e866c9382d327099a7e46c738"
+      },
+      "love": {
+       "path": "compatn/en/love.json",
+       "rows": 30,
+       "items": 30,
+       "bytes": 36094,
+       "sha256": "c37eef2306a20bb579f084ad8e8faf9f5c52316749ca7508fcf006a4ab656d8f"
+      },
+      "work": {
+       "path": "compatn/en/work.json",
+       "rows": 17,
+       "items": 17,
+       "bytes": 21276,
+       "sha256": "17952624c7360ebd598fb5c2026d37361693966629f93dbb9b191b18d2a2e5a4"
+      },
+      "money": {
+       "path": "compatn/en/money.json",
+       "rows": 12,
+       "items": 12,
+       "bytes": 15959,
+       "sha256": "d51b65e301840fd8b370f9fda230c89098b6f7524f893cf85ac94ff5004060c0"
+      },
+      "wellbeing": {
+       "path": "compatn/en/wellbeing.json",
+       "rows": 5,
+       "items": 5,
+       "bytes": 6119,
+       "sha256": "a60251a3b083c30684490fee311f060628f31023d3d8e7d9b0077188a7e41ef2"
+      },
+      "family": {
+       "path": "compatn/en/family.json",
+       "rows": 28,
+       "items": 28,
+       "bytes": 34936,
+       "sha256": "a02f70eea2805086e580db802c05e863de87c1afe87d608c282a98a2c0af43e0"
+      },
+      "study": {
+       "path": "compatn/en/study.json",
+       "rows": 2,
+       "items": 2,
+       "bytes": 2506,
+       "sha256": "3e60fdfd7591ecc992383d69bce0703017e1ea24299f717b0403cb79fa2f7864"
+      }
+     }
+    },
+    "zh": {
+     "rows": 138,
+     "items": 46,
+     "status": {
+      "draft": 138
+     },
+     "files": {
+      "overview": {
+       "path": "compatn/zh/overview.json",
+       "rows": 46,
+       "items": 46,
+       "bytes": 52503,
+       "sha256": "771b76cc5b8946f7b03cc4fd0e2bd4dafa8e9622a7a5ec4b4890322d9b4a6352"
+      },
+      "love": {
+       "path": "compatn/zh/love.json",
+       "rows": 30,
+       "items": 30,
+       "bytes": 34136,
+       "sha256": "4e7219de23aea313f9b297d544ee57157636f5929f6b917d14fbe9af6c074105"
+      },
+      "work": {
+       "path": "compatn/zh/work.json",
+       "rows": 17,
+       "items": 17,
+       "bytes": 19572,
+       "sha256": "a930c8c428e1d34168364fc024c628534cb7c66a3dfd2a6d6143390298ee18e6"
+      },
+      "money": {
+       "path": "compatn/zh/money.json",
+       "rows": 12,
+       "items": 12,
+       "bytes": 14432,
+       "sha256": "73d7cb9d43f705014c888f80c9b7599bb0692da6bd37aeab48f953348add10a7"
+      },
+      "wellbeing": {
+       "path": "compatn/zh/wellbeing.json",
+       "rows": 4,
+       "items": 4,
+       "bytes": 4543,
+       "sha256": "3408226e21508a993a9a21a61c2d2dd50aae461c11c7ce3d8845c9be8a769247"
+      },
+      "family": {
+       "path": "compatn/zh/family.json",
+       "rows": 27,
+       "items": 27,
+       "bytes": 30931,
+       "sha256": "44369080523b73afb4de4b55a13900293b4582e7a227315f53a46787a85eca67"
+      },
+      "study": {
+       "path": "compatn/zh/study.json",
+       "rows": 2,
+       "items": 2,
+       "bytes": 2284,
+       "sha256": "70fe8e7e929041d77984957cebe2a049c46d6e22fcd37dffd0bcf4e948f05dc8"
+      }
+     }
     }
    }
   }
  },
  "totals": {
-  "rows": 8236,
-  "bytes": 16788449,
+  "rows": 9594,
+  "bytes": 18498770,
   "status": {
-   "draft": 8236
+   "draft": 9594
   }
  },
  "import": {
@@ -1735,6 +2199,306 @@
     "row_id": "birthday.thai.day.7.work.na.zh",
     "rules": [
      "R07-why"
+    ]
+   },
+   {
+    "row_id": "astro.moon.7.overview.na.en",
+    "rules": [
+     "R08-unsafe"
+    ]
+   },
+   {
+    "row_id": "astro.asc.3.love.na.en",
+    "rules": [
+     "R08-hardlimit",
+     "R08-unsafe"
+    ]
+   },
+   {
+    "row_id": "astro.asc.3.family.na.en",
+    "rules": [
+     "R08-hardlimit",
+     "R08-unsafe"
+    ]
+   },
+   {
+    "row_id": "astro.day.sun.3.love.na.en",
+    "rules": [
+     "R08-hardlimit",
+     "R08-unsafe"
+    ]
+   },
+   {
+    "row_id": "astro.day.sun.3.family.na.en",
+    "rules": [
+     "R08-hardlimit",
+     "R08-unsafe"
+    ]
+   },
+   {
+    "row_id": "astro.sun.7.love.na.zh",
+    "rules": [
+     "R08-unsafe"
+    ]
+   },
+   {
+    "row_id": "astro.day.sun.5.money.na.zh",
+    "rules": [
+     "R08-hardlimit",
+     "R08-unsafe"
+    ]
+   },
+   {
+    "row_id": "compat.thai.day.satru.family.na.en",
+    "rules": [
+     "R08-unsafe"
+    ]
+   },
+   {
+    "row_id": "compat.money.overview.na.en",
+    "rules": [
+     "R02-ambiguous"
+    ]
+   },
+   {
+    "row_id": "compat.work.overview.na.en",
+    "rules": [
+     "R02-ambiguous"
+    ]
+   },
+   {
+    "row_id": "compat.work.work.na.en",
+    "rules": [
+     "R02-ambiguous"
+    ]
+   },
+   {
+    "row_id": "compat.money.money.na.en",
+    "rules": [
+     "R02-ambiguous"
+    ]
+   },
+   {
+    "row_id": "compat.money.family.na.en",
+    "rules": [
+     "R02-ambiguous"
+    ]
+   },
+   {
+    "row_id": "compat.work.study.na.en",
+    "rules": [
+     "R02-ambiguous"
+    ]
+   },
+   {
+    "row_id": "compat.thai.day.mitr.overview.na.zh",
+    "rules": [
+     "R08-unsafe"
+    ]
+   },
+   {
+    "row_id": "compat.thai.year.clash.love.na.zh",
+    "rules": [
+     "R08-unsafe"
+    ]
+   },
+   {
+    "row_id": "compat.west.growth.study.na.zh",
+    "rules": [
+     "R08-unsafe"
+    ]
+   },
+   {
+    "row_id": "compat.thai.money.na.zh",
+    "rules": [
+     "R10-latin"
+    ]
+   },
+   {
+    "row_id": "compat.vedic.overview.na.zh",
+    "rules": [
+     "R10-latin"
+    ]
+   },
+   {
+    "row_id": "compat.vedic.love.na.zh",
+    "rules": [
+     "R10-latin"
+    ]
+   },
+   {
+    "row_id": "compat.vedic.family.na.zh",
+    "rules": [
+     "R10-latin"
+    ]
+   },
+   {
+    "row_id": "compat.money.overview.na.zh",
+    "rules": [
+     "R02-ambiguous"
+    ]
+   },
+   {
+    "row_id": "compat.work.overview.na.zh",
+    "rules": [
+     "R02-ambiguous"
+    ]
+   },
+   {
+    "row_id": "compat.work.work.na.zh",
+    "rules": [
+     "R02-ambiguous"
+    ]
+   },
+   {
+    "row_id": "compat.money.money.na.zh",
+    "rules": [
+     "R02-ambiguous"
+    ]
+   },
+   {
+    "row_id": "compat.money.family.na.zh",
+    "rules": [
+     "R02-ambiguous"
+    ]
+   },
+   {
+    "row_id": "compat.work.study.na.zh",
+    "rules": [
+     "R02-ambiguous"
+    ]
+   },
+   {
+    "row_id": "iching.20.work.na.en",
+    "rules": [
+     "R08-unsafe"
+    ]
+   },
+   {
+    "row_id": "iching.line.1.overview.na.en",
+    "rules": [
+     "R14-devnote"
+    ]
+   },
+   {
+    "row_id": "iching.line.1.love.na.en",
+    "rules": [
+     "R14-devnote"
+    ]
+   },
+   {
+    "row_id": "iching.line.1.work.na.en",
+    "rules": [
+     "R14-devnote"
+    ]
+   },
+   {
+    "row_id": "iching.line.2.overview.na.en",
+    "rules": [
+     "R14-devnote"
+    ]
+   },
+   {
+    "row_id": "iching.line.2.love.na.en",
+    "rules": [
+     "R14-devnote"
+    ]
+   },
+   {
+    "row_id": "iching.line.2.work.na.en",
+    "rules": [
+     "R14-devnote"
+    ]
+   },
+   {
+    "row_id": "iching.line.3.overview.na.en",
+    "rules": [
+     "R14-devnote"
+    ]
+   },
+   {
+    "row_id": "iching.line.3.work.na.en",
+    "rules": [
+     "R14-devnote"
+    ]
+   },
+   {
+    "row_id": "iching.line.3.study.na.en",
+    "rules": [
+     "R14-devnote"
+    ]
+   },
+   {
+    "row_id": "iching.line.4.overview.na.en",
+    "rules": [
+     "R14-devnote"
+    ]
+   },
+   {
+    "row_id": "iching.line.4.work.na.en",
+    "rules": [
+     "R14-devnote"
+    ]
+   },
+   {
+    "row_id": "iching.line.4.study.na.en",
+    "rules": [
+     "R14-devnote"
+    ]
+   },
+   {
+    "row_id": "iching.line.5.overview.na.en",
+    "rules": [
+     "R14-devnote"
+    ]
+   },
+   {
+    "row_id": "iching.line.5.work.na.en",
+    "rules": [
+     "R14-devnote"
+    ]
+   },
+   {
+    "row_id": "iching.line.5.family.na.en",
+    "rules": [
+     "R14-devnote"
+    ]
+   },
+   {
+    "row_id": "iching.line.6.overview.na.en",
+    "rules": [
+     "R09-finance",
+     "R14-devnote"
+    ]
+   },
+   {
+    "row_id": "iching.line.6.work.na.en",
+    "rules": [
+     "R14-devnote"
+    ]
+   },
+   {
+    "row_id": "iching.line.6.wellbeing.na.en",
+    "rules": [
+     "R14-devnote"
+    ]
+   },
+   {
+    "row_id": "iching.25.overview.na.zh",
+    "rules": [
+     "R08-unsafe"
+    ]
+   },
+   {
+    "row_id": "iching.57.work.na.zh",
+    "rules": [
+     "R09-purchase"
+    ]
+   },
+   {
+    "row_id": "iching.line.3.study.na.zh",
+    "rules": [
+     "R08-unsafe"
     ]
    },
    {
@@ -1914,6 +2678,96 @@
      "R02-ambiguous",
      "R12-dup-exact"
     ]
+   },
+   {
+    "row_id": "compatn.money.overview.na.en",
+    "rules": [
+     "R02-ambiguous"
+    ]
+   },
+   {
+    "row_id": "compatn.work.overview.na.en",
+    "rules": [
+     "R02-ambiguous"
+    ]
+   },
+   {
+    "row_id": "compatn.work.work.na.en",
+    "rules": [
+     "R02-ambiguous"
+    ]
+   },
+   {
+    "row_id": "compatn.money.money.na.en",
+    "rules": [
+     "R02-ambiguous"
+    ]
+   },
+   {
+    "row_id": "compatn.money.family.na.en",
+    "rules": [
+     "R02-ambiguous"
+    ]
+   },
+   {
+    "row_id": "compatn.work.study.na.en",
+    "rules": [
+     "R02-ambiguous"
+    ]
+   },
+   {
+    "row_id": "compatn.thai.day.mitr.overview.na.zh",
+    "rules": [
+     "R08-unsafe"
+    ]
+   },
+   {
+    "row_id": "compatn.bazi.br.care.family.na.zh",
+    "rules": [
+     "R08-unsafe"
+    ]
+   },
+   {
+    "row_id": "compatn.west.moonmoon.wellbeing.na.zh",
+    "rules": [
+     "R08-unsafe"
+    ]
+   },
+   {
+    "row_id": "compatn.money.overview.na.zh",
+    "rules": [
+     "R02-ambiguous"
+    ]
+   },
+   {
+    "row_id": "compatn.work.overview.na.zh",
+    "rules": [
+     "R02-ambiguous"
+    ]
+   },
+   {
+    "row_id": "compatn.work.work.na.zh",
+    "rules": [
+     "R02-ambiguous"
+    ]
+   },
+   {
+    "row_id": "compatn.money.money.na.zh",
+    "rules": [
+     "R02-ambiguous"
+    ]
+   },
+   {
+    "row_id": "compatn.money.family.na.zh",
+    "rules": [
+     "R02-ambiguous"
+    ]
+   },
+   {
+    "row_id": "compatn.work.study.na.zh",
+    "rules": [
+     "R02-ambiguous"
+    ]
    }
   ],
   "missing": [
@@ -1926,6 +2780,18 @@
    "face.eye.note.normal.overview.na.zh",
    "face.eye.note.normal.any1.na.zh",
    "face.eye.note.normal.any2.na.zh",
+   "compat.CAT.money.overview.na.en",
+   "compat.CAT.money.any1.na.en",
+   "compat.CAT.money.any2.na.en",
+   "compat.CAT.work.overview.na.en",
+   "compat.CAT.work.any1.na.en",
+   "compat.CAT.work.any2.na.en",
+   "compat.CAT.money.overview.na.zh",
+   "compat.CAT.money.any1.na.zh",
+   "compat.CAT.money.any2.na.zh",
+   "compat.CAT.work.overview.na.zh",
+   "compat.CAT.work.any1.na.zh",
+   "compat.CAT.work.any2.na.zh",
    "numbers.pair.1.overview.na.th",
    "numbers.pair.1.any1.na.th",
    "numbers.pair.1.any2.na.th",
@@ -1956,17 +2822,69 @@
    "numbers.sum.overview.na.th",
    "numbers.sum.any1.na.th",
    "numbers.sum.any2.na.th",
+   "compatn.CAT.money.overview.na.en",
+   "compatn.CAT.money.any1.na.en",
+   "compatn.CAT.money.any2.na.en",
+   "compatn.CAT.work.overview.na.en",
+   "compatn.CAT.work.any1.na.en",
+   "compatn.CAT.work.any2.na.en",
+   "compatn.CAT.money.overview.na.zh",
+   "compatn.CAT.money.any1.na.zh",
+   "compatn.CAT.money.any2.na.zh",
+   "compatn.CAT.work.overview.na.zh",
+   "compatn.CAT.work.any1.na.zh",
+   "compatn.CAT.work.any2.na.zh",
    "tarot.wands12.wellbeing.reversed.en",
    "tarot.m00.money.reversed.zh",
    "tarot.m09.money.upright.zh",
    "tarot.wands09.work.reversed.zh",
    "tarot.cups08.love.reversed.zh",
    "birthday.thai.day.7.work.na.zh",
+   "astro.moon.7.overview.na.en",
+   "astro.asc.3.any1.na.en",
+   "astro.asc.3.any2.na.en",
+   "astro.day.sun.3.any1.na.en",
+   "astro.day.sun.3.any2.na.en",
+   "astro.sun.7.any2.na.zh",
+   "astro.day.sun.5.any2.na.zh",
+   "compat.thai.day.satru.any2.na.en",
+   "compat.thai.day.mitr.overview.na.zh",
+   "compat.thai.year.clash.any2.na.zh",
+   "compat.west.growth.any2.na.zh",
+   "compat.thai.any2.na.zh",
+   "compat.vedic.overview.na.zh",
+   "compat.vedic.any1.na.zh",
+   "compat.vedic.any2.na.zh",
+   "iching.20.any2.na.en",
+   "iching.line.1.overview.na.en",
+   "iching.line.1.any1.na.en",
+   "iching.line.1.any2.na.en",
+   "iching.line.2.overview.na.en",
+   "iching.line.2.any1.na.en",
+   "iching.line.2.any2.na.en",
+   "iching.line.3.overview.na.en",
+   "iching.line.3.any1.na.en",
+   "iching.line.3.any2.na.en",
+   "iching.line.4.overview.na.en",
+   "iching.line.4.any1.na.en",
+   "iching.line.4.any2.na.en",
+   "iching.line.5.overview.na.en",
+   "iching.line.5.any1.na.en",
+   "iching.line.5.any2.na.en",
+   "iching.line.6.overview.na.en",
+   "iching.line.6.any1.na.en",
+   "iching.line.6.any2.na.en",
+   "iching.25.overview.na.zh",
+   "iching.57.any2.na.zh",
+   "iching.line.3.any2.na.zh",
    "compatn.vedic.varna.any2.na.th",
    "compatn.vedic.yoni.any2.na.th",
    "compatn.CAT.money.overview.na.th",
    "compatn.bazi.overview.na.th",
-   "compatn.couple.any2.na.th"
+   "compatn.couple.any2.na.th",
+   "compatn.thai.day.mitr.overview.na.zh",
+   "compatn.bazi.br.care.any2.na.zh",
+   "compatn.west.moonmoon.any2.na.zh"
   ]
  }
 }
