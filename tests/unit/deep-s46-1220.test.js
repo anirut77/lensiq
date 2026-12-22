@@ -24,6 +24,11 @@
 //   EN / ZH counts of the four added, rows 8236 -> 9594, rejected 32 -> 96, EN / ZH rejects 6 -> 70 per system x language and by rule as imported,
 //   the EN / ZH rule pattern WIDENED (listed for Fable): R02-ambiguous, R10-latin, R14-devnote added; missing 50 -> 114; the EN / ZH id set 3688 ->
 //   5046 with its digest; T3 cap 24 MiB (digests of the five unchanged). T2 unchanged (every EN / ZH row, now 5046, still clean).
+// RE-LOCK relock4 (2026-12-22, slot S52 deep-s52-1222 on main 599d4729, OWNER APPROVED owner entry 196: Codex dream EN / ZH rows + fix9 (parked 167
+//   items 1, 2, 4, 5, 6); ~/LENSIQ-field/evals/deep-s46-1220/relock4/): T1 the counts of the S52 import: Thai compatn 142 -> 147 (fix9), tarot EN /
+//   ZH 1092 / 1092 and birthday ZH 56 (fix9), + dream EN / ZH 304 / 303, rows 9594 -> 10212, rejected 96 -> 120, EN / ZH rejects 70 -> 99 per system
+//   x language and by rule as imported (R09-medical inside the unchanged pattern), Thai compatn 26 -> 21, missing 114 -> 144, the EN / ZH id set 5046
+//   -> 5659 with its digest; T3 tarot / birthday all-language digests follow fix9. T2 unchanged (every EN / ZH row, now 5659, still clean).
 const test = require("node:test");
 const assert = require("node:assert/strict");
 const fs = require("node:fs");
@@ -51,17 +56,18 @@ const textsOf = r => [["why", r.why], ...r.deep_points.map(t => ["deep", t]), ["
 test("T1 counts per system x language; rejects per system x language and by rule; the committed EN / ZH id set", () => {
   assert.deepEqual(Object.keys(INDEX.files), ALL);
   const c = (s, l) => ROWS.filter(r => r.system === s && r.lang === l).length;
-  assert.deepEqual(ALL.map(s => c(s, "th")), [1092, 56, 84, 267, 348, 207, 147, 210, 153, 384, 63, 324, 99, 96, 252, 624, 142]); // relock1: + compatn
-  assert.deepEqual(FIVE.map(s => [c(s, "en"), c(s, "zh")]), [[1091, 1088], [56, 55], [84, 84], [267, 267], [348, 348]]);
+  assert.deepEqual(ALL.map(s => c(s, "th")), [1092, 56, 84, 267, 348, 207, 147, 210, 153, 384, 63, 324, 99, 96, 252, 624, 147]); // relock1: + compatn
+  assert.deepEqual(FIVE.map(s => [c(s, "en"), c(s, "zh")]), [[1092, 1092], [56, 56], [84, 84], [267, 267], [348, 348]]);
   assert.deepEqual(["astro", "iching", "compat", "compatn"].map(s => [c(s, "en"), c(s, "zh")]), [[202, 205], [191, 207], [140, 134], [141, 138]]); // relock3
-  assert.equal(ROWS.length, 9594); // relock3
-  assert.equal(MAN.totals.rows, 9594);
-  assert.equal(MAN.import.rejected.length, 96); // relock3; relock1: + 11 Thai compatn rows
+  assert.deepEqual([c("dream", "en"), c("dream", "zh")], [304, 303]); // relock4 (S52)
+  assert.equal(ROWS.length, 10212); // relock4
+  assert.equal(MAN.totals.rows, 10212);
+  assert.equal(MAN.import.rejected.length, 120); // relock4; relock1: + 11 Thai compatn rows
   const cn = MAN.import.rejected.filter(x => /^compatn\..*\.na$/.test(x.row_id));
-  assert.equal(cn.length, 26); // relock2 (S48)
+  assert.equal(cn.length, 21); // relock2 (S48), relock4 (S52)
   assert.ok(cn.every(x => x.rules.every(r => /^(R0[78]-|R02-ambiguous$|R02-item$|R12-dup-exact$)/.test(r))), "relock1 / relock2: compatn rejects");
   const rej = MAN.import.rejected.filter(x => !cn.includes(x)), per = {}, by = {};
-  assert.equal(rej.length, 70); // relock3
+  assert.equal(rej.length, 99); // relock4
   for (const x of rej) {
     const m = /^([a-z]+)\..*\.(en|zh)$/.exec(x.row_id);
     assert.ok(m, "only EN / ZH rows rejected");
@@ -70,16 +76,16 @@ test("T1 counts per system x language; rejects per system x language and by rule
       assert.match(r, /^(R04-replace-orphan|R07-|R08-|R09-|R02-ambiguous$|R10-latin$|R14-devnote$)/, x.row_id); by[r] = (by[r] || 0) + 1;
     }
   }
-  assert.deepEqual(per, { "tarot.en": 1, "tarot.zh": 4, "birthday.zh": 1, "astro.en": 5, "astro.zh": 2, "compat.en": 7, "compat.zh": 13, "iching.en": 19,
-    "iching.zh": 3, "compatn.en": 6, "compatn.zh": 9 }); // relock3
-  assert.deepEqual(by, { "R08-unsafe": 22, "R07-why": 1, "R08-hardlimit": 5, "R02-ambiguous": 24, "R14-devnote": 18, "R09-finance": 1, "R10-latin": 4,
-    "R09-purchase": 1 }); // relock3
+  assert.deepEqual(per, { "astro.en": 5, "astro.zh": 2, "compat.en": 7, "compat.zh": 13, "iching.en": 19, "iching.zh": 3, "dream.en": 17,
+    "dream.zh": 18, "compatn.en": 6, "compatn.zh": 9 }); // relock4
+  assert.deepEqual(by, { "R08-unsafe": 25, "R08-hardlimit": 8, "R02-ambiguous": 48, "R14-devnote": 18, "R09-finance": 1, "R10-latin": 4,
+    "R09-purchase": 1, "R09-medical": 4 }); // relock4
   assert.deepEqual(rej.filter(x => x.rules.includes("R04-replace-orphan")).map(x => x.row_id).sort(),
     []); // relock2: the 2 fixlang orphans came back with fixed ids (fixlang3)
-  assert.equal(MAN.import.missing.length, 114); // relock3; relock1: + 11 compatn keys
+  assert.equal(MAN.import.missing.length, 144); // relock4; relock1: + 11 compatn keys
   const ids = ROWS.filter(r => r.lang !== "th").map(r => r.row_id).sort();
-  assert.equal(ids.length, 5046); // relock3
-  assert.equal(crypto.createHash("sha256").update(ids.join("\n")).digest("base64url").slice(0, 22), "nDyt6QK5clbQtahi6mt-eD"); // relock3
+  assert.equal(ids.length, 5659); // relock4
+  assert.equal(crypto.createHash("sha256").update(ids.join("\n")).digest("base64url").slice(0, 22), "1-JJ1C0vpt-AY7OG-ApeTI"); // relock4
 });
 
 test("T2 every committed EN / ZH row is clean under R07 / R08 / R09 / R13 / R14; no rejected id committed", async () => {
@@ -116,6 +122,6 @@ test("T3 size within 24 MiB (relock3) and the per-file caps; per-system digests,
   };
   assert.deepEqual(Object.fromEntries(FIVE.map(s => [s, digest(s, ["th"])])), { tarot: "ZdtTG7r4xDN0gSUJxEYxV2", birthday: "LmsFNjdUjH90twi2hDlrGJ",
     zodiac: "ItAhicse1ASoUw_YAByIlY", palm: "YkCsw7CBsK8tGRxMl8A7Zl", face: "WEKrb6_SkoKklNrXcQi9Hy" }, "Thai unchanged");
-  assert.deepEqual(Object.fromEntries(FIVE.map(s => [s, digest(s, ["th", "en", "zh"])])), { tarot: "swRBkPgBS04S5fmUWmOQFR", birthday: "Fh3J7vVuPtAt8S5zauxEnY",
+  assert.deepEqual(Object.fromEntries(FIVE.map(s => [s, digest(s, ["th", "en", "zh"])])), { tarot: "tn9h45KKAaQmWEcgJI_s_b", birthday: "CoiUD-oOTTqdKr2hjO3s7G",
     zodiac: "AXSgFjUGCSQEALL3k-A6z8", palm: "_VwjMTZZcM_cYXb2zEhMWH", face: "GcAzy5EmXoKIGgiaE5i5ik" });
 });

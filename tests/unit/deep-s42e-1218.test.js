@@ -60,6 +60,10 @@
 // RE-LOCK relock16 (2026-12-21, slot S49 deep-s49-1221 on main 2a533c7c, owner entry 195 (approved 2026-12-21): EN / ZH rows for astro / iching /
 //   compat / compatn, deep/ cap 17 -> 24 MiB; ~/LENSIQ-field/evals/deep-s42e-1218/relock16/): format only: the E8 byRule line of relock15 wrapped to
 //   the 200-character rule. No assertion changed.
+// RE-LOCK relock17 (2026-12-22, slot S52 deep-s52-1222 on main 599d4729, OWNER APPROVED owner entry 196: Codex dream EN / ZH rows + fix9 (parked 167
+//   items 1, 2, 4, 5, 6); ~/LENSIQ-field/evals/deep-s42e-1218/relock17/): E8 the counts of the S52 import: Thai compatn 142 -> 147 (5 fix9 rows),
+//   rows 9594 -> 10212, rejected 96 -> 120 (EN / ZH 70 -> 99, Thai compatn 26 -> 21), by rule as imported (R09-medical new: 4 dream rows; R07-why
+//   gone), EN / ZH systems + dream (ten). Cap 24 MiB unchanged.
 const test = require("node:test");
 const assert = require("node:assert/strict");
 const fs = require("node:fs");
@@ -226,15 +230,16 @@ test("E8 this import: counts per system, draft status, rejected ids listed, tota
   // relock3 (S42l, standing approval owner entry 173; batch 5 + fix5 of entries 179 / 180 / 181): the counts of the S42l import
   // relock5 (S42m, owner entry 183 + standing approval 173): the counts of the S42m import (24 compat / pet re-id rows accepted)
   // relock9 (S42p, standing approval owner entry 173; fix6 of owner entry 184): the counts of the S42p import
-  assert.deepEqual(SYSTEMS.map(count), [1092, 56, 84, 267, 348, 207, 147, 210, 153, 384, 63, 324, 99, 96, 252, 624, 142]); // relock13: + compatn; relock14 (S48): 136 -> 142
+  assert.deepEqual(SYSTEMS.map(count), [1092, 56, 84, 267, 348, 207, 147, 210, 153, 384, 63, 324, 99, 96, 252, 624, 147]); // relock13, relock14; relock17 (S52): 142 -> 147
   // relock11 (S44b, OWNER APPROVED entry 189): the Thai counts above unchanged; + 3347 EN / ZH rows of the five systems
-  assert.equal(ROWS.length, 9594); // relock14
-  assert.equal(MAN.totals.rows, 9594);
+  assert.equal(ROWS.length, 10212); // relock17
+  assert.equal(MAN.totals.rows, 10212);
   assert.ok(ROWS.every(r => r.status === "draft"), "every row is a draft");
-  assert.ok(ROWS.every(r => r.lang === "th" || (["en", "zh"].includes(r.lang) && ["tarot", "birthday", "zodiac", "palm", "face", "astro", "iching", "compat", "compatn"].includes(r.system))),
+  assert.ok(ROWS.every(r => r.lang === "th" || (["en", "zh"].includes(r.lang) &&
+    ["tarot", "birthday", "zodiac", "palm", "face", "astro", "iching", "compat", "compatn", "dream"].includes(r.system))), // relock17
     "Thai, plus EN / ZH for tarot / birthday / zodiac / palm / face only (relock11; was Thai only)");
-  assert.equal(MAN.import.rejected.length, 96); // relock14: 6 EN / ZH + 26 Thai compatn rows
-  assert.equal(MAN.import.rejected.filter(x => /\.(en|zh)$/.test(x.row_id)).length, 70, "relock11: the EN / ZH rejects (relock14: 149 -> 6; relock15: 70)");
+  assert.equal(MAN.import.rejected.length, 120); // relock17: 99 EN / ZH + 21 Thai compatn rows
+  assert.equal(MAN.import.rejected.filter(x => /\.(en|zh)$/.test(x.row_id)).length, 99, "relock11: the EN / ZH rejects (relock15: 70; relock17: 99)");
   assert.ok(MAN.import.rejected.every(x => /\.(en|zh)$/.test(x.row_id) || /^compatn\..*\.na$/.test(x.row_id)), "relock13: else only Thai compatn rows");
   const have = new Set(ROWS.map(r => r.row_id));
   for (const x of MAN.import.rejected) assert.ok(!have.has(x.row_id), "rejected but committed: " + x.row_id);
@@ -243,8 +248,8 @@ test("E8 this import: counts per system, draft status, rejected ids listed, tota
   const byRule = {};
   for (const x of MAN.import.rejected) for (const r of x.rules) byRule[r] = (byRule[r] || 0) + 1;
   // relock11: R08 / R09 rejects of the EN / ZH import stay rejected (their rewrite is S46); no other rule
-  assert.deepEqual(byRule, { "R08-unsafe": 28, "R07-why": 1, "R08-hardlimit": 5, "R02-ambiguous": 30, "R10-latin": 4, "R14-devnote": 18, "R09-finance": 1, "R09-purchase": 1,
-    "R02-item": 15, "R12-dup-exact": 21 }); // relock14 (S48 import), relock15 (S49), relock16 (wrapped)
+  assert.deepEqual(byRule, { "R08-unsafe": 26, "R08-hardlimit": 8, "R02-ambiguous": 54, "R10-latin": 4, "R14-devnote": 18, "R09-finance": 1, "R09-purchase": 1,
+    "R09-medical": 4, "R02-item": 15, "R12-dup-exact": 20 }); // relock14 (S48 import), relock15 (S49), relock16 (wrapped), relock17 (S52)
   const total = walk(DEEP).reduce((s, p) => s + fs.statSync(path.join(DEEP, p)).size, 0);
   // relock1 (owner entry 176, parked 151): cap raised to fit batch 4 (lazy-loaded on tap, never precached); per-file caps of
   // S42a D12 (600 KB raw / 150 KB gzip) unchanged

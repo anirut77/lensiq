@@ -48,6 +48,9 @@
 //   compat / compatn, deep/ cap 17 -> 24 MiB; ~/LENSIQ-field/evals/deep-s42o-1219/relock4/): O1 fortune-deep.js?v=6 -> ?v=7; O7 compat in English /
 //   Chinese now draws its own language's rows (index + compat/<lang>/<area>.json only; owner entry 195); pet in English / Chinese and compat / pet in
 //   any other language still draw and fetch nothing.
+// RE-LOCK relock5 (2026-12-22, slot S52 deep-s52-1222 on main 599d4729, OWNER APPROVED owner entry 196: Codex dream EN / ZH rows + fix9 (parked 167
+//   items 1, 2, 4, 5, 6); ~/LENSIQ-field/evals/deep-s42o-1219/relock5/): O1 ?v only: fortune-deep.js?v=7 -> ?v=8 (same pages, same order). No other
+//   assertion changed.
 const test = require("node:test");
 const assert = require("node:assert/strict");
 const fs = require("node:fs");
@@ -101,7 +104,7 @@ const ALL_PAGES = fs.readdirSync(ROOT).filter(f => f.endsWith(".html"));
 const deepScripts = doc => scripts(doc).filter(s => /fortune-deep/.test(s));
 const faScripts = doc => scripts(doc).filter(s => /fortune-ai/.test(s));
 
-test("O1 config: off by default; never kiosk / booth / customer bundle; beta: fortune-deep.js?v=7 on the 16 reading pages", async () => {
+test("O1 config: off by default; never kiosk / booth / customer bundle; beta: fortune-deep.js?v=8 on the 16 reading pages", async () => {
   for (const p of ALL_PAGES) {
     const doc = fakeDoc();
     runConfig({ doc, page: p });
@@ -122,7 +125,7 @@ test("O1 config: off by default; never kiosk / booth / customer bundle; beta: fo
     }
     const doc = fakeDoc();
     runConfig({ doc, page: name + ".html", search: "?beta=1" });
-    assert.deepEqual(deepScripts(doc), ["fortune-deep.js?v=7"], name + ": once");
+    assert.deepEqual(deepScripts(doc), ["fortune-deep.js?v=8"], name + ": once");
     assert.deepEqual(faScripts(doc), [], name + ": the page loads fortune-ai.js itself");
   }
   const deepOn = [], faOn = [];
@@ -131,9 +134,9 @@ test("O1 config: off by default; never kiosk / booth / customer bundle; beta: fo
     runConfig({ doc, page: p, search: "?beta=1" });
     const name = p.replace(/\.html$/, ""), s = deepScripts(doc);
     if (faScripts(doc).length) faOn.push(name);
-    if (s.length) { deepOn.push(name); assert.deepEqual(s, ["fortune-deep.js?v=7"], p); }
+    if (s.length) { deepOn.push(name); assert.deepEqual(s, ["fortune-deep.js?v=8"], p); }
   }
-  assert.deepEqual(deepOn.sort(), PAGES.slice().sort(), "fortune-deep.js?v=7 on exactly the 16 reading pages");
+  assert.deepEqual(deepOn.sort(), PAGES.slice().sort(), "fortune-deep.js?v=8 on exactly the 16 reading pages");
   assert.deepEqual(faOn.sort(), ["luckycolor", "planner"], "fortune-ai.js from the config: luckycolor / planner only");
   assert.match(read("compat.html"), /\n<script src="fortune-ai\.js\?v=\d+"><\/script>\n/, "compat.html: fortune-ai.js as a parser script");
   assert.match(read("petread.html"), /\n<script type="text\/lq-lazy" src="fortune-ai\.js\?v=\d+"><\/script>\n/, "petread.html: the lazy tag");

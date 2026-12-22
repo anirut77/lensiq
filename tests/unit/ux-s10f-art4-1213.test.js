@@ -104,6 +104,10 @@
 //   combined pages + scripts digest 4f7c32f3... -> c1588dba...): the pages' lensiq-config.js?v=39 -> ?v=40, lensiq-config.js fortune-deep.js?v=6 ->
 //   ?v=7; each changed file differs from main only in those ?v pins (checked); normal visitors get the same scripts as on main. No assertion changed,
 //   no pin removed.
+// RE-LOCK relock30 (2026-12-22, slot S52 deep-s52-1222 on main 599d4729, OWNER APPROVED owner entry 196: dream EN / ZH deep rows under ?beta=1 +
+//   fix9; ~/LENSIQ-field/evals/ux-s10f-art4-1213/relock30/): F6 pins only: the pages re-pinned to their new bytes (the combined pages + scripts digest
+//   c1588dba... -> 5bd57603...): the pages' lensiq-config.js?v=40 -> ?v=41, lensiq-config.js fortune-deep.js?v=7 -> ?v=8; each changed file differs
+//   from main only in those ?v pins (checked); normal visitors get the same scripts as on main. No assertion changed, no pin removed.
 "use strict";
 const test = require("node:test");
 const assert = require("node:assert/strict");
@@ -289,7 +293,7 @@ test("F6 switch OFF: zero byte change; inert when off on a system page", () => {
     "cat-health.html", "cat-hr.html", "cat-marketing.html", "cat-security.html", "cat-studio.html"].concat(PAGES.map(p => p + ".html"));
   const d = crypto.createHash("sha256");
   for (const f of FILES) d.update(f + "\0" + sha(f) + "\n");
-  assert.equal(d.digest("hex"), "c1588dbaf72c1f299d9c0c0a110dbee2195b67d9f3c112104889ca417db8afcf", "pages + scripts as on main " +
+  assert.equal(d.digest("hex"), "5bd57603a1fe953a7a804965a0cc1fc1703a5e37743c074a803310f69f937677", "pages + scripts as on main " +
     "(S44b relock27: lensiq-config.js fortune-deep.js?v=5 in the beta block + ?v=38 on the pages, owner entry 189; " +
     "S42h relock23: tools/build-site.mjs deep/ system segment [a-z][a-z0-9]* for lek7, owner entry 176; " +
     "S42b2 relock22: lensiq-config.js comments moved to docs, same syntax tree, owner entries 164 / 170; " +

@@ -61,6 +61,9 @@
 //   zodiac / palm / face under ?beta=1; ~/LENSIQ-field/evals/deep-s42b-1217/relock6/): S2 fortune-deep.js?v=5 (was ?v=4), same pages,
 //   same order; S10d an English zodiac reading with an index that names no EN file reads the index only and draws nothing (was: no
 //   request at all; zodiac holds EN rows now), and new: an English reading of a Thai-only system (astro) draws and fetches nothing.
+// RE-LOCK relock9 (2026-12-22, slot S52 deep-s52-1222 on main 599d4729, OWNER APPROVED owner entry 196: Codex dream EN / ZH rows + fix9 (parked 167
+//   items 1, 2, 4, 5, 6); ~/LENSIQ-field/evals/deep-s42b-1217/relock9/): S2 ?v only: fortune-deep.js?v=7 -> ?v=8 (same pages, same order). No other
+//   assertion changed.
 const test = require("node:test");
 const assert = require("node:assert/strict");
 const fs = require("node:fs");
@@ -137,19 +140,19 @@ test("S1 the switch: its own default-false line; off for a normal visitor, a kio
   }
 });
 
-test("S2 beta: on, and fortune-deep.js?v=7 once on the 16 reading pages only (relock5); no page, nav.js or sw.js names it", () => {
+test("S2 beta: on, and fortune-deep.js?v=8 once on the 16 reading pages only (relock5, relock9); no page, nav.js or sw.js names it", () => {
   for (const p of ALL_PAGES) {
     const name = p.replace(/\.html$/, "");
     const doc = fakeDoc();
     const win = runConfig({ doc, page: p, search: "?beta=1" });
     assert.equal(win.LENSIQ_FORTUNE_DEEP, true, p + ": on in beta");
     const s = scripts(doc).filter(x => /fortune-deep/.test(x));
-    assert.deepEqual(s, DEEP_PAGES.includes(name) ? ["fortune-deep.js?v=7"] : [], p + ": " + s.join(","));
+    assert.deepEqual(s, DEEP_PAGES.includes(name) ? ["fortune-deep.js?v=8"] : [], p + ": " + s.join(","));
     if (DEEP_PAGES.includes(name)) {
-      const again = fakeDoc(["fortune-deep.js?v=7"]);
+      const again = fakeDoc(["fortune-deep.js?v=8"]);
       runConfig({ doc: again, page: p, search: "?beta=1" });
       assert.deepEqual(scripts(again).filter(x => /fortune-deep/.test(x)), [], p + ": not twice");
-      const all = scripts(doc), i = all.indexOf("fortune-deep.js?v=7");
+      const all = scripts(doc), i = all.indexOf("fortune-deep.js?v=8");
       // relock4: luckycolor / planner have no paid layer; there fortune-ai.js (its filters) comes first, exactly once
       // relock5: compat / petread have no paid layer and get no fortune-ai.js from the config: fortune-deep.js is the first script added
       const own2 = ["compat", "petread"].includes(name);

@@ -35,6 +35,9 @@
 // RE-LOCK relock4 (2026-12-21, slot S49 deep-s49-1221 on main 2a533c7c, owner entry 195 (approved 2026-12-21): EN / ZH rows for astro / iching /
 //   compat / compatn, deep/ cap 17 -> 24 MiB; ~/LENSIQ-field/evals/deep-s42n-1219/relock4/): N1 fortune-deep.js?v=6 -> ?v=7 (same pages, same order).
 //   Equal.
+// RE-LOCK relock5 (2026-12-22, slot S52 deep-s52-1222 on main 599d4729, OWNER APPROVED owner entry 196: Codex dream EN / ZH rows + fix9 (parked 167
+//   items 1, 2, 4, 5, 6); ~/LENSIQ-field/evals/deep-s42n-1219/relock5/): N1 ?v only: fortune-deep.js?v=7 -> ?v=8 (same pages, same order). No other
+//   assertion changed.
 const test = require("node:test");
 const assert = require("node:assert/strict");
 const fs = require("node:fs");
@@ -89,7 +92,7 @@ const ALL_PAGES = fs.readdirSync(ROOT).filter(f => f.endsWith(".html"));
 const deepScripts = doc => scripts(doc).filter(s => /fortune-deep/.test(s));
 const faScripts = doc => scripts(doc).filter(s => /fortune-ai/.test(s));
 
-test("N1 config: off by default; never kiosk / booth / customer bundle; beta: fortune-ai.js then fortune-deep.js?v=7 on luckycolor / planner", async () => {
+test("N1 config: off by default; never kiosk / booth / customer bundle; beta: fortune-ai.js then fortune-deep.js?v=8 on luckycolor / planner", async () => {
   assert.ok(FA_V, "tarot.html names fortune-ai.js?v=");
   for (const p of ALL_PAGES) {
     const doc = fakeDoc();
@@ -110,8 +113,8 @@ test("N1 config: off by default; never kiosk / booth / customer bundle; beta: fo
       assert.deepEqual(faScripts(doc).concat(deepScripts(doc)), [], "customer bundle " + name);
     }
     const doc = fakeDoc(), all = (runConfig({ doc, page: name + ".html", search: "?beta=1" }), scripts(doc));
-    const a = all.indexOf("fortune-ai.js?v=" + FA_V), b = all.indexOf("fortune-deep.js?v=7");
-    assert.ok(a >= 0 && b > a, name + ": fortune-ai.js?v=" + FA_V + " then fortune-deep.js?v=7: " + all.join(","));
+    const a = all.indexOf("fortune-ai.js?v=" + FA_V), b = all.indexOf("fortune-deep.js?v=8");
+    assert.ok(a >= 0 && b > a, name + ": fortune-ai.js?v=" + FA_V + " then fortune-deep.js?v=8: " + all.join(","));
     assert.equal(all.filter(s => /fortune-(ai|deep)/.test(s)).length, 2, name + ": once each");
     const had = fakeDoc();
     runConfig({ doc: had, page: name + ".html", search: "?beta=1", fa: true });
@@ -124,9 +127,9 @@ test("N1 config: off by default; never kiosk / booth / customer bundle; beta: fo
     const name = p.replace(/\.html$/, "");
     if (!["luckycolor", "planner"].includes(name)) assert.deepEqual(faScripts(doc), [], p + ": no fortune-ai.js from the config");
     const s = deepScripts(doc);
-    if (s.length) { deepOn.push(name); assert.deepEqual(s, ["fortune-deep.js?v=7"], p); }
+    if (s.length) { deepOn.push(name); assert.deepEqual(s, ["fortune-deep.js?v=8"], p); }
   }
-  assert.deepEqual(deepOn.sort(), PAGES.slice().sort(), "fortune-deep.js?v=7 on exactly the 16 reading pages (relock1)");
+  assert.deepEqual(deepOn.sort(), PAGES.slice().sort(), "fortune-deep.js?v=8 on exactly the 16 reading pages (relock1)");
   for (const f of ALL_PAGES.concat(["nav.js", "sw.js"])) assert.doesNotMatch(read(f), /fortune-deep|["'`(/]deep\/|deep\/(index|manifest)\.json/, f);
   for (const f of ["luckycolor.html", "planner.html"]) assert.doesNotMatch(read(f), /fortune-ai\.js/, f + ": the page itself never names fortune-ai.js");
 });
