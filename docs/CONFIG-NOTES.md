@@ -356,6 +356,15 @@ the tester box. Both files keep `?v=1` (as in earlier edits to them; they load o
 fixed: luckycolor's first deep area shows its area label and the item name with the same word (EN "Money" twice); the item heading
 is asserted by locked deep unit tests, so dropping it is not a renderer-only change.
 
+S59 (coordinator brief S59, 2026-12-23; Fable content pass on content/deep/lang-team/fengshui-t001 and fengshui-sSS-bK):
+`fortune-deep.js?v=12` (was `?v=11`), still only in the `?beta=1` block with the switch OFF by default; pages load
+`lensiq-config.js?v=45`. `deep/` now holds English and Chinese feng shui rows (541 ids x 3 areas = 1,623 rows per language; the
+`photo.*` ids stay out), so `LANGS_OF` names all eighteen systems and no system is Thai-only any more. The import had 0 rejects;
+every file that was on main is byte-identical (only `deep/fengshui/en/`, `deep/fengshui/zh/`, `index.json` and `manifest.json`
+changed). Pages need no change: feng shui draws through its FortuneAI reading. The importer, the quality rules (R01-R14, EN / ZH
+R07 table, `--strict`) and the caps are unchanged; `deep/` is now 30.78 MiB of 32 MiB, the largest EN / ZH feng shui file is
+fengshui/en/overview.json (794,911 B raw, 198,559 B gzip; cap 1.5 MB / 250 KiB). Tests: tests/unit/deep-s59-1223.test.js.
+
 ## Comments moved out of lensiq-config.js (2026-12-17, slot S42b, page weight: privacy.html headroom H1)
 
 Word for word, with the line each stood on before the move; no code changed.
