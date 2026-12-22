@@ -324,6 +324,17 @@ only may be up to 1.5 MB raw / 250 KiB gzip; every other system keeps 600 KiB / 
 lazy-loaded, never precached, sw.js names no deep file). Quality rules R01-R14 and the EN / ZH R07 table are unchanged. lek7 EN / ZH
 (owner entry 195 slot) was not imported: the Codex files were partial. Tests: tests/unit/deep-s54-1222.test.js.
 
+S56 (owner entry 199, 2026-12-22; Codex out of credits, so what exists now is imported): `fortune-deep.js?v=10` (was `?v=9`), still
+only in the `?beta=1` block with the switch OFF by default; pages load `lensiq-config.js?v=43`. `deep/` now also holds English and
+Chinese rows for pet, taksa, lek7 and numbers, so `LANGS_OF` names fourteen systems with th / en / zh. numbers is partial: EN / ZH
+hold the pair ids (EN still without pair.45 to pair.49) and sum.0 to sum.24 (EN also sum.25 to sum.29); sum.30 to sum.99, the seven
+patterns and kala have no EN / ZH rows yet, so an English / Chinese reading of those draws nothing (the Thai one is unchanged). pet
+EN / ZH rows written on the bare ids dog / brown / round are rejected as ambiguous (R02), as the Thai ones were before their re-id; the
+page uses the qualified ids, so those six pet items draw nothing in English / Chinese for now. Pages need no change: taksa / lek7 /
+numbers draw through their FortuneAI reading and petread.js redraws on the language switch. Thai files, the importer and the quality
+rules (R01-R14, EN / ZH R07 table) are unchanged; caps unchanged (32 MiB total, the feng shui per-file split). Nothing from
+content/deep/lang-team/ is imported. Tests: tests/unit/deep-s56-1222.test.js.
+
 ## Comments moved out of lensiq-config.js (2026-12-17, slot S42b, page weight: privacy.html headroom H1)
 
 Word for word, with the line each stood on before the move; no code changed.
