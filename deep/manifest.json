@@ -2270,13 +2270,78 @@
      }
     }
    }
+  },
+  "fengshui": {
+   "orientations": [
+    "na"
+   ],
+   "langs": {
+    "th": {
+     "rows": 1596,
+     "items": 537,
+     "status": {
+      "draft": 1596
+     },
+     "files": {
+      "overview": {
+       "path": "fengshui/th/overview.json",
+       "rows": 537,
+       "items": 537,
+       "bytes": 1384346,
+       "sha256": "2d3fedda8284f09d06340009c33bd55678c12a42fac4bb55f91beed41b713165"
+      },
+      "love": {
+       "path": "fengshui/th/love.json",
+       "rows": 125,
+       "items": 125,
+       "bytes": 335804,
+       "sha256": "9c2c3eddc01091aaaf452b1f34aa35f75a53ec1a83b28ef2db31ef197ef826ff"
+      },
+      "work": {
+       "path": "fengshui/th/work.json",
+       "rows": 266,
+       "items": 266,
+       "bytes": 702688,
+       "sha256": "b5a84a32f11f5fe2aa9951eaf5af3fcd2171dd81b29fa5fcd49a0ed830dddc15"
+      },
+      "money": {
+       "path": "fengshui/th/money.json",
+       "rows": 156,
+       "items": 156,
+       "bytes": 404485,
+       "sha256": "68b078ff3fda49955b73ab36ec0e321cd68f4368e0fa914d16b78d5f9e1c1405"
+      },
+      "wellbeing": {
+       "path": "fengshui/th/wellbeing.json",
+       "rows": 131,
+       "items": 131,
+       "bytes": 333850,
+       "sha256": "15ec54cd125bb238d8fafe286523ee9e20a8d47110b0c3c22f0f5d55eed4e593"
+      },
+      "family": {
+       "path": "fengshui/th/family.json",
+       "rows": 271,
+       "items": 271,
+       "bytes": 707135,
+       "sha256": "93d1f2897d07b5a251229a04a8a80a7ea9b036e22d9c1b0edcacae2a2cc99777"
+      },
+      "study": {
+       "path": "fengshui/th/study.json",
+       "rows": 110,
+       "items": 110,
+       "bytes": 291725,
+       "sha256": "06816bf00aeb95e0b76fdcf8abf3261d96e35db81e83d176384ed5cb50494b57"
+      }
+     }
+    }
+   }
   }
  },
  "totals": {
-  "rows": 10212,
-  "bytes": 19314979,
+  "rows": 11808,
+  "bytes": 23475012,
   "status": {
-   "draft": 10212
+   "draft": 11808
   }
  },
  "import": {
@@ -3031,6 +3096,117 @@
     "rules": [
      "R02-ambiguous"
     ]
+   },
+   {
+    "row_id": "fengshui.rec.desk.SE.money.na",
+    "rules": [
+     "R08-unsafe"
+    ]
+   },
+   {
+    "row_id": "fengshui.room.door.E.s8.money.na",
+    "rules": [
+     "R08-unsafe"
+    ]
+   },
+   {
+    "row_id": "fengshui.room.door.SE.s5.money.na",
+    "rules": [
+     "R08-unsafe"
+    ]
+   },
+   {
+    "row_id": "fengshui.room.door.C.s7.money.na",
+    "rules": [
+     "R08-unsafe"
+    ]
+   },
+   {
+    "row_id": "fengshui.room.bed.N.s3.work.na",
+    "rules": [
+     "R08-hardlimit",
+     "R08-unsafe"
+    ]
+   },
+   {
+    "row_id": "fengshui.room.bed.E.s9.work.na",
+    "rules": [
+     "R08-hardlimit",
+     "R08-unsafe"
+    ]
+   },
+   {
+    "row_id": "fengshui.room.bed.SE.s6.overview.na",
+    "rules": [
+     "R08-hardlimit",
+     "R08-unsafe"
+    ]
+   },
+   {
+    "row_id": "fengshui.room.bed.S.s6.work.na",
+    "rules": [
+     "R08-unsafe"
+    ]
+   },
+   {
+    "row_id": "fengshui.room.bed.SW.s6.work.na",
+    "rules": [
+     "R08-unsafe"
+    ]
+   },
+   {
+    "row_id": "fengshui.room.bed.W.s2.wellbeing.na",
+    "rules": [
+     "R09-medical"
+    ]
+   },
+   {
+    "row_id": "fengshui.room.bed.NW.s5.wellbeing.na",
+    "rules": [
+     "R08-unsafe"
+    ]
+   },
+   {
+    "row_id": "fengshui.room.work.E.s8.money.na",
+    "rules": [
+     "R08-unsafe"
+    ]
+   },
+   {
+    "row_id": "fengshui.room.work.SE.s3.work.na",
+    "rules": [
+     "R08-unsafe"
+    ]
+   },
+   {
+    "row_id": "fengshui.room.work.NW.s6.study.na",
+    "rules": [
+     "R08-unsafe"
+    ]
+   },
+   {
+    "row_id": "fengshui.room.kitchen.N.s5.wellbeing.na",
+    "rules": [
+     "R08-unsafe"
+    ]
+   },
+   {
+    "row_id": "fengshui.room.kitchen.SE.s1.money.na",
+    "rules": [
+     "R08-unsafe"
+    ]
+   },
+   {
+    "row_id": "fengshui.room.kitchen.W.s2.wellbeing.na",
+    "rules": [
+     "R08-unsafe"
+    ]
+   },
+   {
+    "row_id": "fengshui.room.living.NE.s7.family.na",
+    "rules": [
+     "R07-deep"
+    ]
    }
   ],
   "missing": [
@@ -3127,6 +3303,15 @@
    "compatn.CAT.work.overview.na.zh",
    "compatn.CAT.work.any1.na.zh",
    "compatn.CAT.work.any2.na.zh",
+   "fengshui.room.work.C.s9.overview.na.th",
+   "fengshui.room.work.C.s9.any1.na.th",
+   "fengshui.room.work.C.s9.any2.na.th",
+   "fengshui.room.kitchen.N.s1.overview.na.th",
+   "fengshui.room.kitchen.N.s1.any1.na.th",
+   "fengshui.room.kitchen.N.s1.any2.na.th",
+   "fengshui.room.kitchen.N.s2.overview.na.th",
+   "fengshui.room.kitchen.N.s2.any1.na.th",
+   "fengshui.room.kitchen.N.s2.any2.na.th",
    "astro.moon.7.overview.na.en",
    "astro.asc.3.any1.na.en",
    "astro.asc.3.any2.na.en",
@@ -3177,7 +3362,25 @@
    "dream.phone.any2.na.zh",
    "compatn.thai.day.mitr.overview.na.zh",
    "compatn.bazi.br.care.any2.na.zh",
-   "compatn.west.moonmoon.any2.na.zh"
+   "compatn.west.moonmoon.any2.na.zh",
+   "fengshui.rec.desk.SE.any2.na.th",
+   "fengshui.room.door.E.s8.any2.na.th",
+   "fengshui.room.door.SE.s5.any2.na.th",
+   "fengshui.room.door.C.s7.any2.na.th",
+   "fengshui.room.bed.N.s3.any2.na.th",
+   "fengshui.room.bed.E.s9.any2.na.th",
+   "fengshui.room.bed.SE.s6.overview.na.th",
+   "fengshui.room.bed.S.s6.any2.na.th",
+   "fengshui.room.bed.SW.s6.any2.na.th",
+   "fengshui.room.bed.W.s2.any2.na.th",
+   "fengshui.room.bed.NW.s5.any2.na.th",
+   "fengshui.room.work.E.s8.any2.na.th",
+   "fengshui.room.work.SE.s3.any2.na.th",
+   "fengshui.room.work.NW.s6.any2.na.th",
+   "fengshui.room.kitchen.N.s5.any2.na.th",
+   "fengshui.room.kitchen.SE.s1.any2.na.th",
+   "fengshui.room.kitchen.W.s2.any2.na.th",
+   "fengshui.room.living.NE.s7.any2.na.th"
   ]
  }
 }

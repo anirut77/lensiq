@@ -61,6 +61,9 @@
   ],
   "compatn": [
    "na"
+  ],
+  "fengshui": [
+   "na"
   ]
  },
  "files": {
@@ -428,6 +431,17 @@
     "wellbeing": "compatn/zh/wellbeing.json?v=3408226e2150",
     "family": "compatn/zh/family.json?v=44369080523b",
     "study": "compatn/zh/study.json?v=70fe8e7e9290"
+   }
+  },
+  "fengshui": {
+   "th": {
+    "overview": "fengshui/th/overview.json?v=2d3fedda8284",
+    "love": "fengshui/th/love.json?v=9c2c3eddc010",
+    "work": "fengshui/th/work.json?v=b5a84a32f11f",
+    "money": "fengshui/th/money.json?v=68b078ff3fda",
+    "wellbeing": "fengshui/th/wellbeing.json?v=15ec54cd125b",
+    "family": "fengshui/th/family.json?v=93d1f2897d07",
+    "study": "fengshui/th/study.json?v=06816bf00aeb"
    }
   }
  }
