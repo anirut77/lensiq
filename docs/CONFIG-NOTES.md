@@ -347,6 +347,15 @@ left out. Pages need no change: planner.js and luckycolor.js redraw on the langu
 FortuneAI reading. The importer and the quality rules (R01-R14, EN / ZH R07 table, `--strict`) are unchanged; caps unchanged (32
 MiB total, the feng shui per-file split, every other file 600 KiB / 150 KiB). Tests: tests/unit/deep-s57-1222.test.js.
 
+S58 (owner inbox entry 199, 2026-12-23): the contrast / layout lock now covers the EN / ZH deep readings of pet, taksa, lek7,
+numbers, planner, luckycolor and lifegraph (tests/e2e/contrast-layout-s58-1223.e2e.mjs, locked before the fix; 390 px, light +
+dark, ?beta=1). Two fixes, no colour changed: `lensiq-ux-result.js` compares the result's text without the deep block and the
+tester box before it folds the reading again, so opening a deep area keeps an opened reading open (UX issue 171, numbers);
+`lensiq-beta.js` counts a CJK character as three toward its 40-character "holds a reading" rule, so the Chinese luckycolor rows get
+the tester box. Both files keep `?v=1` (as in earlier edits to them; they load only behind `?beta=1` / the UX switch). Listed, not
+fixed: luckycolor's first deep area shows its area label and the item name with the same word (EN "Money" twice); the item heading
+is asserted by locked deep unit tests, so dropping it is not a renderer-only change.
+
 ## Comments moved out of lensiq-config.js (2026-12-17, slot S42b, page weight: privacy.html headroom H1)
 
 Word for word, with the line each stood on before the move; no code changed.
