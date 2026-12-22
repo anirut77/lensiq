@@ -335,6 +335,18 @@ numbers draw through their FortuneAI reading and petread.js redraws on the langu
 rules (R01-R14, EN / ZH R07 table) are unchanged; caps unchanged (32 MiB total, the feng shui per-file split). Nothing from
 content/deep/lang-team/ is imported. Tests: tests/unit/deep-s56-1222.test.js.
 
+S57 (coordinator brief S57, 2026-12-22; Fable content pass on content/deep/lang-team/): `fortune-deep.js?v=11` (was `?v=10`),
+still only in the `?beta=1` block with the switch OFF by default; pages load `lensiq-config.js?v=44`. The team-written rows are
+imported: English and Chinese rows for planner, luckycolor and lifegraph (so `LANGS_OF` names seventeen systems; only feng shui
+stays Thai-only), and the numbers EN / ZH gaps (kala, the seven patterns, pair.45 to pair.49, sum.25 to sum.99). Team rows only
+fill gaps: no team row shares a row id with a Codex row (content/deep/lang/), accepted or rejected, so every Codex row is kept
+byte for byte. numbers EN / ZH now hold every item the Thai file holds; the 7 + 7 Codex rows rejected in S56 (R08 / R09 / R12) are
+still out. Feng shui: fengshui-fix10.jsonl replaces the 18 Thai rows rejected in S54 (through `--replace`; all 18 pass now) and
+fengshui-new3.jsonl adds the 3 ids that were missing, so all 541 feng shui ids have their 3 areas; the `photo.*` ids are still
+left out. Pages need no change: planner.js and luckycolor.js redraw on the language switch and lifegraph draws through its
+FortuneAI reading. The importer and the quality rules (R01-R14, EN / ZH R07 table, `--strict`) are unchanged; caps unchanged (32
+MiB total, the feng shui per-file split, every other file 600 KiB / 150 KiB). Tests: tests/unit/deep-s57-1222.test.js.
+
 ## Comments moved out of lensiq-config.js (2026-12-17, slot S42b, page weight: privacy.html headroom H1)
 
 Word for word, with the line each stood on before the move; no code changed.
