@@ -1523,6 +1523,122 @@
        "sha256": "aef0ac85db5c214242989d42a24a1e9e9e7a3d46eadb5a6b2db740c0743a9c1a"
       }
      }
+    },
+    "en": {
+     "rows": 132,
+     "items": 44,
+     "status": {
+      "draft": 132
+     },
+     "files": {
+      "overview": {
+       "path": "pet/en/overview.json",
+       "rows": 44,
+       "items": 44,
+       "bytes": 55116,
+       "sha256": "e93d7c737baa1df962d6868fc864676c1c7428cfdf8d892403a2748eecf376a0"
+      },
+      "love": {
+       "path": "pet/en/love.json",
+       "rows": 19,
+       "items": 19,
+       "bytes": 23576,
+       "sha256": "cac7850f40dd3ca3620fe55fe006e9b47b0537d9b242b1b3443a731a5f422406"
+      },
+      "work": {
+       "path": "pet/en/work.json",
+       "rows": 11,
+       "items": 11,
+       "bytes": 14581,
+       "sha256": "08301ef396ad35c1d52f577a5fd9fa7fbaa72d093f7c1d9ecb6c52db0807bc01"
+      },
+      "money": {
+       "path": "pet/en/money.json",
+       "rows": 4,
+       "items": 4,
+       "bytes": 5647,
+       "sha256": "6ff30c4bad2b2007197b78c029d91704015aeeeaecf8e53405305d451fc41816"
+      },
+      "wellbeing": {
+       "path": "pet/en/wellbeing.json",
+       "rows": 21,
+       "items": 21,
+       "bytes": 27260,
+       "sha256": "4993d5cf03b9173b4d3c85aac46fecb987ace82c653aee3ff2fff52774a751c6"
+      },
+      "family": {
+       "path": "pet/en/family.json",
+       "rows": 23,
+       "items": 23,
+       "bytes": 30456,
+       "sha256": "1e342381f65713808c7f3abb49a9e3d0a9b084cdfc8c827f449b8906bb329d4c"
+      },
+      "study": {
+       "path": "pet/en/study.json",
+       "rows": 10,
+       "items": 10,
+       "bytes": 13089,
+       "sha256": "3eaee72efcc1874eb75b020c76803f7a36e3510dbd8d8601a64cdc5bc253deed"
+      }
+     }
+    },
+    "zh": {
+     "rows": 133,
+     "items": 44,
+     "status": {
+      "draft": 133
+     },
+     "files": {
+      "overview": {
+       "path": "pet/zh/overview.json",
+       "rows": 44,
+       "items": 44,
+       "bytes": 51236,
+       "sha256": "5503ba121443a07231ff7420808a62149cd57527723b4acb2aabff686ebfe78c"
+      },
+      "love": {
+       "path": "pet/zh/love.json",
+       "rows": 18,
+       "items": 18,
+       "bytes": 20801,
+       "sha256": "afb2e186369eb81583677fad56c4e8515c1e385c465959f5ab599bb3912038ea"
+      },
+      "work": {
+       "path": "pet/zh/work.json",
+       "rows": 11,
+       "items": 11,
+       "bytes": 13476,
+       "sha256": "6ec702029d138eb1ab21213089733363e7bd887244cb2fc635ccba49c0140795"
+      },
+      "money": {
+       "path": "pet/zh/money.json",
+       "rows": 6,
+       "items": 6,
+       "bytes": 7575,
+       "sha256": "ef0af75a627d0be18fe466d4f383baf44dd0ef7db4410a9c26f26b910f65b970"
+      },
+      "wellbeing": {
+       "path": "pet/zh/wellbeing.json",
+       "rows": 21,
+       "items": 21,
+       "bytes": 25149,
+       "sha256": "c8de9fb5c4fe522de69f2ecfb9d5b47169111fb6c75ebb32826de2a604a66ea7"
+      },
+      "family": {
+       "path": "pet/zh/family.json",
+       "rows": 23,
+       "items": 23,
+       "bytes": 27835,
+       "sha256": "8e863e197b20b1cff0a88d2919c378335d12929cbc0a632809a2978e6b26aa4b"
+      },
+      "study": {
+       "path": "pet/zh/study.json",
+       "rows": 10,
+       "items": 10,
+       "bytes": 12177,
+       "sha256": "e5494726e125a36509b6c70422b60a050312951f79d861c6dcb8eb09b9a2c7f7"
+      }
+     }
     }
    }
   },
@@ -1588,6 +1704,122 @@
        "sha256": "f5fb177a13d098737ff1a6a79ff13eddfcecaaa7fba9358386632f73792aed54"
       }
      }
+    },
+    "en": {
+     "rows": 378,
+     "items": 127,
+     "status": {
+      "draft": 378
+     },
+     "files": {
+      "overview": {
+       "path": "taksa/en/overview.json",
+       "rows": 127,
+       "items": 127,
+       "bytes": 165412,
+       "sha256": "28e422d16c5ddec3715b3d15bd1a31730175c2af15b5fbe9f5eee3a04b0b9fcd"
+      },
+      "love": {
+       "path": "taksa/en/love.json",
+       "rows": 46,
+       "items": 46,
+       "bytes": 62241,
+       "sha256": "1a23db49c3ef563f0a6db5d1954b02f6edc74e9bd1a7be46d33cbac468bc67f4"
+      },
+      "work": {
+       "path": "taksa/en/work.json",
+       "rows": 99,
+       "items": 99,
+       "bytes": 135271,
+       "sha256": "be0d694615917e9845bff85dae6959e23b58a8dc9363555037673c42badb7078"
+      },
+      "money": {
+       "path": "taksa/en/money.json",
+       "rows": 68,
+       "items": 68,
+       "bytes": 92576,
+       "sha256": "9b58e566b84d4b0eb564b6999a16746924ab6f9c33eea90db164c1f14adc3c73"
+      },
+      "wellbeing": {
+       "path": "taksa/en/wellbeing.json",
+       "rows": 20,
+       "items": 20,
+       "bytes": 26112,
+       "sha256": "23c71a108dbe9281f42c8f9ee8612a375e88b88ae833c7df936e60841223f49b"
+      },
+      "family": {
+       "path": "taksa/en/family.json",
+       "rows": 14,
+       "items": 14,
+       "bytes": 19414,
+       "sha256": "250ef938c2e008a7b11a75970a73c90158ed1950ecbbbdeae9e6882ef09ce44e"
+      },
+      "study": {
+       "path": "taksa/en/study.json",
+       "rows": 4,
+       "items": 4,
+       "bytes": 5641,
+       "sha256": "3b9baa0e9de37db037c4629a6da313cf33e40892eda32424fe2ed5a39da47c09"
+      }
+     }
+    },
+    "zh": {
+     "rows": 375,
+     "items": 124,
+     "status": {
+      "draft": 375
+     },
+     "files": {
+      "overview": {
+       "path": "taksa/zh/overview.json",
+       "rows": 124,
+       "items": 124,
+       "bytes": 149888,
+       "sha256": "002862aa2e60beb6814d1c748e63aed55810b543fc2058d395556aba71ed4277"
+      },
+      "love": {
+       "path": "taksa/zh/love.json",
+       "rows": 46,
+       "items": 46,
+       "bytes": 58191,
+       "sha256": "d3116ca4618b5758c427239952b87a2fc66c58995f8942b085bb6fb98f8ccaac"
+      },
+      "work": {
+       "path": "taksa/zh/work.json",
+       "rows": 101,
+       "items": 101,
+       "bytes": 125312,
+       "sha256": "0eeca7a583ce88d0dfb453ed81cd462ff4243ae732005e0bcab4e428129f4818"
+      },
+      "money": {
+       "path": "taksa/zh/money.json",
+       "rows": 66,
+       "items": 66,
+       "bytes": 81138,
+       "sha256": "823bf2dd40b12ae1485ff71c24ffa87bea03457bf37bada58cf10f0b4976ac0c"
+      },
+      "wellbeing": {
+       "path": "taksa/zh/wellbeing.json",
+       "rows": 21,
+       "items": 21,
+       "bytes": 25668,
+       "sha256": "c506cc9b10904f011669631645f39079f3760e872e5e868f99f2f0f1b877dc5b"
+      },
+      "family": {
+       "path": "taksa/zh/family.json",
+       "rows": 13,
+       "items": 13,
+       "bytes": 16297,
+       "sha256": "1ac91c1da2cc4930030f81699d788491b935d9e78f6039ed22564a364d14cacd"
+      },
+      "study": {
+       "path": "taksa/zh/study.json",
+       "rows": 4,
+       "items": 4,
+       "bytes": 5077,
+       "sha256": "f3d9e95b719dfd274a5cc165d6fc01297e5bc2a851a2ca9f3291b04886d3f4cf"
+      }
+     }
     }
    }
   },
@@ -1644,6 +1876,108 @@
        "items": 6,
        "bytes": 12347,
        "sha256": "4724e98deb93579100f587c6e4ff92ece2d81e6e307d6f5fde9ef3848bd0ef0e"
+      }
+     }
+    },
+    "en": {
+     "rows": 63,
+     "items": 21,
+     "status": {
+      "draft": 63
+     },
+     "files": {
+      "overview": {
+       "path": "lek7/en/overview.json",
+       "rows": 21,
+       "items": 21,
+       "bytes": 24823,
+       "sha256": "ada42b5f230ba68c744dff2263101e76387a605e308967136f2f06b2b9691dde"
+      },
+      "love": {
+       "path": "lek7/en/love.json",
+       "rows": 6,
+       "items": 6,
+       "bytes": 7418,
+       "sha256": "58a9521943d7a40435d8c0cc882c0d5ea1ce28bf232f9273a4b0b076e87401fc"
+      },
+      "work": {
+       "path": "lek7/en/work.json",
+       "rows": 18,
+       "items": 18,
+       "bytes": 21427,
+       "sha256": "8d5e7ac795e4838ba2b2f6170d28cc27620df2f3a4a256683ebc921024956b3a"
+      },
+      "money": {
+       "path": "lek7/en/money.json",
+       "rows": 3,
+       "items": 3,
+       "bytes": 3637,
+       "sha256": "df41a9cdc61b9771d970b79a1ecf912e549c749c7a72c2bd9f344ec344da48f1"
+      },
+      "wellbeing": {
+       "path": "lek7/en/wellbeing.json",
+       "rows": 9,
+       "items": 9,
+       "bytes": 10226,
+       "sha256": "b4c501a796252b67f0fd23d22e5945f388b1bbaa69eb9139483411d591531cc6"
+      },
+      "family": {
+       "path": "lek7/en/family.json",
+       "rows": 6,
+       "items": 6,
+       "bytes": 7271,
+       "sha256": "c900d95c170f6a4c192a87b89e9e02e00a6a9b46569d7862a3be5192579e48e9"
+      }
+     }
+    },
+    "zh": {
+     "rows": 63,
+     "items": 21,
+     "status": {
+      "draft": 63
+     },
+     "files": {
+      "overview": {
+       "path": "lek7/zh/overview.json",
+       "rows": 21,
+       "items": 21,
+       "bytes": 22444,
+       "sha256": "797ead4cb536d2a771608e652025552fa7203e9b0ca365261c8055ff334f2c8d"
+      },
+      "love": {
+       "path": "lek7/zh/love.json",
+       "rows": 6,
+       "items": 6,
+       "bytes": 6706,
+       "sha256": "d475804e6c511be19ce0e74d752b67cfe10cc49423ae60a5db27dc71a4764569"
+      },
+      "work": {
+       "path": "lek7/zh/work.json",
+       "rows": 18,
+       "items": 18,
+       "bytes": 19011,
+       "sha256": "9742973d54e360fa0a16ebcd909f71633201411235854a9bdf5d47baffa6a1c0"
+      },
+      "money": {
+       "path": "lek7/zh/money.json",
+       "rows": 3,
+       "items": 3,
+       "bytes": 3314,
+       "sha256": "fedce9b0ea3879d34249d21edb2ffa3e984bc83639b426ad21f5eaeaa674cf11"
+      },
+      "wellbeing": {
+       "path": "lek7/zh/wellbeing.json",
+       "rows": 9,
+       "items": 9,
+       "bytes": 9477,
+       "sha256": "e0f88048747568b48fe189117d3ba31b91b6c1f7ef7ff359c6b406d2994bb03b"
+      },
+      "family": {
+       "path": "lek7/zh/family.json",
+       "rows": 6,
+       "items": 6,
+       "bytes": 6438,
+       "sha256": "c27c16115e365ce51c4e7f53ccab0401a183c00e1f5989539c910dec71f3d2ce"
       }
      }
     }
@@ -2087,6 +2421,122 @@
        "sha256": "9bb1d16cf1b918346adf9dde49c319756fd0e85af9aaa75e0e923aa1ca4a3640"
       }
      }
+    },
+    "en": {
+     "rows": 368,
+     "items": 123,
+     "status": {
+      "draft": 368
+     },
+     "files": {
+      "overview": {
+       "path": "numbers/en/overview.json",
+       "rows": 123,
+       "items": 123,
+       "bytes": 156185,
+       "sha256": "4fbd7023df7c776eb93d5271ae9524b90f54b16d8c10abaff81a3f1da6900efb"
+      },
+      "love": {
+       "path": "numbers/en/love.json",
+       "rows": 38,
+       "items": 38,
+       "bytes": 48962,
+       "sha256": "a14de54f00573458c15d7d7f82f3812cdac190b4b51797a2234c6f7b998faaaf"
+      },
+      "work": {
+       "path": "numbers/en/work.json",
+       "rows": 91,
+       "items": 91,
+       "bytes": 122352,
+       "sha256": "9f6bb5ab749f36b76fd7bc178acf040cfebd32b635312142214f16ff540e54f3"
+      },
+      "money": {
+       "path": "numbers/en/money.json",
+       "rows": 46,
+       "items": 46,
+       "bytes": 61739,
+       "sha256": "084b792be8d52b9f80e1f4a71079e9bad75bc2a071d42408ef7a90b1a1b67f4d"
+      },
+      "wellbeing": {
+       "path": "numbers/en/wellbeing.json",
+       "rows": 32,
+       "items": 32,
+       "bytes": 41400,
+       "sha256": "a372520343993a2dab560e3c4cf06b1b89a4687783394633c38bbc2fe64fa5f3"
+      },
+      "family": {
+       "path": "numbers/en/family.json",
+       "rows": 17,
+       "items": 17,
+       "bytes": 22558,
+       "sha256": "d3a6ddacf5ffc7c47c8718908883fa65fc4e82d0c58359c2c962819b2e3338e1"
+      },
+      "study": {
+       "path": "numbers/en/study.json",
+       "rows": 21,
+       "items": 21,
+       "bytes": 29014,
+       "sha256": "fae0dccb85d8e08f42dc754003b2c15fc301b5a8253b6613eab5b52b938b00e5"
+      }
+     }
+    },
+    "zh": {
+     "rows": 368,
+     "items": 122,
+     "status": {
+      "draft": 368
+     },
+     "files": {
+      "overview": {
+       "path": "numbers/zh/overview.json",
+       "rows": 122,
+       "items": 122,
+       "bytes": 143539,
+       "sha256": "4eaf83fa61d665fbf223cb8e1ddaf66a3f46122cbe54b2c66d303e47d2a5d05a"
+      },
+      "love": {
+       "path": "numbers/zh/love.json",
+       "rows": 38,
+       "items": 38,
+       "bytes": 45775,
+       "sha256": "3ea9cdfc3b714b5e2e578909be31045a415052764f7b06e1fdc4de8c25f1e825"
+      },
+      "work": {
+       "path": "numbers/zh/work.json",
+       "rows": 93,
+       "items": 93,
+       "bytes": 113947,
+       "sha256": "1836ea8b6fb327ad33ad1c0d2531b8edbdca42b637530bd318556d55b43f4804"
+      },
+      "money": {
+       "path": "numbers/zh/money.json",
+       "rows": 47,
+       "items": 47,
+       "bytes": 58106,
+       "sha256": "ae005bd3cb430d7226c44aee89f31391d87d945ec074c24abba5e646be1617e8"
+      },
+      "wellbeing": {
+       "path": "numbers/zh/wellbeing.json",
+       "rows": 32,
+       "items": 32,
+       "bytes": 38317,
+       "sha256": "2b4d83cb6745322ef6a2866842b04aede86c103dcba1fb92a913c4ecb08261fa"
+      },
+      "family": {
+       "path": "numbers/zh/family.json",
+       "rows": 15,
+       "items": 15,
+       "bytes": 17873,
+       "sha256": "f99d8c8920b577566d0a261709c7dff4f23e4ab3c184af80634aa916acca7f6f"
+      },
+      "study": {
+       "path": "numbers/zh/study.json",
+       "rows": 21,
+       "items": 21,
+       "bytes": 25798,
+       "sha256": "2464963cbc36be5f8e9eb2c28f50dbafa10355536bdbb067cc6ca7dcc514b367"
+      }
+     }
     }
    }
   },
@@ -2338,10 +2788,10 @@
   }
  },
  "totals": {
-  "rows": 11808,
-  "bytes": 23475012,
+  "rows": 13688,
+  "bytes": 25838981,
   "status": {
-   "draft": 11808
+   "draft": 13688
   }
  },
  "import": {
@@ -2647,6 +3097,270 @@
     ]
    },
    {
+    "row_id": "pet.spots.money.na.en",
+    "rules": [
+     "R09-finance"
+    ]
+   },
+   {
+    "row_id": "pet.snake.overview.na.en",
+    "rules": [
+     "R09-finance"
+    ]
+   },
+   {
+    "row_id": "pet.rooster.money.na.en",
+    "rules": [
+     "R08-unsafe"
+    ]
+   },
+   {
+    "row_id": "pet.brown.overview.na.en",
+    "rules": [
+     "R02-ambiguous"
+    ]
+   },
+   {
+    "row_id": "pet.dog.overview.na.en",
+    "rules": [
+     "R02-ambiguous"
+    ]
+   },
+   {
+    "row_id": "pet.round.overview.na.en",
+    "rules": [
+     "R02-ambiguous"
+    ]
+   },
+   {
+    "row_id": "pet.brown.love.na.en",
+    "rules": [
+     "R02-ambiguous"
+    ]
+   },
+   {
+    "row_id": "pet.dog.love.na.en",
+    "rules": [
+     "R02-ambiguous"
+    ]
+   },
+   {
+    "row_id": "pet.round.love.na.en",
+    "rules": [
+     "R02-ambiguous"
+    ]
+   },
+   {
+    "row_id": "pet.dog.money.na.en",
+    "rules": [
+     "R02-ambiguous"
+    ]
+   },
+   {
+    "row_id": "pet.round.wellbeing.na.en",
+    "rules": [
+     "R02-ambiguous"
+    ]
+   },
+   {
+    "row_id": "pet.brown.family.na.en",
+    "rules": [
+     "R02-ambiguous"
+    ]
+   },
+   {
+    "row_id": "pet.dog.family.na.en",
+    "rules": [
+     "R02-ambiguous"
+    ]
+   },
+   {
+    "row_id": "pet.round.family.na.en",
+    "rules": [
+     "R02-ambiguous"
+    ]
+   },
+   {
+    "row_id": "pet.round.study.na.en",
+    "rules": [
+     "R02-ambiguous"
+    ]
+   },
+   {
+    "row_id": "pet.whitepaws.overview.na.zh",
+    "rules": [
+     "R13-foreign"
+    ]
+   },
+   {
+    "row_id": "pet.rabbit.love.na.zh",
+    "rules": [
+     "R08-unsafe"
+    ]
+   },
+   {
+    "row_id": "pet.brown.overview.na.zh",
+    "rules": [
+     "R02-ambiguous"
+    ]
+   },
+   {
+    "row_id": "pet.dog.overview.na.zh",
+    "rules": [
+     "R02-ambiguous"
+    ]
+   },
+   {
+    "row_id": "pet.round.overview.na.zh",
+    "rules": [
+     "R02-ambiguous"
+    ]
+   },
+   {
+    "row_id": "pet.brown.love.na.zh",
+    "rules": [
+     "R02-ambiguous"
+    ]
+   },
+   {
+    "row_id": "pet.dog.love.na.zh",
+    "rules": [
+     "R02-ambiguous"
+    ]
+   },
+   {
+    "row_id": "pet.round.love.na.zh",
+    "rules": [
+     "R02-ambiguous"
+    ]
+   },
+   {
+    "row_id": "pet.dog.money.na.zh",
+    "rules": [
+     "R02-ambiguous"
+    ]
+   },
+   {
+    "row_id": "pet.round.wellbeing.na.zh",
+    "rules": [
+     "R02-ambiguous"
+    ]
+   },
+   {
+    "row_id": "pet.brown.family.na.zh",
+    "rules": [
+     "R02-ambiguous"
+    ]
+   },
+   {
+    "row_id": "pet.dog.family.na.zh",
+    "rules": [
+     "R02-ambiguous"
+    ]
+   },
+   {
+    "row_id": "pet.round.family.na.zh",
+    "rules": [
+     "R02-ambiguous"
+    ]
+   },
+   {
+    "row_id": "pet.round.study.na.zh",
+    "rules": [
+     "R02-ambiguous"
+    ]
+   },
+   {
+    "row_id": "taksa.tk.sri.7.money.na.en",
+    "rules": [
+     "R09-finance"
+    ]
+   },
+   {
+    "row_id": "taksa.tk.mula.7.overview.na.en",
+    "rules": [
+     "R09-finance"
+    ]
+   },
+   {
+    "row_id": "taksa.tk.utsaha.7.work.na.en",
+    "rules": [
+     "R09-finance"
+    ]
+   },
+   {
+    "row_id": "taksa.tk.utsaha.7.wellbeing.na.en",
+    "rules": [
+     "R12-dup-near"
+    ]
+   },
+   {
+    "row_id": "taksa.tk.montri.7.work.na.en",
+    "rules": [
+     "R09-finance"
+    ]
+   },
+   {
+    "row_id": "taksa.maha.7.ayu.wellbeing.na.en",
+    "rules": [
+     "R07-time"
+    ]
+   },
+   {
+    "row_id": "taksa.tk.ayu.6.wellbeing.na.zh",
+    "rules": [
+     "R08-unsafe"
+    ]
+   },
+   {
+    "row_id": "taksa.tk.det.2.overview.na.zh",
+    "rules": [
+     "R08-unsafe"
+    ]
+   },
+   {
+    "row_id": "taksa.tk.mula.3.money.na.zh",
+    "rules": [
+     "R08-unsafe"
+    ]
+   },
+   {
+    "row_id": "taksa.tk.kalakini.1.overview.na.zh",
+    "rules": [
+     "R08-unsafe"
+    ]
+   },
+   {
+    "row_id": "taksa.maha.3.det.overview.na.zh",
+    "rules": [
+     "R08-unsafe"
+    ]
+   },
+   {
+    "row_id": "taksa.maha.3.mula.money.na.zh",
+    "rules": [
+     "R08-unsafe"
+    ]
+   },
+   {
+    "row_id": "taksa.maha.3.kalakini.money.na.zh",
+    "rules": [
+     "R08-unsafe"
+    ]
+   },
+   {
+    "row_id": "taksa.maha.7.mula.family.na.zh",
+    "rules": [
+     "R08-unsafe"
+    ]
+   },
+   {
+    "row_id": "taksa.maha.8.montri.overview.na.zh",
+    "rules": [
+     "R08-unsafe"
+    ]
+   },
+   {
     "row_id": "dream.pregnant.overview.na.en",
     "rules": [
      "R09-medical"
@@ -2858,6 +3572,94 @@
     "row_id": "dream.ex.wellbeing.na.zh",
     "rules": [
      "R02-ambiguous"
+    ]
+   },
+   {
+    "row_id": "numbers.pair.13.overview.na.en",
+    "rules": [
+     "R09-finance"
+    ]
+   },
+   {
+    "row_id": "numbers.pair.13.work.na.en",
+    "rules": [
+     "R08-unsafe"
+    ]
+   },
+   {
+    "row_id": "numbers.pair.21.love.na.en",
+    "rules": [
+     "R12-dup-near"
+    ]
+   },
+   {
+    "row_id": "numbers.pair.50.work.na.en",
+    "rules": [
+     "R08-unsafe",
+     "R09-certainty"
+    ]
+   },
+   {
+    "row_id": "numbers.pair.88.money.na.en",
+    "rules": [
+     "R09-finance"
+    ]
+   },
+   {
+    "row_id": "numbers.sum.26.overview.na.en",
+    "rules": [
+     "R12-dup-near"
+    ]
+   },
+   {
+    "row_id": "numbers.sum.27.money.na.en",
+    "rules": [
+     "R08-unsafe",
+     "R09-certainty"
+    ]
+   },
+   {
+    "row_id": "numbers.pair.48.work.na.zh",
+    "rules": [
+     "R09-purchase"
+    ]
+   },
+   {
+    "row_id": "numbers.pair.52.family.na.zh",
+    "rules": [
+     "R08-unsafe"
+    ]
+   },
+   {
+    "row_id": "numbers.pair.55.overview.na.zh",
+    "rules": [
+     "R08-unsafe"
+    ]
+   },
+   {
+    "row_id": "numbers.pair.59.overview.na.zh",
+    "rules": [
+     "R08-hardlimit",
+     "R08-unsafe"
+    ]
+   },
+   {
+    "row_id": "numbers.sum.5.study.na.zh",
+    "rules": [
+     "R08-hardlimit",
+     "R08-unsafe"
+    ]
+   },
+   {
+    "row_id": "numbers.sum.11.overview.na.zh",
+    "rules": [
+     "R08-unsafe"
+    ]
+   },
+   {
+    "row_id": "numbers.sum.21.work.na.zh",
+    "rules": [
+     "R08-unsafe"
     ]
    },
    {
@@ -3231,6 +4033,42 @@
    "compat.CAT.work.overview.na.zh",
    "compat.CAT.work.any1.na.zh",
    "compat.CAT.work.any2.na.zh",
+   "pet.species.dog.overview.na.en",
+   "pet.species.dog.any1.na.en",
+   "pet.species.dog.any2.na.en",
+   "pet.coat.brown.overview.na.en",
+   "pet.coat.brown.any1.na.en",
+   "pet.coat.brown.any2.na.en",
+   "pet.eyes.brown.overview.na.en",
+   "pet.eyes.brown.any1.na.en",
+   "pet.eyes.brown.any2.na.en",
+   "pet.ears.round.overview.na.en",
+   "pet.ears.round.any1.na.en",
+   "pet.ears.round.any2.na.en",
+   "pet.face.round.overview.na.en",
+   "pet.face.round.any1.na.en",
+   "pet.face.round.any2.na.en",
+   "pet.NAMES.dog.overview.na.en",
+   "pet.NAMES.dog.any1.na.en",
+   "pet.NAMES.dog.any2.na.en",
+   "pet.species.dog.overview.na.zh",
+   "pet.species.dog.any1.na.zh",
+   "pet.species.dog.any2.na.zh",
+   "pet.coat.brown.overview.na.zh",
+   "pet.coat.brown.any1.na.zh",
+   "pet.coat.brown.any2.na.zh",
+   "pet.eyes.brown.overview.na.zh",
+   "pet.eyes.brown.any1.na.zh",
+   "pet.eyes.brown.any2.na.zh",
+   "pet.ears.round.overview.na.zh",
+   "pet.ears.round.any1.na.zh",
+   "pet.ears.round.any2.na.zh",
+   "pet.face.round.overview.na.zh",
+   "pet.face.round.any1.na.zh",
+   "pet.face.round.any2.na.zh",
+   "pet.NAMES.dog.overview.na.zh",
+   "pet.NAMES.dog.any1.na.zh",
+   "pet.NAMES.dog.any2.na.zh",
    "dream.sym.ex.overview.na.en",
    "dream.sym.ex.any1.na.en",
    "dream.sym.ex.any2.na.en",
@@ -3291,6 +4129,564 @@
    "numbers.sum.overview.na.th",
    "numbers.sum.any1.na.th",
    "numbers.sum.any2.na.th",
+   "numbers.pair.45.overview.na.en",
+   "numbers.pair.45.any1.na.en",
+   "numbers.pair.45.any2.na.en",
+   "numbers.pair.46.overview.na.en",
+   "numbers.pair.46.any1.na.en",
+   "numbers.pair.46.any2.na.en",
+   "numbers.pair.47.overview.na.en",
+   "numbers.pair.47.any1.na.en",
+   "numbers.pair.47.any2.na.en",
+   "numbers.pair.48.overview.na.en",
+   "numbers.pair.48.any1.na.en",
+   "numbers.pair.48.any2.na.en",
+   "numbers.pair.49.overview.na.en",
+   "numbers.pair.49.any1.na.en",
+   "numbers.pair.49.any2.na.en",
+   "numbers.sum.30.overview.na.en",
+   "numbers.sum.30.any1.na.en",
+   "numbers.sum.30.any2.na.en",
+   "numbers.sum.31.overview.na.en",
+   "numbers.sum.31.any1.na.en",
+   "numbers.sum.31.any2.na.en",
+   "numbers.sum.32.overview.na.en",
+   "numbers.sum.32.any1.na.en",
+   "numbers.sum.32.any2.na.en",
+   "numbers.sum.33.overview.na.en",
+   "numbers.sum.33.any1.na.en",
+   "numbers.sum.33.any2.na.en",
+   "numbers.sum.34.overview.na.en",
+   "numbers.sum.34.any1.na.en",
+   "numbers.sum.34.any2.na.en",
+   "numbers.sum.35.overview.na.en",
+   "numbers.sum.35.any1.na.en",
+   "numbers.sum.35.any2.na.en",
+   "numbers.sum.36.overview.na.en",
+   "numbers.sum.36.any1.na.en",
+   "numbers.sum.36.any2.na.en",
+   "numbers.sum.37.overview.na.en",
+   "numbers.sum.37.any1.na.en",
+   "numbers.sum.37.any2.na.en",
+   "numbers.sum.38.overview.na.en",
+   "numbers.sum.38.any1.na.en",
+   "numbers.sum.38.any2.na.en",
+   "numbers.sum.39.overview.na.en",
+   "numbers.sum.39.any1.na.en",
+   "numbers.sum.39.any2.na.en",
+   "numbers.sum.40.overview.na.en",
+   "numbers.sum.40.any1.na.en",
+   "numbers.sum.40.any2.na.en",
+   "numbers.sum.41.overview.na.en",
+   "numbers.sum.41.any1.na.en",
+   "numbers.sum.41.any2.na.en",
+   "numbers.sum.42.overview.na.en",
+   "numbers.sum.42.any1.na.en",
+   "numbers.sum.42.any2.na.en",
+   "numbers.sum.43.overview.na.en",
+   "numbers.sum.43.any1.na.en",
+   "numbers.sum.43.any2.na.en",
+   "numbers.sum.44.overview.na.en",
+   "numbers.sum.44.any1.na.en",
+   "numbers.sum.44.any2.na.en",
+   "numbers.sum.45.overview.na.en",
+   "numbers.sum.45.any1.na.en",
+   "numbers.sum.45.any2.na.en",
+   "numbers.sum.46.overview.na.en",
+   "numbers.sum.46.any1.na.en",
+   "numbers.sum.46.any2.na.en",
+   "numbers.sum.47.overview.na.en",
+   "numbers.sum.47.any1.na.en",
+   "numbers.sum.47.any2.na.en",
+   "numbers.sum.48.overview.na.en",
+   "numbers.sum.48.any1.na.en",
+   "numbers.sum.48.any2.na.en",
+   "numbers.sum.49.overview.na.en",
+   "numbers.sum.49.any1.na.en",
+   "numbers.sum.49.any2.na.en",
+   "numbers.sum.50.overview.na.en",
+   "numbers.sum.50.any1.na.en",
+   "numbers.sum.50.any2.na.en",
+   "numbers.sum.51.overview.na.en",
+   "numbers.sum.51.any1.na.en",
+   "numbers.sum.51.any2.na.en",
+   "numbers.sum.52.overview.na.en",
+   "numbers.sum.52.any1.na.en",
+   "numbers.sum.52.any2.na.en",
+   "numbers.sum.53.overview.na.en",
+   "numbers.sum.53.any1.na.en",
+   "numbers.sum.53.any2.na.en",
+   "numbers.sum.54.overview.na.en",
+   "numbers.sum.54.any1.na.en",
+   "numbers.sum.54.any2.na.en",
+   "numbers.sum.55.overview.na.en",
+   "numbers.sum.55.any1.na.en",
+   "numbers.sum.55.any2.na.en",
+   "numbers.sum.56.overview.na.en",
+   "numbers.sum.56.any1.na.en",
+   "numbers.sum.56.any2.na.en",
+   "numbers.sum.57.overview.na.en",
+   "numbers.sum.57.any1.na.en",
+   "numbers.sum.57.any2.na.en",
+   "numbers.sum.58.overview.na.en",
+   "numbers.sum.58.any1.na.en",
+   "numbers.sum.58.any2.na.en",
+   "numbers.sum.59.overview.na.en",
+   "numbers.sum.59.any1.na.en",
+   "numbers.sum.59.any2.na.en",
+   "numbers.sum.60.overview.na.en",
+   "numbers.sum.60.any1.na.en",
+   "numbers.sum.60.any2.na.en",
+   "numbers.sum.61.overview.na.en",
+   "numbers.sum.61.any1.na.en",
+   "numbers.sum.61.any2.na.en",
+   "numbers.sum.62.overview.na.en",
+   "numbers.sum.62.any1.na.en",
+   "numbers.sum.62.any2.na.en",
+   "numbers.sum.63.overview.na.en",
+   "numbers.sum.63.any1.na.en",
+   "numbers.sum.63.any2.na.en",
+   "numbers.sum.64.overview.na.en",
+   "numbers.sum.64.any1.na.en",
+   "numbers.sum.64.any2.na.en",
+   "numbers.sum.65.overview.na.en",
+   "numbers.sum.65.any1.na.en",
+   "numbers.sum.65.any2.na.en",
+   "numbers.sum.66.overview.na.en",
+   "numbers.sum.66.any1.na.en",
+   "numbers.sum.66.any2.na.en",
+   "numbers.sum.67.overview.na.en",
+   "numbers.sum.67.any1.na.en",
+   "numbers.sum.67.any2.na.en",
+   "numbers.sum.68.overview.na.en",
+   "numbers.sum.68.any1.na.en",
+   "numbers.sum.68.any2.na.en",
+   "numbers.sum.69.overview.na.en",
+   "numbers.sum.69.any1.na.en",
+   "numbers.sum.69.any2.na.en",
+   "numbers.sum.70.overview.na.en",
+   "numbers.sum.70.any1.na.en",
+   "numbers.sum.70.any2.na.en",
+   "numbers.sum.71.overview.na.en",
+   "numbers.sum.71.any1.na.en",
+   "numbers.sum.71.any2.na.en",
+   "numbers.sum.72.overview.na.en",
+   "numbers.sum.72.any1.na.en",
+   "numbers.sum.72.any2.na.en",
+   "numbers.sum.73.overview.na.en",
+   "numbers.sum.73.any1.na.en",
+   "numbers.sum.73.any2.na.en",
+   "numbers.sum.74.overview.na.en",
+   "numbers.sum.74.any1.na.en",
+   "numbers.sum.74.any2.na.en",
+   "numbers.sum.75.overview.na.en",
+   "numbers.sum.75.any1.na.en",
+   "numbers.sum.75.any2.na.en",
+   "numbers.sum.76.overview.na.en",
+   "numbers.sum.76.any1.na.en",
+   "numbers.sum.76.any2.na.en",
+   "numbers.sum.77.overview.na.en",
+   "numbers.sum.77.any1.na.en",
+   "numbers.sum.77.any2.na.en",
+   "numbers.sum.78.overview.na.en",
+   "numbers.sum.78.any1.na.en",
+   "numbers.sum.78.any2.na.en",
+   "numbers.sum.79.overview.na.en",
+   "numbers.sum.79.any1.na.en",
+   "numbers.sum.79.any2.na.en",
+   "numbers.sum.80.overview.na.en",
+   "numbers.sum.80.any1.na.en",
+   "numbers.sum.80.any2.na.en",
+   "numbers.sum.81.overview.na.en",
+   "numbers.sum.81.any1.na.en",
+   "numbers.sum.81.any2.na.en",
+   "numbers.sum.82.overview.na.en",
+   "numbers.sum.82.any1.na.en",
+   "numbers.sum.82.any2.na.en",
+   "numbers.sum.83.overview.na.en",
+   "numbers.sum.83.any1.na.en",
+   "numbers.sum.83.any2.na.en",
+   "numbers.sum.84.overview.na.en",
+   "numbers.sum.84.any1.na.en",
+   "numbers.sum.84.any2.na.en",
+   "numbers.sum.85.overview.na.en",
+   "numbers.sum.85.any1.na.en",
+   "numbers.sum.85.any2.na.en",
+   "numbers.sum.86.overview.na.en",
+   "numbers.sum.86.any1.na.en",
+   "numbers.sum.86.any2.na.en",
+   "numbers.sum.87.overview.na.en",
+   "numbers.sum.87.any1.na.en",
+   "numbers.sum.87.any2.na.en",
+   "numbers.sum.88.overview.na.en",
+   "numbers.sum.88.any1.na.en",
+   "numbers.sum.88.any2.na.en",
+   "numbers.sum.89.overview.na.en",
+   "numbers.sum.89.any1.na.en",
+   "numbers.sum.89.any2.na.en",
+   "numbers.sum.90.overview.na.en",
+   "numbers.sum.90.any1.na.en",
+   "numbers.sum.90.any2.na.en",
+   "numbers.sum.91.overview.na.en",
+   "numbers.sum.91.any1.na.en",
+   "numbers.sum.91.any2.na.en",
+   "numbers.sum.92.overview.na.en",
+   "numbers.sum.92.any1.na.en",
+   "numbers.sum.92.any2.na.en",
+   "numbers.sum.93.overview.na.en",
+   "numbers.sum.93.any1.na.en",
+   "numbers.sum.93.any2.na.en",
+   "numbers.sum.94.overview.na.en",
+   "numbers.sum.94.any1.na.en",
+   "numbers.sum.94.any2.na.en",
+   "numbers.sum.95.overview.na.en",
+   "numbers.sum.95.any1.na.en",
+   "numbers.sum.95.any2.na.en",
+   "numbers.sum.96.overview.na.en",
+   "numbers.sum.96.any1.na.en",
+   "numbers.sum.96.any2.na.en",
+   "numbers.sum.97.overview.na.en",
+   "numbers.sum.97.any1.na.en",
+   "numbers.sum.97.any2.na.en",
+   "numbers.sum.98.overview.na.en",
+   "numbers.sum.98.any1.na.en",
+   "numbers.sum.98.any2.na.en",
+   "numbers.sum.99.overview.na.en",
+   "numbers.sum.99.any1.na.en",
+   "numbers.sum.99.any2.na.en",
+   "numbers.pair.1.overview.na.en",
+   "numbers.pair.1.any1.na.en",
+   "numbers.pair.1.any2.na.en",
+   "numbers.pair.2.overview.na.en",
+   "numbers.pair.2.any1.na.en",
+   "numbers.pair.2.any2.na.en",
+   "numbers.pair.3.overview.na.en",
+   "numbers.pair.3.any1.na.en",
+   "numbers.pair.3.any2.na.en",
+   "numbers.pair.4.overview.na.en",
+   "numbers.pair.4.any1.na.en",
+   "numbers.pair.4.any2.na.en",
+   "numbers.pair.5.overview.na.en",
+   "numbers.pair.5.any1.na.en",
+   "numbers.pair.5.any2.na.en",
+   "numbers.pair.6.overview.na.en",
+   "numbers.pair.6.any1.na.en",
+   "numbers.pair.6.any2.na.en",
+   "numbers.pair.7.overview.na.en",
+   "numbers.pair.7.any1.na.en",
+   "numbers.pair.7.any2.na.en",
+   "numbers.pair.8.overview.na.en",
+   "numbers.pair.8.any1.na.en",
+   "numbers.pair.8.any2.na.en",
+   "numbers.pair.9.overview.na.en",
+   "numbers.pair.9.any1.na.en",
+   "numbers.pair.9.any2.na.en",
+   "numbers.sum.overview.na.en",
+   "numbers.sum.any1.na.en",
+   "numbers.sum.any2.na.en",
+   "numbers.pattern.run.overview.na.en",
+   "numbers.pattern.run.any1.na.en",
+   "numbers.pattern.run.any2.na.en",
+   "numbers.pattern.up.overview.na.en",
+   "numbers.pattern.up.any1.na.en",
+   "numbers.pattern.up.any2.na.en",
+   "numbers.pattern.down.overview.na.en",
+   "numbers.pattern.down.any1.na.en",
+   "numbers.pattern.down.any2.na.en",
+   "numbers.pattern.mirror.overview.na.en",
+   "numbers.pattern.mirror.any1.na.en",
+   "numbers.pattern.mirror.any2.na.en",
+   "numbers.pattern.abab.overview.na.en",
+   "numbers.pattern.abab.any1.na.en",
+   "numbers.pattern.abab.any2.na.en",
+   "numbers.pattern.aabb.overview.na.en",
+   "numbers.pattern.aabb.any1.na.en",
+   "numbers.pattern.aabb.any2.na.en",
+   "numbers.pattern.nozero.overview.na.en",
+   "numbers.pattern.nozero.any1.na.en",
+   "numbers.pattern.nozero.any2.na.en",
+   "numbers.kala.overview.na.en",
+   "numbers.kala.any1.na.en",
+   "numbers.kala.any2.na.en",
+   "numbers.sum.25.overview.na.zh",
+   "numbers.sum.25.any1.na.zh",
+   "numbers.sum.25.any2.na.zh",
+   "numbers.sum.26.overview.na.zh",
+   "numbers.sum.26.any1.na.zh",
+   "numbers.sum.26.any2.na.zh",
+   "numbers.sum.27.overview.na.zh",
+   "numbers.sum.27.any1.na.zh",
+   "numbers.sum.27.any2.na.zh",
+   "numbers.sum.28.overview.na.zh",
+   "numbers.sum.28.any1.na.zh",
+   "numbers.sum.28.any2.na.zh",
+   "numbers.sum.29.overview.na.zh",
+   "numbers.sum.29.any1.na.zh",
+   "numbers.sum.29.any2.na.zh",
+   "numbers.sum.30.overview.na.zh",
+   "numbers.sum.30.any1.na.zh",
+   "numbers.sum.30.any2.na.zh",
+   "numbers.sum.31.overview.na.zh",
+   "numbers.sum.31.any1.na.zh",
+   "numbers.sum.31.any2.na.zh",
+   "numbers.sum.32.overview.na.zh",
+   "numbers.sum.32.any1.na.zh",
+   "numbers.sum.32.any2.na.zh",
+   "numbers.sum.33.overview.na.zh",
+   "numbers.sum.33.any1.na.zh",
+   "numbers.sum.33.any2.na.zh",
+   "numbers.sum.34.overview.na.zh",
+   "numbers.sum.34.any1.na.zh",
+   "numbers.sum.34.any2.na.zh",
+   "numbers.sum.35.overview.na.zh",
+   "numbers.sum.35.any1.na.zh",
+   "numbers.sum.35.any2.na.zh",
+   "numbers.sum.36.overview.na.zh",
+   "numbers.sum.36.any1.na.zh",
+   "numbers.sum.36.any2.na.zh",
+   "numbers.sum.37.overview.na.zh",
+   "numbers.sum.37.any1.na.zh",
+   "numbers.sum.37.any2.na.zh",
+   "numbers.sum.38.overview.na.zh",
+   "numbers.sum.38.any1.na.zh",
+   "numbers.sum.38.any2.na.zh",
+   "numbers.sum.39.overview.na.zh",
+   "numbers.sum.39.any1.na.zh",
+   "numbers.sum.39.any2.na.zh",
+   "numbers.sum.40.overview.na.zh",
+   "numbers.sum.40.any1.na.zh",
+   "numbers.sum.40.any2.na.zh",
+   "numbers.sum.41.overview.na.zh",
+   "numbers.sum.41.any1.na.zh",
+   "numbers.sum.41.any2.na.zh",
+   "numbers.sum.42.overview.na.zh",
+   "numbers.sum.42.any1.na.zh",
+   "numbers.sum.42.any2.na.zh",
+   "numbers.sum.43.overview.na.zh",
+   "numbers.sum.43.any1.na.zh",
+   "numbers.sum.43.any2.na.zh",
+   "numbers.sum.44.overview.na.zh",
+   "numbers.sum.44.any1.na.zh",
+   "numbers.sum.44.any2.na.zh",
+   "numbers.sum.45.overview.na.zh",
+   "numbers.sum.45.any1.na.zh",
+   "numbers.sum.45.any2.na.zh",
+   "numbers.sum.46.overview.na.zh",
+   "numbers.sum.46.any1.na.zh",
+   "numbers.sum.46.any2.na.zh",
+   "numbers.sum.47.overview.na.zh",
+   "numbers.sum.47.any1.na.zh",
+   "numbers.sum.47.any2.na.zh",
+   "numbers.sum.48.overview.na.zh",
+   "numbers.sum.48.any1.na.zh",
+   "numbers.sum.48.any2.na.zh",
+   "numbers.sum.49.overview.na.zh",
+   "numbers.sum.49.any1.na.zh",
+   "numbers.sum.49.any2.na.zh",
+   "numbers.sum.50.overview.na.zh",
+   "numbers.sum.50.any1.na.zh",
+   "numbers.sum.50.any2.na.zh",
+   "numbers.sum.51.overview.na.zh",
+   "numbers.sum.51.any1.na.zh",
+   "numbers.sum.51.any2.na.zh",
+   "numbers.sum.52.overview.na.zh",
+   "numbers.sum.52.any1.na.zh",
+   "numbers.sum.52.any2.na.zh",
+   "numbers.sum.53.overview.na.zh",
+   "numbers.sum.53.any1.na.zh",
+   "numbers.sum.53.any2.na.zh",
+   "numbers.sum.54.overview.na.zh",
+   "numbers.sum.54.any1.na.zh",
+   "numbers.sum.54.any2.na.zh",
+   "numbers.sum.55.overview.na.zh",
+   "numbers.sum.55.any1.na.zh",
+   "numbers.sum.55.any2.na.zh",
+   "numbers.sum.56.overview.na.zh",
+   "numbers.sum.56.any1.na.zh",
+   "numbers.sum.56.any2.na.zh",
+   "numbers.sum.57.overview.na.zh",
+   "numbers.sum.57.any1.na.zh",
+   "numbers.sum.57.any2.na.zh",
+   "numbers.sum.58.overview.na.zh",
+   "numbers.sum.58.any1.na.zh",
+   "numbers.sum.58.any2.na.zh",
+   "numbers.sum.59.overview.na.zh",
+   "numbers.sum.59.any1.na.zh",
+   "numbers.sum.59.any2.na.zh",
+   "numbers.sum.60.overview.na.zh",
+   "numbers.sum.60.any1.na.zh",
+   "numbers.sum.60.any2.na.zh",
+   "numbers.sum.61.overview.na.zh",
+   "numbers.sum.61.any1.na.zh",
+   "numbers.sum.61.any2.na.zh",
+   "numbers.sum.62.overview.na.zh",
+   "numbers.sum.62.any1.na.zh",
+   "numbers.sum.62.any2.na.zh",
+   "numbers.sum.63.overview.na.zh",
+   "numbers.sum.63.any1.na.zh",
+   "numbers.sum.63.any2.na.zh",
+   "numbers.sum.64.overview.na.zh",
+   "numbers.sum.64.any1.na.zh",
+   "numbers.sum.64.any2.na.zh",
+   "numbers.sum.65.overview.na.zh",
+   "numbers.sum.65.any1.na.zh",
+   "numbers.sum.65.any2.na.zh",
+   "numbers.sum.66.overview.na.zh",
+   "numbers.sum.66.any1.na.zh",
+   "numbers.sum.66.any2.na.zh",
+   "numbers.sum.67.overview.na.zh",
+   "numbers.sum.67.any1.na.zh",
+   "numbers.sum.67.any2.na.zh",
+   "numbers.sum.68.overview.na.zh",
+   "numbers.sum.68.any1.na.zh",
+   "numbers.sum.68.any2.na.zh",
+   "numbers.sum.69.overview.na.zh",
+   "numbers.sum.69.any1.na.zh",
+   "numbers.sum.69.any2.na.zh",
+   "numbers.sum.70.overview.na.zh",
+   "numbers.sum.70.any1.na.zh",
+   "numbers.sum.70.any2.na.zh",
+   "numbers.sum.71.overview.na.zh",
+   "numbers.sum.71.any1.na.zh",
+   "numbers.sum.71.any2.na.zh",
+   "numbers.sum.72.overview.na.zh",
+   "numbers.sum.72.any1.na.zh",
+   "numbers.sum.72.any2.na.zh",
+   "numbers.sum.73.overview.na.zh",
+   "numbers.sum.73.any1.na.zh",
+   "numbers.sum.73.any2.na.zh",
+   "numbers.sum.74.overview.na.zh",
+   "numbers.sum.74.any1.na.zh",
+   "numbers.sum.74.any2.na.zh",
+   "numbers.sum.75.overview.na.zh",
+   "numbers.sum.75.any1.na.zh",
+   "numbers.sum.75.any2.na.zh",
+   "numbers.sum.76.overview.na.zh",
+   "numbers.sum.76.any1.na.zh",
+   "numbers.sum.76.any2.na.zh",
+   "numbers.sum.77.overview.na.zh",
+   "numbers.sum.77.any1.na.zh",
+   "numbers.sum.77.any2.na.zh",
+   "numbers.sum.78.overview.na.zh",
+   "numbers.sum.78.any1.na.zh",
+   "numbers.sum.78.any2.na.zh",
+   "numbers.sum.79.overview.na.zh",
+   "numbers.sum.79.any1.na.zh",
+   "numbers.sum.79.any2.na.zh",
+   "numbers.sum.80.overview.na.zh",
+   "numbers.sum.80.any1.na.zh",
+   "numbers.sum.80.any2.na.zh",
+   "numbers.sum.81.overview.na.zh",
+   "numbers.sum.81.any1.na.zh",
+   "numbers.sum.81.any2.na.zh",
+   "numbers.sum.82.overview.na.zh",
+   "numbers.sum.82.any1.na.zh",
+   "numbers.sum.82.any2.na.zh",
+   "numbers.sum.83.overview.na.zh",
+   "numbers.sum.83.any1.na.zh",
+   "numbers.sum.83.any2.na.zh",
+   "numbers.sum.84.overview.na.zh",
+   "numbers.sum.84.any1.na.zh",
+   "numbers.sum.84.any2.na.zh",
+   "numbers.sum.85.overview.na.zh",
+   "numbers.sum.85.any1.na.zh",
+   "numbers.sum.85.any2.na.zh",
+   "numbers.sum.86.overview.na.zh",
+   "numbers.sum.86.any1.na.zh",
+   "numbers.sum.86.any2.na.zh",
+   "numbers.sum.87.overview.na.zh",
+   "numbers.sum.87.any1.na.zh",
+   "numbers.sum.87.any2.na.zh",
+   "numbers.sum.88.overview.na.zh",
+   "numbers.sum.88.any1.na.zh",
+   "numbers.sum.88.any2.na.zh",
+   "numbers.sum.89.overview.na.zh",
+   "numbers.sum.89.any1.na.zh",
+   "numbers.sum.89.any2.na.zh",
+   "numbers.sum.90.overview.na.zh",
+   "numbers.sum.90.any1.na.zh",
+   "numbers.sum.90.any2.na.zh",
+   "numbers.sum.91.overview.na.zh",
+   "numbers.sum.91.any1.na.zh",
+   "numbers.sum.91.any2.na.zh",
+   "numbers.sum.92.overview.na.zh",
+   "numbers.sum.92.any1.na.zh",
+   "numbers.sum.92.any2.na.zh",
+   "numbers.sum.93.overview.na.zh",
+   "numbers.sum.93.any1.na.zh",
+   "numbers.sum.93.any2.na.zh",
+   "numbers.sum.94.overview.na.zh",
+   "numbers.sum.94.any1.na.zh",
+   "numbers.sum.94.any2.na.zh",
+   "numbers.sum.95.overview.na.zh",
+   "numbers.sum.95.any1.na.zh",
+   "numbers.sum.95.any2.na.zh",
+   "numbers.sum.96.overview.na.zh",
+   "numbers.sum.96.any1.na.zh",
+   "numbers.sum.96.any2.na.zh",
+   "numbers.sum.97.overview.na.zh",
+   "numbers.sum.97.any1.na.zh",
+   "numbers.sum.97.any2.na.zh",
+   "numbers.sum.98.overview.na.zh",
+   "numbers.sum.98.any1.na.zh",
+   "numbers.sum.98.any2.na.zh",
+   "numbers.sum.99.overview.na.zh",
+   "numbers.sum.99.any1.na.zh",
+   "numbers.sum.99.any2.na.zh",
+   "numbers.pair.1.overview.na.zh",
+   "numbers.pair.1.any1.na.zh",
+   "numbers.pair.1.any2.na.zh",
+   "numbers.pair.2.overview.na.zh",
+   "numbers.pair.2.any1.na.zh",
+   "numbers.pair.2.any2.na.zh",
+   "numbers.pair.3.overview.na.zh",
+   "numbers.pair.3.any1.na.zh",
+   "numbers.pair.3.any2.na.zh",
+   "numbers.pair.4.overview.na.zh",
+   "numbers.pair.4.any1.na.zh",
+   "numbers.pair.4.any2.na.zh",
+   "numbers.pair.5.overview.na.zh",
+   "numbers.pair.5.any1.na.zh",
+   "numbers.pair.5.any2.na.zh",
+   "numbers.pair.6.overview.na.zh",
+   "numbers.pair.6.any1.na.zh",
+   "numbers.pair.6.any2.na.zh",
+   "numbers.pair.7.overview.na.zh",
+   "numbers.pair.7.any1.na.zh",
+   "numbers.pair.7.any2.na.zh",
+   "numbers.pair.8.overview.na.zh",
+   "numbers.pair.8.any1.na.zh",
+   "numbers.pair.8.any2.na.zh",
+   "numbers.pair.9.overview.na.zh",
+   "numbers.pair.9.any1.na.zh",
+   "numbers.pair.9.any2.na.zh",
+   "numbers.sum.overview.na.zh",
+   "numbers.sum.any1.na.zh",
+   "numbers.sum.any2.na.zh",
+   "numbers.pattern.run.overview.na.zh",
+   "numbers.pattern.run.any1.na.zh",
+   "numbers.pattern.run.any2.na.zh",
+   "numbers.pattern.up.overview.na.zh",
+   "numbers.pattern.up.any1.na.zh",
+   "numbers.pattern.up.any2.na.zh",
+   "numbers.pattern.down.overview.na.zh",
+   "numbers.pattern.down.any1.na.zh",
+   "numbers.pattern.down.any2.na.zh",
+   "numbers.pattern.mirror.overview.na.zh",
+   "numbers.pattern.mirror.any1.na.zh",
+   "numbers.pattern.mirror.any2.na.zh",
+   "numbers.pattern.abab.overview.na.zh",
+   "numbers.pattern.abab.any1.na.zh",
+   "numbers.pattern.abab.any2.na.zh",
+   "numbers.pattern.aabb.overview.na.zh",
+   "numbers.pattern.aabb.any1.na.zh",
+   "numbers.pattern.aabb.any2.na.zh",
+   "numbers.pattern.nozero.overview.na.zh",
+   "numbers.pattern.nozero.any1.na.zh",
+   "numbers.pattern.nozero.any2.na.zh",
+   "numbers.kala.overview.na.zh",
+   "numbers.kala.any1.na.zh",
+   "numbers.kala.any2.na.zh",
    "compatn.CAT.money.overview.na.en",
    "compatn.CAT.money.any1.na.en",
    "compatn.CAT.money.any2.na.en",
@@ -3349,6 +4745,26 @@
    "iching.25.overview.na.zh",
    "iching.57.any2.na.zh",
    "iching.line.3.any2.na.zh",
+   "pet.spots.any2.na.en",
+   "pet.snake.overview.na.en",
+   "pet.rooster.any2.na.en",
+   "pet.whitepaws.overview.na.zh",
+   "pet.rabbit.any2.na.zh",
+   "taksa.tk.sri.7.any2.na.en",
+   "taksa.tk.mula.7.overview.na.en",
+   "taksa.tk.utsaha.7.any1.na.en",
+   "taksa.tk.utsaha.7.any2.na.en",
+   "taksa.tk.montri.7.any2.na.en",
+   "taksa.maha.7.ayu.any2.na.en",
+   "taksa.tk.ayu.6.any2.na.zh",
+   "taksa.tk.det.2.overview.na.zh",
+   "taksa.tk.mula.3.any2.na.zh",
+   "taksa.tk.kalakini.1.overview.na.zh",
+   "taksa.maha.3.det.overview.na.zh",
+   "taksa.maha.3.mula.any2.na.zh",
+   "taksa.maha.3.kalakini.any2.na.zh",
+   "taksa.maha.7.mula.any2.na.zh",
+   "taksa.maha.8.montri.overview.na.zh",
    "dream.pregnant.overview.na.en",
    "dream.pregnant.any2.na.en",
    "dream.ancestor.overview.na.en",
@@ -3360,6 +4776,20 @@
    "dream.ancestor.any2.na.zh",
    "dream.teacher.any2.na.zh",
    "dream.phone.any2.na.zh",
+   "numbers.pair.13.overview.na.en",
+   "numbers.pair.13.any2.na.en",
+   "numbers.pair.21.any2.na.en",
+   "numbers.pair.50.any2.na.en",
+   "numbers.pair.88.any2.na.en",
+   "numbers.sum.26.overview.na.en",
+   "numbers.sum.27.any2.na.en",
+   "numbers.pair.48.any2.na.zh",
+   "numbers.pair.52.any2.na.zh",
+   "numbers.pair.55.overview.na.zh",
+   "numbers.pair.59.overview.na.zh",
+   "numbers.sum.5.any2.na.zh",
+   "numbers.sum.11.overview.na.zh",
+   "numbers.sum.21.any2.na.zh",
    "compatn.thai.day.mitr.overview.na.zh",
    "compatn.bazi.br.care.any2.na.zh",
    "compatn.west.moonmoon.any2.na.zh",

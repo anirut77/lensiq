@@ -308,6 +308,24 @@
     "wellbeing": "pet/th/wellbeing.json?v=ea05dd2575f5",
     "family": "pet/th/family.json?v=5afaf6ff89c1",
     "study": "pet/th/study.json?v=aef0ac85db5c"
+   },
+   "en": {
+    "overview": "pet/en/overview.json?v=e93d7c737baa",
+    "love": "pet/en/love.json?v=cac7850f40dd",
+    "work": "pet/en/work.json?v=08301ef396ad",
+    "money": "pet/en/money.json?v=6ff30c4bad2b",
+    "wellbeing": "pet/en/wellbeing.json?v=4993d5cf03b9",
+    "family": "pet/en/family.json?v=1e342381f657",
+    "study": "pet/en/study.json?v=3eaee72efcc1"
+   },
+   "zh": {
+    "overview": "pet/zh/overview.json?v=5503ba121443",
+    "love": "pet/zh/love.json?v=afb2e186369e",
+    "work": "pet/zh/work.json?v=6ec702029d13",
+    "money": "pet/zh/money.json?v=ef0af75a627d",
+    "wellbeing": "pet/zh/wellbeing.json?v=c8de9fb5c4fe",
+    "family": "pet/zh/family.json?v=8e863e197b20",
+    "study": "pet/zh/study.json?v=e5494726e125"
    }
   },
   "taksa": {
@@ -319,6 +337,24 @@
     "wellbeing": "taksa/th/wellbeing.json?v=e4220e2598e4",
     "family": "taksa/th/family.json?v=b921722db74a",
     "study": "taksa/th/study.json?v=f5fb177a13d0"
+   },
+   "en": {
+    "overview": "taksa/en/overview.json?v=28e422d16c5d",
+    "love": "taksa/en/love.json?v=1a23db49c3ef",
+    "work": "taksa/en/work.json?v=be0d69461591",
+    "money": "taksa/en/money.json?v=9b58e566b84d",
+    "wellbeing": "taksa/en/wellbeing.json?v=23c71a108dbe",
+    "family": "taksa/en/family.json?v=250ef938c2e0",
+    "study": "taksa/en/study.json?v=3b9baa0e9de3"
+   },
+   "zh": {
+    "overview": "taksa/zh/overview.json?v=002862aa2e60",
+    "love": "taksa/zh/love.json?v=d3116ca4618b",
+    "work": "taksa/zh/work.json?v=0eeca7a583ce",
+    "money": "taksa/zh/money.json?v=823bf2dd40b1",
+    "wellbeing": "taksa/zh/wellbeing.json?v=c506cc9b1090",
+    "family": "taksa/zh/family.json?v=1ac91c1da2cc",
+    "study": "taksa/zh/study.json?v=f3d9e95b719d"
    }
   },
   "lek7": {
@@ -329,6 +365,22 @@
     "money": "lek7/th/money.json?v=954e031225b6",
     "wellbeing": "lek7/th/wellbeing.json?v=e9061035c822",
     "family": "lek7/th/family.json?v=4724e98deb93"
+   },
+   "en": {
+    "overview": "lek7/en/overview.json?v=ada42b5f230b",
+    "love": "lek7/en/love.json?v=58a9521943d7",
+    "work": "lek7/en/work.json?v=8d5e7ac795e4",
+    "money": "lek7/en/money.json?v=df41a9cdc61b",
+    "wellbeing": "lek7/en/wellbeing.json?v=b4c501a79625",
+    "family": "lek7/en/family.json?v=c900d95c170f"
+   },
+   "zh": {
+    "overview": "lek7/zh/overview.json?v=797ead4cb536",
+    "love": "lek7/zh/love.json?v=d475804e6c51",
+    "work": "lek7/zh/work.json?v=9742973d54e3",
+    "money": "lek7/zh/money.json?v=fedce9b0ea38",
+    "wellbeing": "lek7/zh/wellbeing.json?v=e0f880487475",
+    "family": "lek7/zh/family.json?v=c27c16115e36"
    }
   },
   "dream": {
@@ -402,6 +454,24 @@
     "wellbeing": "numbers/th/wellbeing.json?v=2de0ac28d05b",
     "family": "numbers/th/family.json?v=e9bb6dd6d8a1",
     "study": "numbers/th/study.json?v=9bb1d16cf1b9"
+   },
+   "en": {
+    "overview": "numbers/en/overview.json?v=4fbd7023df7c",
+    "love": "numbers/en/love.json?v=a14de54f0057",
+    "work": "numbers/en/work.json?v=9f6bb5ab749f",
+    "money": "numbers/en/money.json?v=084b792be8d5",
+    "wellbeing": "numbers/en/wellbeing.json?v=a37252034399",
+    "family": "numbers/en/family.json?v=d3a6ddacf5ff",
+    "study": "numbers/en/study.json?v=fae0dccb85d8"
+   },
+   "zh": {
+    "overview": "numbers/zh/overview.json?v=4eaf83fa61d6",
+    "love": "numbers/zh/love.json?v=3ea9cdfc3b71",
+    "work": "numbers/zh/work.json?v=1836ea8b6fb3",
+    "money": "numbers/zh/money.json?v=ae005bd3cb43",
+    "wellbeing": "numbers/zh/wellbeing.json?v=2b4d83cb6745",
+    "family": "numbers/zh/family.json?v=f99d8c8920b5",
+    "study": "numbers/zh/study.json?v=2464963cbc36"
    }
   },
   "compatn": {
