@@ -1,0 +1,5 @@
+# locked 2026-12-22T16:56:59Z (tools/eval-guard.mjs lock, 2 files)
+0ae0051dd25675b9092695b11ce6e7bc5d75119e86e7baf0613416eb25606306  deep-s57-1222.test.js
+389c88edcc0f68da9267f21cc49fec8ad0351cc164360a1a004b6aac872c7385  NOTE.txt
+0ae0051dd25675b9092695b11ce6e7bc5d75119e86e7baf0613416eb25606306  tests/unit/deep-s57-1222.test.js  # repo file (same commit as lock 2026-12-22T16:56:59Z; field: ~/LENSIQ-field/evals/deep-s57-1222/deep-s57-1222.test.js)
+# field only NOTE.txt (lock 2026-12-22T16:56:59Z: no repo file uses it)
