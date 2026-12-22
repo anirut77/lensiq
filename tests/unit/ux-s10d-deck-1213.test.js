@@ -105,6 +105,11 @@
 //   only: 11 files (cat-education.html / cat-fortune.html / cat-health.html / cat-hr.html ...) re-pinned to their new bytes: the pages'
 //   lensiq-config.js?v=43 -> ?v=44, lensiq-config.js fortune-deep.js?v=10 -> ?v=11; each changed page / tool / script differs from main only in those
 //   ?v pins (checked); normal visitors get the same scripts as on main. No assertion changed, no pin removed.
+// RE-LOCK relock29 (2026-12-23, slot S59 deep-s59-1223 on main 50bc02a3, coordinator brief S59, Fable content PASS on the feng shui EN / ZH team
+//   files: feng shui (system 18) EN / ZH under ?beta=1, LANGS_OF all eighteen; ~/LENSIQ-field/evals/ux-s10d-deck-1213/relock29/): S59 pins only: 11
+//   files (cat-education.html / cat-fortune.html / cat-health.html / cat-hr.html ...) re-pinned to their new bytes: the pages' lensiq-config.js?v=44
+//   -> ?v=45, lensiq-config.js fortune-deep.js?v=11 -> ?v=12; each changed page / tool / script differs from main only in those ?v pins (checked);
+//   normal visitors get the same scripts as on main. No assertion changed, no pin removed.
 "use strict";
 const test = require("node:test");
 const assert = require("node:assert/strict");
@@ -192,17 +197,17 @@ test("D3 G05-G11 encoded (540 / 1080, AVIF + WebP + JPEG), wired as the cat-page
 
 test("D4 switch OFF: budget pages and cat-* pages keep their bytes; MODULES as on main (?v=1 pinned); nav.js / build-site untouched", () => {
   const PIN = {
-    "help.html": "8af3174052c604a48fe4e6b8293396a52da94e5e954ee043325d22b35aae9447",
-    "fortune.html": "6676628844bc7e15d784492401debed44d93f214620062916969f605a1126165", // relock7 (S23c: ?v of zh-fortune-hub.js only)
-    "tarot.html": "df7172fbfcafbc4f9a4ae529adea0a3d22696ce66bcbe826c6feabb96f459611", // relock7 (S23c: ?v of zh-fortune-tarot.js / zh-kb-siamsee.js only)
-    "lek7.html": "c48e226c46f7461993bc911ca385b62a61796457f34cfb04828103fc570b4fa1", // relock7 (S23c: ?v of zh-fortune-lifecal.js / zh-kb-lifecal.js only)
-    "cat-education.html": "982ce0620c0903ec9351b8999a9e4f93fedd98a252679d2ba86211ca0d58756b",
-    "cat-fortune.html": "681acd784a51dcbd934119292f66745cbc2e1f183b0375ff0097a30a71459b9e",
-    "cat-health.html": "7e223da8dfc49fed2e8116d90b782a349a3dc4ea1471e951ca7bf9d6ae7f4415",
-    "cat-hr.html": "2bddaef01791ed395862634b611147a0448e8193911a765464364e816de4234c",
-    "cat-marketing.html": "5e2d7690d5b2f022296abd5753c40fc5dc5f07bfa6345316e219cbf2b54c6328",
-    "cat-security.html": "886813c1888dd5b764981b414d466f2c24f4586d47d5c7b72b348a673b82a14c",
-    "cat-studio.html": "563f137e689a02d2359c76b9e916954995bc05cad5d770a7d5781302844ab854",
+    "help.html": "75c9c9e7227206170a7483c31f7fa51c2e392d5673491ddc1832f48fbbc9eafd",
+    "fortune.html": "fdd7295f2541c625eb1822bd611530c5f867da0fd3a3ec5bc7d73123e4a152c7", // relock7 (S23c: ?v of zh-fortune-hub.js only)
+    "tarot.html": "85ecb9649bd35e2710724d859e91344aeaf56a680a222a56f5e64e07f5000404", // relock7 (S23c: ?v of zh-fortune-tarot.js / zh-kb-siamsee.js only)
+    "lek7.html": "fecd625fe66b195f0b16eb760180ae6927b44f086de0a18c594689416137f1e5", // relock7 (S23c: ?v of zh-fortune-lifecal.js / zh-kb-lifecal.js only)
+    "cat-education.html": "593857c1d16ba67529286995dd3610f5c3b2f7158c1d06c0f495b840349a4dfc",
+    "cat-fortune.html": "4b9108b0cda5bbdabf111d9686a3bd612ce53efa393dfc4fe5d1f11e55ca06d8",
+    "cat-health.html": "9864d1e41a33c6db3fb270126b15b0a05a8a3eb3e4b058f0e2889ab95ac80588",
+    "cat-hr.html": "4c16828c44949b95140bde1fe61d1d8604dff99f9cb0fabb305a950c01085d92",
+    "cat-marketing.html": "cf453cec612f101bf2466e90027428d5206688cd748dfd1df81fd8112364bb32",
+    "cat-security.html": "4c3567b9d622e41a93532dfb6a447680dbf367540a9cc1a1c2075bba1be1149d",
+    "cat-studio.html": "71c0ad7a4131c30f4d6e563d844f5a9a4eb59fec4ccc9c1a2270c15ef7a868c4",
     "nav.js": "a845a62e0b65b9957e5bdcfba15b8303a39072ab9e372c1dc0254c347e6fd3f0",
     // relock18 (S42h, owner entry 176, parked 151): build-site re-pinned: deep/ system segment [a-z][a-z0-9]* (lek7), nothing else
     "tools/build-site.mjs": "bb9835e1c2b5f0254091b92a90fd8fe244ecd4e66beb13f246c569f7fc297eac" // relock1: owner inbox 132 item 4

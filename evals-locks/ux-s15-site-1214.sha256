@@ -105,3 +105,9 @@ f3fabe20637e9968fbaaafe89a9756edd5e82b61d470ba08f872a1d675c69162  relock22/tests
 8c44286fbd9565c0d5da9e75ed83bcb320f5fa97dc365754eda88fdb3a0e2034  relock22/REASON.txt
 f3fabe20637e9968fbaaafe89a9756edd5e82b61d470ba08f872a1d675c69162  tests/unit/ux-s15-site-1214.test.js  # repo file (same commit as lock 2026-12-22T17:19:54Z; field: ~/LENSIQ-field/evals/ux-s15-site-1214/relock22/tests/unit/ux-s15-site-1214.test.js)
 # field only relock22/REASON.txt (lock 2026-12-22T17:19:54Z: no repo file uses it)
+# RE-LOCK relock23 (2026-12-23, branch integ-deep-s59-1223 on main 50bc02a3, S59 feng shui EN / ZH, Fable content PASS) ... full reason: ~/LENSIQ-field/evals/ux-s15-site-1214/relock23/REASON.txt
+# locked 2026-12-22T21:39:00Z (tools/eval-guard.mjs lock, 2 files)
+0e00d862cabfc7d94c6d363c6e5b665d188dadefe331e491c6f57ba8f65a781e  relock23/tests/unit/ux-s15-site-1214.test.js
+4e48fb6197f1d1d86f6c4e636a0cc3deedc259467bf47ffc5e8ba8c4dee3c691  relock23/REASON.txt
+0e00d862cabfc7d94c6d363c6e5b665d188dadefe331e491c6f57ba8f65a781e  tests/unit/ux-s15-site-1214.test.js  # repo file (same commit as lock 2026-12-22T21:39:00Z; field: ~/LENSIQ-field/evals/ux-s15-site-1214/relock23/tests/unit/ux-s15-site-1214.test.js)
+# field only relock23/REASON.txt (lock 2026-12-22T21:39:00Z: no repo file uses it)

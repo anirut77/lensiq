@@ -22,6 +22,11 @@
 //   1880 -> 2378 with its new digest (the ten older sets unchanged), numbers EN / ZH items 125 -> 208 = the Thai item set (was: Codex pair / sum ids
 //   only); T2 Thai fengshui digest, numbers EN / ZH digest (Codex rows pinned byte for byte in deep-s57-1222 T3); T4 LANGS_OF seventeen, sum.50 now
 //   draws in EN / ZH too (own files only); T5 ?v=11 / ?v=44 (pins only). Nothing loosened.
+// RE-LOCK relock2 (2026-12-23, slot S59 deep-s59-1223 on main 50bc02a3, coordinator brief S59, Fable content PASS on the feng shui EN / ZH team
+//   files: feng shui (system 18) EN / ZH under ?beta=1, LANGS_OF all eighteen; ~/LENSIQ-field/evals/deep-s56-1222/relock2/): the EN / ZH system list
+//   + fengshui (all eighteen: T1 index languages, T4 LANGS_OF); T1 rows 15107 -> 18353 (rejects, missing, the older EN / ZH id sets unchanged); T2
+//   feng shui files 7 -> 21 (th / en / zh x 7 areas, each still within 1.5 MB / 250 KiB; Thai digests unchanged); T5 ?v=12 / ?v=45 (pins only).
+//   Nothing loosened.
 const test = require("node:test");
 const assert = require("node:assert/strict");
 const fs = require("node:fs");
@@ -40,7 +45,7 @@ const ALL = ["tarot", "birthday", "zodiac", "palm", "face", "astro", "compat", "
   "planner", "numbers", "compatn", "fengshui"];
 const TEN = ["tarot", "birthday", "zodiac", "palm", "face", "astro", "compat", "iching", "dream", "compatn"];
 const FOUR = ["pet", "taksa", "lek7", "numbers"];
-const FOURTEEN = TEN.concat(FOUR, ["planner", "luckycolor", "lifegraph"]); // relock1 (S57): seventeen systems now
+const FOURTEEN = TEN.concat(FOUR, ["planner", "luckycolor", "lifegraph", "fengshui"]); // relock1 (S57), relock2 (S59): eighteen now
 const json = rel => JSON.parse(fs.readFileSync(path.join(DEEP, rel), "utf8"));
 const INDEX = json("index.json"), MAN = json("manifest.json");
 const deepFile = rel => json(rel.replace(/\?.*$/, ""));
@@ -68,7 +73,7 @@ test("T1 18 systems, fourteen with EN / ZH; counts per system x language; reject
   assert.deepEqual(TEN.map(s => [c(s, "en"), c(s, "zh")]), [[1092, 1092], [56, 56], [84, 84], [267, 267], [348, 348], [202, 205], [140, 134],
     [191, 207], [304, 303], [141, 138]], "the ten older EN / ZH sets unchanged");
   assert.deepEqual(FOUR.map(s => [c(s, "en"), c(s, "zh")]), [[132, 133], [378, 375], [63, 63], [617, 617]]); // relock1
-  assert.equal(ROWS.length, 15107); assert.equal(MAN.totals.rows, 15107); // relock1 (S57)
+  assert.equal(ROWS.length, 18353); assert.equal(MAN.totals.rows, 18353); // relock1 (S57); relock2 (S59)
   const rej = MAN.import.rejected, by = {};
   assert.equal(rej.length, 178); // relock1 (S57)
   for (const x of rej) {
@@ -117,7 +122,7 @@ test("T2 caps unchanged; Thai and the older EN / ZH files as on main; the new EN
     if (String(p).split(path.sep)[0] === "fengshui") { fsFiles++; assert.ok(b.length <= 1500 * 1000 && gz <= 250 * 1024, p); }
     else assert.ok(b.length <= 600 * 1024 && gz <= 150 * 1024, p);
   }
-  assert.equal(fsFiles, 7);
+  assert.equal(fsFiles, 21); // relock2 (S59): 7 areas x th / en / zh
   assert.ok(total <= 32 * 1024 * 1024, "deep/ total " + total);
   assert.ok(total > 24 * 1024 * 1024, "the new EN / ZH rows are in");
   assert.deepEqual(Object.fromEntries(ALL.map(s => [s, digest(s, ["th"])])), { tarot: "ZdtTG7r4xDN0gSUJxEYxV2", birthday: "LmsFNjdUjH90twi2hDlrGJ",
@@ -240,10 +245,10 @@ test("T4 fortune-deep: fourteen systems with EN / ZH; taksa / lek7 / numbers rea
   }
 });
 
-test("T5 shipping: fortune-deep.js?v=11 under ?beta=1; lensiq-config.js?v=44 on every page; no precache; file bytes as on main", () => {
+test("T5 shipping: fortune-deep.js?v=12 under ?beta=1; lensiq-config.js?v=45 on every page; no precache; file bytes as on main", () => {
   const cfg = read("lensiq-config.js");
-  assert.equal((cfg.match(/fortune-deep\.js\?v=\d+/g) || []).join(), "fortune-deep.js?v=11"); // relock1
-  const at = cfg.indexOf("fortune-deep.js?v=11"), beta = cfg.lastIndexOf("beta", at);
+  assert.equal((cfg.match(/fortune-deep\.js\?v=\d+/g) || []).join(), "fortune-deep.js?v=12"); // relock1
+  const at = cfg.indexOf("fortune-deep.js?v=12"), beta = cfg.lastIndexOf("beta", at);
   assert.ok(beta > 0 && beta < at, "inside the ?beta=1 block");
   const line = cfg.split("\n").find(l => l.includes("petread") && l.includes("lifegraph|luckycolor|planner|compat"));
   assert.ok(line && /numbers\|taksa\|lek7\|/.test(line) && /\|petread\|fengshui\)\\\.html\$/.test(line), "the page list as on main");
@@ -251,8 +256,8 @@ test("T5 shipping: fortune-deep.js?v=11 under ?beta=1; lensiq-config.js?v=44 on 
   let n = 0;
   for (const f of fs.readdirSync(ROOT).filter(x => x.endsWith(".html")).concat(["tools/cat-pages.mjs", "tools/promo-meta.mjs"])) {
     const t = read(f);
-    assert.doesNotMatch(t, /lensiq-config\.js\?v=(?!44\b)\d+/, f);
-    n += (t.match(/lensiq-config\.js\?v=44\b/g) || []).length;
+    assert.doesNotMatch(t, /lensiq-config\.js\?v=(?!45\b)\d+/, f);
+    n += (t.match(/lensiq-config\.js\?v=45\b/g) || []).length;
   }
   assert.equal(n, 101);
   for (const f of ["nav.js", "sw.js"]) assert.doesNotMatch(read(f), /fortune-deep|deep\//, f + ": no precache");

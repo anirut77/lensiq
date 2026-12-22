@@ -33,3 +33,9 @@ b64dd589368fd4208d6b71e4d649a319211e023dc968e3cf7ade1c3657c998ce  relock3/REASON
 1f001662277408cb510e1732188e233a69afa52d92f72e5480c16d7a1be4ad3a  relock5/REASON.txt
 578c3b1ef156306d1fe697f80f8240c60fa2ffa01385399309d2e258d7210831  tests/unit/deep-s48-1221.test.js  # repo file (same commit as lock 2026-12-22T17:16:39Z; field: ~/LENSIQ-field/evals/deep-s48-1221/relock5/tests/unit/deep-s48-1221.test.js)
 # field only relock5/REASON.txt (lock 2026-12-22T17:16:39Z: no repo file uses it)
+# RE-LOCK relock6 (2026-12-23, branch integ-deep-s59-1223 on main 50bc02a3, S59 feng shui EN / ZH, Fable content PASS) ... full reason: ~/LENSIQ-field/evals/deep-s48-1221/relock6/REASON.txt
+# locked 2026-12-22T21:35:40Z (tools/eval-guard.mjs lock, 2 files)
+c9cc4e02a8d3f6930dc8e8199d65e5ce7c08d1ea9ed95406041da2ae032d384c  relock6/tests/unit/deep-s48-1221.test.js
+d1ac114c071895e6a2ae2ca3284bbb264b9760c98fea3f3f73df507c08c7d802  relock6/REASON.txt
+c9cc4e02a8d3f6930dc8e8199d65e5ce7c08d1ea9ed95406041da2ae032d384c  tests/unit/deep-s48-1221.test.js  # repo file (same commit as lock 2026-12-22T21:35:40Z; field: ~/LENSIQ-field/evals/deep-s48-1221/relock6/tests/unit/deep-s48-1221.test.js)
+# field only relock6/REASON.txt (lock 2026-12-22T21:35:40Z: no repo file uses it)

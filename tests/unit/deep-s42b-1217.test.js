@@ -76,6 +76,11 @@
 //   planner, luckycolor, lifegraph, numbers gaps + feng shui fix10 / new3 under ?beta=1; ~/LENSIQ-field/evals/deep-s42b-1217/relock12/): S2
 //   fortune-deep.js?v=10 -> ?v=11 (pin only); S10d the Thai-only stand-in lifegraph -> fengshui (lifegraph holds EN / ZH rows now; fengshui is the
 //   only Thai-only system with a reading). Nothing loosened.
+// RE-LOCK relock13 (2026-12-23, slot S59 deep-s59-1223 on main 50bc02a3, coordinator brief S59, Fable content PASS on the feng shui EN / ZH team
+//   files: feng shui (system 18) EN / ZH under ?beta=1, LANGS_OF all eighteen; ~/LENSIQ-field/evals/deep-s42b-1217/relock13/): S2
+//   fortune-deep.js?v=11 -> ?v=12 (pin only); S10d no system is Thai-only any more (feng shui holds EN / ZH rows now), so the 'nothing fetched, not
+//   even the index' case uses a language no system holds (ja) on the same feng shui reading. Nothing loosened: the same zero-block and zero-request
+//   assertions.
 const test = require("node:test");
 const assert = require("node:assert/strict");
 const fs = require("node:fs");
@@ -152,19 +157,19 @@ test("S1 the switch: its own default-false line; off for a normal visitor, a kio
   }
 });
 
-test("S2 beta: on, and fortune-deep.js?v=11 once on the 17 reading pages only (relock5, relock9, relock10, relock12); no page, nav.js or sw.js names it", () => {
+test("S2 beta: on, and fortune-deep.js?v=12 once on the 17 reading pages only (relock5, relock9, relock10, relock12, relock13); no page, nav.js or sw.js names it", () => {
   for (const p of ALL_PAGES) {
     const name = p.replace(/\.html$/, "");
     const doc = fakeDoc();
     const win = runConfig({ doc, page: p, search: "?beta=1" });
     assert.equal(win.LENSIQ_FORTUNE_DEEP, true, p + ": on in beta");
     const s = scripts(doc).filter(x => /fortune-deep/.test(x));
-    assert.deepEqual(s, DEEP_PAGES.includes(name) ? ["fortune-deep.js?v=11"] : [], p + ": " + s.join(","));
+    assert.deepEqual(s, DEEP_PAGES.includes(name) ? ["fortune-deep.js?v=12"] : [], p + ": " + s.join(","));
     if (DEEP_PAGES.includes(name)) {
-      const again = fakeDoc(["fortune-deep.js?v=11"]);
+      const again = fakeDoc(["fortune-deep.js?v=12"]);
       runConfig({ doc: again, page: p, search: "?beta=1" });
       assert.deepEqual(scripts(again).filter(x => /fortune-deep/.test(x)), [], p + ": not twice");
-      const all = scripts(doc), i = all.indexOf("fortune-deep.js?v=11");
+      const all = scripts(doc), i = all.indexOf("fortune-deep.js?v=12");
       // relock4: luckycolor / planner have no paid layer; there fortune-ai.js (its filters) comes first, exactly once
       // relock5: compat / petread have no paid layer and get no fortune-ai.js from the config: fortune-deep.js is the first script added
       const own2 = ["compat", "petread"].includes(name);
@@ -500,11 +505,11 @@ test("S10d nothing drawn and nothing thrown: no data for the language, crisis / 
   assert.equal(deepBlock(en.container).length, 0, "en: nothing");
   // relock6 (S44b, owner entry 189): zodiac holds EN rows now, so an English reading reads the index; this index names no EN file
   assert.deepEqual(en.requests.map(r => new URL(r.url).pathname), ["/lq/deep/index.json"], "en: the index only, no area file (relock6)");
-  const aw = deepFile(DP.fileOf(INDEX, "fengshui", "th", "work")); // relock8 (S49); relock11 (S56); relock12 (S57): lifegraph holds EN rows now; fengshui is Thai only
-  const enAstro = page({ lang: "en" });
+  const aw = deepFile(DP.fileOf(INDEX, "fengshui", "th", "work")); // relock8 (S49); relock11 (S56); relock12 (S57); relock13 (S59): no Thai-only system
+  const enAstro = page({ lang: "ja" }); // relock13 (S59): a language no system holds
   await enAstro.reading({ domain: "fengshui", topic: "work", items: [{ id: Object.keys(aw.items)[0], strength: 0.84 }] });
   assert.equal(deepBlock(enAstro.container).length, 0, "astro en: nothing (relock6)");
-  assert.equal(enAstro.requests.length, 0, "astro en: nothing fetched, not even the index (relock6: a Thai-only system)");
+  assert.equal(enAstro.requests.length, 0, "astro ja: nothing fetched, not even the index (relock6; relock13: a language no system holds)");
   const cr = page({ allow: () => false });
   await cr.reading(facts);
   assert.equal(deepBlock(cr.container).length, 0, "crisis: nothing");

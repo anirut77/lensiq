@@ -55,6 +55,10 @@
 //   fengshui 1596 -> 1623 (fix10 + new3), numbers EN / ZH 368 -> 617, + planner 252 / 252, luckycolor 99 / 99, lifegraph 96 / 96 EN / ZH, rows 15107,
 //   rejected 178, the Thai fengshui rejects 18 -> 0, missing 274; T3 all-language digests of fengshui, numbers, planner, luckycolor, lifegraph follow
 //   the S57 import (the other systems unchanged). Nothing loosened.
+// RE-LOCK relock10 (2026-12-23, slot S59 deep-s59-1223 on main 50bc02a3, coordinator brief S59, Fable content PASS on the feng shui EN / ZH team
+//   files: feng shui (system 18) EN / ZH under ?beta=1, LANGS_OF all eighteen; ~/LENSIQ-field/evals/deep-s45-1220/relock10/): T1 + feng shui EN / ZH
+//   1623 / 1623, rows 15107 -> 18353 (Thai counts, rejected 178 and missing 274 unchanged); T3 the all-language feng shui digest follows the S59
+//   import (every other system unchanged). Nothing loosened.
 const test = require("node:test");
 const assert = require("node:assert/strict");
 const fs = require("node:fs");
@@ -96,8 +100,9 @@ test("T1 Thai counts unchanged from S42p; EN / ZH counts; only EN / ZH R08 / R09
   assert.deepEqual([lc("dream", "en"), lc("dream", "zh")], [304, 303]); // relock6 (S52)
   assert.deepEqual(["pet", "taksa", "lek7", "numbers"].map(s => [lc(s, "en"), lc(s, "zh")]), [[132, 133], [378, 375], [63, 63], [617, 617]]); // relock8 (S56), relock9
   assert.deepEqual(["planner", "luckycolor", "lifegraph"].map(s => [lc(s, "en"), lc(s, "zh")]), [[252, 252], [99, 99], [96, 96]]); // relock9 (S57)
-  assert.equal(ROWS.length, 15107); // relock6, relock7; relock8 (S56); relock9 (S57)
-  assert.equal(MAN.totals.rows, 15107); // relock8 (S56); relock9 (S57)
+  assert.deepEqual([lc("fengshui", "en"), lc("fengshui", "zh")], [1623, 1623]); // relock10 (S59)
+  assert.equal(ROWS.length, 18353); // relock6, relock7; relock8 (S56); relock9 (S57); relock10 (S59)
+  assert.equal(MAN.totals.rows, 18353); // relock8 (S56); relock9 (S57); relock10 (S59)
   assert.equal(MAN.import.rejected.length, 178); // relock6, relock7 (+ 18 Thai fengshui); relock3: + 11 Thai compatn rows; relock8 (S56); relock9 (S57)
   const fsr = MAN.import.rejected.filter(x => /^fengshui\..*\.na$/.test(x.row_id)); // relock7 (S54): the Thai fengshui rejects, R07 / R08 / R09 only
   assert.equal(fsr.length, 0); // relock9 (S57): fix10 replaced all 18
@@ -128,7 +133,7 @@ test("T3 per-system digests of the S45 import", () => {
     face: "GcAzy5EmXoKIGgiaE5i5ik", astro: "GO7sZbHiZ0wyZh9CTawabu", compat: "lVA4JeaEauUPPUwQxKBQhl", iching: "oxA21QpLhrOrQFFBA4ZGCi",
     pet: "ZMTa656PgouXfmeZyyATYw", taksa: "Jlgja-MhptKevGiNbnXZmA", lek7: "B09LqlDHNY1Ot8e_HCK-3P", dream: "4VyZHAMeEn0FmkgVVU63vV",
     luckycolor: "SlS3sUOrfyMy8HXGe7hzc1", lifegraph: "D_aSgSNCUUbkpKCif5tjmq", planner: "pW6c1J26d63h2QCHrHO2P1", numbers: "P5cA78nzksuVPox0AuTnJt",
-    compatn: "JKjfhk7CidRVcoSX-izPdU", fengshui: "75L85HDRqC9X0NwK72xndd" }; // relock3; relock5; relock6: tarot / birthday / dream / compatn; relock7: + fengshui; relock9 (S57)
+    compatn: "JKjfhk7CidRVcoSX-izPdU", fengshui: "jZA2Kc5er18CBQittLqZAH" }; // relock3; relock5; relock6: tarot / birthday / dream / compatn; relock7: + fengshui; relock9 (S57)
   const got = {};
   for (const [s, L] of Object.entries(INDEX.files)) {
     const h = crypto.createHash("sha256");

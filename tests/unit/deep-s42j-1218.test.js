@@ -51,6 +51,9 @@
 //   planner, luckycolor, lifegraph, numbers gaps + feng shui fix10 / new3 under ?beta=1; ~/LENSIQ-field/evals/deep-s42j-1218/relock12/): J1 Thai
 //   fengshui 1596 -> 1623 (fix10 + new3), rows 13688 -> 15107, rejected 196 -> 178, byRule = the S57 map (the four fengshui rule counts gone),
 //   missing 799 -> 274. Nothing loosened.
+// RE-LOCK relock13 (2026-12-23, slot S59 deep-s59-1223 on main 50bc02a3, coordinator brief S59, Fable content PASS on the feng shui EN / ZH team
+//   files: feng shui (system 18) EN / ZH under ?beta=1, LANGS_OF all eighteen; ~/LENSIQ-field/evals/deep-s42j-1218/relock13/): rows 15107 -> 18353 (+
+//   1623 EN / 1623 ZH feng shui rows; rejected 178, byRule and missing 274 unchanged: 0 new rejects, no new gap). Nothing loosened.
 const test = require("node:test");
 const assert = require("node:assert/strict");
 const fs = require("node:fs");
@@ -91,8 +94,8 @@ test("J1 counts of this import", () => {
   // relock4 (S44b, OWNER APPROVED entry 189): + the EN / ZH rows of the five systems; the Thai counts above unchanged
   const lc = (s, l) => ROWS.filter(r => r.system === s && r.lang === l).length;
   assert.deepEqual(["tarot", "birthday", "zodiac", "palm", "face"].map(s => [lc(s, "en"), lc(s, "zh")]), [[1092, 1092], [56, 56], [84, 84], [267, 267], [348, 348]]);
-  assert.equal(ROWS.length, 15107); // relock9, relock10; relock11 (S56); relock12 (S57)
-  assert.equal(MAN.totals.rows, 15107); // relock11 (S56); relock12 (S57)
+  assert.equal(ROWS.length, 18353); // relock9, relock10; relock11 (S56); relock12 (S57); relock13 (S59)
+  assert.equal(MAN.totals.rows, 18353); // relock11 (S56); relock12 (S57); relock13 (S59)
   // relock9, relock10 (+ 18 fengshui); // relock4: EN / ZH rows failing R08 / R09 stay rejected (S46); relock6: + 11 compatn; relock11 (S56); relock12 (S57)
   assert.equal(MAN.import.rejected.length, 178);
   const byRule = {};

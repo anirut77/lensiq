@@ -77,6 +77,10 @@
 //   fengshui 1596 -> 1623 (fix10 + new3), rows 13688 -> 15107, rejected 196 -> 178, byRule = the S57 map (the four fengshui rule counts gone),
 //   missing 799 -> 274; M3 all-language digests of fengshui (Thai fix10 + new3), numbers (+ team EN / ZH), planner / luckycolor / lifegraph (+ team
 //   EN / ZH) follow the S57 import; the other systems unchanged. Nothing loosened.
+// RE-LOCK relock15 (2026-12-23, slot S59 deep-s59-1223 on main 50bc02a3, coordinator brief S59, Fable content PASS on the feng shui EN / ZH team
+//   files: feng shui (system 18) EN / ZH under ?beta=1, LANGS_OF all eighteen; ~/LENSIQ-field/evals/deep-s42m-1219/relock15/): M2 rows 15107 -> 18353
+//   (+ 1623 EN / 1623 ZH feng shui rows; rejected 178, byRule, missing 274 unchanged); M3 the all-language feng shui digest follows the S59 import
+//   (Thai files unchanged; every other system unchanged). Nothing loosened.
 const test = require("node:test");
 const assert = require("node:assert/strict");
 const fs = require("node:fs");
@@ -168,8 +172,8 @@ test("M2 the committed deep/: compat / pet re-id rows in; counts; rejects by rul
   // relock5 (S44b, OWNER APPROVED entry 189): + the EN / ZH rows of the five systems; the Thai counts above unchanged
   const lc = (s, l) => ROWS.filter(r => r.system === s && r.lang === l).length;
   assert.deepEqual(["tarot", "birthday", "zodiac", "palm", "face"].map(s => [lc(s, "en"), lc(s, "zh")]), [[1092, 1092], [56, 56], [84, 84], [267, 267], [348, 348]]);
-  assert.equal(ROWS.length, 15107); // relock11, relock12; relock13 (S56); relock14 (S57)
-  assert.equal(MAN.totals.rows, 15107); // relock13 (S56); relock14 (S57)
+  assert.equal(ROWS.length, 18353); // relock11, relock12; relock13 (S56); relock14 (S57); relock15 (S59)
+  assert.equal(MAN.totals.rows, 18353); // relock13 (S56); relock14 (S57); relock15 (S59)
   const reid = ROWS.filter(REID);
   assert.deepEqual([reid.filter(r => r.system === "pet").length, reid.filter(r => r.system === "compat").length], [18, 6]);
   for (const s of ["compat", "pet"]) for (const id of QUALIFIED[s]) assert.ok(ROWS.some(r => r.system === s && r.item_id === id && r.area === "overview"), s + " " + id);
@@ -195,7 +199,7 @@ test("M3 the fourteen other systems' files are byte-identical to the S42l import
     face: "GcAzy5EmXoKIGgiaE5i5ik", astro: "GO7sZbHiZ0wyZh9CTawabu", iching: "oxA21QpLhrOrQFFBA4ZGCi", taksa: "Jlgja-MhptKevGiNbnXZmA",
     lek7: "B09LqlDHNY1Ot8e_HCK-3P", dream: "4VyZHAMeEn0FmkgVVU63vV", luckycolor: "SlS3sUOrfyMy8HXGe7hzc1", lifegraph: "D_aSgSNCUUbkpKCif5tjmq",
     planner: "pW6c1J26d63h2QCHrHO2P1", numbers: "P5cA78nzksuVPox0AuTnJt", compatn: "JKjfhk7CidRVcoSX-izPdU",
-    fengshui: "75L85HDRqC9X0NwK72xndd" }; // relock8; relock11 (S52); relock12 (S54); relock13 (S56); relock14 (S57): fengshui / numbers / the three
+    fengshui: "jZA2Kc5er18CBQittLqZAH" }; // relock8; relock11 (S52); relock12 (S54); relock13 (S56); relock14 (S57): fengshui / numbers / the three
   const got = {};
   for (const [s, L] of Object.entries(INDEX.files)) {
     if (s === "pet" || s === "compat") continue;

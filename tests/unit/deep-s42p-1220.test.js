@@ -75,6 +75,9 @@
 //   fengshui 1596 -> 1623, rows 13688 -> 15107, rejected 196 -> 178, the Thai fengshui rejects 18 -> 0 (fix10 replaced all 18; the sum check still
 //   covers every reject), missing 799 -> 274; P4 numbers all-language digest follows the S57 import (+ team EN / ZH; Thai unchanged). Nothing
 //   loosened.
+// RE-LOCK relock12 (2026-12-23, slot S59 deep-s59-1223 on main 50bc02a3, coordinator brief S59, Fable content PASS on the feng shui EN / ZH team
+//   files: feng shui (system 18) EN / ZH under ?beta=1, LANGS_OF all eighteen; ~/LENSIQ-field/evals/deep-s42p-1220/relock12/): P2 rows 15107 -> 18353
+//   (+ 1623 EN / 1623 ZH feng shui rows; rejected 178, missing 274 and every reject group unchanged). Nothing loosened.
 const test = require("node:test");
 const assert = require("node:assert/strict");
 const fs = require("node:fs");
@@ -154,8 +157,8 @@ test("P2 the committed deep/: counts, no rejects, numbers positional rows gone, 
   // relock2 (S44b, OWNER APPROVED entry 189): + the EN / ZH rows of the five systems; the Thai counts above unchanged
   const lc = (s, l) => ROWS.filter(r => r.system === s && r.lang === l).length;
   assert.deepEqual(["tarot", "birthday", "zodiac", "palm", "face"].map(s => [lc(s, "en"), lc(s, "zh")]), [[1092, 1092], [56, 56], [84, 84], [267, 267], [348, 348]]);
-  assert.equal(ROWS.length, 15107); // relock8, relock9; relock10 (S56); relock11 (S57)
-  assert.equal(MAN.totals.rows, 15107); // relock10 (S56); relock11 (S57)
+  assert.equal(ROWS.length, 18353); // relock8, relock9; relock10 (S56); relock11 (S57); relock12 (S59)
+  assert.equal(MAN.totals.rows, 18353); // relock10 (S56); relock11 (S57); relock12 (S59)
   // relock8, relock9 (+ 18 fengshui); // relock2: EN / ZH rows failing R08 / R09 stay rejected (S46); relock5: + 11 compatn; relock10 (S56); relock11 (S57)
   assert.equal(MAN.import.rejected.length, 178);
   const enzh = MAN.import.rejected.filter(x => /\.(en|zh)$/.test(x.row_id)), cn = MAN.import.rejected.filter(x => /^compatn\..*\.na$/.test(x.row_id)); // relock5

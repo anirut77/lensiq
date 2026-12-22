@@ -43,6 +43,10 @@
 //   fengshui 1596 -> 1623 (fix10 + new3), numbers EN / ZH 368 -> 617, + planner 252 / 252, luckycolor 99 / 99, lifegraph 96 / 96 EN / ZH, rows 15107,
 //   rejected 178, the Thai fengshui rejects 18 -> 0, missing 274, the EN / ZH id set 7539 -> 8931 with its new digest (the EN / ZH rejects per system
 //   and by rule unchanged). T2 then checks every new EN / ZH row under R07 / R08 / R09 / R13 / R14. Nothing loosened.
+// RE-LOCK relock8 (2026-12-23, slot S59 deep-s59-1223 on main 50bc02a3, coordinator brief S59, Fable content PASS on the feng shui EN / ZH team
+//   files: feng shui (system 18) EN / ZH under ?beta=1, LANGS_OF all eighteen; ~/LENSIQ-field/evals/deep-s46-1220/relock8/): T1 + feng shui EN / ZH
+//   1623 / 1623, rows 15107 -> 18353 (rejects per system and by rule, missing unchanged), the EN / ZH id set 8931 -> 12177 with its new digest; T2
+//   then checks every feng shui EN / ZH row under R07 / R08 / R09 / R13 / R14. Nothing loosened.
 const test = require("node:test");
 const assert = require("node:assert/strict");
 const fs = require("node:fs");
@@ -76,8 +80,9 @@ test("T1 counts per system x language; rejects per system x language and by rule
   assert.deepEqual([c("dream", "en"), c("dream", "zh")], [304, 303]); // relock4 (S52)
   assert.deepEqual(["pet", "taksa", "lek7", "numbers"].map(s => [c(s, "en"), c(s, "zh")]), [[132, 133], [378, 375], [63, 63], [617, 617]]); // relock6 (S56), relock7
   assert.deepEqual(["planner", "luckycolor", "lifegraph"].map(s => [c(s, "en"), c(s, "zh")]), [[252, 252], [99, 99], [96, 96]]); // relock7 (S57)
-  assert.equal(ROWS.length, 15107); // relock4, relock5; relock6 (S56); relock7 (S57)
-  assert.equal(MAN.totals.rows, 15107); // relock6 (S56); relock7 (S57)
+  assert.deepEqual([c("fengshui", "en"), c("fengshui", "zh")], [1623, 1623]); // relock8 (S59)
+  assert.equal(ROWS.length, 18353); // relock4, relock5; relock6 (S56); relock7 (S57); relock8 (S59)
+  assert.equal(MAN.totals.rows, 18353); // relock6 (S56); relock7 (S57); relock8 (S59)
   assert.equal(MAN.import.rejected.length, 178); // relock4, relock5 (+ 18 Thai fengshui); relock1: + 11 Thai compatn rows; relock6 (S56); relock7 (S57)
   const cn = MAN.import.rejected.filter(x => /^compatn\..*\.na$/.test(x.row_id));
   assert.equal(cn.length, 21); // relock2 (S48), relock4 (S52)
@@ -103,8 +108,8 @@ test("T1 counts per system x language; rejects per system x language and by rule
     []); // relock2: the 2 fixlang orphans came back with fixed ids (fixlang3)
   assert.equal(MAN.import.missing.length, 274); // relock4, relock5 (+ 27 fengshui); relock1: + 11 compatn keys; relock6 (S56); relock7 (S57)
   const ids = ROWS.filter(r => r.lang !== "th").map(r => r.row_id).sort();
-  assert.equal(ids.length, 8931); // relock4, relock6, relock7
-  assert.equal(crypto.createHash("sha256").update(ids.join("\n")).digest("base64url").slice(0, 22), "UzsfRVamq3FBBb_0zJAFpO"); // relock4, relock6, relock7
+  assert.equal(ids.length, 12177); // relock4, relock6, relock7, relock8
+  assert.equal(crypto.createHash("sha256").update(ids.join("\n")).digest("base64url").slice(0, 22), "K1A8Am-pzCUydbA9XukMuD"); // relock4, relock6, relock7, relock8
 });
 
 test("T2 every committed EN / ZH row is clean under R07 / R08 / R09 / R13 / R14; no rejected id committed", async () => {

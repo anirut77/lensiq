@@ -53,6 +53,9 @@
 // RE-LOCK relock22 (2026-12-22, slot S57 deep-s57-1222 on main f17e1802, coordinator brief S57, Fable content PASS on lang-team/: team EN / ZH for
 //   planner, luckycolor, lifegraph, numbers gaps + feng shui fix10 / new3 under ?beta=1; ~/LENSIQ-field/evals/headroom-gate-1208/relock22/): H5
 //   lensiq-config.js?v=43 -> ?v=44 (pin only). Nothing loosened.
+// RE-LOCK relock23 (2026-12-23, slot S59 deep-s59-1223 on main 50bc02a3, coordinator brief S59, Fable content PASS on the feng shui EN / ZH team
+//   files: feng shui (system 18) EN / ZH under ?beta=1, LANGS_OF all eighteen; ~/LENSIQ-field/evals/headroom-gate-1208/relock23/): H5
+//   lensiq-config.js?v=44 -> ?v=45 (pin only). Nothing loosened.
 const test = require("node:test");
 const assert = require("node:assert/strict");
 const fs = require("node:fs");
@@ -109,5 +112,5 @@ test("H4 gate.css is unchanged", () => {
 });
 test("H5 script tags and ?v as on main", () => {
   const tags = [...html.matchAll(/<script src="([^"]+)"><\/script>/g)].map(m => m[1]);
-  assert.deepEqual(tags, ["lensiq-busy.js?v=5", "nav.js?v=47", "i18n/zh-gate.js?v=8", "gate-notice.js?v=2", "lensiq-config.js?v=44"]);
+  assert.deepEqual(tags, ["lensiq-busy.js?v=5", "nav.js?v=47", "i18n/zh-gate.js?v=8", "gate-notice.js?v=2", "lensiq-config.js?v=45"]);
 });
