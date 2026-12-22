@@ -313,6 +313,17 @@ load `lensiq-config.js?v=41`. `deep/` now also holds English and Chinese dream r
 an English / Chinese dream reading draws its own language's rows. Codex fix9 (parked 167 items 1, 2, 4, 5, 6) is in the same import.
 Caps unchanged (24 MiB total, per-file caps), nothing precached. Tests: tests/unit/deep-s52-1222.test.js.
 
+S54 (owner entry 198, OWNER APPROVED 2026-12-22, parked 172): `fortune-deep.js?v=9` (was `?v=8`), still only in the `?beta=1` block
+with the switch OFF by default; pages load `lensiq-config.js?v=42`. Feng shui is deep system 18, Thai only (no `LANGS_OF` entry):
+fengshui.html is added to the `?beta=1` fortune-deep page list and draws through its existing `FortuneAI.interpret` reading (domain
+`fengshui`); fengshui.js is unchanged. The importer takes the feng shui ids from fengshui-kb.js the way fengshui.js `FSCore.buildFacts`
+names them (year / month centre stars, kua, the good directions and the quiet one, door / desk / bed advice per direction, room x
+direction x star). The ten `photo.0` to `photo.9` ids are left out on purpose (owner entry 198 item 3: they do not come from the
+reading's content): their rows are dropped before the import and are not counted as rejects. Caps (owner entry 198): feng shui files
+only may be up to 1.5 MB raw / 250 KiB gzip; every other system keeps 600 KiB / 150 KiB; the `deep/` total cap is 32 MiB (was 24 MiB;
+lazy-loaded, never precached, sw.js names no deep file). Quality rules R01-R14 and the EN / ZH R07 table are unchanged. lek7 EN / ZH
+(owner entry 195 slot) was not imported: the Codex files were partial. Tests: tests/unit/deep-s54-1222.test.js.
+
 ## Comments moved out of lensiq-config.js (2026-12-17, slot S42b, page weight: privacy.html headroom H1)
 
 Word for word, with the line each stood on before the move; no code changed.
