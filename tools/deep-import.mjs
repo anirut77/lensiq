@@ -93,7 +93,9 @@ export const SYSTEMS = {
   planner: { orient: ["na"], noDates: false },
   numbers: { orient: ["na"], noDates: true },
   // S47 (owner entry 191, OWNER APPROVED 2026-12-21): the relation-neutral pair rows (family / friends / business), compat's ids
-  compatn: { orient: ["na"], noDates: true }
+  compatn: { orient: ["na"], noDates: true },
+  // S54 (owner entry 198, approved 2026-12-22): feng shui, Thai only; the year / month stars change with the date
+  fengshui: { orient: ["na"], noDates: false }
 };
 /** coverage per system: every area, or the required areas plus other areas of the 7 up to `count` distinct areas per item
  *  (palm / face batch 2: "overview" + 2 others that differ between items) */
@@ -116,7 +118,8 @@ export const COVER = {
   lifegraph: { required: ["overview"], count: 3 },
   planner: { required: ["overview"], count: 3 },
   numbers: { required: ["overview"], count: 3 },
-  compatn: { required: ["overview"], count: 3 }
+  compatn: { required: ["overview"], count: 3 },
+  fengshui: { required: ["overview"], count: 3 }
 };
 const own = (o, k) => typeof k === "string" && Object.prototype.hasOwnProperty.call(o, k);
 /** the system entry of a name, or null (never an Object.prototype member such as "constructor") */
@@ -255,6 +258,17 @@ export function loadKB() {
   addSys("numbers", [...two.map(p => ["pair." + p, NK.pairs[pk(p)], "numbers"]), ...two.map((_, i) => ["sum." + i, [], "numbers"]),
     ...[1, 2, 3, 4, 5, 6, 7, 8, 9].map(i => ["pair." + i, [], "numbers"]), ["sum", [], "numbers"],
     ...Object.keys(NK.patterns).map(k => ["pattern." + k, NK.patterns[k], "numbers"]), ["kala", [], "numbers"]], true);
+  // S54 (owner entry 198): fengshui.js FSCore.buildFacts items over fengshui-kb.js: the year / month centre star (1-9), the kua
+  // number, the four good directions + "quiet" (the page's own summary item), the three measured things (door / desk / bed) x the
+  // eight directions, the six rooms x the nine zones (eight directions + centre) x the year star (1-9). The photo.<n> items are
+  // left out on purpose (owner entry 198 item 3: numbered by upload order, not by content).
+  const FK = require(join(REPO, "fengshui-kb.js"));
+  const stars9 = Object.keys(FK.flying), good4 = FK.starOrder.filter(k => FK.stars8[k].good), recs = ["door", "desk", "bed"];
+  if (!recs.every(k => own(FK.compass, k))) throw new Error("fengshui-kb.js: compass door / desk / bed expected");
+  addSys("fengshui", [...stars9.map(n => ["year.center." + n, FK.flying[n]]), ...stars9.map(n => ["month.center." + n, FK.flying[n]]),
+    ...Object.keys(FK.kuaInfo).map(k => ["kua." + k, FK.kuaInfo[k]]), ...good4.map(k => ["dir." + k, FK.stars8[k]]), ["dir.quiet", []],
+    ...recs.flatMap(k => FK.dirOrder.map(d => ["rec." + k + "." + d, []])),
+    ...FK.roomOrder.flatMap(r => Object.keys(FK.dirs).flatMap(d => stars9.map(n => ["room." + r + "." + d + ".s" + n, [FK.rooms[r].th]])))]);
   for (const s of Object.keys(kb)) kb[s].index = new Map(kb[s].ids.map((id, i) => [id, i]));
   const FA = require(join(REPO, "fortune-ai.js"));
   kb.filters = { hardLimit: t => FA.straight.hardLimit(t), isSafe: t => FA.safety.isSafe(t), sentences: t => FA.safety.sentences(t) };
