@@ -54,6 +54,10 @@
 // RE-LOCK relock6 (2026-12-22, slot S54 deep-s54-1222 on main c7a87d05, OWNER APPROVED owner entry 198 (parked 172, 2026-12-22): feng shui deep
 //   system 18, Thai only; caps: feng shui files 1.5 MB / 250 KiB gzip, others unchanged, total 32 MiB; ~/LENSIQ-field/evals/deep-s42o-1219/relock6/):
 //   O1 fortune-deep.js?v=8 -> ?v=9 and the reading pages 16 -> 17 (fengshui.html). No other assert changed.
+// RE-LOCK relock7 (2026-12-22, slot S56 deep-s56-1222 on main dc0414d8, owner entry 199: EN / ZH deep rows for pet, taksa, lek7 and numbers (partial)
+//   under ?beta=1, fourteen systems with EN / ZH; ~/LENSIQ-field/evals/deep-s42o-1219/relock7/): O1 ?v only: fortune-deep.js?v=9 -> ?v=10 (same 17
+//   pages); O7 pet holds EN / ZH rows now (owner entry 199): an English / Chinese pet page draws its own language's rows (the index, then
+//   pet/<lang>/overview.json only), like compat; any other language still draws and fetches nothing.
 const test = require("node:test");
 const assert = require("node:assert/strict");
 const fs = require("node:fs");
@@ -107,7 +111,7 @@ const ALL_PAGES = fs.readdirSync(ROOT).filter(f => f.endsWith(".html"));
 const deepScripts = doc => scripts(doc).filter(s => /fortune-deep/.test(s));
 const faScripts = doc => scripts(doc).filter(s => /fortune-ai/.test(s));
 
-test("O1 config: off by default; never kiosk / booth / customer bundle; beta: fortune-deep.js?v=9 on the 17 reading pages", async () => {
+test("O1 config: off by default; never kiosk / booth / customer bundle; beta: fortune-deep.js?v=10 on the 17 reading pages", async () => {
   for (const p of ALL_PAGES) {
     const doc = fakeDoc();
     runConfig({ doc, page: p });
@@ -128,7 +132,7 @@ test("O1 config: off by default; never kiosk / booth / customer bundle; beta: fo
     }
     const doc = fakeDoc();
     runConfig({ doc, page: name + ".html", search: "?beta=1" });
-    assert.deepEqual(deepScripts(doc), ["fortune-deep.js?v=9"], name + ": once");
+    assert.deepEqual(deepScripts(doc), ["fortune-deep.js?v=10"], name + ": once");
     assert.deepEqual(faScripts(doc), [], name + ": the page loads fortune-ai.js itself");
   }
   const deepOn = [], faOn = [];
@@ -137,9 +141,9 @@ test("O1 config: off by default; never kiosk / booth / customer bundle; beta: fo
     runConfig({ doc, page: p, search: "?beta=1" });
     const name = p.replace(/\.html$/, ""), s = deepScripts(doc);
     if (faScripts(doc).length) faOn.push(name);
-    if (s.length) { deepOn.push(name); assert.deepEqual(s, ["fortune-deep.js?v=9"], p); }
+    if (s.length) { deepOn.push(name); assert.deepEqual(s, ["fortune-deep.js?v=10"], p); }
   }
-  assert.deepEqual(deepOn.sort(), PAGES.slice().sort(), "fortune-deep.js?v=9 on exactly the 17 reading pages");
+  assert.deepEqual(deepOn.sort(), PAGES.slice().sort(), "fortune-deep.js?v=10 on exactly the 17 reading pages");
   assert.deepEqual(faOn.sort(), ["luckycolor", "planner"], "fortune-ai.js from the config: luckycolor / planner only");
   assert.match(read("compat.html"), /\n<script src="fortune-ai\.js\?v=\d+"><\/script>\n/, "compat.html: fortune-ai.js as a parser script");
   assert.match(read("petread.html"), /\n<script type="text\/lq-lazy" src="fortune-ai\.js\?v=\d+"><\/script>\n/, "petread.html: the lazy tag");
@@ -393,14 +397,14 @@ test("O6 show(): exact rows for compat and pet, one item per area, the library's
   assert.equal(off.win.LQDeep.show, undefined, "switch off: no show()");
 });
 
-test("O7 languages: compat in English / Chinese draws its own rows (relock4); pet, or any other language, draws and fetches nothing", async () => {
+test("O7 languages: compat / pet in English / Chinese draw their own rows (relock4, relock7); any other language draws and fetches nothing", async () => {
   for (const lang of ["en", "zh", "ja"]) for (const f of [compatFacts("couple"), petFacts()]) {
     const p = page({ lang });
     p.doc.documentElement.attrs.lang = lang;
     await p.show(f);
-    if (f.domain === "compat" && lang !== "ja") { // relock4 (S49, owner entry 195): compat holds EN / ZH rows now
-      assert.equal(deepBlock(p.container).length, 1, lang + " compat: drawn");
-      assert.deepEqual(paths(p), ["index.json", "compat/" + lang + "/love.json"], lang + " compat: its own language only");
+    if (lang !== "ja") { // relock4 (S49, owner entry 195): compat holds EN / ZH rows now; relock7 (S56, owner entry 199): pet too
+      assert.equal(deepBlock(p.container).length, 1, lang + " " + f.domain + ": drawn");
+      assert.deepEqual(paths(p), ["index.json", f.domain === "compat" ? "compat/" + lang + "/love.json" : "pet/" + lang + "/overview.json"], lang + " " + f.domain + ": its own language only");
       continue;
     }
     assert.equal(deepBlock(p.container).length, 0, lang + " " + f.domain); assert.equal(p.requests.length, 0, lang + " " + f.domain + ": no request");

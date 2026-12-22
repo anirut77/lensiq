@@ -127,6 +127,11 @@
 //   lensiq-config.js?v=41 -> ?v=42, lensiq-config.js fortune-deep.js?v=8 -> ?v=9 and fengshui.html added to its ?beta=1 fortune-deep page list (a
 //   beta-only line; normal visitors get the same scripts as on main); every changed page / tool differs from main only in those ?v pins (checked). No
 //   assertion changed, no pin removed.
+// RE-LOCK relock35 (2026-12-22, slot S56 deep-s56-1222 on main dc0414d8, owner entry 199: EN / ZH deep rows for pet, taksa, lek7 and numbers
+//   (partial) under ?beta=1, fourteen systems with EN / ZH; ~/LENSIQ-field/evals/ux-s10c-deck-1213/relock35/): K9 pins only: lensiq-config.js /
+//   tarot.html re-pinned to their new bytes: the pages' lensiq-config.js?v=42 -> ?v=43, lensiq-config.js fortune-deep.js?v=9 -> ?v=10; each changed
+//   page / tool / script differs from main only in those ?v pins (checked); normal visitors get the same scripts as on main. No assertion changed, no
+//   pin removed.
 "use strict";
 const test = require("node:test");
 const assert = require("node:assert/strict");
@@ -338,7 +343,7 @@ test("K8 inert when off; nothing on the hub without the preview flag", () => {
 test("K9 readings byte-identical: tarot / share / brand / switch files unchanged; TAROT_KB untouched when on", () => {
   const sha = f => crypto.createHash("sha256").update(fs.readFileSync(path.join(ROOT, f))).digest("hex");
   const PIN = {
-    "tarot.html": "035ad37ba1a7cd2413a0a49c6d5ed6bf2649a727d2b14fc3adaa7e051a5ebba3", // relock12 (S23c: ?v of zh-fortune-tarot.js / zh-kb-siamsee.js only)
+    "tarot.html": "f9885d42f32fd9ff9131555c501ecea2300d962fa328d2ae85bf64fe60e8280a", // relock12 (S23c: ?v of zh-fortune-tarot.js / zh-kb-siamsee.js only)
     "tarot.js": "d1f0cbb6185cc98c5b4a840142c929b09247163e223733716acce4b4cc90bb4c",
     "tarot-kb.js": "2925fc289569f90a2673bc57c606ddbbee58bba890b610fd3832bab121a3d308",
     "tarot.css": "2a0a30f59a41f53f38adfcd6c3cf18cc9d6f504b4bae50fb4422291b654dcf20",
@@ -353,7 +358,7 @@ test("K9 readings byte-identical: tarot / share / brand / switch files unchanged
     // (P'Hoo / 胡哥, "วันควรระวัง", "Coming soon" / "即将推出"); every other pin unchanged
     "lensiq-ux-brand.js": "a76248ec565c797f5e4f3eb706abc28303666d583185656fb7da077bc8d45827",
     "lensiq-ux-today.js": "a317e3b747d9f5877d4811db2de464b90e2fcd29d411b9c5b3d420de4e4a03eb",
-    "lensiq-config.js": "621b903dd706d624e30a766129e00b7a3b63139d09aca2c6e40312be828d1c7d",
+    "lensiq-config.js": "73e471362bec77aea1ee8bf4a9219aba87815e63b9e9891a8552f5ca2b48ab40",
     "nav.js": "a845a62e0b65b9957e5bdcfba15b8303a39072ab9e372c1dc0254c347e6fd3f0",
     // RE-LOCK 5: build-site.mjs re-pinned to its owner-approved bytes (inbox 132 item 4: fakjai/ + art/ on the test site only)
     // relock25 (S42h, owner entry 176, parked 151): build-site re-pinned: deep/ system segment [a-z][a-z0-9]* (lek7), nothing else

@@ -84,3 +84,9 @@ c6c0b9e4aa4c8b289c6eadad2cc338b549275a20407d3ad83d4c05e7ea83b761  relock20/tests
 d99a28094178e223a005e369674132cbc85741ca6512da1dca78bab0f6340f3c  relock20/REASON.txt
 c6c0b9e4aa4c8b289c6eadad2cc338b549275a20407d3ad83d4c05e7ea83b761  tests/unit/gate-notice-headroom.test.js  # repo file (same commit as lock 2026-12-22T10:11:41Z; field: ~/LENSIQ-field/evals/headroom-gate-1208/relock20/tests/unit/gate-notice-headroom.test.js)
 # field only relock20/REASON.txt (lock 2026-12-22T10:11:41Z: no repo file uses it)
+# RE-LOCK relock21 (2026-12-22, branch integ-deep-s56-1222 on main dc0414d8, owner entry 199): S56 EN / ZH for pet / taksa / lek7 / numbers ... full reason: ~/LENSIQ-field/evals/headroom-gate-1208/relock21/REASON.txt
+# locked 2026-12-22T15:44:13Z (tools/eval-guard.mjs lock, 2 files)
+af353b2d617811e703d9d489d7e7131f21cf108e5342de06109f106a9c3a35fe  relock21/tests/unit/gate-notice-headroom.test.js
+1f975b1405aa33957cbe5a7f1836cad9d735f82b238de5df0c35bf8137a120bd  relock21/REASON.txt
+af353b2d617811e703d9d489d7e7131f21cf108e5342de06109f106a9c3a35fe  tests/unit/gate-notice-headroom.test.js  # repo file (same commit as lock 2026-12-22T15:44:13Z; field: ~/LENSIQ-field/evals/headroom-gate-1208/relock21/tests/unit/gate-notice-headroom.test.js)
+# field only relock21/REASON.txt (lock 2026-12-22T15:44:13Z: no repo file uses it)

@@ -129,3 +129,9 @@ f8e723bd49babbf4121317b03e7bda9148270ff2fe52efcc9bb78e991e117d08  relock30/REASO
 9fdc2ce247688b21fb7fb54798bfc81c25a7a7ab0de7412d033eb475c1996f13  relock31/REASON.txt
 132139b0370380281aa51b391269294b003090787f1a2ff146ec34ebbf2f8c54  tests/unit/ux-s10f-art4-1213.test.js  # repo file (same commit as lock 2026-12-22T10:12:28Z; field: ~/LENSIQ-field/evals/ux-s10f-art4-1213/relock31/tests/unit/ux-s10f-art4-1213.test.js)
 # field only relock31/REASON.txt (lock 2026-12-22T10:12:28Z: no repo file uses it)
+# RE-LOCK relock32 (2026-12-22, branch integ-deep-s56-1222 on main dc0414d8, owner entry 199): S56 EN / ZH for pet / taksa / lek7 / numbers ... full reason: ~/LENSIQ-field/evals/ux-s10f-art4-1213/relock32/REASON.txt
+# locked 2026-12-22T15:44:42Z (tools/eval-guard.mjs lock, 2 files)
+21ec5580dbb9813f821db6547d824b17ac6d4f8f9d0d64acc8cebd910500472e  relock32/tests/unit/ux-s10f-art4-1213.test.js
+4450c92b88bb3cfaf487397d99fb601dc6948625f05a4fe52cff080d66168b52  relock32/REASON.txt
+21ec5580dbb9813f821db6547d824b17ac6d4f8f9d0d64acc8cebd910500472e  tests/unit/ux-s10f-art4-1213.test.js  # repo file (same commit as lock 2026-12-22T15:44:42Z; field: ~/LENSIQ-field/evals/ux-s10f-art4-1213/relock32/tests/unit/ux-s10f-art4-1213.test.js)
+# field only relock32/REASON.txt (lock 2026-12-22T15:44:42Z: no repo file uses it)
