@@ -29,6 +29,11 @@
 //   ZH 1092 / 1092 and birthday ZH 56 (fix9), + dream EN / ZH 304 / 303, rows 9594 -> 10212, rejected 96 -> 120, EN / ZH rejects 70 -> 99 per system
 //   x language and by rule as imported (R09-medical inside the unchanged pattern), Thai compatn 26 -> 21, missing 114 -> 144, the EN / ZH id set 5046
 //   -> 5659 with its digest; T3 tarot / birthday all-language digests follow fix9. T2 unchanged (every EN / ZH row, now 5659, still clean).
+// RE-LOCK relock5 (2026-12-22, slot S54 deep-s54-1222 on main c7a87d05, OWNER APPROVED owner entry 198 (parked 172, 2026-12-22): feng shui deep
+//   system 18, Thai only; caps: feng shui files 1.5 MB / 250 KiB gzip, others unchanged, total 32 MiB; ~/LENSIQ-field/evals/deep-s46-1220/relock5/):
+//   T1 ALL + fengshui and the S54 counts (fengshui Thai 1596, rows 11808, rejected 138 = 21 Thai compatn + 18 Thai fengshui (R07 / R08 / R09 only) +
+//   the 99 EN / ZH rejects with their per-language and by-rule maps unchanged, missing 171); T3 per-file cap split (fengshui files 1.5 MB raw / 250
+//   KiB gzip, all other files 600 KiB / 150 KiB unchanged), total 24 -> 32 MiB.
 const test = require("node:test");
 const assert = require("node:assert/strict");
 const fs = require("node:fs");
@@ -41,7 +46,7 @@ const ROOT = path.join(__dirname, "..", "..");
 const DEEP = path.join(ROOT, "deep");
 const D = () => import(pathToFileURL(path.join(ROOT, "tools", "deep-import.mjs")).href);
 const ALL = ["tarot", "birthday", "zodiac", "palm", "face", "astro", "compat", "iching", "pet", "taksa", "lek7", "dream", "luckycolor", "lifegraph",
-  "planner", "numbers", "compatn"]; // relock1 (S47, owner entry 191)
+  "planner", "numbers", "compatn", "fengshui"]; // relock1 (S47, owner entry 191), relock5 (S54, owner entry 198)
 const FIVE = ["tarot", "birthday", "zodiac", "palm", "face"];
 const json = rel => JSON.parse(fs.readFileSync(path.join(DEEP, rel), "utf8"));
 const INDEX = json("index.json"), MAN = json("manifest.json");
@@ -56,17 +61,20 @@ const textsOf = r => [["why", r.why], ...r.deep_points.map(t => ["deep", t]), ["
 test("T1 counts per system x language; rejects per system x language and by rule; the committed EN / ZH id set", () => {
   assert.deepEqual(Object.keys(INDEX.files), ALL);
   const c = (s, l) => ROWS.filter(r => r.system === s && r.lang === l).length;
-  assert.deepEqual(ALL.map(s => c(s, "th")), [1092, 56, 84, 267, 348, 207, 147, 210, 153, 384, 63, 324, 99, 96, 252, 624, 147]); // relock1: + compatn
+  assert.deepEqual(ALL.map(s => c(s, "th")), [1092, 56, 84, 267, 348, 207, 147, 210, 153, 384, 63, 324, 99, 96, 252, 624, 147, 1596]); // relock1: + compatn; relock5: + fengshui
   assert.deepEqual(FIVE.map(s => [c(s, "en"), c(s, "zh")]), [[1092, 1092], [56, 56], [84, 84], [267, 267], [348, 348]]);
   assert.deepEqual(["astro", "iching", "compat", "compatn"].map(s => [c(s, "en"), c(s, "zh")]), [[202, 205], [191, 207], [140, 134], [141, 138]]); // relock3
   assert.deepEqual([c("dream", "en"), c("dream", "zh")], [304, 303]); // relock4 (S52)
-  assert.equal(ROWS.length, 10212); // relock4
-  assert.equal(MAN.totals.rows, 10212);
-  assert.equal(MAN.import.rejected.length, 120); // relock4; relock1: + 11 Thai compatn rows
+  assert.equal(ROWS.length, 11808); // relock4, relock5
+  assert.equal(MAN.totals.rows, 11808);
+  assert.equal(MAN.import.rejected.length, 138); // relock4, relock5 (+ 18 Thai fengshui); relock1: + 11 Thai compatn rows
   const cn = MAN.import.rejected.filter(x => /^compatn\..*\.na$/.test(x.row_id));
   assert.equal(cn.length, 21); // relock2 (S48), relock4 (S52)
   assert.ok(cn.every(x => x.rules.every(r => /^(R0[78]-|R02-ambiguous$|R02-item$|R12-dup-exact$)/.test(r))), "relock1 / relock2: compatn rejects");
-  const rej = MAN.import.rejected.filter(x => !cn.includes(x)), per = {}, by = {};
+  const fsr = MAN.import.rejected.filter(x => /^fengshui\..*\.na$/.test(x.row_id)); // relock5 (S54): the Thai fengshui rejects, R07 / R08 / R09 only
+  assert.equal(fsr.length, 18);
+  assert.ok(fsr.every(x => x.rules.every(r => /^R0[789]-/.test(r))), "relock5: fengshui rejects");
+  const rej = MAN.import.rejected.filter(x => !cn.includes(x) && !fsr.includes(x)), per = {}, by = {}; // relock5: + !fsr
   assert.equal(rej.length, 99); // relock4
   for (const x of rej) {
     const m = /^([a-z]+)\..*\.(en|zh)$/.exec(x.row_id);
@@ -82,7 +90,7 @@ test("T1 counts per system x language; rejects per system x language and by rule
     "R09-purchase": 1, "R09-medical": 4 }); // relock4
   assert.deepEqual(rej.filter(x => x.rules.includes("R04-replace-orphan")).map(x => x.row_id).sort(),
     []); // relock2: the 2 fixlang orphans came back with fixed ids (fixlang3)
-  assert.equal(MAN.import.missing.length, 144); // relock4; relock1: + 11 compatn keys
+  assert.equal(MAN.import.missing.length, 171); // relock4, relock5 (+ 27 fengshui); relock1: + 11 compatn keys
   const ids = ROWS.filter(r => r.lang !== "th").map(r => r.row_id).sort();
   assert.equal(ids.length, 5659); // relock4
   assert.equal(crypto.createHash("sha256").update(ids.join("\n")).digest("base64url").slice(0, 22), "1-JJ1C0vpt-AY7OG-ApeTI"); // relock4
@@ -108,9 +116,10 @@ test("T3 size within 24 MiB (relock3) and the per-file caps; per-system digests,
     if (!fs.statSync(f).isFile()) continue;
     const b = fs.readFileSync(f);
     total += b.length;
-    if (String(p).includes(path.sep)) assert.ok(b.length <= 600 * 1024 && zlib.gzipSync(b, { level: 9 }).length <= 150 * 1024, p);
+    const fs5 = String(p).startsWith("fengshui" + path.sep); // relock5: feng shui files only 1.5 MB raw / 250 KiB gzip (owner entry 198)
+    if (String(p).includes(path.sep)) assert.ok(b.length <= (fs5 ? 1500 * 1000 : 600 * 1024) && zlib.gzipSync(b, { level: 9 }).length <= (fs5 ? 250 : 150) * 1024, p);
   }
-  assert.ok(total <= 24 * 1024 * 1024, "deep/ total " + total); // relock3 (owner entry 195)
+  assert.ok(total <= 32 * 1024 * 1024, "deep/ total " + total); // relock3 (owner entry 195), relock5 (owner entry 198): 32 MiB
   const digest = (s, langs) => {
     const L = INDEX.files[s], h = crypto.createHash("sha256");
     for (const l of Object.keys(L).sort()) if (langs.includes(l)) for (const a of Object.keys(L[l]).sort()) {

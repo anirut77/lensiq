@@ -87,3 +87,9 @@ bd8a4401c331940b4071c608cacf75a6ee0fab87ff50edc2216cad74b347f18b  tests/unit/ux-
 6d382b56d2d773b6cf1f67a2d06aad7ab52a0da622b9d96b70343d73383ba410  relock19/REASON.txt
 2b8474afa4ff7bfe0832b1502ffc028540d40577e5db38a15830346fdb3e26f3  tests/unit/ux-s15-site-1214.test.js  # repo file (same commit as lock 2026-12-22T00:34:02Z; field: ~/LENSIQ-field/evals/ux-s15-site-1214/relock19/tests/unit/ux-s15-site-1214.test.js)
 # field only relock19/REASON.txt (lock 2026-12-22T00:34:02Z: no repo file uses it)
+# RE-LOCK relock20 (2026-12-22, branch integ-deep-s54-1222 on main c7a87d05, owner entry 198 approved 2026-12-22): S54 feng shui system 18, caps ... full reason: ~/LENSIQ-field/evals/ux-s15-site-1214/relock20/REASON.txt
+# locked 2026-12-22T10:12:28Z (tools/eval-guard.mjs lock, 2 files)
+764999e1f604cb7830210c4509fc99b8fe69f92ba8876625d9ebfd6e4fde8703  relock20/tests/unit/ux-s15-site-1214.test.js
+119f14cbc6c204a8f44cac4d392163f3965dc4bf3408f109b50deaec8e2f2832  relock20/REASON.txt
+764999e1f604cb7830210c4509fc99b8fe69f92ba8876625d9ebfd6e4fde8703  tests/unit/ux-s15-site-1214.test.js  # repo file (same commit as lock 2026-12-22T10:12:28Z; field: ~/LENSIQ-field/evals/ux-s15-site-1214/relock20/tests/unit/ux-s15-site-1214.test.js)
+# field only relock20/REASON.txt (lock 2026-12-22T10:12:28Z: no repo file uses it)

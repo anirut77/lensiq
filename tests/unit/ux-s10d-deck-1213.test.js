@@ -89,6 +89,12 @@
 //   fix9; ~/LENSIQ-field/evals/ux-s10d-deck-1213/relock25/): D4 pins only: 11 files (cat-education.html / cat-fortune.html / cat-health.html ...)
 //   re-pinned to their new bytes: the pages' lensiq-config.js?v=40 -> ?v=41, lensiq-config.js fortune-deep.js?v=7 -> ?v=8; each changed file differs
 //   from main only in those ?v pins (checked); normal visitors get the same scripts as on main. No assertion changed, no pin removed.
+// RE-LOCK relock26 (2026-12-22, slot S54 deep-s54-1222 on main c7a87d05, OWNER APPROVED owner entry 198 (parked 172, 2026-12-22): feng shui deep
+//   system 18, Thai only; caps: feng shui files 1.5 MB / 250 KiB gzip, others unchanged, total 32 MiB;
+//   ~/LENSIQ-field/evals/ux-s10d-deck-1213/relock26/): D4 pins only: 11 files (cat-education.html / cat-fortune.html / cat-health.html / cat-hr.html
+//   ...) re-pinned to their new bytes: the pages' lensiq-config.js?v=41 -> ?v=42, lensiq-config.js fortune-deep.js?v=8 -> ?v=9 and fengshui.html
+//   added to its ?beta=1 fortune-deep page list (a beta-only line; normal visitors get the same scripts as on main); every changed page / tool
+//   differs from main only in those ?v pins (checked). No assertion changed, no pin removed.
 "use strict";
 const test = require("node:test");
 const assert = require("node:assert/strict");
@@ -176,17 +182,17 @@ test("D3 G05-G11 encoded (540 / 1080, AVIF + WebP + JPEG), wired as the cat-page
 
 test("D4 switch OFF: budget pages and cat-* pages keep their bytes; MODULES as on main (?v=1 pinned); nav.js / build-site untouched", () => {
   const PIN = {
-    "help.html": "fef74652c00909f5939e47d51f12b25fb1a28d96af5ee7afc5f17579ef59753c",
-    "fortune.html": "cfc0062a5670ef548edfaaeaeaad38ed3dce8b26ff5619b71a5ae58dec979ad0", // relock7 (S23c: ?v of zh-fortune-hub.js only)
-    "tarot.html": "1b1f3ca2c47a3b83feaf15aa992c887707693b2abceda4dca0895cbf8d638845", // relock7 (S23c: ?v of zh-fortune-tarot.js / zh-kb-siamsee.js only)
-    "lek7.html": "80c12c02eb5d023554f50442b9529fe1df4ed38e0d2c450628129188c52328da", // relock7 (S23c: ?v of zh-fortune-lifecal.js / zh-kb-lifecal.js only)
-    "cat-education.html": "aee70f7614177aec48f7d03d7b1519d874189f9406fdc5cde76b560d747dfba0",
-    "cat-fortune.html": "2b336089067cdefb48d9c49f50c297430fd5d8cac84615d47687485ad96b4ca0",
-    "cat-health.html": "b77d42e03aa6a8dc9a0cd35bf3d11c0d5f26c8e0038746b75ce338d4fe4bbe44",
-    "cat-hr.html": "d9ff135488a0a16a3f5a349d04606f5da9d3550b1cf40027c23501cb62dbc411",
-    "cat-marketing.html": "1321906808d0b132d0101ef6643d74998a7a8a10a666eaceb37e7fb3c99f12d6",
-    "cat-security.html": "b419572feb6fed09fa7d79224346be4bdda4b12741e16fd17f5363d2d7a507c2",
-    "cat-studio.html": "8c1c0e3ef3e53e084167db9275fc9926c96d4d9c8c09ec50f0e3d373b5303ac8",
+    "help.html": "9ba742cf99b903f37dd4998fef666f769313ec2b4c3235bb0a46317bd086a346",
+    "fortune.html": "dc0c3cc52471e03007b49c6e212531af0c41216cb6a76a4755b148c085ff4bbf", // relock7 (S23c: ?v of zh-fortune-hub.js only)
+    "tarot.html": "035ad37ba1a7cd2413a0a49c6d5ed6bf2649a727d2b14fc3adaa7e051a5ebba3", // relock7 (S23c: ?v of zh-fortune-tarot.js / zh-kb-siamsee.js only)
+    "lek7.html": "4ee653141e49b4be551a70294516873ebcf949ebe55b004e32b78fff65cf64bd", // relock7 (S23c: ?v of zh-fortune-lifecal.js / zh-kb-lifecal.js only)
+    "cat-education.html": "489617cc4dca6428563dfd29a146e3fdb1bf1e6c0a389a15819afc6fa2e0298e",
+    "cat-fortune.html": "adf5de787ed32159de9ad8d470f7a7c8e147c0a4097e4eb40d758796e28ebbc6",
+    "cat-health.html": "050c3b8ac1c02d019e607fa3647468b7914a570d37dbbdc6ec985539e5179f4d",
+    "cat-hr.html": "acc46e68450d0486571b06ba6a95fd4d7d2d26edd9fba7787dfb9f0250fc9327",
+    "cat-marketing.html": "05a0702f52612c7b6933a22ef3f67da3c4978ebe8d875d40853f4184b6170f93",
+    "cat-security.html": "3706113cb094f6641d5fcd43da4b68183d264a24d61bc424d7e98d79d0351948",
+    "cat-studio.html": "9023f4d52375ddd8c0dbdc680e61f3c39e642ee35d3589e2177391b2b3281d92",
     "nav.js": "a845a62e0b65b9957e5bdcfba15b8303a39072ab9e372c1dc0254c347e6fd3f0",
     // relock18 (S42h, owner entry 176, parked 151): build-site re-pinned: deep/ system segment [a-z][a-z0-9]* (lek7), nothing else
     "tools/build-site.mjs": "bb9835e1c2b5f0254091b92a90fd8fe244ecd4e66beb13f246c569f7fc297eac" // relock1: owner inbox 132 item 4

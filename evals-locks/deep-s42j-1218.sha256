@@ -57,3 +57,9 @@ e83c92880c4ac5d94bd3761406d48a9ab8b0e1858320a12fac62805d9b3ea117  relock9/tests/
 741a2eaa076ed3628d6149c42a7bfb3a23f866e9a57758b64142780db1a4fc4c  relock9/REASON.txt
 e83c92880c4ac5d94bd3761406d48a9ab8b0e1858320a12fac62805d9b3ea117  tests/unit/deep-s42j-1218.test.js  # repo file (same commit as lock 2026-12-22T00:29:11Z; field: ~/LENSIQ-field/evals/deep-s42j-1218/relock9/tests/unit/deep-s42j-1218.test.js)
 # field only relock9/REASON.txt (lock 2026-12-22T00:29:11Z: no repo file uses it)
+# RE-LOCK relock10 (2026-12-22, branch integ-deep-s54-1222 on main c7a87d05, owner entry 198 approved 2026-12-22): S54 feng shui system 18, caps ... full reason: ~/LENSIQ-field/evals/deep-s42j-1218/relock10/REASON.txt
+# locked 2026-12-22T10:04:46Z (tools/eval-guard.mjs lock, 2 files)
+45e81cdb225f00d2997fe59bd0b5719442141b86d6a2230c32b8ac4e810ccb07  relock10/tests/unit/deep-s42j-1218.test.js
+1be7b5ca7fbe1995e8444e1b0be70ecab23a878476e32dc5cfa7b3f9351eedf1  relock10/REASON.txt
+45e81cdb225f00d2997fe59bd0b5719442141b86d6a2230c32b8ac4e810ccb07  tests/unit/deep-s42j-1218.test.js  # repo file (same commit as lock 2026-12-22T10:04:46Z; field: ~/LENSIQ-field/evals/deep-s42j-1218/relock10/tests/unit/deep-s42j-1218.test.js)
+# field only relock10/REASON.txt (lock 2026-12-22T10:04:46Z: no repo file uses it)

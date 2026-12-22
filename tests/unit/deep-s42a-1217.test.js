@@ -18,6 +18,10 @@
 //   D12 size and personal data: each area file <= 150 KB gzip, no pii-scan finding, no phone-shaped digits
 //   D13 never loaded eagerly: sw.js caches vendor/ only; no page, nav.js or lensiq-config.js names deep/
 //   D14 commits that touch the importer or deep/ change no page, HTML, nav.js, sw.js, config, CI, e2e or i18n file
+// RE-LOCK relock5 (2026-12-22, slot S54 deep-s54-1222 on main c7a87d05, OWNER APPROVED owner entry 198 (parked 172, 2026-12-22): feng shui deep
+//   system 18, Thai only; caps: feng shui files 1.5 MB / 250 KiB gzip, others unchanged, total 32 MiB; ~/LENSIQ-field/evals/deep-s42a-1217/relock5/):
+//   D9 FILE_RE names eighteen systems (fengshui after compatn); D12 per-file cap split: deep/fengshui/ files 1.5 MB raw / 250 KiB gzip, every other
+//   file 600 KiB / 150 KiB as before.
 const test = require("node:test");
 const assert = require("node:assert/strict");
 const fs = require("node:fs");
@@ -329,7 +333,7 @@ test("D8 determinism: input order changes neither the errors nor the bytes", asy
 // relock2 (S42l, owner entries 179 / 181): the sixteen importer systems (batch 5 adds dream / luckycolor / lifegraph / planner / numbers)
 // relock3 (S42l): the same pattern, wrapped to the 200-character line rule
 // relock4 (S47, owner entry 191): the seventeen importer systems (compatn after numbers)
-const FILE_RE = new RegExp(/^(index|manifest)\.json$|^(tarot|birthday|zodiac|palm|face|astro|compat|iching|pet|taksa|lek7|dream|luckycolor|lifegraph|planner|numbers|compatn)\//.source +
+const FILE_RE = new RegExp(/^(index|manifest)\.json$|^(tarot|birthday|zodiac|palm|face|astro|compat|iching|pet|taksa|lek7|dream|luckycolor|lifegraph|planner|numbers|compatn|fengshui)\//.source +
   /(th|en|zh)\/(overview|love|work|money|wellbeing|family|study)\.json$/.source);
 
 test("D9 never split by item: one file per system x language x area", async () => {
@@ -443,8 +447,9 @@ test("D12 size and personal data of the committed files", async () => {
   for (const p of files) {
     const buf = fs.readFileSync(path.join(DEEP, p)), t = buf.toString("utf8");
     if (p !== "index.json" && p !== "manifest.json") {
-      assert.ok(zlib.gzipSync(buf, { level: 9 }).length <= 150 * 1024, "deep/" + p + " over 150 KB gzip");
-      assert.ok(buf.length <= 600 * 1024, "deep/" + p + " over 600 KB raw");
+      const fs5 = p.startsWith("fengshui/"); // relock5: feng shui files only 1.5 MB raw / 250 KiB gzip (owner entry 198)
+      assert.ok(zlib.gzipSync(buf, { level: 9 }).length <= (fs5 ? 250 : 150) * 1024, "deep/" + p + " over the gzip cap");
+      assert.ok(buf.length <= (fs5 ? 1500 * 1000 : 600 * 1024), "deep/" + p + " over the raw cap");
     }
     assert.deepEqual(scanText(t).map(f => f.type), [], "deep/" + p);
     if (p === "index.json" || p === "manifest.json") continue;

@@ -64,6 +64,10 @@
 // RE-LOCK relock9 (2026-12-22, slot S52 deep-s52-1222 on main 599d4729, OWNER APPROVED owner entry 196: Codex dream EN / ZH rows + fix9 (parked 167
 //   items 1, 2, 4, 5, 6); ~/LENSIQ-field/evals/deep-s42b-1217/relock9/): S2 ?v only: fortune-deep.js?v=7 -> ?v=8 (same pages, same order). No other
 //   assertion changed.
+// RE-LOCK relock10 (2026-12-22, slot S54 deep-s54-1222 on main c7a87d05, OWNER APPROVED owner entry 198 (parked 172, 2026-12-22): feng shui deep
+//   system 18, Thai only; caps: feng shui files 1.5 MB / 250 KiB gzip, others unchanged, total 32 MiB;
+//   ~/LENSIQ-field/evals/deep-s42b-1217/relock10/): S2 fortune-deep.js?v=8 -> ?v=9 and the reading pages 16 -> 17 (fengshui.html added last, after
+//   its paid layer like the other paid pages); S6 READS = all 18 indexed systems (fengshui last, index order). No other assert changed.
 const test = require("node:test");
 const assert = require("node:assert/strict");
 const fs = require("node:fs");
@@ -78,7 +82,7 @@ const ZD = require(path.join(ROOT, "zodiac.js"));
 const HS = require(path.join(ROOT, "horoscope.js"));
 const AREAS = ["overview", "love", "work", "money", "wellbeing", "family", "study"];
 const DEEP_PAGES = ["tarot", "horoscope", "zodiac", "palm", "faceread", "astro", "iching", "dream", "numbers", "taksa", "lek7", "lifegraph", "luckycolor", "planner",
-  "compat", "petread"]; // relock4 (S42n), relock5 (S42o)
+  "compat", "petread", "fengshui"]; // relock4 (S42n), relock5 (S42o), relock10 (S54: fengshui)
 const THAI = /[\u0E00-\u0E7F]/;
 const PRICE = /\d+\s*(?:บาท|THB|元)|฿\s*\d|(?:บาท|THB|(?<!公)元)\s*\d|ราคา|price|价格/i;
 const INDEX = JSON.parse(read("deep/index.json"));
@@ -140,19 +144,19 @@ test("S1 the switch: its own default-false line; off for a normal visitor, a kio
   }
 });
 
-test("S2 beta: on, and fortune-deep.js?v=8 once on the 16 reading pages only (relock5, relock9); no page, nav.js or sw.js names it", () => {
+test("S2 beta: on, and fortune-deep.js?v=9 once on the 17 reading pages only (relock5, relock9, relock10); no page, nav.js or sw.js names it", () => {
   for (const p of ALL_PAGES) {
     const name = p.replace(/\.html$/, "");
     const doc = fakeDoc();
     const win = runConfig({ doc, page: p, search: "?beta=1" });
     assert.equal(win.LENSIQ_FORTUNE_DEEP, true, p + ": on in beta");
     const s = scripts(doc).filter(x => /fortune-deep/.test(x));
-    assert.deepEqual(s, DEEP_PAGES.includes(name) ? ["fortune-deep.js?v=8"] : [], p + ": " + s.join(","));
+    assert.deepEqual(s, DEEP_PAGES.includes(name) ? ["fortune-deep.js?v=9"] : [], p + ": " + s.join(","));
     if (DEEP_PAGES.includes(name)) {
-      const again = fakeDoc(["fortune-deep.js?v=8"]);
+      const again = fakeDoc(["fortune-deep.js?v=9"]);
       runConfig({ doc: again, page: p, search: "?beta=1" });
       assert.deepEqual(scripts(again).filter(x => /fortune-deep/.test(x)), [], p + ": not twice");
-      const all = scripts(doc), i = all.indexOf("fortune-deep.js?v=8");
+      const all = scripts(doc), i = all.indexOf("fortune-deep.js?v=9");
       // relock4: luckycolor / planner have no paid layer; there fortune-ai.js (its filters) comes first, exactly once
       // relock5: compat / petread have no paid layer and get no fortune-ai.js from the config: fortune-deep.js is the first script added
       const own2 = ["compat", "petread"].includes(name);
@@ -247,7 +251,7 @@ test("S6 fileOf: only what the index names; every indexed file exists; a missing
   // relock3 (S42i, owner entries 176 / 181): the 12 systems of the reading pages
   const READS = ["tarot", "birthday", "zodiac", "palm", "face", "astro", "iching", "taksa", "lek7", "dream", "luckycolor", "lifegraph", "planner", "numbers"]; // relock4 (index order)
   READS.splice(6, 0, "compat"); READS.splice(8, 0, "pet"); // relock5 (S42o): compat / pet read now, index order
-  READS.push("compatn"); // relock7 (S47, owner entry 191): compatn read now, last in index order
+  READS.push("compatn", "fengshui"); // relock7 (S47, owner entry 191): compatn read now; relock10 (S54, owner entry 198): fengshui last
   assert.deepEqual(READS, Object.keys(INDEX.files), "relock5: every indexed system is read");
   assert.deepEqual(Object.keys(INDEX.files).filter(s => READS.includes(s)), READS, "the systems fortune-deep.js reads are indexed");
   for (const s of Object.keys(INDEX.files)) for (const l of Object.keys(INDEX.files[s])) for (const a of Object.keys(INDEX.files[s][l])) {

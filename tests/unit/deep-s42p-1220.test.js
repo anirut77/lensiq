@@ -60,6 +60,11 @@
 //   items 1, 2, 4, 5, 6); ~/LENSIQ-field/evals/deep-s42p-1220/relock8/): P2 the counts of the S52 import: Thai compatn 142 -> 147 (fix9), tarot EN /
 //   ZH 1092 / 1092 and birthday ZH 56 (fix9), rows 9594 -> 10212, rejected 96 -> 120 (EN / ZH 70 -> 99 inside the unchanged pattern, Thai compatn 26
 //   -> 21), missing 114 -> 144; P4 birthday / dream digests follow the import (birthday ZH: fix9; dream: + EN / ZH), the other four unchanged.
+// RE-LOCK relock9 (2026-12-22, slot S54 deep-s54-1222 on main c7a87d05, OWNER APPROVED owner entry 198 (parked 172, 2026-12-22): feng shui deep
+//   system 18, Thai only; caps: feng shui files 1.5 MB / 250 KiB gzip, others unchanged, total 32 MiB; ~/LENSIQ-field/evals/deep-s42p-1220/relock9/):
+//   P2 ALL + fengshui and the S54 counts (fengshui Thai 1596, rows 11808, rejected 138 = 99 EN / ZH + 21 Thai compatn + 18 Thai fengshui, the
+//   fengshui rejects R07 / R08 / R09 only; missing 171); P4 per-file cap split (fengshui files 1.5 MB raw / 250 KiB gzip, all other files 600 KiB /
+//   150 KiB unchanged), total 24 -> 32 MiB; the six digests unchanged.
 const test = require("node:test");
 const assert = require("node:assert/strict");
 const fs = require("node:fs");
@@ -73,7 +78,7 @@ const ROOT = path.join(__dirname, "..", "..");
 const DEEP = path.join(ROOT, "deep");
 const LAYERS = path.join(ROOT, "tools", "deep-layers.mjs");
 const ALL = ["tarot", "birthday", "zodiac", "palm", "face", "astro", "compat", "iching", "pet", "taksa", "lek7", "dream", "luckycolor", "lifegraph",
-  "planner", "numbers", "compatn"]; // relock5 (S47, owner entry 191)
+  "planner", "numbers", "compatn", "fengshui"]; // relock5 (S47, owner entry 191), relock9 (S54, owner entry 198)
 const line = (id, t) => JSON.stringify({ row_id: id, why: t });
 const run = args => spawnSync(process.execPath, [LAYERS, ...args], { encoding: "utf8", timeout: 120000 });
 
@@ -135,18 +140,21 @@ const SUPERSEDED = ["palm.minor.sun.yes.social.na", "palm.minor.marriage.no.soci
 test("P2 the committed deep/: counts, no rejects, numbers positional rows gone, fix rows in", () => {
   assert.deepEqual(Object.keys(INDEX.files), ALL);
   const count = s => ROWS.filter(r => r.system === s && r.lang === "th").length; // relock2 (S44b): Thai rows; EN / ZH below
-  assert.deepEqual(ALL.map(count), [1092, 56, 84, 267, 348, 207, 147, 210, 153, 384, 63, 324, 99, 96, 252, 624, 147]); // relock5: + compatn
+  assert.deepEqual(ALL.map(count), [1092, 56, 84, 267, 348, 207, 147, 210, 153, 384, 63, 324, 99, 96, 252, 624, 147, 1596]); // relock5: + compatn; relock9: + fengshui
   // relock2 (S44b, OWNER APPROVED entry 189): + the EN / ZH rows of the five systems; the Thai counts above unchanged
   const lc = (s, l) => ROWS.filter(r => r.system === s && r.lang === l).length;
   assert.deepEqual(["tarot", "birthday", "zodiac", "palm", "face"].map(s => [lc(s, "en"), lc(s, "zh")]), [[1092, 1092], [56, 56], [84, 84], [267, 267], [348, 348]]);
-  assert.equal(ROWS.length, 10212); // relock8
-  assert.equal(MAN.totals.rows, 10212);
-  assert.equal(MAN.import.rejected.length, 120); // relock8; // relock2: EN / ZH rows failing R08 / R09 stay rejected (S46); relock5: + 11 compatn
+  assert.equal(ROWS.length, 11808); // relock8, relock9
+  assert.equal(MAN.totals.rows, 11808);
+  assert.equal(MAN.import.rejected.length, 138); // relock8, relock9 (+ 18 fengshui); // relock2: EN / ZH rows failing R08 / R09 stay rejected (S46); relock5: + 11 compatn
   const enzh = MAN.import.rejected.filter(x => /\.(en|zh)$/.test(x.row_id)), cn = MAN.import.rejected.filter(x => /^compatn\..*\.na$/.test(x.row_id)); // relock5
   assert.equal(enzh.length, 99); assert.equal(cn.length, 21); // relock6, relock7, relock8 (S52)
+  const fsr = MAN.import.rejected.filter(x => /^fengshui\..*\.na$/.test(x.row_id)); // relock9 (S54): the Thai fengshui rejects, R07 / R08 / R09 only
+  assert.equal(fsr.length, 18); assert.equal(enzh.length + cn.length + fsr.length, MAN.import.rejected.length);
+  assert.ok(fsr.every(x => x.rules.every(r => /^R0[789]-/.test(r))));
   assert.ok(enzh.every(x => x.rules.every(r => /^(R0[789]-|R04-replace-orphan$|R02-ambiguous$|R10-latin$|R14-devnote$)/.test(r)))); // relock7: + R02-ambiguous / R10-latin / R14-devnote
   assert.ok(cn.every(x => x.rules.every(r => /^(R0[78]-|R02-ambiguous$|R02-item$|R12-dup-exact$)/.test(r))), "relock5 / relock6: compatn rejects (+ R02-item / R12-dup-exact)");
-  assert.equal(MAN.import.missing.length, 144); // relock8; // relock2: + the EN / ZH coverage gaps; relock5: + 11 compatn keys
+  assert.equal(MAN.import.missing.length, 171); // relock8, relock9 (+ 27 fengshui); // relock2: + the EN / ZH coverage gaps; relock5: + 11 compatn keys
   // numbers: pair.1-9 (27 rows, dropped.txt) and the three bare "sum" rows are gone; their keys are coverage gaps now
   assert.deepEqual(ROWS.filter(r => r.system === "numbers" && /^(pair\.[1-9]|sum)$/.test(r.item_id)).map(r => r.row_id), []);
   for (const id of ["pair.1", "pair.5", "pair.9", "sum"]) assert.ok(MAN.import.missing.includes("numbers." + id + ".overview.na.th"), id);
@@ -177,9 +185,10 @@ test("P4 size within 17 MiB and the per-file caps; the six changed systems' dige
     if (!fs.statSync(f).isFile()) continue;
     const b = fs.readFileSync(f);
     total += b.length;
-    if (String(p).includes(path.sep)) assert.ok(b.length <= 600 * 1024 && zlib.gzipSync(b, { level: 9 }).length <= 150 * 1024, p);
+    const fs9 = String(p).startsWith("fengshui" + path.sep); // relock9: feng shui files only 1.5 MB raw / 250 KiB gzip (owner entry 198)
+    if (String(p).includes(path.sep)) assert.ok(b.length <= (fs9 ? 1500 * 1000 : 600 * 1024) && zlib.gzipSync(b, { level: 9 }).length <= (fs9 ? 250 : 150) * 1024, p);
   }
-  assert.ok(total <= 24 * 1024 * 1024, "deep/ total " + total); // relock2 (OWNER APPROVED entry 189): 17 MiB exactly
+  assert.ok(total <= 32 * 1024 * 1024, "deep/ total " + total); // relock9 (owner entry 198): 32 MiB; relock2 (OWNER APPROVED entry 189): 17 MiB exactly
   // relock1 (S45, 173 / 188): palm / face / dream digests follow the S45 import (fix7)
   // relock2 (S44b, entry 189) + relock3 (S44c, on main 38dd8df0): all languages; palm / face = fix7 Thai + EN / ZH, dream = fix7
   const PIN = { birthday: "CoiUD-oOTTqdKr2hjO3s7G", zodiac: "AXSgFjUGCSQEALL3k-A6z8", palm: "_VwjMTZZcM_cYXb2zEhMWH", face: "GcAzy5EmXoKIGgiaE5i5ik",

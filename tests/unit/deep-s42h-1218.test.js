@@ -74,6 +74,11 @@
 //   items 1, 2, 4, 5, 6); ~/LENSIQ-field/evals/deep-s42h-1218/relock16/): H3 the counts of the S52 import: Thai compatn 142 -> 147 (5 fix9 rows),
 //   tarot EN / ZH 1091 / 1088 -> 1092 / 1092 and birthday ZH 55 -> 56 (fix9), + dream EN / ZH 304 / 303, rows 9594 -> 10212, rejected 96 -> 120, by
 //   rule as imported, missing 114 -> 144; H4 dream added to the EN / ZH systems (ten; every row still checked by the CLI --strict).
+// RE-LOCK relock17 (2026-12-22, slot S54 deep-s54-1222 on main c7a87d05, OWNER APPROVED owner entry 198 (parked 172, 2026-12-22): feng shui deep
+//   system 18, Thai only; caps: feng shui files 1.5 MB / 250 KiB gzip, others unchanged, total 32 MiB;
+//   ~/LENSIQ-field/evals/deep-s42h-1218/relock17/): H3 ALL ends with fengshui (eighteen systems), Thai counts + fengshui 1596, rows 10212 -> 11808,
+//   rejected 120 -> 138, byRule + R08-unsafe 16, R08-hardlimit 3, R09-medical 1, R07-deep 1 (all fengshui Thai), missing 144 -> 171; EN / ZH counts
+//   unchanged. H4 per-file cap split: fengshui files 1.5 MB raw / 250 KiB gzip, every other file 600 KiB / 150 KiB unchanged.
 const test = require("node:test");
 const assert = require("node:assert/strict");
 const fs = require("node:fs");
@@ -92,7 +97,7 @@ const DP = require(path.join(ROOT, "fortune-deep.js"));
 const AREAS = ["overview", "love", "work", "money", "wellbeing", "family", "study"];
 // relock2 (S42l, owner entries 179 / 181): the sixteen importer systems
 const ALL = ["tarot", "birthday", "zodiac", "palm", "face", "astro", "compat", "iching", "pet", "taksa", "lek7", "dream", "luckycolor", "lifegraph",
-  "planner", "numbers", "compatn"]; // relock13 (S47, owner entry 191)
+  "planner", "numbers", "compatn", "fengshui"]; // relock13 (S47, owner entry 191), relock17 (S54, owner entry 198)
 const NEW = ["astro", "compat", "iching", "pet", "taksa", "lek7"];
 
 const tmp = () => fs.mkdtempSync(path.join(os.tmpdir(), "deep-s42h-"));
@@ -208,21 +213,21 @@ test("H3 deep/ holds exactly the eleven systems; counts of this import", () => {
   // relock2 (S42l, standing approval owner entry 173; batch 5 + fix5 of entries 179 / 180 / 181): the counts of the S42l import
   // relock4 (S42m, owner entry 183 + standing approval 173): the counts of the S42m import (24 compat / pet re-id rows accepted)
   // relock8 (S42p, standing approval owner entry 173; fix6 of owner entry 184): the counts of the S42p import
-  assert.deepEqual(ALL.map(count), [1092, 56, 84, 267, 348, 207, 147, 210, 153, 384, 63, 324, 99, 96, 252, 624, 147]); // relock13: + compatn; relock16 (S52): 147
+  assert.deepEqual(ALL.map(count), [1092, 56, 84, 267, 348, 207, 147, 210, 153, 384, 63, 324, 99, 96, 252, 624, 147, 1596]); // relock13: + compatn; relock16 (S52): 147; relock17: fengshui
   // relock10 (S44b, OWNER APPROVED entry 189): + the EN / ZH rows of tarot / birthday / zodiac / palm / face (nothing else changed)
   const lc = (s, l) => ROWS.filter(r => r.system === s && r.lang === l).length;
   assert.deepEqual(["tarot", "birthday", "zodiac", "palm", "face"].map(s => [lc(s, "en"), lc(s, "zh")]), [[1092, 1092], [56, 56], [84, 84], [267, 267], [348, 348]]); // relock16
   const FOUR = ["astro", "compat", "iching", "compatn", "dream"]; // relock15 (S49), relock16 (S52): + dream
   assert.deepEqual(FOUR.map(s => [lc(s, "en"), lc(s, "zh")]), [[202, 205], [140, 134], [191, 207], [141, 138], [304, 303]]);
   assert.equal(ROWS.filter(r => r.lang !== "th" && !["tarot", "birthday", "zodiac", "palm", "face"].concat(FOUR).includes(r.system)).length, 0);
-  assert.equal(ROWS.length, 10212); // relock16
-  assert.equal(MAN.totals.rows, 10212);
-  assert.equal(MAN.import.rejected.length, 120); // relock16 (S52)
+  assert.equal(ROWS.length, 11808); // relock16, relock17
+  assert.equal(MAN.totals.rows, 11808);
+  assert.equal(MAN.import.rejected.length, 138); // relock16 (S52), relock17 (+ 18 fengshui Thai)
   const byRule = {};
   for (const x of MAN.import.rejected) for (const r of x.rules) byRule[r] = (byRule[r] || 0) + 1;
-  assert.deepEqual(byRule, { "R08-unsafe": 26, "R08-hardlimit": 8, "R02-ambiguous": 54, "R10-latin": 4, "R14-devnote": 18, "R09-finance": 1, "R09-purchase": 1,
-    "R09-medical": 4, "R02-item": 15, "R12-dup-exact": 20 }, "relock10 / S46: R08 / R09, R07 of rewritten rows, 2 replace orphans");
-  assert.equal(MAN.import.missing.length, 144); // relock16 (S52)
+  assert.deepEqual(byRule, { "R08-unsafe": 42, "R08-hardlimit": 11, "R02-ambiguous": 54, "R10-latin": 4, "R14-devnote": 18, "R09-finance": 1, "R09-purchase": 1,
+    "R09-medical": 5, "R02-item": 15, "R12-dup-exact": 20, "R07-deep": 1 }, "relock10 / S46: R08 / R09, R07 of rewritten rows, 2 replace orphans; relock17: fengshui");
+  assert.equal(MAN.import.missing.length, 171); // relock16 (S52), relock17 (+ 27 fengshui)
   const have = new Set(ROWS.map(r => r.row_id));
   for (const x of MAN.import.rejected) assert.ok(!have.has(x.row_id), "rejected but committed: " + x.row_id);
 });
@@ -254,7 +259,8 @@ test("H4 every committed row passes the CLI with --strict; no duplicates; drafts
   // size: every area file within the S42a D12 caps; total stated in the S42e E8 relock
   for (const p of walk(DEEP)) if (p.includes("/")) {
     const b = fs.readFileSync(path.join(DEEP, p));
-    assert.ok(b.length <= 600 * 1024 && zlib.gzipSync(b, { level: 9 }).length <= 150 * 1024, p);
+    const fs17 = p.startsWith("fengshui/"); // relock17: feng shui files only 1.5 MB raw / 250 KiB gzip (owner entry 198)
+    assert.ok(b.length <= (fs17 ? 1500 * 1000 : 600 * 1024) && zlib.gzipSync(b, { level: 9 }).length <= (fs17 ? 250 : 150) * 1024, p);
   }
 });
 

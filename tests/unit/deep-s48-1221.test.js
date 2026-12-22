@@ -32,6 +32,11 @@
 //   digest; T2 ZH rows 2526 -> 2834 (still no persona name, no polite you), EN hooks 5040 -> 5650, first person 4290 -> 4893, you / your 36
 //   unchanged; T3 Thai compatn 147, CAT.money overview now committed (fix9); T4 the ZH Death card headings now pass (fix9), + dream.zh.ancestor (1
 //   heading refused, reported for Codex); T5 digests of tarot / birthday / dream / compatn follow the import.
+// RE-LOCK relock3 (2026-12-22, slot S54 deep-s54-1222 on main c7a87d05, OWNER APPROVED owner entry 198 (parked 172, 2026-12-22): feng shui deep
+//   system 18, Thai only; caps: feng shui files 1.5 MB / 250 KiB gzip, others unchanged, total 32 MiB; ~/LENSIQ-field/evals/deep-s48-1221/relock3/):
+//   T1 ALL + fengshui (Thai 1596), rows 11808, rejected 138, per map + fengshui.th 18, by map + R08-unsafe 16, R08-hardlimit 3, R09-medical 1,
+//   R07-deep 1 (all fengshui Thai), missing 171; EN / ZH id set unchanged; T5 per-file cap split (fengshui files 1.5 MB raw / 250 KiB gzip, all other
+//   files 600 KiB / 150 KiB unchanged), total 24 -> 32 MiB, digest map + fengshui MQs55KComSWsCFiC6R9uI5 (others unchanged).
 const test = require("node:test");
 const assert = require("node:assert/strict");
 const fs = require("node:fs");
@@ -45,7 +50,7 @@ const DEEP = path.join(ROOT, "deep");
 const D = () => import(pathToFileURL(path.join(ROOT, "tools", "deep-import.mjs")).href);
 const DP = require(path.join(ROOT, "fortune-deep.js"));
 const ALL = ["tarot", "birthday", "zodiac", "palm", "face", "astro", "compat", "iching", "pet", "taksa", "lek7", "dream", "luckycolor", "lifegraph",
-  "planner", "numbers", "compatn"];
+  "planner", "numbers", "compatn", "fengshui"]; // relock3 (S54, owner entry 198)
 const FIVE = ["tarot", "birthday", "zodiac", "palm", "face"];
 const AREAS = ["overview", "love", "work", "money", "wellbeing", "family", "study"];
 const json = rel => JSON.parse(fs.readFileSync(path.join(DEEP, rel), "utf8"));
@@ -60,27 +65,27 @@ const textsOf = r => [r.why, ...r.deep_points, r.time_hint, ...r.actions, ...r.q
 test("T1 counts per system x language and compatn; rejects per system x language and by rule; missing; the EN / ZH id set", () => {
   assert.deepEqual(Object.keys(INDEX.files), ALL);
   const c = (s, l) => ROWS.filter(r => r.system === s && r.lang === l).length;
-  assert.deepEqual(ALL.map(s => c(s, "th")), [1092, 56, 84, 267, 348, 207, 147, 210, 153, 384, 63, 324, 99, 96, 252, 624, 147]);
+  assert.deepEqual(ALL.map(s => c(s, "th")), [1092, 56, 84, 267, 348, 207, 147, 210, 153, 384, 63, 324, 99, 96, 252, 624, 147, 1596]); // relock3: + fengshui
   assert.deepEqual(FIVE.map(s => [c(s, "en"), c(s, "zh")]), [[1092, 1092], [56, 56], [84, 84], [267, 267], [348, 348]]);
   assert.deepEqual(["astro", "iching", "compat", "compatn"].map(s => [c(s, "en"), c(s, "zh")]), [[202, 205], [191, 207], [140, 134], [141, 138]]); // relock1
   assert.deepEqual([c("dream", "en"), c("dream", "zh")], [304, 303]); // relock2 (S52)
-  assert.equal(ROWS.length, 10212); assert.equal(MAN.totals.rows, 10212); // relock2
+  assert.equal(ROWS.length, 11808); assert.equal(MAN.totals.rows, 11808); // relock2, relock3
   const rej = MAN.import.rejected, per = {}, by = {};
-  assert.equal(rej.length, 120); // relock2
+  assert.equal(rej.length, 138); // relock2, relock3
   for (const x of rej) {
     const m = /\.(en|zh)$/.exec(x.row_id), k = x.row_id.split(".")[0] + "." + (m ? m[1] : "th");
     per[k] = (per[k] || 0) + 1;
     for (const r of x.rules) by[r] = (by[r] || 0) + 1;
   }
   assert.deepEqual(per, { "compatn.th": 21, "astro.en": 5, "astro.zh": 2, "compat.en": 7, "compat.zh": 13, "iching.en": 19, "iching.zh": 3, "dream.en": 17,
-    "dream.zh": 18, "compatn.en": 6, "compatn.zh": 9 }); // relock2
-  assert.deepEqual(by, { "R08-unsafe": 26, "R02-item": 15, "R12-dup-exact": 20, "R02-ambiguous": 54, "R08-hardlimit": 8, "R10-latin": 4,
-    "R14-devnote": 18, "R09-finance": 1, "R09-purchase": 1, "R09-medical": 4 }); // relock2
+    "dream.zh": 18, "compatn.en": 6, "compatn.zh": 9, "fengshui.th": 18 }); // relock2, relock3
+  assert.deepEqual(by, { "R08-unsafe": 42, "R02-item": 15, "R12-dup-exact": 20, "R02-ambiguous": 54, "R08-hardlimit": 11, "R10-latin": 4,
+    "R14-devnote": 18, "R09-finance": 1, "R09-purchase": 1, "R09-medical": 5, "R07-deep": 1 }); // relock2, relock3
   assert.ok(rej.filter(x => /\.(en|zh)$/.test(x.row_id)).every(x => x.rules.every(r => /^(R0[789]-|R02-ambiguous$|R10-latin$|R14-devnote$)/.test(r))),
     "EN / ZH: R07 / R08 / R09 / R02-ambiguous / R10-latin / R14-devnote only (relock1: widened)");
   const have = new Set(ROWS.map(r => r.row_id));
   for (const x of rej) assert.ok(!have.has(x.row_id), "rejected and absent: " + x.row_id);
-  assert.equal(MAN.import.missing.length, 144); // relock2
+  assert.equal(MAN.import.missing.length, 171); // relock2, relock3
   assert.equal(MAN.import.missing.filter(x => x.startsWith("compatn.")).length, 15); // relock2
   const ids = ROWS.filter(r => r.lang !== "th").map(r => r.row_id).sort();
   assert.equal(ids.length, 5659); // relock2
@@ -145,9 +150,10 @@ test("T5 size within 17 MiB and the per-file caps; per-system digests, Thai file
     if (!fs.statSync(f).isFile()) continue;
     const b = fs.readFileSync(f);
     total += b.length;
-    if (String(p).includes(path.sep)) assert.ok(b.length <= 600 * 1024 && zlib.gzipSync(b, { level: 9 }).length <= 150 * 1024, p);
+    const fs3 = String(p).startsWith("fengshui" + path.sep); // relock3: feng shui files only 1.5 MB raw / 250 KiB gzip (owner entry 198)
+    if (String(p).includes(path.sep)) assert.ok(b.length <= (fs3 ? 1500 * 1000 : 600 * 1024) && zlib.gzipSync(b, { level: 9 }).length <= (fs3 ? 250 : 150) * 1024, p);
   }
-  assert.ok(total <= 24 * 1024 * 1024, "deep/ total " + total); // relock1 (owner entry 195)
+  assert.ok(total <= 32 * 1024 * 1024, "deep/ total " + total); // relock1 (owner entry 195), relock3 (owner entry 198): 32 MiB
   const digest = (s, langs) => {
     const L = INDEX.files[s], h = crypto.createHash("sha256");
     for (const l of Object.keys(L).sort()) if (!langs || langs.includes(l)) for (const a of Object.keys(L[l]).sort()) {
@@ -163,5 +169,6 @@ test("T5 size within 17 MiB and the per-file caps; per-system digests, Thai file
     zodiac: "AXSgFjUGCSQEALL3k-A6z8", palm: "_VwjMTZZcM_cYXb2zEhMWH", face: "GcAzy5EmXoKIGgiaE5i5ik", astro: "GO7sZbHiZ0wyZh9CTawabu",
     compat: "lVA4JeaEauUPPUwQxKBQhl", iching: "oxA21QpLhrOrQFFBA4ZGCi", pet: "lcL-s5PXc8ylVE6RRkupgv", taksa: "Stvg4416nc6vGBArbf2KBT",
     lek7: "g0nkYjcghN6QTZFuSZAq3u", dream: "4VyZHAMeEn0FmkgVVU63vV", luckycolor: "lmyBJIaG7nwbblGNz5dMOe", lifegraph: "g_C-HPx2w_n5NVfiU3s9lm",
-    planner: "jHXmqsg9qvxeQZWfx0SzwA", numbers: "AD52wsYqHfaljEzm-ulZCl", compatn: "JKjfhk7CidRVcoSX-izPdU" });
+    planner: "jHXmqsg9qvxeQZWfx0SzwA", numbers: "AD52wsYqHfaljEzm-ulZCl", compatn: "JKjfhk7CidRVcoSX-izPdU",
+    fengshui: "MQs55KComSWsCFiC6R9uI5" }); // relock3
 });

@@ -30,6 +30,10 @@
 // RE-LOCK relock5 (2026-12-21, slot S47 deep-s47-1221 on main ec17c422, OWNER APPROVED owner entry 191 (2026-12-21): new system compatn,
 //   relation-neutral pair rows, Thai only; ~/LENSIQ-field/evals/deep-s42g-1218/relock5/): K1 compatn follows batch 5 in SYSTEMS / COVER (orientation
 //   na, no dates, overview + 2, like compat). Equal or stricter.
+// RE-LOCK relock6 (2026-12-22, slot S54 deep-s54-1222 on main c7a87d05, OWNER APPROVED owner entry 198 (parked 172, 2026-12-22): feng shui deep
+//   system 18, Thai only; caps: feng shui files 1.5 MB / 250 KiB gzip, others unchanged, total 32 MiB; ~/LENSIQ-field/evals/deep-s42g-1218/relock6/):
+//   K1 the importer SYSTEMS / COVER keys end with fengshui after compatn (eighteen systems); the fengshui entries are asserted in deep-s54-1222 T3.
+//   No other assert changed.
 const test = require("node:test");
 const assert = require("node:assert/strict");
 const fs = require("node:fs");
@@ -84,8 +88,8 @@ test("K1 the five old systems keep their entries and order; the six new ones fol
   // relock1 (S42l, owner entries 179 / 181): batch 5 follows the eleven
   const B5 = ["dream", "luckycolor", "lifegraph", "planner", "numbers"];
   // relock5 (S47, owner entry 191): compatn follows batch 5, with the entries of compat
-  assert.deepEqual(Object.keys(d.SYSTEMS), OLD.concat(NEW, B5, ["compatn"]));
-  assert.deepEqual(Object.keys(d.COVER), OLD.concat(NEW, B5, ["compatn"]));
+  assert.deepEqual(Object.keys(d.SYSTEMS), OLD.concat(NEW, B5, ["compatn", "fengshui"])); // relock6 (S54)
+  assert.deepEqual(Object.keys(d.COVER), OLD.concat(NEW, B5, ["compatn", "fengshui"])); // relock6 (S54)
   assert.deepEqual(d.SYSTEMS.compatn, d.SYSTEMS.compat); assert.deepEqual(d.COVER.compatn, d.COVER.compat);
   assert.deepEqual(d.SYSTEMS.tarot, { orient: ["upright", "reversed"], noDates: true });
   assert.deepEqual(d.SYSTEMS.birthday, { orient: ["na"], noDates: false });

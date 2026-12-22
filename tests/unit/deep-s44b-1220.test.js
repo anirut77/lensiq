@@ -60,6 +60,11 @@
 //   pattern), Thai compatn 26 -> 21, missing 114 -> 144; B4 EN / ZH rows 5046 -> 5659, system in TEN; B5 tarot / birthday EN / ZH digests follow
 //   fix9; B6 LANGS_OF + dream, dream leaves the "nothing drawn" list (its EN / ZH drawing is checked in deep-s52-1222 T4); B7 fortune-deep.js?v=8,
 //   lensiq-config.js?v=41 (no ?v=40).
+// RE-LOCK relock7 (2026-12-22, slot S54 deep-s54-1222 on main c7a87d05, OWNER APPROVED owner entry 198 (parked 172, 2026-12-22): feng shui deep
+//   system 18, Thai only; caps: feng shui files 1.5 MB / 250 KiB gzip, others unchanged, total 32 MiB; ~/LENSIQ-field/evals/deep-s44b-1220/relock7/):
+//   B3 ALL + fengshui (Thai only), the Thai digest map + fengshui, Thai counts + fengshui 1596, rows 11808, rejected 138 = 21 Thai compatn + 18 Thai
+//   fengshui (R07 / R08 / R09 only) + the 99 EN / ZH rejects (per-language map unchanged), missing 171; B5 per-file cap split (fengshui files 1.5 MB
+//   raw / 250 KiB gzip, all other files 600 KiB / 150 KiB unchanged), total 24 -> 32 MiB; B7 fortune-deep.js?v=9, lensiq-config.js?v=42 x 101.
 const test = require("node:test");
 const assert = require("node:assert/strict");
 const fs = require("node:fs");
@@ -75,7 +80,7 @@ const read = f => fs.readFileSync(path.join(ROOT, f), "utf8");
 const D = () => import(pathToFileURL(path.join(ROOT, "tools", "deep-import.mjs")).href);
 const DP = require(path.join(ROOT, "fortune-deep.js"));
 const ALL = ["tarot", "birthday", "zodiac", "palm", "face", "astro", "compat", "iching", "pet", "taksa", "lek7", "dream", "luckycolor", "lifegraph",
-  "planner", "numbers", "compatn"]; // relock3 (S47, owner entry 191)
+  "planner", "numbers", "compatn", "fengshui"]; // relock3 (S47, owner entry 191), relock7 (S54, owner entry 198)
 const FIVE = ["tarot", "birthday", "zodiac", "palm", "face"];
 const TEN = FIVE.concat(["astro", "iching", "compat", "compatn", "dream"]); // relock5 (S49), relock6 (S52): + dream
 const json = rel => JSON.parse(fs.readFileSync(path.join(DEEP, rel), "utf8"));
@@ -194,21 +199,24 @@ test("B3 Thai unchanged; EN / ZH only for the five; counts; the R08 / R09 reject
     face: "WEKrb6_SkoKklNrXcQi9Hy", astro: "sGXUzQAIxuRbBR8IAjS4ut", compat: "DbbXRFYFBL0elNvBX0ODZ4", iching: "qP-Z3sT0TR6D9UnRQ7rOG3",
     pet: "lcL-s5PXc8ylVE6RRkupgv", taksa: "Stvg4416nc6vGBArbf2KBT", lek7: "g0nkYjcghN6QTZFuSZAq3u", dream: "SoxMHYZgoodx83j97TPIgu",
     luckycolor: "lmyBJIaG7nwbblGNz5dMOe", lifegraph: "g_C-HPx2w_n5NVfiU3s9lm", planner: "jHXmqsg9qvxeQZWfx0SzwA", numbers: "AD52wsYqHfaljEzm-ulZCl",
-    compatn: "MX0DfF-lVDm45U0YT_2syP" }; // relock3: + compatn; relock6: fix9
+    compatn: "MX0DfF-lVDm45U0YT_2syP", fengshui: "MQs55KComSWsCFiC6R9uI5" }; // relock3: + compatn; relock6: fix9; relock7: + fengshui
   assert.deepEqual(Object.fromEntries(ALL.map(s => [s, digest(s, ["th"])])), TH, "Thai files byte-identical to main (S45, relock1)");
   for (const s of ALL) assert.deepEqual(Object.keys(INDEX.files[s]), TEN.includes(s) ? ["th", "en", "zh"] : ["th"], s); // relock5
   const count = (s, l) => ROWS.filter(r => r.system === s && r.lang === l).length;
-  assert.deepEqual(ALL.map(s => count(s, "th")), [1092, 56, 84, 267, 348, 207, 147, 210, 153, 384, 63, 324, 99, 96, 252, 624, 147]); // relock3: + compatn
+  assert.deepEqual(ALL.map(s => count(s, "th")), [1092, 56, 84, 267, 348, 207, 147, 210, 153, 384, 63, 324, 99, 96, 252, 624, 147, 1596]); // relock3: + compatn; relock7: + fengshui
   assert.deepEqual(TEN.map(s => [count(s, "en"), count(s, "zh")]), [[1092, 1092], [56, 56], [84, 84], [267, 267], [348, 348], [202, 205],
     [191, 207], [140, 134], [141, 138], [304, 303]]); // relock5, relock6
-  assert.equal(ROWS.length, 10212); // relock6
-  assert.equal(MAN.totals.rows, 10212);
+  assert.equal(ROWS.length, 11808); // relock6, relock7
+  assert.equal(MAN.totals.rows, 11808);
   for (const s of TEN) for (const l of ["en", "zh"]) assert.equal(MAN.systems[s].langs[l].rows, count(s, l), s + " " + l);
-  assert.equal(MAN.import.rejected.length, 120); // relock6; relock3: the 149 EN / ZH rejects below + 11 Thai compatn rows
+  assert.equal(MAN.import.rejected.length, 138); // relock6, relock7 (+ 18 Thai fengshui); relock3: the 149 EN / ZH rejects below + 11 Thai compatn rows
   const cn = MAN.import.rejected.filter(x => /^compatn\..*\.na$/.test(x.row_id));
   assert.equal(cn.length, 21); // relock4 (S48), relock6 (S52)
   assert.ok(cn.every(x => x.rules.every(r => /^(R0[78]-|R02-ambiguous$|R02-item$|R12-dup-exact$)/.test(r))), "relock3 / relock4: compatn rejects");
-  const rej = MAN.import.rejected.filter(x => !cn.includes(x));
+  const fsr = MAN.import.rejected.filter(x => /^fengshui\..*\.na$/.test(x.row_id)); // relock7 (S54): the Thai fengshui rejects, R07 / R08 / R09 only
+  assert.equal(fsr.length, 18);
+  assert.ok(fsr.every(x => x.rules.every(r => /^R0[789]-/.test(r))), "relock7: fengshui rejects");
+  const rej = MAN.import.rejected.filter(x => !cn.includes(x) && !fsr.includes(x)); // relock7: + !fsr
   assert.equal(rej.length, 99); // relock6
   const per = {}, rules = { en: {}, zh: {} };
   for (const x of rej) {
@@ -224,7 +232,7 @@ test("B3 Thai unchanged; EN / ZH only for the five; counts; the R08 / R09 reject
     zh: { "R08-unsafe": 15, "R08-hardlimit": 1, "R10-latin": 4, "R02-ambiguous": 24, "R09-purchase": 1, "R09-medical": 2 } }); // relock6
   const have = new Set(ROWS.map(r => r.row_id));
   for (const x of rej) assert.ok(!have.has(x.row_id), "rejected and absent: " + x.row_id);
-  assert.equal(MAN.import.missing.length, 144); // relock6; relock3: + 11 compatn keys
+  assert.equal(MAN.import.missing.length, 171); // relock6, relock7 (+ 27 fengshui); relock3: + 11 compatn keys
 });
 
 test("B4 every EN / ZH row: own language, .en / .zh id, draft, item_name; no R07 / R08 / R09 / R13 / R14 hit", async () => {
@@ -252,9 +260,10 @@ test("B5 size within 17 MiB; per-file caps unchanged; EN / ZH digests", () => {
     if (!fs.statSync(f).isFile()) continue;
     const b = fs.readFileSync(f);
     total += b.length;
-    if (String(p).includes(path.sep)) assert.ok(b.length <= 600 * 1024 && zlib.gzipSync(b, { level: 9 }).length <= 150 * 1024, p);
+    const fs7 = String(p).startsWith("fengshui" + path.sep); // relock7: feng shui files only 1.5 MB raw / 250 KiB gzip (owner entry 198)
+    if (String(p).includes(path.sep)) assert.ok(b.length <= (fs7 ? 1500 * 1000 : 600 * 1024) && zlib.gzipSync(b, { level: 9 }).length <= (fs7 ? 250 : 150) * 1024, p);
   }
-  assert.ok(total <= 24 * 1024 * 1024, "deep/ total " + total); // relock5 (owner entry 195)
+  assert.ok(total <= 32 * 1024 * 1024, "deep/ total " + total); // relock5 (owner entry 195), relock7 (owner entry 198): 32 MiB
   assert.ok(total > 11.5 * 1024 * 1024, "the EN / ZH rows are in");
   const PIN = { tarot: "Nz0iZLobiDO8PicYWg8zhE", birthday: "7aTc16sFemIoqbIEctj_qJ", zodiac: "tZfd40jQZoA7JkBBcp2a11", palm: "U_0fRRM9UZPbdEjQkYIAT4",
     face: "_I58BPqzBkC-KHfbl4xkbZ" }; // relock4 (S48)
@@ -350,17 +359,19 @@ test("B6 fortune-deep: EN / ZH readings of the five draw their own rows; the oth
 });
 
 /* ---------------- B7: shipping ---------------- */
-test("B7 fortune-deep.js?v=8 in the beta block only; pages name lensiq-config.js?v=41 (relock5, relock6)", () => {
+test("B7 fortune-deep.js?v=9 in the beta block only; pages name lensiq-config.js?v=42 (relock5, relock6, relock7)", () => {
   const cfg = read("lensiq-config.js");
-  assert.equal(cfg.split("fortune-deep.js?v=8").length - 1, 1); // relock5
-  assert.ok(!cfg.includes("fortune-deep.js?v=4") && !cfg.includes("fortune-deep.js?v=5") && !cfg.includes("fortune-deep.js?v=6") && !cfg.includes("fortune-deep.js?v=7"));
-  const at = cfg.indexOf("fortune-deep.js?v=8"), beta = cfg.lastIndexOf("beta", at);
+  assert.equal(cfg.split("fortune-deep.js?v=9").length - 1, 1); // relock5, relock7
+  assert.ok(!cfg.includes("fortune-deep.js?v=4") && !cfg.includes("fortune-deep.js?v=5") && !cfg.includes("fortune-deep.js?v=6") && !cfg.includes("fortune-deep.js?v=7") &&
+    !cfg.includes("fortune-deep.js?v=8")); // relock7
+  const at = cfg.indexOf("fortune-deep.js?v=9"), beta = cfg.lastIndexOf("beta", at);
   assert.ok(beta > 0 && beta < at, "inside the ?beta=1 block");
   let n39 = 0;
   for (const f of fs.readdirSync(ROOT).filter(f => f.endsWith(".html")).concat(["tools/cat-pages.mjs", "tools/promo-meta.mjs"])) {
     const t = read(f);
-    assert.ok(!t.includes("lensiq-config.js?v=37") && !t.includes("lensiq-config.js?v=38") && !t.includes("lensiq-config.js?v=39") && !t.includes("lensiq-config.js?v=40"), f);
-    n39 += t.split("lensiq-config.js?v=41").length - 1;
+    assert.ok(!t.includes("lensiq-config.js?v=37") && !t.includes("lensiq-config.js?v=38") && !t.includes("lensiq-config.js?v=39") && !t.includes("lensiq-config.js?v=40") &&
+      !t.includes("lensiq-config.js?v=41"), f); // relock7
+    n39 += t.split("lensiq-config.js?v=42").length - 1;
   }
   assert.equal(n39, 101);
 });

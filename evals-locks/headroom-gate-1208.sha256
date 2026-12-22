@@ -78,3 +78,9 @@ f53dff367360bbb66d0379e32c93b0c0cab2597a395cb87076b95aaac0eb4c61  relock18/REASO
 24ed63b8c4f9b931279937fda3d711c3fa204729ac928115501654d27694a0c3  relock19/REASON.txt
 271c5be8392fd454f5b0ea6ed891eeec7f671d30e4387d4c246ae0f420d10906  tests/unit/gate-notice-headroom.test.js  # repo file (same commit as lock 2026-12-22T00:33:32Z; field: ~/LENSIQ-field/evals/headroom-gate-1208/relock19/tests/unit/gate-notice-headroom.test.js)
 # field only relock19/REASON.txt (lock 2026-12-22T00:33:32Z: no repo file uses it)
+# RE-LOCK relock20 (2026-12-22, branch integ-deep-s54-1222 on main c7a87d05, owner entry 198 approved 2026-12-22): S54 feng shui system 18, caps ... full reason: ~/LENSIQ-field/evals/headroom-gate-1208/relock20/REASON.txt
+# locked 2026-12-22T10:11:41Z (tools/eval-guard.mjs lock, 2 files)
+c6c0b9e4aa4c8b289c6eadad2cc338b549275a20407d3ad83d4c05e7ea83b761  relock20/tests/unit/gate-notice-headroom.test.js
+d99a28094178e223a005e369674132cbc85741ca6512da1dca78bab0f6340f3c  relock20/REASON.txt
+c6c0b9e4aa4c8b289c6eadad2cc338b549275a20407d3ad83d4c05e7ea83b761  tests/unit/gate-notice-headroom.test.js  # repo file (same commit as lock 2026-12-22T10:11:41Z; field: ~/LENSIQ-field/evals/headroom-gate-1208/relock20/tests/unit/gate-notice-headroom.test.js)
+# field only relock20/REASON.txt (lock 2026-12-22T10:11:41Z: no repo file uses it)

@@ -51,6 +51,9 @@
 // RE-LOCK relock5 (2026-12-22, slot S52 deep-s52-1222 on main 599d4729, OWNER APPROVED owner entry 196: Codex dream EN / ZH rows + fix9 (parked 167
 //   items 1, 2, 4, 5, 6); ~/LENSIQ-field/evals/deep-s42o-1219/relock5/): O1 ?v only: fortune-deep.js?v=7 -> ?v=8 (same pages, same order). No other
 //   assertion changed.
+// RE-LOCK relock6 (2026-12-22, slot S54 deep-s54-1222 on main c7a87d05, OWNER APPROVED owner entry 198 (parked 172, 2026-12-22): feng shui deep
+//   system 18, Thai only; caps: feng shui files 1.5 MB / 250 KiB gzip, others unchanged, total 32 MiB; ~/LENSIQ-field/evals/deep-s42o-1219/relock6/):
+//   O1 fortune-deep.js?v=8 -> ?v=9 and the reading pages 16 -> 17 (fengshui.html). No other assert changed.
 const test = require("node:test");
 const assert = require("node:assert/strict");
 const fs = require("node:fs");
@@ -64,7 +67,7 @@ const CK = require(path.join(ROOT, "compat-kb.js"));
 const PK = require(path.join(ROOT, "lensiq-pet-kb.js"));
 const AREAS = ["overview", "love", "work", "money", "wellbeing", "family", "study"];
 const PAGES = ["tarot", "horoscope", "zodiac", "palm", "faceread", "astro", "iching", "dream", "numbers", "taksa", "lek7", "lifegraph", "luckycolor", "planner",
-  "compat", "petread"];
+  "compat", "petread", "fengshui"]; // relock6 (S54)
 const INDEX = JSON.parse(read("deep/index.json"));
 const deepFile = rel => JSON.parse(read("deep/" + rel.replace(/\?.*$/, "")));
 const own = (o, k) => Object.prototype.hasOwnProperty.call(o, k);
@@ -104,7 +107,7 @@ const ALL_PAGES = fs.readdirSync(ROOT).filter(f => f.endsWith(".html"));
 const deepScripts = doc => scripts(doc).filter(s => /fortune-deep/.test(s));
 const faScripts = doc => scripts(doc).filter(s => /fortune-ai/.test(s));
 
-test("O1 config: off by default; never kiosk / booth / customer bundle; beta: fortune-deep.js?v=8 on the 16 reading pages", async () => {
+test("O1 config: off by default; never kiosk / booth / customer bundle; beta: fortune-deep.js?v=9 on the 17 reading pages", async () => {
   for (const p of ALL_PAGES) {
     const doc = fakeDoc();
     runConfig({ doc, page: p });
@@ -125,7 +128,7 @@ test("O1 config: off by default; never kiosk / booth / customer bundle; beta: fo
     }
     const doc = fakeDoc();
     runConfig({ doc, page: name + ".html", search: "?beta=1" });
-    assert.deepEqual(deepScripts(doc), ["fortune-deep.js?v=8"], name + ": once");
+    assert.deepEqual(deepScripts(doc), ["fortune-deep.js?v=9"], name + ": once");
     assert.deepEqual(faScripts(doc), [], name + ": the page loads fortune-ai.js itself");
   }
   const deepOn = [], faOn = [];
@@ -134,9 +137,9 @@ test("O1 config: off by default; never kiosk / booth / customer bundle; beta: fo
     runConfig({ doc, page: p, search: "?beta=1" });
     const name = p.replace(/\.html$/, ""), s = deepScripts(doc);
     if (faScripts(doc).length) faOn.push(name);
-    if (s.length) { deepOn.push(name); assert.deepEqual(s, ["fortune-deep.js?v=8"], p); }
+    if (s.length) { deepOn.push(name); assert.deepEqual(s, ["fortune-deep.js?v=9"], p); }
   }
-  assert.deepEqual(deepOn.sort(), PAGES.slice().sort(), "fortune-deep.js?v=8 on exactly the 16 reading pages");
+  assert.deepEqual(deepOn.sort(), PAGES.slice().sort(), "fortune-deep.js?v=9 on exactly the 17 reading pages");
   assert.deepEqual(faOn.sort(), ["luckycolor", "planner"], "fortune-ai.js from the config: luckycolor / planner only");
   assert.match(read("compat.html"), /\n<script src="fortune-ai\.js\?v=\d+"><\/script>\n/, "compat.html: fortune-ai.js as a parser script");
   assert.match(read("petread.html"), /\n<script type="text\/lq-lazy" src="fortune-ai\.js\?v=\d+"><\/script>\n/, "petread.html: the lazy tag");

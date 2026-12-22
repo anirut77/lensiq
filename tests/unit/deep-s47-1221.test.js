@@ -39,6 +39,11 @@
 //   (R08-unsafe 6 -> 1: only compatn.money.overview.na left; R12-dup-exact 21 -> 20), EN / ZH compatn rejects unchanged, totals 10212 / 120 / 144,
 //   compatn missing 20 -> 15, digests of tarot / birthday / dream / compatn follow the import; N5a CAT.money now also reaches its overview row
 //   (fix9); N7 fortune-deep.js?v=8, lensiq-config.js?v=41.
+// RE-LOCK relock5 (2026-12-22, slot S54 deep-s54-1222 on main c7a87d05, OWNER APPROVED owner entry 198 (parked 172, 2026-12-22): feng shui deep
+//   system 18, Thai only; caps: feng shui files 1.5 MB / 250 KiB gzip, others unchanged, total 32 MiB; ~/LENSIQ-field/evals/deep-s47-1221/relock5/):
+//   N1 importer SYSTEMS / COVER keys end with fengshui after compatn; N2 ALL + fengshui, totals rows 11808 / rejected 138 / missing 171 (compatn
+//   assertions unchanged), per-file cap split (fengshui files 1.5 MB raw / 250 KiB gzip, all other files 600 KiB / 150 KiB unchanged), total 24 -> 32
+//   MiB, digest map + fengshui MQs55KComSWsCFiC6R9uI5 (others unchanged); N7 fortune-deep.js?v=9, lensiq-config.js?v=42.
 const test = require("node:test");
 const assert = require("node:assert/strict");
 const fs = require("node:fs");
@@ -56,7 +61,7 @@ const DP = require(path.join(ROOT, "fortune-deep.js"));
 const CK = require(path.join(ROOT, "compat-kb.js"));
 const AREAS = ["overview", "love", "work", "money", "wellbeing", "family", "study"];
 const ALL = ["tarot", "birthday", "zodiac", "palm", "face", "astro", "compat", "iching", "pet", "taksa", "lek7", "dream", "luckycolor", "lifegraph",
-  "planner", "numbers", "compatn"];
+  "planner", "numbers", "compatn", "fengshui"]; // relock5 (S54, owner entry 198)
 const json = rel => JSON.parse(fs.readFileSync(path.join(DEEP, rel), "utf8"));
 const INDEX = json("index.json"), MAN = json("manifest.json");
 const deepFile = rel => json(rel.replace(/\?.*$/, ""));
@@ -107,9 +112,9 @@ test("N2 committed data: 17 systems, compatn Thai only with 136 rows, its 11 rej
   assert.ok(rej.filter(x => x.rules.includes("R02-item")).every(x => /^compatn\.CAT\.(communication|values|daily|decisions|longterm)\./.test(x.row_id)));
   const have = new Set(ROWS.map(r => r.row_id));
   for (const x of MAN.import.rejected) assert.ok(!have.has(x.row_id), "rejected and absent: " + x.row_id);
-  assert.equal(ROWS.length, 10212); assert.equal(MAN.totals.rows, 10212); // relock4
-  assert.equal(MAN.import.rejected.length, 120);
-  assert.equal(MAN.import.missing.length, 144);
+  assert.equal(ROWS.length, 11808); assert.equal(MAN.totals.rows, 11808); // relock4, relock5
+  assert.equal(MAN.import.rejected.length, 138); // relock5: + 18 Thai fengshui
+  assert.equal(MAN.import.missing.length, 171); // relock5: + 27 fengshui
   assert.equal(MAN.import.missing.filter(x => String(x).startsWith("compatn.")).length, 15); // relock3; relock4: the 5 Thai keys filled (fix9)
   let total = 0;
   for (const p of fs.readdirSync(DEEP, { recursive: true })) {
@@ -117,9 +122,10 @@ test("N2 committed data: 17 systems, compatn Thai only with 136 rows, its 11 rej
     if (!fs.statSync(f).isFile()) continue;
     const b = fs.readFileSync(f);
     total += b.length;
-    if (String(p).includes(path.sep)) assert.ok(b.length <= 600 * 1024 && zlib.gzipSync(b, { level: 9 }).length <= 150 * 1024, p);
+    const fs5 = String(p).startsWith("fengshui" + path.sep); // relock5: feng shui files only 1.5 MB raw / 250 KiB gzip (owner entry 198)
+    if (String(p).includes(path.sep)) assert.ok(b.length <= (fs5 ? 1500 * 1000 : 600 * 1024) && zlib.gzipSync(b, { level: 9 }).length <= (fs5 ? 250 : 150) * 1024, p);
   }
-  assert.ok(total <= 24 * 1024 * 1024, "deep/ total " + total); // relock3 (owner entry 195)
+  assert.ok(total <= 32 * 1024 * 1024, "deep/ total " + total); // relock3 (owner entry 195), relock5 (owner entry 198): 32 MiB
   const digest = s => {
     const L = INDEX.files[s], h = crypto.createHash("sha256");
     for (const l of Object.keys(L).sort()) for (const a of Object.keys(L[l]).sort()) {
@@ -133,7 +139,8 @@ test("N2 committed data: 17 systems, compatn Thai only with 136 rows, its 11 rej
     zodiac: "AXSgFjUGCSQEALL3k-A6z8", palm: "_VwjMTZZcM_cYXb2zEhMWH", face: "GcAzy5EmXoKIGgiaE5i5ik", astro: "GO7sZbHiZ0wyZh9CTawabu",
     compat: "lVA4JeaEauUPPUwQxKBQhl", iching: "oxA21QpLhrOrQFFBA4ZGCi", pet: "lcL-s5PXc8ylVE6RRkupgv", taksa: "Stvg4416nc6vGBArbf2KBT",
     lek7: "g0nkYjcghN6QTZFuSZAq3u", dream: "4VyZHAMeEn0FmkgVVU63vV", luckycolor: "lmyBJIaG7nwbblGNz5dMOe", lifegraph: "g_C-HPx2w_n5NVfiU3s9lm",
-    planner: "jHXmqsg9qvxeQZWfx0SzwA", numbers: "AD52wsYqHfaljEzm-ulZCl", compatn: "JKjfhk7CidRVcoSX-izPdU" }, "relock3 (S49); relock4: tarot / birthday / dream / compatn follow S52");
+    planner: "jHXmqsg9qvxeQZWfx0SzwA", numbers: "AD52wsYqHfaljEzm-ulZCl", compatn: "JKjfhk7CidRVcoSX-izPdU",
+    fengshui: "MQs55KComSWsCFiC6R9uI5" }, "relock3 (S49); relock4: tarot / birthday / dream / compatn follow S52; relock5: + fengshui");
 });
 
 test("N3 compatn rows are relation-neutral: no romantic-couple word in any reading text", () => {
@@ -327,19 +334,19 @@ test("N6 real compat.js pair readings: couple -> compat rows; family / friends /
 });
 
 /* ---------------- shipping ---------------- */
-test("N7 shipping: fortune-deep.js?v=8 in the beta block; lensiq-config.js?v=41 on every page; compat-ui.js?v=6 (relock3, relock4)", () => {
+test("N7 shipping: fortune-deep.js?v=9 in the beta block; lensiq-config.js?v=42 on every page; compat-ui.js?v=6 (relock3, relock4, relock5)", () => {
   const cfg = read("lensiq-config.js");
-  assert.equal((cfg.match(/fortune-deep\.js\?v=\d+/g) || []).join(), "fortune-deep.js?v=8"); // relock3
+  assert.equal((cfg.match(/fortune-deep\.js\?v=\d+/g) || []).join(), "fortune-deep.js?v=9"); // relock3, relock5
   const pages = fs.readdirSync(ROOT).filter(f => f.endsWith(".html"));
   let n = 0;
   for (const p of pages) {
     const s = read(p);
-    assert.doesNotMatch(s, /lensiq-config\.js\?v=(?!41")/, p); // relock3
-    n += (s.match(/lensiq-config\.js\?v=41"/g) || []).length;
+    assert.doesNotMatch(s, /lensiq-config\.js\?v=(?!42")/, p); // relock3
+    n += (s.match(/lensiq-config\.js\?v=42"/g) || []).length;
   }
   for (const t of ["tools/cat-pages.mjs", "tools/promo-meta.mjs"]) {
     const s = read(t);
-    assert.doesNotMatch(s, /lensiq-config\.js\?v=(?!41)/, t); n += (s.match(/lensiq-config\.js\?v=41/g) || []).length; // relock3
+    assert.doesNotMatch(s, /lensiq-config\.js\?v=(?!42)/, t); n += (s.match(/lensiq-config\.js\?v=42/g) || []).length; // relock3
   }
   assert.equal(n, 101);
   assert.equal((read("compat.html").match(/compat-ui\.js\?v=\d+/g) || []).join(), "compat-ui.js?v=6");

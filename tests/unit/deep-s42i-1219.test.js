@@ -51,6 +51,11 @@
 //   items 1, 2, 4, 5, 6); ~/LENSIQ-field/evals/deep-s42i-1219/relock6/): I2 ?v only: fortune-deep.js?v=7 -> ?v=8 (same pages, same order); I7 dream
 //   added to the systems whose EN / ZH readings draw their own language (owner entry 196; every other system still draws and fetches nothing in EN /
 //   ZH, any other language nothing).
+// RE-LOCK relock7 (2026-12-22, slot S54 deep-s54-1222 on main c7a87d05, OWNER APPROVED owner entry 198 (parked 172, 2026-12-22): feng shui deep
+//   system 18, Thai only; caps: feng shui files 1.5 MB / 250 KiB gzip, others unchanged, total 32 MiB; ~/LENSIQ-field/evals/deep-s42i-1219/relock7/):
+//   I2 fortune-deep.js?v=8 -> ?v=9 and the pages 16 -> 17 (fengshui.html, after its paid layer); I3 SYSTEM_OF + fengshui (eighteen indexed systems,
+//   all read); I4 fengshui leaves OUTSIDE (its keys are now exactly its own items: asserted here); I5 sampled set unchanged (fengshui sampled in
+//   deep-s54-1222 T4); the other OUTSIDE names unchanged.
 const test = require("node:test");
 const assert = require("node:assert/strict");
 const fs = require("node:fs");
@@ -70,11 +75,11 @@ const LC = require(path.join(ROOT, "lifecal.js")), K = require(path.join(ROOT, "
 const AREAS = ["overview", "love", "work", "money", "wellbeing", "family", "study"];
 const NEW = { palm: "palm", face: "face", astro: "astro", iching: "iching", dream: "dream", numbers: "numbers", taksa: "taksa", lek7: "lek7", lifegraph: "lifegraph" };
 const SYSTEM_OF = Object.assign({ tarot: "tarot", horoscope: "birthday", zodiac: "zodiac" }, NEW, { luckycolor: "luckycolor", planner: "planner" },
-  { compat: "compat", pet: "pet" }, { compatn: "compatn" }); // relock1 (S42n), relock2 (S42o), relock4 (S47, owner entry 191)
+  { compat: "compat", pet: "pet" }, { compatn: "compatn" }, { fengshui: "fengshui" }); // relock1 (S42n), relock2 (S42o), relock4 (S47), relock7 (S54)
 const PICK3 = ["palm", "face", "numbers", "taksa"]; // relock1 (S42n, owner entry 183): up to 3 items per area
 const PAGES = ["tarot", "horoscope", "zodiac", "palm", "faceread", "astro", "iching", "dream", "numbers", "taksa", "lek7", "lifegraph", "luckycolor", "planner",
-  "compat", "petread"]; // relock1, relock2 (S42o)
-const OUTSIDE = ["petread", "compat-v2", "lucky", "plan", "bazi", "fengshui", "siamsee", "faceread", "report", "__proto__", "constructor"];
+  "compat", "petread", "fengshui"]; // relock1, relock2 (S42o), relock7 (S54)
+const OUTSIDE = ["petread", "compat-v2", "lucky", "plan", "bazi", "siamsee", "faceread", "report", "__proto__", "constructor"];
 const INDEX = JSON.parse(read("deep/index.json"));
 const deepFile = rel => JSON.parse(read("deep/" + rel.replace(/\?.*$/, "")));
 const own = (o, k) => Object.prototype.hasOwnProperty.call(o, k);
@@ -131,7 +136,7 @@ test("I1 off by default on every page; kiosk / booth and a customer bundle never
   }
 });
 
-test("I2 ?beta=1: fortune-deep.js?v=8 once, after the paid layer (luckycolor / planner: after fortune-ai.js; compat / petread: first), on the 16 pages", () => {
+test("I2 ?beta=1: fortune-deep.js?v=9 once, after the paid layer (luckycolor / planner: after fortune-ai.js; compat / petread: first), on the 17 pages", () => {
   const got = [];
   for (const p of ALL_PAGES) {
     const doc = fakeDoc(), win = runConfig({ doc, page: p, search: "?beta=1" });
@@ -139,12 +144,12 @@ test("I2 ?beta=1: fortune-deep.js?v=8 once, after the paid layer (luckycolor / p
     const s = deepScripts(doc), name = p.replace(/\.html$/, "");
     if (!s.length) continue;
     got.push(name);
-    assert.deepEqual(s, ["fortune-deep.js?v=8"], p);
+    assert.deepEqual(s, ["fortune-deep.js?v=9"], p);
     const all = scripts(doc), first = ["luckycolor", "planner"].includes(name) ? all.find(x => /^fortune-ai\.js\?v=\d+$/.test(x)) : "fortune-paid.js?v=1";
     // relock2: compat / petread: no paid layer, no fortune-ai.js from the config (the pages load it): the first script added
-    if (["compat", "petread"].includes(name)) assert.equal(all.indexOf("fortune-deep.js?v=8"), 0, p + ": " + all.join(","));
-    else assert.ok(first && all.indexOf(first) >= 0 && all.indexOf(first) < all.indexOf("fortune-deep.js?v=8"), p + ": after " + first);
-    const again = fakeDoc(["fortune-deep.js?v=8"]);
+    if (["compat", "petread"].includes(name)) assert.equal(all.indexOf("fortune-deep.js?v=9"), 0, p + ": " + all.join(","));
+    else assert.ok(first && all.indexOf(first) >= 0 && all.indexOf(first) < all.indexOf("fortune-deep.js?v=9"), p + ": after " + first);
+    const again = fakeDoc(["fortune-deep.js?v=9"]);
     runConfig({ doc: again, page: p, search: "?beta=1" });
     assert.deepEqual(deepScripts(again), [], p + ": not twice");
   }
@@ -218,6 +223,8 @@ test("I4 keysOf per system: the mapping, the numbers AI-mode refusal, one item (
     assert.equal(keys(d, [it("a/b", 0.9), it("x".repeat(60), 0.9)]), null, d + ": ids outside the item pattern");
   }
   for (const d of OUTSIDE) assert.equal(keys(d, [it("sym.snake", 0.9), it("pair.24", 0.9), it("brown", 0.9), it("1", 0.9), it("bazi", 0.9)]), null, d);
+  // relock7 (S54, owner entry 198): fengshui is read now: exactly its own items, its own system
+  assert.deepEqual(keys("fengshui", [it("year.center.5", 0.9)]), { system: "fengshui", one: true, keys: [{ item: "year.center.5", orient: "na", name: "ชื่อ year.center.5" }] });
   // relock1 (S42n): luckycolor / planner are read now: exactly their own keys (identity; no alt for ids without the page prefix)
   for (const d of ["luckycolor", "planner"]) assert.deepEqual(keys(d, [it("sym.snake", 0.9), it("pair.24", 0.9), it("brown", 0.9), it("1", 0.9), it("bazi", 0.9)]),
     { system: d, one: true, keys: ["sym.snake", "pair.24", "brown", "1", "bazi"].map(x => k(x, "ชื่อ " + x)) }, d);
@@ -280,7 +287,8 @@ test("I5 the 12 pages' own buildFacts reach rows: every reading has keys and a r
   }
   // relock1: luckycolor / planner have no buildFacts corpus; their data are sampled in tests/unit/deep-s42n-1219.test.js N3
   // relock2: compat / pet neither (their pages' adapters build the facts): sampled in tests/unit/deep-s42o-1219.test.js O3
-  assert.deepEqual(Object.keys(st).sort(), Object.keys(SYSTEM_OF).filter(x => !["luckycolor", "planner", "compat", "pet", "compatn"].includes(x)).sort(), "the 12 systems sampled");
+  assert.deepEqual(Object.keys(st).sort(), Object.keys(SYSTEM_OF).filter(x => !["luckycolor", "planner", "compat", "pet", "compatn", "fengshui"].includes(x)).sort(), "the 12 systems sampled");
+  // relock7 (S54): fengshui (no corpus here) draws through fengshui.js buildFacts in tests/unit/deep-s54-1222.test.js T4
   for (const [d, r] of Object.entries(st)) assert.ok(r.topic / r.n >= 0.75, d + ": the topic area has a row for " + r.topic + "/" + r.n);
 });
 
