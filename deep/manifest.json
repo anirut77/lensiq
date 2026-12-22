@@ -2226,6 +2226,122 @@
        "sha256": "d2ed75c3701a9ea0c27038d9a361517781cbb31f22698a76913747f64424bb3e"
       }
      }
+    },
+    "en": {
+     "rows": 99,
+     "items": 33,
+     "status": {
+      "draft": 99
+     },
+     "files": {
+      "overview": {
+       "path": "luckycolor/en/overview.json",
+       "rows": 33,
+       "items": 33,
+       "bytes": 41462,
+       "sha256": "7ee283b846426d548985300fd72dd1b8d0abe6a16ca7a1f0693895dd1fdc2fc6"
+      },
+      "love": {
+       "path": "luckycolor/en/love.json",
+       "rows": 14,
+       "items": 14,
+       "bytes": 18274,
+       "sha256": "7c66cb1a7ec0108f254449a22ef6a5cda046df46122860bafca9c4501f26b9b3"
+      },
+      "work": {
+       "path": "luckycolor/en/work.json",
+       "rows": 26,
+       "items": 26,
+       "bytes": 33421,
+       "sha256": "3a92d25ae6997ca0f3c908fdb3a34309da4b151781663c19f9548b92ddcde30c"
+      },
+      "money": {
+       "path": "luckycolor/en/money.json",
+       "rows": 13,
+       "items": 13,
+       "bytes": 17107,
+       "sha256": "771baf8d1a07df5c2c2d047523e0935322621b2ae05be6808b567e8e6d7c55ce"
+      },
+      "wellbeing": {
+       "path": "luckycolor/en/wellbeing.json",
+       "rows": 4,
+       "items": 4,
+       "bytes": 5307,
+       "sha256": "01bab9fbcb435282038bb9d7552a48577575b28c82e04771964df97ce85ca443"
+      },
+      "family": {
+       "path": "luckycolor/en/family.json",
+       "rows": 4,
+       "items": 4,
+       "bytes": 5068,
+       "sha256": "7f1f3412c13e93e0a4231c8ac93831500e28e60b6eb5a0722940107ac16f2a81"
+      },
+      "study": {
+       "path": "luckycolor/en/study.json",
+       "rows": 5,
+       "items": 5,
+       "bytes": 7001,
+       "sha256": "ad863924591b14d108d7b9778e7788d139e7a818b97972743697297f4b6c775d"
+      }
+     }
+    },
+    "zh": {
+     "rows": 99,
+     "items": 33,
+     "status": {
+      "draft": 99
+     },
+     "files": {
+      "overview": {
+       "path": "luckycolor/zh/overview.json",
+       "rows": 33,
+       "items": 33,
+       "bytes": 34827,
+       "sha256": "d5551683d06f03cfba244ce1b6e068198e74f668d4cf6ea5f681c87794210218"
+      },
+      "love": {
+       "path": "luckycolor/zh/love.json",
+       "rows": 14,
+       "items": 14,
+       "bytes": 15217,
+       "sha256": "131f0c0dc05add730ebf6471d06c4db98af7f2dac8f6ab0a8a7651ccb60c0eb9"
+      },
+      "work": {
+       "path": "luckycolor/zh/work.json",
+       "rows": 26,
+       "items": 26,
+       "bytes": 28321,
+       "sha256": "2abc99907e45dc9d2ad24672c530c1ec6b1ea440c41f800343aa5fb22afeb88c"
+      },
+      "money": {
+       "path": "luckycolor/zh/money.json",
+       "rows": 13,
+       "items": 13,
+       "bytes": 14165,
+       "sha256": "b07cbfdd17879be271583c0d9bc735121bca5de4d7cdc39592d6aa9f13bf5b15"
+      },
+      "wellbeing": {
+       "path": "luckycolor/zh/wellbeing.json",
+       "rows": 4,
+       "items": 4,
+       "bytes": 4514,
+       "sha256": "f9e11bb6e8118beee61656f86b0af1849ac7c27a1ccdc79b187ada03d8d9a866"
+      },
+      "family": {
+       "path": "luckycolor/zh/family.json",
+       "rows": 4,
+       "items": 4,
+       "bytes": 4151,
+       "sha256": "480e3c9abbb480dbbd6ff747d09a3a02358e4deff2d63ca61929038888560d39"
+      },
+      "study": {
+       "path": "luckycolor/zh/study.json",
+       "rows": 5,
+       "items": 5,
+       "bytes": 5652,
+       "sha256": "e962519a08e652e108410fd212e2dac3829cf552ada3f4564bcf766284eab78d"
+      }
+     }
     }
    }
   },
@@ -2291,6 +2407,122 @@
        "sha256": "a2abcb90f22f46396cbe276102b89741171ae1639d0e7bcf06b5c738e91d4929"
       }
      }
+    },
+    "en": {
+     "rows": 96,
+     "items": 32,
+     "status": {
+      "draft": 96
+     },
+     "files": {
+      "overview": {
+       "path": "lifegraph/en/overview.json",
+       "rows": 32,
+       "items": 32,
+       "bytes": 41181,
+       "sha256": "a840302eb3294f983a0e50b28839154ca546c6c89008d405cc6cca24306471de"
+      },
+      "love": {
+       "path": "lifegraph/en/love.json",
+       "rows": 8,
+       "items": 8,
+       "bytes": 10224,
+       "sha256": "3097ca4151607360a0ddbb0ab113f98f2d2cb5d004a1bba0f417c99acea4a0d2"
+      },
+      "work": {
+       "path": "lifegraph/en/work.json",
+       "rows": 24,
+       "items": 24,
+       "bytes": 32047,
+       "sha256": "0ec1a01215d190b18fa1b1ca78c9ae9514be1ac567424aea36ce2757ac5cab3f"
+      },
+      "money": {
+       "path": "lifegraph/en/money.json",
+       "rows": 12,
+       "items": 12,
+       "bytes": 16257,
+       "sha256": "1174d4db28f438d65b3fca4f5bf2e25c47ee6c8c0b6f0fcc9df2512811b0db66"
+      },
+      "wellbeing": {
+       "path": "lifegraph/en/wellbeing.json",
+       "rows": 11,
+       "items": 11,
+       "bytes": 14494,
+       "sha256": "71d6db7ad4f029a809f01beece50f5c2128848eeb88f9bc8632b61f76d3be57c"
+      },
+      "family": {
+       "path": "lifegraph/en/family.json",
+       "rows": 6,
+       "items": 6,
+       "bytes": 7717,
+       "sha256": "d9d305439c39cb1db7eeeb2e8f4761eedc945af86db82707489df6214f131572"
+      },
+      "study": {
+       "path": "lifegraph/en/study.json",
+       "rows": 3,
+       "items": 3,
+       "bytes": 3860,
+       "sha256": "200938085e60523c5cdafe8fba22d55c63144a1ed06514d49ff07bdc8a0c1f03"
+      }
+     }
+    },
+    "zh": {
+     "rows": 96,
+     "items": 32,
+     "status": {
+      "draft": 96
+     },
+     "files": {
+      "overview": {
+       "path": "lifegraph/zh/overview.json",
+       "rows": 32,
+       "items": 32,
+       "bytes": 35979,
+       "sha256": "d8d72488523244c37572145123af6e75d781c81e5198f244130429078220347e"
+      },
+      "love": {
+       "path": "lifegraph/zh/love.json",
+       "rows": 8,
+       "items": 8,
+       "bytes": 8770,
+       "sha256": "d255d6a207757cf5bcae7f345d4cea8f5e3e08ea42134fbf417a334af4e7045e"
+      },
+      "work": {
+       "path": "lifegraph/zh/work.json",
+       "rows": 24,
+       "items": 24,
+       "bytes": 27614,
+       "sha256": "af42f89005601450ef7873f4ac89aaa632ba876598936109855dcd1f28457594"
+      },
+      "money": {
+       "path": "lifegraph/zh/money.json",
+       "rows": 12,
+       "items": 12,
+       "bytes": 14093,
+       "sha256": "59c4bb5db14e96771e85028565468cbdd93420998b652adc74132c173b5893fb"
+      },
+      "wellbeing": {
+       "path": "lifegraph/zh/wellbeing.json",
+       "rows": 11,
+       "items": 11,
+       "bytes": 12566,
+       "sha256": "0e965a02082daa1cc7de5499c4796486a0b95f05b915f430708bb71b2be85165"
+      },
+      "family": {
+       "path": "lifegraph/zh/family.json",
+       "rows": 6,
+       "items": 6,
+       "bytes": 6730,
+       "sha256": "96f74abbee48bee6a8180c0a7a5f389a4e5b7fc67e54cb0453c81c93f1c4dffc"
+      },
+      "study": {
+       "path": "lifegraph/zh/study.json",
+       "rows": 3,
+       "items": 3,
+       "bytes": 3439,
+       "sha256": "b40d13e1cc9713c3d3de324601b6c1d6f24cba7b6eb190edad5a417b9674ab50"
+      }
+     }
     }
    }
   },
@@ -2354,6 +2586,122 @@
        "items": 11,
        "bytes": 26937,
        "sha256": "aafed2b0d50340e8dcc1435038162054ff4d0ccade009dd4757c831060bae89d"
+      }
+     }
+    },
+    "en": {
+     "rows": 252,
+     "items": 84,
+     "status": {
+      "draft": 252
+     },
+     "files": {
+      "overview": {
+       "path": "planner/en/overview.json",
+       "rows": 84,
+       "items": 84,
+       "bytes": 114909,
+       "sha256": "37bdea47d110c361b8537e1d4cb67ed0bf82de8f595db375512df1aeb63452ae"
+      },
+      "love": {
+       "path": "planner/en/love.json",
+       "rows": 11,
+       "items": 11,
+       "bytes": 15579,
+       "sha256": "1fabca0f1353e1e49fe35c6a3e78459c86b509685ad94a28bf195ee191c1f107"
+      },
+      "work": {
+       "path": "planner/en/work.json",
+       "rows": 50,
+       "items": 50,
+       "bytes": 68192,
+       "sha256": "8e484cc0c4364ec69f1892a1d4f67735ee0c148189358cf001654ee4e1fadecd"
+      },
+      "money": {
+       "path": "planner/en/money.json",
+       "rows": 31,
+       "items": 31,
+       "bytes": 43129,
+       "sha256": "9bdc374a232bbb09e47956bc2c0266d4cf20f411aa44430f2a3da41c3ca1deaa"
+      },
+      "wellbeing": {
+       "path": "planner/en/wellbeing.json",
+       "rows": 22,
+       "items": 22,
+       "bytes": 30123,
+       "sha256": "bba7cbd8e4c99852cb257331df38f78f56d8cd26e6928c7dc36b5b0bf0c22e0d"
+      },
+      "family": {
+       "path": "planner/en/family.json",
+       "rows": 43,
+       "items": 43,
+       "bytes": 60612,
+       "sha256": "3a13eb333afb376dc5fce9b6946de9eabab81d51e9df3bde76d1f96b92cef37c"
+      },
+      "study": {
+       "path": "planner/en/study.json",
+       "rows": 11,
+       "items": 11,
+       "bytes": 15120,
+       "sha256": "709c5301b0466cebcd563299c1e53af5993b4f0840703a060bc528be17bc860d"
+      }
+     }
+    },
+    "zh": {
+     "rows": 252,
+     "items": 84,
+     "status": {
+      "draft": 252
+     },
+     "files": {
+      "overview": {
+       "path": "planner/zh/overview.json",
+       "rows": 84,
+       "items": 84,
+       "bytes": 97833,
+       "sha256": "c7b44d975717f4b6afb968686a3bff7a93655de1b394669065c2108fc45a71ad"
+      },
+      "love": {
+       "path": "planner/zh/love.json",
+       "rows": 11,
+       "items": 11,
+       "bytes": 13120,
+       "sha256": "ad82b886ac11bb9327142710c9ed953e962cd3aebded132cc80ed87751627ecc"
+      },
+      "work": {
+       "path": "planner/zh/work.json",
+       "rows": 50,
+       "items": 50,
+       "bytes": 57636,
+       "sha256": "1636734b169714b476c418d6b991caf0c866e5617fb8bd574cef43ce7bc79afb"
+      },
+      "money": {
+       "path": "planner/zh/money.json",
+       "rows": 31,
+       "items": 31,
+       "bytes": 36922,
+       "sha256": "bacbf5656aa74080699efd8224744c8e6fb830ea4de25403139a78524184feb0"
+      },
+      "wellbeing": {
+       "path": "planner/zh/wellbeing.json",
+       "rows": 22,
+       "items": 22,
+       "bytes": 25662,
+       "sha256": "d3fa52d0151beb34df66ffdd05a444de19fc82254873c5d10824253625540f29"
+      },
+      "family": {
+       "path": "planner/zh/family.json",
+       "rows": 43,
+       "items": 43,
+       "bytes": 50493,
+       "sha256": "dd46776b0c0c50abe17dd94482d7448f4f4b892d2e7c6389eb0f84d38670cac7"
+      },
+      "study": {
+       "path": "planner/zh/study.json",
+       "rows": 11,
+       "items": 11,
+       "bytes": 12939,
+       "sha256": "96194a6fd966181c5774ccd227d6a9ef6aa266f9b437632bb186fc593d22d170"
       }
      }
     }
@@ -2423,118 +2771,118 @@
      }
     },
     "en": {
-     "rows": 368,
-     "items": 123,
+     "rows": 617,
+     "items": 206,
      "status": {
-      "draft": 368
+      "draft": 617
      },
      "files": {
       "overview": {
        "path": "numbers/en/overview.json",
-       "rows": 123,
-       "items": 123,
-       "bytes": 156185,
-       "sha256": "4fbd7023df7c776eb93d5271ae9524b90f54b16d8c10abaff81a3f1da6900efb"
+       "rows": 206,
+       "items": 206,
+       "bytes": 269461,
+       "sha256": "af2dde9bae330f17d168756a111b19f8efbab8b1fa5ae1eb807a12116b2ac5b4"
       },
       "love": {
        "path": "numbers/en/love.json",
-       "rows": 38,
-       "items": 38,
-       "bytes": 48962,
-       "sha256": "a14de54f00573458c15d7d7f82f3812cdac190b4b51797a2234c6f7b998faaaf"
+       "rows": 58,
+       "items": 58,
+       "bytes": 76387,
+       "sha256": "d9f96ff41ec1abb74821df8cc72f531d390af13337bf64c12cd336b616aaa69f"
       },
       "work": {
        "path": "numbers/en/work.json",
-       "rows": 91,
-       "items": 91,
-       "bytes": 122352,
-       "sha256": "9f6bb5ab749f36b76fd7bc178acf040cfebd32b635312142214f16ff540e54f3"
+       "rows": 156,
+       "items": 156,
+       "bytes": 213984,
+       "sha256": "19d316f12db0bc0823be23d8638ac19ac619e4325b5d5cce346fa419c96c2955"
       },
       "money": {
        "path": "numbers/en/money.json",
-       "rows": 46,
-       "items": 46,
-       "bytes": 61739,
-       "sha256": "084b792be8d52b9f80e1f4a71079e9bad75bc2a071d42408ef7a90b1a1b67f4d"
+       "rows": 79,
+       "items": 79,
+       "bytes": 108235,
+       "sha256": "2c9bc9b311d2a2fa8a16a5b084bf2330e27ec63ed4bce8a202f16792c5cdea82"
       },
       "wellbeing": {
        "path": "numbers/en/wellbeing.json",
-       "rows": 32,
-       "items": 32,
-       "bytes": 41400,
-       "sha256": "a372520343993a2dab560e3c4cf06b1b89a4687783394633c38bbc2fe64fa5f3"
+       "rows": 51,
+       "items": 51,
+       "bytes": 67885,
+       "sha256": "e1b1442227f26424445cd62644a0220c414d7eca7a26d5a431ba8aedc1798d54"
       },
       "family": {
        "path": "numbers/en/family.json",
-       "rows": 17,
-       "items": 17,
-       "bytes": 22558,
-       "sha256": "d3a6ddacf5ffc7c47c8718908883fa65fc4e82d0c58359c2c962819b2e3338e1"
+       "rows": 28,
+       "items": 28,
+       "bytes": 37877,
+       "sha256": "73a9a9efb0db8fd2125c6a52b3d28a347d3b84539428a9a340360c0ead353b1f"
       },
       "study": {
        "path": "numbers/en/study.json",
-       "rows": 21,
-       "items": 21,
-       "bytes": 29014,
-       "sha256": "fae0dccb85d8e08f42dc754003b2c15fc301b5a8253b6613eab5b52b938b00e5"
+       "rows": 39,
+       "items": 39,
+       "bytes": 54687,
+       "sha256": "a0ab60d170a53642a96fe28a0d9274ffbb0ef0ada00fb991354f1349cb055d80"
       }
      }
     },
     "zh": {
-     "rows": 368,
-     "items": 122,
+     "rows": 617,
+     "items": 205,
      "status": {
-      "draft": 368
+      "draft": 617
      },
      "files": {
       "overview": {
        "path": "numbers/zh/overview.json",
-       "rows": 122,
-       "items": 122,
-       "bytes": 143539,
-       "sha256": "4eaf83fa61d665fbf223cb8e1ddaf66a3f46122cbe54b2c66d303e47d2a5d05a"
+       "rows": 205,
+       "items": 205,
+       "bytes": 236918,
+       "sha256": "ab0adbd6e41278423101ccbdb1fee73bfefb56d1d3f7c618cd88b0e491bbd8fc"
       },
       "love": {
        "path": "numbers/zh/love.json",
-       "rows": 38,
-       "items": 38,
-       "bytes": 45775,
-       "sha256": "3ea9cdfc3b714b5e2e578909be31045a415052764f7b06e1fdc4de8c25f1e825"
+       "rows": 59,
+       "items": 59,
+       "bytes": 69432,
+       "sha256": "1f97ecbe5503186ed5a45403920ac3c643a4afb217d856bcc3a43550b294337a"
       },
       "work": {
        "path": "numbers/zh/work.json",
-       "rows": 93,
-       "items": 93,
-       "bytes": 113947,
-       "sha256": "1836ea8b6fb327ad33ad1c0d2531b8edbdca42b637530bd318556d55b43f4804"
+       "rows": 156,
+       "items": 156,
+       "bytes": 186811,
+       "sha256": "7ed41e5eb02d7559c7ce490832a013055b4d9fdf53a40c1677732ae7ccb26c14"
       },
       "money": {
        "path": "numbers/zh/money.json",
-       "rows": 47,
-       "items": 47,
-       "bytes": 58106,
-       "sha256": "ae005bd3cb430d7226c44aee89f31391d87d945ec074c24abba5e646be1617e8"
+       "rows": 81,
+       "items": 81,
+       "bytes": 97661,
+       "sha256": "3c29fd6a9bb41b8d237f8a71eebf00d525729667f87d469005c94704ef3871d2"
       },
       "wellbeing": {
        "path": "numbers/zh/wellbeing.json",
-       "rows": 32,
-       "items": 32,
-       "bytes": 38317,
-       "sha256": "2b4d83cb6745322ef6a2866842b04aede86c103dcba1fb92a913c4ecb08261fa"
+       "rows": 51,
+       "items": 51,
+       "bytes": 60159,
+       "sha256": "d80d15f142e0b724fb1be2f9987fe3924df6f8b8958f5790c7d48e27bd307eae"
       },
       "family": {
        "path": "numbers/zh/family.json",
-       "rows": 15,
-       "items": 15,
-       "bytes": 17873,
-       "sha256": "f99d8c8920b577566d0a261709c7dff4f23e4ab3c184af80634aa916acca7f6f"
+       "rows": 27,
+       "items": 27,
+       "bytes": 31656,
+       "sha256": "41f24adee49543f6acc1dfa1bf6c3fa9e47c47ec0df43d46214b8cf2959204b7"
       },
       "study": {
        "path": "numbers/zh/study.json",
-       "rows": 21,
-       "items": 21,
-       "bytes": 25798,
-       "sha256": "2464963cbc36be5f8e9eb2c28f50dbafa10355536bdbb067cc6ca7dcc514b367"
+       "rows": 38,
+       "items": 38,
+       "bytes": 45562,
+       "sha256": "54913e2b6b4ddb2f64f0c50481d3b262ac8bf90bf9b1eabab06f717dd937a89e"
       }
      }
     }
@@ -2727,18 +3075,18 @@
    ],
    "langs": {
     "th": {
-     "rows": 1596,
-     "items": 537,
+     "rows": 1623,
+     "items": 541,
      "status": {
-      "draft": 1596
+      "draft": 1623
      },
      "files": {
       "overview": {
        "path": "fengshui/th/overview.json",
-       "rows": 537,
-       "items": 537,
-       "bytes": 1384346,
-       "sha256": "2d3fedda8284f09d06340009c33bd55678c12a42fac4bb55f91beed41b713165"
+       "rows": 541,
+       "items": 541,
+       "bytes": 1395180,
+       "sha256": "8a502541f2c5fd2404c2542f5de7074a7497e99a26dea55efe4f644cfd3d4620"
       },
       "love": {
        "path": "fengshui/th/love.json",
@@ -2749,38 +3097,38 @@
       },
       "work": {
        "path": "fengshui/th/work.json",
-       "rows": 266,
-       "items": 266,
-       "bytes": 702688,
-       "sha256": "b5a84a32f11f5fe2aa9951eaf5af3fcd2171dd81b29fa5fcd49a0ed830dddc15"
+       "rows": 273,
+       "items": 273,
+       "bytes": 721747,
+       "sha256": "041f5daacf850e971dec16745d8f82d5ab1552583e887672ca512e2924a57f61"
       },
       "money": {
        "path": "fengshui/th/money.json",
-       "rows": 156,
-       "items": 156,
-       "bytes": 404485,
-       "sha256": "68b078ff3fda49955b73ab36ec0e321cd68f4368e0fa914d16b78d5f9e1c1405"
+       "rows": 164,
+       "items": 164,
+       "bytes": 426211,
+       "sha256": "9a1fe09622d9c744b0ce0d024d3054fa4700bbb5a9b07fdbe4ab3e78f46d84f1"
       },
       "wellbeing": {
        "path": "fengshui/th/wellbeing.json",
-       "rows": 131,
-       "items": 131,
-       "bytes": 333850,
-       "sha256": "15ec54cd125bb238d8fafe286523ee9e20a8d47110b0c3c22f0f5d55eed4e593"
+       "rows": 136,
+       "items": 136,
+       "bytes": 346641,
+       "sha256": "d93f46478dd0f12909d5ea529a2d395bef087dcdd023f35821d3bc9b320f0ed9"
       },
       "family": {
        "path": "fengshui/th/family.json",
-       "rows": 271,
-       "items": 271,
-       "bytes": 707135,
-       "sha256": "93d1f2897d07b5a251229a04a8a80a7ea9b036e22d9c1b0edcacae2a2cc99777"
+       "rows": 273,
+       "items": 273,
+       "bytes": 711986,
+       "sha256": "d1ff8ca5778d74b4302d6deae2dec1e904730b847c77d1cb3400223104d351f8"
       },
       "study": {
        "path": "fengshui/th/study.json",
-       "rows": 110,
-       "items": 110,
-       "bytes": 291725,
-       "sha256": "06816bf00aeb95e0b76fdcf8abf3261d96e35db81e83d176384ed5cb50494b57"
+       "rows": 111,
+       "items": 111,
+       "bytes": 294602,
+       "sha256": "c7a083eac207681726f03a56856c94bae9efd9498b371bde17745855a1b5266a"
       }
      }
     }
@@ -2788,10 +3136,10 @@
   }
  },
  "totals": {
-  "rows": 13688,
-  "bytes": 25838981,
+  "rows": 15107,
+  "bytes": 27653996,
   "status": {
-   "draft": 13688
+   "draft": 15107
   }
  },
  "import": {
@@ -3898,117 +4246,6 @@
     "rules": [
      "R02-ambiguous"
     ]
-   },
-   {
-    "row_id": "fengshui.rec.desk.SE.money.na",
-    "rules": [
-     "R08-unsafe"
-    ]
-   },
-   {
-    "row_id": "fengshui.room.door.E.s8.money.na",
-    "rules": [
-     "R08-unsafe"
-    ]
-   },
-   {
-    "row_id": "fengshui.room.door.SE.s5.money.na",
-    "rules": [
-     "R08-unsafe"
-    ]
-   },
-   {
-    "row_id": "fengshui.room.door.C.s7.money.na",
-    "rules": [
-     "R08-unsafe"
-    ]
-   },
-   {
-    "row_id": "fengshui.room.bed.N.s3.work.na",
-    "rules": [
-     "R08-hardlimit",
-     "R08-unsafe"
-    ]
-   },
-   {
-    "row_id": "fengshui.room.bed.E.s9.work.na",
-    "rules": [
-     "R08-hardlimit",
-     "R08-unsafe"
-    ]
-   },
-   {
-    "row_id": "fengshui.room.bed.SE.s6.overview.na",
-    "rules": [
-     "R08-hardlimit",
-     "R08-unsafe"
-    ]
-   },
-   {
-    "row_id": "fengshui.room.bed.S.s6.work.na",
-    "rules": [
-     "R08-unsafe"
-    ]
-   },
-   {
-    "row_id": "fengshui.room.bed.SW.s6.work.na",
-    "rules": [
-     "R08-unsafe"
-    ]
-   },
-   {
-    "row_id": "fengshui.room.bed.W.s2.wellbeing.na",
-    "rules": [
-     "R09-medical"
-    ]
-   },
-   {
-    "row_id": "fengshui.room.bed.NW.s5.wellbeing.na",
-    "rules": [
-     "R08-unsafe"
-    ]
-   },
-   {
-    "row_id": "fengshui.room.work.E.s8.money.na",
-    "rules": [
-     "R08-unsafe"
-    ]
-   },
-   {
-    "row_id": "fengshui.room.work.SE.s3.work.na",
-    "rules": [
-     "R08-unsafe"
-    ]
-   },
-   {
-    "row_id": "fengshui.room.work.NW.s6.study.na",
-    "rules": [
-     "R08-unsafe"
-    ]
-   },
-   {
-    "row_id": "fengshui.room.kitchen.N.s5.wellbeing.na",
-    "rules": [
-     "R08-unsafe"
-    ]
-   },
-   {
-    "row_id": "fengshui.room.kitchen.SE.s1.money.na",
-    "rules": [
-     "R08-unsafe"
-    ]
-   },
-   {
-    "row_id": "fengshui.room.kitchen.W.s2.wellbeing.na",
-    "rules": [
-     "R08-unsafe"
-    ]
-   },
-   {
-    "row_id": "fengshui.room.living.NE.s7.family.na",
-    "rules": [
-     "R07-deep"
-    ]
    }
   ],
   "missing": [
@@ -4129,231 +4366,6 @@
    "numbers.sum.overview.na.th",
    "numbers.sum.any1.na.th",
    "numbers.sum.any2.na.th",
-   "numbers.pair.45.overview.na.en",
-   "numbers.pair.45.any1.na.en",
-   "numbers.pair.45.any2.na.en",
-   "numbers.pair.46.overview.na.en",
-   "numbers.pair.46.any1.na.en",
-   "numbers.pair.46.any2.na.en",
-   "numbers.pair.47.overview.na.en",
-   "numbers.pair.47.any1.na.en",
-   "numbers.pair.47.any2.na.en",
-   "numbers.pair.48.overview.na.en",
-   "numbers.pair.48.any1.na.en",
-   "numbers.pair.48.any2.na.en",
-   "numbers.pair.49.overview.na.en",
-   "numbers.pair.49.any1.na.en",
-   "numbers.pair.49.any2.na.en",
-   "numbers.sum.30.overview.na.en",
-   "numbers.sum.30.any1.na.en",
-   "numbers.sum.30.any2.na.en",
-   "numbers.sum.31.overview.na.en",
-   "numbers.sum.31.any1.na.en",
-   "numbers.sum.31.any2.na.en",
-   "numbers.sum.32.overview.na.en",
-   "numbers.sum.32.any1.na.en",
-   "numbers.sum.32.any2.na.en",
-   "numbers.sum.33.overview.na.en",
-   "numbers.sum.33.any1.na.en",
-   "numbers.sum.33.any2.na.en",
-   "numbers.sum.34.overview.na.en",
-   "numbers.sum.34.any1.na.en",
-   "numbers.sum.34.any2.na.en",
-   "numbers.sum.35.overview.na.en",
-   "numbers.sum.35.any1.na.en",
-   "numbers.sum.35.any2.na.en",
-   "numbers.sum.36.overview.na.en",
-   "numbers.sum.36.any1.na.en",
-   "numbers.sum.36.any2.na.en",
-   "numbers.sum.37.overview.na.en",
-   "numbers.sum.37.any1.na.en",
-   "numbers.sum.37.any2.na.en",
-   "numbers.sum.38.overview.na.en",
-   "numbers.sum.38.any1.na.en",
-   "numbers.sum.38.any2.na.en",
-   "numbers.sum.39.overview.na.en",
-   "numbers.sum.39.any1.na.en",
-   "numbers.sum.39.any2.na.en",
-   "numbers.sum.40.overview.na.en",
-   "numbers.sum.40.any1.na.en",
-   "numbers.sum.40.any2.na.en",
-   "numbers.sum.41.overview.na.en",
-   "numbers.sum.41.any1.na.en",
-   "numbers.sum.41.any2.na.en",
-   "numbers.sum.42.overview.na.en",
-   "numbers.sum.42.any1.na.en",
-   "numbers.sum.42.any2.na.en",
-   "numbers.sum.43.overview.na.en",
-   "numbers.sum.43.any1.na.en",
-   "numbers.sum.43.any2.na.en",
-   "numbers.sum.44.overview.na.en",
-   "numbers.sum.44.any1.na.en",
-   "numbers.sum.44.any2.na.en",
-   "numbers.sum.45.overview.na.en",
-   "numbers.sum.45.any1.na.en",
-   "numbers.sum.45.any2.na.en",
-   "numbers.sum.46.overview.na.en",
-   "numbers.sum.46.any1.na.en",
-   "numbers.sum.46.any2.na.en",
-   "numbers.sum.47.overview.na.en",
-   "numbers.sum.47.any1.na.en",
-   "numbers.sum.47.any2.na.en",
-   "numbers.sum.48.overview.na.en",
-   "numbers.sum.48.any1.na.en",
-   "numbers.sum.48.any2.na.en",
-   "numbers.sum.49.overview.na.en",
-   "numbers.sum.49.any1.na.en",
-   "numbers.sum.49.any2.na.en",
-   "numbers.sum.50.overview.na.en",
-   "numbers.sum.50.any1.na.en",
-   "numbers.sum.50.any2.na.en",
-   "numbers.sum.51.overview.na.en",
-   "numbers.sum.51.any1.na.en",
-   "numbers.sum.51.any2.na.en",
-   "numbers.sum.52.overview.na.en",
-   "numbers.sum.52.any1.na.en",
-   "numbers.sum.52.any2.na.en",
-   "numbers.sum.53.overview.na.en",
-   "numbers.sum.53.any1.na.en",
-   "numbers.sum.53.any2.na.en",
-   "numbers.sum.54.overview.na.en",
-   "numbers.sum.54.any1.na.en",
-   "numbers.sum.54.any2.na.en",
-   "numbers.sum.55.overview.na.en",
-   "numbers.sum.55.any1.na.en",
-   "numbers.sum.55.any2.na.en",
-   "numbers.sum.56.overview.na.en",
-   "numbers.sum.56.any1.na.en",
-   "numbers.sum.56.any2.na.en",
-   "numbers.sum.57.overview.na.en",
-   "numbers.sum.57.any1.na.en",
-   "numbers.sum.57.any2.na.en",
-   "numbers.sum.58.overview.na.en",
-   "numbers.sum.58.any1.na.en",
-   "numbers.sum.58.any2.na.en",
-   "numbers.sum.59.overview.na.en",
-   "numbers.sum.59.any1.na.en",
-   "numbers.sum.59.any2.na.en",
-   "numbers.sum.60.overview.na.en",
-   "numbers.sum.60.any1.na.en",
-   "numbers.sum.60.any2.na.en",
-   "numbers.sum.61.overview.na.en",
-   "numbers.sum.61.any1.na.en",
-   "numbers.sum.61.any2.na.en",
-   "numbers.sum.62.overview.na.en",
-   "numbers.sum.62.any1.na.en",
-   "numbers.sum.62.any2.na.en",
-   "numbers.sum.63.overview.na.en",
-   "numbers.sum.63.any1.na.en",
-   "numbers.sum.63.any2.na.en",
-   "numbers.sum.64.overview.na.en",
-   "numbers.sum.64.any1.na.en",
-   "numbers.sum.64.any2.na.en",
-   "numbers.sum.65.overview.na.en",
-   "numbers.sum.65.any1.na.en",
-   "numbers.sum.65.any2.na.en",
-   "numbers.sum.66.overview.na.en",
-   "numbers.sum.66.any1.na.en",
-   "numbers.sum.66.any2.na.en",
-   "numbers.sum.67.overview.na.en",
-   "numbers.sum.67.any1.na.en",
-   "numbers.sum.67.any2.na.en",
-   "numbers.sum.68.overview.na.en",
-   "numbers.sum.68.any1.na.en",
-   "numbers.sum.68.any2.na.en",
-   "numbers.sum.69.overview.na.en",
-   "numbers.sum.69.any1.na.en",
-   "numbers.sum.69.any2.na.en",
-   "numbers.sum.70.overview.na.en",
-   "numbers.sum.70.any1.na.en",
-   "numbers.sum.70.any2.na.en",
-   "numbers.sum.71.overview.na.en",
-   "numbers.sum.71.any1.na.en",
-   "numbers.sum.71.any2.na.en",
-   "numbers.sum.72.overview.na.en",
-   "numbers.sum.72.any1.na.en",
-   "numbers.sum.72.any2.na.en",
-   "numbers.sum.73.overview.na.en",
-   "numbers.sum.73.any1.na.en",
-   "numbers.sum.73.any2.na.en",
-   "numbers.sum.74.overview.na.en",
-   "numbers.sum.74.any1.na.en",
-   "numbers.sum.74.any2.na.en",
-   "numbers.sum.75.overview.na.en",
-   "numbers.sum.75.any1.na.en",
-   "numbers.sum.75.any2.na.en",
-   "numbers.sum.76.overview.na.en",
-   "numbers.sum.76.any1.na.en",
-   "numbers.sum.76.any2.na.en",
-   "numbers.sum.77.overview.na.en",
-   "numbers.sum.77.any1.na.en",
-   "numbers.sum.77.any2.na.en",
-   "numbers.sum.78.overview.na.en",
-   "numbers.sum.78.any1.na.en",
-   "numbers.sum.78.any2.na.en",
-   "numbers.sum.79.overview.na.en",
-   "numbers.sum.79.any1.na.en",
-   "numbers.sum.79.any2.na.en",
-   "numbers.sum.80.overview.na.en",
-   "numbers.sum.80.any1.na.en",
-   "numbers.sum.80.any2.na.en",
-   "numbers.sum.81.overview.na.en",
-   "numbers.sum.81.any1.na.en",
-   "numbers.sum.81.any2.na.en",
-   "numbers.sum.82.overview.na.en",
-   "numbers.sum.82.any1.na.en",
-   "numbers.sum.82.any2.na.en",
-   "numbers.sum.83.overview.na.en",
-   "numbers.sum.83.any1.na.en",
-   "numbers.sum.83.any2.na.en",
-   "numbers.sum.84.overview.na.en",
-   "numbers.sum.84.any1.na.en",
-   "numbers.sum.84.any2.na.en",
-   "numbers.sum.85.overview.na.en",
-   "numbers.sum.85.any1.na.en",
-   "numbers.sum.85.any2.na.en",
-   "numbers.sum.86.overview.na.en",
-   "numbers.sum.86.any1.na.en",
-   "numbers.sum.86.any2.na.en",
-   "numbers.sum.87.overview.na.en",
-   "numbers.sum.87.any1.na.en",
-   "numbers.sum.87.any2.na.en",
-   "numbers.sum.88.overview.na.en",
-   "numbers.sum.88.any1.na.en",
-   "numbers.sum.88.any2.na.en",
-   "numbers.sum.89.overview.na.en",
-   "numbers.sum.89.any1.na.en",
-   "numbers.sum.89.any2.na.en",
-   "numbers.sum.90.overview.na.en",
-   "numbers.sum.90.any1.na.en",
-   "numbers.sum.90.any2.na.en",
-   "numbers.sum.91.overview.na.en",
-   "numbers.sum.91.any1.na.en",
-   "numbers.sum.91.any2.na.en",
-   "numbers.sum.92.overview.na.en",
-   "numbers.sum.92.any1.na.en",
-   "numbers.sum.92.any2.na.en",
-   "numbers.sum.93.overview.na.en",
-   "numbers.sum.93.any1.na.en",
-   "numbers.sum.93.any2.na.en",
-   "numbers.sum.94.overview.na.en",
-   "numbers.sum.94.any1.na.en",
-   "numbers.sum.94.any2.na.en",
-   "numbers.sum.95.overview.na.en",
-   "numbers.sum.95.any1.na.en",
-   "numbers.sum.95.any2.na.en",
-   "numbers.sum.96.overview.na.en",
-   "numbers.sum.96.any1.na.en",
-   "numbers.sum.96.any2.na.en",
-   "numbers.sum.97.overview.na.en",
-   "numbers.sum.97.any1.na.en",
-   "numbers.sum.97.any2.na.en",
-   "numbers.sum.98.overview.na.en",
-   "numbers.sum.98.any1.na.en",
-   "numbers.sum.98.any2.na.en",
-   "numbers.sum.99.overview.na.en",
-   "numbers.sum.99.any1.na.en",
-   "numbers.sum.99.any2.na.en",
    "numbers.pair.1.overview.na.en",
    "numbers.pair.1.any1.na.en",
    "numbers.pair.1.any2.na.en",
@@ -4384,255 +4396,6 @@
    "numbers.sum.overview.na.en",
    "numbers.sum.any1.na.en",
    "numbers.sum.any2.na.en",
-   "numbers.pattern.run.overview.na.en",
-   "numbers.pattern.run.any1.na.en",
-   "numbers.pattern.run.any2.na.en",
-   "numbers.pattern.up.overview.na.en",
-   "numbers.pattern.up.any1.na.en",
-   "numbers.pattern.up.any2.na.en",
-   "numbers.pattern.down.overview.na.en",
-   "numbers.pattern.down.any1.na.en",
-   "numbers.pattern.down.any2.na.en",
-   "numbers.pattern.mirror.overview.na.en",
-   "numbers.pattern.mirror.any1.na.en",
-   "numbers.pattern.mirror.any2.na.en",
-   "numbers.pattern.abab.overview.na.en",
-   "numbers.pattern.abab.any1.na.en",
-   "numbers.pattern.abab.any2.na.en",
-   "numbers.pattern.aabb.overview.na.en",
-   "numbers.pattern.aabb.any1.na.en",
-   "numbers.pattern.aabb.any2.na.en",
-   "numbers.pattern.nozero.overview.na.en",
-   "numbers.pattern.nozero.any1.na.en",
-   "numbers.pattern.nozero.any2.na.en",
-   "numbers.kala.overview.na.en",
-   "numbers.kala.any1.na.en",
-   "numbers.kala.any2.na.en",
-   "numbers.sum.25.overview.na.zh",
-   "numbers.sum.25.any1.na.zh",
-   "numbers.sum.25.any2.na.zh",
-   "numbers.sum.26.overview.na.zh",
-   "numbers.sum.26.any1.na.zh",
-   "numbers.sum.26.any2.na.zh",
-   "numbers.sum.27.overview.na.zh",
-   "numbers.sum.27.any1.na.zh",
-   "numbers.sum.27.any2.na.zh",
-   "numbers.sum.28.overview.na.zh",
-   "numbers.sum.28.any1.na.zh",
-   "numbers.sum.28.any2.na.zh",
-   "numbers.sum.29.overview.na.zh",
-   "numbers.sum.29.any1.na.zh",
-   "numbers.sum.29.any2.na.zh",
-   "numbers.sum.30.overview.na.zh",
-   "numbers.sum.30.any1.na.zh",
-   "numbers.sum.30.any2.na.zh",
-   "numbers.sum.31.overview.na.zh",
-   "numbers.sum.31.any1.na.zh",
-   "numbers.sum.31.any2.na.zh",
-   "numbers.sum.32.overview.na.zh",
-   "numbers.sum.32.any1.na.zh",
-   "numbers.sum.32.any2.na.zh",
-   "numbers.sum.33.overview.na.zh",
-   "numbers.sum.33.any1.na.zh",
-   "numbers.sum.33.any2.na.zh",
-   "numbers.sum.34.overview.na.zh",
-   "numbers.sum.34.any1.na.zh",
-   "numbers.sum.34.any2.na.zh",
-   "numbers.sum.35.overview.na.zh",
-   "numbers.sum.35.any1.na.zh",
-   "numbers.sum.35.any2.na.zh",
-   "numbers.sum.36.overview.na.zh",
-   "numbers.sum.36.any1.na.zh",
-   "numbers.sum.36.any2.na.zh",
-   "numbers.sum.37.overview.na.zh",
-   "numbers.sum.37.any1.na.zh",
-   "numbers.sum.37.any2.na.zh",
-   "numbers.sum.38.overview.na.zh",
-   "numbers.sum.38.any1.na.zh",
-   "numbers.sum.38.any2.na.zh",
-   "numbers.sum.39.overview.na.zh",
-   "numbers.sum.39.any1.na.zh",
-   "numbers.sum.39.any2.na.zh",
-   "numbers.sum.40.overview.na.zh",
-   "numbers.sum.40.any1.na.zh",
-   "numbers.sum.40.any2.na.zh",
-   "numbers.sum.41.overview.na.zh",
-   "numbers.sum.41.any1.na.zh",
-   "numbers.sum.41.any2.na.zh",
-   "numbers.sum.42.overview.na.zh",
-   "numbers.sum.42.any1.na.zh",
-   "numbers.sum.42.any2.na.zh",
-   "numbers.sum.43.overview.na.zh",
-   "numbers.sum.43.any1.na.zh",
-   "numbers.sum.43.any2.na.zh",
-   "numbers.sum.44.overview.na.zh",
-   "numbers.sum.44.any1.na.zh",
-   "numbers.sum.44.any2.na.zh",
-   "numbers.sum.45.overview.na.zh",
-   "numbers.sum.45.any1.na.zh",
-   "numbers.sum.45.any2.na.zh",
-   "numbers.sum.46.overview.na.zh",
-   "numbers.sum.46.any1.na.zh",
-   "numbers.sum.46.any2.na.zh",
-   "numbers.sum.47.overview.na.zh",
-   "numbers.sum.47.any1.na.zh",
-   "numbers.sum.47.any2.na.zh",
-   "numbers.sum.48.overview.na.zh",
-   "numbers.sum.48.any1.na.zh",
-   "numbers.sum.48.any2.na.zh",
-   "numbers.sum.49.overview.na.zh",
-   "numbers.sum.49.any1.na.zh",
-   "numbers.sum.49.any2.na.zh",
-   "numbers.sum.50.overview.na.zh",
-   "numbers.sum.50.any1.na.zh",
-   "numbers.sum.50.any2.na.zh",
-   "numbers.sum.51.overview.na.zh",
-   "numbers.sum.51.any1.na.zh",
-   "numbers.sum.51.any2.na.zh",
-   "numbers.sum.52.overview.na.zh",
-   "numbers.sum.52.any1.na.zh",
-   "numbers.sum.52.any2.na.zh",
-   "numbers.sum.53.overview.na.zh",
-   "numbers.sum.53.any1.na.zh",
-   "numbers.sum.53.any2.na.zh",
-   "numbers.sum.54.overview.na.zh",
-   "numbers.sum.54.any1.na.zh",
-   "numbers.sum.54.any2.na.zh",
-   "numbers.sum.55.overview.na.zh",
-   "numbers.sum.55.any1.na.zh",
-   "numbers.sum.55.any2.na.zh",
-   "numbers.sum.56.overview.na.zh",
-   "numbers.sum.56.any1.na.zh",
-   "numbers.sum.56.any2.na.zh",
-   "numbers.sum.57.overview.na.zh",
-   "numbers.sum.57.any1.na.zh",
-   "numbers.sum.57.any2.na.zh",
-   "numbers.sum.58.overview.na.zh",
-   "numbers.sum.58.any1.na.zh",
-   "numbers.sum.58.any2.na.zh",
-   "numbers.sum.59.overview.na.zh",
-   "numbers.sum.59.any1.na.zh",
-   "numbers.sum.59.any2.na.zh",
-   "numbers.sum.60.overview.na.zh",
-   "numbers.sum.60.any1.na.zh",
-   "numbers.sum.60.any2.na.zh",
-   "numbers.sum.61.overview.na.zh",
-   "numbers.sum.61.any1.na.zh",
-   "numbers.sum.61.any2.na.zh",
-   "numbers.sum.62.overview.na.zh",
-   "numbers.sum.62.any1.na.zh",
-   "numbers.sum.62.any2.na.zh",
-   "numbers.sum.63.overview.na.zh",
-   "numbers.sum.63.any1.na.zh",
-   "numbers.sum.63.any2.na.zh",
-   "numbers.sum.64.overview.na.zh",
-   "numbers.sum.64.any1.na.zh",
-   "numbers.sum.64.any2.na.zh",
-   "numbers.sum.65.overview.na.zh",
-   "numbers.sum.65.any1.na.zh",
-   "numbers.sum.65.any2.na.zh",
-   "numbers.sum.66.overview.na.zh",
-   "numbers.sum.66.any1.na.zh",
-   "numbers.sum.66.any2.na.zh",
-   "numbers.sum.67.overview.na.zh",
-   "numbers.sum.67.any1.na.zh",
-   "numbers.sum.67.any2.na.zh",
-   "numbers.sum.68.overview.na.zh",
-   "numbers.sum.68.any1.na.zh",
-   "numbers.sum.68.any2.na.zh",
-   "numbers.sum.69.overview.na.zh",
-   "numbers.sum.69.any1.na.zh",
-   "numbers.sum.69.any2.na.zh",
-   "numbers.sum.70.overview.na.zh",
-   "numbers.sum.70.any1.na.zh",
-   "numbers.sum.70.any2.na.zh",
-   "numbers.sum.71.overview.na.zh",
-   "numbers.sum.71.any1.na.zh",
-   "numbers.sum.71.any2.na.zh",
-   "numbers.sum.72.overview.na.zh",
-   "numbers.sum.72.any1.na.zh",
-   "numbers.sum.72.any2.na.zh",
-   "numbers.sum.73.overview.na.zh",
-   "numbers.sum.73.any1.na.zh",
-   "numbers.sum.73.any2.na.zh",
-   "numbers.sum.74.overview.na.zh",
-   "numbers.sum.74.any1.na.zh",
-   "numbers.sum.74.any2.na.zh",
-   "numbers.sum.75.overview.na.zh",
-   "numbers.sum.75.any1.na.zh",
-   "numbers.sum.75.any2.na.zh",
-   "numbers.sum.76.overview.na.zh",
-   "numbers.sum.76.any1.na.zh",
-   "numbers.sum.76.any2.na.zh",
-   "numbers.sum.77.overview.na.zh",
-   "numbers.sum.77.any1.na.zh",
-   "numbers.sum.77.any2.na.zh",
-   "numbers.sum.78.overview.na.zh",
-   "numbers.sum.78.any1.na.zh",
-   "numbers.sum.78.any2.na.zh",
-   "numbers.sum.79.overview.na.zh",
-   "numbers.sum.79.any1.na.zh",
-   "numbers.sum.79.any2.na.zh",
-   "numbers.sum.80.overview.na.zh",
-   "numbers.sum.80.any1.na.zh",
-   "numbers.sum.80.any2.na.zh",
-   "numbers.sum.81.overview.na.zh",
-   "numbers.sum.81.any1.na.zh",
-   "numbers.sum.81.any2.na.zh",
-   "numbers.sum.82.overview.na.zh",
-   "numbers.sum.82.any1.na.zh",
-   "numbers.sum.82.any2.na.zh",
-   "numbers.sum.83.overview.na.zh",
-   "numbers.sum.83.any1.na.zh",
-   "numbers.sum.83.any2.na.zh",
-   "numbers.sum.84.overview.na.zh",
-   "numbers.sum.84.any1.na.zh",
-   "numbers.sum.84.any2.na.zh",
-   "numbers.sum.85.overview.na.zh",
-   "numbers.sum.85.any1.na.zh",
-   "numbers.sum.85.any2.na.zh",
-   "numbers.sum.86.overview.na.zh",
-   "numbers.sum.86.any1.na.zh",
-   "numbers.sum.86.any2.na.zh",
-   "numbers.sum.87.overview.na.zh",
-   "numbers.sum.87.any1.na.zh",
-   "numbers.sum.87.any2.na.zh",
-   "numbers.sum.88.overview.na.zh",
-   "numbers.sum.88.any1.na.zh",
-   "numbers.sum.88.any2.na.zh",
-   "numbers.sum.89.overview.na.zh",
-   "numbers.sum.89.any1.na.zh",
-   "numbers.sum.89.any2.na.zh",
-   "numbers.sum.90.overview.na.zh",
-   "numbers.sum.90.any1.na.zh",
-   "numbers.sum.90.any2.na.zh",
-   "numbers.sum.91.overview.na.zh",
-   "numbers.sum.91.any1.na.zh",
-   "numbers.sum.91.any2.na.zh",
-   "numbers.sum.92.overview.na.zh",
-   "numbers.sum.92.any1.na.zh",
-   "numbers.sum.92.any2.na.zh",
-   "numbers.sum.93.overview.na.zh",
-   "numbers.sum.93.any1.na.zh",
-   "numbers.sum.93.any2.na.zh",
-   "numbers.sum.94.overview.na.zh",
-   "numbers.sum.94.any1.na.zh",
-   "numbers.sum.94.any2.na.zh",
-   "numbers.sum.95.overview.na.zh",
-   "numbers.sum.95.any1.na.zh",
-   "numbers.sum.95.any2.na.zh",
-   "numbers.sum.96.overview.na.zh",
-   "numbers.sum.96.any1.na.zh",
-   "numbers.sum.96.any2.na.zh",
-   "numbers.sum.97.overview.na.zh",
-   "numbers.sum.97.any1.na.zh",
-   "numbers.sum.97.any2.na.zh",
-   "numbers.sum.98.overview.na.zh",
-   "numbers.sum.98.any1.na.zh",
-   "numbers.sum.98.any2.na.zh",
-   "numbers.sum.99.overview.na.zh",
-   "numbers.sum.99.any1.na.zh",
-   "numbers.sum.99.any2.na.zh",
    "numbers.pair.1.overview.na.zh",
    "numbers.pair.1.any1.na.zh",
    "numbers.pair.1.any2.na.zh",
@@ -4663,30 +4426,6 @@
    "numbers.sum.overview.na.zh",
    "numbers.sum.any1.na.zh",
    "numbers.sum.any2.na.zh",
-   "numbers.pattern.run.overview.na.zh",
-   "numbers.pattern.run.any1.na.zh",
-   "numbers.pattern.run.any2.na.zh",
-   "numbers.pattern.up.overview.na.zh",
-   "numbers.pattern.up.any1.na.zh",
-   "numbers.pattern.up.any2.na.zh",
-   "numbers.pattern.down.overview.na.zh",
-   "numbers.pattern.down.any1.na.zh",
-   "numbers.pattern.down.any2.na.zh",
-   "numbers.pattern.mirror.overview.na.zh",
-   "numbers.pattern.mirror.any1.na.zh",
-   "numbers.pattern.mirror.any2.na.zh",
-   "numbers.pattern.abab.overview.na.zh",
-   "numbers.pattern.abab.any1.na.zh",
-   "numbers.pattern.abab.any2.na.zh",
-   "numbers.pattern.aabb.overview.na.zh",
-   "numbers.pattern.aabb.any1.na.zh",
-   "numbers.pattern.aabb.any2.na.zh",
-   "numbers.pattern.nozero.overview.na.zh",
-   "numbers.pattern.nozero.any1.na.zh",
-   "numbers.pattern.nozero.any2.na.zh",
-   "numbers.kala.overview.na.zh",
-   "numbers.kala.any1.na.zh",
-   "numbers.kala.any2.na.zh",
    "compatn.CAT.money.overview.na.en",
    "compatn.CAT.money.any1.na.en",
    "compatn.CAT.money.any2.na.en",
@@ -4699,15 +4438,6 @@
    "compatn.CAT.work.overview.na.zh",
    "compatn.CAT.work.any1.na.zh",
    "compatn.CAT.work.any2.na.zh",
-   "fengshui.room.work.C.s9.overview.na.th",
-   "fengshui.room.work.C.s9.any1.na.th",
-   "fengshui.room.work.C.s9.any2.na.th",
-   "fengshui.room.kitchen.N.s1.overview.na.th",
-   "fengshui.room.kitchen.N.s1.any1.na.th",
-   "fengshui.room.kitchen.N.s1.any2.na.th",
-   "fengshui.room.kitchen.N.s2.overview.na.th",
-   "fengshui.room.kitchen.N.s2.any1.na.th",
-   "fengshui.room.kitchen.N.s2.any2.na.th",
    "astro.moon.7.overview.na.en",
    "astro.asc.3.any1.na.en",
    "astro.asc.3.any2.na.en",
@@ -4792,25 +4522,7 @@
    "numbers.sum.21.any2.na.zh",
    "compatn.thai.day.mitr.overview.na.zh",
    "compatn.bazi.br.care.any2.na.zh",
-   "compatn.west.moonmoon.any2.na.zh",
-   "fengshui.rec.desk.SE.any2.na.th",
-   "fengshui.room.door.E.s8.any2.na.th",
-   "fengshui.room.door.SE.s5.any2.na.th",
-   "fengshui.room.door.C.s7.any2.na.th",
-   "fengshui.room.bed.N.s3.any2.na.th",
-   "fengshui.room.bed.E.s9.any2.na.th",
-   "fengshui.room.bed.SE.s6.overview.na.th",
-   "fengshui.room.bed.S.s6.any2.na.th",
-   "fengshui.room.bed.SW.s6.any2.na.th",
-   "fengshui.room.bed.W.s2.any2.na.th",
-   "fengshui.room.bed.NW.s5.any2.na.th",
-   "fengshui.room.work.E.s8.any2.na.th",
-   "fengshui.room.work.SE.s3.any2.na.th",
-   "fengshui.room.work.NW.s6.any2.na.th",
-   "fengshui.room.kitchen.N.s5.any2.na.th",
-   "fengshui.room.kitchen.SE.s1.any2.na.th",
-   "fengshui.room.kitchen.W.s2.any2.na.th",
-   "fengshui.room.living.NE.s7.any2.na.th"
+   "compatn.west.moonmoon.any2.na.zh"
   ]
  }
 }
