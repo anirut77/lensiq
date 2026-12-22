@@ -22,7 +22,7 @@
  * S42n (owner entry 183): luckycolor / planner (no FortuneAI reading: the page hands its facts to LQDeep.show, and the beta block
  * loads fortune-ai.js there so the filters work); palm / face / numbers / taksa show up to 3 items per area, each with its heading.
  * S49 (owner entry 195, approved 2026-12-21): EN / ZH rows for astro, iching, compat and compatn (LANGS_OF); pet and the others
- * stay Thai only.
+ * stay Thai only. S52 (owner entry 196): dream holds EN / ZH rows too.
  * S47 (owner entry 191, OWNER APPROVED 2026-12-21): compatn, the relation-neutral pair rows (Thai only), for family / friends /
  * business pair readings; compat stays the couple library. Same ids as compat (CAT.<category> with the bare category as alt).
  * S42o (owner entry 183, phase 2): compat (pair readings) and petread hand their facts to LQDeep.show the same way; their
@@ -44,8 +44,9 @@
     pet: /^(species|coat|marks|eyes|ears|face|size|energy)\./ };
   /** the languages each system's library holds (S44, owner entry 189): EN / ZH rows for these five, Thai only for the others; a
    *  reading in a language its system does not hold draws nothing and fetches nothing. S49 (owner entry 195, 2026-12-21): astro,
-   *  iching, compat and compatn hold EN / ZH rows too */
-  var LANGS_OF = { tarot: LANGS, birthday: LANGS, zodiac: LANGS, palm: LANGS, face: LANGS, astro: LANGS, iching: LANGS, compat: LANGS, compatn: LANGS };
+   *  iching, compat and compatn hold EN / ZH rows too; S52 (owner entry 196, 2026-12-22): dream too */
+  var LANGS_OF = { tarot: LANGS, birthday: LANGS, zodiac: LANGS, palm: LANGS, face: LANGS, astro: LANGS, iching: LANGS, compat: LANGS, compatn: LANGS,
+    dream: LANGS };
   /** up to 3 items per area (owner entry 183); the other S42i systems 1 */
   var PICK = { palm: 3, face: 3, numbers: 3, taksa: 3 };
   var MAX = { why: 400, point: 400, time: 240, action: 300, hook: 240, label: 80, points: 5, actions: 3, hooks: 2, cards: 5, cand: 24 };
