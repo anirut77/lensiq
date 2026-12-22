@@ -261,7 +261,7 @@ export function pageHtml(cat, nav = navEntries()) {
     `    </section>`,
     `  </div>`,
     `</main>`,
-    '<script src="lensiq-config.js?v=44"></script>',
+    '<script src="lensiq-config.js?v=45"></script>',
     "</body>",
     "</html>",
     ""
