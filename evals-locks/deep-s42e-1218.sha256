@@ -112,3 +112,15 @@ e3fe8c2c35d29403c90d94863bbd5b81b6f4f7ec2631cea1b99d3120d1f6839d  tests/unit/dee
 e8912f963d804590f0a870cdbe2956909ffa354b623e2c99b2a6b9e790bb155c  relock19/REASON.txt
 0d8c08e7a9f93126a33c65c91cbc5a6e74b9a86385b0b241f9ed497d32cf536d  tests/unit/deep-s42e-1218.test.js  # repo file (same commit as lock 2026-12-22T15:32:23Z; field: ~/LENSIQ-field/evals/deep-s42e-1218/relock19/tests/unit/deep-s42e-1218.test.js)
 # field only relock19/REASON.txt (lock 2026-12-22T15:32:23Z: no repo file uses it)
+# RE-LOCK relock20 (2026-12-22, branch integ-deep-s57-1222 on main f17e1802, S57 team EN / ZH, Fable content PASS): planner / luckycolor / lifegraph / numbers EN / ZH + feng shui fix10 / new3 ... full reason: ~/LENSIQ-field/evals/deep-s42e-1218/relock20/REASON.txt
+# locked 2026-12-22T17:07:53Z (tools/eval-guard.mjs lock, 2 files)
+9d521d6d5aedd1b28cc881a593a3239c128e960f4151572861bef74a0a5c8e53  relock20/tests/unit/deep-s42e-1218.test.js
+42b28b556fa64d40b8553026c478e31286ec4af6af18202610ab195d9d03aa04  relock20/REASON.txt
+9d521d6d5aedd1b28cc881a593a3239c128e960f4151572861bef74a0a5c8e53  tests/unit/deep-s42e-1218.test.js  # repo file (same commit as lock 2026-12-22T17:07:53Z; field: ~/LENSIQ-field/evals/deep-s42e-1218/relock20/tests/unit/deep-s42e-1218.test.js)
+# field only relock20/REASON.txt (lock 2026-12-22T17:07:53Z: no repo file uses it)
+# RE-LOCK relock21 (2026-12-22, branch integ-deep-s57-1222 on main f17e1802, S57 team EN / ZH, Fable content PASS): planner / luckycolor / lifegraph / numbers EN / ZH + feng shui fix10 / new3 ... full reason: ~/LENSIQ-field/evals/deep-s42e-1218/relock21/REASON.txt
+# locked 2026-12-22T17:08:46Z (tools/eval-guard.mjs lock, 2 files)
+5c79776a473ceb67d211aba2f6ba2b8258c80fe5dbb1251ffbdf48c46ce50f43  relock21/tests/unit/deep-s42e-1218.test.js
+c65a8487336cc575df6954f899a2e51f4590a490401bdf268b02950e0c090413  relock21/REASON.txt
+5c79776a473ceb67d211aba2f6ba2b8258c80fe5dbb1251ffbdf48c46ce50f43  tests/unit/deep-s42e-1218.test.js  # repo file (same commit as lock 2026-12-22T17:08:46Z; field: ~/LENSIQ-field/evals/deep-s42e-1218/relock21/tests/unit/deep-s42e-1218.test.js)
+# field only relock21/REASON.txt (lock 2026-12-22T17:08:46Z: no repo file uses it)

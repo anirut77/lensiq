@@ -60,6 +60,10 @@
 //   under ?beta=1, fourteen systems with EN / ZH; ~/LENSIQ-field/evals/deep-s42i-1219/relock8/): I2 ?v only: fortune-deep.js?v=9 -> ?v=10 (same 17
 //   pages); I7 the EN / ZH map adds numbers / taksa / lek7 (their own language's files only, the index first); pet through a FortuneAI reading still
 //   draws and fetches nothing; the other systems unchanged.
+// RE-LOCK relock9 (2026-12-22, slot S57 deep-s57-1222 on main f17e1802, coordinator brief S57, Fable content PASS on lang-team/: team EN / ZH for
+//   planner, luckycolor, lifegraph, numbers gaps + feng shui fix10 / new3 under ?beta=1; ~/LENSIQ-field/evals/deep-s42i-1219/relock9/): I2
+//   fortune-deep.js?v=10 -> ?v=11 (pin only); I7 the EN / ZH systems + lifegraph, luckycolor, planner (they hold EN / ZH rows now: an EN / ZH reading
+//   reads the index and only its own language's files; every other domain and language still draws and fetches nothing). Nothing loosened.
 const test = require("node:test");
 const assert = require("node:assert/strict");
 const fs = require("node:fs");
@@ -140,7 +144,7 @@ test("I1 off by default on every page; kiosk / booth and a customer bundle never
   }
 });
 
-test("I2 ?beta=1: fortune-deep.js?v=10 once, after the paid layer (luckycolor / planner: after fortune-ai.js; compat / petread: first), on the 17 pages", () => {
+test("I2 ?beta=1: fortune-deep.js?v=11 once, after the paid layer (luckycolor / planner: after fortune-ai.js; compat / petread: first), on the 17 pages", () => {
   const got = [];
   for (const p of ALL_PAGES) {
     const doc = fakeDoc(), win = runConfig({ doc, page: p, search: "?beta=1" });
@@ -148,12 +152,12 @@ test("I2 ?beta=1: fortune-deep.js?v=10 once, after the paid layer (luckycolor / 
     const s = deepScripts(doc), name = p.replace(/\.html$/, "");
     if (!s.length) continue;
     got.push(name);
-    assert.deepEqual(s, ["fortune-deep.js?v=10"], p);
+    assert.deepEqual(s, ["fortune-deep.js?v=11"], p);
     const all = scripts(doc), first = ["luckycolor", "planner"].includes(name) ? all.find(x => /^fortune-ai\.js\?v=\d+$/.test(x)) : "fortune-paid.js?v=1";
     // relock2: compat / petread: no paid layer, no fortune-ai.js from the config (the pages load it): the first script added
-    if (["compat", "petread"].includes(name)) assert.equal(all.indexOf("fortune-deep.js?v=10"), 0, p + ": " + all.join(","));
-    else assert.ok(first && all.indexOf(first) >= 0 && all.indexOf(first) < all.indexOf("fortune-deep.js?v=10"), p + ": after " + first);
-    const again = fakeDoc(["fortune-deep.js?v=10"]);
+    if (["compat", "petread"].includes(name)) assert.equal(all.indexOf("fortune-deep.js?v=11"), 0, p + ": " + all.join(","));
+    else assert.ok(first && all.indexOf(first) >= 0 && all.indexOf(first) < all.indexOf("fortune-deep.js?v=11"), p + ": after " + first);
+    const again = fakeDoc(["fortune-deep.js?v=11"]);
     runConfig({ doc: again, page: p, search: "?beta=1" });
     assert.deepEqual(deepScripts(again), [], p + ": not twice");
   }
@@ -400,7 +404,8 @@ test("I7 languages: EN / ZH rows for the five systems only (relock3); any other 
   assert.equal(DP.langOf("th"), "th"); assert.equal(DP.langOf("th-TH"), "th"); assert.equal(DP.langOf("en-GB"), "en"); assert.equal(DP.langOf("zh-Hans"), "zh");
   for (const l of ["ja", "ko", "vi", "lo", "my", "", null, undefined, "x-th"]) assert.equal(DP.langOf(l), null, String(l));
   const FIVE = { tarot: "tarot", horoscope: "birthday", zodiac: "zodiac", palm: "palm", face: "face", astro: "astro", iching: "iching", dream: "dream",
-    numbers: "numbers", taksa: "taksa", lek7: "lek7" }; // relock3, relock5, relock6 (S52), relock8 (S56)
+    numbers: "numbers", taksa: "taksa", lek7: "lek7", lifegraph: "lifegraph", luckycolor: "luckycolor",
+    planner: "planner" }; // relock3, relock5, relock6 (S52), relock8 (S56), relock9 (S57)
   for (const lang of ["en", "zh", "ja", "fr"]) for (const domain of Object.keys(SYSTEM_OF)) {
     const p = page({ lang });
     p.doc.documentElement.attrs.lang = lang;

@@ -69,3 +69,9 @@ e83c92880c4ac5d94bd3761406d48a9ab8b0e1858320a12fac62805d9b3ea117  tests/unit/dee
 1787c0d1667fe63721a3aef5f1add1cc2737c79a0d1fb18b48017a741ca53467  relock11/REASON.txt
 19c373ce5a0605e4fc8572cfd325e5910972ed62900c1bbfc941d8c38c095142  tests/unit/deep-s42j-1218.test.js  # repo file (same commit as lock 2026-12-22T15:36:06Z; field: ~/LENSIQ-field/evals/deep-s42j-1218/relock11/tests/unit/deep-s42j-1218.test.js)
 # field only relock11/REASON.txt (lock 2026-12-22T15:36:06Z: no repo file uses it)
+# RE-LOCK relock12 (2026-12-22, branch integ-deep-s57-1222 on main f17e1802, S57 team EN / ZH, Fable content PASS): planner / luckycolor / lifegraph / numbers EN / ZH + feng shui fix10 / new3 ... full reason: ~/LENSIQ-field/evals/deep-s42j-1218/relock12/REASON.txt
+# locked 2026-12-22T17:12:57Z (tools/eval-guard.mjs lock, 2 files)
+bf82788aa41c00a668b4a841265d98b49f69e32bb3e6de46ab19f2a0eded6394  relock12/tests/unit/deep-s42j-1218.test.js
+c40103d34ac093072d6b1373b6dc8b26f696f1b978e5a4a24ebfa8da365fa29d  relock12/REASON.txt
+bf82788aa41c00a668b4a841265d98b49f69e32bb3e6de46ab19f2a0eded6394  tests/unit/deep-s42j-1218.test.js  # repo file (same commit as lock 2026-12-22T17:12:57Z; field: ~/LENSIQ-field/evals/deep-s42j-1218/relock12/tests/unit/deep-s42j-1218.test.js)
+# field only relock12/REASON.txt (lock 2026-12-22T17:12:57Z: no repo file uses it)

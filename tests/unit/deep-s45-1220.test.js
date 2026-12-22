@@ -50,6 +50,11 @@
 //   rows 13688, rejected 196 (EN / ZH 99 -> 157), the EN / ZH reject rule pattern WIDENED by R12-dup-near / R13-foreign (existing rules; listed for
 //   Fable), missing 799; T3 PIN pet / taksa / lek7 / numbers all-language digests follow the import (+ EN / ZH files; Thai unchanged, pinned in
 //   deep-s56-1222 T2).
+// RE-LOCK relock9 (2026-12-22, slot S57 deep-s57-1222 on main f17e1802, coordinator brief S57, Fable content PASS on lang-team/: team EN / ZH for
+//   planner, luckycolor, lifegraph, numbers gaps + feng shui fix10 / new3 under ?beta=1; ~/LENSIQ-field/evals/deep-s45-1220/relock9/): T1 Thai
+//   fengshui 1596 -> 1623 (fix10 + new3), numbers EN / ZH 368 -> 617, + planner 252 / 252, luckycolor 99 / 99, lifegraph 96 / 96 EN / ZH, rows 15107,
+//   rejected 178, the Thai fengshui rejects 18 -> 0, missing 274; T3 all-language digests of fengshui, numbers, planner, luckycolor, lifegraph follow
+//   the S57 import (the other systems unchanged). Nothing loosened.
 const test = require("node:test");
 const assert = require("node:assert/strict");
 const fs = require("node:fs");
@@ -83,18 +88,19 @@ const FIX7 = ["face.zone.lower.family.na", "face.zone.balanced.overview.na", "fa
 test("T1 Thai counts unchanged from S42p; EN / ZH counts; only EN / ZH R08 / R09 rejects (relock1)", () => {
   assert.deepEqual(Object.keys(INDEX.files), ALL);
   const count = s => ROWS.filter(r => r.system === s && r.lang === "th").length; // relock1 (S44c): the Thai rows, unchanged
-  assert.deepEqual(ALL.map(count), [1092, 56, 84, 267, 348, 207, 147, 210, 153, 384, 63, 324, 99, 96, 252, 624, 147, 1596]); // relock3: + compatn; relock7: + fengshui
+  assert.deepEqual(ALL.map(count), [1092, 56, 84, 267, 348, 207, 147, 210, 153, 384, 63, 324, 99, 96, 252, 624, 147, 1623]); // relock3: + compatn; relock7: + fengshui; relock9
   // relock1 (S44c, OWNER APPROVED entry 189): + the EN / ZH rows of the five systems; 347 EN / ZH rows rejected (R08 / R09 only)
   const lc = (s, l) => ROWS.filter(r => r.system === s && r.lang === l).length;
   assert.deepEqual(["tarot", "birthday", "zodiac", "palm", "face"].map(s => [lc(s, "en"), lc(s, "zh")]), [[1092, 1092], [56, 56], [84, 84], [267, 267], [348, 348]]);
   assert.deepEqual(["astro", "iching", "compat", "compatn"].map(s => [lc(s, "en"), lc(s, "zh")]), [[202, 205], [191, 207], [140, 134], [141, 138]]); // relock5
   assert.deepEqual([lc("dream", "en"), lc("dream", "zh")], [304, 303]); // relock6 (S52)
-  assert.deepEqual(["pet", "taksa", "lek7", "numbers"].map(s => [lc(s, "en"), lc(s, "zh")]), [[132, 133], [378, 375], [63, 63], [368, 368]]); // relock8 (S56)
-  assert.equal(ROWS.length, 13688); // relock6, relock7; relock8 (S56)
-  assert.equal(MAN.totals.rows, 13688); // relock8 (S56)
-  assert.equal(MAN.import.rejected.length, 196); // relock6, relock7 (+ 18 Thai fengshui); relock3: + 11 Thai compatn rows; relock8 (S56)
+  assert.deepEqual(["pet", "taksa", "lek7", "numbers"].map(s => [lc(s, "en"), lc(s, "zh")]), [[132, 133], [378, 375], [63, 63], [617, 617]]); // relock8 (S56), relock9
+  assert.deepEqual(["planner", "luckycolor", "lifegraph"].map(s => [lc(s, "en"), lc(s, "zh")]), [[252, 252], [99, 99], [96, 96]]); // relock9 (S57)
+  assert.equal(ROWS.length, 15107); // relock6, relock7; relock8 (S56); relock9 (S57)
+  assert.equal(MAN.totals.rows, 15107); // relock8 (S56); relock9 (S57)
+  assert.equal(MAN.import.rejected.length, 178); // relock6, relock7 (+ 18 Thai fengshui); relock3: + 11 Thai compatn rows; relock8 (S56); relock9 (S57)
   const fsr = MAN.import.rejected.filter(x => /^fengshui\..*\.na$/.test(x.row_id)); // relock7 (S54): the Thai fengshui rejects, R07 / R08 / R09 only
-  assert.equal(fsr.length, 18);
+  assert.equal(fsr.length, 0); // relock9 (S57): fix10 replaced all 18
   assert.ok(fsr.every(x => x.rules.every(r => /^R0[789]-/.test(r))), "relock7: fengshui rejects");
   const cn = MAN.import.rejected.filter(x => /^compatn\..*\.na$/.test(x.row_id)), enzh = MAN.import.rejected.filter(x => !cn.includes(x) && !fsr.includes(x)); // relock7
   assert.equal(cn.length, 21); // relock4 (S48), relock6 (S52)
@@ -102,7 +108,7 @@ test("T1 Thai counts unchanged from S42p; EN / ZH counts; only EN / ZH R08 / R09
   assert.equal(enzh.length, 157); // relock6, relock8
   assert.ok(enzh.every(x => /\.(en|zh)$/.test(x.row_id) &&
     x.rules.every(r => /^(R0[789]-|R04-replace-orphan$|R02-ambiguous$|R10-latin$|R14-devnote$|R12-dup-near$|R13-foreign$)/.test(r)))); // relock5, relock8: widened
-  assert.equal(MAN.import.missing.length, 799); // relock6, relock7 (+ 27 fengshui); relock3: + 11 compatn keys; relock8 (S56)
+  assert.equal(MAN.import.missing.length, 274); // relock6, relock7 (+ 27 fengshui); relock3: + 11 compatn keys; relock8 (S56); relock9 (S57)
 });
 
 test("T2 the fix7 rows are committed; the author-style phrases are gone from every row", () => {
@@ -121,8 +127,8 @@ test("T3 per-system digests of the S45 import", () => {
   const PIN = { tarot: "tn9h45KKAaQmWEcgJI_s_b", birthday: "CoiUD-oOTTqdKr2hjO3s7G", zodiac: "AXSgFjUGCSQEALL3k-A6z8", palm: "_VwjMTZZcM_cYXb2zEhMWH",
     face: "GcAzy5EmXoKIGgiaE5i5ik", astro: "GO7sZbHiZ0wyZh9CTawabu", compat: "lVA4JeaEauUPPUwQxKBQhl", iching: "oxA21QpLhrOrQFFBA4ZGCi",
     pet: "ZMTa656PgouXfmeZyyATYw", taksa: "Jlgja-MhptKevGiNbnXZmA", lek7: "B09LqlDHNY1Ot8e_HCK-3P", dream: "4VyZHAMeEn0FmkgVVU63vV",
-    luckycolor: "lmyBJIaG7nwbblGNz5dMOe", lifegraph: "g_C-HPx2w_n5NVfiU3s9lm", planner: "jHXmqsg9qvxeQZWfx0SzwA", numbers: "31_hDk4aB2it9_plWh_Msa",
-    compatn: "JKjfhk7CidRVcoSX-izPdU", fengshui: "MQs55KComSWsCFiC6R9uI5" }; // relock3; relock5; relock6: tarot / birthday / dream / compatn; relock7: + fengshui
+    luckycolor: "SlS3sUOrfyMy8HXGe7hzc1", lifegraph: "D_aSgSNCUUbkpKCif5tjmq", planner: "pW6c1J26d63h2QCHrHO2P1", numbers: "P5cA78nzksuVPox0AuTnJt",
+    compatn: "JKjfhk7CidRVcoSX-izPdU", fengshui: "75L85HDRqC9X0NwK72xndd" }; // relock3; relock5; relock6: tarot / birthday / dream / compatn; relock7: + fengshui; relock9 (S57)
   const got = {};
   for (const [s, L] of Object.entries(INDEX.files)) {
     const h = crypto.createHash("sha256");

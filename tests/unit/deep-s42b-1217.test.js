@@ -72,6 +72,10 @@
 //   (partial) under ?beta=1, fourteen systems with EN / ZH; ~/LENSIQ-field/evals/deep-s42b-1217/relock11/): S2 ?v only: fortune-deep.js?v=9 -> ?v=10
 //   (same 17 pages, same order); S10d the Thai-only system of the English case is lifegraph (taksa holds EN rows now): same assertions (nothing
 //   drawn, nothing fetched). Equal.
+// RE-LOCK relock12 (2026-12-22, slot S57 deep-s57-1222 on main f17e1802, coordinator brief S57, Fable content PASS on lang-team/: team EN / ZH for
+//   planner, luckycolor, lifegraph, numbers gaps + feng shui fix10 / new3 under ?beta=1; ~/LENSIQ-field/evals/deep-s42b-1217/relock12/): S2
+//   fortune-deep.js?v=10 -> ?v=11 (pin only); S10d the Thai-only stand-in lifegraph -> fengshui (lifegraph holds EN / ZH rows now; fengshui is the
+//   only Thai-only system with a reading). Nothing loosened.
 const test = require("node:test");
 const assert = require("node:assert/strict");
 const fs = require("node:fs");
@@ -148,19 +152,19 @@ test("S1 the switch: its own default-false line; off for a normal visitor, a kio
   }
 });
 
-test("S2 beta: on, and fortune-deep.js?v=10 once on the 17 reading pages only (relock5, relock9, relock10); no page, nav.js or sw.js names it", () => {
+test("S2 beta: on, and fortune-deep.js?v=11 once on the 17 reading pages only (relock5, relock9, relock10, relock12); no page, nav.js or sw.js names it", () => {
   for (const p of ALL_PAGES) {
     const name = p.replace(/\.html$/, "");
     const doc = fakeDoc();
     const win = runConfig({ doc, page: p, search: "?beta=1" });
     assert.equal(win.LENSIQ_FORTUNE_DEEP, true, p + ": on in beta");
     const s = scripts(doc).filter(x => /fortune-deep/.test(x));
-    assert.deepEqual(s, DEEP_PAGES.includes(name) ? ["fortune-deep.js?v=10"] : [], p + ": " + s.join(","));
+    assert.deepEqual(s, DEEP_PAGES.includes(name) ? ["fortune-deep.js?v=11"] : [], p + ": " + s.join(","));
     if (DEEP_PAGES.includes(name)) {
-      const again = fakeDoc(["fortune-deep.js?v=10"]);
+      const again = fakeDoc(["fortune-deep.js?v=11"]);
       runConfig({ doc: again, page: p, search: "?beta=1" });
       assert.deepEqual(scripts(again).filter(x => /fortune-deep/.test(x)), [], p + ": not twice");
-      const all = scripts(doc), i = all.indexOf("fortune-deep.js?v=10");
+      const all = scripts(doc), i = all.indexOf("fortune-deep.js?v=11");
       // relock4: luckycolor / planner have no paid layer; there fortune-ai.js (its filters) comes first, exactly once
       // relock5: compat / petread have no paid layer and get no fortune-ai.js from the config: fortune-deep.js is the first script added
       const own2 = ["compat", "petread"].includes(name);
@@ -496,9 +500,9 @@ test("S10d nothing drawn and nothing thrown: no data for the language, crisis / 
   assert.equal(deepBlock(en.container).length, 0, "en: nothing");
   // relock6 (S44b, owner entry 189): zodiac holds EN rows now, so an English reading reads the index; this index names no EN file
   assert.deepEqual(en.requests.map(r => new URL(r.url).pathname), ["/lq/deep/index.json"], "en: the index only, no area file (relock6)");
-  const aw = deepFile(DP.fileOf(INDEX, "lifegraph", "th", "work")); // relock8 (S49); relock11 (S56): taksa holds EN rows now; lifegraph is Thai only
+  const aw = deepFile(DP.fileOf(INDEX, "fengshui", "th", "work")); // relock8 (S49); relock11 (S56); relock12 (S57): lifegraph holds EN rows now; fengshui is Thai only
   const enAstro = page({ lang: "en" });
-  await enAstro.reading({ domain: "lifegraph", topic: "work", items: [{ id: Object.keys(aw.items)[0], strength: 0.84 }] });
+  await enAstro.reading({ domain: "fengshui", topic: "work", items: [{ id: Object.keys(aw.items)[0], strength: 0.84 }] });
   assert.equal(deepBlock(enAstro.container).length, 0, "astro en: nothing (relock6)");
   assert.equal(enAstro.requests.length, 0, "astro en: nothing fetched, not even the index (relock6: a Thai-only system)");
   const cr = page({ allow: () => false });

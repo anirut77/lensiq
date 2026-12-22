@@ -83,6 +83,11 @@
 //   fortune.html / horoscope.html / iching.html ...) re-pinned to their new bytes: the pages' lensiq-config.js?v=42 -> ?v=43, lensiq-config.js
 //   fortune-deep.js?v=9 -> ?v=10; each changed page / tool / script differs from main only in those ?v pins (checked); normal visitors get the same
 //   scripts as on main. No assertion changed, no pin removed.
+// RE-LOCK relock32 (2026-12-22, slot S57 deep-s57-1222 on main f17e1802, coordinator brief S57, Fable content PASS on lang-team/: team EN / ZH for
+//   planner, luckycolor, lifegraph, numbers gaps + feng shui fix10 / new3 under ?beta=1; ~/LENSIQ-field/evals/ux-s13-say-1214/relock32/): S57 pins
+//   only: 9 files (dream.html / fortune.html / horoscope.html / iching.html ...) re-pinned to their new bytes: the pages' lensiq-config.js?v=43 ->
+//   ?v=44, lensiq-config.js fortune-deep.js?v=10 -> ?v=11; each changed page / tool / script differs from main only in those ?v pins (checked);
+//   normal visitors get the same scripts as on main. No assertion changed, no pin removed.
 "use strict";
 // tests/unit/ux-s13-say-1214.test.js — UX slot S13 (owner inbox entry 131, phase 1): "ฟังหมอฮู้อ่าน", read the fortune result
 // aloud with the browser's own speech (window.speechSynthesis), inside S3's result frame (lensiq-ux-result.js), behind the ONE
@@ -532,16 +537,16 @@ test("A8 switch OFF: zero bytes, zero requests; speech never touched", () => {
     assert.deepEqual(touched, [], "nothing touched with LQUX " + (LQUX ? "off" : "missing"));
   }
   const PIN = {
-    "tarot.html": "f9885d42f32fd9ff9131555c501ecea2300d962fa328d2ae85bf64fe60e8280a",
-    "zodiac.html": "f578542998e71b1af994d509756d56621c2d43db1c832829d9be0d5dd6766b0e",
-    "horoscope.html": "4318a69e75b4d6ccff0139051b4901f0712c33d48b3f81e3b5692ceac2cd58b7",
-    "numbers.html": "e41e45e9ca86bc385137e815c84347ca923a94f56f36081c95af3d97b80c1082",
-    "iching.html": "997b100acd868b85d2dfa74018a840c6f5406806bad1b5e0dffca49a10f968e0",
-    "dream.html": "a5c332e0a6b9035b23afdf49b859eff793dfd2c007ca3c1b832a109d02509e84",
-    "luckycolor.html": "22810267e8de9f6f0143d051d27a731042a74c4593d4c8c89ecbef2d7ca51234",
-    "fortune.html": "07267530ed1c72128c3b315bfa263478e13bdc8e95f94da7eb847b266fae6f51",
+    "tarot.html": "df7172fbfcafbc4f9a4ae529adea0a3d22696ce66bcbe826c6feabb96f459611",
+    "zodiac.html": "099608e399ca28d7d07d33b642e5899838a65bc08eb9a47549c33715697c2d7b",
+    "horoscope.html": "dfe5eafc43e69af371b7ebcc7bbb2bf03b490768641c22f33557c4156342679e",
+    "numbers.html": "e07b15a59b6fd96e0fe10512e2fee3c05a077ac677ad3c7c424c18b578af53e9",
+    "iching.html": "51cfaf5e43097dfd1248ef4e0f144f851c8be90c84d5b434f1b7e9e04437df41",
+    "dream.html": "dd927e94ec6a24a4a827a4acbaeca92e822f3e4f5448e3a70459218aa88cc66d",
+    "luckycolor.html": "8d85f95ef18f0f5e45c4b7604ff5ddaef3a6c190a9d06a78ac0ba7774d246ae6",
+    "fortune.html": "6676628844bc7e15d784492401debed44d93f214620062916969f605a1126165",
     "lensiq-ux.js": "2fbf9039838292d19a40ea743e2e2ba347289742dad283864b027b379881a324", // relock12 (?v=4 only), relock14 (?v=5 only)
-    "lensiq-config.js": "73e471362bec77aea1ee8bf4a9219aba87815e63b9e9891a8552f5ca2b48ab40",
+    "lensiq-config.js": "26272eee7e4da84a2d853e89e4455a2f765d5af82cfc819943a2af5ad4ad165a",
     "nav.js": "a845a62e0b65b9957e5bdcfba15b8303a39072ab9e372c1dc0254c347e6fd3f0",
     // relock22 (S42h, owner entry 176, parked 151): build-site re-pinned: deep/ system segment [a-z][a-z0-9]* (lek7), nothing else
     "tools/build-site.mjs": "bb9835e1c2b5f0254091b92a90fd8fe244ecd4e66beb13f246c569f7fc297eac",

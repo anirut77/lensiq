@@ -47,6 +47,10 @@
 //   (partial) under ?beta=1, fourteen systems with EN / ZH; ~/LENSIQ-field/evals/deep-s42j-1218/relock11/): J1 counts of the S56 import: rows 11808
 //   -> 13688 (Thai unchanged), rejected 138 -> 196, byRule = the S56 map (+ R13-foreign / R12-dup-near / R07-time / R09-certainty: existing rules),
 //   missing 171 -> 799. Counts only.
+// RE-LOCK relock12 (2026-12-22, slot S57 deep-s57-1222 on main f17e1802, coordinator brief S57, Fable content PASS on lang-team/: team EN / ZH for
+//   planner, luckycolor, lifegraph, numbers gaps + feng shui fix10 / new3 under ?beta=1; ~/LENSIQ-field/evals/deep-s42j-1218/relock12/): J1 Thai
+//   fengshui 1596 -> 1623 (fix10 + new3), rows 13688 -> 15107, rejected 196 -> 178, byRule = the S57 map (the four fengshui rule counts gone),
+//   missing 799 -> 274. Nothing loosened.
 const test = require("node:test");
 const assert = require("node:assert/strict");
 const fs = require("node:fs");
@@ -83,18 +87,19 @@ test("J1 counts of this import", () => {
   // relock1 (S42l, standing approval owner entry 173): the counts of the S42l import
   // relock2 (S42m, owner entry 183 + standing approval 173): the counts of the S42m import (24 compat / pet re-id rows accepted)
   // relock3 (S42p, standing approval owner entry 173; fix6 of owner entry 184): the counts of the S42p import
-  assert.deepEqual(ALL.map(count), [1092, 56, 84, 267, 348, 207, 147, 210, 153, 384, 63, 324, 99, 96, 252, 624, 147, 1596]); // relock6: + compatn; relock10: + fengshui
+  assert.deepEqual(ALL.map(count), [1092, 56, 84, 267, 348, 207, 147, 210, 153, 384, 63, 324, 99, 96, 252, 624, 147, 1623]); // relock6: + compatn; relock10: + fengshui; relock12
   // relock4 (S44b, OWNER APPROVED entry 189): + the EN / ZH rows of the five systems; the Thai counts above unchanged
   const lc = (s, l) => ROWS.filter(r => r.system === s && r.lang === l).length;
   assert.deepEqual(["tarot", "birthday", "zodiac", "palm", "face"].map(s => [lc(s, "en"), lc(s, "zh")]), [[1092, 1092], [56, 56], [84, 84], [267, 267], [348, 348]]);
-  assert.equal(ROWS.length, 13688); // relock9, relock10; relock11 (S56)
-  assert.equal(MAN.totals.rows, 13688); // relock11 (S56)
-  assert.equal(MAN.import.rejected.length, 196); // relock9, relock10 (+ 18 fengshui); // relock4: EN / ZH rows failing R08 / R09 stay rejected (S46); relock6: + 11 compatn; relock11 (S56)
+  assert.equal(ROWS.length, 15107); // relock9, relock10; relock11 (S56); relock12 (S57)
+  assert.equal(MAN.totals.rows, 15107); // relock11 (S56); relock12 (S57)
+  // relock9, relock10 (+ 18 fengshui); // relock4: EN / ZH rows failing R08 / R09 stay rejected (S46); relock6: + 11 compatn; relock11 (S56); relock12 (S57)
+  assert.equal(MAN.import.rejected.length, 178);
   const byRule = {};
   for (const x of MAN.import.rejected) for (const r of x.rules) byRule[r] = (byRule[r] || 0) + 1;
-  assert.deepEqual(byRule, { "R08-unsafe": 62, "R08-hardlimit": 13, "R02-ambiguous": 78, "R10-latin": 4, "R14-devnote": 18, "R09-finance": 9, "R09-purchase": 2,
-    "R09-medical": 5, "R02-item": 15, "R12-dup-exact": 20, "R07-deep": 1, "R13-foreign": 1, "R12-dup-near": 3, "R07-time": 1, "R09-certainty": 2 }); // relock4, relock6, relock10
-  assert.equal(MAN.import.missing.length, 799); // relock9, relock10 (+ 27 fengshui); // relock4: + the EN / ZH coverage gaps; relock6: + 11 compatn keys; relock11 (S56)
+  assert.deepEqual(byRule, { "R08-unsafe": 46, "R08-hardlimit": 10, "R02-ambiguous": 78, "R10-latin": 4, "R14-devnote": 18, "R09-finance": 9, "R09-purchase": 2,
+    "R09-medical": 4, "R02-item": 15, "R12-dup-exact": 20, "R13-foreign": 1, "R12-dup-near": 3, "R07-time": 1, "R09-certainty": 2 }); // relock4, relock6, relock10
+  assert.equal(MAN.import.missing.length, 274); // relock9, relock10 (+ 27 fengshui); // relock4: + the EN / ZH coverage gaps; relock6: + 11 compatn keys; relock11 (S56); relock12 (S57)
   const have = new Set(ROWS.map(r => r.row_id));
   for (const x of MAN.import.rejected) assert.ok(!have.has(x.row_id), "rejected but committed: " + x.row_id);
 });

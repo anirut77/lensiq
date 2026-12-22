@@ -45,6 +45,10 @@
 // RE-LOCK relock7 (2026-12-22, slot S56 deep-s56-1222 on main dc0414d8, owner entry 199: EN / ZH deep rows for pet, taksa, lek7 and numbers (partial)
 //   under ?beta=1, fourteen systems with EN / ZH; ~/LENSIQ-field/evals/deep-s42n-1219/relock7/): N1 ?v only: fortune-deep.js?v=9 -> ?v=10 (same 17
 //   pages, same order). No other assert changed.
+// RE-LOCK relock8 (2026-12-22, slot S57 deep-s57-1222 on main f17e1802, coordinator brief S57, Fable content PASS on lang-team/: team EN / ZH for
+//   planner, luckycolor, lifegraph, numbers gaps + feng shui fix10 / new3 under ?beta=1; ~/LENSIQ-field/evals/deep-s42n-1219/relock8/): N1
+//   fortune-deep.js?v=10 -> ?v=11 (pin only); N7 luckycolor / planner hold team EN / ZH rows now: an EN / ZH page draws one block from the index and
+//   its own language's files only (lang attribute checked); any other language still draws and fetches nothing. Nothing loosened.
 const test = require("node:test");
 const assert = require("node:assert/strict");
 const fs = require("node:fs");
@@ -99,7 +103,7 @@ const ALL_PAGES = fs.readdirSync(ROOT).filter(f => f.endsWith(".html"));
 const deepScripts = doc => scripts(doc).filter(s => /fortune-deep/.test(s));
 const faScripts = doc => scripts(doc).filter(s => /fortune-ai/.test(s));
 
-test("N1 config: off by default; never kiosk / booth / customer bundle; beta: fortune-ai.js then fortune-deep.js?v=10 on luckycolor / planner", async () => {
+test("N1 config: off by default; never kiosk / booth / customer bundle; beta: fortune-ai.js then fortune-deep.js?v=11 on luckycolor / planner", async () => {
   assert.ok(FA_V, "tarot.html names fortune-ai.js?v=");
   for (const p of ALL_PAGES) {
     const doc = fakeDoc();
@@ -120,8 +124,8 @@ test("N1 config: off by default; never kiosk / booth / customer bundle; beta: fo
       assert.deepEqual(faScripts(doc).concat(deepScripts(doc)), [], "customer bundle " + name);
     }
     const doc = fakeDoc(), all = (runConfig({ doc, page: name + ".html", search: "?beta=1" }), scripts(doc));
-    const a = all.indexOf("fortune-ai.js?v=" + FA_V), b = all.indexOf("fortune-deep.js?v=10");
-    assert.ok(a >= 0 && b > a, name + ": fortune-ai.js?v=" + FA_V + " then fortune-deep.js?v=10: " + all.join(","));
+    const a = all.indexOf("fortune-ai.js?v=" + FA_V), b = all.indexOf("fortune-deep.js?v=11");
+    assert.ok(a >= 0 && b > a, name + ": fortune-ai.js?v=" + FA_V + " then fortune-deep.js?v=11: " + all.join(","));
     assert.equal(all.filter(s => /fortune-(ai|deep)/.test(s)).length, 2, name + ": once each");
     const had = fakeDoc();
     runConfig({ doc: had, page: name + ".html", search: "?beta=1", fa: true });
@@ -134,9 +138,9 @@ test("N1 config: off by default; never kiosk / booth / customer bundle; beta: fo
     const name = p.replace(/\.html$/, "");
     if (!["luckycolor", "planner"].includes(name)) assert.deepEqual(faScripts(doc), [], p + ": no fortune-ai.js from the config");
     const s = deepScripts(doc);
-    if (s.length) { deepOn.push(name); assert.deepEqual(s, ["fortune-deep.js?v=10"], p); }
+    if (s.length) { deepOn.push(name); assert.deepEqual(s, ["fortune-deep.js?v=11"], p); }
   }
-  assert.deepEqual(deepOn.sort(), PAGES.slice().sort(), "fortune-deep.js?v=10 on exactly the 17 reading pages (relock1, relock6)");
+  assert.deepEqual(deepOn.sort(), PAGES.slice().sort(), "fortune-deep.js?v=11 on exactly the 17 reading pages (relock1, relock6)");
   for (const f of ALL_PAGES.concat(["nav.js", "sw.js"])) assert.doesNotMatch(read(f), /fortune-deep|["'`(/]deep\/|deep\/(index|manifest)\.json/, f);
   for (const f of ["luckycolor.html", "planner.html"]) assert.doesNotMatch(read(f), /fortune-ai\.js/, f + ": the page itself never names fortune-ai.js");
 });
@@ -371,12 +375,18 @@ test("N6 3-item card: up to 3 distinct items with a row, each headed by the page
   assert.equal(deepBlock(ai.container).length, 0, "numbers AI-mode: nothing"); assert.equal(ai.requests.length, 0);
 });
 
-test("N7 languages on luckycolor / planner: English, Chinese or other draws nothing and fetches nothing", async () => {
+test("N7 languages on luckycolor / planner: English / Chinese draw their own language's rows (relock8, S57); any other language draws and fetches nothing", async () => {
   for (const lang of ["en", "zh", "ja"]) for (const f of [luckyFacts("work", 3), { domain: "planner", topic: "overall", items: [{ id: "pl.ev.move", strength: 1 }] }]) {
     const p = page({ lang });
     p.doc.documentElement.attrs.lang = lang;
     await p.show(f);
-    assert.equal(deepBlock(p.container).length, 0, lang + " " + f.domain); assert.equal(p.requests.length, 0, lang + " " + f.domain + ": no request");
+    if (lang === "ja") { assert.equal(deepBlock(p.container).length, 0, lang + " " + f.domain); assert.equal(p.requests.length, 0, lang + " " + f.domain + ": no request"); continue; }
+    // relock8 (S57): the team EN / ZH rows: drawn, from the index and this language's own files only, marked with its language
+    const got = p.requests.map(r => new URL(r.url).pathname.replace(/^\/lq\/deep\//, ""));
+    assert.equal(deepBlock(p.container).length, 1, lang + " " + f.domain + ": drawn");
+    assert.equal(got[0], "index.json", lang + " " + f.domain);
+    assert.ok(got.length >= 2 && got.slice(1).every(x => x.startsWith(f.domain + "/" + lang + "/")), lang + " " + f.domain + ": own files only: " + got.join());
+    assert.equal(deepBlock(p.container)[0].getAttribute("lang"), lang === "zh" ? "zh-Hans" : "en", lang + " " + f.domain);
   }
 });
 

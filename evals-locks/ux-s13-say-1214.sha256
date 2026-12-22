@@ -123,3 +123,9 @@ a53f1094a3283695ae47cfb7cf89f91e2d6481c9762bc75e8d339a18707acb57  relock29/REASO
 3c7150ba16f10ae259749c1b420ad7fc794d0d21595a27d9cf4f87055ce9f68c  relock31/REASON.txt
 3537f9fe5e550c3d9a5ec909698a3b9185a5c778d17a12e721f26085585787f1  tests/unit/ux-s13-say-1214.test.js  # repo file (same commit as lock 2026-12-22T15:44:42Z; field: ~/LENSIQ-field/evals/ux-s13-say-1214/relock31/tests/unit/ux-s13-say-1214.test.js)
 # field only relock31/REASON.txt (lock 2026-12-22T15:44:42Z: no repo file uses it)
+# RE-LOCK relock32 (2026-12-22, branch integ-deep-s57-1222 on main f17e1802, S57 team EN / ZH, Fable content PASS): planner / luckycolor / lifegraph / numbers EN / ZH + feng shui fix10 / new3 ... full reason: ~/LENSIQ-field/evals/ux-s13-say-1214/relock32/REASON.txt
+# locked 2026-12-22T17:19:54Z (tools/eval-guard.mjs lock, 2 files)
+2e98ff8b1c1a35f8a875a51c13d19c044d6812e8be2a909d946ce86f8d746852  relock32/tests/unit/ux-s13-say-1214.test.js
+c1876629b2d25327a8999883ea1b0b72b4f98cf839b5def1021dc7f765904910  relock32/REASON.txt
+2e98ff8b1c1a35f8a875a51c13d19c044d6812e8be2a909d946ce86f8d746852  tests/unit/ux-s13-say-1214.test.js  # repo file (same commit as lock 2026-12-22T17:19:54Z; field: ~/LENSIQ-field/evals/ux-s13-say-1214/relock32/tests/unit/ux-s13-say-1214.test.js)
+# field only relock32/REASON.txt (lock 2026-12-22T17:19:54Z: no repo file uses it)
