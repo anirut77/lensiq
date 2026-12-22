@@ -189,7 +189,10 @@
     for (var i = 0; i < r.children.length; i++) {
       var c = r.children[i];
       if (c.classList.contains("lq-beta") || c.matches(HELP)) continue;
-      if ((c.textContent || "").trim().length > 40) return true;
+      // S58: a Chinese / Japanese / Korean character counts as three (one character carries about a word; the ZH luckycolor rows
+      // are 10-28 characters long, so under the 40-character rule they never got the box)
+      var s = (c.textContent || "").trim();
+      if (s.length + 2 * (s.match(/[\u3040-\u30ff\u3400-\u9fff\uac00-\ud7af\uf900-\ufaff]/g) || []).length > 40) return true;
     }
     return false;
   }

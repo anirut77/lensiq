@@ -363,6 +363,12 @@
   const q = (s, r) => { try { return (r || doc).querySelector(s); } catch (e) { return null; } };
   const vis = e => { if (!e || !e.isConnected) return false; for (let a = e; a; a = a.parentElement) { if (a.hidden) return false; const c = root.getComputedStyle(a); if (c.display === "none" || c.visibility === "hidden") return false; } return true; };
   const txt = e => clean(e ? e.textContent : "");
+  /** the result's text without the deep block / tester box inside it (they change as the reader opens areas, not as a new reading) */
+  const readingText = e => {
+    let s = e ? String(e.textContent || "") : "";
+    try { for (const x of e.querySelectorAll(".lq-deep, .lq-beta")) s = s.replace(String(x.textContent || ""), ""); } catch (err) { /* keep the whole text */ }
+    return clean(s);
+  };
   const noLabel = e => { if (!e) return ""; const c = e.cloneNode(true); const b = c.querySelector("b, strong"); if (b && c.firstElementChild === b) b.remove(); return clean(c.textContent); };
 
   /* what the result says (read only) */
@@ -456,8 +462,9 @@
       });
       state.set(r.root, st);
     }
-    // a new reading folds again
-    const t = txt(el); if (!fresh && t !== st.text && r.fold !== false) st.fold = true;
+    // a new reading folds again; the deep block and the tester box are not the reading (S58, UX issue 171: a deep area that opens
+    // and loads its rows must not fold the reading again)
+    const t = readingText(el); if (!fresh && t !== st.text && r.fold !== false) st.fold = true;
     if (!fresh && t !== st.text && SPK.r === r.root) sayStop(); // a new reading: stop reading the old one
     st.text = t;
     if (el.previousElementSibling !== st.top) el.before(st.top);
