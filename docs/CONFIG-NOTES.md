@@ -308,6 +308,11 @@ language's rows. compat-ui.js is unchanged (it already redraws on the language e
 files are lazy-loaded per system x language x area and never precached); the per-file caps are unchanged. Tests:
 tests/unit/deep-s49-1221.test.js.
 
+S52 (owner entry 196): `fortune-deep.js?v=8` (was `?v=7`), still only in the `?beta=1` block with the switch OFF by default; pages
+load `lensiq-config.js?v=41`. `deep/` now also holds English and Chinese dream rows, so `LANGS_OF` names ten systems with th / en / zh;
+an English / Chinese dream reading draws its own language's rows. Codex fix9 (parked 167 items 1, 2, 4, 5, 6) is in the same import.
+Caps unchanged (24 MiB total, per-file caps), nothing precached. Tests: tests/unit/deep-s52-1222.test.js.
+
 ## Comments moved out of lensiq-config.js (2026-12-17, slot S42b, page weight: privacy.html headroom H1)
 
 Word for word, with the line each stood on before the move; no code changed.
