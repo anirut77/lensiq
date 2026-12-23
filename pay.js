@@ -16,7 +16,7 @@
   let staffOpen = false, pinMsg = "";
   let qrLibs = 0; // 0 = not asked, 1 = loading, 2 = ready, -1 = failed
 
-  /** @param {string} tag @param {string} [cls] @param {string} [txt] */
+  /** @param {string} tag @param {string} [cls] @param {string} [txt] @returns {any} */
   function el(tag, cls, txt) { const e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; }
   /** @param {string} src @param {() => void} done */
   function loadScript(src, done) {

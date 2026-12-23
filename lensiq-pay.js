@@ -13,7 +13,7 @@
  *   staffPinOk(entered, configured) / makePinGuard()    staff PIN check (placeholder never matches) and a 5-try lock-out
  *   slipFileOk(file) / hashBytes(buf)  slip image check; sha-256 hex (only a 16-character flag of it is stored, never the file)
  * Integration points for a reading page (not wired in v1, see docs/CONFIG-NOTES.md): fortune-paid.js allowed()/apply() would call
- * LQPay.isUnlocked("full" | "group" | "year" | "plus") before it locks a group; the buy button would open pay.html. */
+ * LQPay.isUnlocked("full" | "group" | "year" | "plus") before it locks a group; the buy button would open pay/index.html. */
 (function (root, factory) {
   const m = factory(root);
   if (typeof module !== "undefined" && module.exports) module.exports = m; else /** @type {any} */ (root).LQPay = m;
