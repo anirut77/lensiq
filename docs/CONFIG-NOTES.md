@@ -383,13 +383,13 @@ Word for word, with the line each stood on before the move; no code changed.
 ## S61: pay-ready scaffold, `LENSIQ_PAY_ON` (owner entry 200 item 1, 2026-12-23)
 
 A client-side scaffold for paying by PromptPay at the booth. **No backend, no payment provider, no network call, nothing uploaded**;
-no Cloudflare change. It is a new, unlinked page `pay.html` (noindex; not in nav.js, the sitemap, the service worker or any other
+no Cloudflare change. It is a new, unlinked page `pay/index.html` (in a sub-folder: root page lists are locked and nav.js is pinned) (noindex; not in nav.js, the sitemap, the service worker or any other
 page), so `lensiq-config.js` and every existing page are unchanged and keep their `?v=` pins. The switch and the owner values live in
-`lensiq-pay-config.js` (loaded by `pay.html` only):
+`lensiq-pay-config.js` (loaded by `pay/index.html` only):
 
 | value | shipped | what it does |
 |---|---|---|
-| `LENSIQ_PAY_ON` | `false` | false = `pay.html` shows one short "not open" note, loads no QR library, writes nothing; only a pre-set `true` turns it on |
+| `LENSIQ_PAY_ON` | `false` | false = `pay/index.html` shows one short "not open" note, loads no QR library, writes nothing; only a pre-set `true` turns it on |
 | `LENSIQ_PROMPTPAY_ID` | `"PROMPTPAY_ID_PLACEHOLDER"` | shop PromptPay ID; the placeholder (or an invalid value) draws no QR |
 | `LENSIQ_PRICES` | all `null` | baht per reading (`full`, `group`, `year`, `plus`); `null` shows "ราคายังไม่กำหนด" and draws no QR |
 | `LENSIQ_STAFF_PIN` | `"STAFF_PIN_PLACEHOLDER"` | staff PIN (4+ characters) typed on the booth screen; the placeholder never matches; 5 wrong tries lock for 60 s. It is in a public JS file: a booth convenience, not security |
@@ -403,7 +403,7 @@ so, and staff look in the bank app. A slip alone is honour-based: the owner may 
 API for other pages (`lensiq-pay.js`, `window.LQPay`): `isUnlocked(readingId)`, `unlock(readingId, "slip"|"staff")`, both a no-op
 (false) while the switch is off. **Not wired into any reading page in v1.** Integration points when the owner decides: `fortune-paid.js`
 `allowed()` / `apply()` (call `LQPay.isUnlocked("full"|"group"|"year"|"plus")` before a group is locked; its buy button
-`lq-paid-request` event would open `pay.html`; it already says "PromptPay without signing up, once sales open"). `fortune-paid.js` keeps its
+`lq-paid-request` event would open `pay/index.html`; it already says "PromptPay without signing up, once sales open"). `fortune-paid.js` keeps its
 own `PRICES` (the older approved list); `LENSIQ_PRICES` here is a separate placeholder set: reconcile when prices are decided.
 Tests: `tests/unit/pay-s61-1223.test.js`, `tests/e2e/pay-s61-1223.e2e.mjs`. The e2e forces the switch ON with an init script
 (`window.LENSIQ_PAY_ON = true` before the config runs), the same way other e2e files preset config globals.
