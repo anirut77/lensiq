@@ -1,0 +1,4 @@
+# locked 2026-12-23T00:28:02Z (tools/eval-guard.mjs lock, 2 files)
+6d602e2df9d799e1bcea057663e3ff002a6d46b12b63fcaa8b2d30c0807788ee  contrast-layout-s60-1223.e2e.mjs
+254e4359b5c0690c6e30e840bc96c5bd406efafd4538a133d44ae1e34313fdef  NOTE.txt
+6d602e2df9d799e1bcea057663e3ff002a6d46b12b63fcaa8b2d30c0807788ee  tests/e2e/contrast-layout-s60-1223.e2e.mjs  # repo file (same commit as lock 2026-12-23T00:28:02Z; field: ~/LENSIQ-field/evals/contrast-layout-s60-1223/contrast-layout-s60-1223.e2e.mjs)
