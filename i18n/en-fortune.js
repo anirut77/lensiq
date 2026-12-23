@@ -395,9 +395,11 @@
     note.hidden = false;
   }
   var obs = null;
-  function sync() {
+  // S65: the note waits for lq-lang (fired once every English sibling, en-kb-* included, has loaded or failed); shown at script
+  // run it flashed in before en-kb-*.js and became the EN LCP element (2.7-3.7 s, about +0.34 CLS)
+  function sync(e) {
     if (isEn()) {
-      mark(doc); showNote();
+      mark(doc); if (e && e.type === "lq-lang") showNote();
       if (!obs && typeof MutationObserver !== "undefined") {
         obs = new MutationObserver(function (recs) { for (var i = 0; i < recs.length; i++) for (var j = 0; j < recs[i].addedNodes.length; j++) { var n = recs[i].addedNodes[j]; if (n.nodeType === 1) { mark(n.parentNode || n); } } });
         obs.observe(doc.body, { childList: true, subtree: true });
