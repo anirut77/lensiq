@@ -1,0 +1,15 @@
+/* lensiq-pay-config.js — owner-filled values for the pay page (S61, owner entry 200 item 1). Loaded by pay.html only; every value
+ * below is a PLACEHOLDER. The page is a client-side scaffold: no backend, no payment provider, nothing is uploaded anywhere.
+ *   LENSIQ_PAY_ON            false = pay.html shows one short "not open" note and nothing else (only a pre-set `true` turns it on)
+ *   LENSIQ_PROMPTPAY_ID      the shop's PromptPay ID (10-digit mobile / 13-digit ID / 15-digit e-wallet). The placeholder text
+ *                            draws no QR. Owner fills this; never commit a real one to a public branch without deciding to.
+ *   LENSIQ_PRICES            baht per reading, null = "price not set yet" (the page never shows an invented price)
+ *   LENSIQ_STAFF_PIN         PIN staff type on the booth screen to confirm a payment (4+ characters); the placeholder never matches.
+ *                            It sits in a public JS file, so it is a booth convenience, not a security control.
+ *   LENSIQ_PAY_UNLOCK_HOURS  how long a reading stays unlocked on that device (1 to 720; default 24)
+ * Owner checklist: docs/CONFIG-NOTES.md (S61). */
+window.LENSIQ_PAY_ON = window.LENSIQ_PAY_ON === true;
+window.LENSIQ_PROMPTPAY_ID = window.LENSIQ_PROMPTPAY_ID || "PROMPTPAY_ID_PLACEHOLDER";
+window.LENSIQ_PRICES = window.LENSIQ_PRICES || { full: null, group: null, year: null, plus: null };
+window.LENSIQ_STAFF_PIN = window.LENSIQ_STAFF_PIN || "STAFF_PIN_PLACEHOLDER";
+window.LENSIQ_PAY_UNLOCK_HOURS = window.LENSIQ_PAY_UNLOCK_HOURS || 24;

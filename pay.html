@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self';
+  script-src 'self';
+  style-src 'self' 'unsafe-inline';
+  font-src 'self' data:;
+  img-src 'self' data: blob:;
+  media-src 'self' data: blob:;
+  connect-src 'self';
+  worker-src 'self' blob:;
+  manifest-src 'self';
+  object-src 'none';
+  base-uri 'self';
+  form-action 'self'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#0e1430">
+<meta name="color-scheme" content="light dark">
+<title>LENSIQ Pay</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='1' y='1' width='30' height='30' rx='9' fill='%230e1430'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="styles.css?v=24">
+<link rel="stylesheet" href="pay.css?v=1">
+</head>
+<body>
+<!-- Pay-ready scaffold (S61, owner entry 200 item 1). Not linked from the menu, the sitemap or the service worker. With
+     LENSIQ_PAY_ON false (the shipped default in lensiq-pay-config.js) it shows one short note and loads nothing else.
+     Everything is client side: no backend, no provider, nothing uploaded. All text comes from lensiq-pay.js (TH / EN / ZH). -->
+<header class="nav" id="siteNav"></header>
+<script src="nav.js?v=47"></script>
+<main id="payRoot" class="pay-main"></main>
+<script src="lensiq-pay-config.js?v=1"></script>
+<script src="lensiq-pay.js?v=1"></script>
+<script src="pay.js?v=1"></script>
+</body>
+</html>

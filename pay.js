@@ -1,0 +1,136 @@
+/* pay.js — pay.html controller (S61, owner entry 200 item 1). Client side only: lensiq-pay.js has the logic, this draws it.
+ * LENSIQ_PAY_ON not true -> one short note, nothing else: no plan list, no QR library, no storage write.
+ * Flow: choose a reading -> QR (only when the PromptPay ID and the price are both set) -> slip (read on this device, only a hash flag
+ * kept) or staff PIN -> that reading is unlocked on this device until it expires. Fixed tests: tests/e2e/pay-s61-1223.e2e.mjs. */
+(function () {
+  "use strict";
+  /** @type {any} */
+  const W = window;
+  const Pay = W.LQPay, root = document.getElementById("payRoot");
+  if (!Pay || !root) return;
+  const HTML_LANG = { th: "th", en: "en", zh: "zh-Hans" };
+  const NAME = { full: "planFull", group: "planGroup", year: "planYear", plus: "planPlus" };
+  const guard = Pay.makePinGuard();
+  /** @type {string|null} */
+  let plan = null;
+  let staffOpen = false, pinMsg = "";
+  let qrLibs = 0; // 0 = not asked, 1 = loading, 2 = ready, -1 = failed
+
+  /** @param {string} tag @param {string} [cls] @param {string} [txt] */
+  function el(tag, cls, txt) { const e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; }
+  /** @param {string} src @param {() => void} done */
+  function loadScript(src, done) {
+    const s = document.createElement("script");
+    s.setAttribute("src", src); s.onload = () => done(); s.onerror = () => { qrLibs = -1; render(); };
+    document.head.appendChild(s);
+  }
+  function needQr() {
+    if (qrLibs !== 0) return;
+    qrLibs = 1;
+    loadScript("vendor/qrcode-generator/qrcode.js?v=1", () => loadScript("lensiq-promptpay.js?v=1", () => { qrLibs = 2; render(); }));
+  }
+  const fmtTime = (/** @type {number} */ ms, /** @type {string} */ l) => {
+    try { return new Date(ms).toLocaleString(l === "zh" ? "zh-CN" : l === "en" ? "en-GB" : "th-TH", { dateStyle: "medium", timeStyle: "short" }); }
+    catch (e) { return new Date(ms).toISOString(); }
+  };
+
+  function render() {
+    const lang = Pay.langOf(W), T = Pay.TEXT[lang];
+    document.documentElement.lang = HTML_LANG[lang];
+    root.textContent = "";
+    if (!Pay.enabled(W)) { const p = el("p", "pay-off", T.offNote); p.setAttribute("data-pay", "off"); root.appendChild(p); return; }
+    const store = Pay.makeStore({ storage: W.localStorage, hours: W.LENSIQ_PAY_UNLOCK_HOURS, on: () => true });
+    const prices = W.LENSIQ_PRICES || {}, idS = Pay.idState(W.LENSIQ_PROMPTPAY_ID);
+    const anyUnset = Pay.PLANS.some(/** @param {string} k */ k => !Pay.priceState(k, prices).set);
+
+    root.appendChild(el("h1", "", T.title));
+    root.appendChild(el("p", "pay-mut", T.intro));
+    if (idS !== "ok" || anyUnset) { const n = el("p", "pay-note", T.placeholderNote); n.setAttribute("data-pay", "placeholder-note"); root.appendChild(n); }
+
+    const box = el("div", "pay-box"); box.setAttribute("data-pay", "id");
+    box.appendChild(el("span", "pay-mut", T.idLabel + ": "));
+    box.appendChild(el("b", "", idS === "placeholder" ? Pay.PLACEHOLDER_ID : idS === "ok" ? String(W.LENSIQ_PROMPTPAY_ID).replace(/.(?=.{3})/g, "•") : "?"));
+    if (idS !== "ok") box.appendChild(el("span", "pay-badge", T.idPlaceholder));
+    root.appendChild(box);
+
+    root.appendChild(el("h2", "", T.choose));
+    const ul = el("ul", "pay-plans");
+    for (const k of Pay.PLANS) {
+      const li = el("li"), b = el("button", "pay-plan");
+      const un = store.isUnlocked(k);
+      b.type = "button"; b.setAttribute("data-pay-plan", k); b.setAttribute("data-unlocked", un ? "1" : "0"); b.setAttribute("aria-pressed", String(plan === k));
+      b.appendChild(el("span", "pay-name", T[NAME[k]]));
+      b.appendChild(el("span", "pay-price", Pay.priceLabel(k, prices, lang)));
+      b.appendChild(el("span", "pay-state", un ? T.unlocked : T.locked));
+      b.addEventListener("click", () => { plan = k; staffOpen = false; pinMsg = ""; render(); });
+      li.appendChild(b); ul.appendChild(li);
+    }
+    root.appendChild(ul);
+
+    const step = el("div"); step.setAttribute("data-pay", "step");
+    if (plan) {
+      const ps = Pay.priceState(plan, prices);
+      if (store.isUnlocked(plan)) {
+        const m = el("p", "pay-good", T.unlockedMsg.replace("{t}", fmtTime(store.expiresAt(plan), lang))); m.setAttribute("data-pay", "unlocked"); step.appendChild(m);
+      } else if (!ps.set || idS !== "ok") {
+        const m = el("p", "pay-msg", !ps.set ? T.notReadyPrice : T.notReadyId); m.setAttribute("data-pay", "not-ready"); step.appendChild(m);
+      } else {
+        step.appendChild(el("h2", "", T.payTitle));
+        const a = el("p", "pay-amount", T.amountLabel + " " + Pay.priceLabel(plan, prices, lang)); a.setAttribute("data-pay", "amount"); step.appendChild(a);
+        needQr();
+        if (qrLibs === 2) {
+          const payload = Pay.qrPayload(W.LENSIQ_PROMPTPAY_ID, /** @type {number} */ (ps.amount));
+          if (payload) {
+            const wrap = el("div", "pay-qrwrap"), c = document.createElement("canvas");
+            c.id = "payQr"; c.setAttribute("data-payload", payload); c.setAttribute("role", "img"); c.setAttribute("aria-label", T.payTitle);
+            W.LQPromptPay.draw(c, payload, { scale: 6, margin: 2 });
+            wrap.appendChild(c); step.appendChild(wrap);
+          }
+        }
+        step.appendChild(el("p", "pay-mut", T.scanHint));
+        step.appendChild(el("p", "pay-mut", T.honest));
+        step.appendChild(el("h2", "", T.slipTitle));
+        const lab = el("label", "", T.slipHint); lab.setAttribute("for", "paySlip"); step.appendChild(lab);
+        const f = document.createElement("input"); f.type = "file"; f.id = "paySlip"; f.accept = "image/*";
+        const slipMsg = el("p", "pay-msg"); slipMsg.hidden = true; slipMsg.setAttribute("data-pay", "slip-msg");
+        f.addEventListener("change", async () => {
+          const file = f.files && f.files[0];
+          if (!file || !Pay.slipFileOk(file)) { slipMsg.textContent = T.slipBad; slipMsg.hidden = false; return; }
+          try { const h = await Pay.hashBytes(await file.arrayBuffer()); f.value = ""; if (store.unlock(/** @type {string} */ (plan), "slip", { slipHash: h })) render(); }
+          catch (e) { slipMsg.textContent = T.slipBad; slipMsg.hidden = false; }
+        });
+        step.appendChild(f); step.appendChild(slipMsg);
+        step.appendChild(el("p", "pay-mut", T.localOnly));
+        if (Pay.pinUsable(W.LENSIQ_STAFF_PIN)) {
+          const sb = el("button", "pay-btn", T.staffBtn); sb.type = "button"; sb.setAttribute("data-pay", "staff-open");
+          sb.addEventListener("click", () => { staffOpen = true; render(); const i = document.getElementById("payPin"); if (i) i.focus(); });
+          step.appendChild(sb);
+          if (staffOpen) {
+            const pl = el("label", "", T.pinLabel); pl.setAttribute("for", "payPin"); step.appendChild(pl);
+            const pi = document.createElement("input"); pi.type = "password"; pi.id = "payPin"; pi.autocomplete = "off"; pi.inputMode = "numeric"; pi.maxLength = 32;
+            step.appendChild(pi);
+            const ok = el("button", "pay-btn", T.pinOk); ok.type = "button"; ok.setAttribute("data-pay", "staff-ok");
+            const msg = el("p", "pay-msg", pinMsg); msg.setAttribute("data-pay", "pin-msg"); msg.hidden = !pinMsg;
+            ok.addEventListener("click", () => {
+              const r = guard.try(pi.value, W.LENSIQ_STAFF_PIN);
+              if (r === "ok") { store.unlock(/** @type {string} */ (plan), "staff"); pinMsg = ""; staffOpen = false; render(); return; }
+              pinMsg = r === "locked" ? T.pinLocked : r === "unset" ? T.pinUnset : T.pinWrong; pi.value = ""; msg.textContent = pinMsg; msg.hidden = false;
+            });
+            step.appendChild(ok); step.appendChild(msg);
+          }
+        }
+      }
+    }
+    root.appendChild(step);
+
+    // demo hook: what a reading page would do with LQPay.isUnlocked(id)
+    const demo = el("div", "pay-box"); demo.setAttribute("data-pay", "demo");
+    demo.appendChild(el("b", "", T.demoTitle));
+    const open = !!plan && store.isUnlocked(plan);
+    const dp = el("p", open ? "pay-good" : "pay-mut", open ? T.demoUnlocked : T.demoLocked); dp.setAttribute("data-pay", open ? "demo-unlocked" : "demo-locked");
+    demo.appendChild(dp); root.appendChild(demo);
+  }
+
+  W.addEventListener("lq-lang", render);
+  render();
+})();
