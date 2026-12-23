@@ -1,10 +1,10 @@
 // tests/e2e/pay-s61-1223.e2e.mjs — FIXED TEST SET, slot S61 (owner entry 200 item 1), on main 239d7a4a: the "Pay-ready" scaffold
-// pay.html behind the OFF switch LENSIQ_PAY_ON. Written and locked (evals-locks/pay-s61-1223.sha256) before pay.html / pay.js /
+// pay/index.html behind the OFF switch LENSIQ_PAY_ON. Written and locked (evals-locks/pay-s61-1223.sha256) before pay/index.html / pay.js /
 // lensiq-pay.js / lensiq-pay-config.js exist. Headless Chrome, phone width 390 x 844, TH / EN / ZH, light + dark OS theme.
 // The switch is forced ON the way the other e2e files preset a config global: an init script sets window.LENSIQ_PAY_ON (and, where
 // a step needs them, a synthetic PromptPay ID built in the page, a price and a staff PIN) BEFORE lensiq-pay-config.js runs; the
 // shipped config keeps every value as a placeholder. No real ID, price or PIN anywhere; nothing is sent anywhere.
-//   P1 switch OFF (shipped defaults): pay.html is inert: one short "not open" note in the page language, no plan list, no QR canvas,
+//   P1 switch OFF (shipped defaults): pay/index.html is inert: one short "not open" note in the page language, no plan list, no QR canvas,
 //      no QR library or PromptPay file requested, no request other than a same-origin GET, no write to localStorage, no console error
 //   P2 switch ON with the shipped placeholders: four plans drawn, each price visibly "not set" in the page language, the PromptPay
 //      ID shown AS a placeholder with a placeholder note, choosing a plan draws NO QR and no slip / staff step; every plan stays
@@ -196,7 +196,7 @@ async function configured(browser, base, lang, theme, bad) {
 export default async function ({ base, launch, check }) {
   const browser = await launch();
   try {
-    await check("P1 switch OFF: pay.html is inert (one note, no plans / QR / QR library, no non-GET or off-origin request, no storage write), TH / EN / ZH, light + dark, 390 px", async () => {
+    await check("P1 switch OFF: pay/index.html is inert (one note, no plans / QR / QR library, no non-GET or off-origin request, no storage write), TH / EN / ZH, light + dark, 390 px", async () => {
       const bad = []; for (const l of LANGS) for (const t of THEMES) await off(browser, base, l, t, bad);
       assert(!bad.length, bad.join("\n"));
     });

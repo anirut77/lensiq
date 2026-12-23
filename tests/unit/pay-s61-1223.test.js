@@ -1,7 +1,7 @@
 "use strict";
 // tests/unit/pay-s61-1223.test.js — FIXED TEST SET, slot S61 (owner entry 200 item 1): "Pay-ready" scaffold behind the OFF
 // switch LENSIQ_PAY_ON. Written and locked (evals-locks/pay-s61-1223.sha256) BEFORE lensiq-pay.js / lensiq-pay-config.js / pay.js /
-// pay.html exist. Everything is client side: no backend, no provider, no network, no real PromptPay ID / price / PIN.
+// pay/index.html exist. Everything is client side: no backend, no provider, no network, no real PromptPay ID / price / PIN.
 //   T1 lensiq-pay-config.js: defaults (switch false, placeholder ID, every price null, placeholder PIN); only a pre-set `true` turns it on
 //   T2 price handling: null / 0 / negative / NaN / text = the "not set" state (never a price); a set price is a 2-decimal amount
 //   T3 PromptPay payload: placeholder ID -> no payload (no QR); a synthetic valid ID + amount -> EMVCo payload, CRC-16/CCITT-FALSE
@@ -194,7 +194,7 @@ test("T7 slip: type / size check; only a hash flag is kept", async () => {
   assert.equal(h, require("node:crypto").createHash("sha256").update(Buffer.from([1, 2, 3, 4])).digest("hex"));
 });
 
-test("T8 nothing leaves the device; nothing existing is touched; pay.html is inert-by-default and unlisted", () => {
+test("T8 nothing leaves the device; nothing existing is touched; pay/index.html is inert-by-default and unlisted", () => {
   const files = ["lensiq-pay.js", "lensiq-pay-config.js", "pay.js"];
   for (const f of files) {
     const s = read(f);
@@ -211,9 +211,9 @@ test("T8 nothing leaves the device; nothing existing is touched; pay.html is ine
   assert.ok(!/[\u0E00-\u0E7F]/.test(html.replace(/<title[\s\S]*?<\/title>/, "")), "no static Thai: all text comes from lensiq-pay.js TEXT");
   // not listed anywhere: nav, service worker, sitemap, config, other pages
   for (const f of ["nav.js", "sw.js", "sitemap.xml", "lensiq-config.js", "index.html", "pricing.html", "checkout.html", "fortune-paid.js"]) {
-    assert.ok(!/pay\.html|lensiq-pay/.test(read(f)), f + " does not name the pay page");
+    assert.ok(!/pay\.html|\bpay\/|lensiq-pay/.test(read(f)), f + " does not name the pay page");
   }
   const others = fs.readdirSync(ROOT).filter(f => f.endsWith(".html") && true);
-  for (const f of others) assert.ok(!/pay\.html|lensiq-pay/.test(read(f)), f + " does not link the pay page");
+  for (const f of others) assert.ok(!/pay\.html|\bpay\/|lensiq-pay/.test(read(f)), f + " does not link the pay page");
   assert.ok(!/pay\.html|lensiq-pay|pay\.js|pay\.css/.test(read("sw.js")));
 });
