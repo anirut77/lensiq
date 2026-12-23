@@ -203,7 +203,7 @@ test("T8 nothing leaves the device; nothing existing is touched; pay.html is ine
     assert.ok(!/\b0[689]\d{8}\b/.test(s) && !/\b\d{13}\b/.test(s), f + ": no phone / ID shaped digits");
     assert.ok(!/document\.cookie/.test(s), f + ": no cookies");
   }
-  const html = read("pay.html");
+  const html = read("pay/index.html");
   assert.match(html, /<meta name="robots" content="noindex, nofollow">/);
   assert.match(html, /connect-src 'self'/); assert.ok(!/connect-src[^;]*https?:/.test(html));
   assert.ok(html.indexOf("lensiq-pay-config.js") > -1 && html.indexOf("lensiq-pay-config.js") < html.indexOf("lensiq-pay.js"), "config first");
@@ -213,7 +213,7 @@ test("T8 nothing leaves the device; nothing existing is touched; pay.html is ine
   for (const f of ["nav.js", "sw.js", "sitemap.xml", "lensiq-config.js", "index.html", "pricing.html", "checkout.html", "fortune-paid.js"]) {
     assert.ok(!/pay\.html|lensiq-pay/.test(read(f)), f + " does not name the pay page");
   }
-  const others = fs.readdirSync(ROOT).filter(f => f.endsWith(".html") && f !== "pay.html");
+  const others = fs.readdirSync(ROOT).filter(f => f.endsWith(".html") && true);
   for (const f of others) assert.ok(!/pay\.html|lensiq-pay/.test(read(f)), f + " does not link the pay page");
   assert.ok(!/pay\.html|lensiq-pay|pay\.js|pay\.css/.test(read("sw.js")));
 });

@@ -4,3 +4,10 @@
 85454562a3b7de9d87a428eef54393d536437908ba1f2cf4e472036c9d9dd733  pay-s61-1223.e2e.mjs
 66263cc8cc37527012a385a7f600011ac2ac2526b032fca983f99270d1dc858d  tests/unit/pay-s61-1223.test.js  # repo file (same commit as lock 2026-12-23T07:06:03Z; field: ~/LENSIQ-field/evals/pay-s61-1223/pay-s61-1223.test.js)
 85454562a3b7de9d87a428eef54393d536437908ba1f2cf4e472036c9d9dd733  tests/e2e/pay-s61-1223.e2e.mjs  # repo file (same commit as lock 2026-12-23T07:06:03Z; field: ~/LENSIQ-field/evals/pay-s61-1223/pay-s61-1223.e2e.mjs)
+# RE-LOCK relock1 (2026-12-23, branch integ-pay-s61-1223 on main 239d7a4a): page moved pay.html -> pay/index.html (root page lists are locked / nav.js pinned); paths only ... full reason: ~/LENSIQ-field/evals/pay-s61-1223/relock1/REASON.txt
+# locked 2026-12-23T07:39:44Z (tools/eval-guard.mjs lock, 3 files)
+40b35cd0a4de50b2eac06d7e692d565377caae6b528e67800ba46012075b791c  relock1/REASON.txt
+e87dca66a671ef63f52bdc494b34dcd8c962df9bb52285f5e7a7897611fe2dc9  relock1/tests/unit/pay-s61-1223.test.js
+6bf2c408ae4c3ac2f494493240310a59a41d8f5638d4b752941b061129fbd676  relock1/tests/e2e/pay-s61-1223.e2e.mjs
+e87dca66a671ef63f52bdc494b34dcd8c962df9bb52285f5e7a7897611fe2dc9  tests/unit/pay-s61-1223.test.js  # repo file (same commit as lock 2026-12-23T07:39:44Z; field: ~/LENSIQ-field/evals/pay-s61-1223/relock1/tests/unit/pay-s61-1223.test.js)
+6bf2c408ae4c3ac2f494493240310a59a41d8f5638d4b752941b061129fbd676  tests/e2e/pay-s61-1223.e2e.mjs  # repo file (same commit as lock 2026-12-23T07:39:44Z; field: ~/LENSIQ-field/evals/pay-s61-1223/relock1/tests/e2e/pay-s61-1223.e2e.mjs)
