@@ -100,6 +100,19 @@
     box.textContent = "";
     if (e) box.appendChild(svgEl(e));
   }
+  // S63b (owner entry 202): the optional "no answer" field is added here, after the cancel field, so omr.html keeps its bytes;
+  // the Thai text goes in as written and lensiq-i18n.js translates added nodes (it keeps the first text as the Thai original).
+  // Off unless the teacher picks it.
+  (function addNoneField() {
+    const f = /** @type {HTMLFormElement} */ ($("newExam")), cancel = f && f.elements.namedItem("cancel");
+    const after = cancel && /** @type {HTMLElement} */ (cancel).closest("label");
+    if (!after || f.elements.namedItem("noAnswer")) return;
+    const mk = (tag, key, thai) => { const n = document.createElement(tag); if (key) { n.setAttribute("data-i18n", key); n.textContent = thai; } return n; };
+    const lab = mk("label"), sp = mk("span", "om.new.none", "ช่อง \"ไม่ตอบ\" ท้ายแต่ละข้อ (กระดาษแบบกากบาท)"), sel = mk("select");
+    lab.className = "om-field"; sel.name = "noAnswer";
+    const off = mk("option", "om.new.noneOff", "ไม่มี"), on = mk("option", "om.new.noneOn", "มี (นักเรียนกากบาทช่องนี้เมื่อไม่ตอบ)");
+    off.value = "off"; on.value = "on"; sel.append(off, on); lab.append(sp, sel); after.after(lab);
+  })();
   $("examPick").addEventListener("change", ev => { S.cur = /** @type {HTMLSelectElement} */ (ev.target).value || null; save(); closeReview(); renderExams(); });
   // picking "X-sheet" starts loading its reader and wording, so it is there when the exam is created
   $("newExam").addEventListener("change", ev => { const t = /** @type {HTMLSelectElement} */ (ev.target); if (t.name === "kind" && t.value === "box") loadX(); });
