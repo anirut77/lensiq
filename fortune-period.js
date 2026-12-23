@@ -332,7 +332,7 @@
   try {
     var d0 = root.document;
     if (d0 && d0.addEventListener) {
-      if (d0.readyState === "loading") d0.addEventListener("DOMContentLoaded", function () { noMethodLines(d0); }); else noMethodLines(d0);
+      if (d0.readyState === "loading") { noMethodLines(d0); d0.addEventListener("DOMContentLoaded", function () { noMethodLines(d0); }); } else noMethodLines(d0);
       if (root.addEventListener) root.addEventListener("lq-lang", function () { noMethodLines(d0); });
     }
   } catch (e) { /* no DOM */ }
