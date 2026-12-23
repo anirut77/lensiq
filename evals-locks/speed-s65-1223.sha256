@@ -1,0 +1,4 @@
+# locked 2026-12-23T15:29:11Z (tools/eval-guard.mjs lock, 2 files)
+d29e639c52a4359aebac08d758b8fd61a5126f792cff51c8e56326990e49a330  speed-s65-1223.test.js
+5070d2bc33eb9d11087ecaa50ae38537bfc12d38d2a47e7f1d14d9c719d8ae3c  NOTE.txt
+d29e639c52a4359aebac08d758b8fd61a5126f792cff51c8e56326990e49a330  tests/unit/speed-s65-1223.test.js  # repo file (same commit as lock 2026-12-23T15:29:11Z; field: ~/LENSIQ-field/evals/speed-s65-1223/speed-s65-1223.test.js)
