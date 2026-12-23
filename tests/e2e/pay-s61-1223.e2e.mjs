@@ -65,7 +65,7 @@ async function open(browser, base, lang, theme, o) {
   const p = await browser.newPage(null, { isolated: true, initScripts: preset(lang, o) });
   await p.send("Emulation.setEmulatedMedia", { features: [{ name: "prefers-color-scheme", value: theme }] });
   await p.send("Emulation.setDeviceMetricsOverride", { width: 390, height: 844, deviceScaleFactor: 1, mobile: true });
-  await p.goto(`${base}/pay.html?lang=${lang}&nosw`);
+  await p.goto(`${base}/pay/index.html?lang=${lang}&nosw`);
   await p.waitFor(`document.readyState === "complete" && !!document.getElementById("payRoot") && document.getElementById("payRoot").children.length > 0`, 15000);
   await sleep(500);
   return p;
@@ -170,11 +170,11 @@ async function configured(browser, base, lang, theme, bad) {
     if (!(await p.evaluate(vis(`[data-pay="unlocked"]`)))) bad.push(`[${label}] no unlocked message`);
     layout(await p.evaluate(CHECKS), label + " (unlocked)", bad);
     // reload: still unlocked on this device (same context); then an expired token reads as locked
-    await p.goto(`${base}/pay.html?lang=${lang}&nosw`); await sleep(600);
+    await p.goto(`${base}/pay/index.html?lang=${lang}&nosw`); await sleep(600);
     if ((await p.evaluate(`document.querySelector('[data-pay-plan="full"]').getAttribute("data-unlocked")`)) !== "1") bad.push(`[${label}] not unlocked after reload`);
     await p.evaluate(`(() => { const t = JSON.parse(localStorage.getItem("lq-pay-unlock")); t.full.exp = Date.now() - 1000;
       localStorage.setItem("lq-pay-unlock", JSON.stringify(t)); return true; })()`);
-    await p.goto(`${base}/pay.html?lang=${lang}&nosw`); await sleep(600);
+    await p.goto(`${base}/pay/index.html?lang=${lang}&nosw`); await sleep(600);
     if ((await p.evaluate(`document.querySelector('[data-pay-plan="full"]').getAttribute("data-unlocked")`)) !== "0") bad.push(`[${label}] an expired token still unlocks`);
     // slip path on another plan: a small local file, hash flag only
     await p.evaluate(click(`[data-pay-plan="group"]`));
