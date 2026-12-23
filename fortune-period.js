@@ -320,10 +320,20 @@
     }).catch(function () { plain(body, { sections: [] }); return null; });
   }
 
+  /** the visitor chose English / Chinese (?lang= or the stored choice) but the language layer has not run yet @param {any} w */
+  function wantsOther(w) {
+    try {
+      var q = /[?&]lang=([\w-]+)/.exec(String((w.location && w.location.search) || "")), v = q ? q[1] : (w.localStorage && w.localStorage.getItem("lq-lang")) || "";
+      return /^(en|zh|cn)/i.test(v);
+    } catch (e) { return false; }
+  }
   /* pages whose school has no period method carry <p data-lq-period-none="" | "draw" hidden>: filled and shown when the switch is on */
   function noMethodLines(doc) {
     try {
       if (!doc || !doc.querySelectorAll || !enabled()) return;
+      var hl = String((doc.documentElement && doc.documentElement.lang) || "th").slice(0, 2).toLowerCase();
+      if (langOf() !== (hl === "en" || hl === "zh" ? hl : "th")) return; // language not settled: no Thai flash, the lq-lang pass fills it
+      if (!root.LQI18N && wantsOther(root)) return; // the language layer is not up yet and the visitor chose en / zh
       Array.prototype.forEach.call(doc.querySelectorAll("[data-lq-period-none]"), function (e) {
         e.textContent = noMethod(langOf(), e.getAttribute("data-lq-period-none")); e.hidden = false;
       });

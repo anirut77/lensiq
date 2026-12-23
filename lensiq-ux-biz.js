@@ -16,7 +16,7 @@
   var REL_PHASE = { harmony: "act", trine: "act", neutral: "prepare", same: "review", harm: "review", punish: "review", "break": "review", clash: "rest" };
   var CHECK = ["cash", "contract", "partner", "risk", "timing"];
   /* lazy dependencies, with the ?v the fortune pages use (one ?v per script; the unit test compares with zodiac.html) */
-  var DEPS = { zodiac: "zodiac.js?v=20", period: "fortune-period.js?v=6" };
+  var DEPS = { zodiac: "zodiac.js?v=20", period: "fortune-period.js?v=7" };
 
   /* ---------- fixed pools (all DRAFT, expert review needed) ---------- */
   var DATA = {
