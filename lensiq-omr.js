@@ -516,7 +516,7 @@
 
   const api = { layout, codeBits, decodeBits, examBits, decodeExam, boxReady, sheetSvg, toGray, blobs, findMarkers, orderPts, homography, apply, read, warp,
     gapThreshold, parseKey, keyText, grade, stats, analyse, csvText, cell, marksText, LABELS, A4W, A4H };
-  if (NODE) { const B = boxApi(); Object.assign(api, { boxFeatures: B.boxFeatures, boxKind: B.boxKind, boxRow: B.boxRow, BOX: B.BOX, PPM_MIN: B.PPM_MIN }); }
+  if (NODE) { const B = boxApi(); Object.assign(api, { boxFeatures: B.boxFeatures, boxKind: B.boxKind, boxRow: B.boxRow, noneRow: B.noneRow, BOX: B.BOX, PPM_MIN: B.PPM_MIN }); }
   if (typeof module === "object" && module.exports) module.exports = api;
   else root.LQOMR = api;
 })(typeof window !== "undefined" ? window : globalThis);

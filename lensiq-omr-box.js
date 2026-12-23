@@ -22,9 +22,17 @@
       const labels = LABELS[o.labels] ? o.labels : "en";
       const examCode = clampInt(o.examCode, 0, 4095, 0);
       const rows = n <= 20 ? 10 : n <= 60 ? 20 : 25, cols = Math.ceil(n / rows);
-      const pitchX = 6.8, pitchY = 6.2, s = 2, numW = 10;
-      const colW = numW + s + (choices - 1) * pitchX + s, span = 166, slot = span / cols;
-      const q = [], qcol = [];
+      const pitchY = 6.2, s = 2, numW = 10, span = 166, slot = span / cols;
+      // S63b (owner entry 202): optional "no answer" box per row, right of the choices after a NONE_GAP gap; the choice
+      // pitch shrinks to fit the column but never below NONE_PITCH (circle zone >= 3.55 mm), else the sheet has none
+      const NONE_GAP = 1.6, NONE_PITCH = 6.0;
+      let pitchX = 6.8, noAnswer = !!o.noAnswer;
+      if (noAnswer) {
+        pitchX = Math.min(6.8, (slot - 1 - numW - 2 * s - NONE_GAP) / choices);
+        if (pitchX < NONE_PITCH) { pitchX = 6.8; noAnswer = false; }
+      }
+      const colW = numW + s + (choices - 1 + (noAnswer ? 1 : 0)) * pitchX + (noAnswer ? NONE_GAP : 0) + s;
+      const q = [], qcol = [], none = [];
       for (let i = 0; i < n; i++) {
         const c = Math.floor(i / rows), rr = i % rows;
         const x0 = 22 + c * slot + (slot - colW) / 2;
@@ -32,6 +40,7 @@
         const row = [];
         for (let k = 0; k < choices; k++) row.push({ x: +(x0 + numW + s + k * pitchX).toFixed(2), y: +y.toFixed(2), r: s, s });
         q.push(row); qcol.push({ col: c, x0: +x0.toFixed(2) });
+        if (noAnswer) none.push({ x: +(x0 + numW + s + choices * pitchX + NONE_GAP).toFixed(2), y: +y.toFixed(2), r: s, s });
       }
       const id = [], idS = 1.9, idPX = 6.4, idPY = 5.8;
       const idX0 = 188 - idS - (idDigits - 1) * idPX;
@@ -42,9 +51,11 @@
       }
       const code = codeBits(n, choices, "box").map((b, i) => ({ x: CODE.x + i * CODE.step, y: CODE.y, s: CODE.s, on: b }));
       const code2 = examBits(examCode).map((b, i) => ({ x: CODE2.x + i * CODE.step, y: CODE.y, s: CODE.s, on: b }));
-      return { kind: "box", w: A4W, h: A4H, n, choices, idDigits, labels, rows, cols, letters: LABELS[labels].slice(0, choices),
+      const L = { kind: "box", w: A4W, h: A4H, n, choices, idDigits, labels, rows, cols, letters: LABELS[labels].slice(0, choices),
         markers: MC.map(([x, y]) => ({ x, y, s: MARK })), bar: Object.assign({}, BAR), code, code2, examCode, q, qcol, id,
         ring: { q: +(Math.min(pitchX, pitchY) - s - 0.45).toFixed(2), id: +(Math.min(idPX, idPY) - idS - 0.45).toFixed(2) } };
+      if (noAnswer) { L.noAnswer = true; L.none = none; }
+      return L;
     }
     function boxSvg(L, text) {
       const t = text || {}, o = [], ex = t.ex || {};
@@ -79,6 +90,10 @@
         if (kind === "cancel") o.push(`<rect x="${x - 2}" y="${y - 2}" width="4" height="4" fill="#000"/>`);
         o.push(`<text x="${x + 4.4}" y="${y + 1.1}" font-size="2.8" fill="#000">${esc(label)}</text>`);
       }
+      // S63b (owner entry 202): the lightest mark the reader vouches for is printed on the sheet ("pen or 2B pencil"), and
+      // on a sheet with "no answer" boxes, how to use them; below the legend, clear of the boxes and the student number
+      if (t.pen) o.push(`<text x="22" y="80" font-size="3.4" font-weight="600" fill="#000">${esc(t.pen)}</text>`);
+      if (L.noAnswer && t.noneHint) o.push(`<text x="22" y="85.4" font-size="2.9" fill="#000">${esc(t.noneHint)}</text>`);
       if (L.idDigits) {
         const x0 = L.id[0][0].x - 3.2;
         o.push(`<text x="${f(x0)}" y="24.6" font-size="3" fill="#000">${esc(t.id)}</text>`);
@@ -92,9 +107,11 @@
         if (!done.has(col.col)) {
           done.add(col.col);
           row.forEach((b, k) => o.push(`<text x="${b.x}" y="${f(b.y - 4.6)}" font-size="3" font-weight="600" text-anchor="middle" fill="#000"${th}>${esc(L.letters[k])}</text>`));
+          if (L.noAnswer) { const nb = L.none[i]; o.push(`<text x="${nb.x}" y="${f(nb.y - 4.6)}" font-size="2.4" font-weight="600" text-anchor="middle" fill="#000">${esc(t.none)}</text>`); }
         }
         o.push(`<text x="${f(row[0].x - row[0].s - 4.2)}" y="${f(row[0].y + 1.1)}" font-size="3" text-anchor="end" fill="#000">${i + 1}</text>`);
         for (const b of row) o.push(sq(b.x, b.y, b.s));
+        if (L.noAnswer) o.push(sq(L.none[i].x, L.none[i].y, L.none[i].s));
       });
       o.push(`<text x="22" y="277.4" font-size="2.6" fill="#555">${esc(t.footer)}</text>`);
       o.push("</svg>");
@@ -113,7 +130,10 @@
     // cK = share darker than BOX.solid over the whole box, edges = how many of the 4 edge-middle patches are dark (an X or a
     // tick leaves them light; a blacked-out box does not). Ring outside the box (up to ringMax mm): 12 sectors; a circle
     // drawn round the box inks sectors on all 4 of its sides (a neighbour's circle reaches one side only).
-    const BOX = { relInk: 1.05, relAmb: 0.95, lineMin: 0.03, lineK: 1.6, narrowMax: 99, shadeEdge: 0.1, fitKeep: 0.75, brightClamp: 0, grainMax: 0.048, absFaint: 0.09, mark: 0.04, solid: 0.3, cancel: 0.8, ringInk: 0.28, ringFaint: 0.13, ring: 8, ringAmb: 5, noisyGrain: 0.04, noisyLine: 0.25, weakRel: 1.5, lightRL: 2 / 3 };
+    const BOX = { relInk: 1.05, relAmb: 0.95, lineMin: 0.03, lineK: 1.6, narrowMax: 99, shadeEdge: 0.1, fitKeep: 0.75, brightClamp: 0,
+      grainMax: 0.048, absFaint: 0.09, mark: 0.04, solid: 0.3, cancel: 0.8, ringInk: 0.28, ringFaint: 0.13, ring: 8, ringAmb: 5,
+      noisyGrain: 0.04, noisyLine: 0.25, weakRel: 1.5, lightRL: 2 / 3,
+      faintK: 5, sigX: 0.0015, sigR: 0.0006, floor: 0.15, vouchX: 1.27, vouchR: 0.42, layoutMin: 0.17 };
     const PPM_MIN = 3.2;
     function boxFeatures(gray, w, h, H, b, ringMax) {
       const s = b.s, at = (u, v) => { const [x, y] = apply(H, b.x + u, b.y + v); return sample(gray, w, h, x, y); };
@@ -246,7 +266,80 @@
       let ring = 0, ringF = 0;
       for (let i = 0; i < 12; i++) { ring += sect[i]; ringF += sf[i]; }
       const mad = (() => { const a = res.map(Math.abs).sort((x, y) => x - y); return a[a.length >> 1]; })();
-      return { c: c / (N * N), cK: cK / nK, edges, peak, rel: peak / border, line, lineN, relLine: line / border, shade, noise: 1.4826 * mad, z: line / Math.max(0.004, 1.4826 * mad), border, ring, ringF, dirs: dirs(sect), dirsF: dirs(sf), ppm };
+      return { c: c / (N * N), cK: cK / nK, edges, peak, rel: peak / border, line, lineN, relLine: line / border, shade, noise: 1.4826 * mad,
+        z: line / Math.max(0.004, 1.4826 * mad), border, ring, ringF, dirs: dirs(sect), dirsF: dirs(sf), ppm,
+        lx: chordScore(R, mIn, g2mm), lr: ringPath(at, s, ringMax, ppm, Math.max(wl, wr, wt, wb)) };
+    }
+    // S63b (owner entry 202): two faint-mark scores, judged per sheet against the paper noise of that photo (readBoxes)
+    // lx: a pencil X / tick crosses the whole box interior, so the best FULL chord (darker than both parallel chords 0.45 mm
+    //     away, i.e. a ridge, not a shadow edge) times the square root of its length adds up where a 1.2 mm run does not;
+    //     plus the best chord at least 50 degrees away (the other stroke of an X / tick)
+    function chordScore(R, mIn, g2mm) {
+      const inside = (u, v) => Math.abs(u) <= mIn && Math.abs(v) <= mIn, at = (u, v) => R((u + mIn) * g2mm, (v + mIn) * g2mm);
+      const best = new Float64Array(18);
+      for (let ai = 0; ai < 18; ai++) {
+        const a = ai * Math.PI / 18, dx = Math.cos(a), dy = Math.sin(a);
+        for (let off = -mIn + 0.15; off <= mIn - 0.15 + 1e-9; off += 0.12) {
+          let s0 = 0, n0 = 0, sl = 0, nl = 0, sr = 0, nr = 0;
+          for (let t = -mIn * 1.5; t <= mIn * 1.5; t += 0.1) {
+            const u = -dy * off + dx * t, v = dx * off + dy * t;
+            if (!inside(u, v)) continue;
+            s0 += at(u, v); n0++;
+            const ul = u + dy * 0.45, vl = v - dx * 0.45, ur = u - dy * 0.45, vr = v + dx * 0.45;
+            if (inside(ul, vl)) { sl += at(ul, vl); nl++; }
+            if (inside(ur, vr)) { sr += at(ur, vr); nr++; }
+          }
+          if (n0 < 8) continue;
+          const sd = Math.max(nl > 4 ? sl / nl : -1, nr > 4 ? sr / nr : -1), z = (s0 / n0 - Math.max(0, sd)) * Math.sqrt(n0 * 0.1);
+          if (z > best[ai]) best[ai] = z;
+        }
+      }
+      let a1 = 0;
+      for (let i = 1; i < 18; i++) if (best[i] > best[a1]) a1 = i;
+      let b2 = 0;
+      for (let i = 0; i < 18; i++) { const d = Math.min(Math.abs(i - a1), 18 - Math.abs(i - a1)); if (d >= 5 && best[i] > b2) b2 = best[i]; }
+      return best[a1] + b2;
+    }
+    // lr: a circle drawn round the box crosses all 4 sides. Darkness on a polar grid outside the box (clear of the blurred
+    //     printed border), minus a plane through the lighter half of it; on each side (+-30 degrees) the darkest smooth
+    //     path (radius changes at most 0.1 mm per 5 degrees); lr = the weakest of the 4 sides (a neighbour's mark or a
+    //     shadow reaches one or two sides only)
+    function ringPath(at, s, ringMax, ppm, wOut) {
+      const r0 = s + 0.5 + 1.5 / Math.max(1, ppm), rs = [], NA = 72;
+      for (let r = r0; r <= ringMax + 1e-6; r += 0.1) rs.push(r);
+      if (rs.length < 3) return 0;
+      const E = rs.map(() => new Float64Array(NA)), pts = [];
+      for (let k = 0; k < NA; k++) {
+        const a = (k + 0.5) * 2 * Math.PI / NA, ca = Math.cos(a), sa = Math.sin(a);
+        for (let ri = 0; ri < rs.length; ri++) {
+          const u = rs[ri] * ca, v = rs[ri] * sa;
+          if (Math.max(Math.abs(u), Math.abs(v)) < r0) { E[ri][k] = NaN; continue; }
+          const d = 1 - at(u, v) / Math.max(1, wOut); E[ri][k] = d; pts.push([u, v, d]);
+        }
+      }
+      const cut = pts.map(p => p[2]).sort((x, y) => x - y)[pts.length >> 1];
+      const A = [[0, 0, 0], [0, 0, 0], [0, 0, 0]], B = [0, 0, 0];
+      for (const [u, v, d] of pts) { if (d > cut) continue; const t = [1, u, v]; for (let i = 0; i < 3; i++) { B[i] += t[i] * d; for (let j = 0; j < 3; j++) A[i][j] += t[i] * t[j]; } }
+      for (let i = 0; i < 3; i++) A[i][i] += 1e-6;
+      const pc = solve(A, B) || [0, 0, 0];
+      let worst = Infinity;
+      for (let qd = 0; qd < 4; qd++) {
+        const ks = [];
+        for (let m = -6; m < 6; m++) ks.push(((qd * 18 + m) % NA + NA) % NA);
+        let prev = null;
+        for (const k of ks) {
+          const a = (k + 0.5) * 2 * Math.PI / NA, cur = new Float64Array(rs.length);
+          for (let ri = 0; ri < rs.length; ri++) {
+            const e0 = E[ri][k], e = Number.isNaN(e0) ? 0 : e0 - (pc[0] + pc[1] * rs[ri] * Math.cos(a) + pc[2] * rs[ri] * Math.sin(a));
+            let bv = prev ? -Infinity : 0;
+            if (prev) for (let q = Math.max(0, ri - 1); q <= Math.min(rs.length - 1, ri + 1); q++) if (prev[q] > bv) bv = prev[q];
+            cur[ri] = bv + e;
+          }
+          prev = cur;
+        }
+        worst = Math.min(worst, Math.max(...prev) / ks.length);
+      }
+      return worst;
     }
     /** kind of one box: E empty, M mark (X / tick / circle / partial fill), K blacked out, L too light, A ambiguous */
     function boxKind(ft, faint) {
@@ -278,13 +371,54 @@
       const reason = m.length > 1 ? "" : why.includes("light") ? "light" : why.length ? "unclear" : !m.length && k ? "cancel-only" : "";
       return { m, flag, reason };
     }
+    /** S63b row rule with the "no answer" box (kind nk): the box marked alone = the student's own "no answer" (confirmed,
+     * reason "none"; graded blank); marked next to an answer = two answers ("multi"); faint / unclear = flagged; a
+     * blacked-out "no answer" box counts as a mark when the teacher does not use cancelling, else as cancelled. */
+    function noneRow(r, nk, cancel) {
+      const mark = nk === "M" || (nk === "K" && cancel === "none");
+      if (mark) {
+        if (r.m.length) return { m: r.m, flag: "multi", reason: "" };
+        if (r.flag === "unsure") return r;
+        return { m: [], flag: "", reason: "none" };
+      }
+      if (nk === "L" || nk === "A") {
+        if (r.flag === "multi") return r;
+        return { m: r.m, flag: "unsure", reason: r.reason && r.reason !== "" ? r.reason : nk === "L" ? "light" : "unclear" };
+      }
+      if (nk === "K" && !r.m.length && r.flag !== "unsure") return { m: [], flag: "unsure", reason: "cancel-only" };
+      return r;
+    }
+    const robust = a => {
+      const s = a.slice().sort((x, y) => x - y), m = s.length ? s[s.length >> 1] : 0;
+      const d = a.map(x => Math.abs(x - m)).sort((x, y) => x - y);
+      return { m, sd: 1.4826 * (d.length ? d[d.length >> 1] : 0) };
+    };
+    /** per-sheet faint-mark thresholds from the boxes the base rule reads as empty (most of a sheet) */
+    function faintThresholds(fq) {
+      const all = [].concat(...fq), empty = all.filter(f => boxKind(f) === "E"), pool = empty.length >= 8 ? empty : all;
+      const X = robust(pool.map(f => f.lx)), Rr = robust(pool.map(f => f.lr)), border = robust(all.map(f => f.border)).m;
+      return { tx: X.m + BOX.faintK * Math.max(BOX.sigX, X.sd), tr: Rr.m + BOX.faintK * Math.max(BOX.sigR, Rr.sd), border,
+        sx: X.sd, sr: Rr.sd };
+    }
+    /** null when a mark `floor` darker than paper would clear both thresholds on this photo, else why it would not */
+    function vouch(fz, floor) {
+      if (!(floor > 0)) return null;
+      const px = BOX.vouchX * fz.border * floor, pr = BOX.vouchR * fz.border * floor;
+      if (px >= fz.tx && pr >= fz.tr) return null;
+      return { stroke: +(px / fz.tx).toFixed(2), circle: +(pr / fz.tr).toFixed(2) };
+    }
     function readBoxes(gray, w, h, L, loc, pts, o) {
       const cancel = o.cancel === "none" ? "none" : "blackout", H = loc.H;
       const fq = L.q.map(row => row.map(b => boxFeatures(gray, w, h, H, b, L.ring.q)));
+      const fn = L.noAnswer ? L.none.map(b => boxFeatures(gray, w, h, H, b, L.ring.q)) : null;
       // never silent: below PPM_MIN pixels per mm (paper far away or steeply tilted) a light pencil mark cannot be told from
       // the paper grain, so the sheet is refused with "take it closer / straighter" instead of being read
       const ppm = Math.min(...[].concat(...fq).map(f => f.ppm));
       if (ppm < PPM_MIN) return { ok: false, why: "small", pts, ppm: +ppm.toFixed(2) };
+      // S63b: the printed box borders must be where the layout puts them (a sheet printed with / without the "no answer"
+      // boxes, read with the other layout, has every column shifted): median border at its floor = wrong format, not read
+      const brdAll = [].concat(...fq).map(f => f.border).sort((x, y) => x - y);
+      if (brdAll[brdAll.length >> 1] < BOX.layoutMin) return { ok: false, why: "format", pts };
       // never silent, same reason: a dark / grainy photo whose paper noise (median faint-run score of all boxes, scaled for
       // the blur of a small sheet) reaches the level of a light pencil stroke is refused with "add light"
       const allF = [].concat(...fq), medOf = a => { const t = a.slice().sort((x, y) => x - y); return t[t.length >> 1]; };
@@ -305,8 +439,23 @@
       // faint-stroke threshold, so a light pencil stroke can sit under it; a stroke counted as a mark whose lines are
       // weaker than any pen / dark pencil X or tick (line < noisyLine, not a circle, not filled) is "unclear".
       const noisy = grain >= BOX.noisyGrain;
+      // S63b faint marks (owner entry 202): lx / lr of the boxes that look empty on this photo are its paper noise; a box
+      // whose score stands BOX.faintK robust deviations above it is "too light" (flagged). Never silent at the promise:
+      // the sheet says "pen or 2B pencil"; the lightest mark the reader vouches for is BOX.floor darker than the paper
+      // (the locked set's light-pencil band starts there). The printed box border (0.3 mm black) shows how this photo
+      // renders a thin line, so a stroke / circle BOX.floor dark would score at least vouchX / vouchR x border x floor
+      // (lowest 2 % of faint marks on the tuning seeds); when that does not clear this photo's threshold the photo cannot
+      // vouch for a 2B mark and the sheet is refused with "retake" (closer, straighter, more light) instead of being read.
+      const fz = faintThresholds(fn ? fq.concat([fn]) : fq);
+      // a sheet printed without the "no answer" boxes, read as one that has them: their printed border is missing
+      if (fn && robust(fn.map(f => f.border)).m < Math.max(BOX.layoutMin, 0.5 * fz.border)) return { ok: false, why: "format", pts };
+      // OFF switch (default off): the refusal runs only with read(..., {retake: true}); the locked omr-x pipeline test pins
+      // that ordinary phone photos are read, and its owner-approved replacement (omr-x relock12) is not in place yet
+      const refuse = vouch(fz, BOX.floor);
+      if (refuse && o.retake === true) return { ok: false, why: "retake", pts, vouch: refuse };
       const kindOf = (f, t) => {
-        const k = boxKind(f, t);
+        let k = boxKind(f, t);
+        if (k === "E" && (f.lx > fz.tx || f.lr > fz.tr)) k = "L";
         // any photo: a mark only just past the ink yardstick (rel < weakRel) whose strokes are under two thirds as dark
         // as the printed border (relLine < lightRL) is a light pencil stroke, not a pen / dark pencil answer: "too light"
         if (k === "M" && f.rel < BOX.weakRel && f.relLine < BOX.lightRL && f.cK < BOX.solid && !(f.ring >= BOX.ring && f.dirs >= 4)) return "L";
@@ -315,10 +464,11 @@
         return k;
       };
       const kinds = fq.map((row, q) => { const t = faintAt(q); return row.map(f => kindOf(f, t)); });
+      const noneKinds = fn ? fn.map((f, q) => kindOf(f, faintAt(q))) : null;
       const marks = [], flags = [], reasons = [];
       let unsure = 0;
       for (let q = 0; q < kinds.length; q++) {
-        const r = boxRow(kinds[q], cancel);
+        const r = noneKinds ? noneRow(boxRow(kinds[q], cancel), noneKinds[q], cancel) : boxRow(kinds[q], cancel);
         // a blank is never confirmed by the reader: a pencil stroke a little darker than the paper, or a tick hanging over
         // the box edge, can look exactly like an empty box on any photo, so every row read as blank goes to the teacher
         // (no grain or resolution switch to slip under)
@@ -335,11 +485,12 @@
         if (r.m.length === 1) { id += String(r.m[0]); return r.flag; }
         id += "?"; return r.m.length ? "multi" : r.flag === "unsure" ? "unsure" : "blank";
       });
-      const quality = { contrast: +(loc.white - loc.black).toFixed(1), gap: 0, orient: +loc.score.toFixed(3), unsure, grain: +grain.toFixed(3), ppm: +ppm.toFixed(2) };
+      const quality = { contrast: +(loc.white - loc.black).toFixed(1), gap: 0, orient: +loc.score.toFixed(3), unsure, grain: +grain.toFixed(3), ppm: +ppm.toFixed(2),
+        vouch: refuse };
       return { ok: true, H, rot: loc.rot, pts, code: loc.code, kind: "box", cancel, dark: fq.map(r => r.map(f => +f.cK.toFixed(3))), kinds, marks,
-        flags, reasons, id, idFlags, thr: BOX.relInk, quality };
+        flags, reasons, id, idFlags, thr: BOX.relInk, quality, noneKinds };
     }
-    return { BOX, PPM_MIN, boxFeatures, boxKind, boxRow, readBoxes, boxLayout, boxSvg };
+    return { BOX, PPM_MIN, boxFeatures, boxKind, boxRow, noneRow, readBoxes, boxLayout, boxSvg };
   }
   if (typeof module === "object" && module.exports) module.exports = make;
   else root.LQOMRBOX = make;

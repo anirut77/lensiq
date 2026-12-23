@@ -44,7 +44,7 @@
   }
   function msg(id, text, bad) { say(id, text, bad); }
   const exam = () => S.exams.find(e => e.id === S.cur) || null;
-  const lay = e => O.layout({ kind: e.kind, n: e.n, choices: e.choices, idDigits: e.idDigits, labels: e.labels, examCode: e.examCode });
+  const lay = e => O.layout({ kind: e.kind, n: e.n, choices: e.choices, idDigits: e.idDigits, labels: e.labels, examCode: e.examCode, noAnswer: !!e.noAnswer });
   const isBox = e => !!e && e.kind === "box";
   // X-sheet reader + its wording load only when the teacher uses an X-sheet (S1: the bubble-sheet page does not carry them)
   const xReady = () => !!W.LQOMRX && O.boxReady();
@@ -54,7 +54,7 @@
     const I = W.LQI18N, add = src => I && I.lazyScript ? I.lazyScript(src).catch(() => null) : new Promise(res => {
       const sc = document.createElement("script"); sc.src = src; sc.async = false; sc.onload = sc.onerror = () => res(null); document.head.appendChild(sc);
     });
-    xLoad = Promise.all([add("lensiq-omr-box.js?v=1"), add("omr-x.js?v=1"), add("i18n/zh-omr-x.js?v=1")])
+    xLoad = Promise.all([add("lensiq-omr-box.js?v=2"), add("omr-x.js?v=2"), add("i18n/zh-omr-x.js?v=2")])
       .then(() => I && I.loadSiblings && I.lang === "en" ? I.loadSiblings("en") : null)
       .then(() => { if (!xReady()) xLoad = null; renderExams(); });
     return xLoad;
@@ -112,6 +112,8 @@
     const L = O.layout({ n: +v("n"), choices: +v("choices"), idDigits: +v("idDigits"), labels: v("labels") });
     const e = { id: uid("x"), title: v("title").trim().slice(0, 80), n: L.n, choices: L.choices, labels: L.labels, idDigits: L.idDigits,
       kind, examCode: kind === "box" ? examCode : undefined, cancel: kind === "box" ? (v("cancel") === "none" ? "none" : "blackout") : undefined,
+      // S63b (owner entry 202): optional "no answer" box per row on an X-sheet (off unless the teacher picks it)
+      noAnswer: kind === "box" && v("noAnswer") === "on" ? true : undefined,
       key: Array.from({ length: L.n }, () => []), sheets: [], created: Date.now() };
     S.exams.push(e); S.cur = e.id;
     if (save()) msg("examMsg", () => T("om.exam.made", "สร้างชุดข้อสอบแล้ว พิมพ์กระดาษคำตอบและใส่เฉลยด้านล่าง"));
@@ -204,7 +206,8 @@
     const e = exam();
     if (!e) { status(() => T("om.why.exam", "เลือกหรือสร้างชุดข้อสอบก่อน"), true); return null; }
     if (isBox(e) && !xReady()) { loadX(); status(() => WHY().loading, true); return null; }
-    const L = lay(e), r = O.read(gray, w, h, L, { cancel: e.cancel });
+    // S63b retake refusal (a photo that cannot vouch for a 2B mark is not graded): OFF switch, default off
+    const L = lay(e), r = O.read(gray, w, h, L, { cancel: e.cancel, retake: W.LQ_OMR_RETAKE === true });
     if (!r.ok) { status(() => WHY()[r.why] || WHY().markers, true); return null; }
     if (r.code.ok && !r.code.match) {
       status(() => T("om.why.format", "กระดาษนี้พิมพ์สำหรับ {n} ข้อ {c} ตัวเลือก แต่ชุดที่เลือกคือ {en} ข้อ {ec} ตัวเลือก เลือกชุดให้ตรงก่อน",
@@ -467,6 +470,7 @@
       const t = document.createElement("span"); t.className = "om-qf";
       const parts = [];
       if (f) parts.push(flagText(s, q));
+      else if (s.reasons && s.reasons[q] === "none" && W.LQOMRX) parts.push(W.LQOMRX.flags(T).none);
       if (s.manual.includes(q)) parts.push(T("om.rev.manual", "แก้ด้วยมือ"));
       t.textContent = parts.join(" · ");
       if (e.key[q] && e.key[q].length) {
