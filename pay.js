@@ -39,8 +39,8 @@
     document.documentElement.lang = HTML_LANG[lang];
     root.textContent = "";
     if (!Pay.enabled(W)) {
-      const p = el("p", "pay-off", T.offNote), a = el("a", "pay-back", T.back);
-      p.setAttribute("data-pay", "off"); a.setAttribute("href", "../index.html"); root.appendChild(p); root.appendChild(a); return;
+      const h = el("h1", "", T.title), p = el("p", "pay-off", T.offNote), a = el("a", "pay-back", T.back);
+      p.setAttribute("data-pay", "off"); a.setAttribute("href", "../index.html"); root.appendChild(h); root.appendChild(p); root.appendChild(a); return;
     }
     const store = Pay.makeStore({ storage: W.localStorage, hours: W.LENSIQ_PAY_UNLOCK_HOURS, on: () => true });
     const prices = W.LENSIQ_PRICES || {}, idS = Pay.idState(W.LENSIQ_PROMPTPAY_ID);
