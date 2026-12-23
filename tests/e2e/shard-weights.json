@@ -317,6 +317,7 @@
   "palm-trace.e2e.mjs": 2,
   "palm-v2-capture.e2e.mjs": 68,
   "pay-s61-1223.e2e.mjs": 60,
+  "pay-s61c-1223.e2e.mjs": 50,
   "palm-v2-r2.e2e.mjs": 6,
   "palm-v2.e2e.mjs": 23,
   "pet-cam-buttons-1207.e2e.mjs": 10,

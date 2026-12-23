@@ -1,0 +1,6 @@
+# locked 2026-12-23T15:23:34Z (tools/eval-guard.mjs lock, 3 files)
+f39b3555f34ebb8e42f5119b32eac9fde517358106ce3d20fbbd0b5485f9aef1  NOTE.txt
+af9e3479f25e406648988b01c0cb8bfe1116afc49883c35b0de2adda9eb4688d  pay-s61c-1223.test.js
+058896658a5f9b8349191bb75dd9d72d2ccbeb4f725eb92425d4725bdb4ed1ae  pay-s61c-1223.e2e.mjs
+af9e3479f25e406648988b01c0cb8bfe1116afc49883c35b0de2adda9eb4688d  tests/unit/pay-s61c-1223.test.js  # repo file (same commit as lock 2026-12-23T15:23:34Z; field: ~/LENSIQ-field/evals/pay-s61c-1223/pay-s61c-1223.test.js)
+058896658a5f9b8349191bb75dd9d72d2ccbeb4f725eb92425d4725bdb4ed1ae  tests/e2e/pay-s61c-1223.e2e.mjs  # repo file (same commit as lock 2026-12-23T15:23:34Z; field: ~/LENSIQ-field/evals/pay-s61c-1223/pay-s61c-1223.e2e.mjs)
