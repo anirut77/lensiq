@@ -110,6 +110,10 @@
 //   files (cat-education.html / cat-fortune.html / cat-health.html / cat-hr.html ...) re-pinned to their new bytes: the pages' lensiq-config.js?v=44
 //   -> ?v=45, lensiq-config.js fortune-deep.js?v=11 -> ?v=12; each changed page / tool / script differs from main only in those ?v pins (checked);
 //   normal visitors get the same scripts as on main. No assertion changed, no pin removed.
+// RE-LOCK relock30 (2026-12-23, slot S64b, branch integ-speed-s64b-1223 on main 76b2171f, mobile speed pass, owner entry 200 item 4;
+//   ~/LENSIQ-field/evals/ux-s10d-deck-1213/relock30/): pins: tarot.html and lek7.html sha256
+//   only: fortune-period.js ?v=6 -> ?v=7 in the nine pages that load it (preload + script; checked: no other byte of the listed files differs from main 76b2171f).
+//   No assertion changed, no pin removed.
 "use strict";
 const test = require("node:test");
 const assert = require("node:assert/strict");
@@ -199,8 +203,8 @@ test("D4 switch OFF: budget pages and cat-* pages keep their bytes; MODULES as o
   const PIN = {
     "help.html": "75c9c9e7227206170a7483c31f7fa51c2e392d5673491ddc1832f48fbbc9eafd",
     "fortune.html": "fdd7295f2541c625eb1822bd611530c5f867da0fd3a3ec5bc7d73123e4a152c7", // relock7 (S23c: ?v of zh-fortune-hub.js only)
-    "tarot.html": "85ecb9649bd35e2710724d859e91344aeaf56a680a222a56f5e64e07f5000404", // relock7 (S23c: ?v of zh-fortune-tarot.js / zh-kb-siamsee.js only)
-    "lek7.html": "fecd625fe66b195f0b16eb760180ae6927b44f086de0a18c594689416137f1e5", // relock7 (S23c: ?v of zh-fortune-lifecal.js / zh-kb-lifecal.js only)
+    "tarot.html": "8493d61002eda829b6b469db6396cdacbaee27c0eee8b09423b6bfe810e398e4", // relock7 (S23c: ?v of zh-fortune-tarot.js / zh-kb-siamsee.js only)
+    "lek7.html": "e7ab9ca85d855bf667f01b17d64dc7fca66cdfed0a3e82a6ac5fed63f1d7cc5f", // relock7 (S23c: ?v of zh-fortune-lifecal.js / zh-kb-lifecal.js only)
     "cat-education.html": "593857c1d16ba67529286995dd3610f5c3b2f7158c1d06c0f495b840349a4dfc",
     "cat-fortune.html": "4b9108b0cda5bbdabf111d9686a3bd612ce53efa393dfc4fe5d1f11e55ca06d8",
     "cat-health.html": "9864d1e41a33c6db3fb270126b15b0a05a8a3eb3e4b058f0e2889ab95ac80588",
