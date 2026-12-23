@@ -149,3 +149,9 @@ e1ad0174f4ed1a1a0d83381f7cfbe34eb31a25c6fc9d45961530c5eb6d89bcb5  tests/unit/ux-
 afb550d2c87b8f1a896f57e6c3b2b3dba54aa4098d35617d9d4dc3f51a5a763b  relock35/REASON.txt
 0362a28f2db1bd88e1f5c0a8090281894b873d79f59bd684793790b51a12c090  tests/unit/ux-s10e-deck-1213.test.js  # repo file (same commit as lock 2026-12-22T21:38:59Z; field: ~/LENSIQ-field/evals/ux-s10e-deck-1213/relock35/tests/unit/ux-s10e-deck-1213.test.js)
 # field only relock35/REASON.txt (lock 2026-12-22T21:38:59Z: no repo file uses it)
+# RE-LOCK relock36 (2026-12-23, branch integ-speed-s64b-1223 on main 76b2171f, S64b mobile speed, fortune-period.js ?v=7 pins) ... full reason: ~/LENSIQ-field/evals/ux-s10e-deck-1213/relock36/REASON.txt
+# locked 2026-12-23T09:21:26Z (tools/eval-guard.mjs lock, 2 files)
+8efd6e3d7eb7e840a017a58ce834cc25ff0dd2fb23ca27b8b703852eb5bab3f9  relock36/tests/unit/ux-s10e-deck-1213.test.js
+18a8451d79320564d8c23570929e6a9b3587d7138bcfbdd631a78f933dd1523a  relock36/REASON.txt
+8efd6e3d7eb7e840a017a58ce834cc25ff0dd2fb23ca27b8b703852eb5bab3f9  tests/unit/ux-s10e-deck-1213.test.js  # repo file (same commit as lock 2026-12-23T09:21:26Z; field: ~/LENSIQ-field/evals/ux-s10e-deck-1213/relock36/tests/unit/ux-s10e-deck-1213.test.js)
+# field only relock36/REASON.txt (lock 2026-12-23T09:21:26Z: no repo file uses it)
