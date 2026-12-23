@@ -1,0 +1,5 @@
+# locked 2026-12-23T15:44:20Z (tools/eval-guard.mjs lock, 2 files)
+e3b24b1ec8e6506e690a8ae359f406a37b373045f719cbab7789d69bfd41f6ce  omr-s63b-1223.test.js
+a8211f14a9907cea766787e5932c1696901fcea7cc4a54fe692433978e756887  NOTE.txt
+e3b24b1ec8e6506e690a8ae359f406a37b373045f719cbab7789d69bfd41f6ce  tests/unit/omr-s63b-1223.test.js  # repo file (same commit as lock 2026-12-23T15:44:20Z; field: ~/LENSIQ-field/evals/omr-s63b-1223/omr-s63b-1223.test.js)
+# field only NOTE.txt (lock 2026-12-23T15:44:20Z: no repo file uses it)
