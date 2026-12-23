@@ -1,7 +1,9 @@
 /* pay.js — pay/index.html controller (S61, owner entry 200 item 1). Client side only: lensiq-pay.js has the logic, this draws it.
  * LENSIQ_PAY_ON not true -> one short note, nothing else: no plan list, no QR library, no storage write.
  * Flow: choose a reading -> QR (only when the PromptPay ID and the price are both set) -> slip (read on this device, only a hash flag
- * kept) or staff PIN -> that reading is unlocked on this device until it expires. Fixed tests: tests/e2e/pay-s61-1223.e2e.mjs. */
+ * kept) or staff PIN -> that reading is unlocked on this device until it expires. Fixed tests: tests/e2e/pay-s61-1223.e2e.mjs.
+ * S61c (owner entry 202): the slip upload unlocks (honour-based, one slip = one unlock on this device), shown with an honest note;
+ * LENSIQ_PAY_SLIP_UNLOCK false hides the slip step. Fixed tests: tests/e2e/pay-s61c-1223.e2e.mjs. */
 (function () {
   "use strict";
   /** @type {any} */
@@ -42,7 +44,8 @@
       const h = el("h1", "", T.title), p = el("p", "pay-off", T.offNote), a = el("a", "pay-back", T.back);
       p.setAttribute("data-pay", "off"); a.setAttribute("href", "../index.html"); root.appendChild(h); root.appendChild(p); root.appendChild(a); return;
     }
-    const store = Pay.makeStore({ storage: W.localStorage, hours: W.LENSIQ_PAY_UNLOCK_HOURS, on: () => true });
+    const slipOn = Pay.slipUnlockOn(W);
+    const store = Pay.makeStore({ storage: W.localStorage, hours: W.LENSIQ_PAY_UNLOCK_HOURS, on: () => true, slip: () => slipOn });
     const prices = W.LENSIQ_PRICES || {}, idS = Pay.idState(W.LENSIQ_PROMPTPAY_ID);
     const anyUnset = Pay.PLANS.some(/** @param {string} k */ k => !Pay.priceState(k, prices).set);
 
@@ -75,6 +78,7 @@
       const ps = Pay.priceState(plan, prices);
       if (store.isUnlocked(plan)) {
         const m = el("p", "pay-good", T.unlockedMsg.replace("{t}", fmtTime(store.expiresAt(plan), lang))); m.setAttribute("data-pay", "unlocked"); step.appendChild(m);
+        if (store.methodOf(plan) === "slip") { const n = el("p", "pay-mut", T.slipDone); n.setAttribute("data-pay", "slip-done"); step.appendChild(n); }
       } else if (!ps.set || idS !== "ok") {
         const m = el("p", "pay-msg", !ps.set ? T.notReadyPrice : T.notReadyId); m.setAttribute("data-pay", "not-ready"); step.appendChild(m);
       } else {
@@ -92,18 +96,26 @@
         }
         step.appendChild(el("p", "pay-mut", T.scanHint));
         step.appendChild(el("p", "pay-mut", T.honest));
-        step.appendChild(el("h2", "", T.slipTitle));
-        const lab = el("label", "", T.slipHint); lab.setAttribute("for", "paySlip"); step.appendChild(lab);
-        const f = document.createElement("input"); f.type = "file"; f.id = "paySlip"; f.accept = "image/*";
-        const slipMsg = el("p", "pay-msg"); slipMsg.hidden = true; slipMsg.setAttribute("data-pay", "slip-msg");
-        f.addEventListener("change", async () => {
-          const file = f.files && f.files[0];
-          if (!file || !Pay.slipFileOk(file)) { slipMsg.textContent = T.slipBad; slipMsg.hidden = false; return; }
-          try { const h = await Pay.hashBytes(await file.arrayBuffer()); f.value = ""; if (store.unlock(/** @type {string} */ (plan), "slip", { slipHash: h })) render(); }
-          catch (e) { slipMsg.textContent = T.slipBad; slipMsg.hidden = false; }
-        });
-        step.appendChild(f); step.appendChild(slipMsg);
-        step.appendChild(el("p", "pay-mut", T.localOnly));
+        if (slipOn) {
+          step.appendChild(el("h2", "", T.slipTitle));
+          const lab = el("label", "", T.slipHint); lab.setAttribute("for", "paySlip"); step.appendChild(lab);
+          const f = document.createElement("input"); f.type = "file"; f.id = "paySlip"; f.accept = "image/*";
+          const slipMsg = el("p", "pay-msg"); slipMsg.hidden = true; slipMsg.setAttribute("data-pay", "slip-msg");
+          const say = (/** @type {string} */ t) => { slipMsg.textContent = t; slipMsg.hidden = false; };
+          f.addEventListener("change", async () => {
+            const file = f.files && f.files[0];
+            if (!file || !Pay.slipFileOk(file)) { say(T.slipBad); return; }
+            try {
+              const h = await Pay.hashBytes(await file.arrayBuffer()); f.value = "";
+              const r = store.slipUnlock(/** @type {string} */ (plan), h);
+              if (r === "ok") render(); else say(r === "used" ? T.slipUsed : T.slipBad);
+            } catch (e) { say(T.slipBad); }
+          });
+          step.appendChild(f); step.appendChild(slipMsg);
+          step.appendChild(el("p", "pay-mut", T.localOnly));
+        } else if (!Pay.pinUsable(W.LENSIQ_STAFF_PIN)) {
+          const n = el("p", "pay-msg", T.noPath); n.setAttribute("data-pay", "no-path"); step.appendChild(n);
+        }
         if (Pay.pinUsable(W.LENSIQ_STAFF_PIN)) {
           const sb = el("button", "pay-btn", T.staffBtn); sb.type = "button"; sb.setAttribute("data-pay", "staff-open");
           sb.addEventListener("click", () => { staffOpen = true; render(); const i = document.getElementById("payPin"); if (i) i.focus(); });
