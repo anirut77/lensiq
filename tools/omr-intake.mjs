@@ -85,7 +85,9 @@ export function measure(dir) {
     const s = src.find(r => r[0] === file), n = s ? String(s[3] || "").toLowerCase() : "";
     return /pencil|ดินสอ/.test(n) && /pen\b|ปากกา/.test(n) ? "mixed" : /pencil|ดินสอ/.test(n) ? "pencil" : /pen\b|ปากกา/.test(n) ? "pen" : "unknown"; };
   const photos = readdirSync(dir).filter(f => /\.(jpe?g|png|heic|tiff?)$/i.test(f)).sort();
-  const res = { photos: photos.length, keyed: 0, all: acc(), by: {}, why: {}, perPhoto: [] };
+  // noVouch (S63b): read sheets whose photo cannot vouch for a 2B mark (refused "retake" once that switch is on), and the
+  // silent rows found on them, so both numbers (switch off / on) can be told apart
+  const res = { photos: photos.length, keyed: 0, all: acc(), by: {}, why: {}, perPhoto: [], noVouch: 0, noVouchSilent: 0 };
   if (!photos.length) return res;
   const tmp = mkdtempSync(join(tmpdir(), "omr-intake-"));
   try {
@@ -104,6 +106,8 @@ export function measure(dir) {
       const ink = inkOf(file, row), one = Object.assign(acc(), { file, ink }), A = [res.all, res.by[ink] = res.by[ink] || acc(), one];
       const refused = !form ? (r && !r.ok ? r.why : "format") : null;
       if (refused) one.why = refused;
+      const nv = !refused && !!(r.quality && r.quality.vouch), before = res.all.silent;
+      if (nv) { res.noVouch++; one.noVouch = true; }
       res.perPhoto.push(one);
       for (const X of A) { X.sheets++; if (refused) X.refused++; }
       if (refused) res.why[refused] = (res.why[refused] || 0) + 1;
@@ -120,6 +124,7 @@ export function measure(dir) {
           else { X.clear++; if (fl) X.clearFl++; else if (!ok) X.silent++; if (!t.m.length) { X.empty++; if (fl) X.emptyFl++; } }
         }
       }
+      if (nv) res.noVouchSilent += res.all.silent - before;
     });
   } finally { rmSync(tmp, { recursive: true, force: true }); }
   return res;
@@ -139,6 +144,8 @@ if (process.argv[1] && resolve(process.argv[1]) === resolve(new URL(import.meta.
       (X.unknownKey ? `, key cells not understood ${X.unknownKey}` : ""));
   }
   if (Object.keys(res.why).length) console.log("refused: " + JSON.stringify(res.why));
+  console.log(`read sheets whose photo cannot vouch for a 2B mark (refused "retake" when that switch is on): ${res.noVouch}, ` +
+    `silent rows on them ${res.noVouchSilent}`);
   if (arg("--json")) writeFileSync(resolve(arg("--json")), JSON.stringify(res, null, 1) + "\n");
   process.exit(res.all.silent ? 1 : 0);
 }
