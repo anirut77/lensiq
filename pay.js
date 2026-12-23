@@ -1,4 +1,4 @@
-/* pay.js — pay.html controller (S61, owner entry 200 item 1). Client side only: lensiq-pay.js has the logic, this draws it.
+/* pay.js — pay/index.html controller (S61, owner entry 200 item 1). Client side only: lensiq-pay.js has the logic, this draws it.
  * LENSIQ_PAY_ON not true -> one short note, nothing else: no plan list, no QR library, no storage write.
  * Flow: choose a reading -> QR (only when the PromptPay ID and the price are both set) -> slip (read on this device, only a hash flag
  * kept) or staff PIN -> that reading is unlocked on this device until it expires. Fixed tests: tests/e2e/pay-s61-1223.e2e.mjs. */
@@ -27,7 +27,7 @@
   function needQr() {
     if (qrLibs !== 0) return;
     qrLibs = 1;
-    loadScript("vendor/qrcode-generator/qrcode.js?v=1", () => loadScript("lensiq-promptpay.js?v=1", () => { qrLibs = 2; render(); }));
+    loadScript("../vendor/qrcode-generator/qrcode.js?v=1", () => loadScript("../lensiq-promptpay.js?v=1", () => { qrLibs = 2; render(); }));
   }
   const fmtTime = (/** @type {number} */ ms, /** @type {string} */ l) => {
     try { return new Date(ms).toLocaleString(l === "zh" ? "zh-CN" : l === "en" ? "en-GB" : "th-TH", { dateStyle: "medium", timeStyle: "short" }); }
@@ -40,7 +40,7 @@
     root.textContent = "";
     if (!Pay.enabled(W)) {
       const p = el("p", "pay-off", T.offNote), a = el("a", "pay-back", T.back);
-      p.setAttribute("data-pay", "off"); a.setAttribute("href", "index.html"); root.appendChild(p); root.appendChild(a); return;
+      p.setAttribute("data-pay", "off"); a.setAttribute("href", "../index.html"); root.appendChild(p); root.appendChild(a); return;
     }
     const store = Pay.makeStore({ storage: W.localStorage, hours: W.LENSIQ_PAY_UNLOCK_HOURS, on: () => true });
     const prices = W.LENSIQ_PRICES || {}, idS = Pay.idState(W.LENSIQ_PROMPTPAY_ID);
