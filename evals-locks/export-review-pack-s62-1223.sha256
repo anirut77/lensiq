@@ -1,0 +1,4 @@
+# locked 2026-12-23T07:03:25Z (tools/eval-guard.mjs lock, 2 files)
+6878a0b662439e1aa1b74d6f206fd90b105c8ece8a45b94e94e606dd07548f94  export-review-pack-s62-1223.test.js
+636408a000e681bc039de569bfbc4a2e46af7f1db7b1ed5c4f415ffffe6f0435  NOTE.txt
+6878a0b662439e1aa1b74d6f206fd90b105c8ece8a45b94e94e606dd07548f94  tests/unit/export-review-pack-s62-1223.test.js  # repo file (same commit as lock 2026-12-23T07:03:25Z; field: ~/LENSIQ-field/evals/export-review-pack-s62-1223/export-review-pack-s62-1223.test.js)
