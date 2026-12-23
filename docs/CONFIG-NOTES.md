@@ -394,11 +394,12 @@ page), so `lensiq-config.js` and every existing page are unchanged and keep thei
 | `LENSIQ_PRICES` | all `null` | baht per reading (`full`, `group`, `year`, `plus`); `null` shows "ราคายังไม่กำหนด" and draws no QR |
 | `LENSIQ_STAFF_PIN` | `"STAFF_PIN_PLACEHOLDER"` | staff PIN (4+ characters) typed on the booth screen; the placeholder never matches; 5 wrong tries lock for 60 s. It is in a public JS file: a booth convenience, not security |
 | `LENSIQ_PAY_UNLOCK_HOURS` | `24` | how long a reading stays unlocked on that device (1 to 720) |
+| `LENSIQ_PAY_SLIP_UNLOCK` | `true` | owner entry 202: a customer's slip upload unlocks (honour-based); only `false` turns the slip path off (staff PIN only) |
 
 Flow: choose a reading -> QR (`lensiq-promptpay.js` builds the EMVCo payload with CRC-16 and draws it on a canvas; loaded only
 when a plan is ready) -> slip (the image is read on the device; only a 16-character hash flag is stored, never the file) or staff PIN
 -> `localStorage` `lq-pay-unlock` holds `{readingId: {m: "slip"|"staff", at, exp, h?}}`. The page does not check that money arrived; it says
-so, and staff look in the bank app. A slip alone is honour-based: the owner may prefer staff-only (remove the slip block in `pay.js`).
+so, and staff look in the bank app. A slip alone is honour-based; the owner chose slip unlocks (entry 202, S61c below).
 
 API for other pages (`lensiq-pay.js`, `window.LQPay`): `isUnlocked(readingId)`, `unlock(readingId, "slip"|"staff")`, both a no-op
 (false) while the switch is off. **Not wired into any reading page in v1.** Integration points when the owner decides: `fortune-paid.js`
@@ -408,5 +409,17 @@ own `PRICES` (the older approved list); `LENSIQ_PRICES` here is a separate place
 Tests: `tests/unit/pay-s61-1223.test.js`, `tests/e2e/pay-s61-1223.e2e.mjs`. The e2e forces the switch ON with an init script
 (`window.LENSIQ_PAY_ON = true` before the config runs), the same way other e2e files preset config globals.
 
-Owner checklist (not filled by the build): the shop PromptPay ID, the four prices, the staff PIN, the switch, whether slip alone may
-unlock, and where a reading page should call `LQPay.isUnlocked`.
+Owner checklist (not filled by the build): the shop PromptPay ID, the four prices, the staff PIN, the switch (slip alone unlocks:
+decided in entry 202), and where a reading page should call `LQPay.isUnlocked`.
+
+### S61c: slip upload unlocks (owner entry 202, 2026-12-23)
+
+The owner chose that a customer's slip upload unlocks, honour-based for now (the owner accepts the risk). Still behind
+`LENSIQ_PAY_ON` (false). `LENSIQ_PAY_SLIP_UNLOCK` (true by default; only `false` hides the slip step and leaves the staff PIN; with
+no usable staff PIN either, the page says no way to unlock is open). One slip = one unlock on this device: `LQPay.slipUnlock(id, hash)`
+/ store `slipUnlock` returns `"ok" | "used" | "bad" | "off" | "fail"`; the slip's 16-character SHA-256 flag goes on the used list
+`lq-pay-used` (newest 200) and on the reading's `lq-pay-unlock` entry; the image and the full hash are never kept and nothing is sent.
+`unlock(id, "slip")` now needs a valid slip hash and follows the same rule. After a slip unlock the page shows an honest note that the
+money has not been checked with the bank. `methodOf(id)` tells a slip unlock from a staff one. Script pins `?v=2` in `pay/index.html`.
+Tests: `tests/unit/pay-s61c-1223.test.js`, `tests/e2e/pay-s61c-1223.e2e.mjs` (the S61 sets still pass unchanged). A future
+automatic check by a slip-check service is a design note only: `docs/PAY-SLIP-VERIFY-DESIGN.md` (no provider named, no calls).
