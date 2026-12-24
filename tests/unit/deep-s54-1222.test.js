@@ -37,6 +37,9 @@
 //   becomes 'th / en / zh', with every language now asserted to hold 1623 rows on all 541 ids (stronger per-language check; listed for Fable); T4
 //   LANGS_OF all eighteen; EN / ZH feng shui readings now draw their own language's row (was: nothing), ja / fr draw and fetch nothing; T5 ?v=12 /
 //   ?v=45 (pins only).
+// RE-LOCK relock4 (2026-12-24, S66 polish, PARKED-FOR-OWNER 177; ~/LENSIQ-field/evals/deep-s54-1222/relock4/): comments and the T5 title
+//   only: the relock tags now also name relock3 where S59 changed the value (T2 feng shui digest, T5 ?v=12). No assertion, value or pin
+//   changed.
 const test = require("node:test");
 const assert = require("node:assert/strict");
 const fs = require("node:fs");
@@ -132,7 +135,7 @@ test("T2 caps: deep/ within 32 MiB; feng shui files 1.5 MB / 250 KiB gzip, every
     zodiac: "AXSgFjUGCSQEALL3k-A6z8", palm: "_VwjMTZZcM_cYXb2zEhMWH", face: "GcAzy5EmXoKIGgiaE5i5ik", astro: "GO7sZbHiZ0wyZh9CTawabu",
     compat: "lVA4JeaEauUPPUwQxKBQhl", iching: "oxA21QpLhrOrQFFBA4ZGCi", pet: "ZMTa656PgouXfmeZyyATYw", taksa: "Jlgja-MhptKevGiNbnXZmA",
     lek7: "B09LqlDHNY1Ot8e_HCK-3P", dream: "4VyZHAMeEn0FmkgVVU63vV", luckycolor: "SlS3sUOrfyMy8HXGe7hzc1", lifegraph: "D_aSgSNCUUbkpKCif5tjmq",
-    planner: "pW6c1J26d63h2QCHrHO2P1", numbers: "P5cA78nzksuVPox0AuTnJt", compatn: "JKjfhk7CidRVcoSX-izPdU", fengshui: "jZA2Kc5er18CBQittLqZAH" }, // relock2
+    planner: "pW6c1J26d63h2QCHrHO2P1", numbers: "P5cA78nzksuVPox0AuTnJt", compatn: "JKjfhk7CidRVcoSX-izPdU", fengshui: "jZA2Kc5er18CBQittLqZAH" }, // relock2; relock3
   "the 17 others as on main c7a87d05");
 });
 
@@ -247,9 +250,9 @@ test("T4 fortune-deep: fengshui in SYSTEM_OF / FILE_RE; Thai / EN / ZH readings 
   }
 });
 
-test("T5 shipping: fortune-deep.js?v=12 for fengshui.html under ?beta=1 (relock1, relock2); lensiq-config.js?v=45; no precache; file bytes", () => {
+test("T5 shipping: fortune-deep.js?v=12 for fengshui.html under ?beta=1 (relock1, relock2, relock3); lensiq-config.js?v=45; no precache; file bytes", () => {
   const cfg = read("lensiq-config.js");
-  assert.equal((cfg.match(/fortune-deep\.js\?v=\d+/g) || []).join(), "fortune-deep.js?v=12"); // relock1, relock2
+  assert.equal((cfg.match(/fortune-deep\.js\?v=\d+/g) || []).join(), "fortune-deep.js?v=12"); // relock1, relock2, relock3
   const at = cfg.indexOf("fortune-deep.js?v=12"), beta = cfg.lastIndexOf("beta", at);
   assert.ok(beta > 0 && beta < at, "inside the ?beta=1 block");
   const line = cfg.split("\n").find(l => l.includes("petread") && l.includes("lifegraph|luckycolor|planner|compat"));
