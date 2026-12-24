@@ -41,6 +41,8 @@
     catch (e) { return new Date(ms).toISOString(); }
   };
 
+  /** sold here? the price table knows (year and plus are disabled there); without the table every plan counts @param {string} k */
+  const sold = k => { const t = W.LQPrices, p = t && t.PACKAGES[t.LEGACY[k]]; return p ? p.enabled === true : true; };
   /** the way back: this tab was opened by the reading, which is still open next to it, so close it; opened in the same tab = one step
    *  back; otherwise (the booth started again, or a bookmark) the link itself opens the page @param {any} T */
   function backLink(T) {
@@ -67,11 +69,11 @@
     const slipOn = Pay.slipUnlockOn(W);
     const store = Pay.makeStore({ storage: W.localStorage, hours: W.LENSIQ_PAY_UNLOCK_HOURS, on: () => true, slip: () => slipOn });
     const prices = W.LENSIQ_PRICES || {}, idS = Pay.idState(W.LENSIQ_PROMPTPAY_ID);
-    const anyUnset = Pay.PLANS.some(/** @param {string} k */ k => !Pay.priceState(k, prices).set);
+    const sample = idS !== "ok" || Pay.PLANS.some(/** @param {string} k */ k => sold(k) && !Pay.priceState(k, prices).set);
 
     root.appendChild(el("h1", "", T.title));
     root.appendChild(el("p", "pay-mut", T.intro));
-    if (idS !== "ok" || anyUnset) { const n = el("p", "pay-note", T.placeholderNote); n.setAttribute("data-pay", "placeholder-note"); root.appendChild(n); }
+    if (sample) { const n = el("p", "pay-note", T.placeholderNote); n.setAttribute("data-pay", "placeholder-note"); root.appendChild(n); }
 
     const box = el("div", "pay-box"); box.setAttribute("data-pay", "id");
     box.appendChild(el("span", "pay-mut", T.idLabel + ": "));
@@ -159,7 +161,8 @@
     root.appendChild(step);
     root.appendChild(backLink(T));
 
-    // demo hook: what a reading page would do with LQPay.isUnlocked(id)
+    // demo hook: what a reading page would do with LQPay.isUnlocked(id); never shown to a customer
+    if (!sample) return;
     const demo = el("div", "pay-box"); demo.setAttribute("data-pay", "demo");
     demo.appendChild(el("b", "", T.demoTitle));
     const open = !!plan && store.isUnlocked(plan);
