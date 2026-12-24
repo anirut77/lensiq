@@ -260,6 +260,13 @@
     const el = document.createElement("script"); el.src = src; el.onload = res; el.onerror = () => rej(new Error(src)); document.head.appendChild(el);
   });
   const D = E.HALL_DET, DET = { yolox: D.yolox, coco: D.coco }; // one source with tools/hall-seatwatch-replay.mjs
+  /* TF.js is deferred on the page (S2): it has run, or failed, by DOMContentLoaded. A file that failed is loaded again here. */
+  const parsed = new Promise(res => (document.readyState === "loading" ? document.addEventListener("DOMContentLoaded", res, { once: true }) : res(undefined)));
+  async function tfReady() {
+    await parsed;
+    if (!W.tf || !W.tf.loadGraphModel) await loadScript("vendor/tfjs/tf.es2017.min.js");
+    if (!W.tf.wasm) await loadScript("vendor/tfjs/tf-backend-wasm.es2017.min.js").catch(e => console.warn("TF.js wasm backend", e)); // WebGL may still work
+  }
   async function loadDetector() {
     if ($("#detector").value === "yolox") {
       try {
@@ -268,6 +275,7 @@
         detKind = "yolox"; return "YOLOX-Nano · WASM";
       } catch (e) { console.warn("YOLOX unavailable, COCO-SSD fallback", e); }
     }
+    await tfReady();
     const bk = await LQDetect.tfBackend();
     if (!coco) coco = await LQDetect.loadCoco("vendor/models/cocossd/model.json");
     detKind = "coco"; return "COCO-SSD · " + String(bk).toUpperCase();
