@@ -64,7 +64,7 @@ label.check input{width:22px;height:22px;flex:none}
 .st-dlg h2{font-size:1.05rem;color:var(--navy)}
 .st-anchor-wrap{margin-top:10px;background:repeating-conic-gradient(#e9eef1 0 25%,#fff 0 50%) 0 0/16px 16px;border-radius:12px;text-align:center;padding:8px}
 .st-anchor-wrap canvas{max-width:100%;touch-action:none;cursor:grab}
-.k-chin{color:#674ff2}.k-sh{color:#0891b2}
+.k-chin{color:#674ff2}.k-sh{color:#077f9b}
 
 @media (max-width:900px){
   .st-layout{grid-template-columns:minmax(0,1fr)}

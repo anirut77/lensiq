@@ -34,7 +34,7 @@
 .slide.in,.slide.empty{opacity:1}
 .slide::before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 85% 20%,rgba(255,255,255,.22),transparent 55%);pointer-events:none}
 .slide-in{position:relative;padding:6cqw 6cqw 8cqw;max-width:80%}
-.slide small{letter-spacing:.3em;font-size:max(12px,1.6cqw);opacity:.85}
+.slide small{letter-spacing:.3em;font-size:max(12px,1.6cqw);opacity:.95}
 .slide h2{color:#fff;text-align:left;font-size:max(20px,6.2cqw);line-height:1.15;margin:.6cqw 0 1.2cqw;font-weight:600}
 .slide p{font-size:max(13px,2.4cqw);color:#fff;opacity:.95;line-height:1.5}
 .slide.empty{background:var(--navy2)}

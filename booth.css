@@ -136,3 +136,8 @@ svg.chart .bar.flagged{fill:#9aa6b2}
 .q-note{margin-top:6px}.q-note .q-item{display:inline-block;margin-right:8px}
 .q-tip{color:#8a5a00}
 .sc-docs a{white-space:nowrap}
+/* the height the script-filled list will have, so the page does not jump (L8) */
+#boothResearch:empty{min-height:168px}
+@media(max-width:766px){#boothResearch:empty{min-height:220px}}
+@media(max-width:480px){#boothResearch:empty{min-height:270px}}
+@media(max-width:405px){#boothResearch:empty{min-height:332px}}

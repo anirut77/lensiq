@@ -369,3 +369,5 @@
 .iq-excl{display:flex;gap:8px;align-items:center;margin:4px 0 10px;font-size:.9rem}
 .cams.acc tr[data-v="pass"] .acc-v b{color:#14653b}.cams.acc tr[data-v="fail"] .acc-v b{color:#a12b20}
 .cams.acc tr[data-v="ontrack"] .acc-v b{color:#1d4f91}.cams.acc tr[data-v="more"] .acc-v b{color:#8a5a00}
+/* until the page has chosen "no data" or the dashboard, the data card waits below the first screen (L8) */
+.iq-empty[hidden]~#dash[hidden]~.data{margin-top:100vh}
