@@ -54,7 +54,7 @@
     const I = W.LQI18N, add = src => I && I.lazyScript ? I.lazyScript(src).catch(() => null) : new Promise(res => {
       const sc = document.createElement("script"); sc.src = src; sc.async = false; sc.onload = sc.onerror = () => res(null); document.head.appendChild(sc);
     });
-    xLoad = Promise.all([add("lensiq-omr-box.js?v=2"), add("omr-x.js?v=2"), add("i18n/zh-omr-x.js?v=2")])
+    xLoad = Promise.all([add("lensiq-omr-box.js?v=3"), add("omr-x.js?v=2"), add("i18n/zh-omr-x.js?v=2")])
       .then(() => I && I.loadSiblings && I.lang === "en" ? I.loadSiblings("en") : null)
       .then(() => { if (!xReady()) xLoad = null; renderExams(); });
     return xLoad;
