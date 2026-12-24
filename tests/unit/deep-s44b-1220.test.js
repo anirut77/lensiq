@@ -84,6 +84,12 @@
 //   -> 12177 (every one still checked for R07 / R08 / R09 / R13 / R14); B6 LANGS_OF + fengshui, fengshui joins the own-language reading loop; no
 //   system is Thai-only any more, so the 'draws and fetches nothing' feng shui case uses ja / fr (same zero assertions); B7 ?v=12 / ?v=45 with ?v=11
 //   / ?v=44 added to the absent lists. Nothing loosened.
+// RE-LOCK relock11 (2026-12-24, slot fix10 deep-fix10-1225, branch integ-deep-fix10-1225 on main 2e6cd963, owner entry 212;
+//   ~/LENSIQ-field/evals/deep-s44b-1220/relock11/):
+//   the pinned counts, reject / gap lists, id sets and digests follow the import of the CTO-written fixes of the batch-21 rejects: rows 18353 ->
+//   18502 (+ 149 EN / ZH; every row of main byte-identical, Thai unchanged), rejected 178 -> 26 (EN / ZH 157 -> 5), missing 274 -> 125. Exact
+//   values stay exact values.
+//   Nothing loosened.
 const test = require("node:test");
 const assert = require("node:assert/strict");
 const fs = require("node:fs");
@@ -224,13 +230,13 @@ test("B3 Thai unchanged; EN / ZH only for the five; counts; the R08 / R09 reject
   for (const s of ALL) assert.deepEqual(Object.keys(INDEX.files[s]), TEN.includes(s) ? ["th", "en", "zh"] : ["th"], s); // relock5
   const count = (s, l) => ROWS.filter(r => r.system === s && r.lang === l).length;
   assert.deepEqual(ALL.map(s => count(s, "th")), [1092, 56, 84, 267, 348, 207, 147, 210, 153, 384, 63, 324, 99, 96, 252, 624, 147, 1623]); // relock3: + compatn; relock7: + fengshui; relock9
-  assert.deepEqual(TEN.map(s => [count(s, "en"), count(s, "zh")]), [[1092, 1092], [56, 56], [84, 84], [267, 267], [348, 348], [202, 205],
-    [191, 207], [140, 134], [141, 138], [304, 303], [132, 133], [378, 375], [63, 63], [617, 617], [252, 252], [99, 99], [96, 96],
+  assert.deepEqual(TEN.map(s => [count(s, "en"), count(s, "zh")]), [[1092, 1092], [56, 56], [84, 84], [267, 267], [348, 348], [207, 207],
+    [210, 210], [147, 147], [147, 147], [321, 321], [146, 147], [381, 384], [63, 63], [621, 623], [252, 252], [99, 99], [96, 96],
     [1623, 1623]]); // relock5, relock6, relock8, relock9, relock10
-  assert.equal(ROWS.length, 18353); // relock6, relock7; relock8 (S56); relock9 (S57); relock10 (S59)
-  assert.equal(MAN.totals.rows, 18353); // relock8 (S56); relock9 (S57); relock10 (S59)
+  assert.equal(ROWS.length, 18502); // relock6, relock7; relock8 (S56); relock9 (S57); relock10 (S59)
+  assert.equal(MAN.totals.rows, 18502); // relock8 (S56); relock9 (S57); relock10 (S59)
   for (const s of TEN) for (const l of ["en", "zh"]) assert.equal(MAN.systems[s].langs[l].rows, count(s, l), s + " " + l);
-  assert.equal(MAN.import.rejected.length, 178); // relock6, relock7 (+ 18 Thai fengshui); relock3: the 149 EN / ZH rejects below + 11 Thai compatn rows; relock8 (S56); relock9 (S57)
+  assert.equal(MAN.import.rejected.length, 26); // relock6, relock7 (+ 18 Thai fengshui); relock3: the 149 EN / ZH rejects below + 11 Thai compatn rows; relock8 (S56); relock9 (S57)
   const cn = MAN.import.rejected.filter(x => /^compatn\..*\.na$/.test(x.row_id));
   assert.equal(cn.length, 21); // relock4 (S48), relock6 (S52)
   assert.ok(cn.every(x => x.rules.every(r => /^(R0[78]-|R02-ambiguous$|R02-item$|R12-dup-exact$)/.test(r))), "relock3 / relock4: compatn rejects");
@@ -238,7 +244,7 @@ test("B3 Thai unchanged; EN / ZH only for the five; counts; the R08 / R09 reject
   assert.equal(fsr.length, 0); // relock9 (S57): fix10 replaced all 18
   assert.ok(fsr.every(x => x.rules.every(r => /^R0[789]-/.test(r))), "relock7: fengshui rejects");
   const rej = MAN.import.rejected.filter(x => !cn.includes(x) && !fsr.includes(x)); // relock7: + !fsr
-  assert.equal(rej.length, 157); // relock6, relock8
+  assert.equal(rej.length, 5); // relock6, relock8
   const per = {}, rules = { en: {}, zh: {} };
   for (const x of rej) {
     const m = /^([a-z]+)\..*\.(en|zh)$/.exec(x.row_id);
@@ -247,20 +253,17 @@ test("B3 Thai unchanged; EN / ZH only for the five; counts; the R08 / R09 reject
     for (const r of x.rules) { assert.match(r, /^(R0[789]-|R04-replace-orphan$|R02-ambiguous$|R10-latin$|R14-devnote$|R12-dup-near$|R13-foreign$)/, x.row_id); // relock5, relock8
        rules[m[2]][r] = (rules[m[2]][r] || 0) + 1; }
   }
-  assert.deepEqual(per, { "astro.en": 5, "astro.zh": 2, "compat.en": 7, "compat.zh": 13, "iching.en": 19, "iching.zh": 3, "dream.en": 17,
-    "dream.zh": 18, "compatn.en": 6, "compatn.zh": 9, "pet.en": 15, "pet.zh": 14, "taksa.en": 6, "taksa.zh": 9, "numbers.en": 7, "numbers.zh": 7 }); // relock6, relock8
-  assert.deepEqual(rules, { en: { "R08-unsafe": 14, "R08-hardlimit": 7, "R02-ambiguous": 36, "R14-devnote": 18, "R09-finance": 9, "R09-medical": 2,
-    "R12-dup-near": 3, "R07-time": 1, "R09-certainty": 2 },
-    zh: { "R08-unsafe": 31, "R08-hardlimit": 3, "R10-latin": 4, "R02-ambiguous": 36, "R09-purchase": 2, "R09-medical": 2, "R13-foreign": 1 } }); // relock6, relock8
+  assert.deepEqual(per, { "pet.en": 1, "taksa.en": 2, "numbers.en": 1, "numbers.zh": 1 }); // relock6, relock8
+  assert.deepEqual(rules, { en: { "R09-finance": 4 }, zh: { "R09-purchase": 1 } }); // relock6, relock8
   const have = new Set(ROWS.map(r => r.row_id));
   for (const x of rej) assert.ok(!have.has(x.row_id), "rejected and absent: " + x.row_id);
-  assert.equal(MAN.import.missing.length, 274); // relock6, relock7 (+ 27 fengshui); relock3: + 11 compatn keys; relock8 (S56); relock9 (S57)
+  assert.equal(MAN.import.missing.length, 125); // relock6, relock7 (+ 27 fengshui); relock3: + 11 compatn keys; relock8 (S56); relock9 (S57)
 });
 
 test("B4 every EN / ZH row: own language, .en / .zh id, draft, item_name; no R07 / R08 / R09 / R13 / R14 hit", async () => {
   const d = await D(), kb = d.loadKB();
   const lang = ROWS.filter(r => r.lang !== "th");
-  assert.equal(lang.length, 18353 - 6176); // relock6: 5659; relock8 (S56): 7539; relock9 (S57): 8931; relock10 (S59): 12177
+  assert.equal(lang.length, 18502 - 6176); // relock6: 5659; relock8 (S56): 7539; relock9 (S57): 8931; relock10 (S59): 12177
   for (const r of lang) {
     assert.ok(TEN.includes(r.system), r.row_id); // relock5, relock6
     assert.equal(r.row_id, [r.system, r.item_id, r.area, r.orientation, r.lang].join("."));

@@ -6,6 +6,10 @@
 //   P1 no EN feng shui row says "guest room"; no ZH feng shui row says 钱财; the two edited rows still hold every field
 //   P2 only those two files changed: the other 19 feng shui files byte-identical to main 39b6854c; the two new files pinned
 //   P3 manifest / index follow the two files (bytes, sha256, ?v = sha256[0..12]); deep/ total grows by at most 16 bytes
+// RE-LOCK relock1 (2026-12-24, slot fix10 deep-fix10-1225, branch integ-deep-fix10-1225 on main 2e6cd963, owner entry 212;
+//   ~/LENSIQ-field/evals/polish-s66b-1224/relock1/):
+//   P3 the base total + 194244 bytes (the 149 new fix10 rows, no feng shui row); the 16-byte window and every feng shui pin unchanged.
+//   Nothing loosened.
 const test = require("node:test");
 const assert = require("node:assert/strict");
 const fs = require("node:fs");
@@ -46,7 +50,7 @@ const EDITED = { // the two files after the edit (one row each)
   "fengshui/en/overview.json": "ba01d2c6760bc8fa40754f16cc3351ebe627f2673931cbbde8d115aa07464602",
   "fengshui/zh/money.json": "3dff5ed1e214093f4bc648170538fa307eea8884c147a0bc569b09b8cb490e40"
 };
-const MAIN_TOTAL = 32142514; // manifest totals.bytes on main 39b6854c
+const MAIN_TOTAL = 32142514 + 194244; // manifest totals.bytes on main 39b6854c + the 149 fix10 rows (relock1; the 16-byte window is unchanged)
 
 test("P1 no EN feng shui row says 'guest room'; no ZH feng shui row says 钱财; the two edited rows keep every field", () => {
   let en = 0, zh = 0;

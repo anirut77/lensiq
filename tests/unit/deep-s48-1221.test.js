@@ -57,6 +57,12 @@
 //   your unchanged at 37 (the feng shui EN hooks add none); T5 the all-language feng shui digest follows the S59 import. Nothing loosened.
 // RE-LOCK relock7 (2026-12-24, S66 polish, PARKED 177; ~/LENSIQ-field/evals/deep-s48-1221/relock7/): T5 the all-language feng shui digest
 //   follows two one-row content nits in the feng shui EN / ZH files (pin re-pinned to the new exact value; nothing else changed).
+// RE-LOCK relock8 (2026-12-24, slot fix10 deep-fix10-1225, branch integ-deep-fix10-1225 on main 2e6cd963, owner entry 212;
+//   ~/LENSIQ-field/evals/deep-s48-1221/relock8/):
+//   the pinned counts, reject / gap lists, id sets and digests follow the import of the CTO-written fixes of the batch-21 rejects: rows 18353 ->
+//   18502 (+ 149 EN / ZH; every row of main byte-identical, Thai unchanged), rejected 178 -> 26 (EN / ZH 157 -> 5), missing 274 -> 125. Exact
+//   values stay exact values.
+//   Nothing loosened.
 const test = require("node:test");
 const assert = require("node:assert/strict");
 const fs = require("node:fs");
@@ -87,46 +93,43 @@ test("T1 counts per system x language and compatn; rejects per system x language
   const c = (s, l) => ROWS.filter(r => r.system === s && r.lang === l).length;
   assert.deepEqual(ALL.map(s => c(s, "th")), [1092, 56, 84, 267, 348, 207, 147, 210, 153, 384, 63, 324, 99, 96, 252, 624, 147, 1623]); // relock3: + fengshui; relock5
   assert.deepEqual(FIVE.map(s => [c(s, "en"), c(s, "zh")]), [[1092, 1092], [56, 56], [84, 84], [267, 267], [348, 348]]);
-  assert.deepEqual(["astro", "iching", "compat", "compatn"].map(s => [c(s, "en"), c(s, "zh")]), [[202, 205], [191, 207], [140, 134], [141, 138]]); // relock1
-  assert.deepEqual([c("dream", "en"), c("dream", "zh")], [304, 303]); // relock2 (S52)
-  assert.deepEqual(["pet", "taksa", "lek7", "numbers"].map(s => [c(s, "en"), c(s, "zh")]), [[132, 133], [378, 375], [63, 63], [617, 617]]); // relock4 (S56), relock5
+  assert.deepEqual(["astro", "iching", "compat", "compatn"].map(s => [c(s, "en"), c(s, "zh")]), [[207, 207], [210, 210], [147, 147], [147, 147]]); // relock1
+  assert.deepEqual([c("dream", "en"), c("dream", "zh")], [321, 321]); // relock2 (S52)
+  assert.deepEqual(["pet", "taksa", "lek7", "numbers"].map(s => [c(s, "en"), c(s, "zh")]), [[146, 147], [381, 384], [63, 63], [621, 623]]); // relock4 (S56), relock5
   assert.deepEqual(["planner", "luckycolor", "lifegraph"].map(s => [c(s, "en"), c(s, "zh")]), [[252, 252], [99, 99], [96, 96]]); // relock5 (S57)
   assert.deepEqual([c("fengshui", "en"), c("fengshui", "zh")], [1623, 1623]); // relock6 (S59)
-  assert.equal(ROWS.length, 18353); assert.equal(MAN.totals.rows, 18353); // relock2, relock3; relock4 (S56); relock5 (S57); relock6 (S59)
+  assert.equal(ROWS.length, 18502); assert.equal(MAN.totals.rows, 18502); // relock2, relock3; relock4 (S56); relock5 (S57); relock6 (S59)
   const rej = MAN.import.rejected, per = {}, by = {};
-  assert.equal(rej.length, 178); // relock2, relock3; relock4 (S56); relock5 (S57)
+  assert.equal(rej.length, 26); // relock2, relock3; relock4 (S56); relock5 (S57)
   for (const x of rej) {
     const m = /\.(en|zh)$/.exec(x.row_id), k = x.row_id.split(".")[0] + "." + (m ? m[1] : "th");
     per[k] = (per[k] || 0) + 1;
     for (const r of x.rules) by[r] = (by[r] || 0) + 1;
   }
-  assert.deepEqual(per, { "compatn.th": 21, "astro.en": 5, "astro.zh": 2, "compat.en": 7, "compat.zh": 13, "iching.en": 19, "iching.zh": 3, "dream.en": 17,
-    "dream.zh": 18, "compatn.en": 6, "compatn.zh": 9, "pet.en": 15, "pet.zh": 14, "taksa.en": 6, "taksa.zh": 9, "numbers.en": 7,
-    "numbers.zh": 7 }); // relock2, relock3, relock4; relock5: fengshui.th gone (fix10)
-  assert.deepEqual(by, { "R08-unsafe": 46, "R08-hardlimit": 10, "R02-ambiguous": 78, "R10-latin": 4, "R14-devnote": 18, "R09-finance": 9, "R09-purchase": 2,
-    "R09-medical": 4, "R02-item": 15, "R12-dup-exact": 20, "R13-foreign": 1, "R12-dup-near": 3, "R07-time": 1, "R09-certainty": 2 }); // relock2, relock3
+  assert.deepEqual(per, { "pet.en": 1, "taksa.en": 2, "numbers.en": 1, "numbers.zh": 1, "compatn.th": 21 }); // relock2, relock3, relock4; relock5: fengshui.th gone (fix10)
+  assert.deepEqual(by, { "R09-finance": 4, "R09-purchase": 1, "R02-item": 15, "R12-dup-exact": 20, "R02-ambiguous": 6, "R08-unsafe": 1 }); // relock2, relock3
   assert.ok(rej.filter(x => /\.(en|zh)$/.test(x.row_id)).every(x => x.rules.every(r => /^(R0[789]-|R02-ambiguous$|R10-latin$|R14-devnote$|R12-dup-near$|R13-foreign$)/.test(r))), // relock4
     "EN / ZH: R07 / R08 / R09 / R02-ambiguous / R10-latin / R14-devnote only (relock1: widened)");
   const have = new Set(ROWS.map(r => r.row_id));
   for (const x of rej) assert.ok(!have.has(x.row_id), "rejected and absent: " + x.row_id);
-  assert.equal(MAN.import.missing.length, 274); // relock2, relock3; relock4 (S56); relock5 (S57)
-  assert.equal(MAN.import.missing.filter(x => x.startsWith("compatn.")).length, 15); // relock2
+  assert.equal(MAN.import.missing.length, 125); // relock2, relock3; relock4 (S56); relock5 (S57)
+  assert.equal(MAN.import.missing.filter(x => x.startsWith("compatn.")).length, 0); // relock2
   const ids = ROWS.filter(r => r.lang !== "th").map(r => r.row_id).sort();
-  assert.equal(ids.length, 12177); // relock2, relock4, relock5, relock6
-  assert.equal(crypto.createHash("sha256").update(ids.join("\n")).digest("base64url").slice(0, 22), "K1A8Am-pzCUydbA9XukMuD"); // relock2, relock4, relock5, relock6
+  assert.equal(ids.length, 12326); // relock2, relock4, relock5, relock6
+  assert.equal(crypto.createHash("sha256").update(ids.join("\n")).digest("base64url").slice(0, 22), "eo71MZuJFc5uGjBSlfmyEX"); // relock2, relock4, relock5, relock6
 });
 
 test("T2 ZH: no persona name, no polite you; EN hooks: first-person / second-person counts", () => {
   const zh = ROWS.filter(r => r.lang === "zh");
-  assert.equal(zh.length, 6092); // relock2, relock4, relock5, relock6
+  assert.equal(zh.length, 6166); // relock2, relock4, relock5, relock6
   for (const r of zh) for (const t of textsOf(r)) {
     assert.doesNotMatch(t, /\u80e1\u5927\u5e08/, r.row_id + ": persona name");
     assert.doesNotMatch(t, /\u60a8/, r.row_id + ": polite you");
   }
   const FIRST = /\b(I|I'm|I've|I'd|I'll|my|me|myself|mine)\b/, SECOND = /\b(you|your|you're|yourself|yours)\b/i;
   const hooks = ROWS.filter(r => r.lang === "en").flatMap(r => r.question_hooks);
-  assert.equal(hooks.length, 12170); // relock2, relock4, relock5, relock6
-  assert.equal(hooks.filter(h => FIRST.test(h)).length, 11049, "first-person EN hooks"); // relock4, relock5, relock6
+  assert.equal(hooks.length, 12320); // relock2, relock4, relock5, relock6
+  assert.equal(hooks.filter(h => FIRST.test(h)).length, 11184, "first-person EN hooks"); // relock4, relock5, relock6
   assert.equal(hooks.filter(h => SECOND.test(h)).length, 37, "EN hooks that still say you / your"); // relock5 (S57): + 1 team hook
   for (const s of ["birthday"]) {
     const b = ROWS.filter(r => r.lang === "en" && r.system === s).flatMap(r => r.question_hooks);
@@ -190,9 +193,9 @@ test("T5 size within 17 MiB and the per-file caps; per-system digests, Thai file
   assert.deepEqual(Object.fromEntries(FIVE.map(s => [s, digest(s, ["th"])])), { tarot: "ZdtTG7r4xDN0gSUJxEYxV2", birthday: "LmsFNjdUjH90twi2hDlrGJ",
     zodiac: "ItAhicse1ASoUw_YAByIlY", palm: "YkCsw7CBsK8tGRxMl8A7Zl", face: "WEKrb6_SkoKklNrXcQi9Hy" }, "Thai unchanged");
   assert.deepEqual(Object.fromEntries(ALL.map(s => [s, digest(s)])), { tarot: "tn9h45KKAaQmWEcgJI_s_b", birthday: "CoiUD-oOTTqdKr2hjO3s7G",
-    zodiac: "AXSgFjUGCSQEALL3k-A6z8", palm: "_VwjMTZZcM_cYXb2zEhMWH", face: "GcAzy5EmXoKIGgiaE5i5ik", astro: "GO7sZbHiZ0wyZh9CTawabu",
-    compat: "lVA4JeaEauUPPUwQxKBQhl", iching: "oxA21QpLhrOrQFFBA4ZGCi", pet: "ZMTa656PgouXfmeZyyATYw", taksa: "Jlgja-MhptKevGiNbnXZmA",
-    lek7: "B09LqlDHNY1Ot8e_HCK-3P", dream: "4VyZHAMeEn0FmkgVVU63vV", luckycolor: "SlS3sUOrfyMy8HXGe7hzc1", lifegraph: "D_aSgSNCUUbkpKCif5tjmq",
-    planner: "pW6c1J26d63h2QCHrHO2P1", numbers: "P5cA78nzksuVPox0AuTnJt", compatn: "JKjfhk7CidRVcoSX-izPdU",
+    zodiac: "AXSgFjUGCSQEALL3k-A6z8", palm: "_VwjMTZZcM_cYXb2zEhMWH", face: "GcAzy5EmXoKIGgiaE5i5ik", astro: "HZAf41pcGIK_1cOnbbYOxx",
+    compat: "RV-1HPLfjoAlg61gnOkrAT", iching: "OlbXGTEIi4ubxdjmPIupDD", pet: "X3yWgtzVlAq_8jgMLvnRHb", taksa: "P5jnqqw2oPe54_APAzJQqT",
+    lek7: "B09LqlDHNY1Ot8e_HCK-3P", dream: "Tv352YVLpCxmG_Msm-nJSR", luckycolor: "SlS3sUOrfyMy8HXGe7hzc1", lifegraph: "D_aSgSNCUUbkpKCif5tjmq",
+    planner: "pW6c1J26d63h2QCHrHO2P1", numbers: "CVLs79912Sh3C7IkY-VsuW", compatn: "NEHxP5y9_6uGEXEfFLzdsB",
     fengshui: "7AkpD_JvefZfYG39NG6kRB" }); // relock3; relock7 (S66b)
 });
