@@ -357,6 +357,7 @@
   "profile-cleanup.e2e.mjs": 4,
   "qc-fengshui.e2e.mjs": 4,
   "qc-lanes.e2e.mjs": 18,
+  "quality-l8-1225.e2e.mjs": 40,
   "queue.e2e.mjs": 13,
   "readbar-solid.e2e.mjs": 406,
   "report-late.e2e.mjs": 9,
