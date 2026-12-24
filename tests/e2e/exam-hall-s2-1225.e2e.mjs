@@ -28,6 +28,7 @@ export default async function ({ base, launch, check, fakeCams }) {
       else if (state === "fail") page.send("Fetch.failRequest", { requestId, errorReason: "Failed" }).catch(() => {});
       else page.send("Fetch.continueRequest", { requestId }).catch(() => {});
     });
+    await page.send("Network.setBypassServiceWorker", { bypass: true }); // re-lock 1: its fetches are not seen by Fetch below
     await page.send("Fetch.enable", { patterns: [{ urlPattern: "*vendor/tfjs/*.js*", requestStage: "Request" }] });
     page.send("Page.navigate", { url: `${base}/exam-hall.html?cpu` }).catch(() => {}); // the load event waits for TF.js
     return {
