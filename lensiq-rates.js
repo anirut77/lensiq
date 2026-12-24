@@ -1,4 +1,4 @@
-/* lensiq-prices.js — the ONE price table (owner entries 204 / 206, slot golive G2). Read by fortune-paid.js (the offers on a reading)
+/* lensiq-rates.js — the ONE price table (owner entries 204 / 206, slot golive G2). Read by fortune-paid.js (the offers on a reading)
  * and by the pay page (pay/index.html -> window.LENSIQ_PRICES, read by lensiq-pay-config.js / lensiq-pay.js). Every price here is
  * null = "not set yet" ("ราคายังไม่กำหนด"); the page never shows an invented number. Real numbers never sit in git: the owner keeps
  * them in owner-values.local.json (git-ignored) and tools/owner-values.mjs writes them into the BUILT site's lensiq-owner-values.js

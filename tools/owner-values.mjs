@@ -17,7 +17,7 @@ import { fileURLToPath } from "node:url";
 
 const repo = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const require = createRequire(import.meta.url);
-const Prices = require("../lensiq-prices.js");
+const Prices = require("../lensiq-rates.js");
 const Pay = require("../lensiq-pay.js");
 export const OUT_NAME = "lensiq-owner-values.js";
 export const LOCAL_NAME = "owner-values.local.json";
@@ -53,7 +53,7 @@ export function validate(o) {
       if (!Prices.KEYS.includes(k)) { errors.push("unknown price key " + JSON.stringify(k)); continue; }
       if (v === null) { summary.push("price " + k + ": not set"); continue; }
       if (Prices.amount(v) === null) { errors.push("price " + k + " must be null or a number above 0 up to " + Prices.MAX); continue; }
-      if (!Prices.PACKAGES[k].enabled) { errors.push("price " + k + " is not on sale (disabled in lensiq-prices.js): leave it null"); continue; }
+      if (!Prices.PACKAGES[k].enabled) { errors.push("price " + k + " is not on sale (disabled in lensiq-rates.js): leave it null"); continue; }
       summary.push("price " + k + ": set");
     }
   }
@@ -110,7 +110,7 @@ export function main(argv, io = {}) {
   let realOut; try { realOut = realpathSync(out); } catch { log("refused: no folder " + outArg); return 1; }
   if (realOut === realpathSync(repo)) { log("refused: --out is the repo itself (the committed placeholder stays as it is)"); return 1; }
   const target = join(realOut, OUT_NAME);
-  if (!existsSync(target) || !existsSync(join(realOut, "lensiq-prices.js"))) { log("refused: " + outArg + " is not a built site (no " + OUT_NAME + " / lensiq-prices.js)"); return 1; }
+  if (!existsSync(target) || !existsSync(join(realOut, "lensiq-rates.js"))) { log("refused: " + outArg + " is not a built site (no " + OUT_NAME + " / lensiq-rates.js)"); return 1; }
   writeFileSync(target, render(o));
   log("ok: wrote " + join(outArg, OUT_NAME) + " (values not printed)");
   return 0;

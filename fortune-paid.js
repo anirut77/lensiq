@@ -14,7 +14,7 @@
  *           "lq-crisis" event every offer is removed and the locked text is given back as free "read more"
  *   rule c  every offer shows its price and the list of headings the person will get, before its button
  *   rule d  paid text passes the same hard-limit and safety filters as free text (safe()); text that fails is dropped
- * Prices: the one price table lensiq-prices.js (owner entries 204 / 206), every value null until the owner fills it through the
+ * Prices: the one price table lensiq-rates.js (owner entries 204 / 206), every value null until the owner fills it through the
  * git-ignored owner values (docs/OWNER-VALUES.md); a null price shows "ราคายังไม่กำหนด". Offers: one group · full reading · full +
  * month by month (offered only when the result carries 12 months: res.monthly) · Plus per month (everything). */
 (function (root) {
@@ -22,9 +22,9 @@
   /** @type {any} */
   const W = root;
   const isNode = typeof module !== "undefined" && module.exports && typeof require === "function";
-  // prices: the one table, lensiq-prices.js (owner entries 204 / 206), read at call time; null = not set yet ("ราคายังไม่กำหนด"),
+  // prices: the one table, lensiq-rates.js (owner entries 204 / 206), read at call time; null = not set yet ("ราคายังไม่กำหนด"),
   // never an invented number. Keys group / full / year / plus / plan map to single-topic / full-system / full-year / membership / goal-plan.
-  const PT = () => W.LQPrices || (isNode ? require("./lensiq-prices.js") : null);
+  const PT = () => W.LQPrices || (isNode ? require("./lensiq-rates.js") : null);
   /** @type {Record<string, number|null>} */
   const PRICES = {};
   for (const k of ["group", "full", "year", "plus", "plan"]) Object.defineProperty(PRICES, k, { enumerable: true, get: () => { const t = PT(); return t ? t.forFortune(W)[k] : null; } });
@@ -631,7 +631,7 @@
   // file (async = false, in this order; the window load event waits for them). Off: nothing is requested.
   if (!isNode && enabled() && !W.LQPrices && W.document) {
     const d = W.document, h = d.head || d.documentElement;
-    for (const f of ["lensiq-owner-values.js?v=1", "lensiq-prices.js?v=1"]) {
+    for (const f of ["lensiq-owner-values.js?v=1", "lensiq-rates.js?v=1"]) {
       if (d.querySelector('script[src^="' + f.split("?")[0] + '"]')) continue;
       const sc = d.createElement("script"); sc.setAttribute("src", f); sc.async = false; h.appendChild(sc);
     }
