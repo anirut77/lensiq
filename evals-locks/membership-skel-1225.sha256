@@ -1,0 +1,4 @@
+# locked 2026-12-24T20:51:51Z (tools/eval-guard.mjs lock, 2 files)
+b782c8c207151504577259dde987f72f2647857fdf04928395c8c27256a4bee5  NOTE.txt
+462b68b743c6eb3f4535ae0ff1887c54a316dc5de2d6cedb547c03a078e8dd86  membership-skel-1225.test.js
+462b68b743c6eb3f4535ae0ff1887c54a316dc5de2d6cedb547c03a078e8dd86  tests/unit/membership-skel-1225.test.js  # repo file (same commit as lock 2026-12-24T20:51:51Z; field: ~/LENSIQ-field/evals/membership-skel-1225/membership-skel-1225.test.js)
