@@ -13,3 +13,9 @@ e3316d025242b99a59c55075035b11fd80c50e3af57a850188059acc66141548  relock1/REASON
 1c386411025a7a54832b60c7c11e7d148ee05b0c082944bb512606f26fc424c4  tests/unit/golive-g2-1224.test.js  # repo file (same commit as lock 2026-12-24T03:46:02Z; field: ~/LENSIQ-field/evals/golive-g2-1224/relock1/tests/unit/golive-g2-1224.test.js)
 24287b2d5fc8503afc122c528b852cf26e0c5388eac3bcdf896dda710b5a3b40  tests/e2e/golive-g2-booth-1224.e2e.mjs  # repo file (same commit as lock 2026-12-24T03:46:02Z; field: ~/LENSIQ-field/evals/golive-g2-1224/relock1/tests/e2e/golive-g2-booth-1224.e2e.mjs)
 # field only relock1/REASON.txt (lock 2026-12-24T03:46:02Z: no repo file uses it)
+# RE-LOCK relock2 (2026-12-24, branch integ-golive-g1c-1224 on G2 2e6cd963 + G1): owner-approved 2026-12-24 (entry 204) T2: fortune-paid.js may name pay/index.html exactly once, nothing else of the pay page; G2 one assertion only, as strict as pay-s61 T8 relock3 ... full reason: ~/LENSIQ-field/evals/golive-g2-1224/relock2/REASON.txt
+# locked 2026-12-24T04:48:11Z (tools/eval-guard.mjs lock, 2 files)
+bd048f0b9a23a35179229d2c9937114555c3b6fad8ee2f24e9d22027c6268bbb  relock2/REASON.txt
+5f04dadef75f2c51af60dc59be2e4c4cfac9c62327579e72ae4fdf2d145b11fd  relock2/tests/unit/golive-g2-1224.test.js
+5f04dadef75f2c51af60dc59be2e4c4cfac9c62327579e72ae4fdf2d145b11fd  tests/unit/golive-g2-1224.test.js  # repo file (same commit as lock 2026-12-24T04:48:11Z; field: ~/LENSIQ-field/evals/golive-g2-1224/relock2/tests/unit/golive-g2-1224.test.js)
+# field only relock2/REASON.txt (lock 2026-12-24T04:48:11Z: no repo file uses it)
