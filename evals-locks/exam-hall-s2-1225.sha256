@@ -4,3 +4,9 @@ ea85804d1e52eac1deb94f68b2fb05e9dbdab8db014de2454fb4415a42469a9a  tests/unit/exa
 b2dfbab41f46311e3aaf1baa089105a8e0ba18456a63dce304a6a4b7bb1cd530  tools/exam-hall-s2.mjs
 3928b842da284e51b03b4f168eecae961c7bd5f55e117f71fdec844d51793544  NOTE.txt
 # field only NOTE.txt (lock 2026-12-24T16:32:30Z: no repo file uses it)
+# RE-LOCK relock1 (2026-12-25, branch integ-exam-s71-1225): e2e T3 setup only, the service worker is bypassed so the simulated TF.js failure covers every request; no assertion changed ... full reason: ~/LENSIQ-field/evals/exam-hall-s2-1225/relock1/REASON.txt
+# locked 2026-12-24T17:15:37Z (tools/eval-guard.mjs lock, 2 files)
+30399029245b2b50a9f855cf900b574a6c5c48440ad1976135c8e0b2c4749b1b  relock1/REASON.txt
+7363abd5a36fb2f6c661c58b104010a77e32094d6ef9a1e030225ee54e05d3e9  relock1/tests/e2e/exam-hall-s2-1225.e2e.mjs
+7363abd5a36fb2f6c661c58b104010a77e32094d6ef9a1e030225ee54e05d3e9  tests/e2e/exam-hall-s2-1225.e2e.mjs  # repo file (same commit as lock 2026-12-24T17:15:37Z; field: ~/LENSIQ-field/evals/exam-hall-s2-1225/relock1/tests/e2e/exam-hall-s2-1225.e2e.mjs)
+# field only relock1/REASON.txt (lock 2026-12-24T17:15:37Z: no repo file uses it)
