@@ -465,3 +465,9 @@ g3 (owner entries 204 / 206, dry run golive/11 items 1, 3, 9, 11, 12; every swit
 - The disabled Plus (`membership`) is not offered on a reading; it returns when `lensiq-rates.js` enables it.
 Tests: `tests/unit/golive-g3-1225.test.js`, `tests/e2e/golive-g3-1225.e2e.mjs`. Relocks: fortune-paid 15, golive-g1-1224 relock3,
 golive-g2-1224 relock3, beta-s38-1216 relock9.
+
+g4 (2026-12-25, dry-run defect 4): `lensiq-ux-result.js` (loaded only with the UX switch on; `?v=1` kept) compared the whole result
+text to spot a new reading, so the "read more / show less" label, an offer note or an unlock folded the reading again. It now leaves out
+buttons, `.lq-more-body` and `[data-lq-paid]` (as S58 did for the deep block), opens the reading when its offers go after a purchase, and
+opens a folded reading on a "read more" tap without focus (iPhone Safari). A new reading still starts folded, also after payment.
+Tests: `tests/unit/golive-g4-1225.test.js`, `tests/e2e/golive-g4-1225.e2e.mjs`. No relock.
