@@ -9,7 +9,7 @@
 //   Q2 insights: while the script has not yet chosen between "no data" and the dashboard (both hidden), the data card starts below
 //      the first screen; the rule needs BOTH to be hidden, and insights-ui.js always shows exactly one of them
 //   Q3 text contrast >= 4.5:1: neuro reference links and the "multiple faces" pill, the customers table link button, the signage
-//      slide's small line on the shipped blue
+//      slide's small line on the shipped blue; relock1 adds the studio anchor dialog's "shoulder" key word (3.68:1 on main)
 //   Q4 photobooth: the background tiles are at least 78 px wide, so the longest Thai label is not cut
 //   Q5 the change is CSS only: no page of the set asks for one more stylesheet
 const test = require("node:test");
@@ -55,7 +55,9 @@ test("Q1 script-filled containers keep their height while empty; :empty rules se
     const rules = [...css.matchAll(new RegExp(esc(sel) + "\\{([^}]*)\\}", "g"))].map(m => m[1]);
     assert.ok(rules.length >= 2, file + ": " + sel + " has a phone and a desktop height");
     for (const r of rules) assert.match(r, /^min-height:\d+px$/, file + " " + sel + "{" + r + "}");
-    assert.equal((css.match(/:empty\{/g) || []).length, rules.length, file + ": no other :empty rule");
+    // RE-LOCK relock1: report.css already had one :empty rule on main (kept word for word); nothing else may use :empty
+    const others = (css.match(/[^{}]*:empty\{[^}]*\}/g) || []).map(r => r.trim()).filter(r => !r.startsWith(sel + "{"));
+    assert.deepEqual(others, file === "report.css" ? [".rp-gate:empty{display:none}"] : [], file + ": no other :empty rule");
   }
 });
 
@@ -72,6 +74,7 @@ test("Q3 contrast >= 4.5:1", () => {
   assert.ok(ratio(hex(decl(bare("neuro.css"), ".refs a")), white) >= 4.5, "neuro reference links");
   assert.ok(ratio(hex(decl(bare("neuro.css"), ".pill.multi")), white) >= 4.5, "neuro multiple faces pill (white text)");
   assert.ok(ratio(hex(decl(bare("customers.css"), "td button.link")), white) >= 4.5, "customers table link");
+  assert.ok(ratio(hex(decl(bare("studio.css"), ".k-sh")), white) >= 4.5, "studio shoulder key word");
   const op = Number(/opacity:([\d.]+)/.exec(decl(bare("signage.css"), ".slide small"))[1]), blue = rgb("#2563eb");
   assert.ok(ratio(blue.map(v => 255 * op + v * (1 - op)), blue) >= 4.5, "signage small line on the blue slide, opacity " + op);
 });
