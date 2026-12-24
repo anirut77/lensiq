@@ -5,7 +5,7 @@
  * if it is loaded anyway nothing changes: apply() returns the same result and decorate() returns before touching the page.
  * No payment is connected: a tap on a purchase control only shows "not on sale yet" and fires "lq-paid-request" on window.
  * T2 (owner entry 204, 2026-12-24; tests/unit/golive-g1-1224.test.js): only when the pay check LQPay is loaded (lensiq-config.js loads it
- * with this file) AND LENSIQ_PAY_ON is true, the tap opens the pay page and a full / year / Plus unlock on this device shows the
+ * with this file) AND LENSIQ_PAY_ON is true, the tap opens the pay page and a full / year unlock on this device shows the
  * reading whole. lensiq-config.js also loads this file itself when the switch is on (nav.js runs too early to see it).
  *
  * Free = an overview of every group: the main point, every caution in full, the guidance that goes with a caution (the
@@ -108,9 +108,10 @@
   /** @returns {any} LQPay when its switch is on, else null */
   const payOn = () => { try { const p = W.LQPay; return p && typeof p.enabled === "function" && typeof p.isUnlocked === "function" && p.enabled(W) === true ? p : null; }
     catch (e) { return null; } };
-  /** a full / year / Plus reading bought on this device (LQPay unlock, with its expiry): the reading shows whole, no offer.
-   *  A "group" purchase opens no whole reading (the pay page does not yet say which group). */
-  const bought = () => { const p = payOn(); try { return !!p && ["full", "year", "plus"].some(k => p.isUnlocked(k) === true); } catch (e) { return false; } };
+  /** a full / year reading bought on this device (LQPay unlock, with its expiry): the reading shows whole, no offer.
+   *  A "group" purchase opens no whole reading (the pay page does not yet say which group). "plus" is the monthly membership
+   *  (lensiq-rates.js: disabled, design only), never a device unlock, so a "plus" token opens nothing. */
+  const bought = () => { const p = payOn(); try { return !!p && ["full", "year"].some(k => p.isUnlocked(k) === true); } catch (e) { return false; } };
   /** the buy button with the pay switch on: the pay page in a new tab (this tab keeps the reading); a blocked pop-up = this tab */
   function openPay() {
     const url = "pay/index.html";
@@ -434,7 +435,7 @@
     b.type = "button"; b.setAttribute("data-lq-buy", of.plan); b.setAttribute("aria-label", of.label + " · " + of.priceText);
     const note = el("p", "lq-paid-note"); note.setAttribute("data-lq-paid-note", ""); note.setAttribute("role", "status"); note.hidden = true;
     b.addEventListener("click", () => {
-      if (payOn() && /^(?:full|group|year|plus)$/.test(of.plan)) { // T2: the pay page (pay switch on only)
+      if (payOn() && /^(?:full|group|year)$/.test(of.plan)) { // T2: the pay page (pay switch on only); Plus = membership, not sold there
         funnel("tap");
         try { W.dispatchEvent(new W.CustomEvent("lq-paid-request", { detail: { plan: of.plan, group: of.group || null, price: of.price } })); } catch (e) { /* no events */ }
         openPay(); return;
@@ -642,7 +643,7 @@
   if (W.document && enabled()) {
     try { if (W.FortuneAI && W.FortuneAI.registerHooks) W.FortuneAI.registerHooks(HOOK); else (W.LQFortuneHooks = W.LQFortuneHooks || []).push(HOOK); } catch (e) { /* none */ }
     try { W.addEventListener("lq-crisis", withdraw); } catch (e) { /* no events */ }
-    // T2: back from the pay page (other tab): a full / year / Plus unlock now on this device gives the locked text back
+    // T2: back from the pay page (other tab): a full / year unlock now on this device gives the locked text back
     const back = () => { try { if (DONE.length && bought()) withdraw(); } catch (e) { /* keep the page */ } };
     for (const ev of ["focus", "pageshow", "storage"]) { try { W.addEventListener(ev, back); } catch (e) { /* no events */ } }
     // conversion c: remember (in memory only, never sent or stored) the nickname and the headline of the last reading's facts
