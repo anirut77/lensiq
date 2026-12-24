@@ -403,11 +403,7 @@ if (isMain) {
   let files;
   try { files = publishedFiles(repo, { allowNoGit: args.includes("--allow-no-git") }); }
   catch (e) { if (e instanceof NotAGitCheckout) { console.error("build-site: FAILED — " + e.message); process.exit(1); } throw e; }
-  if (args.includes("--list")) {
-    // exit only once the text is written: the list is over 64 KB (a full pipe) and process.exit drops what a slow reader has not taken yet
-    await new Promise(done => { process.stdout.on("error", done).write(files.concat(`${files.length} file(s)`).join("\n") + "\n", done); });
-    process.exit(0);
-  }
+  if (args.includes("--list")) { for (const f of files) console.log(f); console.log(`${files.length} file(s)`); process.exit(0); }
   if (out === repo || repo.startsWith(out + sep)) throw new Error("refusing to build into " + out);
   // site config first: a refused customer config leaves no half-built output behind
   const customer = args.includes("--customer"), si = args.indexOf("--site-config");
