@@ -673,6 +673,7 @@
       const sc = d.createElement("script"); sc.setAttribute("src", f); sc.async = false; h.appendChild(sc);
     }
   }
-  const api = { PRICES, TEXT, GOALS, enabled, planEnabled, safe, split, offers, payUrl, apply, decorate, allowed, withdraw, ladder, preview, shareCard, funnel, planFor, planItems, sourcesEnabled, sources };
+  const api = { PRICES, TEXT, GOALS, enabled, planEnabled, safe, split, offers, payUrl, apply, decorate, allowed, withdraw, ladder, preview, shareCard, funnel,
+    planFor, planItems, sourcesEnabled, sources };
   if (isNode) module.exports = api; else W.LQPaid = api;
 })(typeof window !== "undefined" ? window : globalThis);
