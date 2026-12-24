@@ -15,10 +15,12 @@
 //      or LQPay missing = unchanged (locked as before)
 //   G4 T2: the buy button opens pay/index.html only with the pay switch on; fortune-paid.js names the pay page as pay/index.html only
 //   G5 O9: tools/build-site.mjs publishes pay/index.html (public site + customer bundle) with one ALLOW entry and nothing else new
+//      (relock2, g1e: --list is read through a file, not a pipe: its process.exit cuts a pipe at 64 KB when the reader is slow)
 //   G6 the shipped switches stay off
 const test = require("node:test");
 const assert = require("node:assert/strict");
 const fs = require("node:fs");
+const os = require("node:os");
 const path = require("node:path");
 const vm = require("node:vm");
 const crypto = require("node:crypto");
@@ -253,7 +255,16 @@ test("G5 O9: build-site publishes pay/index.html (public + customer) with one AL
   const without = B.ALLOW.filter(re => re !== pay);
   assert.deepEqual(pub(B.ALLOW).filter(f => !pub(without).includes(f)), ["pay/index.html"]);
   assert.equal(B.ALLOW.length, 15, "14 entries + pay/index.html");
-  const listed = execFileSync(process.execPath, [path.join(ROOT, "tools", "build-site.mjs"), "--list"], { cwd: ROOT, encoding: "utf8" }).split("\n");
+  // relock2 (g1e): the child writes to a file (synchronous, never cut); a pipe loses what is unread when --list calls process.exit
+  const tmp = fs.mkdtempSync(path.join(os.tmpdir(), "lq-golive-g1-")), listFile = path.join(tmp, "list.txt");
+  let listed;
+  try {
+    const fd = fs.openSync(listFile, "w");
+    try {
+      execFileSync(process.execPath, [path.join(ROOT, "tools", "build-site.mjs"), "--list"], { cwd: ROOT, stdio: ["ignore", fd, "inherit"] });
+    } finally { fs.closeSync(fd); }
+    listed = fs.readFileSync(listFile, "utf8").split("\n");
+  } finally { fs.rmSync(tmp, { recursive: true, force: true }); }
   assert.ok(listed.some(l => l.trim() === "pay/index.html" || l.trim().endsWith(" pay/index.html")), "--list names pay/index.html");
   assert.ok(B.customerFiles(pub(B.ALLOW)).includes("pay/index.html"), "customer bundle includes it");
   // the files pay/index.html loads are published already (root *.js / *.css)

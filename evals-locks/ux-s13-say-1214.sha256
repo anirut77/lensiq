@@ -157,3 +157,8 @@ b097fe713272b95e354cacdf978375dd3cad8fbbeea76c1696644e1bb1ce063a  tests/unit/ux-
 66e27383ad3ad913c047cb13eb0723739db10821e8a4cb10e6b7987e609727e6  relock37/REASON.txt
 9478fbc6f1a023fa325462923f47f5009e35e9136f7facb924c59bd9f7f7060b  relock37/tests/unit/ux-s13-say-1214.test.js
 9478fbc6f1a023fa325462923f47f5009e35e9136f7facb924c59bd9f7f7060b  tests/unit/ux-s13-say-1214.test.js  # repo file (same commit as lock 2026-12-24T15:47:54Z; field: ~/LENSIQ-field/evals/ux-s13-say-1214/relock37/tests/unit/ux-s13-say-1214.test.js)
+# RE-LOCK relock38 (2026-12-25, branch integ-golive-g1e-1225 on integ-golive-g1d-1224 d2405297): hash-only re-pin, tools/build-site.mjs back to main + the approved ALLOW line ... full reason: ~/LENSIQ-field/evals/ux-s13-say-1214/relock38/REASON.txt
+# locked 2026-12-24T17:18:44Z (tools/eval-guard.mjs lock, 2 files)
+2e5d38addcd0c7a330bb73a59a9d63629b620342751873459ffb389738ea1b58  relock38/REASON.txt
+3fc3d1eb231693532c08092bcc71d19da341bb4010d89c12bbc186f31788695b  relock38/tests/unit/ux-s13-say-1214.test.js
+3fc3d1eb231693532c08092bcc71d19da341bb4010d89c12bbc186f31788695b  tests/unit/ux-s13-say-1214.test.js  # repo file (same commit as lock 2026-12-24T17:18:44Z; field: ~/LENSIQ-field/evals/ux-s13-say-1214/relock38/tests/unit/ux-s13-say-1214.test.js)
