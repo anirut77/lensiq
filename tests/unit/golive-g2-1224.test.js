@@ -89,7 +89,13 @@ test("G2 fortune-paid.js reads the one table: no price literal, null shows the n
   const src = read("fortune-paid.js");
   assert.ok(!/PRICES\s*=\s*\{[^}]*\d/.test(src), "no price numbers in fortune-paid.js");
   assert.match(src, /lensiq-rates\.js/);
-  assert.ok(!/pay\.html|\bpay\/|lensiq-pay/.test(src), "fortune-paid.js still does not name the pay page (pay-s61 T8)");
+  // relock2 (owner-approved 2026-12-24, entry 204, T2): fortune-paid.js may name pay/index.html exactly once in code, nothing else of the
+  // pay page (as strict as pay-s61-1223 T8 after its relock3: no pay.html, no lensiq-pay*, no pay.js / pay.css, every pay/ is pay/index.html)
+  const code = src.replace(/\/\*[\s\S]*?\*\//g, "").replace(/^\s*\/\/.*$/gm, "");
+  assert.ok(!/pay\.html|lensiq-pay|(?<![\w-])pay\.(?:js|css)/.test(src), "fortune-paid.js names no pay file but the page");
+  assert.ok((src.match(/\bpay\/[^\s"'`)]*/g) || []).every(x => x === "pay/index.html"), "fortune-paid.js: pay/index.html only");
+  assert.equal((code.match(/["']pay\/index\.html["']/g) || []).length, 1, "fortune-paid.js: pay/index.html once in code");
+  assert.equal((code.match(/\bpay\//g) || []).length, 1, "fortune-paid.js: no other pay/ path in code");
   const P = require("../../fortune-paid.js");
   const had = Object.prototype.hasOwnProperty.call(globalThis, "LENSIQ_OWNER_VALUES");
   try {
