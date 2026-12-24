@@ -79,3 +79,8 @@
 }
 /* help line: the printed report keeps the one at its end (report.js); the page-level copies are not printed twice */
 @media print{#lqHelpTop,#lqHelpEnd{display:none!important}}
+/* the height the script-filled list will have, so the page does not jump (L8) */
+.rp-mode:empty{min-height:46px}
+@media(max-width:800px){.rp-mode:empty{min-height:69px}}
+@media(max-width:470px){.rp-mode:empty{min-height:93px}}
+@media(max-width:350px){.rp-mode:empty{min-height:116px}}

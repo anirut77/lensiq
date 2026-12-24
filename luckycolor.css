@@ -45,3 +45,6 @@
 .lc-week tr.is-today{background:#f1edff}
 @media (max-width:420px){.lc-week{font-size:.8rem}.lc-week th,.lc-week td{padding:6px 3px}.lc-wk-t{font-size:.75rem}}
 .lc-week caption.lc-cap{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+/* the height the script-filled list will have, so the page does not jump (L8) */
+.lc-rec:empty{min-height:178px}
+@media(max-width:395px){.lc-rec:empty{min-height:222px}}

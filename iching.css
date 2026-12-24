@@ -40,3 +40,7 @@
 .ic-dl{display:grid;grid-template-columns:auto 1fr;gap:6px 12px;font-size:.92rem;margin:8px 0 0}
 .ic-dl dt{font-weight:600;color:var(--navy)}.ic-dl dd{margin:0}
 @media print{.ic-stage,.ic-coins{display:none!important}}
+/* the height the script-filled list will have, so the page does not jump (L8) */
+#icTopics:empty{min-height:50px}
+@media(max-width:579px){#icTopics:empty{min-height:108px}}
+@media(max-width:332px){#icTopics:empty{min-height:224px}}
