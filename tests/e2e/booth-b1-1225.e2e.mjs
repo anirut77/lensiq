@@ -6,7 +6,15 @@
 //      (amount + reading) -> the panel button opens the staff PIN step -> wrong PIN keeps "pin" -> right PIN = done; large status text,
 //      buttons at least 48 px high, AA contrast, no overflow, the QR and the PIN box are not covered by the panel
 //   S3 a slip unlock shows "check the bank app", never "done"; placeholder values show "stop"
+//      (relock1: in "check" the current step is still the confirm step)
 //   S4 opened from a booth reading page (referrer ?booth): the panel is there; same-origin GET only
+//   S5 (relock1) tools/booth-cards.mjs with the longest content: three PDFs of ONE page each, A5 / A6 / A5, nothing past the page edge
+// relock1 also measures the width against the device width (a phone-emulated page that overflows widens innerWidth, which hid it) and
+// checks every element of the pay page beside the panel, not only the panel.
+import { mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
+import { pathToFileURL } from "node:url";
 import { assert } from "./cdp.mjs";
 import { sleep } from "./crisis-escape-guard-kit.mjs";
 
@@ -25,16 +33,18 @@ const attach = `(async () => {
   const f = new File([png, new TextEncoder().encode("B1")], "slip.png", { type: "image/png" }), dt = new DataTransfer(); dt.items.add(f);
   const i = document.getElementById("paySlip"); i.files = dt.files; i.dispatchEvent(new Event("change", { bubbles: true })); return true; })()`;
 
-const LAYOUT = `(() => {
+const LAYOUT = W => `(() => {
   const box = document.getElementById("payBooth"), bad = [];
   if (!box) return ["no panel"];
-  const over = document.documentElement.scrollWidth - innerWidth; if (over > 1) bad.push("overflow " + over);
+  const over = Math.max(document.documentElement.scrollWidth, innerWidth) - ${W}; if (over > 1) bad.push("overflow " + over);
+  for (const e of document.querySelectorAll("#payRoot, #payRoot *")) { const r = e.getBoundingClientRect();
+    if (r.width > 0 && r.right > ${W} + 1) { bad.push("page off screen " + e.tagName + "." + e.className); break; } }
   const parse = s => { const m = /rgba?\\(([^)]+)\\)/.exec(s || ""); if (!m) return null; const a = m[1].split(/[ ,\\/]+/).map(Number); return a.length > 3 ? a : a.concat(1); };
   const lum = c => { const f = v => { v /= 255; return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); }; return 0.2126 * f(c[0]) + 0.7152 * f(c[1]) + 0.0722 * f(c[2]); };
   const back = el => { for (let e = el; e; e = e.parentElement) { const c = parse(getComputedStyle(e).backgroundColor); if (c && c[3] === 1) return c; } return [255, 255, 255, 1]; };
   for (const e of box.querySelectorAll("*")) {
     const r = e.getBoundingClientRect(); if (r.width < 1 || r.height < 1) continue;
-    if (r.right > innerWidth + 1 || r.left < -1) bad.push("off screen " + e.className);
+    if (r.right > ${W} + 1 || r.left < -1) bad.push("off screen " + e.className);
     if (e.tagName === "BUTTON" && r.height < 47.5) bad.push("button " + Math.round(r.height) + " px");
     if (![...e.childNodes].some(n => n.nodeType === 3 && n.textContent.trim())) continue;
     const a = lum(parse(getComputedStyle(e).color)), b = lum(back(e)), q = (Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05);
@@ -60,6 +70,7 @@ async function open(browser, base, lang, o) {
   await p.send("Emulation.setDeviceMetricsOverride", { width: w, height: h, deviceScaleFactor: 1, mobile });
   await p.goto(`${base}/${o.url || `pay/index.html?${o.booth === false ? "" : "booth&"}lang=${lang}&nosw`}`);
   await p.waitFor(READY, 15000); await sleep(300);
+  p.deviceWidth = w;
   return p;
 }
 function clean(p, base, bad, label) {
@@ -72,7 +83,9 @@ function clean(p, base, bad, label) {
 async function run(label, bad, fn) {
   let p; try { p = await fn(); } catch (e) { bad.push(`[${label}] ${String(e && e.message || e).slice(0, 220)}`); } finally { if (p) await p.close(); }
 }
-const layout = async (p, bad, label) => { for (const x of (await p.evaluate(LAYOUT)).slice(0, 5)) bad.push(`[${label}] ${x}`); };
+/** the synthetic ID, built in a page */
+const p13 = async browser => { const p = await browser.newPage(null, { isolated: true }); try { return await p.evaluate(SYNTH); } finally { await p.close(); } };
+const layout = async (p, bad, label) => { for (const x of (await p.evaluate(LAYOUT(p.deviceWidth))).slice(0, 5)) bad.push(`[${label}] ${x}`); };
 
 export default async function ({ base, launch, check }) {
   const browser = await launch();
@@ -124,6 +137,8 @@ export default async function ({ base, launch, check }) {
         const p = await open(browser, base, lang, { owner: true, panel: true });
         await p.evaluate(click(`[data-pay-plan="full"]`)); await p.waitFor(`!!document.getElementById("paySlip")`, 8000);
         await p.evaluate(attach); await p.waitFor(state("check"), 5000); await layout(p, bad, `S3 ${lang} check`);
+        const at = await p.evaluate(`[...document.querySelectorAll("#payBooth ol li")].findIndex(e => e.getAttribute("aria-current") === "step")`);
+        if (at !== 2) bad.push(`[S3 ${lang}] current step ${at}, not the confirm step`);
         await p.evaluate(click(`[data-pay-plan="plus"]`)); await p.waitFor(state("stop"), 5000); await layout(p, bad, `S3 ${lang} stop`);
         if (await p.evaluate(`!!document.querySelector('#payBooth [data-pb="staff"]')`)) bad.push(`[S3 ${lang}] staff button with nothing to pay`);
         clean(p, base, bad, `S3 ${lang}`); return p;
@@ -140,6 +155,30 @@ export default async function ({ base, launch, check }) {
         await p.waitFor(state("choose"), 5000);
         return p;
       });
+      assert(!bad.length, bad.join("\n"));
+    });
+    await check("S5 booth cards: one page each, A5 / A6 / A5, the longest content stays on the page", async () => {
+      const bad = [], dir = mkdtempSync(join(tmpdir(), "lq-b1-cards-"));
+      try {
+        const { buildCards } = await import("../../tools/booth-cards.mjs");
+        const v = { promptpayId: await p13(browser), vatIncluded: false, prices: Object.fromEntries(["single-topic", "full-system", "bundle-3", "couple", "tourist"].map(k => [k, 9999.5])) };
+        const sets = { full: buildCards(v, { onlineUrl: "https://a-rather-long-name.example/fortune/tarot.html" }), draft: buildCards({ vatIncluded: false, prices: v.prices }, {}) };
+        for (const [set, cards] of Object.entries(sets)) for (const c of cards) await run(`S5 ${set} ${c.name}`, bad, async () => {
+          const f = join(dir, `${set}-${c.name}.html`); writeFileSync(f, c.html);
+          const [w, h] = c.size === "A5" ? [148, 210] : [105, 148], px = mm => Math.round(mm * 96 / 25.4), p = await browser.newPage(null, { isolated: true });
+          await p.send("Emulation.setDeviceMetricsOverride", { width: px(w), height: px(h), deviceScaleFactor: 1, mobile: false });
+          await p.goto(pathToFileURL(f).href); await p.evaluate("document.fonts.ready.then(() => true)");
+          const out = await p.evaluate(`[...document.body.querySelectorAll("*")].filter(e => { const r = e.getBoundingClientRect();
+            return r.right > ${px(w)} - 15 || r.bottom > ${px(h)} - 15 || r.left < 15 || r.top < 15; }).map(e => e.tagName + " " + e.textContent.slice(0, 30))`);
+          if (out.length) bad.push(`[${set} ${c.name}] outside the 4 mm margin: ${out[0]}`);
+          const pdf = Buffer.from((await p.send("Page.printToPDF", { preferCSSPageSize: true, printBackground: true })).data, "base64").toString("latin1");
+          const n = (pdf.match(/\/Type\s*\/Page\b/g) || []).length, box = (/MediaBox\s*\[\s*0\s+0\s+([\d.]+)\s+([\d.]+)/.exec(pdf) || []).slice(1).map(Number);
+          if (n !== 1) bad.push(`[${set} ${c.name}] ${n} pages`);
+          if (Math.abs(box[0] - w * 72 / 25.4) > 2 || Math.abs(box[1] - h * 72 / 25.4) > 2) bad.push(`[${set} ${c.name}] page ${box} pt, not ${c.size}`);
+          return p;
+        });
+        if (/PLACEHOLDER/.test(readFileSync(join(dir, "full-price-qr.html"), "utf8"))) bad.push("the full price card has a placeholder");
+      } finally { rmSync(dir, { recursive: true, force: true }); }
       assert(!bad.length, bad.join("\n"));
     });
   } finally { await browser.close(); }

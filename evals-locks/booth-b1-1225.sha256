@@ -5,3 +5,11 @@ f2027423ee20040d4a1053d926dfefad366a9e7963f1da5f33aabecaabecb2ec  NOTE.txt
 3343e418c970a5a5d554af7a87412ec006efc358e2bf6bfc10925815d3171ab1  tests/unit/booth-b1-1225.test.js  # repo file (same commit as lock 2026-12-24T19:13:11Z; field: ~/LENSIQ-field/evals/booth-b1-1225/booth-b1-1225.test.js)
 094dec8b81a71a107ba2cabbde010f7cd875f75f6dc502af57c83ef64b461516  tests/e2e/booth-b1-1225.e2e.mjs  # repo file (same commit as lock 2026-12-24T19:13:11Z; field: ~/LENSIQ-field/evals/booth-b1-1225/booth-b1-1225.e2e.mjs)
 # field only NOTE.txt (lock 2026-12-24T19:13:11Z: no repo file uses it)
+# RE-LOCK relock1 (2026-12-25, branch integ-booth-b1-1225): K1 page size in mm (CSS has no "A6"), e2e width against the device width, new S5 PDF check; stricter ... full reason: ~/LENSIQ-field/evals/booth-b1-1225/relock1/REASON.txt
+# locked 2026-12-24T19:22:38Z (tools/eval-guard.mjs lock, 3 files)
+a60ba861a88f946ee41058d36e100d2a458ba11cfe9d8b38e22bdfb71da66e52  relock1/REASON.txt
+b234a57ed473b3414e7fae9fa0b5758614273eefdc80254eb8c92de7d6231692  relock1/tests/unit/booth-b1-1225.test.js
+03f2920a7f0c560af764fa37e18b13d22f29b5d8cae170a1a46cba1b2c2c05d3  relock1/tests/e2e/booth-b1-1225.e2e.mjs
+b234a57ed473b3414e7fae9fa0b5758614273eefdc80254eb8c92de7d6231692  tests/unit/booth-b1-1225.test.js  # repo file (same commit as lock 2026-12-24T19:22:38Z; field: ~/LENSIQ-field/evals/booth-b1-1225/relock1/tests/unit/booth-b1-1225.test.js)
+03f2920a7f0c560af764fa37e18b13d22f29b5d8cae170a1a46cba1b2c2c05d3  tests/e2e/booth-b1-1225.e2e.mjs  # repo file (same commit as lock 2026-12-24T19:22:38Z; field: ~/LENSIQ-field/evals/booth-b1-1225/relock1/tests/e2e/booth-b1-1225.e2e.mjs)
+# field only relock1/REASON.txt (lock 2026-12-24T19:22:38Z: no repo file uses it)
