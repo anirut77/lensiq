@@ -447,5 +447,8 @@ ux-s15-site 24; g1c: pay-s61-1223 relock4, golive-g1-1224 relock1, ux-s10c 40, u
 crisis-escape-guard allow-list entry (the reading pages never load lensiq-pay.js). Note: crisis-escape-guard relock2 exists in the
 field folder only (from the first G1 branch, never merged): the next crisis-escape-guard relock must use relock3.
 g1d (CI fix): the T1/T2 loader lines are part of the beta block in `lensiq-config.js` (one page list, one `add` helper; non-beta pages
-stop at `if (!on) return;`), so privacy.html stays at 95 % of its budget. `tools/build-site.mjs --list` waits until its text is written
-(about 117 KB; the exit cut it at 64 KB on a slow pipe). Relocks: ux-s10c 41, ux-s10d 32, ux-s10e 39, ux-s10f-art4 38, ux-s13-say 37.
+stop at `if (!on) return;`), so privacy.html stays at 95 % of its budget. Relocks: ux-s10c 41, ux-s10d 32, ux-s10e 39, ux-s10f-art4 38,
+ux-s13-say 37.
+g1e: `tools/build-site.mjs` is main + the one pay/index.html ALLOW line; the g1d `--list` change is taken back. `--list` prints about
+117 KB and its process.exit cuts that at 64 KB on a slow pipe, so read it through a file (`--list > list.txt`), as golive-g1-1224 G5 now
+does. Relocks: golive-g1-1224 relock2, ux-s10c 42, ux-s10d 33, ux-s10e 40, ux-s10f-art4 40 (39 is the crowd branch), ux-s13-say 38.
