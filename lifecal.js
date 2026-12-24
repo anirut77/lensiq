@@ -28,7 +28,7 @@
     if (Z >= 2299161) { var al = Math.floor((Z - 1867216.25) / 36524.25); A = Z + 1 + al - Math.floor(al / 4); }
     var B = A + 1524, C = Math.floor((B - 122.1) / 365.25), Dd = Math.floor(365.25 * C), E = Math.floor((B - Dd) / 30.6001);
     var day = B - Dd - Math.floor(30.6001 * E), m = E < 14 ? E - 1 : E - 13, y = m > 2 ? C - 4716 : C - 4715;
-    var mins = Math.round(F * 1440); if (mins >= 1440) { mins -= 1440; var t = fromJD(J + 1 / 1440, tz); return t; }
+    var mins = Math.round(F * 1440); if (mins >= 1440) return fromJD(Math.ceil(z) - 0.5 - (tz || 0) / 24 + 1e-6, tz); // ปัดขึ้นเป็น 00:00 ของวันถัดไป
     return { y: y, m: m, d: day, h: Math.floor(mins / 60), mi: mins % 60 };
   }
   var DT = 69 / 86400; // ΔT สำรอง ≈ 69 วินาที (ใช้เมื่อไม่มี horoscope.js)
@@ -109,6 +109,9 @@
     if (ctl(e) === dmEl) return "officer"; // 官杀
     return "resource";                     // 印
   }
+  /** สิบเทพเต็ม (十神) ของก้าน s เทียบกับก้านเจ้าชะตา dm: คีย์ชุดเดียวกับ HSCore.GOD_KEYS (ขั้วหยินหยางเดียวกัน = ตัวแรกของคู่) */
+  var GOD10 = ["BJ", "JC", "SS", "SG", "PC", "ZC", "QS", "ZG", "PY", "ZY"];
+  function tenGod10(dm, s) { return GOD10[mod(STEM_EL[s] - STEM_EL[dm], 5) * 2 + (dm % 2 === s % 2 ? 0 : 1)]; }
   /** ถ้าไม่ทราบเวลาเกิด: วันนั้นมีลี่ชุน/เจี๋ยตกอยู่ระหว่างวันหรือไม่ (เสาปี/เสาเดือนจึงขึ้นกับเวลาเกิด)
       → null หรือ { year: bool (ลี่ชุน), month: bool, term: ชื่อจีนของสารท, idx, at: {y,m,d,h,mi} เวลาท้องถิ่น } */
   function pillarUnsure(y, m, d, tz) {
@@ -176,6 +179,16 @@
     var fb = fallbackOffset(zone, y, m, d, h, mi);
     return fb != null ? { offset: fb, source: "table" } : { offset: 7, source: "default" };
   }
+  // เวลามาตรฐาน (ชั่วโมง) ของเขตที่เคยใช้เวลาออมแสง; เขตเอเชียก่อนปี 1946 ไม่นับ (offset ช่วงนั้นรวมเวลาโตเกียวยามสงคราม)
+  var STD = { "Asia/Shanghai": 8, "Asia/Hong_Kong": 8, "Asia/Taipei": 8, "Asia/Manila": 8, "Asia/Tokyo": 9, "Asia/Seoul": 9,
+    "Europe/London": 0, "America/New_York": -5, "America/Los_Angeles": -8, "Australia/Sydney": 10 };
+  /** ชั่วโมงออมแสง ณ ที่เกิดในวันนั้น (0 = ไม่มี); offset = ค่าจาก zoneOffset; โซลใช้ UTC+8:30 ช่วง 21 มี.ค. 1954 – 9 ส.ค. 1961 */
+  function zoneDst(zone, y, m, d, offset) {
+    var std = STD[zone], n = y * 10000 + m * 100 + d;
+    if (std == null || (y < 1946 && /^Asia/.test(zone))) return 0;
+    if (zone === "Asia/Seoul" && n >= 19540321 && n < 19610810) std = 8.5;
+    return Math.max(0, offset - std);
+  }
   /** สมการเวลา (นาที, ±~1 นาที): เวลาสุริยะปรากฏ − เวลาสุริยะเฉลี่ย */
   function equationOfTime(y, m, d) { var n = jdn(y, m, d) - jdn(y, 1, 1) + 1, B = 2 * Math.PI * (n - 81) / 364; return 9.87 * Math.sin(2 * B) - 7.53 * Math.cos(B) - 1.5 * Math.sin(B); }
   /** เวลาสุริยะจริง ณ ลองจิจูด lon (องศาตะวันออก) ของขณะ J (UT) → { at: {y,m,d,h,mi}, eot } */
@@ -183,7 +196,8 @@
   /** "UTC+07:00" / "UTC+06:42" */
   function fmtOffset(o) { var s = o < 0 ? "-" : "+", a = Math.abs(o), hh = Math.floor(a + 1e-9), mm = Math.round((a - hh) * 60); if (mm === 60) { hh++; mm = 0; } return "UTC" + s + String(hh).padStart(2, "0") + ":" + String(mm).padStart(2, "0"); }
 
-  /** b = { y, m, d, h, mi, tz (ชั่วโมง, ค่าเริ่ม 7), gender: "male"|"female", noTime, solarLon (ไม่บังคับ: ลองจิจูด °E → ยาม/วันใช้เวลาสุริยะจริง) } */
+  /** b = { y, m, d, h, mi, tz (ชั่วโมง, ค่าเริ่ม 7), gender: "male"|"female", noTime, solarLon (ไม่บังคับ: ลองจิจูด °E → ยาม/วันใช้เวลาสุริยะจริง),
+      dst (ไม่บังคับ: ชั่วโมงออมแสงที่รวมอยู่ใน tz จาก zoneDst → ยาม/วันใช้เวลามาตรฐาน) } */
   function bazi(b) {
     var tz = b.tz == null ? 7 : b.tz, h = b.noTime ? 12 : b.h || 0, mi = b.noTime ? 0 : b.mi || 0;
     var J = jd(b.y, b.m, b.d, h, mi, tz);
@@ -198,8 +212,8 @@
     // วัน: ยามจื่อ 23:00 เริ่มวันใหม่
     // เวลาสุริยะจริง (ถ้าเลือก): ยามและการขึ้นวันใหม่ตอน 23:00 ใช้เวลาสุริยะ ณ ลองจิจูดที่เกิด (ปี/เดือนยังใช้เวลาสารทจริง)
     var sol = !b.noTime && b.solarLon != null && b.solarLon !== "" && isFinite(+b.solarLon) && Math.abs(+b.solarLon) <= 180 ? trueSolar(J, +b.solarLon) : null;
-    var dY = sol ? sol.at.y : b.y, dMo = sol ? sol.at.m : b.m, dD = sol ? sol.at.d : b.d, dh = sol ? sol.at.h : h;
-    var dn = jdn(dY, dMo, dD) + (!b.noTime && dh >= 23 ? 1 : 0);
+    var dst = !b.noTime && +b.dst > 0 ? +b.dst : 0, at = sol ? sol.at : dst ? fromJD(J, tz - dst) : { y: b.y, m: b.m, d: b.d, h: h };
+    var dh = at.h, dn = jdn(at.y, at.m, at.d) + (!b.noTime && dh >= 23 ? 1 : 0);
     var dayP = pillar(dn + 49);
     var hourP = null;
     if (!b.noTime) { var hb = Math.floor(((dh + 1) % 24) / 2), hs = mod((dayP.stem % 5) * 2 + hb, 10); hourP = pillar(cycleIndex(hs, hb)); }
@@ -222,13 +236,15 @@
     var luck = [];
     for (var k = 1; k <= 9; k++) {
       var p = pillar(monthP.i + (forward ? k : -k)), from = startAge + (k - 1) * 10;
-      luck.push({ n: k, pillar: p, from: from, to: from + 10, stemGod: tenGod(dmEl, STEM_EL[p.stem]), branchGod: tenGod(dmEl, BRANCH_EL[p.branch]),
+      luck.push({ n: k, pillar: p, from: from, to: from + 10, god: tenGod10(dm, p.stem), stemGod: tenGod(dmEl, STEM_EL[p.stem]), branchGod: tenGod(dmEl, BRANCH_EL[p.branch]),
         fav: (favour.indexOf(STEM_EL[p.stem]) >= 0 ? 1 : 0) + (favour.indexOf(BRANCH_EL[p.branch]) >= 0 ? 1 : 0) });
     }
+    var gods = function (p) { return p && { stem: p === dayP ? null : tenGod10(dm, p.stem), hidden: HIDDEN[p.branch].map(function (s) { return tenGod10(dm, s); }) }; };
     var order = el.map(function (v, i) { return [v, i]; }).sort(function (a, c) { return c[0] - a[0]; });
     return {
       input: { y: b.y, m: b.m, d: b.d, h: b.noTime ? null : h, mi: b.noTime ? null : mi, tz: tz, gender: male ? "male" : "female" },
       pillars: { year: yearP, month: monthP, day: dayP, hour: hourP },
+      gods: { year: gods(yearP), month: gods(monthP), day: gods(dayP), hour: gods(hourP) }, dst: dst,
       dayMaster: { stem: dm, el: dmEl, zh: STEMS[dm], yang: dm % 2 === 0 },
       elements: el.map(function (v) { return Math.round(v * 10) / 10; }), elementShare: el.map(function (v) { return Math.round(v / total * 100); }),
       strongest: order[0][1], weakest: order[4][1], strength: strength, favour: favour,
@@ -240,6 +256,11 @@
   }
   /** วัยจรที่ครอบคลุมอายุ age */
   function luckAt(B, age) { var L = B.luck.pillars; for (var i = 0; i < L.length; i++) if (age >= L[i].from && age < L[i].to) return L[i]; return age < B.luck.startAge ? null : L[L.length - 1]; }
+  /** วัยจร ณ เวลา ms (epoch) คิดอายุจริงเป็นเศษปี: วัยจรเริ่มที่อายุเศษปี อายุเต็มปีจึงบอกช้าได้เกือบหนึ่งปี */
+  function luckAtTime(B, ms) {
+    var i = B.input, J = jd(i.y, i.m, i.d, i.h == null ? 12 : i.h, i.mi, i.tz);
+    return luckAt(B, (ms / 86400000 + 2440587.5 - J) / 365.2422);
+  }
 
   /* ---------- ทักษา ---------- */
   // ดาว: 1 อาทิตย์ 2 จันทร์ 3 อังคาร 4 พุธ 5 พฤหัสบดี 6 ศุกร์ 7 เสาร์ 8 ราหู — เรียงตามวงทักษา
@@ -345,7 +366,8 @@
 
   var api = {
     jdn: jdn, jd: jd, fromJD: fromJD, sunLongitude: sunLongitude, sunAt: sunAt, solarTermJD: solarTermJD, jieAround: jieAround, newMoonJD: newMoonJD, newMoonBefore: newMoonBefore,
-    STEMS: STEMS, BRANCHES: BRANCHES, JIE: JIE, jieLon: jieLon, STEM_EL: STEM_EL, BRANCH_EL: BRANCH_EL, HIDDEN: HIDDEN, EL_KEYS: EL_KEYS, JIE_ZH: JIE_ZH, tenGod: tenGod, bazi: bazi, pillarUnsure: pillarUnsure, luckAt: luckAt, pillar: pillar,
+    STEMS: STEMS, BRANCHES: BRANCHES, JIE: JIE, jieLon: jieLon, STEM_EL: STEM_EL, BRANCH_EL: BRANCH_EL, HIDDEN: HIDDEN, EL_KEYS: EL_KEYS, JIE_ZH: JIE_ZH, tenGod: tenGod,
+    tenGod10: tenGod10, zoneDst: zoneDst, luckAtTime: luckAtTime, bazi: bazi, pillarUnsure: pillarUnsure, luckAt: luckAt, pillar: pillar,
     TAKSA_ORDER: TAKSA_ORDER, BHUMI: BHUMI, MAHA_YEARS: MAHA_YEARS, weekday: weekday, birthPlanet: birthPlanet, taksa: taksa, mahaAt: mahaAt,
     ZONES: ZONES, zoneOffset: zoneOffset, equationOfTime: equationOfTime, trueSolar: trueSolar, fmtOffset: fmtOffset,
     thaiLunarMonth: thaiLunarMonth, zodiacYearThai: zodiacYearThai, zodiacYearSongkran: zodiacYearSongkran, lek7: lek7, progressedSunChanges: progressedSunChanges, SATURN_RETURNS: SATURN_RETURNS,
