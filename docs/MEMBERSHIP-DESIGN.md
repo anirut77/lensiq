@@ -1,7 +1,8 @@
-# Monthly membership and credit packs: design note (text only, nothing built)
+# Monthly membership and credit packs: design note and code skeleton (switched off, nothing on sale)
 
 Owner entry 206 (2026-12-24). The launch in January is **per reading only** (booth and online, QR + slip).
 This note covers what comes later. No payment provider is named. No code calls one. Nothing here is switched on.
+A code skeleton exists since 2026-12-25 (§4); no page loads it and the site build does not publish it.
 
 ## 1. Monthly membership (~February)
 
@@ -54,5 +55,59 @@ Prepaid N readings (for example "5 readings"), used one by one.
 
 ## 3. What is NOT done
 
-- No provider SDK, no provider URL, no account system, no voucher codes, no new switch.
+- No provider SDK, no provider URL, no account system, no voucher codes. The only new switch is `LENSIQ_MEMBERSHIP_ON` (§4), default off.
 - No price for `membership` or for any pack. Every table value is null.
+
+## 4. Implemented skeleton (2026-12-25, owner entries 206 / 211)
+
+Files, all in `membership/`. `tools/build-site.mjs` does not list that folder, so none of it is published, and no page loads it.
+Locked test: `tests/unit/membership-skel-1225.test.js`.
+
+| File | What it is |
+|---|---|
+| `membership/config.js` | the switch `LENSIQ_MEMBERSHIP_ON` (default `false`, only a literal `true` counts) and the owner decisions, all `null` |
+| `membership/entitlements.js` | the logic and the on-device store; no network, no price, no page text |
+| `membership/demo.html`, `membership/demo.js` | developers-only page: in memory, simulated clock, English only |
+
+To look at the demo: serve the repo root locally and open `/membership/demo.html`.
+
+### Real (works and is tested)
+
+- States: `free`, `package` (one reading, until a date), `membership_active`, `membership_expired`, plus a separate credit balance.
+  Membership detail: `none` / `scheduled` / `active` / `cancelled` / `past_due` / `expired`. Cancelling keeps the paid time;
+  a renewal after a cancel is refused; `past_due` adds no extra time.
+- Credits: add, use one on a reading, give one back. The balance never goes below zero. Nothing is charged for a reading that is
+  already open (membership, package, or a credit used before).
+- Double spend: every operation has an id. Repeating it changes nothing; reusing it for something else is refused; one use can be
+  given back once.
+- Clock: setting the device clock back never revives anything. A clock wrongly set ahead can end a membership early on that device
+  until a trusted clock corrects it.
+- Store: `localStorage` key `lq-membership`, schema version 1, a log of operations that is replayed on every read. Damaged data or
+  data from a newer version opens nothing and is left as it is. A write from another tab in between is noticed and retried.
+- Crisis state: nothing is locked, charged or offered, and no badge is shown; cancelling still works. Booth: nothing is stored or
+  opened on a shared device.
+- Switch off: every change is refused and the store is neither read nor written.
+
+### Stubbed or missing
+
+- `requestPurchase()` always answers `not_connected`; `display().offer` is always `false`. There is no provider and no price.
+- `syncClock()` answers `not_connected` until something passes in a trusted time (the backend, later).
+- The caller supplies the dates and operation ids. Later they must come from the backend after a verified payment.
+- **The store is on the device only.** Anyone can edit or clear it, it does not follow a person to another device, and the
+  two-tab check is not a true lock. It must not guard real money until accounts and a backend log exist (§1, §2).
+- Settings `creditPacks`, `creditExpiryDays`, `refundPolicy`, `termsUrl`, `provider` and `monthlyPrice` are placeholders that no code
+  reads yet. Credits do not expire, and a reading opened with a credit stays open on that device.
+- "Give a credit back" returns a credit for a failed reading. It is not a money refund.
+- Not connected: `fortune-paid.js`, the pay page, `lensiq-rates.js` (its `membership` key stays disabled; "Plus" still opens
+  nothing), and the existing free Google sign-in ("member" in `lensiq-member.js`), which is a different thing.
+- No customer-facing text in any language.
+
+### Owner must decide before this goes further
+
+1. Price of the monthly membership, and which credit packs exist (how many readings, price of each).
+2. The auto-charge provider.
+3. Refund policy: the current month after a cancel, unused credits, a failed reading.
+4. Legal text reviewed by a lawyer: terms, cancellation, renewal reminder, privacy notice for accounts.
+5. Do credits expire, can they be transferred, what does one credit buy, and how long does the opened reading stay open?
+6. After a failed renewal: does access stop at the paid date (as now) or is there a grace period?
+7. The written order to turn the switch on.
