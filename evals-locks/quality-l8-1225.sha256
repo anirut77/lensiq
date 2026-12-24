@@ -4,3 +4,8 @@
 88f17af96d1002df44d8702f688eb8bb249f41b05d6a619a2184e11d682be94f  NOTE.txt
 4d085f13e58eaa8dfb22b609f37ddc97ccb021d98e912e6b068816d0a2db1e8e  tests/unit/quality-l8-1225.test.js  # repo file (same commit as lock 2026-12-24T18:34:32Z; field: ~/LENSIQ-field/evals/quality-l8-1225/quality-l8-1225.test.js)
 9804a948c69e965fe6468b051f895e25aa15ca7fcfd280fb4dcf3c111e8404ea  tests/e2e/quality-l8-1225.e2e.mjs  # repo file (same commit as lock 2026-12-24T18:34:32Z; field: ~/LENSIQ-field/evals/quality-l8-1225/quality-l8-1225.e2e.mjs)
+# RE-LOCK relock1 (2026-12-25, lane L8, branch integ-quality-l8-1225 on main 2e6cd963): Q1 allows the one :empty rule report.css already had on main, word for word; Q3 also checks the studio key word. Full reason: ~/LENSIQ-field/evals/quality-l8-1225/relock1/REASON.txt
+# locked 2026-12-24T18:35:51Z (tools/eval-guard.mjs lock, 2 files)
+b8baaf94bff127b612e5c245bd703417f05ab334c6ad4efe81dceb657d81136d  relock1/REASON.txt
+f1975752ce2189d777f7880925e35b3d9524195de913990da684e7c5357171c5  relock1/tests/unit/quality-l8-1225.test.js
+f1975752ce2189d777f7880925e35b3d9524195de913990da684e7c5357171c5  tests/unit/quality-l8-1225.test.js  # repo file (same commit as lock 2026-12-24T18:35:51Z; field: ~/LENSIQ-field/evals/quality-l8-1225/relock1/tests/unit/quality-l8-1225.test.js)
