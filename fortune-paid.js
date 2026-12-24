@@ -14,15 +14,20 @@
  *           "lq-crisis" event every offer is removed and the locked text is given back as free "read more"
  *   rule c  every offer shows its price and the list of headings the person will get, before its button
  *   rule d  paid text passes the same hard-limit and safety filters as free text (safe()); text that fails is dropped
- * Prices (approved list, THB, VAT included for consumers): 49 one group · 99 full reading · 199 full + month by month
- * (offered only when the result carries 12 months: res.monthly) · Plus 149 per month (everything). */
+ * Prices: the one price table lensiq-prices.js (owner entries 204 / 206), every value null until the owner fills it through the
+ * git-ignored owner values (docs/OWNER-VALUES.md); a null price shows "ราคายังไม่กำหนด". Offers: one group · full reading · full +
+ * month by month (offered only when the result carries 12 months: res.monthly) · Plus per month (everything). */
 (function (root) {
   "use strict";
   /** @type {any} */
   const W = root;
   const isNode = typeof module !== "undefined" && module.exports && typeof require === "function";
-  // plan: PROPOSAL (owner to confirm, docs/PENDING-DECISIONS.md); the plan itself is behind its own sub-switch LENSIQ_FORTUNE_PLAN
-  const PRICES = { group: 49, full: 99, year: 199, plus: 149, plan: 99 };
+  // prices: the one table, lensiq-prices.js (owner entries 204 / 206), read at call time; null = not set yet ("ราคายังไม่กำหนด"),
+  // never an invented number. Keys group / full / year / plus / plan map to single-topic / full-system / full-year / membership / goal-plan.
+  const PT = () => W.LQPrices || (isNode ? require("./lensiq-prices.js") : null);
+  /** @type {Record<string, number|null>} */
+  const PRICES = {};
+  for (const k of ["group", "full", "year", "plus", "plan"]) Object.defineProperty(PRICES, k, { enumerable: true, get: () => { const t = PT(); return t ? t.forFortune(W)[k] : null; } });
   const GOALS = ["work", "money", "love", "health", "protection", "barami"];
   const TEXT = {
     th: {
@@ -204,8 +209,8 @@
         const where = p.visible || s.id === "advice" ? "free" : classify(p.text, Object.assign({}, ctx, { marked: !!(marks && marks[p.para]) }));
         (where === "free" ? g.free : where === "paid" ? g.paid : g.dropped).push(p.text);
       }
-      // review D1: the 49 offer sits at the end of the group; the read-more button precedes it while free folded text remains,
-      // otherwise the last shown part does. Never right after a caution or guidance part: then this group gets no 49 offer.
+      // review D1: the one-group offer sits at the end of the group; the read-more button precedes it while free folded text remains,
+      // otherwise the last shown part does. Never right after a caution or guidance part: then this group gets no one-group offer.
       const last = parts.filter((/** @type {any} */ p) => p.visible).pop();
       const keep = parts.some((/** @type {any} */ p) => !p.visible && g.free.includes(p.text));
       // (an advice word such as a colour or a direction in that last part counts as guidance here, box or not)
@@ -218,9 +223,10 @@
     return { lang, straight, groups, free, monthly: Array.isArray(res.monthly) ? res.monthly : null };
   }
 
-  /** @param {number} n @param {"th"|"en"|"zh"} l @param {boolean} [month] */
+  /** @param {number|null} n @param {"th"|"en"|"zh"} l @param {boolean} [month] */
   function priceText(n, l, month) {
     const T = TEXT[l];
+    if (n === null || n === undefined) { const t = PT(); return t ? t.NOT_SET[l] : T.notOnSale; }
     if (l === "zh") return (month ? T.perMonth + " " : "") + n + " " + T.currency;
     return n + " " + T.currency + (month ? " " + T.perMonth : "");
   }
@@ -256,11 +262,11 @@
   }
 
   /* ---------------- owner order 2026-11-15 (2): ladder, preview, made-for, share card, funnel, goal-based plan ---------------- */
-  /** the price ladder shown together (49 · 99 · 199 with the year · Plus 149 per month) @param {string} [lang] @param {{monthly?: any}} [o] */
+  /** the price ladder shown together (one group · full · full with the year · Plus per month) @param {string} [lang] @param {{monthly?: any}} [o] */
   function ladder(lang, o) {
     const l = langOf(lang), T = /** @type {any} */ (TEXT[l]);
     if (beta()) return [];
-    // the 199 row only when the page can deliver month-by-month content (round-3 review)
+    // the year row only when the page can deliver month-by-month content (round-3 review)
     return ["group", "full", "year", "plus"].filter(plan => plan !== "year" || !!(o && o.monthly))
       .map(plan => ({ plan, price: /** @type {any} */ (PRICES)[plan], priceText: priceText(/** @type {any} */ (PRICES)[plan], l, plan === "plus"),
       label: T["ladder_" + plan] }));
@@ -482,7 +488,7 @@
   }
   /** @param {any} doc @param {string} tag @param {string} [cls] @param {string} [text] */
   const mk = (doc, tag, cls, text) => { const e = doc.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
-  /** the ladder list (49 / 99 / 199 / 149 together) @param {any} doc @param {"th"|"en"|"zh"} l */
+  /** the ladder list (every price together) @param {any} doc @param {"th"|"en"|"zh"} l */
   function ladderEl(doc, l) {
     const ul = mk(doc, "ul", "lq-paid-ladder"); ul.setAttribute("aria-label", TEXT[l].ladderTitle);
     const monthly = DONE.some(r => r.container.isConnected !== false && Array.isArray(r.monthly) && r.monthly.length);
@@ -621,6 +627,15 @@
     if (!wrapI()) { let n = 0; const t = setInterval(() => { if (wrapI() || ++n > 40) clearInterval(t); }, 250); }
   }
 
+  // browser, switch on: the owner values (placeholder unless the deploy step injected real ones) and the price table come with this
+  // file (async = false, in this order; the window load event waits for them). Off: nothing is requested.
+  if (!isNode && enabled() && !W.LQPrices && W.document) {
+    const d = W.document, h = d.head || d.documentElement;
+    for (const f of ["lensiq-owner-values.js?v=1", "lensiq-prices.js?v=1"]) {
+      if (d.querySelector('script[src^="' + f.split("?")[0] + '"]')) continue;
+      const sc = d.createElement("script"); sc.setAttribute("src", f); sc.async = false; h.appendChild(sc);
+    }
+  }
   const api = { PRICES, TEXT, GOALS, enabled, planEnabled, safe, split, offers, apply, decorate, allowed, withdraw, ladder, preview, shareCard, funnel, planFor, planItems, sourcesEnabled, sources };
   if (isNode) module.exports = api; else W.LQPaid = api;
 })(typeof window !== "undefined" ? window : globalThis);

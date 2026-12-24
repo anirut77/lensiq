@@ -50,3 +50,8 @@ field-data/
 *[Ss]arabun*.otf
 *[Ss]arabun*.ttc
 *SARABUN*.ttf
+
+# owner values (golive T3, owner entries 204 / 206): the real PromptPay ID / staff PIN / prices, injected into the BUILT site by
+# tools/owner-values.mjs at deploy time; never committed (template: owner-values.template.json, placeholders only)
+owner-values.local.json
+*.owner-values.local.json

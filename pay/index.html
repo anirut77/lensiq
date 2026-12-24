@@ -25,9 +25,11 @@
 </head>
 <body>
 <!-- Pay-ready scaffold (S61, owner entry 200 item 1), kept in pay/ so no root page list changes (nav.js stays as it is). Not linked from the menu, the sitemap or the service worker; no nav frame. With
-     LENSIQ_PAY_ON false (the shipped default in lensiq-pay-config.js) it shows one short note and loads nothing else.
+     LENSIQ_PAY_ON false (the shipped default in lensiq-pay-config.js) it shows one short note and loads no QR library (the owner values + price table files are a few lines each).
      Everything is client side: no backend, no provider, nothing uploaded. All text comes from lensiq-pay.js (TH / EN / ZH). -->
 <main id="payRoot" class="pay-main"></main>
+<script src="../lensiq-owner-values.js?v=1"></script>
+<script src="../lensiq-prices.js?v=1" data-lq-prices="pay"></script>
 <script src="../lensiq-pay-config.js?v=2"></script>
 <script src="../lensiq-pay.js?v=2"></script>
 <script src="../pay.js?v=2"></script>
