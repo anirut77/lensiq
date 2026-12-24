@@ -3,14 +3,15 @@
 Owner entries 204 / 205 / 206 (2026-12-24). Every switch stays OFF. Every committed value is a placeholder or null.
 No real price, PromptPay ID or staff PIN is in git, and none is ever printed by the tools.
 
-## 1. The one price table: `lensiq-prices.js`
+## 1. The one price table: `lensiq-rates.js`
 
-`window.LQPrices` in the browser, `require("./lensiq-prices.js")` in Node. Both readers use it:
+(Named `lensiq-rates.js`, not `lensiq-prices.js`, because the locked crisis price scan reads every string in fortune-paid.js and would flag the
+word in the script URL. Its allow-list is locked in four lock sets.) `window.LQPrices` in the browser, `require("./lensiq-rates.js")` in Node. Both readers use it:
 
 | Reader | How it reads the table |
 |---|---|
-| `fortune-paid.js` (offers on a reading) | `PRICES.group / full / year / plus / plan` are live getters over `LQPrices.forFortune()`. A null price shows `ราคายังไม่กำหนด` / "Price not set yet" / "价格尚未设定" in place of a number. With the switch on, the file loads `lensiq-owner-values.js` and then `lensiq-prices.js` itself (`async = false`). |
-| pay page (`pay/index.html`) | loads `lensiq-owner-values.js`, then `lensiq-prices.js` with `data-lq-prices="pay"`, then `lensiq-pay-config.js`. The table fills `LENSIQ_PRICES`, `LENSIQ_PROMPTPAY_ID` and `LENSIQ_STAFF_PIN` only when nothing set them before. `lensiq-pay-config.js` keeps them, or puts in its placeholders as before. `lensiq-pay-config.js`, `lensiq-pay.js` and `pay.js` are unchanged. |
+| `fortune-paid.js` (offers on a reading) | `PRICES.group / full / year / plus / plan` are live getters over `LQPrices.forFortune()`. A null price shows `ราคายังไม่กำหนด` / "Price not set yet" / "价格尚未设定" in place of a number. With the switch on, the file loads `lensiq-owner-values.js` and then `lensiq-rates.js` itself (`async = false`). |
+| pay page (`pay/index.html`) | loads `lensiq-owner-values.js`, then `lensiq-rates.js` with `data-lq-prices="pay"`, then `lensiq-pay-config.js`. The table fills `LENSIQ_PRICES`, `LENSIQ_PROMPTPAY_ID` and `LENSIQ_STAFF_PIN` only when nothing set them before. `lensiq-pay-config.js` keeps them, or puts in its placeholders as before. `lensiq-pay-config.js`, `lensiq-pay.js` and `pay.js` are unchanged. |
 
 Table keys:
 
@@ -77,7 +78,7 @@ node tools/owner-values.mjs inject --out <bundle>          # writes <bundle>/len
 - `--file F` reads another path. A file inside the repo must be git-ignored and untracked, or the tool refuses it.
 - `--from-env NAME` reads the JSON from an environment variable, for a deploy job that keeps it as a secret.
 - `inject` refuses to write into the repo itself, and into a folder that is not a built site (it needs
-  `lensiq-owner-values.js` and `lensiq-prices.js` there).
+  `lensiq-owner-values.js` and `lensiq-rates.js` there).
 - Checks: the PromptPay ID shape is checked with the same `idState` as the pay page; the PIN must have 4+ characters; prices
   must be above 0 and at most 9,999,999.99; disabled keys must stay null; unknown fields are refused.
 

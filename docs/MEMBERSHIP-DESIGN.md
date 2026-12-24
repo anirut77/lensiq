@@ -5,7 +5,7 @@ This note covers what comes later. No payment provider is named. No code calls o
 
 ## 1. Monthly membership (~February)
 
-The price table holds a key `membership` with `enabled: false` (`lensiq-prices.js`). While it is disabled:
+The price table holds a key `membership` with `enabled: false` (`lensiq-rates.js`). While it is disabled:
 - `tools/owner-values.mjs` refuses a price for it.
 - The pay page shows it as "not set" (`ราคายังไม่กำหนด`) and can never take a payment for it.
 - fortune-paid.js's old "Plus per month" offer reads this key, so it also shows "not set".
@@ -37,7 +37,7 @@ The price table holds a key `membership` with `enabled: false` (`lensiq-prices.j
 2. Team: accounts + membership status in the test backend only. Locked tests: status transitions, cancel at period end, no
    provider call from the browser, the crisis state hides everything.
 3. Provider integration in test mode, with webhooks verified on the server.
-4. `membership.enabled` -> true in `lensiq-prices.js` only on the owner's written order, with the relock that needs.
+4. `membership.enabled` -> true in `lensiq-rates.js` only on the owner's written order, with the relock that needs.
 
 ## 2. Credit packs (optional, later)
 
