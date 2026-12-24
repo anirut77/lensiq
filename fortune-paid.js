@@ -4,6 +4,9 @@
  * Switch: window.LENSIQ_FORTUNE_PAID === true (lensiq-config.js, default false). Off = nav.js does not load this file, and
  * if it is loaded anyway nothing changes: apply() returns the same result and decorate() returns before touching the page.
  * No payment is connected: a tap on a purchase control only shows "not on sale yet" and fires "lq-paid-request" on window.
+ * T2 (owner entry 204, 2026-12-24; tests/unit/golive-g1-1224.test.js): only when the pay check LQPay is loaded (lensiq-config.js loads it
+ * with this file) AND LENSIQ_PAY_ON is true, the tap opens the pay page and a full / year / Plus unlock on this device shows the
+ * reading whole. lensiq-config.js also loads this file itself when the switch is on (nav.js runs too early to see it).
  *
  * Free = an overview of every group: the main point, every caution in full, the guidance that goes with a caution (the
  * improvement plan, the advice group, any folded sentence that gives advice in a group with a caution), the summary, the
@@ -100,6 +103,21 @@
   // with no payment step: nothing is locked and no offer, price, ladder, preview or buy button is drawn (lensiq-beta.js shows
   // the "ช่วงทดสอบ ใช้ฟรี" badge instead); the plan and the recommended sources keep their own switches and show without a price
   const beta = () => W.LENSIQ_BETA === true;
+  // T2 (owner entry 204, 2026-12-24): the pay page. Used only when the pay check LQPay is on the page AND its own switch LENSIQ_PAY_ON is
+  // true (the pay config, default false); otherwise nothing changes: no link to the pay page, nothing unlocked.
+  /** @returns {any} LQPay when its switch is on, else null */
+  const payOn = () => { try { const p = W.LQPay; return p && typeof p.enabled === "function" && typeof p.isUnlocked === "function" && p.enabled(W) === true ? p : null; }
+    catch (e) { return null; } };
+  /** a full / year / Plus reading bought on this device (LQPay unlock, with its expiry): the reading shows whole, no offer.
+   *  A "group" purchase opens no whole reading (the pay page does not yet say which group). */
+  const bought = () => { const p = payOn(); try { return !!p && ["full", "year", "plus"].some(k => p.isUnlocked(k) === true); } catch (e) { return false; } };
+  /** the buy button with the pay switch on: the pay page in a new tab (this tab keeps the reading); a blocked pop-up = this tab */
+  function openPay() {
+    const url = "pay/index.html";
+    let w = null; try { w = W.open(url, "_blank"); } catch (e) { w = null; }
+    if (w) { try { w.opener = null; } catch (e) { /* other window */ } return; }
+    try { W.location.assign(url); } catch (e) { /* stay */ }
+  }
 
   /* ---------------- rule d: the same filters as free text ---------------- */
   /** @param {any} text @param {{straight?: boolean}} [o] */
@@ -234,7 +252,7 @@
    *  @param {any} sp @param {string} [lang] @param {{crisis?: boolean, doc?: any}} [o] */
   function offers(sp, lang, o) {
     o = o || {};
-    if (!sp || o.crisis || beta() || !allowed(o.doc)) return [];
+    if (!sp || o.crisis || beta() || bought() || !allowed(o.doc)) return [];
     const l = langOf(lang || sp.lang), T = TEXT[l];
     const paid = sp.groups.filter((/** @type {any} */ g) => g.paid.length);
     if (!paid.length) return [];
@@ -257,7 +275,7 @@
   /** the result to use: the same object when off, in the crisis state, or for a support card @param {any} res @param {any} [o] */
   function apply(res, o) {
     o = o || {};
-    if (!enabled() || beta() || o.crisis || !allowed(o.doc) || !res || res.crisis) return res;
+    if (!enabled() || beta() || o.crisis || !allowed(o.doc) || bought() || !res || res.crisis) return res;
     return split(res, o) || res;
   }
 
@@ -285,7 +303,7 @@
    *  @param {any} sp @param {string} [lang] @param {any} [subj] @param {{crisis?: boolean, doc?: any}} [o] */
   function preview(sp, lang, subj, o) {
     o = o || {};
-    if (!sp || o.crisis || beta() || !allowed(o.doc)) return null;
+    if (!sp || o.crisis || beta() || bought() || !allowed(o.doc)) return null;
     const l = langOf(lang || sp.lang), paid = sp.groups.filter((/** @type {any} */ g) => g.paid.length);
     if (!paid.length) return null;
     const groups = paid.map((/** @type {any} */ g) => ({ title: g.title, lines: g.paid.slice(0, 2).map((/** @type {string} */ t) => line(t, l)) }));
@@ -416,6 +434,11 @@
     b.type = "button"; b.setAttribute("data-lq-buy", of.plan); b.setAttribute("aria-label", of.label + " · " + of.priceText);
     const note = el("p", "lq-paid-note"); note.setAttribute("data-lq-paid-note", ""); note.setAttribute("role", "status"); note.hidden = true;
     b.addEventListener("click", () => {
+      if (payOn() && /^(?:full|group|year|plus)$/.test(of.plan)) { // T2: the pay page (pay switch on only)
+        funnel("tap");
+        try { W.dispatchEvent(new W.CustomEvent("lq-paid-request", { detail: { plan: of.plan, group: of.group || null, price: of.price } })); } catch (e) { /* no events */ }
+        openPay(); return;
+      }
       note.textContent = T.notOnSale; note.hidden = false; // no payment is connected (owner order 2026-11-15)
       funnel("tap"); try { showPreview(doc, l); } catch (e) { /* keep the page */ }
       try { W.dispatchEvent(new W.CustomEvent("lq-paid-request", { detail: { plan: of.plan, group: of.group || null, price: of.price } })); } catch (e) { /* no events */ }
@@ -427,7 +450,7 @@
   /** after FortuneAI.renderSections + fortune-read.js: lock the paid parts of each group, add the offers
    *  @param {any} container @param {any} [original] @param {any} [shown] */
   function decorate(container, original, shown) {
-    if (!enabled()) return; // off: never touch the page
+    if (!enabled() || bought()) return; // off (or this reading bought on this device): never touch the page
     if (!container || !container.querySelectorAll) return;
     const doc = container.ownerDocument || W.document;
     if (!allowed(doc)) return;
@@ -619,6 +642,9 @@
   if (W.document && enabled()) {
     try { if (W.FortuneAI && W.FortuneAI.registerHooks) W.FortuneAI.registerHooks(HOOK); else (W.LQFortuneHooks = W.LQFortuneHooks || []).push(HOOK); } catch (e) { /* none */ }
     try { W.addEventListener("lq-crisis", withdraw); } catch (e) { /* no events */ }
+    // T2: back from the pay page (other tab): a full / year / Plus unlock now on this device gives the locked text back
+    const back = () => { try { if (DONE.length && bought()) withdraw(); } catch (e) { /* keep the page */ } };
+    for (const ev of ["focus", "pageshow", "storage"]) { try { W.addEventListener(ev, back); } catch (e) { /* no events */ } }
     // conversion c: remember (in memory only, never sent or stored) the nickname and the headline of the last reading's facts
     const wrapI = () => { const F = W.FortuneAI; if (!F || typeof F.interpret !== "function" || F.interpret.__lqPaid) return !!F;
       const orig = F.interpret, w = /** @this {any} @param {any} facts */ function (facts) {

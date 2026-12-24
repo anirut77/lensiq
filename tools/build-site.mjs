@@ -37,6 +37,7 @@ const repo = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 /** Published paths (POSIX, relative to the repo root). Anything not matching one of these is left out. */
 export const ALLOW = [
   /^[^/]+\.html$/,                 // the 27 pages
+  /^pay\/index\.html$/,             // the pay page (owner-approved 2026-12-24, entry 204 O9); inert while LENSIQ_PAY_ON is false
   /^[^/]+\.(js|css)$/,             // page scripts + styles at the root (sw.js, nav.js, lensiq-*.js, *-kb.js …)
   /^i18n\/[^/]+\.js$/,             // 中文 dictionaries
   /^vendor\//,                     // models, WASM runtimes, face-api.js, pdf.js, docx.js, self-hosted fonts, tarot art
