@@ -17,6 +17,9 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
 const LANGS = ["th", "en", "zh"];
 const HTML_LANG = { th: "th", en: "en", zh: "zh-Hans" };
 const PRICES = { group: 49, full: 99, year: 199, plus: 149 };
+// re-lock (14), golive G2 (owner entries 204 / 206): prices now come from the one table lensiq-prices.js, null until the owner fills them;
+// the init script sets the approved list above as test-only owner values; every assertion is unchanged
+const OWNER = `window.LENSIQ_OWNER_VALUES = ${S({ prices: { "single-topic": PRICES.group, "full-system": PRICES.full, "full-year": PRICES.year, membership: PRICES.plus } })};`;
 const CURRENCY = { th: "บาท", en: "THB", zh: "泰铢" };
 const PRICE_RE = "(?:49|99|199|149)\\s*(?:บาท|THB|泰铢)|฿";
 const PAID_SEL = "[data-lq-paid], [data-lq-offer], [data-lq-buy], .lq-paid-price, .lq-paid-heads, .lq-paid-teaser, svg[data-icon=lock], [data-lq-locked]";
@@ -56,7 +59,7 @@ const PAGES = {
 
 async function openPage(browser, base, p, lang, { on = false, calm = false, width = 375 } = {}) {
   const init = [`try { localStorage.setItem("lq-lang", ${S(lang)}); } catch (e) {}`];
-  if (on) init.push("window.LENSIQ_FORTUNE_PAID = true;");
+  if (on) init.push("window.LENSIQ_FORTUNE_PAID = true;", OWNER); // re-lock (14): owner values (test only)
   if (calm) init.push(`try { sessionStorage.setItem("lq-fortune-calm", "1"); } catch (e) {}`);
   const page = await browser.newPage(null, { initScripts: init });
   await page.send("Emulation.setDeviceMetricsOverride", { width, height: 800, deviceScaleFactor: 2, mobile: true });

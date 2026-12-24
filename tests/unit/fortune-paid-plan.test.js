@@ -32,6 +32,9 @@ const exportTool = () => import("../../tools/fortune-review-export.mjs");
 const LANGS = ["th", "en", "zh"];
 const GOALS = ["work", "money", "love", "health", "protection", "barami"];
 const LADDER = { group: 49, full: 99, year: 199, plus: 149 };
+// re-lock (14), golive G2 (owner entries 204 / 206): prices now come from the one table lensiq-prices.js, null until the owner fills them;
+// this test sets the ladder above (and the plan proposal) as test-only owner values; every assertion is unchanged
+globalThis.LENSIQ_OWNER_VALUES = { prices: { "single-topic": LADDER.group, "full-system": LADDER.full, "full-year": LADDER.year, membership: LADDER.plus, "goal-plan": 99 } };
 
 function withSw(paid, plan, fn) {
   const a = globalThis.LENSIQ_FORTUNE_PAID, b = globalThis.LENSIQ_FORTUNE_PLAN;

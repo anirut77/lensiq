@@ -29,6 +29,9 @@ const P = require("../../fortune-paid.js");
 const exportTool = () => import("../../tools/fortune-review-export.mjs");
 const LANGS = ["th", "en", "zh"];
 const PRICES = { group: 49, full: 99, year: 199, plus: 149 }; // owner order 2026-11-15 (approved list, THB, VAT included)
+// re-lock (14), golive G2 (owner entries 204 / 206): prices now come from the one table lensiq-prices.js, null until the owner fills them;
+// this test sets the approved list above as test-only owner values; every assertion is unchanged
+globalThis.LENSIQ_OWNER_VALUES = { prices: { "single-topic": PRICES.group, "full-system": PRICES.full, "full-year": PRICES.year, membership: PRICES.plus } };
 const CURRENCY = { th: /บาท/, en: /THB|baht/i, zh: /泰铢/ };
 
 function withSwitch(on, fn) {

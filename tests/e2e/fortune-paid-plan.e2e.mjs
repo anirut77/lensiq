@@ -36,6 +36,9 @@ const READ = {
 };
 async function open(browser, base, p, lang, { plan = true } = {}) {
   const init = [`try { localStorage.setItem("lq-lang", ${S(lang)}); } catch (e) {}`, "window.LENSIQ_FORTUNE_PAID = true;"];
+  // re-lock (14), golive G2 (owner entries 204 / 206): prices come from the one table lensiq-prices.js (null until the owner fills them);
+  // the ladder this test checks (49 / 99 / 199 / 149, plan 99) is set as test-only owner values; every assertion is unchanged
+  init.push(`window.LENSIQ_OWNER_VALUES = ${S({ prices: { "single-topic": 49, "full-system": 99, "full-year": 199, membership: 149, "goal-plan": 99 } })};`);
   if (plan) init.push("window.LENSIQ_FORTUNE_PLAN = true;");
   // re-lock (10), review D3: sample seed entries never make a plan; published, non-sample places (approved in the back office later)
   init.push(`window.LQ_FORTUNE_PLAN_ITEMS = ${S(PLACES)};`);
