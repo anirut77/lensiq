@@ -3,7 +3,10 @@
  * Flow: choose a reading -> QR (only when the PromptPay ID and the price are both set) -> slip (read on this device, only a hash flag
  * kept) or staff PIN -> that reading is unlocked on this device until it expires. Fixed tests: tests/e2e/pay-s61-1223.e2e.mjs.
  * S61c (owner entry 202): the slip upload unlocks (honour-based, one slip = one unlock on this device), shown with an honest note;
- * LENSIQ_PAY_SLIP_UNLOCK false hides the slip step. Fixed tests: tests/e2e/pay-s61c-1223.e2e.mjs. */
+ * LENSIQ_PAY_SLIP_UNLOCK false hides the slip step. Fixed tests: tests/e2e/pay-s61c-1223.e2e.mjs.
+ * G3 (2026-12-25, entries 204 / 206): the address says which plan was tapped (?plan=) and which reading to go back to (?from=); at a
+ * booth (?booth) the idle reset runs here too and the start is drawn again when the unlock ends with the customer; the placeholder note
+ * and the demo box show only while something that is sold here has no price, or the ID is not set. Tests: tests/e2e/golive-g3-1225.e2e.mjs. */
 (function () {
   "use strict";
   /** @type {any} */
@@ -13,17 +16,19 @@
   const HTML_LANG = { th: "th", en: "en", zh: "zh-Hans" };
   const NAME = { full: "planFull", group: "planGroup", year: "planYear", plus: "planPlus" };
   const guard = Pay.makePinGuard();
+  const Q = new URLSearchParams(W.location.search), booth = !!W.LQPayUnlock && W.LQPayUnlock.atBooth(W);
+  const from = /^[a-z0-9]{1,20}$/.test(Q.get("from") || "") ? Q.get("from") : "";
   /** @type {string|null} */
-  let plan = null;
+  let plan = Pay.PLANS.includes(Q.get("plan")) ? Q.get("plan") : null;
   let staffOpen = false, pinMsg = "";
   let qrLibs = 0; // 0 = not asked, 1 = loading, 2 = ready, -1 = failed
 
   /** @param {string} tag @param {string} [cls] @param {string} [txt] @returns {any} */
   function el(tag, cls, txt) { const e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; }
-  /** @param {string} src @param {() => void} done */
-  function loadScript(src, done) {
+  /** @param {string} src @param {() => void} done @param {() => void} [failed] */
+  function loadScript(src, done, failed) {
     const s = document.createElement("script");
-    s.setAttribute("src", src); s.onload = () => done(); s.onerror = () => { qrLibs = -1; render(); };
+    s.setAttribute("src", src); s.onload = () => done(); s.onerror = failed || (() => { qrLibs = -1; render(); });
     document.head.appendChild(s);
   }
   function needQr() {
@@ -35,6 +40,21 @@
     try { return new Date(ms).toLocaleString(l === "zh" ? "zh-CN" : l === "en" ? "en-GB" : "th-TH", { dateStyle: "medium", timeStyle: "short" }); }
     catch (e) { return new Date(ms).toISOString(); }
   };
+
+  /** the way back: this tab was opened by the reading, which is still open next to it, so close it; opened in the same tab = one step
+   *  back; otherwise (the booth started again, or a bookmark) the link itself opens the page @param {any} T */
+  function backLink(T) {
+    const a = el("a", "pay-back", from ? T.backReading : T.back), href = "../" + (from || "index") + ".html" + (booth ? "?booth" : "");
+    a.setAttribute("href", href); a.setAttribute("data-pay", "back");
+    if (from) a.addEventListener("click", (/** @type {any} */ e) => {
+      const same = W.history.length > 1;
+      if (same && !document.referrer.split(/[?#]/)[0].endsWith("/" + from + ".html")) return;
+      e.preventDefault();
+      if (same) { W.history.back(); return; }
+      W.close(); setTimeout(() => W.location.assign(href), 400);
+    });
+    return a;
+  }
 
   function render() {
     const lang = Pay.langOf(W), T = Pay.TEXT[lang];
@@ -137,6 +157,7 @@
       }
     }
     root.appendChild(step);
+    root.appendChild(backLink(T));
 
     // demo hook: what a reading page would do with LQPay.isUnlocked(id)
     const demo = el("div", "pay-box"); demo.setAttribute("data-pay", "demo");
@@ -147,6 +168,13 @@
   }
 
   W.addEventListener("lq-lang", render);
+  if (booth && Pay.enabled(W)) {
+    // the next customer starts without a chosen plan: the address keeps ?booth and the way back only
+    try { W.history.replaceState(null, "", W.location.pathname + W.location.search.replace(/([?&])plan=[^&]*(&|$)/, (_, a, z) => (z ? a : ""))); } catch (e) { /* keep it */ }
+    W.addEventListener("lq-pay-cleared", () => { plan = null; staffOpen = false; pinMsg = ""; render(); });
+    // a plan chosen on the reading page counts as use: a customer who walks away now is followed by the reset too
+    loadScript("../lensiq-booth-idle.js?v=1", () => { if (plan && W.__lqBoothIdle) W.__lqBoothIdle.touch(); }, () => {});
+  }
   // switch ON: the QR + PromptPay libraries are needed to validate the ID, so load them first (OFF loads nothing)
   if (Pay.enabled(W)) needQr(); else render();
 })();

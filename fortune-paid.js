@@ -112,9 +112,17 @@
    *  A "group" purchase opens no whole reading (the pay page does not yet say which group). "plus" is the monthly membership
    *  (lensiq-rates.js: disabled, design only), never a device unlock, so a "plus" token opens nothing. */
   const bought = () => { const p = payOn(); try { return !!p && ["full", "year"].some(k => p.isUnlocked(k) === true); } catch (e) { return false; } };
-  /** the buy button with the pay switch on: the pay page in a new tab (this tab keeps the reading); a blocked pop-up = this tab */
-  function openPay() {
-    const url = "pay/index.html";
+  /** the pay page address: the tapped plan is chosen there, the reading page is its way back, a booth stays a booth
+   *  @param {string} plan @param {any} [w] */
+  function payUrl(plan, w) {
+    w = w || W;
+    const U = w.LQPayUnlock, m = /([a-z0-9]+)\.html$/.exec(String((w.location && w.location.pathname) || ""));
+    return "pay/index.html" + (U && U.atBooth && U.atBooth(w) ? "?booth&" : "?") + "plan=" + plan + (m ? "&from=" + m[1] : "");
+  }
+  /** the buy button with the pay switch on: the pay page in a new tab (this tab keeps the reading); a blocked pop-up = this tab
+   *  @param {string} plan */
+  function openPay(plan) {
+    const url = payUrl(plan);
     let w = null; try { w = W.open(url, "_blank"); } catch (e) { w = null; }
     if (w) { try { w.opener = null; } catch (e) { /* other window */ } return; }
     try { W.location.assign(url); } catch (e) { /* stay */ }
@@ -440,7 +448,7 @@
       if (payOn() && /^(?:full|group|year)$/.test(of.plan)) { // T2: the pay page (pay switch on only); Plus = membership, not sold there
         funnel("tap");
         try { W.dispatchEvent(new W.CustomEvent("lq-paid-request", { detail: { plan: of.plan, group: of.group || null, price: of.price } })); } catch (e) { /* no events */ }
-        openPay(); return;
+        openPay(of.plan); return;
       }
       note.textContent = T.notOnSale; note.hidden = false; // no payment is connected (owner order 2026-11-15)
       funnel("tap"); try { showPreview(doc, l); } catch (e) { /* keep the page */ }
@@ -665,6 +673,6 @@
       const sc = d.createElement("script"); sc.setAttribute("src", f); sc.async = false; h.appendChild(sc);
     }
   }
-  const api = { PRICES, TEXT, GOALS, enabled, planEnabled, safe, split, offers, apply, decorate, allowed, withdraw, ladder, preview, shareCard, funnel, planFor, planItems, sourcesEnabled, sources };
+  const api = { PRICES, TEXT, GOALS, enabled, planEnabled, safe, split, offers, payUrl, apply, decorate, allowed, withdraw, ladder, preview, shareCard, funnel, planFor, planItems, sourcesEnabled, sources };
   if (isNode) module.exports = api; else W.LQPaid = api;
 })(typeof window !== "undefined" ? window : globalThis);

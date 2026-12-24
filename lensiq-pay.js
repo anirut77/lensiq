@@ -44,7 +44,7 @@
 
   const TEXT = {
     th: {
-      title: "ชำระเงินด้วยพร้อมเพย์", offNote: "หน้านี้ยังไม่เปิดให้บริการ", back: "กลับหน้าแรก",
+      title: "ชำระเงินด้วยพร้อมเพย์", offNote: "หน้านี้ยังไม่เปิดให้บริการ", back: "กลับหน้าแรก", backReading: "กลับไปอ่านคำทำนาย",
       intro: "เลือกรายการที่ต้องการ สแกน QR จ่ายผ่านแอปธนาคาร แล้วแนบสลิปหรือให้พนักงานยืนยัน เพื่อปลดล็อกบนเครื่องนี้",
       choose: "เลือกรายการ", planFull: "คำทำนายฉบับเต็ม ทุกหมวด", planGroup: "อ่านเชิงลึก 1 หมวด", planYear: "ฉบับเต็ม พร้อมรายเดือนทั้งปี",
       planPlus: "Plus อ่านเชิงลึกทุกหน้า", locked: "ล็อก", unlocked: "ปลดล็อกแล้ว", cur: "บาท",
@@ -64,7 +64,7 @@
       noPath: "จุดนี้ยังไม่เปิดวิธีปลดล็อก กรุณาติดต่อพนักงาน"
     },
     en: {
-      title: "Pay with PromptPay", offNote: "This page is not open yet.", back: "Back to home",
+      title: "Pay with PromptPay", offNote: "This page is not open yet.", back: "Back to home", backReading: "Back to your reading",
       intro: "Choose a reading, scan the QR in your banking app, then attach the slip or ask staff to confirm. It unlocks on this device.",
       choose: "Choose a reading", planFull: "Full reading, every group", planGroup: "One group in depth", planYear: "Full reading with the year month by month",
       planPlus: "Plus, in depth on every page", locked: "Locked", unlocked: "Unlocked", cur: "THB",
@@ -84,7 +84,7 @@
       noPath: "No way to unlock is open here yet. Please ask staff."
     },
     zh: {
-      title: "使用 PromptPay 付款", offNote: "此页面尚未开放。", back: "返回首页",
+      title: "使用 PromptPay 付款", offNote: "此页面尚未开放。", back: "返回首页", backReading: "返回解读页面",
       intro: "选择项目，用银行 App 扫描二维码付款，再上传付款凭证或请工作人员确认，即可在本设备解锁。",
       choose: "选择项目", planFull: "完整解读，所有类别", planGroup: "单一类别深度解读", planYear: "完整解读，含全年逐月",
       planPlus: "Plus，每页深度解读", locked: "未解锁", unlocked: "已解锁", cur: "泰铢",
