@@ -5,7 +5,15 @@
  * Browser: window.LQPayUnlock (and window.LQPay when lensiq-pay.js is not on the page) · Node: module.exports.
  *   enabled(win) / slipUnlockOn(win)   LENSIQ_PAY_ON === true / LENSIQ_PAY_SLIP_UNLOCK !== false
  *   makeStore({storage, now, hours, on, slip}) -> {isUnlocked, unlock, slipUnlock, revoke, expiresAt, methodOf}
- *   isUnlocked(id) / unlock(id, method, opt) / slipUnlock(id, hash)   the same on this page's localStorage and switches */
+ *   isUnlocked(id) / unlock(id, method, opt) / slipUnlock(id, hash)   the same on this page's localStorage and switches
+ * Booth (golive G3, 2026-12-25; tests/unit/golive-g3-1225.test.js): on a shared device (the FortuneAI.sharedDevice() rule) an unlock
+ * ends with the customer, not after 24 h: idleMs after the last use on ANY booth tab (reading or pay tab; the time is kept in
+ * "lq-pay-seen", written only while something is unlocked), at the next load or touch after that, or at once when the person
+ * presses "again / next person" or leaves kiosk mode. "lq-pay-used" stays: one slip = one unlock on this device (entry 202). A
+ * personal device keeps its unlock for LENSIQ_PAY_UNLOCK_HOURS; there nothing here writes, removes or sets a timer.
+ *   atBooth(win) / boothIdleMs(win)    the shared-device rule / LENSIQ_BOOTH_IDLE_MS (same rule as lensiq-booth-idle.js, 60 s)
+ *   makeBooth({storage, now, idle, on}) -> {touch, check, end}, each true when it ended an unlock · endCustomer()   end it now
+ *   window event "lq-pay-cleared"      an unlock was ended on this page (pay.js draws the start again) */
 (function (root, factory) {
   const m = factory(root);
   if (typeof module !== "undefined" && module.exports) module.exports = m;
@@ -14,6 +22,7 @@
   "use strict";
   const KEY = "lq-pay-unlock";
   const USED_KEY = "lq-pay-used";
+  const SEEN_KEY = "lq-pay-seen";
   const USED_MAX = 200;
   const METHODS = ["slip", "staff"];
 
@@ -83,12 +92,77 @@
     let st = null; try { st = g.localStorage || null; } catch (e) { st = null; }
     return makeStore({ storage: st, hours: g.LENSIQ_PAY_UNLOCK_HOURS, on: () => enabled(g), slip: () => slipUnlockOn(g) });
   }
+
+  /* ---------------- booth: the unlock ends with the customer ---------------- */
+  const BOOTH = /[?&](?:kiosk|booth)(?:[=&#]|$)/;
+  /** the same rule as FortuneAI.sharedDevice() (unknown = shared) @param {any} w */
+  function atBooth(w) {
+    try {
+      const b = w.document && w.document.body;
+      return w.LENSIQ_SHARED_DEVICE === true || BOOTH.test(String((w.location && w.location.search) || "")) || /(?:^|\s)[a-z]{2}-kiosk(?:\s|$)/.test(String((b && b.className) || ""));
+    } catch (e) { return true; }
+  }
+  /** @param {any} w */
+  function boothIdleMs(w) { const v = Number(w.LENSIQ_BOOTH_IDLE_MS); return isFinite(v) && v >= 2000 ? v : 60000; }
+  /** @param {{storage: any, now?: () => number, idle: () => number, on: () => boolean}} o */
+  function makeBooth(o) {
+    const st = o.storage, now = o.now || Date.now;
+    const raw = () => { try { return st ? st.getItem(KEY) : null; } catch (e) { return null; } };
+    /** last use on any booth tab: the last touch, or the unlock itself @param {string} v */
+    function last(v) {
+      let t = 0;
+      try { t = Number(st.getItem(SEEN_KEY)) || 0; } catch (e) { /* none */ }
+      try { for (const e of Object.values(JSON.parse(v))) if (e && typeof e.at === "number" && e.at > t) t = e.at; } catch (e) { /* unreadable = old */ }
+      return t;
+    }
+    function end() {
+      if (!o.on() || raw() === null) return false;
+      try { st.removeItem(KEY); st.removeItem(SEEN_KEY); return true; } catch (e) { return false; }
+    }
+    // Math.abs: a clock that was set back must not keep an unlock
+    function check() { const v = o.on() ? raw() : null; return v !== null && Math.abs(now() - last(v)) >= o.idle() ? end() : false; }
+    function touch() {
+      if (check()) return true;
+      if (o.on() && raw() !== null) try { st.setItem(SEEN_KEY, String(now())); } catch (e) { /* the unlock then ends earlier */ }
+      return false;
+    }
+    return { touch, check, end };
+  }
+  /** wire it to this page @param {any} w @returns {{check: () => void, end: () => void}} */
+  function startBooth(w) {
+    let st = null; try { st = w.localStorage || null; } catch (e) { st = null; }
+    const on = () => enabled(w) && atBooth(w);
+    const B = makeBooth({ storage: st, idle: () => boothIdleMs(w), on });
+    const tell = (/** @type {boolean} */ ended) => { if (ended) try { w.dispatchEvent(new w.Event("lq-pay-cleared")); } catch (e) { /* no events */ } };
+    const check = () => tell(B.check()), end = () => tell(B.end());
+    let used = 0, timer = 0;
+    // every page calls FortuneAI.clearSharedTick() when a reading ends: right after a person's own touch it is "again / next person" or the
+    // kiosk button; without one it is the page's idle reset, and then only check() decides (the customer may be at the pay tab)
+    function hook() {
+      const F = w.FortuneAI, f = F && F.clearSharedTick;
+      if (typeof f !== "function" || f.lqPay) return;
+      const g = function () { const r = f.apply(F, arguments); if (Date.now() - used < 1500) end(); return r; };
+      g.lqPay = true; F.clearSharedTick = g;
+    }
+    function arm() { if (on() && !timer) timer = w.setInterval(check, 1000); }
+    const onUse = (/** @type {any} */ e) => { if (!e || !e.isTrusted || !on()) return; used = Date.now(); arm(); hook(); tell(B.touch()); };
+    for (const ev of ["pointerdown", "keydown", "wheel", "touchstart", "input"]) w.document.addEventListener(ev, onUse, { passive: true, capture: true });
+    // tarot and the four lifecal pages: their "next person" button does not drop the consent tick, so hook() does not see it
+    w.document.addEventListener("click", (/** @type {any} */ e) => { if (e.isTrusted && e.target && e.target.closest && e.target.closest("#trAgain, #lcAgain")) end(); }, true);
+    for (const ev of ["focus", "pageshow"]) w.addEventListener(ev, check);
+    arm(); check();
+    return { check, end };
+  }
+  const booth = root && root.document && typeof root.addEventListener === "function" ? startBooth(root) : null;
+  /** the customer is done (a booth's end / next-person action); nothing on a personal device */
+  const endCustomer = () => { if (booth) booth.end(); };
+
   /** @param {string} readingId */
-  const isUnlocked = readingId => pageStore().isUnlocked(readingId);
+  const isUnlocked = readingId => { if (booth) booth.check(); return pageStore().isUnlocked(readingId); };
   /** @param {string} readingId @param {string} method @param {{slipHash?: string}} [opt] */
   const unlock = (readingId, method, opt) => pageStore().unlock(readingId, method, opt);
   /** @param {string} readingId @param {string} hash */
   const slipUnlock = (readingId, hash) => pageStore().slipUnlock(readingId, hash);
 
-  return { KEY, USED_KEY, enabled, slipUnlockOn, makeStore, isUnlocked, unlock, slipUnlock };
+  return { KEY, USED_KEY, enabled, slipUnlockOn, makeStore, isUnlocked, unlock, slipUnlock, atBooth, boothIdleMs, makeBooth, endCustomer };
 });
