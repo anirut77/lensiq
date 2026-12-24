@@ -36,7 +36,9 @@
  *     lvl "prompt" = a gentle message to the candidate only (never sent); lvl "setup" = poor camera/light: "fix setup", not an alert
  *   pointInPoly(x, y, poly) · polyArea(poly) · polyCentroid(poly) · boxFracInPoly(box, poly, g=8) · seatOf(pt, seats)
  *   gridSeats({x, y, w, h}, rows, cols, ids?) -> [{id, poly}]
- *   createHallMonitor(seats, cfg?) -> {frame(t, {persons, phones}, {walk, elapsedMin}), mute(t, ms), state()} -> events
+ *   createHallMonitor(seats, cfg?, prev?) -> {frame(t, {persons, phones}, {walk, elapsedMin}), mute(t, ms), state()} -> events
+ *     prev = the monitor this one replaces during an exam (profiles or seats edited): room mute, aisle and every seat with the same
+ *     id and polygon go on where they were (away since, timers, cooldowns, seated height); prev must not be used afterwards
  *     (stand: a person's box at a seat >= standRatio x that seat's learned seated height for standMs; the box bottom decides the
  *     seat when it is standing, so a standing person is neither "extra" at the seat in front nor "aisle")
  *   HALL_PLACE · hallPlacement({seats, persons, frameW, frameH, det, tiles}) -> camera placement verdict (numbers only)
@@ -121,7 +123,9 @@
       return out;
     }
     function reset() { buf = []; since = null; fired = new Set(); any = false; }
-    return { push, reset, get held() { return held; }, get since() { return since; } };
+    /** new persistence times for the same stages; what was already sent stays sent */
+    function setStages(/** @type {{ms: number, lvl: string}[]} */ s) { stages = s; }
+    return { push, reset, setStages, get held() { return held; }, get since() { return since; } };
   }
 
   /* ---------- decaying risk per seat ---------- */
@@ -449,12 +453,19 @@
       .map(s => ({ id: String(s.id), poly: s.poly.map(p => [+p[0], +p[1]]) }));
   }
 
-  function createHallMonitor(seats0, cfg0) {
-    const cfg = Object.assign({}, DEFAULTS, cfg0 || {}), seats = cleanSeats(seats0);
-    const room = createRoomMonitor(cfg.room || DEFAULTS.room);
+  /** @param {any} seats0 @param {any} [cfg0] @param {any} [prev] the monitor this one replaces during an exam */
+  function createHallMonitor(seats0, cfg0, prev) {
+    const cfg = Object.assign({}, DEFAULTS, cfg0 || {}), seats = cleanSeats(seats0), old = prev ? prev.carry() : null;
+    const room = old ? old.room : createRoomMonitor(cfg.room || DEFAULTS.room);
     /** @type {Object<string, any>} */ const S = {};
     for (const s of seats) {
       const c = cfg.profiles && cfg.profiles[s.id] ? applyAccommodation(cfg, cfg.profiles[s.id]) : cfg;
+      const was = old && old.seats.find(z => z.id === s.id && JSON.stringify(z.poly) === JSON.stringify(s.poly));
+      if (was) { // same seat, same place: goes on, with the times of the profile that counts now
+        const st = S[s.id] = old.S[s.id]; st.cfg = c;
+        st.empty.setStages([{ ms: c.emptyMs, lvl: "info" }]); st.lean.setStages([{ ms: c.leanMs, lvl: "watch" }]); st.stand.setStages([{ ms: c.standMs, lvl: "watch" }]);
+        continue;
+      }
       S[s.id] = {
         cfg: c, seen: false, emptySince: null, early: false,
         empty: createGate({ k: 3, n: 4, stages: [{ ms: c.emptyMs, lvl: "info" }], cooldownMs: 0 }),
@@ -471,8 +482,8 @@
     const hOf = poly => { const ys = poly.map(p => p[1]); return Math.max(...ys) - Math.min(...ys); };
     const NB = {};
     for (const s of seats) { const c = polyCentroid(s.poly), h = hOf(s.poly); NB[s.id] = seats.filter(z => z !== s && Math.abs(polyCentroid(z.poly)[1] - c[1]) < 0.6 * h); }
-    const aisle = createGate({ k: 3, n: 5, stages: [{ ms: cfg.aisleMs, lvl: "watch" }], cooldownMs: cfg.cooldownMs });
-    let suppressedN = 0;
+    const aisle = old ? old.aisle : createGate({ k: 3, n: 5, stages: [{ ms: cfg.aisleMs, lvl: "watch" }], cooldownMs: cfg.cooldownMs });
+    let suppressedN = old ? old.suppressedN : 0;
     /** the seat's seated box height (median of its baseline samples), 0 = not learned yet */
     function baseH(s) { const a = S[s.id].hs; if (a.length < cfg.standBaseN) return 0; const b = a.slice().sort((x, y) => x - y); return b[b.length >> 1]; }
     /** persons/phones: [{x,y,w,h,score}] normalised to the frame */
@@ -536,7 +547,7 @@
       for (const s of seats) out[s.id] = { occupied: S[s.id].last.n > 0, n: S[s.id].last.n, seen: S[s.id].seen, emptySince: S[s.id].emptySince };
       return { seats: out, suppressed: suppressedN, roomUntil: room.until };
     }
-    return { seats, cfg, frame, state, mute: (t, ms) => room.mute(t, ms), suppressedUntil: () => room.until };
+    return { seats, cfg, frame, state, mute: (t, ms) => room.mute(t, ms), suppressedUntil: () => room.until, carry: () => ({ seats, S, room, aisle, suppressedN }) };
   }
 
   /* hall detector call (exam-hall.js detect() and tools/hall-seatwatch-replay.mjs): COCO-SSD default, YOLOX-Nano option;

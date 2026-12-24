@@ -71,8 +71,16 @@
     onState: (id, st) => { clipSt[id] = st; renderRecent(); if (st === "kept" || st === "auto") $("#clipBox").hidden = false; }
   });
 
+  /* detection that keeps failing while monitoring is said on the page, and no seat or people count is shown until it works again.
+     DET_FAIL_N failed turns in a row: the loop runs 2-5 turns a second, so 10 = about 5 s at 2 a second, 3.3 s at 3 (the default),
+     2 s at 5 (longer when a failing turn is itself slow). A shorter hiccup is not reported. One good turn clears it. */
+  const DET_FAIL_N = 10;
+  let detFails = 0;
+  const detDown = () => monitoring && detFails >= DET_FAIL_N;
+  const detStopText = () => T("exam.hall.detStop", "การตรวจจับหยุดทำงาน ตอนนี้ไม่ได้เฝ้าดูที่นั่ง — ตรวจกล้อง และดูที่นั่งเองระหว่างนี้ ถ้าไม่กลับมาเอง ให้โหลดหน้านี้ใหม่แล้วเริ่มเฝ้าดูอีกครั้ง");
   let lastEngine = null; // re-rendered on every language switch (status text is written by JS, not data-i18n)
   function engine(text, kind) {
+    if (detDown() && kind === "ok") { text = detStopText; kind = "err"; } // no "ok" line over it
     lastEngine = [text, kind];
     const el = $("#engine"); el.textContent = typeof text === "function" ? text() : text; el.className = "status" + (kind ? " " + kind : "");
   }
@@ -94,7 +102,7 @@
     const ars = U.store.get(K.seatsAr, {}) || {};
     if (seats.length && frameAr()) ars[camKey()] = seatAr = frameAr(); else { delete ars[camKey()]; seatAr = 0; }
     U.store.set(K.seatsAr, ars);
-    renderSeats(); if (monitoring) rebuild(); heartbeat(); pcUpdate();
+    renderSeats(); if (monitoring) rebuild(true); heartbeat(); pcUpdate();
   }
   /** seats saved on a frame of another shape (more than 2 % apart): say so until they are saved again on this one */
   function renderSeatAr() {
@@ -162,7 +170,7 @@
   $("#clearSeats").addEventListener("click", () => { if (!seats.length || confirm(T("exam.hall.clearQ", "ลบที่นั่งทั้งหมดในมุมกล้องนี้?"))) { seats = []; saveSeats(); } });
 
   /* ---------- drawing ---------- */
-  const LV_COL = { ok: "#3ddc84", info: "#7aa2ff", watch: "#ffd23f", check: "#ff6b5e" };
+  const LV_COL = { off: "#9aa5b8", ok: "#3ddc84", info: "#7aa2ff", watch: "#ffd23f", check: "#ff6b5e" };
   const seatFlag = {};
   function draw() {
     // the overlay is at most PROC_W wide (a 4K camera would otherwise mean a 4K canvas and hairline strokes); all boxes are normalised
@@ -170,10 +178,10 @@
     const W = Math.round(VW * k), H = Math.round(VH * k);
     if (overlay.width !== W || overlay.height !== H) { overlay.width = W; overlay.height = H; }
     const c = overlay.getContext("2d"); c.clearRect(0, 0, W, H);
-    const st = mon ? mon.state().seats : {};
+    const down = detDown(), st = mon && !down ? mon.state().seats : {}; // detection stopped: no seat is shown as occupied or OK
     c.font = "bold " + Math.round(H / 22) + "px sans-serif"; c.lineWidth = 3;
     for (const s of seats) {
-      const occ = st[s.id] && st[s.id].occupied, col = LV_COL[seatFlag[s.id] || "ok"];
+      const occ = st[s.id] && st[s.id].occupied, col = LV_COL[seatFlag[s.id] || (down ? "off" : "ok")];
       c.strokeStyle = col; c.fillStyle = occ ? "rgba(61,220,132,.18)" : "rgba(255,255,255,.06)";
       c.beginPath(); s.poly.forEach((p, i) => (i ? c.lineTo(p[0] * W, p[1] * H) : c.moveTo(p[0] * W, p[1] * H))); c.closePath(); c.fill(); c.stroke();
       const ct = E.polyCentroid(s.poly); c.fillStyle = "#fff"; c.fillText(s.id, ct[0] * W - 8, ct[1] * H + 6);
@@ -562,10 +570,19 @@
   $("#pcBtn").addEventListener("click", () => pcSet(!pc.on));
   $("#tiles").addEventListener("change", pcUpdate);
 
+  /** one more failed turn; from the DET_FAIL_N-th on, the page says that detection stopped (old boxes are taken off the picture) */
+  function detFail() {
+    detFails++;
+    if (!detDown()) return;
+    if (detFails === DET_FAIL_N) engine(detStopText, "err");
+    lastDets = { persons: [], phones: [], faces: [] }; lastTick = fpsEma = 0;
+    draw(); status();
+  }
   async function loop() {
     if (!running) return;
     const t0 = performance.now();
     turn++;
+    let good = false;
     try {
       const blank = !document.hidden && (!video.videoWidth || video.readyState < 2 || (vfOn && performance.now() - lastVF > 4000));
       setNoFrames(blank);
@@ -578,9 +595,13 @@
           const now = Date.now();
           for (const ev of mon.frame(now, d, { walk, elapsedMin: (now - examStart) / 60000 })) send(ev);
         }
+        const back = detDown(); detFails = 0;
+        if (back) engine(() => T("exam.hall.detBack", "การตรวจจับกลับมาทำงานแล้ว กำลังเฝ้าดูต่อ"), "ok");
         draw(); status(); pcUpdate();
       }
+      good = true;
     } catch (e) { console.warn(e); peopleAt = 0; } // a failing turn: the people count is unknown, not 0
+    if (!good) { try { detFail(); } catch (e) { console.warn(e); } } // the loop goes on whatever happens here
     const period = 1000 / Math.max(2, Math.min(5, +$("#fps").value || 3));
     if (running) setTimeout(loop, Math.max(30, period - (performance.now() - t0)));
   }
@@ -609,7 +630,7 @@
   }
   function status() {
     const st = mon ? mon.state() : null, occ = st ? Object.values(st.seats).filter(s => s.occupied).length : 0;
-    const parts = [
+    const parts = detDown() ? [T("exam.hall.kvSeats", "ที่นั่ง {n}", { n: seats.length }), T("exam.hall.kvDetStop", "การตรวจจับหยุดทำงาน")] : [
       T("exam.hall.kvSeats", "ที่นั่ง {n}", { n: seats.length }),
       monitoring ? T("exam.hall.kvOcc", "มีคนนั่ง {n}", { n: occ }) : T("exam.hall.kvIdle", "ยังไม่เริ่มเฝ้าดู"),
       T("exam.hall.kvFps", "{f} ภาพ/วินาที", { f: fpsEma.toFixed(1) }),
@@ -626,12 +647,14 @@
     link.send({ v: 1, type: "hb", room, node: nodeId, src: "hall", name: String($("#nodeName").value || "").slice(0, 40), seats: seats.map(s => s.id), t: Date.now(),
       fps: Math.round(fpsEma * 10) / 10, q: lastQ.score || 0, pos: $("#pos").value, walk, clip: clips.armed });
   }
-  function rebuild() {
-    mon = E.createHallMonitor(seats, { minLeaveMin: Math.max(0, +$("#minLeave").value || 0), profiles });
+  /** @param {boolean} [keep] true = an edit during the exam (seats, or profiles from a dashboard, also when it reloads): seats away,
+   *  their timers and the room mute go on; without it (monitoring starts) everything is new */
+  function rebuild(keep) {
+    mon = E.createHallMonitor(seats, { minLeaveMin: Math.max(0, +$("#minLeave").value || 0), profiles }, keep ? mon : null);
   }
   function onMessage(m) {
     if (m.type === "keep") clips.onMessage(m);
-    else if (m.type === "prof") { profiles = m.profiles || {}; if (monitoring) rebuild(); }
+    else if (m.type === "prof") { profiles = m.profiles || {}; if (monitoring) rebuild(true); }
     else if (m.type === "mute" && mon) { mon.mute(Date.now(), m.ms); status(); }
   }
 
