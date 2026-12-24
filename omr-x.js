@@ -32,6 +32,8 @@
     }),
     examCode: (T, got, want) => T("om.why.examCode", "กระดาษนี้เป็นของชุดข้อสอบรหัส {k} ไม่ใช่ชุดที่เลือก ({ek}) เลือกชุดให้ตรงก่อน",
       { k: pad(got), ek: pad(want) }),
+    /** S68: the chosen format has no room for the "no answer" boxes (100 questions x 5 choices): printed without them */
+    noneFit: T => T("om.new.noneFit", "แบบนี้ไม่มีที่พอสำหรับช่องไม่ตอบ กระดาษจึงพิมพ์โดยไม่มีช่องนี้ ถ้าต้องการช่องนี้ ให้ลดจำนวนข้อหรือใช้ 4 ตัวเลือก"),
     /** teacher-check reason of one row (s.reasons[q]) */
     flags: T => ({ multi: T("om.flagX.multi", "ทำเครื่องหมายหลายช่อง"), light: T("om.flagX.light", "รอยจางเกินไป"),
       unclear: T("om.flagX.unclear", "เครื่องหมายไม่ชัด"), "cancel-only": T("om.flagX.cancelOnly", "มีแต่ช่องที่ระบายดำ (ยกเลิกหรือตอบ?)"),

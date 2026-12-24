@@ -54,7 +54,7 @@
     const I = W.LQI18N, add = src => I && I.lazyScript ? I.lazyScript(src).catch(() => null) : new Promise(res => {
       const sc = document.createElement("script"); sc.src = src; sc.async = false; sc.onload = sc.onerror = () => res(null); document.head.appendChild(sc);
     });
-    xLoad = Promise.all([add("lensiq-omr-box.js?v=3"), add("omr-x.js?v=2"), add("i18n/zh-omr-x.js?v=2")])
+    xLoad = Promise.all([add("lensiq-omr-box.js?v=3"), add("omr-x.js?v=3"), add("i18n/zh-omr-x.js?v=3")])
       .then(() => I && I.loadSiblings && I.lang === "en" ? I.loadSiblings("en") : null)
       .then(() => { if (!xReady()) xLoad = null; renderExams(); });
     return xLoad;
@@ -99,6 +99,11 @@
     const e = exam(), box = $("sheetPreview");
     box.textContent = "";
     if (e) box.appendChild(svgEl(e));
+    // S68 (owner entry 207): the teacher chose the "no answer" box but this format has no room for it: say so under the preview
+    let fit = $("noneFit");
+    if (!fit) { fit = document.createElement("p"); fit.id = "noneFit"; fit.className = "hint"; fit.setAttribute("role", "status"); box.after(fit); }
+    fit.hidden = !(e && isBox(e) && e.noAnswer && !lay(e).noAnswer);
+    fit.textContent = fit.hidden ? "" : W.LQOMRX.noneFit(T);
   }
   // S63b (owner entry 202): the optional "no answer" field is added here, after the cancel field, so omr.html keeps its bytes;
   // the Thai text goes in as written and lensiq-i18n.js translates added nodes (it keeps the first text as the Thai original).
