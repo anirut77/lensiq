@@ -14,6 +14,7 @@ import { existsSync, mkdirSync, readFileSync, realpathSync, writeFileSync } from
 import { createRequire } from "node:module";
 import { basename, dirname, join, relative, resolve, sep } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
+import { assertFreeSpace } from "./disk-guard.mjs";
 import { LOCAL_NAME, OUT_NAME, repoStatus, validate } from "./owner-values.mjs";
 
 const repo = resolve(dirname(fileURLToPath(import.meta.url)), "..");
@@ -187,6 +188,7 @@ function outProblem(dir) {
 
 /** one PDF per HTML file, with the local Chrome @param {string[]} files */
 async function pdfs(files) {
+  assertFreeSpace({ label: "tools/booth-cards.mjs" }); // stops with exit 75 when free disk space is under 5 GB, before Chrome (the HTML is there)
   const { launch } = await import("../tests/e2e/cdp.mjs"), browser = await launch();
   try {
     for (const f of files) {
