@@ -146,7 +146,8 @@ export default async function ({ base, launch, check }) {
   await check("F3 booth pay page left alone: notice, clean start, unlock gone, ?booth kept, the way back goes to the reading page", () => inBrowser(launch, async b => {
     const p = await pay(b, base, "&booth&plan=group&from=zodiac", "th", { idle: 5000 });
     assert((await p.evaluate(PLAN)) === "group", "tapped plan not chosen");
-    await p.evaluate(token()); await p.evaluate("window.__lqMark = 1");
+    // relock1: the unlock is as old as the page's last use (a real one is written by the touch itself), not newer than it
+    await p.evaluate(token(1000)); await p.evaluate("window.__lqMark = 1");
     await p.waitFor(`[...document.querySelectorAll("[role=status]")].some(e => !e.hidden && /กลับหน้าเริ่มต้นใน/.test(e.textContent))`, 5000);
     await p.waitFor(`!window.__lqMark && ${PAY_READY}`, 12000); await sleep(400);
     const st = await p.evaluate(`({ plan: ${PLAN}, store: ${STORE}, search: location.search, qr: !!document.getElementById("payQr"), un: document.querySelectorAll('[data-unlocked="1"]').length })`);
