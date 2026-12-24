@@ -1,0 +1,4 @@
+# locked 2026-12-24T16:30:31Z (tools/eval-guard.mjs lock, 2 files)
+d31aad4700f3c4c9df05796dc40affb30c207b97439bb2636efb3a0ca652913c  crowd-honest-b-1224.test.js
+b1c58c0433ee728b15591750ab022f9fbf42abc7f5e36b92d7a29a26a965b509  NOTE.txt
+d31aad4700f3c4c9df05796dc40affb30c207b97439bb2636efb3a0ca652913c  tests/unit/crowd-honest-b-1224.test.js  # repo file (same commit as lock 2026-12-24T16:30:31Z; field: ~/LENSIQ-field/evals/crowd-honest-b-1224/crowd-honest-b-1224.test.js)
