@@ -249,6 +249,8 @@
     if (l === "zh") return (month ? T.perMonth + " " : "") + n + " " + T.currency;
     return n + " " + T.currency + (month ? " " + T.perMonth : "");
   }
+  /** Plus = the monthly membership: offered only when the price table enables it (golive G3; entry 206: disabled at launch) */
+  const plusOn = () => { const t = PT(); return !!t && t.PACKAGES[t.LEGACY.plus].enabled === true; };
   /** the offers for one split (rule c: price + headings on every one; rule b: none in the crisis state)
    *  @param {any} sp @param {string} [lang] @param {{crisis?: boolean, doc?: any}} [o] */
   function offers(sp, lang, o) {
@@ -265,7 +267,7 @@
       .map((/** @type {any} */ g) => offer("group", T.groupLabel.replace("{g}", g.title), [g.title], { group: g.id, note: T.notRemedy }));
     out.push(offer("full", T.fullLabel, titles.slice()));
     if (Array.isArray(sp.monthly) && sp.monthly.length) out.push(offer("year", T.yearLabel, titles.concat(T.monthly)));
-    out.push(offer("plus", T.plusLabel, [T.plusAll].concat(titles)));
+    if (plusOn()) out.push(offer("plus", T.plusLabel, [T.plusAll].concat(titles)));
     return out;
   }
   /** rule b: may paid content show on this page? (crisis state, calm session) @param {any} [doc] */
@@ -286,7 +288,7 @@
     const l = langOf(lang), T = /** @type {any} */ (TEXT[l]);
     if (beta()) return [];
     // the year row only when the page can deliver month-by-month content (round-3 review)
-    return ["group", "full", "year", "plus"].filter(plan => plan !== "year" || !!(o && o.monthly))
+    return ["group", "full", "year", "plus"].filter(plan => (plan === "year" ? !!(o && o.monthly) : plan !== "plus" || plusOn()))
       .map(plan => ({ plan, price: /** @type {any} */ (PRICES)[plan], priceText: priceText(/** @type {any} */ (PRICES)[plan], l, plan === "plus"),
       label: T["ladder_" + plan] }));
   }
