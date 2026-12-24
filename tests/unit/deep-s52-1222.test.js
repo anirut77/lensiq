@@ -38,6 +38,8 @@
 //   / 1623 EN / ZH), rows 15107 -> 18353 (rejects, missing unchanged), EN / ZH id set 8931 -> 12177 with its new digest; T2 + the feng shui EN / ZH
 //   digest (Thai and every other EN / ZH set unchanged); T4 LANGS_OF all eighteen; no system is Thai-only any more, so the 'draws and fetches
 //   nothing' feng shui case uses ja / fr (same zero assertions; title updated); T6 ?v=12 / ?v=45 (pins only). Nothing loosened.
+// RE-LOCK relock5 (2026-12-24, S66 polish, PARKED 177; ~/LENSIQ-field/evals/deep-s52-1222/relock5/): T2 the feng shui EN / ZH digest
+//   follows two one-row content nits in the feng shui EN / ZH files (pin re-pinned to the new exact value; nothing else changed).
 const test = require("node:test");
 const assert = require("node:assert/strict");
 const fs = require("node:fs");
@@ -144,7 +146,7 @@ test("T2 size within 24 MiB and the per-file caps; Thai files as on main except 
     astro: "1lgT0l-oU3AsRc5BFQs9jO", compat: "Ekdy3-pohAFmypEXpXAeGU", iching: "NPRL-inVKjZOj5N70q4Rz7", dream: "UtcXOQlNcG0jwpjtTbbznc",
     compatn: "0y02HGdfqLKSJzLIESE2N4", pet: "p8YC6g2Y2aSAXGi0ak4Qh7", taksa: "klZNam4Y3CgoeCeLBoYye8", lek7: "8F9a_HenISp5jbDfbKZyZJ",
     numbers: "8TZPhGpwrhDloM67qlOgfk", planner: "tRuzDZIt6iTv7RhnIPvC2D", luckycolor: "f11d1_6wnUtFG1YQObmSO5",
-    lifegraph: "4VEz_V_XlQPHvV2S9FQZnR", fengshui: "9shcwALpW-NEdIP3icKATu" }, /* relock2, relock3, relock4 */ "EN / ZH: zodiac / palm / face / astro / compat / iching as on main");
+    lifegraph: "4VEz_V_XlQPHvV2S9FQZnR", fengshui: "9-p3vwy3h616h6upmvcTkT" }, /* relock2, relock3, relock4, relock5 */ "EN / ZH: zodiac / palm / face / astro / compat / iching as on main");
 });
 
 test("T3 fix9: its 30 ids committed and none rejected; the 5 Thai compatn rows added; the ZH Death card heading passes the filters", async () => {

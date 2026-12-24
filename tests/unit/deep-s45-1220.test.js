@@ -59,6 +59,8 @@
 //   files: feng shui (system 18) EN / ZH under ?beta=1, LANGS_OF all eighteen; ~/LENSIQ-field/evals/deep-s45-1220/relock10/): T1 + feng shui EN / ZH
 //   1623 / 1623, rows 15107 -> 18353 (Thai counts, rejected 178 and missing 274 unchanged); T3 the all-language feng shui digest follows the S59
 //   import (every other system unchanged). Nothing loosened.
+// RE-LOCK relock11 (2026-12-24, S66 polish, PARKED 177; ~/LENSIQ-field/evals/deep-s45-1220/relock11/): T3 the all-language feng shui digest
+//   follows two one-row content nits in the feng shui EN / ZH files (pin re-pinned to the new exact value; nothing else changed).
 const test = require("node:test");
 const assert = require("node:assert/strict");
 const fs = require("node:fs");
@@ -133,7 +135,7 @@ test("T3 per-system digests of the S45 import", () => {
     face: "GcAzy5EmXoKIGgiaE5i5ik", astro: "GO7sZbHiZ0wyZh9CTawabu", compat: "lVA4JeaEauUPPUwQxKBQhl", iching: "oxA21QpLhrOrQFFBA4ZGCi",
     pet: "ZMTa656PgouXfmeZyyATYw", taksa: "Jlgja-MhptKevGiNbnXZmA", lek7: "B09LqlDHNY1Ot8e_HCK-3P", dream: "4VyZHAMeEn0FmkgVVU63vV",
     luckycolor: "SlS3sUOrfyMy8HXGe7hzc1", lifegraph: "D_aSgSNCUUbkpKCif5tjmq", planner: "pW6c1J26d63h2QCHrHO2P1", numbers: "P5cA78nzksuVPox0AuTnJt",
-    compatn: "JKjfhk7CidRVcoSX-izPdU", fengshui: "jZA2Kc5er18CBQittLqZAH" }; // relock3; relock5; relock6: tarot / birthday / dream / compatn; relock7: + fengshui; relock9 (S57)
+    compatn: "JKjfhk7CidRVcoSX-izPdU", fengshui: "7AkpD_JvefZfYG39NG6kRB" }; // relock3; relock5; relock6: tarot / birthday / dream / compatn; relock7: + fengshui; relock9 (S57)
   const got = {};
   for (const [s, L] of Object.entries(INDEX.files)) {
     const h = crypto.createHash("sha256");

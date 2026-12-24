@@ -1,0 +1,5 @@
+# locked 2026-12-24T00:04:56Z (tools/eval-guard.mjs lock, 2 files)
+9f45576835e670ba841c22961a60023b7a7d4d5c818444dab161e714e72c1c81  polish-s66b-1224.test.js
+c2d9b67afdeee38d45aff2c56ca3f982b65587e6848b443f4b90422489994bf8  NOTE.txt
+9f45576835e670ba841c22961a60023b7a7d4d5c818444dab161e714e72c1c81  tests/unit/polish-s66b-1224.test.js  # repo file (same commit as lock 2026-12-24T00:04:56Z; field: ~/LENSIQ-field/evals/polish-s66b-1224/polish-s66b-1224.test.js)
+# field only NOTE.txt (lock 2026-12-24T00:04:56Z: no repo file uses it)

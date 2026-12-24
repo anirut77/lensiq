@@ -40,6 +40,8 @@
 // RE-LOCK relock4 (2026-12-24, S66 polish, PARKED-FOR-OWNER 177; ~/LENSIQ-field/evals/deep-s54-1222/relock4/): comments and the T5 title
 //   only: the relock tags now also name relock3 where S59 changed the value (T2 feng shui digest, T5 ?v=12). No assertion, value or pin
 //   changed.
+// RE-LOCK relock5 (2026-12-24, S66 polish, PARKED 177; ~/LENSIQ-field/evals/deep-s54-1222/relock5/): T2 the all-language feng shui digest
+//   follows two one-row content nits in the feng shui EN / ZH files (pin re-pinned to the new exact value; nothing else changed).
 const test = require("node:test");
 const assert = require("node:assert/strict");
 const fs = require("node:fs");
@@ -135,7 +137,7 @@ test("T2 caps: deep/ within 32 MiB; feng shui files 1.5 MB / 250 KiB gzip, every
     zodiac: "AXSgFjUGCSQEALL3k-A6z8", palm: "_VwjMTZZcM_cYXb2zEhMWH", face: "GcAzy5EmXoKIGgiaE5i5ik", astro: "GO7sZbHiZ0wyZh9CTawabu",
     compat: "lVA4JeaEauUPPUwQxKBQhl", iching: "oxA21QpLhrOrQFFBA4ZGCi", pet: "ZMTa656PgouXfmeZyyATYw", taksa: "Jlgja-MhptKevGiNbnXZmA",
     lek7: "B09LqlDHNY1Ot8e_HCK-3P", dream: "4VyZHAMeEn0FmkgVVU63vV", luckycolor: "SlS3sUOrfyMy8HXGe7hzc1", lifegraph: "D_aSgSNCUUbkpKCif5tjmq",
-    planner: "pW6c1J26d63h2QCHrHO2P1", numbers: "P5cA78nzksuVPox0AuTnJt", compatn: "JKjfhk7CidRVcoSX-izPdU", fengshui: "jZA2Kc5er18CBQittLqZAH" }, // relock2; relock3
+    planner: "pW6c1J26d63h2QCHrHO2P1", numbers: "P5cA78nzksuVPox0AuTnJt", compatn: "JKjfhk7CidRVcoSX-izPdU", fengshui: "7AkpD_JvefZfYG39NG6kRB" }, // relock2; relock3; relock5 (S66b)
   "the 17 others as on main c7a87d05");
 });
 

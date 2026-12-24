@@ -3,3 +3,9 @@
 443e08601e4c7c2a3b5fd808a32ecf89bac8e0fa787de1a93e8aba21acc11048  NOTE.txt
 4f14f756ab8b2ac1078ab378e68a6ac61174b5397ceea04dff56ec6078573058  tests/unit/deep-s59-1223.test.js  # repo file (same commit as lock 2026-12-22T21:14:38Z; field: ~/LENSIQ-field/evals/deep-s59-1223/deep-s59-1223.test.js)
 # field only NOTE.txt (lock 2026-12-22T21:14:38Z: no repo file uses it)
+# RE-LOCK relock1 (2026-12-24, branch integ-polish-s66b-1224 on main 39b6854c, S66 polish, PARKED 177): T2 the feng shui EN / ZH digest follows two one-row feng shui content nits (pin only) ... full reason: ~/LENSIQ-field/evals/deep-s59-1223/relock1/REASON.txt
+# locked 2026-12-24T00:04:57Z (tools/eval-guard.mjs lock, 2 files)
+6148345b9ad78bda49532ea51f8c4552736ba6fe1260ef63ac3edbcaab69600d  relock1/tests/unit/deep-s59-1223.test.js
+e53d5137eb577af13f01be0fd5e1eb14af2bd6a7e06700045f9cbfa306704b39  relock1/REASON.txt
+6148345b9ad78bda49532ea51f8c4552736ba6fe1260ef63ac3edbcaab69600d  tests/unit/deep-s59-1223.test.js  # repo file (same commit as lock 2026-12-24T00:04:57Z; field: ~/LENSIQ-field/evals/deep-s59-1223/relock1/tests/unit/deep-s59-1223.test.js)
+# field only relock1/REASON.txt (lock 2026-12-24T00:04:57Z: no repo file uses it)

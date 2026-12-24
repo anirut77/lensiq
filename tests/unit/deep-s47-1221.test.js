@@ -56,6 +56,8 @@
 //   files: feng shui (system 18) EN / ZH under ?beta=1, LANGS_OF all eighteen; ~/LENSIQ-field/evals/deep-s47-1221/relock8/): N2 rows 15107 -> 18353
 //   (+ 1623 EN / 1623 ZH feng shui rows; rejected 178, missing 274, compatn unchanged), the all-language feng shui digest follows the S59 import; N7
 //   fortune-deep.js?v=11 -> ?v=12, lensiq-config.js?v=44 -> ?v=45 (pins only). Nothing loosened.
+// RE-LOCK relock9 (2026-12-24, S66 polish, PARKED 177; ~/LENSIQ-field/evals/deep-s47-1221/relock9/): N2 the all-language feng shui digest
+//   follows two one-row content nits in the feng shui EN / ZH files (pin re-pinned to the new exact value; nothing else changed).
 const test = require("node:test");
 const assert = require("node:assert/strict");
 const fs = require("node:fs");
@@ -152,7 +154,7 @@ test("N2 committed data: 17 systems, compatn Thai only with 136 rows, its 11 rej
     compat: "lVA4JeaEauUPPUwQxKBQhl", iching: "oxA21QpLhrOrQFFBA4ZGCi", pet: "ZMTa656PgouXfmeZyyATYw", taksa: "Jlgja-MhptKevGiNbnXZmA",
     lek7: "B09LqlDHNY1Ot8e_HCK-3P", dream: "4VyZHAMeEn0FmkgVVU63vV", luckycolor: "SlS3sUOrfyMy8HXGe7hzc1", lifegraph: "D_aSgSNCUUbkpKCif5tjmq",
     planner: "pW6c1J26d63h2QCHrHO2P1", numbers: "P5cA78nzksuVPox0AuTnJt", compatn: "JKjfhk7CidRVcoSX-izPdU",
-    fengshui: "jZA2Kc5er18CBQittLqZAH" }, "relock3 (S49); relock4: tarot / birthday / dream / compatn follow S52; relock5: + fengshui; relock7 (S57)");
+    fengshui: "7AkpD_JvefZfYG39NG6kRB" }, "relock3 (S49); relock4: tarot / birthday / dream / compatn follow S52; relock5: + fengshui; relock7 (S57)");
 });
 
 test("N3 compatn rows are relation-neutral: no romantic-couple word in any reading text", () => {

@@ -16,6 +16,8 @@
 //      another language and switch off draw and fetch nothing
 //   T5 shipping: fortune-deep.js?v=12 in the beta block; lensiq-config.js?v=45 on every page; no precache; nav.js / sw.js /
 //      compat-ui.js / fengshui.js / petread.js / numbers.js / luckycolor.js / planner.js bytes as on main
+// RE-LOCK relock1 (2026-12-24, S66 polish, PARKED 177; ~/LENSIQ-field/evals/deep-s59-1223/relock1/): T2 the feng shui EN / ZH digest
+//   follows two one-row content nits in the feng shui EN / ZH files (pin re-pinned to the new exact value; nothing else changed).
 const test = require("node:test");
 const assert = require("node:assert/strict");
 const fs = require("node:fs");
@@ -129,7 +131,7 @@ test("T2 caps unchanged; every file of main byte-identical; the feng shui EN / Z
   assert.deepEqual(Object.fromEntries(FOUR.concat(THREE).map(s => [s, digest(s, ["en", "zh"])])), { pet: "p8YC6g2Y2aSAXGi0ak4Qh7",
     taksa: "klZNam4Y3CgoeCeLBoYye8", lek7: "8F9a_HenISp5jbDfbKZyZJ", numbers: "8TZPhGpwrhDloM67qlOgfk", planner: "tRuzDZIt6iTv7RhnIPvC2D",
     luckycolor: "f11d1_6wnUtFG1YQObmSO5", lifegraph: "4VEz_V_XlQPHvV2S9FQZnR" }, "the S56 / S57 EN / ZH sets as on main");
-  assert.equal(digest("fengshui", ["en", "zh"]), "9shcwALpW-NEdIP3icKATu", "the new feng shui EN / ZH files");
+  assert.equal(digest("fengshui", ["en", "zh"]), "9-p3vwy3h616h6upmvcTkT", "the new feng shui EN / ZH files"); // relock1 (S66b)
 });
 
 test("T3 rules unchanged; the feng shui EN / ZH rows pass --strict; no reject, no gap, no photo id; voice checks", () => {
