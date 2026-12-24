@@ -93,6 +93,22 @@ What the owner must still know:
   and a repository secret. `.github/` is owner / coordinator only, so this is not done here. The booth (customer bundle,
   built on the owner's machine) needs no workflow change.
 
+### Booth print cards: `tools/booth-cards.mjs` (slot B1)
+
+```
+node tools/booth-cards.mjs --out ~/Desktop/booth-cards --online-url https://<the public site>/    # from owner-values.local.json
+node tools/booth-cards.mjs --sample --out <dir>      # made-up values, every card marked SAMPLE, a QR that cannot take a payment
+```
+
+Three cards, HTML + PDF (local Chrome), Thai with EN / ZH lines: `price-qr` (A5: launch prices + the shop's reusable PromptPay QR; the
+payer types the amount), `take-home` (A6: "ดูต่อที่บ้าน" + QR of `--online-url`), `staff` (A5: steps, problems, phrases).
+
+- Same values file and checks as above (`--file`, `--from-env`). The staff PIN is on no card; the ID shows its last 3 characters only,
+  but the QR holds the whole ID. A package with no price is left out and named in the log.
+- A missing price list, PromptPay ID or online address gives a card marked DRAFT with a placeholder and no QR.
+- `--out` inside the repo or a built site is refused. Never commit or publish the cards.
+- Before printing many: scan the price QR with a bank app and check the shop name, and write the account name on the card's line.
+
 ## 3. Booth end screen: "ดูต่อที่บ้าน" QR (plan only, not built)
 
 Not built, because doing it needs a pinned page or a file another builder owns:
