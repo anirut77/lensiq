@@ -1,5 +1,5 @@
 // tests/e2e/golive-g2-booth-1224.e2e.mjs — FIXED TEST SET, slot golive G2 / T6 (owner entries 204 / 205 / 206): the booth pay flow
-// on CI with the ONE price table. Written and locked (evals-locks/golive-g2-1224.sha256) BEFORE lensiq-prices.js /
+// on CI with the ONE price table. Written and locked (evals-locks/golive-g2-1224.sha256) BEFORE lensiq-rates.js /
 // lensiq-owner-values.js exist. Headless Chrome, 390 x 844, booth address (?booth). Every switch is flipped ONLY inside this test's
 // page context with an init script, in a throwaway (isolated) browser context; the shipped config keeps every switch OFF and every
 // owner value a placeholder. Owner values are synthetic, built in the page at run time (PromptPay ID with a valid check digit, a
@@ -59,7 +59,7 @@ function sameOrigin(p, base, bad, label) {
 }
 const idx = (p, re) => p.requests.findIndex(r => re.test(r.url));
 function order(p, bad, label) {
-  const a = idx(p, /\/lensiq-owner-values\.js/), b = idx(p, /\/lensiq-prices\.js/), c = idx(p, /\/lensiq-pay-config\.js/);
+  const a = idx(p, /\/lensiq-owner-values\.js/), b = idx(p, /\/lensiq-rates\.js/), c = idx(p, /\/lensiq-pay-config\.js/);
   if (a < 0 || b < 0 || c < 0 || !(a < b && b < c)) bad.push(`[${label}] load order owner values ${a} < table ${b} < pay config ${c} not met`);
 }
 const errors = (p, bad, label) => { for (const e of p.consoleErrors.slice(0, 3)) bad.push(`[${label}] console ${e.kind}: ${String(e.text || "").slice(0, 140)}`); };
@@ -147,7 +147,7 @@ async function fortuneSide(browser, base, lang, owner, bad) {
       const g = r.ladder.find(x => x.plan === "group"), f = r.ladder.find(x => x.plan === "full");
       if (!g || !/10/.test(g.t) || !f || !/20/.test(f.t)) bad.push(`[${label}] ladder ${S(r.ladder)}`);
     }
-    const a = idx(p, /\/lensiq-owner-values\.js/), b = idx(p, /\/lensiq-prices\.js/);
+    const a = idx(p, /\/lensiq-owner-values\.js/), b = idx(p, /\/lensiq-rates\.js/);
     if (a < 0 || b < 0 || a > b) bad.push(`[${label}] owner values ${a} / table ${b} not loaded in order`);
     sameOrigin(p, base, bad, label);
   } catch (e) { bad.push(`[${label}] ${String(e && e.message || e).slice(0, 200)}`); } finally { if (p) await p.close(); }

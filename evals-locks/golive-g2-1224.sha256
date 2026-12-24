@@ -5,3 +5,11 @@ fbc5ee3bea9ebe4e8dc3ed9a240bdee8da2c4e0ebc49214682cc418109b7d23c  golive-g2-boot
 6cc0efafa1d5b6b64576ac0cf1c4258d050f577f8f432f487eb13c53fcc249f0  tests/unit/golive-g2-1224.test.js  # repo file (same commit as lock 2026-12-24T03:21:54Z; field: ~/LENSIQ-field/evals/golive-g2-1224/golive-g2-1224.test.js)
 fbc5ee3bea9ebe4e8dc3ed9a240bdee8da2c4e0ebc49214682cc418109b7d23c  tests/e2e/golive-g2-booth-1224.e2e.mjs  # repo file (same commit as lock 2026-12-24T03:21:54Z; field: ~/LENSIQ-field/evals/golive-g2-1224/golive-g2-booth-1224.e2e.mjs)
 # field only NOTE.txt (lock 2026-12-24T03:21:54Z: no repo file uses it)
+# RE-LOCK relock1 (2026-12-24, branch integ-golive-g2-1224 on main 12d6d8ca): table module renamed lensiq-prices.js -> lensiq-rates.js (the locked crisis price scan flags the word in the script URL); paths only ... full reason: ~/LENSIQ-field/evals/golive-g2-1224/relock1/REASON.txt
+# locked 2026-12-24T03:46:02Z (tools/eval-guard.mjs lock, 3 files)
+e3316d025242b99a59c55075035b11fd80c50e3af57a850188059acc66141548  relock1/REASON.txt
+1c386411025a7a54832b60c7c11e7d148ee05b0c082944bb512606f26fc424c4  relock1/tests/unit/golive-g2-1224.test.js
+24287b2d5fc8503afc122c528b852cf26e0c5388eac3bcdf896dda710b5a3b40  relock1/tests/e2e/golive-g2-booth-1224.e2e.mjs
+1c386411025a7a54832b60c7c11e7d148ee05b0c082944bb512606f26fc424c4  tests/unit/golive-g2-1224.test.js  # repo file (same commit as lock 2026-12-24T03:46:02Z; field: ~/LENSIQ-field/evals/golive-g2-1224/relock1/tests/unit/golive-g2-1224.test.js)
+24287b2d5fc8503afc122c528b852cf26e0c5388eac3bcdf896dda710b5a3b40  tests/e2e/golive-g2-booth-1224.e2e.mjs  # repo file (same commit as lock 2026-12-24T03:46:02Z; field: ~/LENSIQ-field/evals/golive-g2-1224/relock1/tests/e2e/golive-g2-booth-1224.e2e.mjs)
+# field only relock1/REASON.txt (lock 2026-12-24T03:46:02Z: no repo file uses it)

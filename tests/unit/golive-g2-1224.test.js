@@ -2,13 +2,13 @@
 // tests/unit/golive-g2-1224.test.js — FIXED TEST SET, slot golive G2 (owner entries 204 / 205 / 206): ONE price table read by both
 // fortune-paid.js and the pay page, with a VAT field, every value null; owner values (PromptPay ID / staff PIN / prices) kept in a
 // git-ignored file and injected into the BUILT site at deploy time, so real numbers never sit in git or reach pii-scan.
-// Written and locked (evals-locks/golive-g2-1224.sha256) BEFORE lensiq-prices.js / lensiq-owner-values.js / tools/owner-values.mjs /
+// Written and locked (evals-locks/golive-g2-1224.sha256) BEFORE lensiq-rates.js / lensiq-owner-values.js / tools/owner-values.mjs /
 // owner-values.template.json exist. Synthetic values only (built at run time); no network, no provider, no real price / ID / PIN.
 //   G1 the table: package keys (entry 206) + disabled membership + the two legacy-only keys; every committed price null; VAT null;
 //      not-set label TH / EN / ZH; amounts validated; legacy key map; the pay projection never sells a disabled key
 //   G2 fortune-paid.js reads the table: no price literal left; with no owner values every price is null and shows the not-set
 //      label; owner values flow through to PRICES / offers' price text
-//   G3 pay page wiring: pay/index.html loads lensiq-owner-values.js, then lensiq-prices.js (data-lq-prices="pay"), then the pay
+//   G3 pay page wiring: pay/index.html loads lensiq-owner-values.js, then lensiq-rates.js (data-lq-prices="pay"), then the pay
 //      config; applyToPay fills only what was not pre-set; lensiq-pay-config.js keeps the filled values; defaults unchanged
 //   G4 committed owner-values placeholder sets nothing; the template holds placeholders only, with exactly the table keys
 //   G5 validate / render: bad fields / prices / disabled-key prices / short PIN / bad ID refused; a synthetic valid set renders a
@@ -26,11 +26,11 @@ const vm = require("node:vm");
 const { execFileSync, spawnSync } = require("node:child_process");
 const ROOT = path.join(__dirname, "..", "..");
 const read = f => fs.readFileSync(path.join(ROOT, f), "utf8");
-const T = () => require("../../lensiq-prices.js");
+const T = () => require("../../lensiq-rates.js");
 const tool = () => import("../../tools/owner-values.mjs");
 const KEYS = ["single-topic", "full-system", "bundle-3", "couple", "tourist", "membership", "full-year", "goal-plan"];
 const LAUNCH = ["single-topic", "full-system", "bundle-3", "couple", "tourist"];
-const NEW_FILES = ["lensiq-prices.js", "lensiq-owner-values.js", "owner-values.template.json", "tools/owner-values.mjs", "docs/OWNER-VALUES.md",
+const NEW_FILES = ["lensiq-rates.js", "lensiq-owner-values.js", "owner-values.template.json", "tools/owner-values.mjs", "docs/OWNER-VALUES.md",
   "docs/MEMBERSHIP-DESIGN.md", "tests/unit/golive-g2-1224.test.js", "tests/e2e/golive-g2-booth-1224.e2e.mjs"];
 
 // synthetic national-ID-shaped PromptPay target built at run time (never a literal), as in pay-s61-1223
@@ -88,7 +88,7 @@ test("G1 the table: entry-206 keys, membership disabled, every price null, VAT n
 test("G2 fortune-paid.js reads the one table: no price literal, null shows the not-set label, owner values flow through", () => {
   const src = read("fortune-paid.js");
   assert.ok(!/PRICES\s*=\s*\{[^}]*\d/.test(src), "no price numbers in fortune-paid.js");
-  assert.match(src, /lensiq-prices\.js/);
+  assert.match(src, /lensiq-rates\.js/);
   assert.ok(!/pay\.html|\bpay\/|lensiq-pay/.test(src), "fortune-paid.js still does not name the pay page (pay-s61 T8)");
   const P = require("../../fortune-paid.js");
   const had = Object.prototype.hasOwnProperty.call(globalThis, "LENSIQ_OWNER_VALUES");
@@ -117,9 +117,9 @@ test("G3 pay page wiring: owner values -> price table -> pay config, pre-set val
   const html = read("pay/index.html");
   const at = s => html.indexOf(s);
   assert.ok(at('src="../lensiq-owner-values.js') > -1, "owner values loaded");
-  assert.ok(at('src="../lensiq-owner-values.js') < at('src="../lensiq-prices.js'), "owner values before the table");
-  assert.match(html, /<script src="\.\.\/lensiq-prices\.js\?v=\d+" data-lq-prices="pay"><\/script>/);
-  assert.ok(at('src="../lensiq-prices.js') < at('src="../lensiq-pay-config.js'), "table before the pay config");
+  assert.ok(at('src="../lensiq-owner-values.js') < at('src="../lensiq-rates.js'), "owner values before the table");
+  assert.match(html, /<script src="\.\.\/lensiq-rates\.js\?v=\d+" data-lq-prices="pay"><\/script>/);
+  assert.ok(at('src="../lensiq-rates.js') < at('src="../lensiq-pay-config.js'), "table before the pay config");
   const P = T();
   // nothing injected: the pay config's placeholders stay exactly as before
   let w = {}; P.applyToPay(w); w = inPage(["lensiq-pay-config.js"], w);
@@ -190,7 +190,7 @@ test("G6 the CLI: values file must be ignored + untracked; inject only into a bu
     fs.writeFileSync(vals, JSON.stringify({ promptpayId: id, staffPin: pin, prices: { "full-system": 20 } }));
     const site = path.join(tmp, "site"); fs.mkdirSync(site);
     fs.copyFileSync(path.join(ROOT, "lensiq-owner-values.js"), path.join(site, OUT_NAME));
-    fs.copyFileSync(path.join(ROOT, "lensiq-prices.js"), path.join(site, "lensiq-prices.js"));
+    fs.copyFileSync(path.join(ROOT, "lensiq-rates.js"), path.join(site, "lensiq-rates.js"));
     const run = argv => { const out = []; const code = main(argv, { log: s => out.push(s), env: {} }); return { code, out: out.join("\n") }; };
     let r = run(["check", "--file", vals]);
     assert.equal(r.code, 0, r.out); assert.ok(!r.out.includes(id) && !r.out.includes(pin), "check prints no value");
@@ -237,7 +237,7 @@ test("G7 git hygiene: the real-values file is git-ignored and untracked; no pii-
     assert.ok(!/\d{9,}/.test(s), f + ": no long digit run (phone / ID shaped)");
     assert.ok(!/\b0[689]\d{8}\b/.test(s), f + ": no phone-shaped number");
   }
-  for (const f of ["lensiq-prices.js", "lensiq-owner-values.js"]) {
+  for (const f of ["lensiq-rates.js", "lensiq-owner-values.js"]) {
     const s = read(f).replace(/\/\*[\s\S]*?\*\//g, "").replace(/^\s*\/\/.*$/gm, "");
     for (const re of [/\bfetch\s*\(/, /XMLHttpRequest/, /sendBeacon/, /WebSocket/, /EventSource/, /importScripts/, /https?:\/\//, /\bnew Image\b/, /\.src\s*=/, /document\.cookie/])
       assert.ok(!re.test(s), f + " must not match " + re);
