@@ -1,0 +1,36 @@
+/* pay-booth.css — the booth operator panel of pay/index.html (slot B1). Loaded by pay-booth.js only while the panel is on.
+ * Solid colours, so contrast is checkable; phone: one sticky block on top; from 760 px: a column beside the pay page. */
+html.pay-booth-on{--pbg:#0e1430;--pfg:#fff;--pmut:#ccd5ea;--pacc:#ffd479;--paccfg:#1c1400;--pline:#56628a;scroll-padding-top:calc(var(--pb-h,0px) + 12px)}
+html.pay-booth-on body{margin:0}
+.pb{position:sticky;top:0;z-index:5;background:var(--pbg);color:var(--pfg);padding:10px 16px 12px;font:16px/1.4 system-ui,"Sarabun","Noto Sans SC",sans-serif;
+  border-bottom:6px solid var(--pline);box-sizing:border-box}
+.pb *{box-sizing:border-box}
+.pb p{margin:0;overflow-wrap:anywhere}
+.pb[data-state="pay"],.pb[data-state="pin"]{border-color:#ffd479}
+.pb[data-state="check"],.pb[data-state="stop"]{border-color:#ff9d9d}
+.pb[data-state="done"]{border-color:#7fe0a8}
+.pb-steps{list-style:none;display:flex;gap:6px;margin:0 0 6px;padding:0;font-size:14px;color:var(--pmut)}
+.pb-steps li{flex:1 1 0;min-width:0;border-top:4px solid var(--pline);padding-top:2px}
+.pb-steps .pb-past{border-color:#7fe0a8}
+.pb-steps .pb-now{border-color:var(--pacc);color:var(--pfg);font-weight:700}
+.pb-status{font-size:27px;line-height:1.2;font-weight:800}
+.pb-what{color:var(--pacc);font-size:18px;font-weight:700}
+.pb-next{font-size:16px}
+.pb-th{color:var(--pmut);font-size:14px}
+.pb-row{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.pb-btn{flex:1 1 120px;min-height:48px;padding:8px 12px;border:2px solid var(--pacc);border-radius:12px;background:var(--pbg);color:var(--pfg);font:inherit;font-weight:700;cursor:pointer}
+.pb-main{background:var(--pacc);color:var(--paccfg)}
+.pb-btn:focus-visible{outline:3px solid var(--pfg);outline-offset:2px}
+@media (min-width:760px){
+  html.pay-booth-on{scroll-padding-top:12px}
+  html.pay-booth-on body{display:grid;grid-template-columns:minmax(280px,36%) minmax(0,1fr);align-items:start}
+  .pb{height:100vh;height:100dvh;overflow:auto;padding:28px 24px;border-bottom:0;border-right:8px solid var(--pline)}
+  .pb-steps{margin-bottom:22px}
+  .pb-status{font-size:38px;margin-bottom:12px}
+  .pb-what{font-size:24px;margin-bottom:12px}
+  .pb-next{font-size:20px}
+  .pb-th{font-size:17px;margin-top:10px}
+  .pb-row{margin-top:22px;flex-direction:column}
+  .pb-btn{flex:0 0 auto;min-height:60px;font-size:20px}
+  html.pay-booth-on .pay-main{box-sizing:border-box;width:100%;max-width:680px}
+}
