@@ -34,7 +34,8 @@
  *   lumaMean(gray) · isNight(at, {luma, from=18, to=6})
  * RECORDS (pure)
  *   toCSV(rows, cols) (formula-injection safe) · purge(records, now, cfg) -> {keep, drop}
- *   auditAppend(chain, entry) / auditVerify(chain) — append-only, hash-chained correction log (tamper-evident, FNV-1a)
+ *   auditAppend(chain, entry, base?) / auditVerify(chain, base?) — append-only, hash-chained correction log (tamper-evident, FNV-1a);
+ *     base = {seq, hash} of the last entry retention removed
  *   accuracy(rows, opts) -> report (plate-level, char-level, day/night split, CI-aware verdict via lensiq-sitecheck)
  * DOM (browser only)
  *   registerDetector(fn(canvas) -> Promise<[{x,y,w,h,score}]>) — plug a reviewed plate-detector model in; default = findPlates
@@ -895,17 +896,18 @@
   const AUDIT_FIELDS = ["seq", "at", "ref", "field", "from", "to", "by", "why", "prev"];
   const auditBody = e => JSON.stringify(AUDIT_FIELDS.map(k => (e[k] == null ? "" : e[k])));
   /** append-only correction log: each entry carries the hash of the previous one; returns the new entry (chain unchanged) */
-  function auditAppend(chain, e) {
-    const last = chain && chain.length ? chain[chain.length - 1] : null;
+  function auditAppend(chain, e, base) {
+    const last = chain && chain.length ? chain[chain.length - 1] : base || null;
     const x = { seq: last ? last.seq + 1 : 1, at: e.at || Date.now(), ref: String(e.ref || ""), field: String(e.field || ""), from: e.from == null ? "" : String(e.from), to: e.to == null ? "" : String(e.to), by: String(e.by || ""), why: String(e.why || ""), prev: last ? last.hash : "0" };
     return { ...x, hash: fnv(auditBody(x)) };
   }
   /** -> {ok, bad: first broken seq | null} — an edited, removed or reordered entry breaks the chain */
-  function auditVerify(chain) {
-    let prev = "0";
+  function auditVerify(chain, base) {
+    let prev = base ? base.hash : "0";
+    const n0 = base ? base.seq : 0;
     for (let i = 0; i < (chain || []).length; i++) {
       const e = chain[i];
-      if (e.seq !== i + 1 || e.prev !== prev || fnv(auditBody(e)) !== e.hash) return { ok: false, bad: e.seq || i + 1 };
+      if (e.seq !== n0 + i + 1 || e.prev !== prev || fnv(auditBody(e)) !== e.hash) return { ok: false, bad: e.seq || n0 + i + 1 };
       prev = e.hash;
     }
     return { ok: true, bad: null };
