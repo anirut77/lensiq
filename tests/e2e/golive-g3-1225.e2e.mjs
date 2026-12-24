@@ -14,6 +14,8 @@
 //   F6 pay page note and demo box: shown while a sold price (full, group) or the ID is missing (and no QR without the ID), hidden when set,
 //      although the disabled year / plus have no price
 //   F7 no Plus offer, ladder row or preview on a reading, TH / EN / ZH, with a membership price in the owner values
+//   F8 (relock2) the "next person" button of every one of the 14 reading pages ends the unlock at a booth, not only the pages whose button
+//      also drops the consent tick (bazi, taksa, lek7, lifegraph and tarot do not)
 import { assert } from "./cdp.mjs";
 
 const S = JSON.stringify;
@@ -214,5 +216,26 @@ export default async function ({ base, launch, check }) {
     }
     if (n < 3) bad.push(`only ${n} readings with offers`);
     assert(!bad.length, bad.join("\n"));
+  }));
+
+  await check("F8 booth: the next-person button on each of the 14 reading pages ends the unlock at once", () => inBrowser(launch, async b => {
+    const bad = [];
+    const NEXT = { faceread: "frAgain", palm: "plAgain", horoscope: "hsAgain", tarot: "trAgain", fengshui: "fsReset", numbers: "nmAgain", iching: "icAgain", zodiac: "zdAgain",
+      astro: "asAgain", dream: "drAgain", bazi: "lcAgain", taksa: "lcAgain", lek7: "lcAgain", lifegraph: "lcAgain" };
+    for (const [page, id] of Object.entries(NEXT)) {
+      const p = await open(b, `${base}/${page}.html?nosw&booth`, preset("th"), `document.readyState === "complete" && !!window.LQPay && !!window.LQPaid`);
+      try {
+        await p.evaluate(token()); assert(await p.evaluate(`window.LQPay.isUnlocked("full")`), page + ": precondition: unlocked");
+        // the button is drawn with a reading; here only its hidden parents are opened
+        await p.evaluate(`(() => { for (let e = document.getElementById(${S(id)}); e && e !== document.body; e = e.parentElement) {
+          e.hidden = false; if (getComputedStyle(e).display === "none") e.style.display = "block"; } return 1; })()`);
+        // a real key press on the focused button: the page around it still moves here, so a mouse point could miss it
+        assert(await p.evaluate(`(() => { const e = document.getElementById(${S(id)}); e.focus(); return document.activeElement === e; })()`), page + ": button not focusable");
+        const key = { key: "Enter", code: "Enter", windowsVirtualKeyCode: 13, text: "\r" };
+        await p.send("Input.dispatchKeyEvent", { type: "keyDown", ...key }); await p.send("Input.dispatchKeyEvent", { type: "keyUp", ...key }); await sleep(300);
+        if ((await p.evaluate(STORE)) !== null) bad.push(`${page}: the unlock survived #${id}`);
+      } catch (e) { bad.push(`${page}: ${e.message}`); } finally { await p.close(); }
+    }
+    assert(!bad.length, bad.join(" | "));
   }));
 }

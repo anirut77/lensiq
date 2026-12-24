@@ -11,3 +11,9 @@ cf4e8584c1af84832c4ce97d91cf5799d4620b1f3279b82060f77d9dfc07066d  NOTE.txt
 7b68aaee7eb47e5ddc392c2f2d4003452c8e67e196e08cf7ea8fa32aff41a2d3  relock1/tests/e2e/golive-g3-1225.e2e.mjs
 7b68aaee7eb47e5ddc392c2f2d4003452c8e67e196e08cf7ea8fa32aff41a2d3  tests/e2e/golive-g3-1225.e2e.mjs  # repo file (same commit as lock 2026-12-24T20:05:50Z; field: ~/LENSIQ-field/evals/golive-g3-1225/relock1/tests/e2e/golive-g3-1225.e2e.mjs)
 # field only relock1/REASON.txt (lock 2026-12-24T20:05:50Z: no repo file uses it)
+# RE-LOCK relock2 (2026-12-25, branch integ-golive-g3-1225): stricter, new check F8 (next-person button on all 14 reading pages), before its fix; F1-F7 unchanged ... full reason: ~/LENSIQ-field/evals/golive-g3-1225/relock2/REASON.txt
+# locked 2026-12-24T20:10:25Z (tools/eval-guard.mjs lock, 2 files)
+7a6c408e28d9863d34ff788142998c8b1914782b5a1b458b56f50f5a6414a3b0  relock2/REASON.txt
+266708c5884b2c304fd27d813034e5f6ac618fe40671e07eba8f7f361e229708  relock2/tests/e2e/golive-g3-1225.e2e.mjs
+266708c5884b2c304fd27d813034e5f6ac618fe40671e07eba8f7f361e229708  tests/e2e/golive-g3-1225.e2e.mjs  # repo file (same commit as lock 2026-12-24T20:10:25Z; field: ~/LENSIQ-field/evals/golive-g3-1225/relock2/tests/e2e/golive-g3-1225.e2e.mjs)
+# field only relock2/REASON.txt (lock 2026-12-24T20:10:25Z: no repo file uses it)
