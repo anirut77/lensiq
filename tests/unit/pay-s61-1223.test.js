@@ -11,6 +11,8 @@
 //   T6 staff PIN: placeholder / short / empty PIN never matches; exact PIN matches; lock-out after 5 wrong tries (in memory)
 //   T7 slip: file type / size check, hash flag only (no file bytes) in storage
 //   T8 nothing leaves the device and nothing existing is touched: no network API in the new JS; no existing page / nav / sw / sitemap names pay
+//      relock3 (owner-approved 2026-12-24, entry 204, T2): the fortune readings link the pay page in exactly two ways, checked below:
+//      lensiq-config.js loads the unlock check in its LENSIQ_FORTUNE_PAID loader, fortune-paid.js opens pay/index.html
 const test = require("node:test");
 const assert = require("node:assert/strict");
 const fs = require("node:fs");
@@ -209,10 +211,23 @@ test("T8 nothing leaves the device; nothing existing is touched; pay/index.html 
   assert.ok(html.indexOf("lensiq-pay-config.js") > -1 && html.indexOf("lensiq-pay-config.js") < html.indexOf("lensiq-pay.js"), "config first");
   assert.ok(!/qrcode\.js|lensiq-promptpay\.js/.test(html), "QR code libraries are loaded by pay.js only when the switch is ON");
   assert.ok(!/[\u0E00-\u0E7F]/.test(html.replace(/<title[\s\S]*?<\/title>/, "")), "no static Thai: all text comes from lensiq-pay.js TEXT");
-  // not listed anywhere: nav, service worker, sitemap, config, other pages
-  for (const f of ["nav.js", "sw.js", "sitemap.xml", "lensiq-config.js", "index.html", "pricing.html", "checkout.html", "fortune-paid.js"]) {
+  // not listed anywhere: nav, service worker, sitemap, other pages
+  for (const f of ["nav.js", "sw.js", "sitemap.xml", "index.html", "pricing.html", "checkout.html"]) {
     assert.ok(!/pay\.html|\bpay\/|lensiq-pay/.test(read(f)), f + " does not name the pay page");
   }
+  // relock3 (owner-approved 2026-12-24, entry 204, T2): lensiq-config.js names only the unlock check, only inside its
+  // LENSIQ_FORTUNE_PAID loader (after the beta block), and never the page; fortune-paid.js names only pay/index.html, once in code
+  const strip = t => t.replace(/\/\*[\s\S]*?\*\//g, "").replace(/^\s*\/\/.*$/gm, "");
+  const cfg = strip(read("lensiq-config.js")), at = cfg.indexOf("W.LENSIQ_FORTUNE_PAID !== true");
+  assert.ok(at > cfg.indexOf("W.LENSIQ_BETA = on;") && cfg.indexOf("W.LENSIQ_BETA = on;") > 0, "the loader follows the beta block");
+  assert.ok(!/pay\.html|\bpay\/|(?<![\w-])pay\.(?:js|css)/.test(read("lensiq-config.js")), "lensiq-config.js does not name the pay page");
+  const named = [...cfg.matchAll(/lensiq-pay[\w.-]*(?:\?v=\d+)?/g)];
+  assert.deepEqual(named.map(m => m[0]).sort(), ["lensiq-pay-config.js?v=2", "lensiq-pay.js", "lensiq-pay.js?v=2"], "lensiq-config.js: the unlock check only");
+  for (const m of named) assert.ok(m.index > at && m.index < cfg.indexOf("window.LENSIQ_UX_ON ="), "inside the LENSIQ_FORTUNE_PAID loader");
+  const fp = read("fortune-paid.js");
+  assert.ok(!/pay\.html|lensiq-pay|(?<![\w-])pay\.(?:js|css)/.test(fp), "fortune-paid.js names no pay file but the page");
+  assert.ok((fp.match(/\bpay\/[^\s"'`)]*/g) || []).every(x => x === "pay/index.html"), "fortune-paid.js: pay/index.html only");
+  assert.equal((strip(fp).match(/["']pay\/index\.html["']/g) || []).length, 1, "fortune-paid.js: pay/index.html once in code");
   const others = fs.readdirSync(ROOT).filter(f => f.endsWith(".html") && true);
   for (const f of others) assert.ok(!/pay\.html|\bpay\/|lensiq-pay/.test(read(f)), f + " does not link the pay page");
   assert.ok(!/pay\.html|lensiq-pay|pay\.js|pay\.css/.test(read("sw.js")));

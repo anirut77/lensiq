@@ -555,10 +555,12 @@ test("A8 switch OFF: zero bytes, zero requests; speech never touched", () => {
     "luckycolor.html": "35d4bf88b98f4d4279d04a3cdfeb2fb2a0bb000671fa829fdb24cc5255f27f15",
     "fortune.html": "fdd7295f2541c625eb1822bd611530c5f867da0fd3a3ec5bc7d73123e4a152c7",
     "lensiq-ux.js": "2fbf9039838292d19a40ea743e2e2ba347289742dad283864b027b379881a324", // relock12 (?v=4 only), relock14 (?v=5 only)
-    "lensiq-config.js": "2d6ac08b1ec9e082f51a42f35c7d425a436f94084053b50f3fdb5b3c260c3801",
+    // relock35 (owner-approved 2026-12-24, entry 204): re-pinned only, lensiq-config.js: T1 loader (fortune-paid.js + pay check when LENSIQ_FORTUNE_PAID is true)
+    "lensiq-config.js": "bc7dd3807ac93680a7b73cd9a9a33d02c3186a567147637b4fbd25619622d957",
     "nav.js": "a845a62e0b65b9957e5bdcfba15b8303a39072ab9e372c1dc0254c347e6fd3f0",
     // relock22 (S42h, owner entry 176, parked 151): build-site re-pinned: deep/ system segment [a-z][a-z0-9]* (lek7), nothing else
-    "tools/build-site.mjs": "bb9835e1c2b5f0254091b92a90fd8fe244ecd4e66beb13f246c569f7fc297eac",
+    // relock35 (owner-approved 2026-12-24, entry 204): re-pinned only, build-site.mjs: one ALLOW line pay/index.html (O9)
+    "tools/build-site.mjs": "31c75c2cf6539738ac55401ab8e38b0f8585b2c4bef562c597be3c3c7aef5105",
   };
   // relock3 (S19 language batch, owner entry 137): zodiac / numbers / iching / dream.html carry the S19 ?v bumps; other pins as on main b2137093
   for (const [f, h] of Object.entries(PIN)) assert.equal(sha(f), h, f + " bytes as on main b2137093");

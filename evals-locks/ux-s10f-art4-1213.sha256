@@ -153,3 +153,8 @@ c11cadeda35040a515ed8fc56475f5ba3bf6059e777dc7e9a97542e98982011a  relock35/tests
 d3215091bb1b4db4a077a81889310e17f30ad475215b94009baca86757bf6745  relock35/REASON.txt
 c11cadeda35040a515ed8fc56475f5ba3bf6059e777dc7e9a97542e98982011a  tests/unit/ux-s10f-art4-1213.test.js  # repo file (same commit as lock 2026-12-23T09:21:26Z; field: ~/LENSIQ-field/evals/ux-s10f-art4-1213/relock35/tests/unit/ux-s10f-art4-1213.test.js)
 # field only relock35/REASON.txt (lock 2026-12-23T09:21:26Z: no repo file uses it)
+# RE-LOCK relock36 (2026-12-24, branch integ-golive-g1-1224 on main 39b6854c, owner-approved 2026-12-24 (entry 204)): F6 digest re-pinned (lensiq-config.js T1 loader + build-site pay/index.html line) ... full reason: ~/LENSIQ-field/evals/ux-s10f-art4-1213/relock36/REASON.txt
+# locked 2026-12-24T03:34:24Z (tools/eval-guard.mjs lock, 2 files)
+08b114f7656a19e4f8ef0e8432211d72ffb347ec550e9d53378625a0403a87df  relock36/REASON.txt
+ddc0a5fa2f902fdbbd5092728c60ffcabb781ac1dea7574f6dc2c69b04917a4f  relock36/tests/unit/ux-s10f-art4-1213.test.js
+ddc0a5fa2f902fdbbd5092728c60ffcabb781ac1dea7574f6dc2c69b04917a4f  tests/unit/ux-s10f-art4-1213.test.js  # repo file (same commit as lock 2026-12-24T03:34:24Z; field: ~/LENSIQ-field/evals/ux-s10f-art4-1213/relock36/tests/unit/ux-s10f-art4-1213.test.js)

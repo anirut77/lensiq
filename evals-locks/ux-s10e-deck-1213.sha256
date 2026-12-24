@@ -155,3 +155,8 @@ afb550d2c87b8f1a896f57e6c3b2b3dba54aa4098d35617d9d4dc3f51a5a763b  relock35/REASO
 18a8451d79320564d8c23570929e6a9b3587d7138bcfbdd631a78f933dd1523a  relock36/REASON.txt
 8efd6e3d7eb7e840a017a58ce834cc25ff0dd2fb23ca27b8b703852eb5bab3f9  tests/unit/ux-s10e-deck-1213.test.js  # repo file (same commit as lock 2026-12-23T09:21:26Z; field: ~/LENSIQ-field/evals/ux-s10e-deck-1213/relock36/tests/unit/ux-s10e-deck-1213.test.js)
 # field only relock36/REASON.txt (lock 2026-12-23T09:21:26Z: no repo file uses it)
+# RE-LOCK relock37 (2026-12-24, branch integ-golive-g1-1224 on main 39b6854c, owner-approved 2026-12-24 (entry 204)): lensiq-config.js (T1) + tools/build-site.mjs (O9) pins re-pinned only ... full reason: ~/LENSIQ-field/evals/ux-s10e-deck-1213/relock37/REASON.txt
+# locked 2026-12-24T03:34:23Z (tools/eval-guard.mjs lock, 2 files)
+827371e976de6f5245bf9fd1eac31b24956421d197a4776b32b6b32074d92fc0  relock37/REASON.txt
+e857d49bcd457a7bcd01ee43edca5b9a73aadffda864d960feba30c5b671d048  relock37/tests/unit/ux-s10e-deck-1213.test.js
+e857d49bcd457a7bcd01ee43edca5b9a73aadffda864d960feba30c5b671d048  tests/unit/ux-s10e-deck-1213.test.js  # repo file (same commit as lock 2026-12-24T03:34:23Z; field: ~/LENSIQ-field/evals/ux-s10e-deck-1213/relock37/tests/unit/ux-s10e-deck-1213.test.js)
