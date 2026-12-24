@@ -452,3 +452,8 @@ ux-s13-say 37.
 g1e: `tools/build-site.mjs` is main + the one pay/index.html ALLOW line; the g1d `--list` change is taken back. `--list` prints about
 117 KB and its process.exit cuts that at 64 KB on a slow pipe, so read it through a file (`--list > list.txt`), as golive-g1-1224 G5 now
 does. Relocks: golive-g1-1224 relock2, ux-s10c 42, ux-s10d 33, ux-s10e 40, ux-s10f-art4 40 (39 is the crowd branch), ux-s13-say 38.
+g4 (2026-12-25, dry-run defect 4): `lensiq-ux-result.js` (loaded only with the UX switch on; `?v=1` kept) compared the whole result
+text to spot a new reading, so the "read more / show less" label, an offer note or an unlock folded the reading again. It now leaves out
+buttons, `.lq-more-body` and `[data-lq-paid]` (as S58 did for the deep block), opens the reading when its offers go after a purchase, and
+opens a folded reading on a "read more" tap without focus (iPhone Safari). A new reading still starts folded, also after payment.
+Tests: `tests/unit/golive-g4-1225.test.js`, `tests/e2e/golive-g4-1225.e2e.mjs`. No relock.
