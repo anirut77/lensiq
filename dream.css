@@ -25,3 +25,9 @@
 .dr-theme{color:var(--gold);font-size:.8rem!important;font-weight:600;margin-bottom:4px!important}
 .dr-type{background:#f1edff;border-radius:12px;padding:10px 14px;margin-top:12px;font-size:.93rem}
 @media print{.dr-browse,.dr-pops{display:none!important}}
+/* the height the script-filled list will have, so the page does not jump (L8) */
+.dr-pops:empty{min-height:94px}
+@media(max-width:765px){.dr-pops:empty{min-height:144px}}
+@media(max-width:500px){.dr-pops:empty{min-height:194px}}
+@media(max-width:420px){.dr-pops:empty{min-height:244px}}
+@media(max-width:368px){.dr-pops:empty{min-height:294px}}

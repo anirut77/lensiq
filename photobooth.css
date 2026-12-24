@@ -48,7 +48,7 @@
 .choice{background:var(--bg);border:2px solid transparent;border-radius:12px;padding:6px;font-size:.78rem;color:var(--text);text-align:center}
 .choice canvas{width:100%;height:auto;border-radius:8px;display:block;margin-bottom:4px;background:#fff}
 .choice.on{border-color:var(--navy);background:#fff}
-.swatches{display:grid;grid-template-columns:repeat(auto-fill,minmax(54px,1fr));gap:8px}
+.swatches{display:grid;grid-template-columns:repeat(auto-fill,minmax(78px,1fr));gap:8px}
 .swatch{aspect-ratio:1;border-radius:10px;border:2px solid var(--line);padding:0;overflow:hidden;position:relative}
 .swatch canvas{width:100%;height:100%;display:block}
 .swatch.on{border-color:var(--navy);box-shadow:0 0 0 2px #fff inset}
@@ -166,3 +166,8 @@ label.slider input{padding:0}
 .pb-exp{border:1px dashed var(--line);border-radius:12px;padding:4px 12px 8px;background:var(--bg);margin-bottom:8px}
 .pb-exp .hint{margin-top:2px}
 .pb-outfit-note[data-shown="off"]{background:var(--bg);color:var(--muted)}
+/* the height the script-filled list will have, so the page does not jump (L8) */
+#pbResearch:empty{min-height:168px}
+@media(max-width:766px){#pbResearch:empty{min-height:225px}}
+@media(max-width:480px){#pbResearch:empty{min-height:280px}}
+@media(max-width:405px){#pbResearch:empty{min-height:332px}}

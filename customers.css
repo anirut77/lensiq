@@ -31,7 +31,7 @@ legend{font-size:.85rem;color:var(--muted);margin-bottom:4px}
 
 .menu-form{display:grid;grid-template-columns:2fr 1.2fr 1fr auto;gap:10px;margin-top:14px;padding:0;border:0;box-shadow:none}
 .menu-form .btn{padding:8px 18px}
-td button.link{background:none;border:0;color:var(--series-1);text-decoration:underline;padding:0 8px;min-height:44px;min-width:44px}
+td button.link{background:none;border:0;color:#2874d0;text-decoration:underline;padding:0 8px;min-height:44px;min-width:44px}
 td button.del{background:none;border:0;color:#c0392b;font-size:.82rem}
 tr.click{cursor:pointer}tr.click:hover td{background:var(--bg)}
 .row-actions input{width:200px}
