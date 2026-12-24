@@ -255,6 +255,21 @@ measured with the fake camera; "checks ready" (models loaded) stays null within 
 requested before the form is sent; after it, TF.js, its wasm backend and COCO-SSD load and the backend is wasm, the same
 end state as main. A2 harness re-run on the branch (TF.js now loaded through `loadTf`): identical result, 24 / 81.
 
+## Exam hall S2 (2026-12-25, branch integ-exam-s71-1225)
+
+Same causes and first fix as exam-lab above: every page script is preloaded. The two TF.js tags stay (locked in
+`exam-face.test.js`) but are deferred; `exam-hall.js` (`tfReady()`) waits for them when the camera opens and loads a failed file again.
+Harness `tools/exam-hall-s2.mjs` and tests locked first (`evals-locks/exam-hall-s2-1225.sha256`); 3 cold runs, median, all counted.
+Source: **synthetic**, emulated mid-range phone, never a real phone. The page stays switched off for customers.
+
+| exam-hall | FCP ms (<= 3000) | First control ms (<= 8000) | Camera ms (<= 15000) | Load average | Result |
+|---|---|---|---|---|---|
+| main 2e6cd963 | 3532 | 22792 | 184 | 4.6-7.5 | FAIL |
+| this branch | 2572 | 6394 | 140 | 2.8-7.3 | pass |
+
+Camera ready uses the fake camera. The detector was not ready within the 120 s cap in any run, before or after: this fix brings
+the controls forward, not the first detection. Results: `~/LENSIQ-field/evals/exam-hall-s2-1225/results/`.
+
 ### Comment moved out of lensiq-luckycolor.js (2026-11-18, branch fortune-pet, page weight)
 
 luckycolor.html measured 551 KB against its 550 KB budget in CI run 44245545701 (the fortune-pet menu entry, the line-wrap fix and
