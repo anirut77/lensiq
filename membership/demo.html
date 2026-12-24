@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'unsafe-inline'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Membership skeleton (developers only)</title>
+<style>
+  body { font: 16px/1.5 system-ui, sans-serif; max-width: 40rem; margin: 0 auto; padding: 1rem; }
+  button { font: inherit; min-height: 44px; margin: 0 .25rem .5rem 0; }
+  pre { white-space: pre-wrap; border: 1px solid; padding: .75rem; }
+</style>
+</head>
+<body>
+<!-- Developers only: not published by tools/build-site.mjs, linked from nowhere. Memory only; nothing is stored, sent or sold. -->
+<h1>Membership skeleton</h1>
+<p>Developers only. Kept in memory, with a simulated clock. Nothing is stored, sent or charged.</p>
+<p id="shipped"></p>
+<p><label><input type="checkbox" id="on"> Simulate the switch on (this page only)</label><br>
+<label><input type="checkbox" id="crisis"> Simulate the crisis state</label></p>
+<div id="buttons"></div>
+<pre id="out" aria-live="polite"></pre>
+<script src="config.js"></script>
+<script src="entitlements.js"></script>
+<script src="demo.js"></script>
+</body>
+</html>
