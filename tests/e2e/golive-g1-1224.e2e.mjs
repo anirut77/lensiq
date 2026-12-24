@@ -11,7 +11,8 @@
 //      a valid stored unlock token does not open anything while the pay switch is off
 //   E3 T2 with the pay switch on: the buy button opens pay/index.html (once, nothing sent); after a full unlock appears on this device
 //      (another tab), coming back to the page gives the locked text back and removes every offer; a new reading is whole; a
-//      group-only unlock keeps the reading locked
+//      group-only unlock keeps the reading locked (relock1, g1c: so does a Plus-only unlock; the reading pages load lensiq-pay-unlock.js,
+//      the unlock check only, never lensiq-pay.js)
 import { assert } from "./cdp.mjs";
 
 const S = JSON.stringify;
@@ -60,7 +61,7 @@ async function openPage(browser, base, p, lang, { paid = false, payOn = false, t
 }
 const STATE = `(() => ({ paid: document.querySelectorAll(${S(PAID_SEL)}).length, offers: document.querySelectorAll("[data-lq-offer]").length,
   payLinks: [...document.querySelectorAll("[href]")].filter(e => /(^|\\/)pay\\/|pay\\.html/.test(e.getAttribute("href"))).length,
-  fpTags: document.querySelectorAll('script[src*="fortune-paid.js"]').length, payTags: document.querySelectorAll('script[src*="lensiq-pay.js"]').length,
+  fpTags: document.querySelectorAll('script[src*="fortune-paid.js"]').length, payTags: document.querySelectorAll('script[src*="lensiq-pay-unlock.js"]').length,
   moreP: [...document.querySelectorAll(".lq-more-body")].reduce((a, b) => a + b.querySelectorAll("p").length, 0),
   opened: window.__opened.slice(), reads: (window.__fpReads || []).slice(), href: location.href,
   lqPaid: !!window.LQPaid, lqPay: !!window.LQPay, payOn: !!(window.LQPay && window.LQPay.enabled(window)) }))()`;
@@ -108,7 +109,7 @@ export default async function ({ base, launch, check }) {
           const st = await page.evaluate(STATE);
           if (st.reads.some(r => r === "true")) bad.push(`${lang} ${p}: nav.js saw the switch on (${S(st.reads)}): the test does not reproduce the config-only switch`);
           if (st.fpTags !== 1) bad.push(`${lang} ${p}: ${st.fpTags} fortune-paid.js tags (want 1)`);
-          if (st.payTags !== 1) bad.push(`${lang} ${p}: ${st.payTags} lensiq-pay.js tags (want 1)`);
+          if (st.payTags !== 1) bad.push(`${lang} ${p}: ${st.payTags} lensiq-pay-unlock.js tags (want 1)`);
           if (st.payOn) bad.push(`${lang} ${p}: the pay switch reads on`);
           if (!st.offers) bad.push(`${lang} ${p}: no offer drawn`);
           const n0 = page.requests.length;
@@ -162,7 +163,8 @@ export default async function ({ base, launch, check }) {
         } catch (e) { bad.push(`${lang} ${p}: ${e.message}`); } finally { await page.close(); }
       }
       // already bought before the reading: the reading is whole (no offer, nothing locked); group-only: locked
-      for (const [tok, want] of [[["full"], 0], [["plus"], 0], [["group"], 1]]) {
+      // relock1 (g1c, owner-approved 2026-12-24 (entry 204) T2): Plus = the disabled monthly membership, never a device unlock: locked like group
+      for (const [tok, want] of [[["full"], 0], [["plus"], 1], [["group"], 1]]) {
         let page = null;
         try {
           page = await openPage(browser, base, "zodiac", "th", { paid: true, payOn: true, tok });

@@ -197,7 +197,7 @@ test("T7 slip: type / size check; only a hash flag is kept", async () => {
 });
 
 test("T8 nothing leaves the device; nothing existing is touched; pay/index.html is inert-by-default and unlisted", () => {
-  const files = ["lensiq-pay.js", "lensiq-pay-config.js", "pay.js"];
+  const files = ["lensiq-pay.js", "lensiq-pay-config.js", "pay.js", "lensiq-pay-unlock.js"]; // relock4: the split-out unlock check too
   for (const f of files) {
     const s = read(f);
     for (const re of [/\bfetch\s*\(/, /XMLHttpRequest/, /sendBeacon/, /WebSocket/, /EventSource/, /importScripts/, /https?:\/\//, /\bnew Image\b/, /\.src\s*=/])
@@ -222,7 +222,11 @@ test("T8 nothing leaves the device; nothing existing is touched; pay/index.html 
   assert.ok(at > cfg.indexOf("W.LENSIQ_BETA = on;") && cfg.indexOf("W.LENSIQ_BETA = on;") > 0, "the loader follows the beta block");
   assert.ok(!/pay\.html|\bpay\/|(?<![\w-])pay\.(?:js|css)/.test(read("lensiq-config.js")), "lensiq-config.js does not name the pay page");
   const named = [...cfg.matchAll(/lensiq-pay[\w.-]*(?:\?v=\d+)?/g)];
-  assert.deepEqual(named.map(m => m[0]).sort(), ["lensiq-pay-config.js?v=2", "lensiq-pay.js", "lensiq-pay.js?v=2"], "lensiq-config.js: the unlock check only");
+  // relock4 (g1c, owner-approved 2026-12-24 (entry 204) T2): the reading pages get lensiq-pay-unlock.js (no pay-page text), never lensiq-pay.js
+  assert.deepEqual(named.map(m => m[0]).sort(), ["lensiq-pay-config.js?v=2", "lensiq-pay-unlock.js", "lensiq-pay-unlock.js?v=1"], "lensiq-config.js: the unlock check only");
+  assert.ok(!/lensiq-pay\.js/.test(read("lensiq-config.js")), "lensiq-config.js never names lensiq-pay.js (the pay-page texts)");
+  const un = strip(read("lensiq-pay-unlock.js"));
+  assert.ok(!/TEXT|PLACEHOLDER|PROMPTPAY|PIN|price|[\u0E00-\u0E7F\u4E00-\u9FFF]/i.test(un), "lensiq-pay-unlock.js: no page text, no price / ID / PIN");
   for (const m of named) assert.ok(m.index > at && m.index < cfg.indexOf("window.LENSIQ_UX_ON ="), "inside the LENSIQ_FORTUNE_PAID loader");
   const fp = read("fortune-paid.js");
   assert.ok(!/pay\.html|lensiq-pay|(?<![\w-])pay\.(?:js|css)/.test(fp), "fortune-paid.js names no pay file but the page");

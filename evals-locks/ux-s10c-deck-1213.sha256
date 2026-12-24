@@ -170,3 +170,9 @@ bf5314b48fac2a2e0c4d1fd7452216effd25dc91c482086092e7667dab3a441b  tests/unit/ux-
 df0659be20f9a2316a24b58c7cdc80dd83970171b62cb39f8e449f109a59dfa3  relock39/REASON.txt
 83e0b813789a893973774be503d0ab7f8009386926d8a889af25b90aa4b2459c  relock39/tests/unit/ux-s10c-deck-1213.test.js
 83e0b813789a893973774be503d0ab7f8009386926d8a889af25b90aa4b2459c  tests/unit/ux-s10c-deck-1213.test.js  # repo file (same commit as lock 2026-12-24T03:34:22Z; field: ~/LENSIQ-field/evals/ux-s10c-deck-1213/relock39/tests/unit/ux-s10c-deck-1213.test.js)
+# RE-LOCK relock40 (2026-12-24, branch integ-golive-g1c-1224 on main 2e6cd963): owner-approved 2026-12-24 (entry 204) T2, g1c split (lensiq-pay-unlock.js on reading pages) ... full reason: ~/LENSIQ-field/evals/ux-s10c-deck-1213/relock40/REASON.txt
+# locked 2026-12-24T05:15:31Z (tools/eval-guard.mjs lock, 2 files)
+f4b0da34c1af83e1890b8f08cb176578231855dc04da0cc17ed75ff6e9d8a2fc  relock40/REASON.txt
+94a698a04e34f48fcf4c3cb92ff5a6d16b7bf4167b38275c23f80df116392cb9  relock40/tests/unit/ux-s10c-deck-1213.test.js
+94a698a04e34f48fcf4c3cb92ff5a6d16b7bf4167b38275c23f80df116392cb9  tests/unit/ux-s10c-deck-1213.test.js  # repo file (same commit as lock 2026-12-24T05:15:31Z; field: ~/LENSIQ-field/evals/ux-s10c-deck-1213/relock40/tests/unit/ux-s10c-deck-1213.test.js)
+# field only relock40/REASON.txt (lock 2026-12-24T05:15:31Z: no repo file uses it)
