@@ -47,7 +47,7 @@
   // Crowd F6/A4: too dense for the detector (overlapping people, count near its cap, confidence dropping) -> warn and show
   // the count as a lower bound "≥ N", never a plain number (LQCrowd.createDenseWatch; locked set crowd-dense-1207)
   const dense = C.createDenseWatch();
-  let denseOn = false;
+  let denseOn = false, frameBad = false; // frameBad: the last frame's handling threw
   let qual = { estimate: false, small: false, collapse: false }, heatSel = -1; // heatSel: -1 = whole day, 0..23 = that hour's grid
   // per-zone runtime state is keyed by zone id; a zone whose shape changed (or an id reused after a delete) gets a new
   // generation so only that zone's dwell starts over — people inside the other zones keep their time and are not re-counted
@@ -152,6 +152,20 @@
     }
   }
 
+  const zoneColor = z => live.get(z.id) && live.get(z.id).on ? "#f87171" : null;
+  const zoneLabel = z => {
+    const v = live.get(z.id);
+    return v ? T("cr.label", "{zone}: {n} คน", { zone: z.name, n: health.state().failed ? "—" : denseOn ? "≥ " + v.count : v.count }) : z.name;
+  };
+  // counting failed: the picture must not keep the last boxes and numbers. Redraw the zones ("—" labels) and the line only
+  function drawFailed(P) {
+    const cv = P.zc.canvas, c = cv.getContext("2d");
+    if (P.zc.demo || cv.classList.contains("drawing")) return; // demo has no camera; while drawing, keep the points visible
+    c.clearRect(0, 0, cv.width, cv.height);
+    for (const z of P.zones) P.zc.drawPoly(c, z.poly, { color: zoneColor(z) || P.zc.COLORS[P.zones.indexOf(z) % P.zc.COLORS.length], label: zoneLabel(z) });
+    draw(c, P);
+  }
+
   // ---------- rendering ----------
   function tile(k, v, sub, hot) {
     const d = document.createElement("div"); d.className = "tile" + (hot ? " hot" : "");
@@ -185,6 +199,7 @@
       if (de.textContent !== msg) de.textContent = msg;
     }
     const day = P.day, h = new Date().getHours(), top = C.peakHours(day, 1)[0];
+    const geD = day.hourly.uniq.some((_, i) => C.isLowHour(day, i)) ? "≥ " : "", geH = C.isLowHour(day, h) ? "≥ " : ""; // as in the summary: dense time = lower bound
     const anyOn = P.zones.some(z => live.get(z.id) && live.get(z.id).on);
     tiles.textContent = "";
     tiles.append(
@@ -192,10 +207,10 @@
         failed ? T("cr.fail.tile", "นับไม่ได้ในตอนนี้") : dn ? T("cr.dense.tile", "ภาพหนาแน่นเกินไป ตัวเลขอาจต่ำกว่าจริง")
           : qual.estimate ? T("cr.q.tile", "ค่าประมาณความหนาแน่น ไม่ใช่ยอดนับที่แน่นอน") : T("cr.t.zones", "{n} โซน", { n: P.zones.length }), anyOn),
       tile(T("cr.t.peak", "มากสุดวันนี้"), (day.peakLow ? "≥ " : "") + day.peak, day.peakAt ? ZC.fmtClock(day.peakAt) : "—"),
-      tile(T("cr.t.inout", "เข้า / ออก (เส้นนับ)"), line ? `${day.in} / ${day.out}` : "—",
+      tile(T("cr.t.inout", "เข้า / ออก (เส้นนับ)"), line ? `${geD}${day.in} / ${geD}${day.out}` : "—",
         line ? T("cr.t.inside", "คงอยู่ข้างในราว {n} คน", { n: Math.max(0, day.in - day.out) }) : T("cr.t.noLine", "ยังไม่มีเส้นนับ")),
       tile(T("cr.t.net", "สุทธิ 15 นาทีล่าสุด (เข้า − ออก)"), line ? fmtNet(lastQuarter(day)) : "—", line ? T("cr.t.netS", "นับจากเส้นนับ ไม่ระบุตัวตน") : T("cr.t.noLine", "ยังไม่มีเส้นนับ")),
-      tile(T("cr.t.hour", "ผู้เข้าชมชั่วโมงนี้ (ประมาณ)"), String(day.hourly.uniq[h]), T("cr.t.hourS", "นับตามรหัสชั่วคราว ไม่ระบุตัวตน")),
+      tile(T("cr.t.hour", "ผู้เข้าชมชั่วโมงนี้ (ประมาณ)"), geH + day.hourly.uniq[h], T("cr.t.hourS", "นับตามรหัสชั่วคราว ไม่ระบุตัวตน")),
       tile(T("cr.t.busy", "ชั่วโมงที่คนเยอะสุด"), top ? hh(top.h) : "—", top ? T("cr.t.busyS", "เฉลี่ย {a} คน · สูงสุด {p}", { a: (C.isLowHour(day, top.h) ? "≥ " : "") + top.avg.toFixed(1), p: (C.isLowHour(day, top.h) ? "≥ " : "") + top.peak }) : T("cr.t.busyNone", "ต้องเก็บข้อมูลอย่างน้อย 1 นาที")),
       tile(T("cr.t.dwell", "เวลาอยู่ในโซนเฉลี่ย"), dwellAll(P) ? ZC.fmtMS(dwellAll(P)) : "—", T("cr.t.dwellS", "เฉพาะคนที่ออกจากโซนแล้ว"))
     );
@@ -217,8 +232,8 @@
         const li = el("li", "zc-state" + (v.on ? " hot" : ""));
         const lv = C.densityLevel(v.dens);
         li.textContent = T("cr.zoneLine", "{zone} ({role}): {n} คน{dens} · เข้าโซน {v} ครั้ง · อยู่เฉลี่ย {d}", {
-          zone: z.name, role: roleName(z.role), n: dn ? "≥ " + v.count : v.count,
-          dens: v.dens == null ? "" : T("cr.densPart", " · {d} คน/ตร.ม. ({lv})", { d: v.dens.toFixed(2), lv: levelName(lv) }),
+          zone: z.name, role: roleName(z.role), n: failed ? "—" : dn ? "≥ " + v.count : v.count, // failed: never the last number
+          dens: failed || v.dens == null ? "" : T("cr.densPart", " · {d} คน/ตร.ม. ({lv})", { d: v.dens.toFixed(2), lv: levelName(lv) }),
           v: zs ? zs.visits : 0, d: zs && zs.dwellN ? ZC.fmtMS(C.avgDwellSec(zs) * 1000) : "—"
         });
         ul.appendChild(li);
@@ -339,7 +354,8 @@
     });
     const pe = $("peaks");
     if (pe) pe.textContent = peaks.length
-      ? T("cr.peaks", "ช่วงเวลาคนเยอะ: {list}", { list: peaks.map(p => T("cr.peakItem", "{h} (เฉลี่ย {a} คน)", { h: hh(p.h), a: p.avg.toFixed(1) })).join(" · ") })
+      ? T("cr.peaks", "ช่วงเวลาคนเยอะ: {list}", { list: peaks.map(p => T("cr.peakItem", "{h} (เฉลี่ย {a} คน)",
+        { h: hh(p.h), a: (C.isLowHour(P.day, p.h) ? "≥ " : "") + p.avg.toFixed(1) })).join(" · ") })
       : T("cr.peaksNone", "ยังไม่มีชั่วโมงที่มีข้อมูลครบ 1 นาที");
   }
   function renderFunnel(P) {
@@ -674,11 +690,13 @@
     zoneName: i => T("cr.zoneName", "โซน {n}", { n: i + 1 }),
     zoneFields: z => ({ role: ROLES.includes(z.role) ? z.role : "area", cap: Math.round(clampN(z.cap, 0, 10000)), area: Math.round(clampN(z.area, 0, 100000) * 10) / 10 }),
     defaults: { siteName: "", minVisitSec: 2, stopSec: 5, holdSec: 10, clearSec: 15, cooldownMin: 5, convKind: "signup", heatOverlay: true, sound: false, expectCrowd: 0 },
-    newDay: () => C.newDay(ZC.dayKey()), onFrame, render, csv, demo, draw,
-    onDetectFail: kind => health.fail(kind), onDetectOk: () => health.ok(),
+    newDay: () => C.newDay(ZC.dayKey()), render, csv, demo, draw,
+    // a frame counts as good only once it was also handled here: if onFrame throws, the failures add up and the page warns
+    onFrame: (dets, now, P) => { frameBad = true; onFrame(dets, now, P); frameBad = false; health.ok(); },
+    onDetectFail: (kind, e, P) => { health.fail(kind); if (health.state().failed) drawFailed(P); },
+    onDetectOk: () => { if (!frameBad) health.ok(); },
     demoZones: DEMO_ZONES.map(d => d.poly),
-    zoneColor: z => live.get(z.id) && live.get(z.id).on ? "#f87171" : null,
-    zoneLabel: z => { const v = live.get(z.id); return v ? T("cr.label", "{zone}: {n} คน", { zone: z.name, n: denseOn && !health.state().failed ? "≥ " + v.count : v.count }) : z.name; },
+    zoneColor, zoneLabel,
     zoneExtra: (li, z, P) => {
       const sel = /** @type {HTMLSelectElement} */ (el("select"));
       sel.setAttribute("aria-label", T("cr.zone.roleA", "บทบาทของโซน {name}", { name: z.name }));
