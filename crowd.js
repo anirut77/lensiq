@@ -147,8 +147,9 @@
       const mx = (ln.a.x + ln.b.x) / 2, my = (ln.a.y + ln.b.y) / 2, dx = ln.b.x - ln.a.x, dy = ln.b.y - ln.a.y, len = Math.hypot(dx, dy) || 1;
       const k = 0.07 * (ln.swap ? -1 : 1), nx = -dy / len * k, ny = dx / len * k; // +normal = side 1 = "in" (unless swapped)
       const cl = v => Math.max(0.05, Math.min(0.95, v));
-      P.zc.textAt(c, T("cr.line.in", "เข้า {n}", { n: P.day ? P.day.in : 0 }), { x: cl(mx + nx), y: cl(my + ny) }, "#34d399");
-      P.zc.textAt(c, T("cr.line.out", "ออก {n}", { n: P.day ? P.day.out : 0 }), { x: cl(mx - nx), y: cl(my - ny) }, "#fb923c");
+      const ge = anyLowHour(P.day) ? "≥ " : ""; // same rule as the in / out tile
+      P.zc.textAt(c, T("cr.line.in", "เข้า {n}", { n: ge + (P.day ? P.day.in : 0) }), { x: cl(mx + nx), y: cl(my + ny) }, "#34d399");
+      P.zc.textAt(c, T("cr.line.out", "ออก {n}", { n: ge + (P.day ? P.day.out : 0) }), { x: cl(mx - nx), y: cl(my - ny) }, "#fb923c");
     }
   }
 
