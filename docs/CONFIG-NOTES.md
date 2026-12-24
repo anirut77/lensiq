@@ -430,13 +430,19 @@ All three still sit behind OFF switches (`LENSIQ_FORTUNE_PAID`, `LENSIQ_PAY_ON` 
 - T1: `lensiq-config.js` loads `fortune-negstate.js?v=1` + `fortune-paid.js?v=1` itself when `LENSIQ_FORTUNE_PAID` is exactly
   `true` (not in beta, which has its own loader), on nav.js's 14 merit-hook pages only, once. nav.js runs before the config and
   never saw the switch; nav.js bytes are unchanged. A switch-on line in the config (08 §2) now works on its own.
-- T2 (owner-approved): the same loader adds `lensiq-pay-config.js?v=2` + `lensiq-pay.js?v=2` (the unlock check). `fortune-paid.js`
-  uses `LQPay` only when `LQPay.enabled(window)` is true (`LENSIQ_PAY_ON`): a `full` / `year` / `plus` unlock on this device shows
+- T2 (owner-approved): the same loader adds `lensiq-pay-config.js?v=2` + `lensiq-pay-unlock.js?v=1` (the unlock check only: the switch
+  and the on-device store, no pay-page text, price, ID or PIN; `lensiq-pay.js` with the pay-page texts stays on `pay/index.html`, where it
+  re-exports the same store). `fortune-paid.js`
+  uses `LQPay` only when `LQPay.enabled(window)` is true (`LENSIQ_PAY_ON`): a `full` / `year` unlock on this device shows
   the reading whole (no lock, no offer, no preview), and a page that was locked gives the text back when the visitor comes back from
   the pay tab (focus / pageshow / storage). The buy button opens `pay/index.html` in a new tab (a blocked pop-up: this tab). A
-  `group` unlock does not open a reading (the pay page does not yet say which group). Pay switch off: the old "not on sale" note.
+  `group` unlock does not open a reading (the pay page does not yet say which group). `plus` is the disabled monthly membership of the
+  price table (`lensiq-rates.js`): a `plus` token opens nothing and the Plus buy button keeps the "not on sale" note. Pay switch off:
+  the old "not on sale" note.
 - O9 (owner-approved): `tools/build-site.mjs` ALLOW gains `^pay/index.html$`: published on the public site and in the customer bundle.
 - No `?v` bump of `lensiq-config.js` on the pages (switches are off; the switch-on commit should bump it so cached visitors get it).
 Tests: `tests/unit/golive-g1-1224.test.js`, `tests/e2e/golive-g1-1224.e2e.mjs` (the e2e sets the switch "in the config", so nav.js
 does not see it). Relocks: pay-s61-1223 relock3 (T8), ux-s10c 39, ux-s10d 31, ux-s10e 37, ux-s13-say 35, ux-s10f-art4 36,
-ux-s15-site 24, crisis-escape-guard relock2 (15 exact texts of lensiq-pay.js, the pay page UI, in the price-scan allow-list).
+ux-s15-site 24; g1c: pay-s61-1223 relock4, golive-g1-1224 relock1, ux-s10c 40, ux-s10e 38, ux-s10f-art4 37, ux-s13-say 36. No
+crisis-escape-guard allow-list entry (the reading pages never load lensiq-pay.js). Note: crisis-escape-guard relock2 exists in the
+field folder only (from the first G1 branch, never merged): the next crisis-escape-guard relock must use relock3.
