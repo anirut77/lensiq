@@ -174,3 +174,8 @@ eac58113020c32812a62133af677b615a4864b954543f4c109c41aa5a4361a3c  tests/unit/ux-
 1a588703c7cd053ffeebec113aaf598301554c5a68abdec17e55e207bc8259ab  relock40/REASON.txt
 109c31724733b6da5d8508b802fcc8d42cb0aa745145d1600a266eaa3951ea4d  relock40/tests/unit/ux-s10f-art4-1213.test.js
 109c31724733b6da5d8508b802fcc8d42cb0aa745145d1600a266eaa3951ea4d  tests/unit/ux-s10f-art4-1213.test.js  # repo file (same commit as lock 2026-12-24T17:18:44Z; field: ~/LENSIQ-field/evals/ux-s10f-art4-1213/relock40/tests/unit/ux-s10f-art4-1213.test.js)
+# RE-LOCK relock39 (2026-12-24, branch integ-crowd-s70-1224 on main 2e6cd963, S70 Crowd, crowd.html crowd.js?v=10) ... full reason: ~/LENSIQ-field/evals/ux-s10f-art4-1213/relock39/REASON.txt
+# locked 2026-12-24T16:30:43Z (tools/eval-guard.mjs lock, 2 files)
+2d9b4a0652cd64ccd6453b4ca88a4fee3177011f2d2a3ae5517df74897f599f9  relock39/tests/unit/ux-s10f-art4-1213.test.js
+fdf58be801df9e535904f60b64e71b2231aeffb5ea92b18ea1cd80172a7778aa  relock39/REASON.txt
+2d9b4a0652cd64ccd6453b4ca88a4fee3177011f2d2a3ae5517df74897f599f9  tests/unit/ux-s10f-art4-1213.test.js  # repo file (same commit as lock 2026-12-24T16:30:43Z; field: ~/LENSIQ-field/evals/ux-s10f-art4-1213/relock39/tests/unit/ux-s10f-art4-1213.test.js)

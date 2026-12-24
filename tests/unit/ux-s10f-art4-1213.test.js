@@ -133,6 +133,10 @@
 //   ~/LENSIQ-field/evals/ux-s10f-art4-1213/relock35/): F6 pin only: the combined pages + scripts digest 2e72974d... -> 14f9828a...
 //   only: fortune-period.js ?v=6 -> ?v=7 in the nine pages that load it (preload + script; checked: no other byte of the listed files differs from main 76b2171f).
 //   No assertion changed, no pin removed.
+// RE-LOCK relock39 (2026-12-24, slot S70 Crowd, branch integ-crowd-s70-1224 on main 2e6cd963, owner entries 207 / 211;
+//   ~/LENSIQ-field/evals/ux-s10f-art4-1213/relock39/): F6 pin only: the combined pages + scripts digest 14f9828a... -> 38477d14...
+//   only: crowd.html crowd.js?v=9 -> ?v=10 (checked: no other byte of the listed files differs from main 2e6cd963).
+//   relock36-38 belong to the unmerged go-live branches. No assertion changed, no pin removed.
 "use strict";
 const test = require("node:test");
 const assert = require("node:assert/strict");
