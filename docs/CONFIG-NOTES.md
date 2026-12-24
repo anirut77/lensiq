@@ -446,3 +446,6 @@ does not see it). Relocks: pay-s61-1223 relock3 (T8), ux-s10c 39, ux-s10d 31, ux
 ux-s15-site 24; g1c: pay-s61-1223 relock4, golive-g1-1224 relock1, ux-s10c 40, ux-s10e 38, ux-s10f-art4 37, ux-s13-say 36. No
 crisis-escape-guard allow-list entry (the reading pages never load lensiq-pay.js). Note: crisis-escape-guard relock2 exists in the
 field folder only (from the first G1 branch, never merged): the next crisis-escape-guard relock must use relock3.
+g1d (CI fix): the T1/T2 loader lines are part of the beta block in `lensiq-config.js` (one page list, one `add` helper; non-beta pages
+stop at `if (!on) return;`), so privacy.html stays at 95 % of its budget. `tools/build-site.mjs --list` waits until its text is written
+(about 117 KB; the exit cut it at 64 KB on a slow pipe). Relocks: ux-s10c 41, ux-s10d 32, ux-s10e 39, ux-s10f-art4 38, ux-s13-say 37.
