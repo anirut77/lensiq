@@ -452,3 +452,16 @@ ux-s13-say 37.
 g1e: `tools/build-site.mjs` is main + the one pay/index.html ALLOW line; the g1d `--list` change is taken back. `--list` prints about
 117 KB and its process.exit cuts that at 64 KB on a slow pipe, so read it through a file (`--list > list.txt`), as golive-g1-1224 G5 now
 does. Relocks: golive-g1-1224 relock2, ux-s10c 42, ux-s10d 33, ux-s10e 40, ux-s10f-art4 40 (39 is the crowd branch), ux-s13-say 38.
+g3 (owner entries 204 / 206, dry run golive/11 items 1, 3, 9, 11, 12; every switch still off, no new switch):
+- Booth unlock: on a shared device (`?booth` / `?kiosk`, `LENSIQ_SHARED_DEVICE`, a kiosk body class) `lq-pay-unlock` ends
+  `LENSIQ_BOOTH_IDLE_MS` (60 s) after the last use on any booth tab, at the next load or touch after that, or at once on the
+  "next person" button or the kiosk button. The last use is kept in `lq-pay-seen`, only while something is unlocked.
+  `lq-pay-used` stays (one slip = one unlock, entry 202). A personal device keeps `LENSIQ_PAY_UNLOCK_HOURS`. All of it is in
+  `lensiq-pay-unlock.js` (reading pages load it with the paid switch only); `LQPayUnlock.endCustomer()` is there for an end screen.
+- Pay page: opened as `pay/index.html?plan=<plan>&from=<page>` (`?booth&` first on a shared device): the tapped plan is chosen, a link leads
+  back to the reading (it closes this tab when the reading is still open beside it). At a booth pay.js loads `lensiq-booth-idle.js`.
+- The placeholder note and the unlock demo box show only while `full` or `group` (what the price table enables of the four) has no
+  price or the PromptPay ID is not set. No QR without a price and an ID, as before.
+- The disabled Plus (`membership`) is not offered on a reading; it returns when `lensiq-rates.js` enables it.
+Tests: `tests/unit/golive-g3-1225.test.js`, `tests/e2e/golive-g3-1225.e2e.mjs`. Relocks: fortune-paid 15, golive-g1-1224 relock3,
+golive-g2-1224 relock3, beta-s38-1216 relock9.
