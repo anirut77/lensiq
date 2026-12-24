@@ -33,3 +33,9 @@ b5ce0b03db4432c5ab4f1c7ece2b1ce483535091923ce40ec5965059241eab76  relock5/tests/
 e90a682528b78761cb1eb8a9a55f1ba4ad97f9cbc5d9fb822b40fbee507948a6  relock5/REASON.txt
 b5ce0b03db4432c5ab4f1c7ece2b1ce483535091923ce40ec5965059241eab76  tests/unit/deep-s49-1221.test.js  # repo file (same commit as lock 2026-12-22T21:35:49Z; field: ~/LENSIQ-field/evals/deep-s49-1221/relock5/tests/unit/deep-s49-1221.test.js)
 # field only relock5/REASON.txt (lock 2026-12-22T21:35:49Z: no repo file uses it)
+# RE-LOCK relock6 (2026-12-24, slot fix10 deep-fix10-1225, branch integ-deep-fix10-1225 on main 2e6cd963, owner entry 212): counts, reject / gap lists, id sets and digests follow the import of the CTO-written fixes of the batch-21 rejects ... full reason: ~/LENSIQ-field/evals/deep-s49-1221/relock6/REASON.txt
+# locked 2026-12-24T16:17:26Z (tools/eval-guard.mjs lock, 2 files)
+2a8e9bdf47180c3ecc79a3a3dc03c0de2b423de65114ee0aa660b5e4e34e7499  relock6/tests/unit/deep-s49-1221.test.js
+664c9dd9726e392df3a80e71bbc15adc531daa627b79e3b94e88c8f88fc149a8  relock6/REASON.txt
+2a8e9bdf47180c3ecc79a3a3dc03c0de2b423de65114ee0aa660b5e4e34e7499  tests/unit/deep-s49-1221.test.js  # repo file (same commit as lock 2026-12-24T16:17:26Z; field: ~/LENSIQ-field/evals/deep-s49-1221/relock6/tests/unit/deep-s49-1221.test.js)
+# field only relock6/REASON.txt (lock 2026-12-24T16:17:26Z: no repo file uses it)

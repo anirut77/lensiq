@@ -58,6 +58,12 @@
 //   fortune-deep.js?v=11 -> ?v=12, lensiq-config.js?v=44 -> ?v=45 (pins only). Nothing loosened.
 // RE-LOCK relock9 (2026-12-24, S66 polish, PARKED 177; ~/LENSIQ-field/evals/deep-s47-1221/relock9/): N2 the all-language feng shui digest
 //   follows two one-row content nits in the feng shui EN / ZH files (pin re-pinned to the new exact value; nothing else changed).
+// RE-LOCK relock10 (2026-12-24, slot fix10 deep-fix10-1225, branch integ-deep-fix10-1225 on main 2e6cd963, owner entry 212;
+//   ~/LENSIQ-field/evals/deep-s47-1221/relock10/):
+//   the pinned counts, reject / gap lists, id sets and digests follow the import of the CTO-written fixes of the batch-21 rejects: rows 18353 ->
+//   18502 (+ 149 EN / ZH; every row of main byte-identical, Thai unchanged), rejected 178 -> 26 (EN / ZH 157 -> 5), missing 274 -> 125. Exact
+//   values stay exact values.
+//   Nothing loosened.
 const test = require("node:test");
 const assert = require("node:assert/strict");
 const fs = require("node:fs");
@@ -103,7 +109,7 @@ test("N1 importer: SYSTEMS / COVER end with compatn; kb.compatn has the ids and 
 test("N2 committed data: 17 systems, compatn Thai only with 136 rows, its 11 rejects, totals; other systems unchanged; caps", () => {
   assert.deepEqual(Object.keys(INDEX.files), ALL);
   assert.deepEqual(Object.keys(INDEX.files.compatn), ["th", "en", "zh"]); // relock3 (S49)
-  assert.deepEqual(["en", "zh"].map(l => ROWS.filter(r => r.system === "compatn" && r.lang === l).length), [141, 138]); // relock3
+  assert.deepEqual(["en", "zh"].map(l => ROWS.filter(r => r.system === "compatn" && r.lang === l).length), [147, 147]); // relock3
   const cn = ROWS.filter(r => r.system === "compatn" && r.lang === "th"); // relock3: the Thai rows
   assert.equal(cn.length, 147); // relock2 (S48), relock4 (S52 fix9)
   assert.ok(cn.every(r => r.lang === "th" && r.orientation === "na" && r.status === "draft"));
@@ -115,7 +121,7 @@ test("N2 committed data: 17 systems, compatn Thai only with 136 rows, its 11 rej
   const rej = MAN.import.rejected.filter(x => x.row_id.startsWith("compatn.") && x.row_id.endsWith(".na")); // relock3: the Thai rejects
   const rl = MAN.import.rejected.filter(x => /^compatn\..*\.(en|zh)$/.test(x.row_id)), lby = {}; // relock3: the EN / ZH rejects
   for (const x of rl) for (const r of x.rules) lby[r] = (lby[r] || 0) + 1;
-  assert.equal(rl.length, 15); assert.deepEqual(lby, { "R02-ambiguous": 12, "R08-unsafe": 3 });
+  assert.equal(rl.length, 0); assert.deepEqual(lby, {});
   assert.equal(rej.length + rl.length, MAN.import.rejected.filter(x => x.row_id.startsWith("compatn.")).length);
   // relock2 (S48): 26 compatn rejects, pinned by rule; the R08 ones by id
   assert.equal(rej.length, 21); // relock4
@@ -126,10 +132,10 @@ test("N2 committed data: 17 systems, compatn Thai only with 136 rows, its 11 rej
   assert.ok(rej.filter(x => x.rules.includes("R02-item")).every(x => /^compatn\.CAT\.(communication|values|daily|decisions|longterm)\./.test(x.row_id)));
   const have = new Set(ROWS.map(r => r.row_id));
   for (const x of MAN.import.rejected) assert.ok(!have.has(x.row_id), "rejected and absent: " + x.row_id);
-  assert.equal(ROWS.length, 18353); assert.equal(MAN.totals.rows, 18353); // relock4, relock5; relock6 (S56); relock7 (S57); relock8 (S59)
-  assert.equal(MAN.import.rejected.length, 178); // relock5: + 18 Thai fengshui; relock6 (S56); relock7 (S57)
-  assert.equal(MAN.import.missing.length, 274); // relock5: + 27 fengshui; relock6 (S56); relock7 (S57)
-  assert.equal(MAN.import.missing.filter(x => String(x).startsWith("compatn.")).length, 15); // relock3; relock4: the 5 Thai keys filled (fix9)
+  assert.equal(ROWS.length, 18502); assert.equal(MAN.totals.rows, 18502); // relock4, relock5; relock6 (S56); relock7 (S57); relock8 (S59)
+  assert.equal(MAN.import.rejected.length, 26); // relock5: + 18 Thai fengshui; relock6 (S56); relock7 (S57)
+  assert.equal(MAN.import.missing.length, 125); // relock5: + 27 fengshui; relock6 (S56); relock7 (S57)
+  assert.equal(MAN.import.missing.filter(x => String(x).startsWith("compatn.")).length, 0); // relock3; relock4: the 5 Thai keys filled (fix9)
   let total = 0;
   for (const p of fs.readdirSync(DEEP, { recursive: true })) {
     const f = path.join(DEEP, p);
@@ -150,10 +156,10 @@ test("N2 committed data: 17 systems, compatn Thai only with 136 rows, its 11 rej
     return h.digest("base64url").slice(0, 22);
   };
   assert.deepEqual(Object.fromEntries(ALL.map(s => [s, digest(s)])), { tarot: "tn9h45KKAaQmWEcgJI_s_b", birthday: "CoiUD-oOTTqdKr2hjO3s7G",
-    zodiac: "AXSgFjUGCSQEALL3k-A6z8", palm: "_VwjMTZZcM_cYXb2zEhMWH", face: "GcAzy5EmXoKIGgiaE5i5ik", astro: "GO7sZbHiZ0wyZh9CTawabu",
-    compat: "lVA4JeaEauUPPUwQxKBQhl", iching: "oxA21QpLhrOrQFFBA4ZGCi", pet: "ZMTa656PgouXfmeZyyATYw", taksa: "Jlgja-MhptKevGiNbnXZmA",
-    lek7: "B09LqlDHNY1Ot8e_HCK-3P", dream: "4VyZHAMeEn0FmkgVVU63vV", luckycolor: "SlS3sUOrfyMy8HXGe7hzc1", lifegraph: "D_aSgSNCUUbkpKCif5tjmq",
-    planner: "pW6c1J26d63h2QCHrHO2P1", numbers: "P5cA78nzksuVPox0AuTnJt", compatn: "JKjfhk7CidRVcoSX-izPdU",
+    zodiac: "AXSgFjUGCSQEALL3k-A6z8", palm: "_VwjMTZZcM_cYXb2zEhMWH", face: "GcAzy5EmXoKIGgiaE5i5ik", astro: "HZAf41pcGIK_1cOnbbYOxx",
+    compat: "RV-1HPLfjoAlg61gnOkrAT", iching: "OlbXGTEIi4ubxdjmPIupDD", pet: "X3yWgtzVlAq_8jgMLvnRHb", taksa: "P5jnqqw2oPe54_APAzJQqT",
+    lek7: "B09LqlDHNY1Ot8e_HCK-3P", dream: "Tv352YVLpCxmG_Msm-nJSR", luckycolor: "SlS3sUOrfyMy8HXGe7hzc1", lifegraph: "D_aSgSNCUUbkpKCif5tjmq",
+    planner: "pW6c1J26d63h2QCHrHO2P1", numbers: "CVLs79912Sh3C7IkY-VsuW", compatn: "NEHxP5y9_6uGEXEfFLzdsB",
     fengshui: "7AkpD_JvefZfYG39NG6kRB" }, "relock3 (S49); relock4: tarot / birthday / dream / compatn follow S52; relock5: + fengshui; relock7 (S57)");
 });
 

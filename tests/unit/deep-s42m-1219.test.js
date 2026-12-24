@@ -83,6 +83,12 @@
 //   (Thai files unchanged; every other system unchanged). Nothing loosened.
 // RE-LOCK relock16 (2026-12-24, S66 polish, PARKED 177; ~/LENSIQ-field/evals/deep-s42m-1219/relock16/): M3 the all-language feng shui digest
 //   follows two one-row content nits in the feng shui EN / ZH files (pin re-pinned to the new exact value; nothing else changed).
+// RE-LOCK relock17 (2026-12-24, slot fix10 deep-fix10-1225, branch integ-deep-fix10-1225 on main 2e6cd963, owner entry 212;
+//   ~/LENSIQ-field/evals/deep-s42m-1219/relock17/):
+//   the pinned counts, reject / gap lists, id sets and digests follow the import of the CTO-written fixes of the batch-21 rejects: rows 18353 ->
+//   18502 (+ 149 EN / ZH; every row of main byte-identical, Thai unchanged), rejected 178 -> 26 (EN / ZH 157 -> 5), missing 274 -> 125. Exact
+//   values stay exact values.
+//   Nothing loosened.
 const test = require("node:test");
 const assert = require("node:assert/strict");
 const fs = require("node:fs");
@@ -174,20 +180,19 @@ test("M2 the committed deep/: compat / pet re-id rows in; counts; rejects by rul
   // relock5 (S44b, OWNER APPROVED entry 189): + the EN / ZH rows of the five systems; the Thai counts above unchanged
   const lc = (s, l) => ROWS.filter(r => r.system === s && r.lang === l).length;
   assert.deepEqual(["tarot", "birthday", "zodiac", "palm", "face"].map(s => [lc(s, "en"), lc(s, "zh")]), [[1092, 1092], [56, 56], [84, 84], [267, 267], [348, 348]]);
-  assert.equal(ROWS.length, 18353); // relock11, relock12; relock13 (S56); relock14 (S57); relock15 (S59)
-  assert.equal(MAN.totals.rows, 18353); // relock13 (S56); relock14 (S57); relock15 (S59)
+  assert.equal(ROWS.length, 18502); // relock11, relock12; relock13 (S56); relock14 (S57); relock15 (S59)
+  assert.equal(MAN.totals.rows, 18502); // relock13 (S56); relock14 (S57); relock15 (S59)
   const reid = ROWS.filter(REID);
-  assert.deepEqual([reid.filter(r => r.system === "pet").length, reid.filter(r => r.system === "compat").length], [18, 6]);
+  assert.deepEqual([reid.filter(r => r.system === "pet").length, reid.filter(r => r.system === "compat").length], [42, 18]);
   for (const s of ["compat", "pet"]) for (const id of QUALIFIED[s]) assert.ok(ROWS.some(r => r.system === s && r.item_id === id && r.area === "overview"), s + " " + id);
   // relock11, relock12 (+ 18 fengshui); // relock5: EN / ZH rows failing R08 / R09 stay rejected (S46); relock8: + 11 compatn; relock13 (S56); relock14 (S57)
-  assert.equal(MAN.import.rejected.length, 178);
+  assert.equal(MAN.import.rejected.length, 26);
   const byRule = {};
   for (const x of MAN.import.rejected) for (const r of x.rules) byRule[r] = (byRule[r] || 0) + 1;
-  assert.deepEqual(byRule, { "R08-unsafe": 46, "R08-hardlimit": 10, "R02-ambiguous": 78, "R10-latin": 4, "R14-devnote": 18, "R09-finance": 9, "R09-purchase": 2,
-    "R09-medical": 4, "R02-item": 15, "R12-dup-exact": 20, "R13-foreign": 1, "R12-dup-near": 3, "R07-time": 1, "R09-certainty": 2 }); // relock5, relock8, relock12
+  assert.deepEqual(byRule, { "R09-finance": 4, "R09-purchase": 1, "R02-item": 15, "R12-dup-exact": 20, "R02-ambiguous": 6, "R08-unsafe": 1 }); // relock5, relock8, relock12
   // relock10 (S49): Thai rows only (the new EN / ZH compat rows go through the importer like every other EN / ZH row)
   assert.deepEqual(MAN.import.rejected.filter(x => /^(pet|compat)\./.test(x.row_id) && !/\.(en|zh)$/.test(x.row_id)), [], "no Thai compat / pet row rejected");
-  assert.equal(MAN.import.missing.length, 274); // relock11, relock12 (+ 27 fengshui); // relock5: + the EN / ZH coverage gaps; relock8: + 11 compatn keys; relock13 (S56); relock14 (S57)
+  assert.equal(MAN.import.missing.length, 125); // relock11, relock12 (+ 27 fengshui); // relock5: + the EN / ZH coverage gaps; relock8: + 11 compatn keys; relock13 (S56); relock14 (S57)
   const have = new Set(ROWS.map(r => r.row_id));
   for (const x of MAN.import.rejected) assert.ok(!have.has(x.row_id), "rejected but committed: " + x.row_id);
   for (const s of ["compat", "pet"]) for (const r of ROWS.filter(x => x.system === s)) assert.ok(!BARE[s].includes(r.item_id), r.row_id);
@@ -198,9 +203,9 @@ test("M3 the fourteen other systems' files are byte-identical to the S42l import
   // relock4 (S45, 173 / 188): tarot / palm / face / dream digests follow the S45 import (fix7)
   // relock5 (S44b, entry 189) + relock6 (S44c, on main 38dd8df0): all languages; tarot / palm / face = fix7 Thai + EN / ZH, dream = fix7
   const PIN = { tarot: "tn9h45KKAaQmWEcgJI_s_b", birthday: "CoiUD-oOTTqdKr2hjO3s7G", zodiac: "AXSgFjUGCSQEALL3k-A6z8", palm: "_VwjMTZZcM_cYXb2zEhMWH",
-    face: "GcAzy5EmXoKIGgiaE5i5ik", astro: "GO7sZbHiZ0wyZh9CTawabu", iching: "oxA21QpLhrOrQFFBA4ZGCi", taksa: "Jlgja-MhptKevGiNbnXZmA",
-    lek7: "B09LqlDHNY1Ot8e_HCK-3P", dream: "4VyZHAMeEn0FmkgVVU63vV", luckycolor: "SlS3sUOrfyMy8HXGe7hzc1", lifegraph: "D_aSgSNCUUbkpKCif5tjmq",
-    planner: "pW6c1J26d63h2QCHrHO2P1", numbers: "P5cA78nzksuVPox0AuTnJt", compatn: "JKjfhk7CidRVcoSX-izPdU",
+    face: "GcAzy5EmXoKIGgiaE5i5ik", astro: "HZAf41pcGIK_1cOnbbYOxx", iching: "OlbXGTEIi4ubxdjmPIupDD", taksa: "P5jnqqw2oPe54_APAzJQqT",
+    lek7: "B09LqlDHNY1Ot8e_HCK-3P", dream: "Tv352YVLpCxmG_Msm-nJSR", luckycolor: "SlS3sUOrfyMy8HXGe7hzc1", lifegraph: "D_aSgSNCUUbkpKCif5tjmq",
+    planner: "pW6c1J26d63h2QCHrHO2P1", numbers: "CVLs79912Sh3C7IkY-VsuW", compatn: "NEHxP5y9_6uGEXEfFLzdsB",
     fengshui: "7AkpD_JvefZfYG39NG6kRB" }; // relock8; relock11 (S52); relock12 (S54); relock13 (S56); relock14 (S57): fengshui / numbers / the three
   const got = {};
   for (const [s, L] of Object.entries(INDEX.files)) {
