@@ -153,3 +153,8 @@ c11cadeda35040a515ed8fc56475f5ba3bf6059e777dc7e9a97542e98982011a  relock35/tests
 d3215091bb1b4db4a077a81889310e17f30ad475215b94009baca86757bf6745  relock35/REASON.txt
 c11cadeda35040a515ed8fc56475f5ba3bf6059e777dc7e9a97542e98982011a  tests/unit/ux-s10f-art4-1213.test.js  # repo file (same commit as lock 2026-12-23T09:21:26Z; field: ~/LENSIQ-field/evals/ux-s10f-art4-1213/relock35/tests/unit/ux-s10f-art4-1213.test.js)
 # field only relock35/REASON.txt (lock 2026-12-23T09:21:26Z: no repo file uses it)
+# RE-LOCK relock41 (2026-12-25, branch integ-gate-s69-1224 on main 2e6cd963, S69 Gate, ?v pins on medicine / parking / village .html) ... full reason: ~/LENSIQ-field/evals/ux-s10f-art4-1213/relock41/REASON.txt
+# locked 2026-12-24T17:47:40Z (tools/eval-guard.mjs lock, 2 files)
+b02deaa6c466ff658110801c0eaa87ae31e995ace5ffde2247e3782d80418518  relock41/tests/unit/ux-s10f-art4-1213.test.js
+71040fa879c858c2ba93ae41e772a8fe6726f2c0d770edb0e4021340bd156931  relock41/REASON.txt
+b02deaa6c466ff658110801c0eaa87ae31e995ace5ffde2247e3782d80418518  tests/unit/ux-s10f-art4-1213.test.js  # repo file (same commit as lock 2026-12-24T17:47:40Z; field: ~/LENSIQ-field/evals/ux-s10f-art4-1213/relock41/tests/unit/ux-s10f-art4-1213.test.js)
