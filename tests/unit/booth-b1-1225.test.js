@@ -117,7 +117,8 @@ test("K1 three cards, three languages, page size, self-contained", async () => {
   for (const c of cards) {
     const w = words(c.html);
     assert.match(c.html, /^<!doctype html>/i); assert.match(c.html, /<html lang="th">/); assert.match(c.html, /<meta charset="utf-8">/);
-    assert.ok(c.html.includes(`@page{size:${c.size} portrait;margin:0}`), c.name + " page size");
+    // relock1: millimetres (CSS has no paper name "A6": Chrome then prints on Letter); the PDF size itself is checked in e2e S5
+    assert.ok(c.html.includes(`@page{size:${{ A5: "148mm 210mm", A6: "105mm 148mm" }[c.size]};margin:0}`), c.name + " page size");
     assert.ok(THAI.test(w) && HAN.test(w) && /[A-Za-z]{4}/.test(w), c.name + ": TH + EN + ZH");
     assert.match(c.html, /lang="en"/); assert.match(c.html, /lang="zh-Hans"/);
     for (const m of c.html.matchAll(/(?:src|href)=["']([^"']*)|url\(([^)]*)\)/g)) assert.match(m[1] || m[2] || "", /^data:/, c.name + " loads nothing");
