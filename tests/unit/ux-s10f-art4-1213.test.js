@@ -136,6 +136,9 @@
 // RE-LOCK relock42 (2026-12-25, slot S71 integ-exam-s71-1225 on main 2e6cd963, owner entry 211 L5): F6's one digest is re-taken with
 //      exactly one changed file, exam-hall.html (exam hall S2: script preloads, deferred TF.js tags, exam-hall.js?v=10).
 //      Only the digest and its message changed; nothing else. Numbered past repo and field.
+// RE-LOCK relock43 (2026-12-25, branch integ-exam-fix-1225 on integ-exam-s71-1225 67129697): F6's one digest is re-taken; changed
+//      files exam.html, exam-hall.html, exam-lab.html, ?v= only (lensiq-exam.js 13, zh-exam.js 15, exam-hall.js 11).
+//      Only the digest and its message changed; nothing else.
 "use strict";
 const test = require("node:test");
 const assert = require("node:assert/strict");
@@ -321,7 +324,8 @@ test("F6 switch OFF: zero byte change; inert when off on a system page", () => {
     "cat-health.html", "cat-hr.html", "cat-marketing.html", "cat-security.html", "cat-studio.html"].concat(PAGES.map(p => p + ".html"));
   const d = crypto.createHash("sha256");
   for (const f of FILES) d.update(f + "\0" + sha(f) + "\n");
-  assert.equal(d.digest("hex"), "fd2ac4aeef693bce9b1208fe5392c6ad7e2dc1a9eed72c5bea026aed126fc866", "pages + scripts as on main " +
+  assert.equal(d.digest("hex"), "229da188d9f2488c73be1e3ee5995d80b4115051fb6ee471f304184509b6077d", "pages + scripts as on main " +
+    "(S71 fix relock43: exam / exam-hall / exam-lab .html, ?v= of exam scripts; " +
     "(S71 relock42: exam-hall.html script preloads + deferred TF.js; " +
     "(S44b relock27: lensiq-config.js fortune-deep.js?v=5 in the beta block + ?v=38 on the pages, owner entry 189; " +
     "S42h relock23: tools/build-site.mjs deep/ system segment [a-z][a-z0-9]* for lek7, owner entry 176; " +
