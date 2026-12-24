@@ -1,0 +1,4 @@
+# locked 2026-12-24T17:20:29Z (tools/eval-guard.mjs lock, 2 files)
+fc86541d5e9c7def272dae17f306fd92c912ee587b960be2222db29fa6ff56f2  bazi-s72-1225.test.js
+0c8dcaa1ccc46edf827dbde449a11501bfa463e9358a396f15c3f6a08d96ed3b  NOTE.txt
+fc86541d5e9c7def272dae17f306fd92c912ee587b960be2222db29fa6ff56f2  tests/unit/bazi-s72-1225.test.js  # repo file (same commit as lock 2026-12-24T17:20:29Z; field: ~/LENSIQ-field/evals/bazi-s72-1225/bazi-s72-1225.test.js)
