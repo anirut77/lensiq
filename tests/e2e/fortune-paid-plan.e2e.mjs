@@ -78,7 +78,8 @@ export default async function ({ base, launch, check }) {
             const paidHeads = full ? full.querySelectorAll("ul.lq-paid-heads li").length : 0;
             const lad = [...document.querySelectorAll(".lq-paid-panel .lq-paid-ladder li")].map(li => li.textContent);
             // re-lock (7): no 199 row while the page has no month-by-month content (zodiac / iching have none)
-            if (lad.length !== 3 || ![49, 99, 149].every((n, i) => lad[i] && lad[i].includes(String(n)))) out.bad.push("panel ladder " + JSON.stringify(lad));
+            // re-lock (15) (golive G3, entries 204 / 206): the disabled Plus (membership) is not offered, so no 149 row
+            if (lad.length !== 2 || ![49, 99].every((n, i) => lad[i] && lad[i].includes(String(n)))) out.bad.push("panel ladder " + JSON.stringify(lad));
             (full || all[0]).querySelector("[data-lq-buy]").click();
             const pv = document.querySelector(".lq-paid-preview");
             if (!pv || !vis(pv)) { out.bad.push("no visible preview after the tap"); return out; }
@@ -89,7 +90,7 @@ export default async function ({ base, launch, check }) {
             const mf = pv.querySelector("[data-lq-made-for]");
             if (!mf || !vis(mf) || mf.textContent.trim().length < 4) out.bad.push("no 'made for' line");
             const pl = [...pv.querySelectorAll(".lq-paid-ladder li")].map(li => li.textContent);
-            if (pl.length !== 3 || ![49, 99, 149].every((n, i) => pl[i] && pl[i].includes(String(n)))) out.bad.push("preview ladder " + JSON.stringify(pl));
+            if (pl.length !== 2 || ![49, 99].every((n, i) => pl[i] && pl[i].includes(String(n)))) out.bad.push("preview ladder " + JSON.stringify(pl));
             return out; })()`);
           if (r.groups) pages++;
           for (const b of r.bad) bad.push(`${lang} ${p}: ${b}`);

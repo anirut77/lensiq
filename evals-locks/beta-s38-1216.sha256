@@ -17,3 +17,9 @@ c406d667f749ef1ad09b6011c23e9e99e21a8edbd0fdf32284ceb06bf187aed7  relock8/REASON
 309c3610126efa655340f62120023ce7750a594ce0df86b4a8818168a6954fa4  tests/unit/beta-s38-1216.test.js  # repo file (same commit as lock 2026-12-18T08:45:20Z; field: ~/LENSIQ-field/evals/beta-s38-1216/relock8/tests/unit/beta-s38-1216.test.js)
 # field only relock8/REASON.txt (lock 2026-12-18T08:45:20Z: no repo file uses it)
 # RE-LOCK relock8 (lock above, 2026-12-18, branch beta-s38d-1218, owner entries 158 / 159 / 167 / 173): W1 / W10 for the enabled test deployment, production off; reason ~/LENSIQ-field/evals/beta-s38-1216/relock8/REASON.txt
+# RE-LOCK relock9 (2026-12-25, branch integ-golive-g3-1225 on integ-golive-g1f-1225 0d648d4a): out of beta the ladder has three rows: the disabled Plus (membership) is not offered ... full reason: ~/LENSIQ-field/evals/beta-s38-1216/relock9/REASON.txt
+# locked 2026-12-24T20:02:08Z (tools/eval-guard.mjs lock, 2 files)
+db725532abdfd4206090c05c807341a560a74ed3339e876f7560887a715e4555  relock9/REASON.txt
+95a07658fc7dee42f4f5ad1f56cb85887e0cd77dbfaa4e30ccb3e8fd5db444d5  relock9/tests/unit/beta-s38-1216.test.js
+95a07658fc7dee42f4f5ad1f56cb85887e0cd77dbfaa4e30ccb3e8fd5db444d5  tests/unit/beta-s38-1216.test.js  # repo file (same commit as lock 2026-12-24T20:02:08Z; field: ~/LENSIQ-field/evals/beta-s38-1216/relock9/tests/unit/beta-s38-1216.test.js)
+# field only relock9/REASON.txt (lock 2026-12-24T20:02:08Z: no repo file uses it)

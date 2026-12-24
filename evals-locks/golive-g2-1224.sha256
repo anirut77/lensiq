@@ -19,3 +19,9 @@ bd048f0b9a23a35179229d2c9937114555c3b6fad8ee2f24e9d22027c6268bbb  relock2/REASON
 5f04dadef75f2c51af60dc59be2e4c4cfac9c62327579e72ae4fdf2d145b11fd  relock2/tests/unit/golive-g2-1224.test.js
 5f04dadef75f2c51af60dc59be2e4c4cfac9c62327579e72ae4fdf2d145b11fd  tests/unit/golive-g2-1224.test.js  # repo file (same commit as lock 2026-12-24T04:48:11Z; field: ~/LENSIQ-field/evals/golive-g2-1224/relock2/tests/unit/golive-g2-1224.test.js)
 # field only relock2/REASON.txt (lock 2026-12-24T04:48:11Z: no repo file uses it)
+# RE-LOCK relock3 (2026-12-25, branch integ-golive-g3-1225 on integ-golive-g1f-1225 0d648d4a): no ladder row for the disabled Plus (membership) ... full reason: ~/LENSIQ-field/evals/golive-g2-1224/relock3/REASON.txt
+# locked 2026-12-24T20:02:08Z (tools/eval-guard.mjs lock, 2 files)
+1f1c220127ded957010640f5c02a5ae6ad66f680579241613367d73977e51750  relock3/REASON.txt
+7d023aa4df2305cfa78946dbd585c8d9721b4423aa93d0a49af94132899f9581  relock3/tests/unit/golive-g2-1224.test.js
+7d023aa4df2305cfa78946dbd585c8d9721b4423aa93d0a49af94132899f9581  tests/unit/golive-g2-1224.test.js  # repo file (same commit as lock 2026-12-24T20:02:08Z; field: ~/LENSIQ-field/evals/golive-g2-1224/relock3/tests/unit/golive-g2-1224.test.js)
+# field only relock3/REASON.txt (lock 2026-12-24T20:02:08Z: no repo file uses it)

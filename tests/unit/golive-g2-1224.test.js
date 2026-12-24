@@ -105,14 +105,14 @@ test("G2 fortune-paid.js reads the one table: no price literal, null shows the n
     globalThis.LENSIQ_FORTUNE_PAID = true;
     for (const [l, want] of [["th", "ราคายังไม่กำหนด"], ["en", "Price not set yet"], ["zh", "价格尚未设定"]]) {
       const lad = P.ladder(l, { monthly: true });
-      assert.equal(lad.length, 4);
+      assert.deepEqual(lad.map(r => r.plan), ["group", "full", "year"]); // relock3 (G3): the disabled Plus (membership) has no row
       for (const r of lad) { assert.equal(r.price, null); assert.ok(r.priceText.includes(want), l + " " + r.plan + ": " + r.priceText); assert.ok(!/\d/.test(r.priceText)); }
     }
     globalThis.LENSIQ_OWNER_VALUES = { prices: { "single-topic": 12, "full-system": 34 } };
     assert.equal(P.PRICES.group, 12); assert.equal(P.PRICES.full, 34); assert.equal(P.PRICES.year, null);
     const lad = P.ladder("th", {});
     assert.match(lad.find(r => r.plan === "group").priceText, /12/); assert.match(lad.find(r => r.plan === "full").priceText, /34/);
-    assert.ok(lad.find(r => r.plan === "plus").priceText.includes("ราคายังไม่กำหนด"));
+    assert.equal(lad.find(r => r.plan === "plus"), undefined, "relock3 (G3): no Plus row while the membership is disabled");
   } finally {
     delete globalThis.LENSIQ_FORTUNE_PAID;
     if (!had) delete globalThis.LENSIQ_OWNER_VALUES;

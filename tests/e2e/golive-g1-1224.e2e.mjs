@@ -148,7 +148,9 @@ export default async function ({ base, launch, check }) {
           const n0 = page.requests.length;
           await page.evaluate(`document.querySelector('[data-lq-offer="full"] [data-lq-buy]').click()`); await sleep(400);
           const a = await page.evaluate(STATE);
-          if (a.opened.length !== 1 || !/(^|\/)pay\/index\.html$/.test(a.opened[0] || "")) bad.push(`${lang} ${p}: opened ${S(a.opened)} (want pay/index.html once)`);
+          // relock3 (golive G3): the address carries the tapped plan and the reading page (chosen plan, way back), nothing else
+          const want = `pay/index.html?plan=full&from=${p}`;
+          if (a.opened.length !== 1 || a.opened[0] !== want) bad.push(`${lang} ${p}: opened ${S(a.opened)} (want ${want} once)`);
           if (a.href !== st.href) bad.push(`${lang} ${p}: this tab navigated to ${a.href}`);
           for (const q of page.requests.slice(n0)) if (q.method !== "GET" || !q.url.startsWith(base)) bad.push(`${lang} ${p}: tap sent ${q.method} ${q.url}`);
           // a group unlock in the other tab: still locked on return

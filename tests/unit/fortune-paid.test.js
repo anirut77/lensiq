@@ -270,7 +270,8 @@ test("(c) every offer: approved price, price text with the currency in the readi
     assert.equal(byPlan("full").length, 1, "one full-reading offer");
     assert.deepEqual(byPlan("full")[0].headings.slice(0, paidGroups.length), paidGroups.map(g => g.title), "full offer lists every paid group");
     assert.equal(byPlan("year").length, Array.isArray(x.res.monthly) && x.res.monthly.length ? 1 : 0, "year offer only with month-by-month content");
-    assert.equal(byPlan("plus").length, 1, "one Plus offer");
+    // re-lock (15) (golive G3, entries 204 / 206): the disabled Plus (membership) is not offered
+    assert.equal(byPlan("plus").length, 0, "no Plus offer while the membership is disabled");
   }
   assert.ok(n >= 500, "offers checked " + n);
 });

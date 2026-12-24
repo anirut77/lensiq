@@ -17,3 +17,9 @@ b257e11f28db3c621107bbd3c2f55db90a9e16deb5af50c7f09524bb017c1d69  tests/e2e/goli
 d3473a3445df6a43d8ca38affa6cfad6c7ca931e55e7eaced1fc97bcbafed3ab  relock2/REASON.txt
 95d489a80f4ef8ea7e055701ca573917a8ce2a7da8b66e6a33b64972371cb448  relock2/tests/unit/golive-g1-1224.test.js
 95d489a80f4ef8ea7e055701ca573917a8ce2a7da8b66e6a33b64972371cb448  tests/unit/golive-g1-1224.test.js  # repo file (same commit as lock 2026-12-24T17:18:43Z; field: ~/LENSIQ-field/evals/golive-g1-1224/relock2/tests/unit/golive-g1-1224.test.js)
+# RE-LOCK relock3 (2026-12-25, branch integ-golive-g3-1225 on integ-golive-g1f-1225 0d648d4a): E3 expects the exact pay address with the tapped plan and the reading page ... full reason: ~/LENSIQ-field/evals/golive-g1-1224/relock3/REASON.txt
+# locked 2026-12-24T20:02:07Z (tools/eval-guard.mjs lock, 2 files)
+6532ef258a8dc5990dbca7b0d1de119f5b762e3eea5987fe63ee53e924040417  relock3/REASON.txt
+34ef18272eadb9b3941081441a89dbabdfd21eddaf5b54e99e792d9fba329549  relock3/tests/e2e/golive-g1-1224.e2e.mjs
+34ef18272eadb9b3941081441a89dbabdfd21eddaf5b54e99e792d9fba329549  tests/e2e/golive-g1-1224.e2e.mjs  # repo file (same commit as lock 2026-12-24T20:02:07Z; field: ~/LENSIQ-field/evals/golive-g1-1224/relock3/tests/e2e/golive-g1-1224.e2e.mjs)
+# field only relock3/REASON.txt (lock 2026-12-24T20:02:07Z: no repo file uses it)

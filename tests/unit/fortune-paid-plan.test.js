@@ -153,9 +153,10 @@ test("conversion a + d: one 49 offer per group with paid depth, price in the but
   const C = await corpus();
   for (const l of LANGS) {
     // re-lock (7), round-3 review: the 199 row shows only when the page can deliver month-by-month content
-    assert.deepEqual(P.ladder(l).map(r => r.plan), ["group", "full", "plus"], "no monthly content: no 199 row");
+    // re-lock (15) (golive G3, entries 204 / 206): the disabled Plus (membership) is not offered, so no 149 row
+    assert.deepEqual(P.ladder(l).map(r => r.plan), ["group", "full"], "no monthly content: no 199 row");
     const ld = P.ladder(l, { monthly: true });
-    assert.deepEqual(ld.map(r => r.plan), ["group", "full", "year", "plus"]);
+    assert.deepEqual(ld.map(r => r.plan), ["group", "full", "year"]);
     for (const r of ld) { assert.equal(r.price, LADDER[r.plan]); assert.ok(r.priceText.includes(String(r.price)), r.priceText); assert.ok(r.label.trim()); }
   }
   for (const x of C.slice(0, 300)) {
@@ -188,7 +189,7 @@ test("conversion b + c: the pre-payment preview lists every paid group's heading
     if (x.f.headline && showHead) assert.ok(pv.madeFor.includes(String(x.f.headline).slice(0, 20)), "the reading's headline (birth data) shown");
     if (x.f.headline && !showHead) assert.ok(!pv.madeFor.includes(String(x.f.headline).slice(0, 12)), `${x.d} ${x.lang}: headline must not be shown`);
     if (x.lang !== "th") assert.ok(!/[\u0E00-\u0E7F]/.test(pv.madeFor.replace(nick || "\u0000", "")), `${x.lang}: Thai text in the made-for line`);
-    assert.deepEqual(pv.ladder.map(r => r.price), [49, 99, 149], "no monthly content: no 199 row");
+    assert.deepEqual(pv.ladder.map(r => r.price), [49, 99], "no monthly content: no 199 row; re-lock (15): no Plus row");
     assert.equal(withSw(true, false, () => P.preview(sp, x.lang, {}, { crisis: true })), null, "no preview in the crisis state");
   }
   assert.ok(n >= 500, "previews " + n);

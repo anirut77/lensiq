@@ -269,7 +269,8 @@ test("C6 fortune-paid.js in beta: nothing locked, no offer, no ladder, no previe
   const res = { lang: "th", domain: "zodiac", sections: [{ id: "work", title: "การงาน", paragraphs: ["หนึ่ง", "สอง", "สาม"] }] };
   withGlobals({ LENSIQ_FORTUNE_PAID: true, LENSIQ_BETA: false }, () => {
     assert.ok(P.offers(sp, "th").length >= 3, "out of beta: offers as before");
-    assert.ok(P.ladder("th", { monthly: true }).length === 4, "out of beta: ladder as before");
+    // relock9 (golive G3, entries 204 / 206): three rows, the disabled Plus (membership) is not offered
+    assert.deepEqual(P.ladder("th", { monthly: true }).map(r => r.plan), ["group", "full", "year"], "out of beta: ladder as before");
     assert.ok(P.preview(sp, "th", null), "out of beta: preview as before");
   });
   for (const lang of ["th", "en", "zh"]) {

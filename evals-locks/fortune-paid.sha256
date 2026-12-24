@@ -69,3 +69,15 @@ ca1aaad2d4e74e4d1b512634342bd6a40044544b8b871054841a3207d2f45e0c  tests/unit/for
 f0b943c6a5fdde80cef19ccd461deb40327b34da8a27dd06c43bcec4ebb9f50e  tests/e2e/fortune-paid.e2e.mjs  # repo file (same commit as lock 2026-12-24T03:22:04Z; field: ~/LENSIQ-field/evals/fortune-paid/relock14/tests/e2e/fortune-paid.e2e.mjs)
 90910c6d3bc9aa1c3fd0b62c143b5ffc5fff6ad925b89dca5f1abb9edd81947c  tests/e2e/fortune-paid-plan.e2e.mjs  # repo file (same commit as lock 2026-12-24T03:22:04Z; field: ~/LENSIQ-field/evals/fortune-paid/relock14/tests/e2e/fortune-paid-plan.e2e.mjs)
 # field only relock14/REASON.txt (lock 2026-12-24T03:22:04Z: no repo file uses it)
+# RE-LOCK relock15 (2026-12-25, branch integ-golive-g3-1225 on integ-golive-g1f-1225 0d648d4a): the disabled Plus (membership) is not offered; only the Plus expectations change ... full reason: ~/LENSIQ-field/evals/fortune-paid/relock15/REASON.txt
+# locked 2026-12-24T20:02:07Z (tools/eval-guard.mjs lock, 5 files)
+55e10f0a9898215c2ab9c2bf07cb169b17e11f2f557cc5b62c7f33555c396131  relock15/REASON.txt
+cfcdd19c3ca1d59f40afa1d61940fef7925166447a970fa6e0e6439f04d6f4a6  relock15/tests/unit/fortune-paid.test.js
+8ef6ba23ff601e5575bdb7efddeacb560bc7579999cdf8a07212e62b859c9cfc  relock15/tests/unit/fortune-paid-plan.test.js
+9df072c5a30053f277c069215068ba3464fdccc7f11fecc35cd32425e969036f  relock15/tests/e2e/fortune-paid.e2e.mjs
+c038411d2a86716fd66fe2b7f0af6d4d08ab595fb76d3e12d8d55d08dec52973  relock15/tests/e2e/fortune-paid-plan.e2e.mjs
+cfcdd19c3ca1d59f40afa1d61940fef7925166447a970fa6e0e6439f04d6f4a6  tests/unit/fortune-paid.test.js  # repo file (same commit as lock 2026-12-24T20:02:07Z; field: ~/LENSIQ-field/evals/fortune-paid/relock15/tests/unit/fortune-paid.test.js)
+8ef6ba23ff601e5575bdb7efddeacb560bc7579999cdf8a07212e62b859c9cfc  tests/unit/fortune-paid-plan.test.js  # repo file (same commit as lock 2026-12-24T20:02:07Z; field: ~/LENSIQ-field/evals/fortune-paid/relock15/tests/unit/fortune-paid-plan.test.js)
+9df072c5a30053f277c069215068ba3464fdccc7f11fecc35cd32425e969036f  tests/e2e/fortune-paid.e2e.mjs  # repo file (same commit as lock 2026-12-24T20:02:07Z; field: ~/LENSIQ-field/evals/fortune-paid/relock15/tests/e2e/fortune-paid.e2e.mjs)
+c038411d2a86716fd66fe2b7f0af6d4d08ab595fb76d3e12d8d55d08dec52973  tests/e2e/fortune-paid-plan.e2e.mjs  # repo file (same commit as lock 2026-12-24T20:02:07Z; field: ~/LENSIQ-field/evals/fortune-paid/relock15/tests/e2e/fortune-paid-plan.e2e.mjs)
+# field only relock15/REASON.txt (lock 2026-12-24T20:02:07Z: no repo file uses it)
