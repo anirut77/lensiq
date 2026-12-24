@@ -342,8 +342,15 @@
   };
   const svgOf = k => '<svg viewBox="0 0 64 64" width="56" height="56" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">' + (SVG[k] || SVG.card) + "</svg>";
 
+  /** the result's own text, without what opening or buying changes */
+  const readingText = e => {
+    const c = e.cloneNode(true);
+    for (const x of c.querySelectorAll("button, .lq-more-body, [data-lq-paid], .lq-deep, .lq-beta")) x.remove();
+    return clean(c.textContent);
+  };
+
   const api = { L, SCI, PAGES, PAGE_OF, ADVICE_FALLBACK, LIMIT, dayKey, hash, energyIndex, energy, cutText, frameModel, withEnergy, sciName, svgOf,
-    SAY, RATES, pickVoice, sayParts, splitLong, personalTokens, personalHit };
+    SAY, RATES, readingText, pickVoice, sayParts, splitLong, personalTokens, personalHit };
 
   /* ================================ browser ================================ */
   if (NODE && !root.document) { module.exports = api; return; }
@@ -363,12 +370,6 @@
   const q = (s, r) => { try { return (r || doc).querySelector(s); } catch (e) { return null; } };
   const vis = e => { if (!e || !e.isConnected) return false; for (let a = e; a; a = a.parentElement) { if (a.hidden) return false; const c = root.getComputedStyle(a); if (c.display === "none" || c.visibility === "hidden") return false; } return true; };
   const txt = e => clean(e ? e.textContent : "");
-  /** the result's text without the deep block / tester box inside it (they change as the reader opens areas, not as a new reading) */
-  const readingText = e => {
-    let s = e ? String(e.textContent || "") : "";
-    try { for (const x of e.querySelectorAll(".lq-deep, .lq-beta")) s = s.replace(String(x.textContent || ""), ""); } catch (err) { /* keep the whole text */ }
-    return clean(s);
-  };
   const noLabel = e => { if (!e) return ""; const c = e.cloneNode(true); const b = c.querySelector("b, strong"); if (b && c.firstElementChild === b) b.remove(); return clean(c.textContent); };
 
   /* what the result says (read only) */
@@ -449,22 +450,25 @@
     let st = state.get(r.root);
     const fresh = !st;
     if (!st) {
-      st = { top: doc.createElement("section"), bot: doc.createElement("div"), key: "", fold: r.fold !== false, text: "" };
+      st = { top: doc.createElement("section"), bot: doc.createElement("div"), key: "", fold: r.fold !== false, text: "", paid: false };
       st.top.className = "lqux-res lqux-top"; st.bot.className = "lqux-res lqux-bot";
       for (const e of [st.top, st.bot]) { e.setAttribute("data-lqux-for", r.root); e.setAttribute("data-lq-no-print", ""); }
       st.top.setAttribute("aria-label", m.words.frame);
       st.bot.addEventListener("click", ev => act(r, ev));
-      // keyboard focus moving into the folded result opens it (not the page's own focus on its heading, tabindex -1)
-      el.addEventListener("focusin", ev => {
+      // focus into the folded result opens it (not the page's own, tabindex -1); a "read more" tap too (iOS)
+      const open = ev => {
         const s = state.get(r.root), f = /** @type {any} */ (ev.target);
-        if (f && f.getAttribute && f.getAttribute("tabindex") === "-1") return;
+        if (ev.type === "click" ? !f.closest(".lq-more") : f.getAttribute("tabindex") === "-1") return;
         if (s && s.fold && s.top.getAttribute("data-fold") === "1") setFold(r, false);
-      });
+      };
+      el.addEventListener("focusin", open); el.addEventListener("click", open);
       state.set(r.root, st);
     }
-    // a new reading folds again; the deep block and the tester box are not the reading (S58, UX issue 171: a deep area that opens
-    // and loads its rows must not fold the reading again)
-    const t = readingText(el); if (!fresh && t !== st.text && r.fold !== false) st.fold = true;
+    // a new reading folds again (S58: not an opened deep area); offers gone = bought: open
+    const t = readingText(el), paid = !!q("[data-lq-paid]", el);
+    if (!fresh && t !== st.text && r.fold !== false) st.fold = true;
+    else if (st.paid && !paid) st.fold = false;
+    st.paid = paid;
     if (!fresh && t !== st.text && SPK.r === r.root) sayStop(); // a new reading: stop reading the old one
     st.text = t;
     if (el.previousElementSibling !== st.top) el.before(st.top);
