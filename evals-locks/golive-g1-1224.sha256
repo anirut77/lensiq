@@ -12,3 +12,8 @@ b257e11f28db3c621107bbd3c2f55db90a9e16deb5af50c7f09524bb017c1d69  relock1/tests/
 a42d5fba5c8842fe9b8bd42d2e86a1c37bf603bbd227c97b8262b9146a1eac1d  tests/unit/golive-g1-1224.test.js  # repo file (same commit as lock 2026-12-24T05:15:31Z; field: ~/LENSIQ-field/evals/golive-g1-1224/relock1/tests/unit/golive-g1-1224.test.js)
 b257e11f28db3c621107bbd3c2f55db90a9e16deb5af50c7f09524bb017c1d69  tests/e2e/golive-g1-1224.e2e.mjs  # repo file (same commit as lock 2026-12-24T05:15:31Z; field: ~/LENSIQ-field/evals/golive-g1-1224/relock1/tests/e2e/golive-g1-1224.e2e.mjs)
 # field only relock1/REASON.txt (lock 2026-12-24T05:15:31Z: no repo file uses it)
+# RE-LOCK relock2 (2026-12-25, branch integ-golive-g1e-1225 on integ-golive-g1d-1224 d2405297): G5 reads --list through a file instead of a pipe (pipe cut at 64 KB by process.exit), same assertion ... full reason: ~/LENSIQ-field/evals/golive-g1-1224/relock2/REASON.txt
+# locked 2026-12-24T17:18:43Z (tools/eval-guard.mjs lock, 2 files)
+d3473a3445df6a43d8ca38affa6cfad6c7ca931e55e7eaced1fc97bcbafed3ab  relock2/REASON.txt
+95d489a80f4ef8ea7e055701ca573917a8ce2a7da8b66e6a33b64972371cb448  relock2/tests/unit/golive-g1-1224.test.js
+95d489a80f4ef8ea7e055701ca573917a8ce2a7da8b66e6a33b64972371cb448  tests/unit/golive-g1-1224.test.js  # repo file (same commit as lock 2026-12-24T17:18:43Z; field: ~/LENSIQ-field/evals/golive-g1-1224/relock2/tests/unit/golive-g1-1224.test.js)

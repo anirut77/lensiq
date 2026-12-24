@@ -318,9 +318,9 @@ test("F6 switch OFF: zero byte change; inert when off on a system page", () => {
     "cat-health.html", "cat-hr.html", "cat-marketing.html", "cat-security.html", "cat-studio.html"].concat(PAGES.map(p => p + ".html"));
   const d = crypto.createHash("sha256");
   for (const f of FILES) d.update(f + "\0" + sha(f) + "\n");
-  assert.equal(d.digest("hex"), "0c4fcf41e0af5da8ea4acd2fa060963bb9b9bcc6b9a6031dfebacda78696258f", "pages + scripts as on main " +
-    "(g1d relock38, CI fix: lensiq-config.js loader merged into the beta block (fewer bytes, same behaviour) + " +
-    "tools/build-site.mjs --list waits for the pipe before exit; " +
+  assert.equal(d.digest("hex"), "a68427a5470ca61f04b69dcb64bed68d21e67108c7781963e82bd365066f493f", "pages + scripts as on main " +
+    "(g1e relock40: tools/build-site.mjs --list change of relock38 taken back (main + the pay/index.html ALLOW line); " +
+    "g1d relock38, CI fix: lensiq-config.js loader merged into the beta block (fewer bytes, same behaviour); " +
     "g1c relock37: lensiq-config.js loads lensiq-pay-unlock.js, not lensiq-pay.js, owner-approved 2026-12-24 entry 204 T2; " +
     "golive-g1 relock36: lensiq-config.js T1 loader + tools/build-site.mjs pay/index.html ALLOW line, owner-approved 2026-12-24 entry 204; " +
     "S44b relock27: lensiq-config.js fortune-deep.js?v=5 in the beta block + ?v=38 on the pages, owner entry 189; " +
