@@ -4,7 +4,8 @@
 // (evals-locks/exam-hall-s2-1225.sha256). The hall page never got the exam-lab fix of 2026-11-20 (exam-s2-load.test.js):
 // the CSP <meta> turns off Chrome's preload scanner, so each script waits for its own round trip, and the two TF.js files
 // (needed only once a camera is opened) hold back exam-hall.js, so "open camera" does nothing until they have arrived.
-//   H1 every page script except TF.js is preloaded in <head>, same URL, before the first script tag; no stray or double preload
+//   H1 every page script except TF.js and lensiq-config.js is preloaded in <head>, same URL, before the first script tag; no stray
+//      or double preload (re-lock 2: lensiq-config.js, the last script, is NOT preloaded: locked deep-* tests pin its site-wide count)
 //   H2 the two TF.js tags stay (exam-face.test.js, unchanged) but are deferred, in order, and not preloaded; no other tag is
 //      deferred or async (the page scripts keep their order)
 //   H3 exam-hall.js waits for TF.js before it asks LQDetect for a backend, and only on the COCO-SSD path
@@ -20,8 +21,10 @@ const tags = [...html.matchAll(/<script src="([^"]+)"([^>]*)><\/script>/g)].map(
 const preloads = [...html.matchAll(/<link rel="preload" as="script" href="([^"]+)">/g)].map(m => m[1]);
 const TF = ["vendor/tfjs/tf.es2017.min.js", "vendor/tfjs/tf-backend-wasm.es2017.min.js"];
 
-test("H1 exam-hall.html: every page script except TF.js is preloaded in <head> with the same URL", () => {
-  const scripts = tags.map(t => t.src).filter(s => !TF.includes(s));
+test("H1 exam-hall.html: every page script except TF.js and the last one is preloaded in <head> with the same URL", () => {
+  const last1 = tags[tags.length - 1].src;
+  assert.match(last1, /^lensiq-config\.js\?v=/, "lensiq-config.js is the last script (nothing waits for it)");
+  const scripts = tags.map(t => t.src).filter(s => !TF.includes(s) && s !== last1);
   assert.ok(scripts.length >= 15, "page scripts found");
   const nav = scripts.find(s => s.startsWith("nav.js?"));
   assert.ok(nav, "nav.js present");

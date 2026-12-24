@@ -10,3 +10,9 @@ b2dfbab41f46311e3aaf1baa089105a8e0ba18456a63dce304a6a4b7bb1cd530  tools/exam-hal
 7363abd5a36fb2f6c661c58b104010a77e32094d6ef9a1e030225ee54e05d3e9  relock1/tests/e2e/exam-hall-s2-1225.e2e.mjs
 7363abd5a36fb2f6c661c58b104010a77e32094d6ef9a1e030225ee54e05d3e9  tests/e2e/exam-hall-s2-1225.e2e.mjs  # repo file (same commit as lock 2026-12-24T17:15:37Z; field: ~/LENSIQ-field/evals/exam-hall-s2-1225/relock1/tests/e2e/exam-hall-s2-1225.e2e.mjs)
 # field only relock1/REASON.txt (lock 2026-12-24T17:15:37Z: no repo file uses it)
+# RE-LOCK relock2 (2026-12-25, branch integ-exam-s71-1225): H1 leaves out lensiq-config.js, the last script (its site-wide count is pinned by eight locked deep-* tests) ... full reason: ~/LENSIQ-field/evals/exam-hall-s2-1225/relock2/REASON.txt
+# locked 2026-12-24T18:07:29Z (tools/eval-guard.mjs lock, 2 files)
+dd1b3944a357c058be700200fe73db1fd5ecf3a1da4c82e1b64fb506a9d8a10d  relock2/REASON.txt
+f6f4cc28acfb58d4fda8edf96ec58cd585dafee5d937796d90dc96726ce020bf  relock2/tests/unit/exam-hall-s2-1225.test.js
+f6f4cc28acfb58d4fda8edf96ec58cd585dafee5d937796d90dc96726ce020bf  tests/unit/exam-hall-s2-1225.test.js  # repo file (same commit as lock 2026-12-24T18:07:29Z; field: ~/LENSIQ-field/evals/exam-hall-s2-1225/relock2/tests/unit/exam-hall-s2-1225.test.js)
+# field only relock2/REASON.txt (lock 2026-12-24T18:07:29Z: no repo file uses it)

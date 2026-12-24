@@ -144,6 +144,9 @@
 // RE-LOCK relock50 (2026-12-25, merge train 4, branch integ-train4-1225 on main 5b42a49b; ~/LENSIQ-field/evals/ux-s10f-art4-1213/relock50/):
 //   F6 pin only: the combined pages + scripts digest a68427a5... -> 0d46f1f0... = main 5b42a49b + crowd.html crowd.js ?v=10 (relock39)
 //   + the ?v literals of medicine / parking / village (relock41). Hash-only; no assertion changed, no pin removed.
+// RE-LOCK relock42 (2026-12-25, slot S71 integ-exam-s71-1225 on main 2e6cd963, owner entry 211 L5): F6's one digest is re-taken with
+//      exactly one changed file, exam-hall.html (exam hall S2: script preloads, deferred TF.js tags, exam-hall.js?v=10).
+//      Only the digest and its message changed; nothing else. Numbered past repo and field.
 "use strict";
 const test = require("node:test");
 const assert = require("node:assert/strict");
