@@ -257,7 +257,8 @@ end state as main. A2 harness re-run on the branch (TF.js now loaded through `lo
 
 ## Exam hall S2 (2026-12-25, branch integ-exam-s71-1225)
 
-Same causes and first fix as exam-lab above: every page script is preloaded. The two TF.js tags stay (locked in
+Same causes and first fix as exam-lab above: every page script is preloaded, except
+`lensiq-config.js` (the last script; locked tests pin its site-wide count). The two TF.js tags stay (locked in
 `exam-face.test.js`) but are deferred; `exam-hall.js` (`tfReady()`) waits for them when the camera opens and loads a failed file again.
 Harness `tools/exam-hall-s2.mjs` and tests locked first (`evals-locks/exam-hall-s2-1225.sha256`); 3 cold runs, median, all counted.
 Source: **synthetic**, emulated mid-range phone, never a real phone. The page stays switched off for customers.
@@ -265,7 +266,7 @@ Source: **synthetic**, emulated mid-range phone, never a real phone. The page st
 | exam-hall | FCP ms (<= 3000) | First control ms (<= 8000) | Camera ms (<= 15000) | Load average | Result |
 |---|---|---|---|---|---|
 | main 2e6cd963 | 3532 | 22792 | 184 | 4.6-7.5 | FAIL |
-| this branch | 2572 | 6394 | 140 | 2.8-7.3 | pass |
+| this branch | 2604 | 6419 | 150 | 5.9-8.4 | pass |
 
 Camera ready uses the fake camera. The detector was not ready within the 120 s cap in any run, before or after: this fix brings
 the controls forward, not the first detection. Results: `~/LENSIQ-field/evals/exam-hall-s2-1225/results/`.
