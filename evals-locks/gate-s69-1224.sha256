@@ -1,0 +1,6 @@
+# locked 2026-12-24T16:30:05Z (tools/eval-guard.mjs lock, 3 files)
+c0aaac2f1b44ce2159e6abcc5dcc52d514cc3daa28784dd100d63ec9151d64f1  gate-s69-1224.test.js
+d4ee208b61e13d2d2ab4b1d802176cea7cf92760d499bd1d3f299c0fe6bea705  gate-s69-1224.e2e.mjs
+7681f6acfc58a258fef9d8c579fff9e7bcf1cf8469096254a2371168cc81a1ee  NOTE.txt
+c0aaac2f1b44ce2159e6abcc5dcc52d514cc3daa28784dd100d63ec9151d64f1  tests/unit/gate-s69-1224.test.js  # repo file (same commit as lock 2026-12-24T16:30:05Z; field: ~/LENSIQ-field/evals/gate-s69-1224/gate-s69-1224.test.js)
+d4ee208b61e13d2d2ab4b1d802176cea7cf92760d499bd1d3f299c0fe6bea705  tests/e2e/gate-s69-1224.e2e.mjs  # repo file (same commit as lock 2026-12-24T16:30:05Z; field: ~/LENSIQ-field/evals/gate-s69-1224/gate-s69-1224.e2e.mjs)
