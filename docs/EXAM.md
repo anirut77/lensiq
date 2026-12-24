@@ -116,6 +116,16 @@ The optional "count faces (experimental)" setting (off by default, per device) r
 the lab engine on the whole frame, 8 faces, boxes only — and only draws and counts on that device: no event, nothing
 sent. Seat signals below do not use faces and are unchanged.
 
+**Edits during an exam (2026-12-25).** An accommodation edit, a dashboard reload (it sends the profiles again) or a seat edit replaces
+the camera page's seat monitor. The new one takes over the room mute, the aisle timer and, for every seat with the same number and
+outline, the time the candidate left, all timers, cooldowns and the learned seated height. A redrawn, renamed or new seat starts new. Starting
+monitoring again starts everything new; so does reloading the camera page itself.
+
+**Detection stopped (2026-12-25).** After 10 failed detection turns in a row while monitoring (`DET_FAIL_N`; about 5 s at 2 turns a second,
+3.3 s at 3, 2 s at 5, longer when failing turns are slow) the camera page says that detection stopped and to check the camera, takes
+the old boxes off, turns the seats grey and shows no seat or people count. The first good turn clears it. Known limits: the dashboard is not told, and a
+detector call that never returns is not counted as a failure.
+
 ### Hall camera placement guide (2026-11-10): how to get every candidate's face ≥ 48 px wide
 
 > **Every number in this section is a calculation, not a measurement.** It is geometry and published interface limits,
