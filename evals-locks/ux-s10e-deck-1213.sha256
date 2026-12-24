@@ -176,3 +176,8 @@ e857d49bcd457a7bcd01ee43edca5b9a73aadffda864d960feba30c5b671d048  tests/unit/ux-
 abb07d9124b94350837c4eb24aab68ed0f418f30559bb38054ae1c2a17e69ea2  relock40/REASON.txt
 a900c8de8f2b6b21052cc4a3a29c553bdcdd65706111c13754697722a2efd4f3  relock40/tests/unit/ux-s10e-deck-1213.test.js
 a900c8de8f2b6b21052cc4a3a29c553bdcdd65706111c13754697722a2efd4f3  tests/unit/ux-s10e-deck-1213.test.js  # repo file (same commit as lock 2026-12-24T17:18:44Z; field: ~/LENSIQ-field/evals/ux-s10e-deck-1213/relock40/tests/unit/ux-s10e-deck-1213.test.js)
+# RE-LOCK relock41 (2026-12-25, branch integ-bazi-s72-1225 on main 2e6cd963, S72 BaZi engine): lek7.html pin, ?v of lifecal.js only; no assertion loosened ... full reason: ~/LENSIQ-field/evals/ux-s10e-deck-1213/relock41/REASON.txt
+# locked 2026-12-24T17:41:36Z (tools/eval-guard.mjs lock, 2 files)
+8de68e616a1f462a3683653f8c064a0bae077c09f4fef1d0600c46149bfd8bf5  relock41/tests/unit/ux-s10e-deck-1213.test.js
+aaf36b00fc83923b1b2933325fed86851c1e0a6ea32354b5f1cbb63379065f02  relock41/REASON.txt
+8de68e616a1f462a3683653f8c064a0bae077c09f4fef1d0600c46149bfd8bf5  tests/unit/ux-s10e-deck-1213.test.js  # repo file (same commit as lock 2026-12-24T17:41:36Z; field: ~/LENSIQ-field/evals/ux-s10e-deck-1213/relock41/tests/unit/ux-s10e-deck-1213.test.js)

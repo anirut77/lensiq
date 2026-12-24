@@ -204,7 +204,7 @@ test("D4 switch OFF: budget pages and cat-* pages keep their bytes; MODULES as o
     "help.html": "75c9c9e7227206170a7483c31f7fa51c2e392d5673491ddc1832f48fbbc9eafd",
     "fortune.html": "fdd7295f2541c625eb1822bd611530c5f867da0fd3a3ec5bc7d73123e4a152c7", // relock7 (S23c: ?v of zh-fortune-hub.js only)
     "tarot.html": "8493d61002eda829b6b469db6396cdacbaee27c0eee8b09423b6bfe810e398e4", // relock7 (S23c: ?v of zh-fortune-tarot.js / zh-kb-siamsee.js only)
-    "lek7.html": "e7ab9ca85d855bf667f01b17d64dc7fca66cdfed0a3e82a6ac5fed63f1d7cc5f", // relock7 (S23c: ?v of zh-fortune-lifecal.js / zh-kb-lifecal.js only)
+    "lek7.html": "1409670031b625436d381806e7ea6ab36f7873df6daf0aad319eee802f6daa93", // relock7 (S23c), relock34 (S72: ?v of lifecal.js only)
     "cat-education.html": "593857c1d16ba67529286995dd3610f5c3b2f7158c1d06c0f495b840349a4dfc",
     "cat-fortune.html": "4b9108b0cda5bbdabf111d9686a3bd612ce53efa393dfc4fe5d1f11e55ca06d8",
     "cat-health.html": "9864d1e41a33c6db3fb270126b15b0a05a8a3eb3e4b058f0e2889ab95ac80588",
