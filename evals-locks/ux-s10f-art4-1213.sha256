@@ -153,3 +153,9 @@ c11cadeda35040a515ed8fc56475f5ba3bf6059e777dc7e9a97542e98982011a  relock35/tests
 d3215091bb1b4db4a077a81889310e17f30ad475215b94009baca86757bf6745  relock35/REASON.txt
 c11cadeda35040a515ed8fc56475f5ba3bf6059e777dc7e9a97542e98982011a  tests/unit/ux-s10f-art4-1213.test.js  # repo file (same commit as lock 2026-12-23T09:21:26Z; field: ~/LENSIQ-field/evals/ux-s10f-art4-1213/relock35/tests/unit/ux-s10f-art4-1213.test.js)
 # field only relock35/REASON.txt (lock 2026-12-23T09:21:26Z: no repo file uses it)
+# RE-LOCK relock42 (2026-12-25, branch integ-exam-s71-1225 on main 2e6cd963, S71 exam hall S2: F6 digest, one changed file exam-hall.html) ... full reason: ~/LENSIQ-field/evals/ux-s10f-art4-1213/relock42/REASON.txt
+# locked 2026-12-24T18:07:29Z (tools/eval-guard.mjs lock, 2 files)
+5598cb98cf32e458fc986125ffe3a058136691a8c84228ca3b01c7a9a811b5da  relock42/tests/unit/ux-s10f-art4-1213.test.js
+a846a083bc112dcb49bdaae0a2c0305618e6a5052268019527aa8df266c34d9b  relock42/REASON.txt
+5598cb98cf32e458fc986125ffe3a058136691a8c84228ca3b01c7a9a811b5da  tests/unit/ux-s10f-art4-1213.test.js  # repo file (same commit as lock 2026-12-24T18:07:29Z; field: ~/LENSIQ-field/evals/ux-s10f-art4-1213/relock42/tests/unit/ux-s10f-art4-1213.test.js)
+# field only relock42/REASON.txt (lock 2026-12-24T18:07:29Z: no repo file uses it)
