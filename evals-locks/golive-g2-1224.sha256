@@ -1,0 +1,7 @@
+# locked 2026-12-24T03:21:54Z (tools/eval-guard.mjs lock, 3 files)
+6cc0efafa1d5b6b64576ac0cf1c4258d050f577f8f432f487eb13c53fcc249f0  golive-g2-1224.test.js
+fbc5ee3bea9ebe4e8dc3ed9a240bdee8da2c4e0ebc49214682cc418109b7d23c  golive-g2-booth-1224.e2e.mjs
+86a190b96922ff3d191d7097251ef3aea8249334bad16e4ca04d9a2586c73846  NOTE.txt
+6cc0efafa1d5b6b64576ac0cf1c4258d050f577f8f432f487eb13c53fcc249f0  tests/unit/golive-g2-1224.test.js  # repo file (same commit as lock 2026-12-24T03:21:54Z; field: ~/LENSIQ-field/evals/golive-g2-1224/golive-g2-1224.test.js)
+fbc5ee3bea9ebe4e8dc3ed9a240bdee8da2c4e0ebc49214682cc418109b7d23c  tests/e2e/golive-g2-booth-1224.e2e.mjs  # repo file (same commit as lock 2026-12-24T03:21:54Z; field: ~/LENSIQ-field/evals/golive-g2-1224/golive-g2-booth-1224.e2e.mjs)
+# field only NOTE.txt (lock 2026-12-24T03:21:54Z: no repo file uses it)
