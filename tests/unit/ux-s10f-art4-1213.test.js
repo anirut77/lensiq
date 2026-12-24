@@ -137,6 +137,10 @@
 //   ~/LENSIQ-field/evals/ux-s10f-art4-1213/relock39/): F6 pin only: the combined pages + scripts digest 14f9828a... -> 38477d14...
 //   only: crowd.html crowd.js?v=9 -> ?v=10 (checked: no other byte of the listed files differs from main 2e6cd963).
 //   relock36-38 belong to the unmerged go-live branches. No assertion changed, no pin removed.
+// RE-LOCK relock41 (2026-12-25, slot S69, branch integ-gate-s69-1224 on main 2e6cd963, Gate honesty fixes, owner entries 207 / 211;
+//   ~/LENSIQ-field/evals/ux-s10f-art4-1213/relock41/): F6 pin only: the combined pages + scripts digest 14f9828a... -> 892838d1...:
+//   medicine.html, parking.html and village.html, each only in ?v literals (lensiq-plate.js ?v=7, gate-kit.js ?v=7, gate-rules.js ?v=2,
+//   medicine.js ?v=7; checked: no other byte of the listed files differs from main 2e6cd963). No assertion changed, no pin removed.
 "use strict";
 const test = require("node:test");
 const assert = require("node:assert/strict");
