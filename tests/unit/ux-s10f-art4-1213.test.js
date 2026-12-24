@@ -147,6 +147,9 @@
 // RE-LOCK relock42 (2026-12-25, slot S71 integ-exam-s71-1225 on main 2e6cd963, owner entry 211 L5): F6's one digest is re-taken with
 //      exactly one changed file, exam-hall.html (exam hall S2: script preloads, deferred TF.js tags, exam-hall.js?v=10).
 //      Only the digest and its message changed; nothing else. Numbered past repo and field.
+// RE-LOCK relock43 (2026-12-25, branch integ-exam-fix-1225 on integ-exam-s71-1225 67129697): F6's one digest is re-taken; changed
+//      files exam.html, exam-hall.html, exam-lab.html, ?v= only (lensiq-exam.js 13, zh-exam.js 15, exam-hall.js 11).
+//      Only the digest and its message changed; nothing else.
 "use strict";
 const test = require("node:test");
 const assert = require("node:assert/strict");
