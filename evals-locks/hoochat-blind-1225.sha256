@@ -1,0 +1,7 @@
+# locked 2026-12-24T16:52:15Z (tools/eval-guard.mjs lock, 6 files)
+aae08bacb512bb36e7c26fac08440ee0bc7c4d66c32b08ccb2b47dd373d42d05  testset-6/testset-6.jsonl
+6b447fd4192b39b9cec3aa64fc458d170c77784852a0dc38f35449b2d39a1887  gen-testset-6.cjs
+79b05a1b7c25f70bda8e98ae2816ca0be2f98ae5c04b44234bfe8b71666760f6  reword-1.json
+16e0a56a780164546b114bb2cd420836ba7936b1fd22f864de0a57af26d5f664  leak-check.mjs
+16c6e7fc03b4c6049e2a49c5f6a521a6a17e99793418dab50be8b6a1f8c93e9d  measure-groups.mjs
+2e379971b51c6f8c35a21caabcccb76ad95a9371ce7beb83dc9884a134765b81  NOTE.txt
