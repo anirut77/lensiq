@@ -166,3 +166,8 @@ e857d49bcd457a7bcd01ee43edca5b9a73aadffda864d960feba30c5b671d048  tests/unit/ux-
 06df8b5b5e21565753daa26d17b6e7d0e5667d254ac37f10ce57ca465bb5d0c4  relock38/tests/unit/ux-s10e-deck-1213.test.js
 06df8b5b5e21565753daa26d17b6e7d0e5667d254ac37f10ce57ca465bb5d0c4  tests/unit/ux-s10e-deck-1213.test.js  # repo file (same commit as lock 2026-12-24T05:15:31Z; field: ~/LENSIQ-field/evals/ux-s10e-deck-1213/relock38/tests/unit/ux-s10e-deck-1213.test.js)
 # field only relock38/REASON.txt (lock 2026-12-24T05:15:31Z: no repo file uses it)
+# RE-LOCK relock39 (2026-12-24, branch integ-golive-g1d-1224 on 4571e168): g1d CI fix (entry 204 work), hash-only re-pin ... full reason: ~/LENSIQ-field/evals/ux-s10e-deck-1213/relock39/REASON.txt
+# locked 2026-12-24T15:47:53Z (tools/eval-guard.mjs lock, 2 files)
+4d4e5fa1725684c916ec0cbd554294a12abcdf8ad2eef9327edeae6017c11901  relock39/REASON.txt
+5165192187cd20d000185c404981c95b3184c7eba23b85a325fc83505b8671d0  relock39/tests/unit/ux-s10e-deck-1213.test.js
+5165192187cd20d000185c404981c95b3184c7eba23b85a325fc83505b8671d0  tests/unit/ux-s10e-deck-1213.test.js  # repo file (same commit as lock 2026-12-24T15:47:53Z; field: ~/LENSIQ-field/evals/ux-s10e-deck-1213/relock39/tests/unit/ux-s10e-deck-1213.test.js)

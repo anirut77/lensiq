@@ -374,12 +374,14 @@ test("K9 readings byte-identical: tarot / share / brand / switch files unchanged
     "lensiq-ux-today.js": "a317e3b747d9f5877d4811db2de464b90e2fcd29d411b9c5b3d420de4e4a03eb",
     // relock39 (owner-approved 2026-12-24, entry 204): re-pinned only, lensiq-config.js: T1 loader (fortune-paid.js + pay check when LENSIQ_FORTUNE_PAID is true)
     // relock40 (g1c, owner-approved 2026-12-24 (entry 204) T2): re-pinned only, lensiq-config.js loads lensiq-pay-unlock.js, not lensiq-pay.js
-    "lensiq-config.js": "5e0948a1ebd7b842f84194352c42d0b3652b7e3a8c03fc23179f13fc0c197cc9",
+    // relock41 (g1d CI fix, 2026-12-24): re-pinned only, lensiq-config.js: the T1/T2 loader merged into the beta block, 974 bytes fewer, same behaviour
+    "lensiq-config.js": "771ec374a7393da5ce4479d7ee3f6c3d4a0ec423caa9cca2e6278ff1de77b626",
     "nav.js": "a845a62e0b65b9957e5bdcfba15b8303a39072ab9e372c1dc0254c347e6fd3f0",
     // RE-LOCK 5: build-site.mjs re-pinned to its owner-approved bytes (inbox 132 item 4: fakjai/ + art/ on the test site only)
     // relock25 (S42h, owner entry 176, parked 151): build-site re-pinned: deep/ system segment [a-z][a-z0-9]* (lek7), nothing else
     // relock39 (owner-approved 2026-12-24, entry 204): re-pinned only, build-site.mjs: one ALLOW line pay/index.html (O9)
-    "tools/build-site.mjs": "31c75c2cf6539738ac55401ab8e38b0f8585b2c4bef562c597be3c3c7aef5105"
+    // relock41 (g1d CI fix, 2026-12-24): re-pinned only, build-site.mjs: --list waits for the pipe before exit (same text)
+    "tools/build-site.mjs": "5b92aab9e1b2517d393f6f4888635708e3c9d5b1d7c4bc54af1ab06525ab7d07"
   };
   for (const [f, h] of Object.entries(PIN)) assert.equal(sha(f), h, f + " bytes as on main 029139dc (build-site: S15 relock5)");
   const plain = v => JSON.stringify(v, (k, x) => (typeof x === "function" ? "fn:" + x.length : x));
