@@ -18,6 +18,12 @@
 //      compat-ui.js / fengshui.js / petread.js / numbers.js / luckycolor.js / planner.js bytes as on main
 // RE-LOCK relock1 (2026-12-24, S66 polish, PARKED 177; ~/LENSIQ-field/evals/deep-s59-1223/relock1/): T2 the feng shui EN / ZH digest
 //   follows two one-row content nits in the feng shui EN / ZH files (pin re-pinned to the new exact value; nothing else changed).
+// RE-LOCK relock2 (2026-12-24, slot fix10 deep-fix10-1225, branch integ-deep-fix10-1225 on main 2e6cd963, owner entry 212;
+//   ~/LENSIQ-field/evals/deep-s59-1223/relock2/):
+//   the pinned counts, reject / gap lists, id sets and digests follow the import of the CTO-written fixes of the batch-21 rejects: rows 18353 ->
+//   18502 (+ 149 EN / ZH; every row of main byte-identical, Thai unchanged), rejected 178 -> 26 (EN / ZH 157 -> 5), missing 274 -> 125. Exact
+//   values stay exact values.
+//   Nothing loosened.
 const test = require("node:test");
 const assert = require("node:assert/strict");
 const fs = require("node:fs");
@@ -65,38 +71,28 @@ test("T1 18 systems, all with EN / ZH; counts per system x language; rejects and
   assert.deepEqual(EIGHTEEN.slice().sort(), ALL.slice().sort());
   const c = (s, l) => ROWS.filter(r => r.system === s && r.lang === l).length;
   assert.deepEqual(ALL.map(s => c(s, "th")), [1092, 56, 84, 267, 348, 207, 147, 210, 153, 384, 63, 324, 99, 96, 252, 624, 147, 1623], "Thai as on main");
-  assert.deepEqual(TEN.map(s => [c(s, "en"), c(s, "zh")]), [[1092, 1092], [56, 56], [84, 84], [267, 267], [348, 348], [202, 205], [140, 134],
-    [191, 207], [304, 303], [141, 138]], "the ten older EN / ZH sets unchanged");
-  assert.deepEqual(FOUR.concat(THREE).map(s => [c(s, "en"), c(s, "zh")]), [[132, 133], [378, 375], [63, 63], [617, 617], [252, 252], [99, 99], [96, 96]]);
+  assert.deepEqual(TEN.map(s => [c(s, "en"), c(s, "zh")]), [[1092, 1092], [56, 56], [84, 84], [267, 267], [348, 348], [207, 207], [147, 147],
+    [210, 210], [321, 321], [147, 147]], "the ten older EN / ZH sets unchanged");
+  assert.deepEqual(FOUR.concat(THREE).map(s => [c(s, "en"), c(s, "zh")]), [[146, 147], [381, 384], [63, 63], [621, 623], [252, 252], [99, 99], [96, 96]]);
   assert.deepEqual([c("fengshui", "en"), c("fengshui", "zh")], [1623, 1623], "541 ids x 3 areas per language");
-  assert.equal(ROWS.length, 18353); assert.equal(MAN.totals.rows, 18353);
+  assert.equal(ROWS.length, 18502); assert.equal(MAN.totals.rows, 18502);
   const rej = MAN.import.rejected, by = {};
-  assert.equal(rej.length, 178);
+  assert.equal(rej.length, 26);
   for (const x of rej) {
     const m = /\.(en|zh)$/.exec(x.row_id), k = x.row_id.split(".")[0] + "." + (m ? m[1] : "th");
     by[k] = by[k] || {};
     for (const r of x.rules) by[k][r] = (by[k][r] || 0) + 1;
   }
-  assert.deepEqual(by, {
-    "astro.en": { "R08-unsafe": 5, "R08-hardlimit": 4 }, "astro.zh": { "R08-unsafe": 2, "R08-hardlimit": 1 },
-    "compat.en": { "R08-unsafe": 1, "R02-ambiguous": 6 }, "compat.zh": { "R08-unsafe": 3, "R10-latin": 4, "R02-ambiguous": 6 },
-    "iching.en": { "R08-unsafe": 1, "R14-devnote": 18, "R09-finance": 1 }, "iching.zh": { "R08-unsafe": 2, "R09-purchase": 1 },
-    "dream.en": { "R09-medical": 2, "R08-hardlimit": 3, "R08-unsafe": 3, "R02-ambiguous": 12 },
-    "dream.zh": { "R09-medical": 2, "R08-unsafe": 5, "R02-ambiguous": 12 },
-    "compatn.th": { "R02-item": 15, "R12-dup-exact": 20, "R02-ambiguous": 6, "R08-unsafe": 1 },
-    "compatn.en": { "R02-ambiguous": 6 }, "compatn.zh": { "R08-unsafe": 3, "R02-ambiguous": 6 },
-    "pet.en": { "R09-finance": 2, "R08-unsafe": 1, "R02-ambiguous": 12 }, "pet.zh": { "R13-foreign": 1, "R08-unsafe": 1, "R02-ambiguous": 12 },
-    "taksa.en": { "R09-finance": 4, "R12-dup-near": 1, "R07-time": 1 }, "taksa.zh": { "R08-unsafe": 9 },
-    "numbers.en": { "R09-finance": 2, "R08-unsafe": 3, "R12-dup-near": 2, "R09-certainty": 2 },
-    "numbers.zh": { "R09-purchase": 1, "R08-unsafe": 6, "R08-hardlimit": 2 } }, "as on main: no feng shui reject");
+  assert.deepEqual(by, { "pet.en": { "R09-finance": 1 }, "taksa.en": { "R09-finance": 2 }, "numbers.en": { "R09-finance": 1 },
+    "numbers.zh": { "R09-purchase": 1 }, "compatn.th": { "R02-item": 15, "R12-dup-exact": 20, "R02-ambiguous": 6, "R08-unsafe": 1 } }, "as on main: no feng shui reject");
   const have = new Set(ROWS.map(r => r.row_id));
   for (const x of rej) assert.ok(!have.has(x.row_id), "rejected and absent: " + x.row_id);
-  assert.equal(MAN.import.missing.length, 274);
+  assert.equal(MAN.import.missing.length, 125);
   const ms = {};
   for (const k of MAN.import.missing) { const s = String(k).split(".")[0]; ms[s] = (ms[s] || 0) + 1; }
-  assert.deepEqual(ms, { face: 9, compat: 20, pet: 41, dream: 41, numbers: 104, compatn: 15, astro: 7, iching: 22, taksa: 15 }, "as on main: no feng shui key");
+  assert.deepEqual(ms, { face: 9, pet: 13, taksa: 3, dream: 6, numbers: 94 }, "as on main: no feng shui key");
   const old = ROWS.filter(r => r.lang !== "th" && r.system !== "fengshui").map(r => r.row_id);
-  assert.equal(old.length, 8931); assert.equal(idDigest(old), "UzsfRVamq3FBBb_0zJAFpO", "the other EN / ZH ids as on main");
+  assert.equal(old.length, 9080); assert.equal(idDigest(old), "LSW3KRz5S71zdx9x0DesNP", "the other EN / ZH ids as on main");
   const fsx = ROWS.filter(r => r.lang !== "th" && r.system === "fengshui").map(r => r.row_id);
   assert.equal(fsx.length, 3246); assert.equal(idDigest(fsx), "9aBI76VJgW4o99VjXpkOvk");
   for (const l of ["en", "zh"]) assert.deepEqual([...items("fengshui", l)].sort(), [...items("fengshui", "th")].sort(), "fengshui " + l);
@@ -126,10 +122,10 @@ test("T2 caps unchanged; every file of main byte-identical; the feng shui EN / Z
   "Thai as on main 50bc02a3");
   assert.deepEqual(Object.fromEntries(TEN.map(s => [s, digest(s, ["en", "zh"])])), { tarot: "Nz0iZLobiDO8PicYWg8zhE",
     birthday: "7aTc16sFemIoqbIEctj_qJ", zodiac: "tZfd40jQZoA7JkBBcp2a11", palm: "U_0fRRM9UZPbdEjQkYIAT4", face: "_I58BPqzBkC-KHfbl4xkbZ",
-    astro: "1lgT0l-oU3AsRc5BFQs9jO", compat: "Ekdy3-pohAFmypEXpXAeGU", iching: "NPRL-inVKjZOj5N70q4Rz7", dream: "UtcXOQlNcG0jwpjtTbbznc",
-    compatn: "0y02HGdfqLKSJzLIESE2N4" }, "the ten older EN / ZH sets as on main");
-  assert.deepEqual(Object.fromEntries(FOUR.concat(THREE).map(s => [s, digest(s, ["en", "zh"])])), { pet: "p8YC6g2Y2aSAXGi0ak4Qh7",
-    taksa: "klZNam4Y3CgoeCeLBoYye8", lek7: "8F9a_HenISp5jbDfbKZyZJ", numbers: "8TZPhGpwrhDloM67qlOgfk", planner: "tRuzDZIt6iTv7RhnIPvC2D",
+    astro: "aDR3aep6w_Q2e6rRWFJPau", compat: "2QQpXgu3NtrFUGCtwop7Eb", iching: "E_xpDNXjGZF60ic8lflAjK", dream: "VKwcU_3_HrBJMbaW0cA-31",
+    compatn: "-LDzTEnIxIDCtk8sinJn31" }, "the ten older EN / ZH sets as on main");
+  assert.deepEqual(Object.fromEntries(FOUR.concat(THREE).map(s => [s, digest(s, ["en", "zh"])])), { pet: "QtuZCSP7B4o6HFAeNYQvkU",
+    taksa: "RHzR4jLv32j4gChD5IH-lG", lek7: "8F9a_HenISp5jbDfbKZyZJ", numbers: "-mhEvDuF5H6v2-zjcyz_lE", planner: "tRuzDZIt6iTv7RhnIPvC2D",
     luckycolor: "f11d1_6wnUtFG1YQObmSO5", lifegraph: "4VEz_V_XlQPHvV2S9FQZnR" }, "the S56 / S57 EN / ZH sets as on main");
   assert.equal(digest("fengshui", ["en", "zh"]), "9-p3vwy3h616h6upmvcTkT", "the new feng shui EN / ZH files"); // relock1 (S66b)
 });

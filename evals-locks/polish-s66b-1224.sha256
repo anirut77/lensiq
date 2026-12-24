@@ -3,3 +3,9 @@
 c2d9b67afdeee38d45aff2c56ca3f982b65587e6848b443f4b90422489994bf8  NOTE.txt
 9f45576835e670ba841c22961a60023b7a7d4d5c818444dab161e714e72c1c81  tests/unit/polish-s66b-1224.test.js  # repo file (same commit as lock 2026-12-24T00:04:56Z; field: ~/LENSIQ-field/evals/polish-s66b-1224/polish-s66b-1224.test.js)
 # field only NOTE.txt (lock 2026-12-24T00:04:56Z: no repo file uses it)
+# RE-LOCK relock1 (2026-12-24, slot fix10 deep-fix10-1225, branch integ-deep-fix10-1225 on main 2e6cd963, owner entry 212): P3 the base total moves by the 194244 bytes of the 149 new fix10 rows; the 16-byte window is unchanged ... full reason: ~/LENSIQ-field/evals/polish-s66b-1224/relock1/REASON.txt
+# locked 2026-12-24T16:17:27Z (tools/eval-guard.mjs lock, 2 files)
+2979f4d02b4681e2f0495d50c103f4bbddd4bddf1934e713f9f52f235b9dfd21  relock1/tests/unit/polish-s66b-1224.test.js
+4fe3aa87e1ca420d45effa49822cb2750a2384cbf1444e31363ea76845847244  relock1/REASON.txt
+2979f4d02b4681e2f0495d50c103f4bbddd4bddf1934e713f9f52f235b9dfd21  tests/unit/polish-s66b-1224.test.js  # repo file (same commit as lock 2026-12-24T16:17:27Z; field: ~/LENSIQ-field/evals/polish-s66b-1224/relock1/tests/unit/polish-s66b-1224.test.js)
+# field only relock1/REASON.txt (lock 2026-12-24T16:17:27Z: no repo file uses it)
