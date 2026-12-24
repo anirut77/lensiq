@@ -424,6 +424,18 @@ money has not been checked with the bank. `methodOf(id)` tells a slip unlock fro
 Tests: `tests/unit/pay-s61c-1223.test.js`, `tests/e2e/pay-s61c-1223.e2e.mjs` (the S61 sets still pass unchanged). A future
 automatic check by a slip-check service is a design note only: `docs/PAY-SLIP-VERIFY-DESIGN.md` (no provider named, no calls).
 
+### Booth operator panel, `LENSIQ_BOOTH_PANEL` (slot B1, 2026-12-25)
+
+`pay-booth.js` (loaded last by `pay/index.html`, by no other page) + `pay-booth.css` (loaded only while the panel is on). **Off by
+default**: it needs `window.LENSIQ_BOOTH_PANEL = true` (literal true; add the line above `LENSIQ_PAY_ON` in `lensiq-pay-config.js`),
+`LENSIQ_PAY_ON`, and a booth: `?booth` / `?kiosk` on the pay page or on the reading page that opened it, or `LENSIQ_SHARED_DEVICE`. A
+customer's own phone never shows it. Phone: a block that stays on top; from 760 px: a column on the left.
+
+One large status (choose / not on sale / waiting for payment / PIN / unlocked by slip: check the money / unlocked), the reading and
+amount, the next action in the page language, plus a Thai line for the staff in EN / ZH. A view only: it reads what `pay.js` drew;
+prices, PIN check and unlock rules are unchanged, and it never says that money arrived. Undo: remove the line.
+Tests: `tests/unit/booth-b1-1225.test.js`, `tests/e2e/booth-b1-1225.e2e.mjs`. Print cards: docs/OWNER-VALUES.md §2.
+
 ### Go-live T1 + T2 + O9 (owner entries 204 / 205, 2026-12-24; branch integ-golive-g1-1224)
 
 All three still sit behind OFF switches (`LENSIQ_FORTUNE_PAID`, `LENSIQ_PAY_ON` stay false in the shipped files).
