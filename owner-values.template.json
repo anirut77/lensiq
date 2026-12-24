@@ -1,0 +1,16 @@
+{
+  "_comment": "Copy to owner-values.local.json (git-ignored) and fill in. Placeholders only in this template. prices: baht per reading, null = not set; membership / full-year / goal-plan are not on sale and must stay null. vatIncluded: true / false / null (not decided). Doc: docs/OWNER-VALUES.md",
+  "promptpayId": "PROMPTPAY_ID_PLACEHOLDER",
+  "staffPin": "STAFF_PIN_PLACEHOLDER",
+  "vatIncluded": null,
+  "prices": {
+    "single-topic": null,
+    "full-system": null,
+    "bundle-3": null,
+    "couple": null,
+    "tourist": null,
+    "membership": null,
+    "full-year": null,
+    "goal-plan": null
+  }
+}
