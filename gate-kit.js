@@ -7,7 +7,7 @@
  *     kit.cfg() / kit.setCfg(patch)      settings (localStorage `${ns}-cfg`: numbers / names only, never images)
  *     kit.store                           IndexedDB `${ns}` (memory fallback): records {id, kind, at, ...}
  *                                         kinds: ev (gate event) · img (plate crop, optional, 7-30 d) · rc (receipt) · au (audit)
- *                                         · chk (accuracy row) · shift · page lists (res / deny / pass / mpass / shop)
+ *                                         · aub (last au entry retention removed: seq + hash) · chk (accuracy row) · shift · page lists (res / deny / pass / mpass / shop)
  *     kit.mountSetup(el)                  PDPA notice + operator acknowledgement (camera stays off until acknowledged)
  *     kit.mountLane(el, {actions, onRead, onAction, moto})   camera / demo source, tap-to-crop, auto-read, guard confirm
  *     kit.mountRetention(el) · kit.mountCheck(el) · kit.mountAudit(el) · kit.correct(ev, field, to, why)
@@ -278,18 +278,27 @@
     /* ---- retention: runs at start and every hour ---- */
     kit.purge = () => {
       const r = LP.purge(store.list(), Date.now(), { imgDays: C.imgDays, logDays: C.logDays, receiptYears: C.receiptYears });
-      r.drop.forEach(x => store.del(x.id));
-      return r.drop.length;
+      // corrections leave from the old end only, and the last one removed is remembered: the chain still verifies after it
+      const old = new Set(r.drop.filter(x => x.kind === "au").map(x => x.id));
+      let b = null;
+      for (const a of kit.audit()) { if (!old.has(a.id)) break; b = a; }
+      if (b) store.put({ id: "au-base", kind: "aub", at: Date.now(), seq: b.seq, hash: b.hash });
+      const drop = r.drop.filter(x => x.kind !== "au" || (b && x.seq <= b.seq));
+      drop.forEach(x => store.del(x.id));
+      return drop.length;
     };
     store.ready.then(() => { kit.purge(); setInterval(kit.purge, 3600000); });
 
     /* ---- append-only correction audit ---- */
     kit.audit = () => store.list("au").sort((a, b) => a.seq - b.seq);
+    const auditAdd = e => {
+      const x = LP.auditAppend(kit.audit(), e, store.get("au-base"));
+      return store.put({ id: "au-" + String(x.seq).padStart(7, "0"), kind: "au", ...x });
+    };
     kit.correct = (ev, field, to, why) => {
       const from = ev[field];
       if (String(from == null ? "" : from) === String(to == null ? "" : to)) return null;
-      const e = LP.auditAppend(kit.audit(), { ref: ev.id, field, from, to, by: kit.operator(), why: why || "" });
-      store.put({ id: "au-" + String(e.seq).padStart(7, "0"), kind: "au", ...e });
+      const e = auditAdd({ ref: ev.id, field, from, to, by: kit.operator(), why: why || "" });
       ev[field] = to; ev.edited = true; store.put(ev);
       return e;
     };
@@ -438,7 +447,7 @@
       function demoNext() {
         const list = W.__LQ_DEMO_PLATES || DEMO_PLATES, [t, p, sty] = list[st.demoI++ % list.length];
         drawDemo(demo, t, p, { night: st.demoI % 4 === 0, ...(sty || {}) });
-        drawBox(null);
+        st.box = null; drawBox(null);
       }
       $("#gkCamBtn").addEventListener("click", () => (st.source === "cam" ? stopCam() : startCam()));
       $("#gkDemoBtn").addEventListener("click", async () => {
@@ -576,6 +585,7 @@
       // ---- confirm panel ----
       function setRead(read) {
         st.read = read; st.tick = null;
+        if (!read) st.box = null; // this car is done: a box the guard tapped is not used for the next one
         $("#gkPlate").value = read ? LP.format(read.key) : "";
         if (read && read.province) $("#gkProv").value = read.province;
         $("#gkSugg").innerHTML = read ? T("gk.conf.sugg", "ระบบเสนอ") + " " + plateHTML(read.key, read.chars) + (read.low && read.low.length ? ` <small>${esc(T("gk.conf.low", "ตัวที่ขีดเส้นใต้ ระบบไม่มั่นใจ"))}</small>` : "") + leadHTML(read) : "";
@@ -641,8 +651,8 @@
         if (ev === false) return; // the page refused (e.g. payment not finished)
         if (ev && ev.id) {
           if (auto && fin.edited) { // keep what the system suggested next to what the guard confirmed (append-only)
-            const e1 = LP.auditAppend(kit.audit(), { ref: ev.id, field: "plate", from: auto.key + (auto.province ? "/" + auto.province : ""), to: c.key + (c.province ? "/" + c.province : ""), by: kit.operator(), why: "confirm" });
-            store.put({ id: "au-" + String(e1.seq).padStart(7, "0"), kind: "au", ...e1 });
+            auditAdd({ ref: ev.id, field: "plate", from: auto.key + (auto.province ? "/" + auto.province : ""), to: c.key + (c.province ? "/" + c.province : ""), by: kit.operator(), why: "confirm" });
+            if (kit.renderAudit) kit.renderAudit();
           }
           if (auto && C.keepCrops) saveCrop(ev.id);
           if (auto && kit.checking && kit.checking()) kit.addCheck({ read: auto.key, truth: c.key, ok: st.tick == null ? null : st.tick, provRead: auto.province, provTruth: c.province,
@@ -705,7 +715,7 @@
     /* ---------------- audit view ---------------- */
     kit.mountAudit = (el) => {
       const render = () => {
-        const a = kit.audit(), v = LP.auditVerify(a);
+        const a = kit.audit(), v = LP.auditVerify(a, store.get("au-base"));
         el.innerHTML = `<h3 data-i18n="gk.au.h">บันทึกการแก้ไข (เพิ่มได้อย่างเดียว)</h3>
           <p class="gk-valid" data-kind="${v.ok ? "ok" : "err"}">${esc(v.ok ? T("gk.au.ok", "ตรวจสายบันทึกแล้ว: ไม่มีการแก้ย้อนหลัง ({n} รายการ)", { n: a.length }) : T("gk.au.bad", "สายบันทึกขาดที่รายการ {n} — มีการแก้หรือลบย้อนหลัง", { n: v.bad }))}</p>
           <div class="table-wrap"><table class="gk-table"><thead><tr><th>#</th><th data-i18n="gk.col.time">เวลา</th><th data-i18n="gk.col.field">รายการ</th><th data-i18n="gk.col.from">เดิม</th><th data-i18n="gk.col.to">แก้เป็น</th><th data-i18n="gk.col.by">ผู้แก้</th></tr></thead>
@@ -715,6 +725,7 @@
       };
       kit.renderAudit = render;
       render();
+      store.ready.then(render); // the stored log is read after the page is built (and after the start-up purge)
       window.addEventListener("lq-lang", render);
     };
 

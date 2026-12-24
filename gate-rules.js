@@ -169,11 +169,11 @@
     return { code, house: String(o.house || ""), key: p && p.ok ? p.key : "", province: o.province || "", name: String(o.name || "").slice(0, 60),
       from: +o.from || Date.now(), to: +o.to || Date.now() + DAY, uses: o.uses == null ? 1 : Math.max(0, +o.uses), used: 0, at: Date.now() };
   }
-  /** visitors who entered on a pass and are still inside after pass.to (+ graceMin) */
+  /** visitors who entered on a pass and are still inside after pass.to (+ graceMin); a refused car did not pass the gate */
   function overstays(passes, events, now, graceMin = 15) {
     const out = [];
     for (const p of passes || []) {
-      const ev = (events || []).filter(e => e.pass === p.code).sort((a, b) => a.at - b.at);
+      const ev = (events || []).filter(e => e.pass === p.code && e.how !== "refused").sort((a, b) => a.at - b.at);
       const last = ev[ev.length - 1];
       if (last && last.dir === "in" && now > (p.to || 0) + graceMin * MIN) out.push({ pass: p, since: last.at, overMin: Math.floor((now - p.to) / MIN) });
     }
