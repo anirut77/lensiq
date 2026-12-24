@@ -372,11 +372,13 @@ test("K9 readings byte-identical: tarot / share / brand / switch files unchanged
     // (P'Hoo / 胡哥, "วันควรระวัง", "Coming soon" / "即将推出"); every other pin unchanged
     "lensiq-ux-brand.js": "a76248ec565c797f5e4f3eb706abc28303666d583185656fb7da077bc8d45827",
     "lensiq-ux-today.js": "a317e3b747d9f5877d4811db2de464b90e2fcd29d411b9c5b3d420de4e4a03eb",
-    "lensiq-config.js": "2d6ac08b1ec9e082f51a42f35c7d425a436f94084053b50f3fdb5b3c260c3801",
+    // relock39 (owner-approved 2026-12-24, entry 204): re-pinned only, lensiq-config.js: T1 loader (fortune-paid.js + pay check when LENSIQ_FORTUNE_PAID is true)
+    "lensiq-config.js": "bc7dd3807ac93680a7b73cd9a9a33d02c3186a567147637b4fbd25619622d957",
     "nav.js": "a845a62e0b65b9957e5bdcfba15b8303a39072ab9e372c1dc0254c347e6fd3f0",
     // RE-LOCK 5: build-site.mjs re-pinned to its owner-approved bytes (inbox 132 item 4: fakjai/ + art/ on the test site only)
     // relock25 (S42h, owner entry 176, parked 151): build-site re-pinned: deep/ system segment [a-z][a-z0-9]* (lek7), nothing else
-    "tools/build-site.mjs": "bb9835e1c2b5f0254091b92a90fd8fe244ecd4e66beb13f246c569f7fc297eac"
+    // relock39 (owner-approved 2026-12-24, entry 204): re-pinned only, build-site.mjs: one ALLOW line pay/index.html (O9)
+    "tools/build-site.mjs": "31c75c2cf6539738ac55401ab8e38b0f8585b2c4bef562c597be3c3c7aef5105"
   };
   for (const [f, h] of Object.entries(PIN)) assert.equal(sha(f), h, f + " bytes as on main 029139dc (build-site: S15 relock5)");
   const plain = v => JSON.stringify(v, (k, x) => (typeof x === "function" ? "fn:" + x.length : x));

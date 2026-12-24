@@ -18,3 +18,8 @@ e87dca66a671ef63f52bdc494b34dcd8c962df9bb52285f5e7a7897611fe2dc9  tests/unit/pay
 256e5de2b64981ba230ec724c5c14a54d7fa6d314edf4cfc87c2925fc5298a8c  relock2/tests/e2e/pay-s61-1223.e2e.mjs
 635a890eb9fcc10490012ce07ec8695b35748081c0201fcc5037b0560681c660  tests/unit/pay-s61-1223.test.js  # repo file (same commit as lock 2026-12-23T09:24:44Z; field: ~/LENSIQ-field/evals/pay-s61-1223/relock2/tests/unit/pay-s61-1223.test.js)
 256e5de2b64981ba230ec724c5c14a54d7fa6d314edf4cfc87c2925fc5298a8c  tests/e2e/pay-s61-1223.e2e.mjs  # repo file (same commit as lock 2026-12-23T09:24:44Z; field: ~/LENSIQ-field/evals/pay-s61-1223/relock2/tests/e2e/pay-s61-1223.e2e.mjs)
+# RE-LOCK relock3 (2026-12-24, branch integ-golive-g1-1224 on main 39b6854c, owner-approved 2026-12-24 (entry 204)): T8: fortune readings link the pay page (T2), exactly two allowed forms, rest unchanged ... full reason: ~/LENSIQ-field/evals/pay-s61-1223/relock3/REASON.txt
+# locked 2026-12-24T03:34:22Z (tools/eval-guard.mjs lock, 2 files)
+69efe68e14de2781be9d0620c7d04620fc9b38925e2449cd2b660bd4f856220d  relock3/REASON.txt
+30e0f2d42aba5004245762496c717c3869b2d64cf36f05df42ada8c6f0da2949  relock3/tests/unit/pay-s61-1223.test.js
+30e0f2d42aba5004245762496c717c3869b2d64cf36f05df42ada8c6f0da2949  tests/unit/pay-s61-1223.test.js  # repo file (same commit as lock 2026-12-24T03:34:22Z; field: ~/LENSIQ-field/evals/pay-s61-1223/relock3/tests/unit/pay-s61-1223.test.js)

@@ -577,6 +577,81 @@
       "reason": "fortune-paid.js draws every offer, price, preview, plan and seller link inside a [data-lq-paid] container (hidden in the crisis and calm states by its own CSS, and removed when the crisis state is set); CSS / class names are never drawn; paid stays behind its off switch"
     },
     {
+      "where": "lensiq-pay.js",
+      "text": "ชำระเงินด้วยพร้อมเพย์",
+      "reason": "pay page UI, drawn only by pay.js on pay/index.html; a reading page loads lensiq-pay.js (FORTUNE_PAID on, entry 204 T2) only for LQPay.isUnlocked: draws nothing"
+    },
+    {
+      "where": "lensiq-pay.js",
+      "text": "บาท",
+      "reason": "pay page UI, drawn only by pay.js on pay/index.html; a reading page loads lensiq-pay.js (FORTUNE_PAID on, entry 204 T2) only for LQPay.isUnlocked: draws nothing"
+    },
+    {
+      "where": "lensiq-pay.js",
+      "text": "ราคายังไม่กำหนด",
+      "reason": "pay page UI, drawn only by pay.js on pay/index.html; a reading page loads lensiq-pay.js (FORTUNE_PAID on, entry 204 T2) only for LQPay.isUnlocked: draws nothing"
+    },
+    {
+      "where": "lensiq-pay.js",
+      "text": "ค่าในหน้านี้เป็นค่าตัวอย่าง ราคาและบัญชีรับเงินยังไม่ถูกตั้งค่า จึงยังไม่แสดง QR และยังไม่มีการเก็บเงิน",
+      "reason": "pay page UI, drawn only by pay.js on pay/index.html; a reading page loads lensiq-pay.js (FORTUNE_PAID on, entry 204 T2) only for LQPay.isUnlocked: draws nothing"
+    },
+    {
+      "where": "lensiq-pay.js",
+      "text": "ยังไม่ได้กำหนดราคารายการนี้ จึงยังไม่แสดง QR",
+      "reason": "pay page UI, drawn only by pay.js on pay/index.html; a reading page loads lensiq-pay.js (FORTUNE_PAID on, entry 204 T2) only for LQPay.isUnlocked: draws nothing"
+    },
+    {
+      "where": "lensiq-pay.js",
+      "text": "สแกนเพื่อชำระ",
+      "reason": "pay page UI, drawn only by pay.js on pay/index.html; a reading page loads lensiq-pay.js (FORTUNE_PAID on, entry 204 T2) only for LQPay.isUnlocked: draws nothing"
+    },
+    {
+      "where": "lensiq-pay.js",
+      "text": "ยอดชำระ",
+      "reason": "pay page UI, drawn only by pay.js on pay/index.html; a reading page loads lensiq-pay.js (FORTUNE_PAID on, entry 204 T2) only for LQPay.isUnlocked: draws nothing"
+    },
+    {
+      "where": "lensiq-pay.js",
+      "text": "เลือกรายการและชำระเงิน เนื้อหาตัวอย่างจะแสดงที่นี่",
+      "reason": "pay page UI, drawn only by pay.js on pay/index.html; a reading page loads lensiq-pay.js (FORTUNE_PAID on, entry 204 T2) only for LQPay.isUnlocked: draws nothing"
+    },
+    {
+      "where": "lensiq-pay.js",
+      "text": "THB",
+      "reason": "pay page UI, drawn only by pay.js on pay/index.html; a reading page loads lensiq-pay.js (FORTUNE_PAID on, entry 204 T2) only for LQPay.isUnlocked: draws nothing"
+    },
+    {
+      "where": "lensiq-pay.js",
+      "text": "Price not set yet",
+      "reason": "pay page UI, drawn only by pay.js on pay/index.html; a reading page loads lensiq-pay.js (FORTUNE_PAID on, entry 204 T2) only for LQPay.isUnlocked: draws nothing"
+    },
+    {
+      "where": "lensiq-pay.js",
+      "text": "The values on this page are placeholders. The price and the receiving account are not set, so no QR is shown and nothing is charged.",
+      "reason": "pay page UI, drawn only by pay.js on pay/index.html; a reading page loads lensiq-pay.js (FORTUNE_PAID on, entry 204 T2) only for LQPay.isUnlocked: draws nothing"
+    },
+    {
+      "where": "lensiq-pay.js",
+      "text": "This reading has no price yet, so no QR is shown.",
+      "reason": "pay page UI, drawn only by pay.js on pay/index.html; a reading page loads lensiq-pay.js (FORTUNE_PAID on, entry 204 T2) only for LQPay.isUnlocked: draws nothing"
+    },
+    {
+      "where": "lensiq-pay.js",
+      "text": "价格尚未设定",
+      "reason": "pay page UI, drawn only by pay.js on pay/index.html; a reading page loads lensiq-pay.js (FORTUNE_PAID on, entry 204 T2) only for LQPay.isUnlocked: draws nothing"
+    },
+    {
+      "where": "lensiq-pay.js",
+      "text": "本页的数值均为示例。价格和收款账户尚未设置，因此不显示二维码，也不会收费。",
+      "reason": "pay page UI, drawn only by pay.js on pay/index.html; a reading page loads lensiq-pay.js (FORTUNE_PAID on, entry 204 T2) only for LQPay.isUnlocked: draws nothing"
+    },
+    {
+      "where": "lensiq-pay.js",
+      "text": "此项目尚未设定价格，因此不显示二维码。",
+      "reason": "pay page UI, drawn only by pay.js on pay/index.html; a reading page loads lensiq-pay.js (FORTUNE_PAID on, entry 204 T2) only for LQPay.isUnlocked: draws nothing"
+    },
+    {
       "where": "lensiq-merit-core.js",
       "text": "ด้ฟรีและไม่ผูกกับการซื้อสิ่งใด",
       "reason": "Merit block text (lensiq-merit.js), not drawn while the crisis state is set (lensiq-merit-core.js crisisActive); the lines say the content is free and not a purchase"

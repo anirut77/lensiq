@@ -111,3 +111,8 @@ f3fabe20637e9968fbaaafe89a9756edd5e82b61d470ba08f872a1d675c69162  tests/unit/ux-
 4e48fb6197f1d1d86f6c4e636a0cc3deedc259467bf47ffc5e8ba8c4dee3c691  relock23/REASON.txt
 0e00d862cabfc7d94c6d363c6e5b665d188dadefe331e491c6f57ba8f65a781e  tests/unit/ux-s15-site-1214.test.js  # repo file (same commit as lock 2026-12-22T21:39:00Z; field: ~/LENSIQ-field/evals/ux-s15-site-1214/relock23/tests/unit/ux-s15-site-1214.test.js)
 # field only relock23/REASON.txt (lock 2026-12-22T21:39:00Z: no repo file uses it)
+# RE-LOCK relock24 (2026-12-24, branch integ-golive-g1-1224 on main 39b6854c, owner-approved 2026-12-24 (entry 204)): H1-H3: pay/index.html published (public + customer, not dev-only); nothing else ... full reason: ~/LENSIQ-field/evals/ux-s15-site-1214/relock24/REASON.txt
+# locked 2026-12-24T03:34:24Z (tools/eval-guard.mjs lock, 2 files)
+8c46f552ec0ac3d105bef3155bed45699d48dd2a7e99bf8158136933afb1fa6d  relock24/REASON.txt
+e88c707ef9363f9a8a78e31f6b162c691b01dc1a0b08de0de2f2380326526481  relock24/tests/unit/ux-s15-site-1214.test.js
+e88c707ef9363f9a8a78e31f6b162c691b01dc1a0b08de0de2f2380326526481  tests/unit/ux-s15-site-1214.test.js  # repo file (same commit as lock 2026-12-24T03:34:24Z; field: ~/LENSIQ-field/evals/ux-s15-site-1214/relock24/tests/unit/ux-s15-site-1214.test.js)

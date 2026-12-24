@@ -56,3 +56,8 @@ a2b60e1247083b6578a7783f201f152c542b7550f26c2aa63b08cfb30791420d  relock1/tests/
 381415c0b9e18da46b35051a1ca8548a14bcfa1d767256884bc00af7e7733bd5  tests/unit/crisis-escape-guard-lib.cjs  # repo file (same commit as lock 2026-12-17T06:40:11Z; field: ~/LENSIQ-field/evals/crisis-escape-guard/relock1/tests/unit/crisis-escape-guard-lib.cjs)
 a2b60e1247083b6578a7783f201f152c542b7550f26c2aa63b08cfb30791420d  tests/e2e/crisis-net-hotfix-inventory.json  # repo file (same commit as lock 2026-12-17T06:40:11Z; field: ~/LENSIQ-field/evals/crisis-escape-guard/relock1/tests/e2e/crisis-net-hotfix-inventory.json)
 # field only relock1/REASON.txt (lock 2026-12-17T06:40:11Z: no repo file uses it)
+# RE-LOCK relock2 (2026-12-24, branch integ-golive-g1-1224 on main 39b6854c, owner-approved 2026-12-24 (entry 204)): priceText + 15 exact texts of lensiq-pay.js (pay page UI; loaded on reading pages only with FORTUNE_PAID on, draws nothing) ... full reason: ~/LENSIQ-field/evals/crisis-escape-guard/relock2/REASON.txt
+# locked 2026-12-24T03:34:25Z (tools/eval-guard.mjs lock, 2 files)
+df58970b08ebb259994ca32c27f4d42030f03c05aa7e555e944365898a0f69fb  relock2/REASON.txt
+8d708ea907cd710a4b38098a60d79225a1079708480f13e74c1d00b26c10a671  relock2/tests/unit/crisis-escape-guard-allow.json
+8d708ea907cd710a4b38098a60d79225a1079708480f13e74c1d00b26c10a671  tests/unit/crisis-escape-guard-allow.json  # repo file (same commit as lock 2026-12-24T03:34:25Z; field: ~/LENSIQ-field/evals/crisis-escape-guard/relock2/tests/unit/crisis-escape-guard-allow.json)

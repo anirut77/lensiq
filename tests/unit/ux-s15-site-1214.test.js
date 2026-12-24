@@ -128,6 +128,9 @@ const tracked = () => execFileSync("git", ["ls-files", "-z", "--cached"], { cwd:
 const MAIN_ALLOW = [/^[^/]+\.html$/, /^[^/]+\.(js|css)$/, /^i18n\/[^/]+\.js$/, /^vendor\//, /^art\/fortune\/[^/]+\.svg$/, /^\.nojekyll$/,
   /^(404\.html|sitemap\.xml|robots\.txt)$/, /^share\/og-[a-z]+\.png$/, /^LICENSE$/, /^LICENSES\/[^/]+$/, /^dev-updates\/[\w-]+\.(html|js|css|json)$/];
 const MAIN_DEV = f => /^dev-updates\//.test(f);
+// relock24 (owner-approved 2026-12-24, entry 204 O9): build-site also publishes pay/index.html, on the public site AND in the customer
+// bundle (not dev-only); that one file is the only change to these lists, every other assertion unchanged
+const O9 = "pay/index.html";
 // relock11 (owner entry 170 item 3): + the deep reading library files (index + one file per system / lang / area; never the manifest)
 // relock12 (S42h, owner entry 176, parked 151): the deep/ system segment as the approved build-site pattern ([a-z][a-z0-9]*: lek7)
 const NEW_DIRS = /^(fakjai\/[\w-]+\.(html|js|css)|art\/(ux|brand)\/[\w-]+\.(avif|webp|png|jpg)|deep\/(index|[a-z][a-z0-9]*\/(th|en|zh)\/[a-z]+)\.json)$/;
@@ -142,6 +145,10 @@ test("H1 the public test site gains exactly fakjai/ and the art/ux + art/brand i
   const added = now.filter(f => !was.has(f)), dropped = [...was].filter(f => !now.includes(f));
   assert.deepEqual(dropped, [], "dropped from the site");
   assert.ok(added.length > 0, "nothing added");
+  assert.equal(added.filter(f => f === O9).length, 1, "relock24: pay/index.html is published");
+  assert.equal(b.isDevOnly(O9), false, "relock24: pay/index.html is not dev-only (customer bundle too)");
+  assert.equal(b.forbiddenReason(O9), null);
+  added.splice(added.indexOf(O9), 1);
   for (const f of added) assert.match(f, NEW_DIRS, "added outside the approved folders: " + f);
   const want = files.filter(f => NEW_DIRS.test(f));
   assert.deepEqual(added.sort(), want.sort(), "every fakjai / art file of those kinds is published");
@@ -156,7 +163,7 @@ test("H1 the public test site gains exactly fakjai/ and the art/ux + art/brand i
 test("H2 the customer file list is exactly what main's rules give", async () => {
   const b = await B(), files = tracked();
   const cust = b.customerFiles(files.filter(f => b.ALLOW.some(re => re.test(f)))).sort();
-  const mainCust = files.filter(f => MAIN_ALLOW.some(re => re.test(f)) && !MAIN_DEV(f)).sort();
+  const mainCust = files.filter(f => MAIN_ALLOW.some(re => re.test(f)) && !MAIN_DEV(f)).concat([O9]).sort(); // relock24: + pay/index.html
   assert.deepEqual(cust, mainCust);
   assert.deepEqual(cust.filter(f => /^(fakjai|art\/ux|art\/brand|dev-updates)\//.test(f)), []);
 });
@@ -169,7 +176,7 @@ test("H3 a real customer build: same files, byte copies (config lock / dev-hook 
     const out = path.join(d, "site");
     const r = spawnSync(process.execPath, [path.join(ROOT, "tools", "build-site.mjs"), "--customer", "--out", out], { cwd: ROOT, encoding: "utf8" });
     assert.equal(r.status, 0, r.stdout + r.stderr);
-    const files = tracked(), want = files.filter(f => MAIN_ALLOW.some(re => re.test(f)) && !MAIN_DEV(f)).sort();
+    const files = tracked(), want = files.filter(f => MAIN_ALLOW.some(re => re.test(f)) && !MAIN_DEV(f)).concat([O9]).sort(); // relock24: + pay/index.html
     assert.deepEqual(b.listTree(out), want, "exactly main's customer files");
     for (const f of want) {
       const got = fs.readFileSync(path.join(out, f));
