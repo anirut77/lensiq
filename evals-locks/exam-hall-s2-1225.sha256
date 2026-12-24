@@ -1,0 +1,6 @@
+# locked 2026-12-24T16:32:30Z (tools/eval-guard.mjs lock, 4 files)
+ea85804d1e52eac1deb94f68b2fb05e9dbdab8db014de2454fb4415a42469a9a  tests/unit/exam-hall-s2-1225.test.js
+2d62795531f9559321b193b3ef5833b91032c61f1c057477bf41ff3f611357e1  tests/e2e/exam-hall-s2-1225.e2e.mjs
+b2dfbab41f46311e3aaf1baa089105a8e0ba18456a63dce304a6a4b7bb1cd530  tools/exam-hall-s2.mjs
+3928b842da284e51b03b4f168eecae961c7bd5f55e117f71fdec844d51793544  NOTE.txt
+# field only NOTE.txt (lock 2026-12-24T16:32:30Z: no repo file uses it)
