@@ -5,12 +5,14 @@
 // here in sandboxes only. No price, PromptPay ID or PIN is invented: the pay switch and the unlock store are stubbed.
 //   G1 T1: lensiq-config.js loads fortune-negstate.js?v=1 + fortune-paid.js?v=1 itself when LENSIQ_FORTUNE_PAID is exactly true
 //      (nav.js runs before the config on the fortune pages and never sees the switch), on nav.js's 14 merit-hook pages only, once,
-//      never when off / beta handles it / already loaded; T2: the same loader adds lensiq-pay-config.js?v=2 + lensiq-pay.js?v=2
+//      never when off / beta handles it / already loaded; T2: the same loader adds lensiq-pay-config.js?v=2 + lensiq-pay-unlock.js?v=1
+//      (relock1, g1c, owner-approved 2026-12-24 (entry 204) T2: the unlock check only, never lensiq-pay.js with the pay-page texts)
 //      (the unlock check; its own switch LENSIQ_PAY_ON stays off); the customer bundle config behaves the same
 //   G2 nav.js bytes untouched (K3P pin)
-//   G3 T2: fortune-paid.js reads LQPay.isUnlocked() only when lensiq-pay.js is loaded AND LENSIQ_PAY_ON is true: a full / year /
-//      Plus unlock on this device = apply() returns the reading whole, no offer, no preview, decorate() touches nothing;
-//      a group-only unlock, a throwing store, the pay switch off or LQPay missing = unchanged (locked as before)
+//   G3 T2: fortune-paid.js reads LQPay.isUnlocked() only when the unlock check is loaded AND LENSIQ_PAY_ON is true: a full / year
+//      unlock on this device = apply() returns the reading whole, no offer, no preview, decorate() touches nothing; a group-only or
+//      Plus-only unlock (relock1: Plus = the disabled monthly membership, never a device unlock), a throwing store, the pay switch off
+//      or LQPay missing = unchanged (locked as before)
 //   G4 T2: the buy button opens pay/index.html only with the pay switch on; fortune-paid.js names the pay page as pay/index.html only
 //   G5 O9: tools/build-site.mjs publishes pay/index.html (public site + customer bundle) with one ALLOW entry and nothing else new
 //   G6 the shipped switches stay off
@@ -27,7 +29,7 @@ const read = f => fs.readFileSync(path.join(ROOT, f), "utf8");
 const sha = f => crypto.createHash("sha256").update(fs.readFileSync(path.join(ROOT, f))).digest("hex");
 const MERIT_PAGES = ["faceread", "palm", "horoscope", "tarot", "fengshui", "numbers", "iching", "zodiac", "astro", "dream", "bazi", "taksa", "lek7", "lifegraph"];
 const OTHER_PAGES = ["compat", "planner", "luckycolor", "petread", "report", "fortune", "index", "pricing", "admin"];
-const PAY_FILES = ["lensiq-pay-config.js?v=2", "lensiq-pay.js?v=2"];
+const PAY_FILES = ["lensiq-pay-config.js?v=2", "lensiq-pay-unlock.js?v=1"]; // relock1 (g1c): the unlock check only
 const PAID_FILES = ["fortune-negstate.js?v=1", "fortune-paid.js?v=1"];
 
 /* ---------------- lensiq-config.js in a sandbox (same stand-ins as tests/unit/beta-s38-1216.test.js) ---------------- */
@@ -38,7 +40,7 @@ function storage(init = {}) {
 function fakeDoc(existing = []) {
   const made = [], added = [];
   const el = tag => { const e = { tagName: String(tag).toUpperCase(), style: {}, setAttribute() {}, appendChild(c) { added.push(c); return c; } }; made.push(e); return e; };
-  const KNOWN = ["lensiq-ux.js", "lensiq-beta.js", "fortune-paid.js", "fortune-deep.js", "lensiq-pay.js", "lensiq-pay-config.js", "fortune-negstate.js"];
+  const KNOWN = ["lensiq-ux.js", "lensiq-beta.js", "fortune-paid.js", "fortune-deep.js", "lensiq-pay.js", "lensiq-pay-config.js", "lensiq-pay-unlock.js", "fortune-negstate.js"];
   return {
     readyState: "complete", made, added, currentScript: { src: "http://localhost/lq/lensiq-config.js?v=45" },
     createElement: el, getElementById: () => null, addEventListener() {},
@@ -61,7 +63,7 @@ function runConfig({ pre = {}, store = {}, search = "", page = "zodiac.html", do
 }
 const scripts = doc => doc.added.filter(e => e.tagName === "SCRIPT").map(e => String(e.src).replace(/^.*\//, ""));
 const fullSrc = doc => doc.added.filter(e => e.tagName === "SCRIPT").map(e => String(e.src));
-const paidOrPay = s => s.filter(x => /^(?:fortune-(?:paid|negstate)|lensiq-pay(?:-config)?)\.js/.test(x));
+const paidOrPay = s => s.filter(x => /^(?:fortune-(?:paid|negstate)|lensiq-pay(?:-config|-unlock)?)\.js/.test(x)); // relock1: -unlock too
 
 test("G1 T1 + T2 loader: switch exactly true -> pay check + fortune-paid.js, once, merit-hook pages only; off / beta / loaded -> no extra", async () => {
   const nav = read("nav.js");
@@ -87,9 +89,9 @@ test("G1 T1 + T2 loader: switch exactly true -> pay check + fortune-paid.js, onc
     runConfig({ doc: lqPaid, page: p + ".html", pre: { LENSIQ_FORTUNE_PAID: true, LQPaid: {} } });
     assert.deepEqual(paidOrPay(scripts(lqPaid)), PAY_FILES, p + ": not when LQPaid exists");
     // the pay check already there: only fortune-paid.js
-    const payDid = fakeDoc(["lensiq-pay.js?v=2"]);
+    const payDid = fakeDoc(["lensiq-pay-unlock.js?v=1"]); // relock1 (g1c)
     runConfig({ doc: payDid, page: p + ".html", pre: { LENSIQ_FORTUNE_PAID: true } });
-    assert.deepEqual(paidOrPay(scripts(payDid)), PAID_FILES, p + ": lensiq-pay.js not twice");
+    assert.deepEqual(paidOrPay(scripts(payDid)), PAID_FILES, p + ": the unlock check not twice");
     const both = fakeDoc();
     runConfig({ doc: both, page: p + ".html", pre: { LENSIQ_FORTUNE_PAID: true, LQPaid: {}, LQPay: {} } });
     assert.deepEqual(scripts(both), [], p + ": both present: nothing");
@@ -181,7 +183,7 @@ const lockedAsBefore = (x, label, pay) => withGlobals({ LENSIQ_FORTUNE_PAID: tru
   assert.ok(P.offers(sp, x.lang, {}).length > 0, label + ": offers drawn");
 });
 
-test("G3 T2: only a full / year / Plus unlock with the pay switch on opens the reading; everything else locks as before", async () => {
+test("G3 T2: only a full / year unlock with the pay switch on opens the reading; everything else (group, Plus) locks as before", async () => {
   const C = await corpus();
   assert.ok(C.length >= 20, "readings with paid depth: " + C.length);
   for (const x of C) {
@@ -190,9 +192,11 @@ test("G3 T2: only a full / year / Plus unlock with the pay switch on opens the r
     lockedAsBefore(x, tag + " pay switch off (store says unlocked)", payStub(false, ["full", "group", "year", "plus"]));
     lockedAsBefore(x, tag + " pay on, nothing bought", payStub(true, []));
     lockedAsBefore(x, tag + " pay on, group only", payStub(true, ["group"]));
+    lockedAsBefore(x, tag + " pay on, Plus only (membership: never a device unlock)", payStub(true, ["plus"])); // relock1 (g1c)
+    lockedAsBefore(x, tag + " pay on, group + Plus", payStub(true, ["group", "plus"])); // relock1 (g1c)
     lockedAsBefore(x, tag + " pay on, store throws", payStub(true, ["full"], { throws: true }));
     lockedAsBefore(x, tag + " LQPay without functions", {});
-    for (const plan of ["full", "year", "plus"]) {
+    for (const plan of ["full", "year"]) { // relock1 (g1c): Plus moved to the locked-as-before cases above
       const stub = payStub(true, [plan]);
       withGlobals({ LENSIQ_FORTUNE_PAID: true, LQPay: stub }, () => {
         assert.equal(P.apply(x.res, { lang: x.lang }), x.res, tag + " " + plan + ": the reading whole (same object)");
@@ -207,6 +211,7 @@ test("G3 T2: only a full / year / Plus unlock with the pay switch on opens the r
   const x = C[0];
   withGlobals({ LENSIQ_FORTUNE_PAID: false, LQPay: payStub(true, ["full"]) }, () => assert.equal(P.apply(x.res, { lang: x.lang }), x.res));
   lockedAsBefore(x, "real lensiq-pay.js, LENSIQ_PAY_ON unset", require("../../lensiq-pay.js"));
+  lockedAsBefore(x, "real lensiq-pay-unlock.js, LENSIQ_PAY_ON unset", require("../../lensiq-pay-unlock.js")); // relock1 (g1c)
   // crisis still wins
   withGlobals({ LENSIQ_FORTUNE_PAID: true, LQPay: payStub(true, []) }, () => assert.equal(P.apply(x.res, { lang: x.lang, crisis: true }), x.res));
   // decorate with a bought reading never touches the container (a container that throws on any access)
@@ -252,7 +257,7 @@ test("G5 O9: build-site publishes pay/index.html (public + customer) with one AL
   assert.ok(listed.some(l => l.trim() === "pay/index.html" || l.trim().endsWith(" pay/index.html")), "--list names pay/index.html");
   assert.ok(B.customerFiles(pub(B.ALLOW)).includes("pay/index.html"), "customer bundle includes it");
   // the files pay/index.html loads are published already (root *.js / *.css)
-  for (const f of ["lensiq-pay-config.js", "lensiq-pay.js", "pay.js", "pay.css", "lensiq-promptpay.js"]) assert.ok(pub(B.ALLOW).includes(f), f + " published");
+  for (const f of ["lensiq-pay-config.js", "lensiq-pay-unlock.js", "lensiq-pay.js", "pay.js", "pay.css", "lensiq-promptpay.js"]) assert.ok(pub(B.ALLOW).includes(f), f + " published");
 });
 
 test("G6 the shipped switches stay off", () => {

@@ -4,3 +4,11 @@
 5cc71ee26f8932860b743eef2c812b22dc20e41a5574314ac935007471020c7a  NOTE.txt
 7927e9c3eb34dd4836d6a202fbb38a93129baaba03606c9b09d8552dd36e70ca  tests/unit/golive-g1-1224.test.js  # repo file (same commit as lock 2026-12-24T03:00:30Z; field: ~/LENSIQ-field/evals/golive-g1-1224/golive-g1-1224.test.js)
 38324938d2abb4b93ddbdaf35410becf720396ca13fdc98d1577a04268a7d52a  tests/e2e/golive-g1-1224.e2e.mjs  # repo file (same commit as lock 2026-12-24T03:00:30Z; field: ~/LENSIQ-field/evals/golive-g1-1224/golive-g1-1224.e2e.mjs)
+# RE-LOCK relock1 (2026-12-24, branch integ-golive-g1c-1224 on main 2e6cd963): owner-approved 2026-12-24 (entry 204) T2, g1c split (lensiq-pay-unlock.js on reading pages) ... full reason: ~/LENSIQ-field/evals/golive-g1-1224/relock1/REASON.txt
+# locked 2026-12-24T05:15:31Z (tools/eval-guard.mjs lock, 3 files)
+460a65737ece91c7b3e21e4606fc5b3763f822067d7170643f89c9936c73ff33  relock1/REASON.txt
+a42d5fba5c8842fe9b8bd42d2e86a1c37bf603bbd227c97b8262b9146a1eac1d  relock1/tests/unit/golive-g1-1224.test.js
+b257e11f28db3c621107bbd3c2f55db90a9e16deb5af50c7f09524bb017c1d69  relock1/tests/e2e/golive-g1-1224.e2e.mjs
+a42d5fba5c8842fe9b8bd42d2e86a1c37bf603bbd227c97b8262b9146a1eac1d  tests/unit/golive-g1-1224.test.js  # repo file (same commit as lock 2026-12-24T05:15:31Z; field: ~/LENSIQ-field/evals/golive-g1-1224/relock1/tests/unit/golive-g1-1224.test.js)
+b257e11f28db3c621107bbd3c2f55db90a9e16deb5af50c7f09524bb017c1d69  tests/e2e/golive-g1-1224.e2e.mjs  # repo file (same commit as lock 2026-12-24T05:15:31Z; field: ~/LENSIQ-field/evals/golive-g1-1224/relock1/tests/e2e/golive-g1-1224.e2e.mjs)
+# field only relock1/REASON.txt (lock 2026-12-24T05:15:31Z: no repo file uses it)

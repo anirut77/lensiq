@@ -318,8 +318,9 @@ test("F6 switch OFF: zero byte change; inert when off on a system page", () => {
     "cat-health.html", "cat-hr.html", "cat-marketing.html", "cat-security.html", "cat-studio.html"].concat(PAGES.map(p => p + ".html"));
   const d = crypto.createHash("sha256");
   for (const f of FILES) d.update(f + "\0" + sha(f) + "\n");
-  assert.equal(d.digest("hex"), "8324447a6edc43fd60a753b5364bdac4c941bf969fb5bd7eb1e60b95e7d32a21", "pages + scripts as on main " +
-    "(golive-g1 relock36: lensiq-config.js T1 loader + tools/build-site.mjs pay/index.html ALLOW line, owner-approved 2026-12-24 entry 204; " +
+  assert.equal(d.digest("hex"), "b16896818224f7c19581b35aeb70d59f022e4d3d460ffc04bd6964580364481a", "pages + scripts as on main " +
+    "(g1c relock37: lensiq-config.js loads lensiq-pay-unlock.js, not lensiq-pay.js, owner-approved 2026-12-24 entry 204 T2; " +
+    "golive-g1 relock36: lensiq-config.js T1 loader + tools/build-site.mjs pay/index.html ALLOW line, owner-approved 2026-12-24 entry 204; " +
     "S44b relock27: lensiq-config.js fortune-deep.js?v=5 in the beta block + ?v=38 on the pages, owner entry 189; " +
     "S42h relock23: tools/build-site.mjs deep/ system segment [a-z][a-z0-9]* for lek7, owner entry 176; " +
     "S42b2 relock22: lensiq-config.js comments moved to docs, same syntax tree, owner entries 164 / 170; " +
