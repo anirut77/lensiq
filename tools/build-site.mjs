@@ -54,8 +54,10 @@ export const ALLOW = [
 
 /** The dev-only files (dev-updates/, and since owner inbox 132.4 fakjai/, art/ux/, art/brand/): left out of every customer bundle. */
 export const isDevOnly = rel => /^(dev-updates|fakjai|art\/ux|art\/brand|deep)\//.test(rel);
-/** files of a customer bundle: the published list without the dev-only files */
-export const customerFiles = files => files.filter(f => !isDevOnly(f));
+/** owner approval 2026-12-25 (inbox 214 b): art/ux/ + art/brand/ images ride in the customer bundle, so a booth with UX_ON has no broken images */
+const CUSTOMER_ART = /^art\/(ux|brand)\//;
+/** files of a customer bundle: the published list without the dev-only files (art/ux/ + art/brand/ stay, see above) */
+export const customerFiles = files => files.filter(f => !isDevOnly(f) || CUSTOMER_ART.test(f));
 /** the manifest of the dots: written into the built site by the Pages workflow (node tools/dev-updates.mjs --out
  *  _site/dev-updates/updates.json, after this tool), never by this tool (its output stays a pure copy) and never committed */
 export const DEV_MANIFEST = "dev-updates/updates.json";
