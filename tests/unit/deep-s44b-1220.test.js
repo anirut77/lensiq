@@ -90,6 +90,12 @@
 //   18502 (+ 149 EN / ZH; every row of main byte-identical, Thai unchanged), rejected 178 -> 26 (EN / ZH 157 -> 5), missing 274 -> 125. Exact
 //   values stay exact values.
 //   Nothing loosened.
+// RE-LOCK relock12 (2026-12-26, lane C deep-bazi-th-1226, branch integ-deep-bazi-th-1226 on main 13ada87e, owner inbox 216;
+//   ~/LENSIQ-field/evals/deep-s44b-1220/relock12/):
+//   the pinned system lists, counts, row totals, digests and importer sha follow the import of the 154 Thai BaZi rows (system 19, Thai only): rows 18502
+//   -> 18656, rows bytes 32336759 -> 32669791 (deep/ files 32789188 bytes, cap 33554432 unchanged); every row of main byte-identical; the importer changed
+//   only by the bazi entries (sha 8d547db1 -> bd217845). Exact values stay exact values; no regex, cap or rule changed; nothing loosened. The change
+//   itself is locked in tests/unit/deep-bazi-th-1226.test.js. No row text.
 const test = require("node:test");
 const assert = require("node:assert/strict");
 const fs = require("node:fs");
@@ -105,7 +111,7 @@ const read = f => fs.readFileSync(path.join(ROOT, f), "utf8");
 const D = () => import(pathToFileURL(path.join(ROOT, "tools", "deep-import.mjs")).href);
 const DP = require(path.join(ROOT, "fortune-deep.js"));
 const ALL = ["tarot", "birthday", "zodiac", "palm", "face", "astro", "compat", "iching", "pet", "taksa", "lek7", "dream", "luckycolor", "lifegraph",
-  "planner", "numbers", "compatn", "fengshui"]; // relock3 (S47, owner entry 191), relock7 (S54, owner entry 198)
+  "planner", "numbers", "compatn", "fengshui", "bazi"]; // relock12 (lane C), relock3 (S47, owner entry 191), relock7 (S54, owner entry 198)
 const FIVE = ["tarot", "birthday", "zodiac", "palm", "face"];
 const TEN = FIVE.concat(["astro", "iching", "compat", "compatn", "dream", "pet", "taksa", "lek7", "numbers", "planner", "luckycolor",
   "lifegraph", "fengshui"]); // relock5 (S49), relock6 (S52): + dream; relock8 (S56): + four; relock9 (S57): + three; relock10 (S59)
@@ -225,16 +231,17 @@ test("B3 Thai unchanged; EN / ZH only for the five; counts; the R08 / R09 reject
     face: "WEKrb6_SkoKklNrXcQi9Hy", astro: "sGXUzQAIxuRbBR8IAjS4ut", compat: "DbbXRFYFBL0elNvBX0ODZ4", iching: "qP-Z3sT0TR6D9UnRQ7rOG3",
     pet: "lcL-s5PXc8ylVE6RRkupgv", taksa: "Stvg4416nc6vGBArbf2KBT", lek7: "g0nkYjcghN6QTZFuSZAq3u", dream: "SoxMHYZgoodx83j97TPIgu",
     luckycolor: "lmyBJIaG7nwbblGNz5dMOe", lifegraph: "g_C-HPx2w_n5NVfiU3s9lm", planner: "jHXmqsg9qvxeQZWfx0SzwA", numbers: "AD52wsYqHfaljEzm-ulZCl",
-    compatn: "MX0DfF-lVDm45U0YT_2syP", fengshui: "75L85HDRqC9X0NwK72xndd" }; // relock3: + compatn; relock6: fix9; relock7: + fengshui; relock9: fix10 / new3
+    // relock12 (lane C): + bazi; relock3: + compatn; relock6: fix9; relock7: + fengshui; relock9: fix10 / new3
+    compatn: "MX0DfF-lVDm45U0YT_2syP", fengshui: "75L85HDRqC9X0NwK72xndd", bazi: "sNOTqd1guB7Q0e-SQuZigo" };
   assert.deepEqual(Object.fromEntries(ALL.map(s => [s, digest(s, ["th"])])), TH, "Thai files byte-identical to main (S45, relock1)");
   for (const s of ALL) assert.deepEqual(Object.keys(INDEX.files[s]), TEN.includes(s) ? ["th", "en", "zh"] : ["th"], s); // relock5
   const count = (s, l) => ROWS.filter(r => r.system === s && r.lang === l).length;
-  assert.deepEqual(ALL.map(s => count(s, "th")), [1092, 56, 84, 267, 348, 207, 147, 210, 153, 384, 63, 324, 99, 96, 252, 624, 147, 1623]); // relock3: + compatn; relock7: + fengshui; relock9
+  assert.deepEqual(ALL.map(s => count(s, "th")), [1092, 56, 84, 267, 348, 207, 147, 210, 153, 384, 63, 324, 99, 96, 252, 624, 147, 1623, 154]); // relock3: + compatn; relock7: + fengshui; relock9
   assert.deepEqual(TEN.map(s => [count(s, "en"), count(s, "zh")]), [[1092, 1092], [56, 56], [84, 84], [267, 267], [348, 348], [207, 207],
     [210, 210], [147, 147], [147, 147], [321, 321], [146, 147], [381, 384], [63, 63], [621, 623], [252, 252], [99, 99], [96, 96],
     [1623, 1623]]); // relock5, relock6, relock8, relock9, relock10
-  assert.equal(ROWS.length, 18502); // relock6, relock7; relock8 (S56); relock9 (S57); relock10 (S59)
-  assert.equal(MAN.totals.rows, 18502); // relock8 (S56); relock9 (S57); relock10 (S59)
+  assert.equal(ROWS.length, 18656); // relock6, relock7; relock8 (S56); relock9 (S57); relock10 (S59)
+  assert.equal(MAN.totals.rows, 18656); // relock8 (S56); relock9 (S57); relock10 (S59)
   for (const s of TEN) for (const l of ["en", "zh"]) assert.equal(MAN.systems[s].langs[l].rows, count(s, l), s + " " + l);
   assert.equal(MAN.import.rejected.length, 26); // relock6, relock7 (+ 18 Thai fengshui); relock3: the 149 EN / ZH rejects below + 11 Thai compatn rows; relock8 (S56); relock9 (S57)
   const cn = MAN.import.rejected.filter(x => /^compatn\..*\.na$/.test(x.row_id));

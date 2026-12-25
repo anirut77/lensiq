@@ -33,3 +33,9 @@ e22243920a24a724b0b6b069a4dbb6beb54e317713f6cd4db93f0091f3d556a1  relock5/tests/
 594ee33822ce260f154e60ec05052703380e32845dc4075a5b039a3fbfa670dd  relock5/REASON.txt
 e22243920a24a724b0b6b069a4dbb6beb54e317713f6cd4db93f0091f3d556a1  tests/unit/deep-s42a-1217.test.js  # repo file (same commit as lock 2026-12-22T09:59:03Z; field: ~/LENSIQ-field/evals/deep-s42a-1217/relock5/tests/unit/deep-s42a-1217.test.js)
 # field only relock5/REASON.txt (lock 2026-12-22T09:59:03Z: no repo file uses it)
+# RE-LOCK relock6 (2026-12-26, lane C deep-bazi-th-1226, owner inbox 216): the pinned system lists, counts, row totals, digests and importer sha follow the import of the 154 Thai BaZi rows (system 19, Thai only): rows 18502 -> 18656, rows bytes 32336759 -> 32669791 (deep/ files 32789188 bytes, cap ... full reason: ~/LENSIQ-field/evals/deep-s42a-1217/relock6/REASON.txt
+# locked 2026-12-25T21:44:42Z (tools/eval-guard.mjs lock, 2 files)
+6b47dd0d80d30cb200c0f83dbf56edfde6dc986422a817052928d90daa91a68d  relock6/tests/unit/deep-s42a-1217.test.js
+2d43a039384063990a232a8d3e3fdb41cd4a50fbd7b55159676b98ab5f27307f  relock6/REASON.txt
+6b47dd0d80d30cb200c0f83dbf56edfde6dc986422a817052928d90daa91a68d  tests/unit/deep-s42a-1217.test.js  # repo file (same commit as lock 2026-12-25T21:44:42Z; field: ~/LENSIQ-field/evals/deep-s42a-1217/relock6/tests/unit/deep-s42a-1217.test.js)
+# field only relock6/REASON.txt (lock 2026-12-25T21:44:42Z: no repo file uses it)

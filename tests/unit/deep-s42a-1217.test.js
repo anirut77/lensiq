@@ -22,6 +22,12 @@
 //   system 18, Thai only; caps: feng shui files 1.5 MB / 250 KiB gzip, others unchanged, total 32 MiB; ~/LENSIQ-field/evals/deep-s42a-1217/relock5/):
 //   D9 FILE_RE names eighteen systems (fengshui after compatn); D12 per-file cap split: deep/fengshui/ files 1.5 MB raw / 250 KiB gzip, every other
 //   file 600 KiB / 150 KiB as before.
+// RE-LOCK relock6 (2026-12-26, lane C deep-bazi-th-1226, branch integ-deep-bazi-th-1226 on main 13ada87e, owner inbox 216;
+//   ~/LENSIQ-field/evals/deep-s42a-1217/relock6/):
+//   the pinned system lists, counts, row totals, digests and importer sha follow the import of the 154 Thai BaZi rows (system 19, Thai only): rows 18502
+//   -> 18656, rows bytes 32336759 -> 32669791 (deep/ files 32789188 bytes, cap 33554432 unchanged); every row of main byte-identical; the importer changed
+//   only by the bazi entries (sha 8d547db1 -> bd217845). Exact values stay exact values; no regex, cap or rule changed; nothing loosened. The change
+//   itself is locked in tests/unit/deep-bazi-th-1226.test.js. No row text. D9 FILE_RE names nineteen systems (bazi after fengshui).
 const test = require("node:test");
 const assert = require("node:assert/strict");
 const fs = require("node:fs");
@@ -333,7 +339,7 @@ test("D8 determinism: input order changes neither the errors nor the bytes", asy
 // relock2 (S42l, owner entries 179 / 181): the sixteen importer systems (batch 5 adds dream / luckycolor / lifegraph / planner / numbers)
 // relock3 (S42l): the same pattern, wrapped to the 200-character line rule
 // relock4 (S47, owner entry 191): the seventeen importer systems (compatn after numbers)
-const FILE_RE = new RegExp(/^(index|manifest)\.json$|^(tarot|birthday|zodiac|palm|face|astro|compat|iching|pet|taksa|lek7|dream|luckycolor|lifegraph|planner|numbers|compatn|fengshui)\//.source +
+const FILE_RE = new RegExp(/^(index|manifest)\.json$|^(tarot|birthday|zodiac|palm|face|astro|compat|iching|pet|taksa|lek7|dream|luckycolor|lifegraph|planner|numbers|compatn|fengshui|bazi)\//.source +
   /(th|en|zh)\/(overview|love|work|money|wellbeing|family|study)\.json$/.source);
 
 test("D9 never split by item: one file per system x language x area", async () => {

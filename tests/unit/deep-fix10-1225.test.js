@@ -10,6 +10,13 @@
 //   F2 26 rejects left, exact: 5 EN / ZH rows (R09), 21 superseded Thai compatn duplicates; no bare ambiguous EN / ZH id left; 125 gaps
 //   F3 importer unchanged; the new rows pass --strict; no "Line N" label
 //   F4 manifest / index follow the files; deep/ within the unchanged 32 MiB cap
+// RE-LOCK relock1 (2026-12-26, lane C deep-bazi-th-1226, branch integ-deep-bazi-th-1226 on main 13ada87e, owner inbox 216;
+//   ~/LENSIQ-field/evals/deep-fix10-1225/relock1/):
+//   the pinned system lists, counts, row totals, digests and importer sha follow the import of the 154 Thai BaZi rows (system 19, Thai only): rows 18502
+//   -> 18656, rows bytes 32336759 -> 32669791 (deep/ files 32789188 bytes, cap 33554432 unchanged); every row of main byte-identical; the importer changed
+//   only by the bazi entries (sha 8d547db1 -> bd217845). Exact values stay exact values; no regex, cap or rule changed; nothing loosened. The change
+//   itself is locked in tests/unit/deep-bazi-th-1226.test.js. No row text. F1 the rows of main other than the 149 fix10 rows are now 18507 (the 18353 of
+//   main + the 154 bazi rows), F3 importer sha, F4 totals. First relock of this phase.
 const test = require("node:test");
 const assert = require("node:assert/strict");
 const fs = require("node:fs");
@@ -69,7 +76,7 @@ test("F1 149 new EN / ZH rows; every row of main byte-identical", () => {
   assert.equal(IDS.length, 149); assert.equal(FRESH.size, 149);
   const neu = ROWS.filter(([r]) => FRESH.has(r.row_id)), old = ROWS.filter(([r]) => !FRESH.has(r.row_id));
   assert.equal(neu.length, 149); assert.equal(pin(neu), "rOxH9M1qRYgPrKjKBX_ct9");
-  assert.equal(old.length, 18353); assert.equal(pin(old), "hLKSuZITU-lZTz190FjFo7", "main's rows as they were");
+  assert.equal(old.length, 18507); assert.equal(pin(old), "mqZpmHtShrH_bY1OoNsJEh", "main's rows as they were, + the 154 bazi rows (relock1)");
 });
 
 test("F2 the 26 rejects left; no bare ambiguous EN / ZH id; 125 coverage gaps", () => {
@@ -86,7 +93,7 @@ test("F2 the 26 rejects left; no bare ambiguous EN / ZH id; 125 coverage gaps", 
 });
 
 test("F3 importer unchanged; the new rows pass --strict; no Line N label", () => {
-  assert.equal(sha(fs.readFileSync(TOOL)), "8d547db154ab0226c3f4e4b17a8a2bd086683d0ff190ab339e990739da849e4e");
+  assert.equal(sha(fs.readFileSync(TOOL)), "bd21784505be645acf0a895d175f4334791b2d9154d2f47a6d45f9740d9a26f0");
   const rows = ROWS.filter(([r]) => FRESH.has(r.row_id)).map(([r, k]) => ({ ...k, ...r }));
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), "deep-fix10-"));
   try {
@@ -107,6 +114,6 @@ test("F4 manifest / index follow the files; within 32 MiB", () => {
     assert.deepEqual([f.bytes, f.sha256], [b.length, sha(b)], f.path);
     assert.equal(INDEX.files[s][l][a], f.path + "?v=" + sha(b).slice(0, 12));
   }
-  assert.equal(MAN.totals.rows, 18502); assert.equal(MAN.totals.bytes, total); assert.equal(total, 32336759);
+  assert.equal(MAN.totals.rows, 18656); assert.equal(MAN.totals.bytes, total); assert.equal(total, 32669791);
   assert.ok(total + ["index.json", "manifest.json"].reduce((n, f) => n + fs.statSync(path.join(DEEP, f)).size, 0) <= 32 * 1024 * 1024);
 });

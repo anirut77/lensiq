@@ -81,6 +81,14 @@
 //   fortune-deep.js?v=11 -> ?v=12 (pin only); S10d no system is Thai-only any more (feng shui holds EN / ZH rows now), so the 'nothing fetched, not
 //   even the index' case uses a language no system holds (ja) on the same feng shui reading. Nothing loosened: the same zero-block and zero-request
 //   assertions.
+// RE-LOCK relock14 (2026-12-26, lane C deep-bazi-th-1226, branch integ-deep-bazi-th-1226 on main 13ada87e, owner inbox 216;
+//   ~/LENSIQ-field/evals/deep-s42b-1217/relock14/):
+//   the pinned system lists, counts, row totals, digests and importer sha follow the import of the 154 Thai BaZi rows (system 19, Thai only): rows 18502
+//   -> 18656, rows bytes 32336759 -> 32669791 (deep/ files 32789188 bytes, cap 33554432 unchanged); every row of main byte-identical; the importer changed
+//   only by the bazi entries (sha 8d547db1 -> bd217845). Exact values stay exact values; no regex, cap or rule changed; nothing loosened. The change
+//   itself is locked in tests/unit/deep-bazi-th-1226.test.js. No row text. S6 READS + bazi (fortune-deep.js SYSTEM_OF / FILE_RE name bazi, as for every
+//   earlier system: every indexed system is read); bazi reads exactly its indexed file; the must-be-null near-miss name "bazi" becomes "bazi-th" (same
+//   kind of assertion).
 const test = require("node:test");
 const assert = require("node:assert/strict");
 const fs = require("node:fs");
@@ -264,7 +272,7 @@ test("S6 fileOf: only what the index names; every indexed file exists; a missing
   // relock3 (S42i, owner entries 176 / 181): the 12 systems of the reading pages
   const READS = ["tarot", "birthday", "zodiac", "palm", "face", "astro", "iching", "taksa", "lek7", "dream", "luckycolor", "lifegraph", "planner", "numbers"]; // relock4 (index order)
   READS.splice(6, 0, "compat"); READS.splice(8, 0, "pet"); // relock5 (S42o): compat / pet read now, index order
-  READS.push("compatn", "fengshui"); // relock7 (S47, owner entry 191): compatn read now; relock10 (S54, owner entry 198): fengshui last
+  READS.push("compatn", "fengshui", "bazi"); // relock7 (S47, owner entry 191): compatn read now; relock10 (S54, owner entry 198): fengshui; relock14 (lane C): bazi last
   assert.deepEqual(READS, Object.keys(INDEX.files), "relock5: every indexed system is read");
   assert.deepEqual(Object.keys(INDEX.files).filter(s => READS.includes(s)), READS, "the systems fortune-deep.js reads are indexed");
   for (const s of Object.keys(INDEX.files)) for (const l of Object.keys(INDEX.files[s])) for (const a of Object.keys(INDEX.files[s][l])) {
@@ -274,8 +282,8 @@ test("S6 fileOf: only what the index names; every indexed file exists; a missing
     const without = JSON.parse(JSON.stringify(INDEX)); delete without.files[s][l];
     assert.equal(DP.fileOf(without, s, l, a), null, "no " + l + " for " + s);
   }
-  for (const s of ["horoscope", "__proto__", "constructor", "faceread", "bazi", "lucky", "plan", "petread", "compat-v2"]) assert.equal(DP.fileOf(INDEX, s, "th", "love"), null, s); // relock5
-  for (const s of ["compat", "pet", "compatn"]) assert.equal(DP.fileOf(INDEX, s, "th", "love"), INDEX.files[s].th.love, s + " (relock5: read now, exactly the indexed file)");
+  for (const s of ["horoscope", "__proto__", "constructor", "faceread", "bazi-th", "lucky", "plan", "petread", "compat-v2"]) assert.equal(DP.fileOf(INDEX, s, "th", "love"), null, s); // relock5
+  for (const s of ["compat", "pet", "compatn", "bazi"]) assert.equal(DP.fileOf(INDEX, s, "th", "love"), INDEX.files[s].th.love, s + " (relock5: read now, exactly the indexed file)");
   for (const s of ["luckycolor", "planner"]) assert.equal(DP.fileOf(INDEX, s, "th", "love"), INDEX.files[s].th.love, s + " (relock4: read now, exactly the indexed file)");
   // relock3 (S42i): palm / face are read now: each gives exactly its own keys (every candidate, one item drawn); faceread is no domain
   for (const domain of ["palm", "face"]) {

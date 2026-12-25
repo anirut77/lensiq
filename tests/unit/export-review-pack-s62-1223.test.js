@@ -7,6 +7,9 @@
 //   U3 fixture: a language a system lacks gets no file and is named in README.txt; nothing invented
 //   U4 deterministic: two runs give byte-identical files
 //   U5 real deep/: 54 CSVs (18 systems x 3), each file's data rows = manifest rows for that system x language, total = manifest total
+// RE-LOCK relock1 (2026-12-26, lane C deep-bazi-th-1226, branch integ-deep-bazi-th-1226 on main 13ada87e, owner inbox 216;
+//   ~/LENSIQ-field/evals/export-review-pack-s62-1223/relock1/):
+//   U5 the real library holds 19 systems (bazi, Thai only): 55 CSVs; the two languages bazi lacks are the exact missing list. Nothing loosened.
 //   U6 the tool is dependency-free, never launches a browser, never writes inside the repo by default
 const test = require("node:test");
 const assert = require("node:assert/strict");
@@ -125,12 +128,12 @@ test("U5 real deep/: 54 CSVs, rows equal the manifest per system x language", as
   const man = JSON.parse(fs.readFileSync(path.join(ROOT, "deep", "manifest.json"), "utf8"));
   const idx = JSON.parse(fs.readFileSync(path.join(ROOT, "deep", "index.json"), "utf8"));
   const systems = Object.keys(man.systems);
-  assert.equal(systems.length, 18);
+  assert.equal(systems.length, 19); // relock1 (lane C): + bazi, Thai only
   assert.deepEqual(Object.keys(idx.files).sort(), systems.slice().sort());
   const csvs = fs.readdirSync(o).filter(f => f.endsWith(".csv"));
-  assert.equal(csvs.length, 54);
+  assert.equal(csvs.length, 55); // relock1 (lane C): 18 systems x 3 + bazi x 1
   let total = 0;
-  for (const s of systems) for (const l of ["th", "en", "zh"]) {
+  for (const s of systems) for (const l of s === "bazi" ? ["th"] : ["th", "en", "zh"]) {
     const want = man.systems[s].langs[l].rows;
     const rows = parseCsv(fs.readFileSync(path.join(o, `deep-review-${s}-${l}.csv`), "utf8"));
     assert.equal(rows.length - 1, want, `${s} ${l}`);
@@ -138,7 +141,7 @@ test("U5 real deep/: 54 CSVs, rows equal the manifest per system x language", as
     total += want;
   }
   assert.equal(total, sum.totalRows);
-  assert.equal(sum.missing.length, 0);
+  assert.deepEqual(sum.missing, [{ system: "bazi", lang: "en" }, { system: "bazi", lang: "zh" }]); // relock1 (lane C): bazi is Thai only (was: nothing missing)
 });
 
 test("U6 dependency-free, no browser, default output outside the repo", () => {

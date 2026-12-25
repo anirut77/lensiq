@@ -24,6 +24,13 @@
 //   18502 (+ 149 EN / ZH; every row of main byte-identical, Thai unchanged), rejected 178 -> 26 (EN / ZH 157 -> 5), missing 274 -> 125. Exact
 //   values stay exact values.
 //   Nothing loosened.
+// RE-LOCK relock3 (2026-12-26, lane C deep-bazi-th-1226, branch integ-deep-bazi-th-1226 on main 13ada87e, owner inbox 216;
+//   ~/LENSIQ-field/evals/deep-s59-1223/relock3/):
+//   the pinned system lists, counts, row totals, digests and importer sha follow the import of the 154 Thai BaZi rows (system 19, Thai only): rows 18502
+//   -> 18656, rows bytes 32336759 -> 32669791 (deep/ files 32789188 bytes, cap 33554432 unchanged); every row of main byte-identical; the importer changed
+//   only by the bazi entries (sha 8d547db1 -> bd217845). Exact values stay exact values; no regex, cap or rule changed; nothing loosened. The change
+//   itself is locked in tests/unit/deep-bazi-th-1226.test.js. No row text. T1 bazi has the Thai file only (the other eighteen keep th / en / zh); the
+//   importer sha pin follows the bazi entries.
 const test = require("node:test");
 const assert = require("node:assert/strict");
 const fs = require("node:fs");
@@ -39,7 +46,7 @@ const DEEP = path.join(ROOT, "deep");
 const read = f => fs.readFileSync(path.join(ROOT, f), "utf8");
 const DP = require(path.join(ROOT, "fortune-deep.js"));
 const ALL = ["tarot", "birthday", "zodiac", "palm", "face", "astro", "compat", "iching", "pet", "taksa", "lek7", "dream", "luckycolor", "lifegraph",
-  "planner", "numbers", "compatn", "fengshui"];
+  "planner", "numbers", "compatn", "fengshui", "bazi"]; // lane C: bazi (Thai only)
 const TEN = ["tarot", "birthday", "zodiac", "palm", "face", "astro", "compat", "iching", "dream", "compatn"];
 const FOUR = ["pet", "taksa", "lek7", "numbers"];
 const THREE = ["planner", "luckycolor", "lifegraph"];
@@ -67,15 +74,15 @@ const items = (s, l) => new Set(ROWS.filter(r => r.system === s && r.lang === l)
 
 test("T1 18 systems, all with EN / ZH; counts per system x language; rejects and missing as on main; EN / ZH ids", () => {
   assert.deepEqual(Object.keys(INDEX.files), ALL);
-  for (const s of ALL) assert.deepEqual(Object.keys(INDEX.files[s]), ["th", "en", "zh"], s);
-  assert.deepEqual(EIGHTEEN.slice().sort(), ALL.slice().sort());
+  for (const s of ALL) assert.deepEqual(Object.keys(INDEX.files[s]), s === "bazi" ? ["th"] : ["th", "en", "zh"], s); // relock3 (lane C): bazi Thai only
+  assert.deepEqual(EIGHTEEN.concat(["bazi"]).sort(), ALL.slice().sort()); // relock3 (lane C): + bazi
   const c = (s, l) => ROWS.filter(r => r.system === s && r.lang === l).length;
-  assert.deepEqual(ALL.map(s => c(s, "th")), [1092, 56, 84, 267, 348, 207, 147, 210, 153, 384, 63, 324, 99, 96, 252, 624, 147, 1623], "Thai as on main");
+  assert.deepEqual(ALL.map(s => c(s, "th")), [1092, 56, 84, 267, 348, 207, 147, 210, 153, 384, 63, 324, 99, 96, 252, 624, 147, 1623, 154], "Thai as on main");
   assert.deepEqual(TEN.map(s => [c(s, "en"), c(s, "zh")]), [[1092, 1092], [56, 56], [84, 84], [267, 267], [348, 348], [207, 207], [147, 147],
     [210, 210], [321, 321], [147, 147]], "the ten older EN / ZH sets unchanged");
   assert.deepEqual(FOUR.concat(THREE).map(s => [c(s, "en"), c(s, "zh")]), [[146, 147], [381, 384], [63, 63], [621, 623], [252, 252], [99, 99], [96, 96]]);
   assert.deepEqual([c("fengshui", "en"), c("fengshui", "zh")], [1623, 1623], "541 ids x 3 areas per language");
-  assert.equal(ROWS.length, 18502); assert.equal(MAN.totals.rows, 18502);
+  assert.equal(ROWS.length, 18656); assert.equal(MAN.totals.rows, 18656);
   const rej = MAN.import.rejected, by = {};
   assert.equal(rej.length, 26);
   for (const x of rej) {
@@ -118,7 +125,8 @@ test("T2 caps unchanged; every file of main byte-identical; the feng shui EN / Z
     zodiac: "ItAhicse1ASoUw_YAByIlY", palm: "YkCsw7CBsK8tGRxMl8A7Zl", face: "WEKrb6_SkoKklNrXcQi9Hy", astro: "sGXUzQAIxuRbBR8IAjS4ut",
     compat: "DbbXRFYFBL0elNvBX0ODZ4", iching: "qP-Z3sT0TR6D9UnRQ7rOG3", pet: "lcL-s5PXc8ylVE6RRkupgv", taksa: "Stvg4416nc6vGBArbf2KBT",
     lek7: "g0nkYjcghN6QTZFuSZAq3u", dream: "SoxMHYZgoodx83j97TPIgu", luckycolor: "lmyBJIaG7nwbblGNz5dMOe", lifegraph: "g_C-HPx2w_n5NVfiU3s9lm",
-    planner: "jHXmqsg9qvxeQZWfx0SzwA", numbers: "AD52wsYqHfaljEzm-ulZCl", compatn: "MX0DfF-lVDm45U0YT_2syP", fengshui: "75L85HDRqC9X0NwK72xndd" },
+    // relock3 (lane C): + bazi
+    planner: "jHXmqsg9qvxeQZWfx0SzwA", numbers: "AD52wsYqHfaljEzm-ulZCl", compatn: "MX0DfF-lVDm45U0YT_2syP", fengshui: "75L85HDRqC9X0NwK72xndd", bazi: "sNOTqd1guB7Q0e-SQuZigo" },
   "Thai as on main 50bc02a3");
   assert.deepEqual(Object.fromEntries(TEN.map(s => [s, digest(s, ["en", "zh"])])), { tarot: "Nz0iZLobiDO8PicYWg8zhE",
     birthday: "7aTc16sFemIoqbIEctj_qJ", zodiac: "tZfd40jQZoA7JkBBcp2a11", palm: "U_0fRRM9UZPbdEjQkYIAT4", face: "_I58BPqzBkC-KHfbl4xkbZ",
@@ -131,7 +139,7 @@ test("T2 caps unchanged; every file of main byte-identical; the feng shui EN / Z
 });
 
 test("T3 rules unchanged; the feng shui EN / ZH rows pass --strict; no reject, no gap, no photo id; voice checks", () => {
-  assert.equal(sha("tools/deep-import.mjs"), "8d547db154ab0226c3f4e4b17a8a2bd086683d0ff190ab339e990739da849e4e", "importer byte-identical to main");
+  assert.equal(sha("tools/deep-import.mjs"), "bd21784505be645acf0a895d175f4334791b2d9154d2f47a6d45f9740d9a26f0", "importer as on main, plus the bazi entries (relock3, lane C)");
   const rows = ROWS.filter(r => r.system === "fengshui" && r.lang !== "th");
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), "deep-s59-"));
   try {

@@ -34,6 +34,12 @@
 //   system 18, Thai only; caps: feng shui files 1.5 MB / 250 KiB gzip, others unchanged, total 32 MiB; ~/LENSIQ-field/evals/deep-s42g-1218/relock6/):
 //   K1 the importer SYSTEMS / COVER keys end with fengshui after compatn (eighteen systems); the fengshui entries are asserted in deep-s54-1222 T3.
 //   No other assert changed.
+// RE-LOCK relock7 (2026-12-26, lane C deep-bazi-th-1226, branch integ-deep-bazi-th-1226 on main 13ada87e, owner inbox 216;
+//   ~/LENSIQ-field/evals/deep-s42g-1218/relock7/):
+//   the pinned system lists, counts, row totals, digests and importer sha follow the import of the 154 Thai BaZi rows (system 19, Thai only): rows 18502
+//   -> 18656, rows bytes 32336759 -> 32669791 (deep/ files 32789188 bytes, cap 33554432 unchanged); every row of main byte-identical; the importer changed
+//   only by the bazi entries (sha 8d547db1 -> bd217845). Exact values stay exact values; no regex, cap or rule changed; nothing loosened. The change
+//   itself is locked in tests/unit/deep-bazi-th-1226.test.js. No row text.
 const test = require("node:test");
 const assert = require("node:assert/strict");
 const fs = require("node:fs");
@@ -88,8 +94,8 @@ test("K1 the five old systems keep their entries and order; the six new ones fol
   // relock1 (S42l, owner entries 179 / 181): batch 5 follows the eleven
   const B5 = ["dream", "luckycolor", "lifegraph", "planner", "numbers"];
   // relock5 (S47, owner entry 191): compatn follows batch 5, with the entries of compat
-  assert.deepEqual(Object.keys(d.SYSTEMS), OLD.concat(NEW, B5, ["compatn", "fengshui"])); // relock6 (S54)
-  assert.deepEqual(Object.keys(d.COVER), OLD.concat(NEW, B5, ["compatn", "fengshui"])); // relock6 (S54)
+  assert.deepEqual(Object.keys(d.SYSTEMS), OLD.concat(NEW, B5, ["compatn", "fengshui", "bazi"])); // relock6 (S54), relock7 (lane C)
+  assert.deepEqual(Object.keys(d.COVER), OLD.concat(NEW, B5, ["compatn", "fengshui", "bazi"])); // relock6 (S54), relock7 (lane C)
   assert.deepEqual(d.SYSTEMS.compatn, d.SYSTEMS.compat); assert.deepEqual(d.COVER.compatn, d.COVER.compat);
   assert.deepEqual(d.SYSTEMS.tarot, { orient: ["upright", "reversed"], noDates: true });
   assert.deepEqual(d.SYSTEMS.birthday, { orient: ["na"], noDates: false });

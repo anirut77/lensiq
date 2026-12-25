@@ -52,6 +52,11 @@
 // RE-LOCK relock9 (2026-12-23, slot S59 deep-s59-1223 on main 50bc02a3, coordinator brief S59, Fable content PASS on the feng shui EN / ZH team
 //   files: feng shui (system 18) EN / ZH under ?beta=1, LANGS_OF all eighteen; ~/LENSIQ-field/evals/deep-s42n-1219/relock9/): fortune-deep.js?v=11 ->
 //   ?v=12 (pin only). Nothing loosened.
+// RE-LOCK relock10 (2026-12-26, lane C deep-bazi-th-1226, branch integ-deep-bazi-th-1226 on main 13ada87e, owner inbox 216;
+//   ~/LENSIQ-field/evals/deep-s42n-1219/relock10/):
+//   N2 the near-miss domain name "bazi" becomes "bazi-th" (same kind of assertion; bazi is read now through fortune-deep.js SYSTEM_OF / FILE_RE) and bazi
+//   gives exactly its own key, one item (new assertion). Reason: the 154 Thai BaZi rows (system 19) are imported and read; nothing else changed, nothing
+//   loosened. The change itself is locked in tests/unit/deep-bazi-th-1226.test.js.
 const test = require("node:test");
 const assert = require("node:assert/strict");
 const fs = require("node:fs");
@@ -169,9 +174,11 @@ test("N2 keysOf: luckycolor / planner with the bare id as alt; palm / face / num
   for (const d of ["astro", "iching", "dream", "lek7", "lifegraph"]) assert.equal(keys(d, [it("x.y", 0.9)]).one, true, d + ": one item");
   for (const d of ["astro", "iching", "dream", "lek7", "lifegraph", "luckycolor", "planner"]) assert.equal(keys(d, [it("x.y", 0.9)]).pick, undefined, d);
   assert.deepEqual(keys("zodiac", [it("animal.3", 0.8)]), { system: "zodiac", keys: [kk("animal.3", "ชื่อ animal.3")] }, "S42b shape unchanged");
+  // relock10 (lane C): bazi is read now: exactly its own keys, one item
+  assert.deepEqual(keys("bazi", [it("dm.0", 1)]), { system: "bazi", one: true, keys: [kk("dm.0", "ชื่อ dm.0")] });
   // relock6 (S54, owner entry 198): fengshui is read now: exactly its own keys, one item
   assert.deepEqual(keys("fengshui", [it("year.center.5", 1)]), { system: "fengshui", one: true, keys: [kk("year.center.5", "ชื่อ year.center.5")] });
-  for (const d of ["compat-v2", "petread", "bazi", "siamsee", "faceread", "lucky", "plan", "__proto__"]) { // relock1, relock6
+  for (const d of ["compat-v2", "petread", "bazi-th", "siamsee", "faceread", "lucky", "plan", "__proto__"]) { // relock1, relock6
     assert.equal(keys(d, [it("GOALS.work", 1), it("pl.ev.work", 1), it("move", 1), it("red", 1)]), null, d);
   }
   // relock1 (S42o): compat / pet are read now: exactly their own keys

@@ -98,6 +98,12 @@
 //   18502 (+ 149 EN / ZH; every row of main byte-identical, Thai unchanged), rejected 178 -> 26 (EN / ZH 157 -> 5), missing 274 -> 125. Exact
 //   values stay exact values.
 //   Nothing loosened.
+// RE-LOCK relock22 (2026-12-26, lane C deep-bazi-th-1226, branch integ-deep-bazi-th-1226 on main 13ada87e, owner inbox 216;
+//   ~/LENSIQ-field/evals/deep-s42h-1218/relock22/):
+//   the pinned system lists, counts, row totals, digests and importer sha follow the import of the 154 Thai BaZi rows (system 19, Thai only): rows 18502
+//   -> 18656, rows bytes 32336759 -> 32669791 (deep/ files 32789188 bytes, cap 33554432 unchanged); every row of main byte-identical; the importer changed
+//   only by the bazi entries (sha 8d547db1 -> bd217845). Exact values stay exact values; no regex, cap or rule changed; nothing loosened. The change
+//   itself is locked in tests/unit/deep-bazi-th-1226.test.js. No row text.
 const test = require("node:test");
 const assert = require("node:assert/strict");
 const fs = require("node:fs");
@@ -116,7 +122,7 @@ const DP = require(path.join(ROOT, "fortune-deep.js"));
 const AREAS = ["overview", "love", "work", "money", "wellbeing", "family", "study"];
 // relock2 (S42l, owner entries 179 / 181): the sixteen importer systems
 const ALL = ["tarot", "birthday", "zodiac", "palm", "face", "astro", "compat", "iching", "pet", "taksa", "lek7", "dream", "luckycolor", "lifegraph",
-  "planner", "numbers", "compatn", "fengshui"]; // relock13 (S47, owner entry 191), relock17 (S54, owner entry 198)
+  "planner", "numbers", "compatn", "fengshui", "bazi"]; // relock13 (S47, owner entry 191), relock17 (S54, owner entry 198), relock22 (lane C)
 const NEW = ["astro", "compat", "iching", "pet", "taksa", "lek7"];
 
 const tmp = () => fs.mkdtempSync(path.join(os.tmpdir(), "deep-s42h-"));
@@ -232,7 +238,8 @@ test("H3 deep/ holds exactly the eleven systems; counts of this import", () => {
   // relock2 (S42l, standing approval owner entry 173; batch 5 + fix5 of entries 179 / 180 / 181): the counts of the S42l import
   // relock4 (S42m, owner entry 183 + standing approval 173): the counts of the S42m import (24 compat / pet re-id rows accepted)
   // relock8 (S42p, standing approval owner entry 173; fix6 of owner entry 184): the counts of the S42p import
-  assert.deepEqual(ALL.map(count), [1092, 56, 84, 267, 348, 207, 147, 210, 153, 384, 63, 324, 99, 96, 252, 624, 147, 1623]); // relock13: + compatn; relock16 (S52): 147; relock17, relock19: fengshui
+  // relock13: + compatn; relock16 (S52): 147; relock17, relock19: fengshui; relock22: + bazi
+  assert.deepEqual(ALL.map(count), [1092, 56, 84, 267, 348, 207, 147, 210, 153, 384, 63, 324, 99, 96, 252, 624, 147, 1623, 154]);
   // relock10 (S44b, OWNER APPROVED entry 189): + the EN / ZH rows of tarot / birthday / zodiac / palm / face (nothing else changed)
   const lc = (s, l) => ROWS.filter(r => r.system === s && r.lang === l).length;
   assert.deepEqual(["tarot", "birthday", "zodiac", "palm", "face"].map(s => [lc(s, "en"), lc(s, "zh")]), [[1092, 1092], [56, 56], [84, 84], [267, 267], [348, 348]]); // relock16
@@ -241,8 +248,8 @@ test("H3 deep/ holds exactly the eleven systems; counts of this import", () => {
   assert.deepEqual(FOUR.map(s => [lc(s, "en"), lc(s, "zh")]), [[207, 207], [147, 147], [210, 210], [147, 147], [321, 321], [146, 147], [381, 384], [63, 63], [621, 623],
     [252, 252], [99, 99], [96, 96], [1623, 1623]]); // relock18, relock19, relock20
   assert.equal(ROWS.filter(r => r.lang !== "th" && !["tarot", "birthday", "zodiac", "palm", "face"].concat(FOUR).includes(r.system)).length, 0);
-  assert.equal(ROWS.length, 18502); // relock16, relock17, relock18; relock19 (S57); relock20 (S59)
-  assert.equal(MAN.totals.rows, 18502); // relock19 (S57); relock20 (S59)
+  assert.equal(ROWS.length, 18656); // relock16, relock17, relock18; relock19 (S57); relock20 (S59); relock22: + 154 bazi
+  assert.equal(MAN.totals.rows, 18656); // relock19 (S57); relock20 (S59); relock22
   assert.equal(MAN.import.rejected.length, 26); // relock16 (S52), relock17 (+ 18 fengshui Thai), relock18 (+ 58 EN / ZH); relock19 (S57)
   const byRule = {};
   for (const x of MAN.import.rejected) for (const r of x.rules) byRule[r] = (byRule[r] || 0) + 1;
