@@ -68,6 +68,14 @@
 //   files: feng shui (system 18) EN / ZH under ?beta=1, LANGS_OF all eighteen; ~/LENSIQ-field/evals/deep-s42i-1219/relock10/): I2
 //   fortune-deep.js?v=11 -> ?v=12 (pin only); I7 the EN / ZH domain set + fengshui (an EN / ZH feng shui reading reads the index and only its own
 //   language's files; ja / fr and every other case still draw and fetch nothing). Nothing loosened.
+// RE-LOCK relock11 (2026-12-26, lane C deep-bazi-th-1226, branch integ-deep-bazi-th-1226 on main 13ada87e, owner inbox 216;
+//   ~/LENSIQ-field/evals/deep-s42i-1219/relock11/):
+//   the pinned system lists, counts, row totals, digests and importer sha follow the import of the 154 Thai BaZi rows (system 19, Thai only): rows 18502
+//   -> 18656, rows bytes 32336759 -> 32669791 (deep/ files 32789188 bytes, cap 33554432 unchanged); every row of main byte-identical; the importer changed
+//   only by the bazi entries (sha 8d547db1 -> bd217845). Exact values stay exact values; no regex, cap or rule changed; nothing loosened. The change
+//   itself is locked in tests/unit/deep-bazi-th-1226.test.js. No row text. I3 SYSTEM_OF + bazi (read now, exactly its own items: new assertion); the near-
+//   miss names "bazi" in OUTSIDE and in the fileOf null list become "bazi-th"; I5 samples the same systems as before (bazi has no buildFacts corpus here,
+//   like fengshui).
 const test = require("node:test");
 const assert = require("node:assert/strict");
 const fs = require("node:fs");
@@ -87,11 +95,11 @@ const LC = require(path.join(ROOT, "lifecal.js")), K = require(path.join(ROOT, "
 const AREAS = ["overview", "love", "work", "money", "wellbeing", "family", "study"];
 const NEW = { palm: "palm", face: "face", astro: "astro", iching: "iching", dream: "dream", numbers: "numbers", taksa: "taksa", lek7: "lek7", lifegraph: "lifegraph" };
 const SYSTEM_OF = Object.assign({ tarot: "tarot", horoscope: "birthday", zodiac: "zodiac" }, NEW, { luckycolor: "luckycolor", planner: "planner" },
-  { compat: "compat", pet: "pet" }, { compatn: "compatn" }, { fengshui: "fengshui" }); // relock1 (S42n), relock2 (S42o), relock4 (S47), relock7 (S54)
+  { compat: "compat", pet: "pet" }, { compatn: "compatn" }, { fengshui: "fengshui" }, { bazi: "bazi" }); // relock1 (S42n), relock2 (S42o), relock4 (S47), relock7 (S54), relock11 (lane C)
 const PICK3 = ["palm", "face", "numbers", "taksa"]; // relock1 (S42n, owner entry 183): up to 3 items per area
 const PAGES = ["tarot", "horoscope", "zodiac", "palm", "faceread", "astro", "iching", "dream", "numbers", "taksa", "lek7", "lifegraph", "luckycolor", "planner",
   "compat", "petread", "fengshui"]; // relock1, relock2 (S42o), relock7 (S54)
-const OUTSIDE = ["petread", "compat-v2", "lucky", "plan", "bazi", "siamsee", "faceread", "report", "__proto__", "constructor"];
+const OUTSIDE = ["petread", "compat-v2", "lucky", "plan", "bazi-th", "siamsee", "faceread", "report", "__proto__", "constructor"];
 const INDEX = JSON.parse(read("deep/index.json"));
 const deepFile = rel => JSON.parse(read("deep/" + rel.replace(/\?.*$/, "")));
 const own = (o, k) => Object.prototype.hasOwnProperty.call(o, k);
@@ -187,7 +195,7 @@ test("I3 SYSTEM_OF / FILE_RE: the 12 systems exactly; fileOf finds their Thai fi
     for (const a of AREAS) assert.equal(DP.fileOf(INDEX, s, "th", a), INDEX.files[s].th[a], s + " " + a + ": read in phase 2");
   }
   assert.deepEqual(Object.values(SYSTEM_OF).slice().sort(), Object.keys(INDEX.files).slice().sort(), "relock2: every indexed system is read");
-  for (const s of ["horoscope", "faceread", "bazi", "__proto__", "constructor"]) assert.equal(DP.fileOf(INDEX, s, "th", "love"), null, s);
+  for (const s of ["horoscope", "faceread", "bazi-th", "__proto__", "constructor"]) assert.equal(DP.fileOf(INDEX, s, "th", "love"), null, s);
 });
 
 /* ---------------- keysOf ---------------- */
@@ -235,6 +243,8 @@ test("I4 keysOf per system: the mapping, the numbers AI-mode refusal, one item (
     assert.equal(keys(d, [it("a/b", 0.9), it("x".repeat(60), 0.9)]), null, d + ": ids outside the item pattern");
   }
   for (const d of OUTSIDE) assert.equal(keys(d, [it("sym.snake", 0.9), it("pair.24", 0.9), it("brown", 0.9), it("1", 0.9), it("bazi", 0.9)]), null, d);
+  // relock11 (lane C): bazi is read now: exactly its own items, its own system
+  assert.deepEqual(keys("bazi", [it("dm.0", 0.9)]), { system: "bazi", one: true, keys: [{ item: "dm.0", orient: "na", name: "ชื่อ dm.0" }] });
   // relock7 (S54, owner entry 198): fengshui is read now: exactly its own items, its own system
   assert.deepEqual(keys("fengshui", [it("year.center.5", 0.9)]), { system: "fengshui", one: true, keys: [{ item: "year.center.5", orient: "na", name: "ชื่อ year.center.5" }] });
   // relock1 (S42n): luckycolor / planner are read now: exactly their own keys (identity; no alt for ids without the page prefix)
@@ -299,7 +309,7 @@ test("I5 the 12 pages' own buildFacts reach rows: every reading has keys and a r
   }
   // relock1: luckycolor / planner have no buildFacts corpus; their data are sampled in tests/unit/deep-s42n-1219.test.js N3
   // relock2: compat / pet neither (their pages' adapters build the facts): sampled in tests/unit/deep-s42o-1219.test.js O3
-  assert.deepEqual(Object.keys(st).sort(), Object.keys(SYSTEM_OF).filter(x => !["luckycolor", "planner", "compat", "pet", "compatn", "fengshui"].includes(x)).sort(), "the 12 systems sampled");
+  assert.deepEqual(Object.keys(st).sort(), Object.keys(SYSTEM_OF).filter(x => !["luckycolor", "planner", "compat", "pet", "compatn", "fengshui", "bazi"].includes(x)).sort(), "the 12 systems sampled");
   // relock7 (S54): fengshui (no corpus here) draws through fengshui.js buildFacts in tests/unit/deep-s54-1222.test.js T4
   for (const [d, r] of Object.entries(st)) assert.ok(r.topic / r.n >= 0.75, d + ": the topic area has a row for " + r.topic + "/" + r.n);
 });

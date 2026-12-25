@@ -48,6 +48,12 @@
 //   18502 (+ 149 EN / ZH; every row of main byte-identical, Thai unchanged), rejected 178 -> 26 (EN / ZH 157 -> 5), missing 274 -> 125. Exact
 //   values stay exact values.
 //   Nothing loosened.
+// RE-LOCK relock7 (2026-12-26, lane C deep-bazi-th-1226, branch integ-deep-bazi-th-1226 on main 13ada87e, owner inbox 216;
+//   ~/LENSIQ-field/evals/deep-s54-1222/relock7/):
+//   the pinned system lists, counts, row totals, digests and importer sha follow the import of the 154 Thai BaZi rows (system 19, Thai only): rows 18502
+//   -> 18656, rows bytes 32336759 -> 32669791 (deep/ files 32789188 bytes, cap 33554432 unchanged); every row of main byte-identical; the importer changed
+//   only by the bazi entries (sha 8d547db1 -> bd217845). Exact values stay exact values; no regex, cap or rule changed; nothing loosened. The change
+//   itself is locked in tests/unit/deep-bazi-th-1226.test.js. No row text.
 const test = require("node:test");
 const assert = require("node:assert/strict");
 const fs = require("node:fs");
@@ -63,7 +69,7 @@ const read = f => fs.readFileSync(path.join(ROOT, f), "utf8");
 const D = () => import(pathToFileURL(path.join(ROOT, "tools", "deep-import.mjs")).href);
 const DP = require(path.join(ROOT, "fortune-deep.js"));
 const ALL = ["tarot", "birthday", "zodiac", "palm", "face", "astro", "compat", "iching", "pet", "taksa", "lek7", "dream", "luckycolor", "lifegraph",
-  "planner", "numbers", "compatn", "fengshui"];
+  "planner", "numbers", "compatn", "fengshui", "bazi"]; // lane C: bazi (Thai only)
 const TEN = ["tarot", "birthday", "zodiac", "palm", "face", "astro", "compat", "iching", "dream", "compatn", "pet", "taksa", "lek7", "numbers",
   "planner", "luckycolor", "lifegraph", "fengshui"]; // relock1, relock2 (S57), relock3 (S59)
 const json = rel => JSON.parse(fs.readFileSync(path.join(DEEP, rel), "utf8"));
@@ -87,11 +93,11 @@ test("T1 18 systems; counts per system x language; rejects per system x language
   assert.deepEqual(Object.keys(INDEX.files), ALL);
   for (const s of ALL) assert.deepEqual(Object.keys(INDEX.files[s]), TEN.includes(s) ? ["th", "en", "zh"] : ["th"], s);
   const c = (s, l) => ROWS.filter(r => r.system === s && r.lang === l).length;
-  assert.deepEqual(ALL.map(s => c(s, "th")), [1092, 56, 84, 267, 348, 207, 147, 210, 153, 384, 63, 324, 99, 96, 252, 624, 147, 1623]); // relock2: fix10 / new3
+  assert.deepEqual(ALL.map(s => c(s, "th")), [1092, 56, 84, 267, 348, 207, 147, 210, 153, 384, 63, 324, 99, 96, 252, 624, 147, 1623, 154]); // relock2: fix10 / new3
   assert.deepEqual(TEN.map(s => [c(s, "en"), c(s, "zh")]), [[1092, 1092], [56, 56], [84, 84], [267, 267], [348, 348], [207, 207], [147, 147],
     [210, 210], [321, 321], [147, 147], [146, 147], [381, 384], [63, 63], [621, 623], [252, 252], [99, 99], [96, 96],
     [1623, 1623]]); // relock1, relock2, relock3
-  assert.equal(ROWS.length, 18502); assert.equal(MAN.totals.rows, 18502); // relock1 (S56); relock2 (S57); relock3 (S59)
+  assert.equal(ROWS.length, 18656); assert.equal(MAN.totals.rows, 18656); // relock1 (S56); relock2 (S57); relock3 (S59)
   const rej = MAN.import.rejected, by = {};
   assert.equal(rej.length, 26); // relock1 (S56); relock2 (S57)
   for (const x of rej) {
@@ -133,7 +139,8 @@ test("T2 caps: deep/ within 32 MiB; feng shui files 1.5 MB / 250 KiB gzip, every
     zodiac: "AXSgFjUGCSQEALL3k-A6z8", palm: "_VwjMTZZcM_cYXb2zEhMWH", face: "GcAzy5EmXoKIGgiaE5i5ik", astro: "HZAf41pcGIK_1cOnbbYOxx",
     compat: "RV-1HPLfjoAlg61gnOkrAT", iching: "OlbXGTEIi4ubxdjmPIupDD", pet: "X3yWgtzVlAq_8jgMLvnRHb", taksa: "P5jnqqw2oPe54_APAzJQqT",
     lek7: "B09LqlDHNY1Ot8e_HCK-3P", dream: "Tv352YVLpCxmG_Msm-nJSR", luckycolor: "SlS3sUOrfyMy8HXGe7hzc1", lifegraph: "D_aSgSNCUUbkpKCif5tjmq",
-    planner: "pW6c1J26d63h2QCHrHO2P1", numbers: "CVLs79912Sh3C7IkY-VsuW", compatn: "NEHxP5y9_6uGEXEfFLzdsB", fengshui: "7AkpD_JvefZfYG39NG6kRB" }, // relock2; relock3; relock5 (S66b)
+    // relock7 (lane C): + bazi; relock2; relock3; relock5 (S66b)
+    planner: "pW6c1J26d63h2QCHrHO2P1", numbers: "CVLs79912Sh3C7IkY-VsuW", compatn: "NEHxP5y9_6uGEXEfFLzdsB", fengshui: "7AkpD_JvefZfYG39NG6kRB", bazi: "sNOTqd1guB7Q0e-SQuZigo" },
   "the 17 others as on main c7a87d05");
 });
 

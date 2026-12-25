@@ -90,6 +90,13 @@
 //   18502 (+ 149 EN / ZH; every row of main byte-identical, Thai unchanged), rejected 178 -> 26 (EN / ZH 157 -> 5), missing 274 -> 125. Exact
 //   values stay exact values.
 //   Nothing loosened.
+// RE-LOCK relock24 (2026-12-26, lane C deep-bazi-th-1226, branch integ-deep-bazi-th-1226 on main 13ada87e, owner inbox 216;
+//   ~/LENSIQ-field/evals/deep-s42e-1218/relock24/):
+//   the pinned system lists, counts, row totals, digests and importer sha follow the import of the 154 Thai BaZi rows (system 19, Thai only): rows 18502
+//   -> 18656, rows bytes 32336759 -> 32669791 (deep/ files 32789188 bytes, cap 33554432 unchanged); every row of main byte-identical; the importer changed
+//   only by the bazi entries (sha 8d547db1 -> bd217845). Exact values stay exact values; no regex, cap or rule changed; nothing loosened. The change
+//   itself is locked in tests/unit/deep-bazi-th-1226.test.js. No row text. E7 READS / SYSTEMS + bazi; the near-miss system name "bazi" in the injected
+//   index becomes "bazi-th" (same kind of assertion, as relock18 did for fengshui).
 const test = require("node:test");
 const assert = require("node:assert/strict");
 const fs = require("node:fs");
@@ -105,10 +112,10 @@ const AREAS = ["overview", "love", "work", "money", "wellbeing", "family", "stud
 // relock1 (S42h, owner entries 173 / 175 / 176, parked 151): deep/ holds the eleven importer systems; fortune-deep.js reads READS
 // relock3 (S42l, owner entries 179 / 181): the sixteen importer systems (batch 5 adds dream / luckycolor / lifegraph / planner / numbers)
 const SYSTEMS = ["tarot", "birthday", "zodiac", "palm", "face", "astro", "compat", "iching", "pet", "taksa", "lek7", "dream", "luckycolor", "lifegraph",
-  "planner", "numbers", "compatn", "fengshui"]; // relock13 (S47, owner entry 191), relock18 (S54, owner entry 198)
+  "planner", "numbers", "compatn", "fengshui", "bazi"]; // relock13 (S47, owner entry 191), relock18 (S54, owner entry 198), relock24 (lane C)
 // relock4 (S42i, owner entries 176 / 181): fortune-deep.js reads the 12 systems of the reading pages; compat / pet / luckycolor / planner not
 const READS = ["tarot", "birthday", "zodiac", "palm", "face", "astro", "iching", "taksa", "lek7", "dream", "lifegraph", "numbers", "luckycolor", "planner",
-  "compat", "pet", "compatn", "fengshui"]; // relock7, relock10 (S42o), relock13 (S47), relock18 (S54)
+  "compat", "pet", "compatn", "fengshui", "bazi"]; // relock7, relock10 (S42o), relock13 (S47), relock18 (S54), relock24
 const FOREIGN10 = ["tarot.m02.wellbeing.upright", "tarot.m05.wellbeing.reversed", "tarot.m12.wellbeing.upright", "tarot.m13.wellbeing.reversed",
   "tarot.m16.work.upright", "tarot.wands06.wellbeing.reversed", "tarot.wands08.wellbeing.reversed", "tarot.wands10.wellbeing.upright",
   "tarot.cups06.work.upright", "tarot.cups07.work.reversed"];
@@ -237,9 +244,9 @@ test("E7 deep/ holds tarot / birthday / zodiac only; systems the page never asks
   assert.deepEqual(DP.keysOf({ domain: "pet", items: [{ id: "cat" }] }), { system: "pet", one: true, keys: [{ item: "cat", orient: "na", name: "" }] });
   assert.deepEqual(READS.slice().sort(), SYSTEMS.slice().sort(), "relock10: every indexed system is read");
   const more = JSON.parse(JSON.stringify(INDEX));
-  more.files.bazi = { th: { love: "bazi/th/love.json?v=abcdef123456" } }; // relock10; relock18: bazi (fengshui is read now)
+  more.files["bazi-th"] = { th: { love: "bazi-th/th/love.json?v=abcdef123456" } }; // relock10; relock18: bazi (fengshui is read now); relock24: bazi-th (bazi is read now)
   more.files.horoscope = { th: { love: "horoscope/th/love.json?v=abcdef123456" } };
-  for (const s of ["bazi", "horoscope"]) assert.equal(DP.fileOf(more, s, "th", "love"), null, s);
+  for (const s of ["bazi-th", "horoscope"]) assert.equal(DP.fileOf(more, s, "th", "love"), null, s);
   for (const s of SYSTEMS) for (const a of AREAS) assert.equal(DP.fileOf(more, s, "th", a), DP.fileOf(INDEX, s, "th", a), s + " " + a);
   const inj = JSON.parse(JSON.stringify(INDEX));
   inj.files.compat = { th: { love: "compat/th/love.json?v=abcdef123456" } };
@@ -256,10 +263,11 @@ test("E8 this import: counts per system, draft status, rejected ids listed, tota
   // relock3 (S42l, standing approval owner entry 173; batch 5 + fix5 of entries 179 / 180 / 181): the counts of the S42l import
   // relock5 (S42m, owner entry 183 + standing approval 173): the counts of the S42m import (24 compat / pet re-id rows accepted)
   // relock9 (S42p, standing approval owner entry 173; fix6 of owner entry 184): the counts of the S42p import
-  assert.deepEqual(SYSTEMS.map(count), [1092, 56, 84, 267, 348, 207, 147, 210, 153, 384, 63, 324, 99, 96, 252, 624, 147, 1623]); // relock13, relock14, relock17 (S52), relock18, relock20
+  // relock13, relock14, relock17 (S52), relock18, relock20; relock24: + bazi
+  assert.deepEqual(SYSTEMS.map(count), [1092, 56, 84, 267, 348, 207, 147, 210, 153, 384, 63, 324, 99, 96, 252, 624, 147, 1623, 154]);
   // relock11 (S44b, OWNER APPROVED entry 189): the Thai counts above unchanged; + 3347 EN / ZH rows of the five systems
-  assert.equal(ROWS.length, 18502); // relock17, relock18, relock19; relock20 (S57); relock22 (S59)
-  assert.equal(MAN.totals.rows, 18502); // relock20 (S57); relock22 (S59)
+  assert.equal(ROWS.length, 18656); // relock17, relock18, relock19; relock20 (S57); relock22 (S59); relock24: + 154 bazi
+  assert.equal(MAN.totals.rows, 18656); // relock20 (S57); relock22 (S59); relock24
   assert.ok(ROWS.every(r => r.status === "draft"), "every row is a draft");
   assert.ok(ROWS.every(r => r.lang === "th" || (["en", "zh"].includes(r.lang) &&
     ["tarot", "birthday", "zodiac", "palm", "face", "astro", "iching", "compat", "compatn", "dream", "pet", "taksa", "lek7", "numbers",
