@@ -67,10 +67,11 @@ const errors = (p, bad, label) => { for (const e of p.consoleErrors.slice(0, 3))
 async function notSet(browser, base, lang, bad) {
   const label = `B1 ${lang}`; let p;
   try {
-    p = await open(browser, base, payUrl(lang), lang, { pay: true }, PAY_READY);
+    p = await open(browser, base, payUrl(lang), lang, { pay: true }, `document.readyState === "complete" && !!document.querySelector("h1")`);
+    // relock4 (owner entry 214): a package with no price is not listed; with no owner values nothing is listed and the page says so
     const rows = await p.evaluate(prices);
-    if (rows.length < 4) bad.push(`[${label}] ${rows.length} readings listed`);
-    for (const r of rows) if (!r.t.includes(NOT_SET[lang]) || /\d/.test(r.t)) bad.push(`[${label}] ${r.k} price text ${S(r.t)}`);
+    if (rows.length) bad.push(`[${label}] ${rows.length} packages listed without a price: ${S(rows)}`);
+    if (!(await p.evaluate(vis(`[data-pay="none-listed"]`)))) bad.push(`[${label}] no "nothing on sale" line`);
     if (!(await p.evaluate(vis(`[data-pay="placeholder-note"]`)))) bad.push(`[${label}] no placeholder note`);
     const t = await p.evaluate(`(() => { const P = window.LQPrices; if (!P) return null;
       return { keys: P.KEYS, nulls: P.KEYS.every(k => P.price(k) === null), label: P.label("single-topic", ${S(lang)}), vat: P.vatIncluded(),
@@ -83,9 +84,7 @@ async function notSet(browser, base, lang, bad) {
       if (t.mem !== false) bad.push(`[${label}] membership enabled`);
       for (const k of ["single-topic", "full-system", "bundle-3", "couple", "tourist", "membership"]) if (!t.keys.includes(k)) bad.push(`[${label}] no table key ${k}`);
     }
-    await p.evaluate(click(`[data-pay-plan="full"]`));
-    await p.waitFor(`!!document.querySelector('[data-pay="not-ready"]')`, 5000);
-    if (await p.evaluate(`!!document.querySelector("canvas#payQr")`)) bad.push(`[${label}] QR drawn without a price`);
+    if (await p.evaluate(`!!document.querySelector("canvas#payQr") || !!document.querySelector("[data-pay-plan]")`)) bad.push(`[${label}] QR or plan card drawn without a price`);
     if ((await p.evaluate(`window.LENSIQ_PROMPTPAY_ID`)) !== "PROMPTPAY_ID_PLACEHOLDER") bad.push(`[${label}] PromptPay ID not the placeholder`);
     const st = await p.evaluate(storage);
     if (st["lq-pay-unlock"] != null || st["lq-pay-used"] != null) bad.push(`[${label}] storage written: ${S(st)}`);
@@ -99,12 +98,17 @@ async function unlockFlow(browser, base, bad) {
     p = await open(browser, base, payUrl("th"), "th", { pay: true, owner: true }, PAY_READY);
     const rows = await p.evaluate(prices), by = Object.fromEntries(rows.map(r => [r.k, r.t]));
     if (!/20/.test(by.full || "") || !/บาท/.test(by.full || "")) bad.push(`[${label}] full price text ${S(by.full)}`);
-    if (!/10/.test(by.group || "")) bad.push(`[${label}] group price text ${S(by.group)}`);
-    for (const k of ["year", "plus"]) if (by[k] !== undefined && (!by[k].includes(NOT_SET.th) || /\d/.test(by[k]))) bad.push(`[${label}] disabled ${k} shows ${S(by[k])}`);
+    if (!/10/.test(by["single-topic"] || "")) bad.push(`[${label}] single-topic price text ${S(by["single-topic"])}`);
+    // relock (owner entry 214): the disabled year / plus (and the old group) are not listed at all; the launch set is (tourist: booth)
+    for (const k of ["year", "plus", "group"]) if (by[k] !== undefined) bad.push(`[${label}] ${k} listed: ${S(by[k])}`);
+    for (const k of ["full", "single-topic", "bundle-3", "couple", "tourist"]) if (by[k] === undefined || !/\d/.test(by[k])) bad.push(`[${label}] ${k} not listed with its price: ${S(by[k])}`);
     if ((await p.evaluate(`window.LENSIQ_STAFF_PIN`)) !== PIN) bad.push(`[${label}] staff PIN not taken from the owner values`);
-    await p.evaluate(click(`[data-pay-plan="plus"]`));
-    await p.waitFor(`!!document.querySelector('[data-pay="not-ready"]')`, 5000);
-    if (await p.evaluate(`!!document.querySelector("canvas#payQr")`)) bad.push(`[${label}] QR for membership (disabled)`);
+    // relock (owner entry 214): membership has no card; an old plan=plus / plan=group link chooses nothing and draws no QR
+    for (const old of ["plus", "group"]) {
+      await p.goto(base + "/" + payUrl("th") + "&plan=" + old); await p.waitFor(PAY_READY, 10000);
+      const drawn = `!!document.querySelector("canvas#payQr") || !!document.querySelector('[data-pay-plan="' + ${S(old)} + '"]')`;
+      if (await p.evaluate(`${drawn} || !!document.querySelector('[data-pay-plan][aria-pressed="true"]')`)) bad.push(`[${label}] QR, card or choice for the old plan ${old}`);
+    }
     await p.evaluate(click(`[data-pay-plan="full"]`));
     await p.waitFor(`document.querySelectorAll("canvas#payQr").length === 1`, 10000);
     const payload = await p.evaluate(`document.getElementById("payQr").getAttribute("data-payload")`);
@@ -115,19 +119,19 @@ async function unlockFlow(browser, base, bad) {
     await p.evaluate(click(`[data-pay="staff-ok"]`));
     await p.waitFor(`document.querySelector('[data-pay-plan="full"]').getAttribute("data-unlocked") === "1"`, 5000);
     if (!(await p.evaluate(`window.LQPay.isUnlocked("full") === true`))) bad.push(`[${label}] LQPay.isUnlocked("full") not true after the PIN`);
-    if (await p.evaluate(`window.LQPay.isUnlocked("group")`)) bad.push(`[${label}] group unlocked by the full PIN`);
+    if (await p.evaluate(`window.LQPay.isUnlocked("single-topic")`)) bad.push(`[${label}] single-topic unlocked by the full PIN`);
     // a slip unlocks another reading
-    await p.evaluate(click(`[data-pay-plan="group"]`));
+    await p.evaluate(click(`[data-pay-plan="single-topic"]`));
     await p.waitFor(`!!document.getElementById("paySlip")`, 8000);
     await p.evaluate(attach("G2"));
-    await p.waitFor(`document.querySelector('[data-pay-plan="group"]').getAttribute("data-unlocked") === "1"`, 5000);
+    await p.waitFor(`document.querySelector('[data-pay-plan="single-topic"]').getAttribute("data-unlocked") === "1"`, 5000);
     await p.reload();
     await p.waitFor(PAY_READY, 15000); await sleep(400);
-    if (!(await p.evaluate(`window.LQPay.isUnlocked("full") && window.LQPay.isUnlocked("group")`))) bad.push(`[${label}] unlock lost after a reload`);
+    if (!(await p.evaluate(`window.LQPay.isUnlocked("full") && window.LQPay.isUnlocked("single-topic")`))) bad.push(`[${label}] unlock lost after a reload`);
     order(p, bad, label); sameOrigin(p, base, bad, label); errors(p, bad, label);
     // a new throwaway context (another device): still locked
     q = await open(browser, base, payUrl("th"), "th", { pay: true, owner: true }, PAY_READY);
-    if (await q.evaluate(`window.LQPay.isUnlocked("full") || window.LQPay.isUnlocked("group")`)) bad.push(`[${label}] a new context is unlocked`);
+    if (await q.evaluate(`window.LQPay.isUnlocked("full") || window.LQPay.isUnlocked("single-topic")`)) bad.push(`[${label}] a new context is unlocked`);
     if ((await q.evaluate(`document.querySelector('[data-pay-plan="full"]').getAttribute("data-unlocked")`)) !== "0") bad.push(`[${label}] new context shows unlocked`);
   } catch (e) { bad.push(`[${label}] ${String(e && e.message || e).slice(0, 200)}`); } finally { if (p) await p.close(); if (q) await q.close(); }
 }
@@ -138,14 +142,17 @@ async function fortuneSide(browser, base, lang, owner, bad) {
     p = await open(browser, base, `horoscope.html?booth&lang=${lang}&nosw`, lang, { paid: true, owner },
       `document.readyState === "complete" && !!window.LQPaid && !!window.LQPrices`);
     const r = await p.evaluate(`(() => { const P = window.LQPaid; return { prices: Object.assign({}, P.PRICES),
-      ladder: P.ladder(${S(lang)}, { monthly: true }).map(x => ({ plan: x.plan, t: x.priceText })) }; })()`);
+      ladder: P.ladder(${S(lang)}, { monthly: true }).map(x => ({ plan: x.plan, t: x.priceText })),
+      ladder1: P.ladder(${S(lang)}, { monthly: true, single: true }).map(x => ({ plan: x.plan, t: x.priceText })) }; })()`);
     if (!owner) {
       for (const k of Object.keys(r.prices)) if (r.prices[k] !== null) bad.push(`[${label}] ${k} price ${r.prices[k]}`);
       for (const x of r.ladder) if (!x.t.includes(NOT_SET[lang]) || /\d/.test(x.t)) bad.push(`[${label}] ladder ${x.plan} ${S(x.t)}`);
     } else {
-      if (r.prices.group !== 10 || r.prices.full !== 20) bad.push(`[${label}] prices ${S(r.prices)}`);
-      const g = r.ladder.find(x => x.plan === "group"), f = r.ladder.find(x => x.plan === "full");
-      if (!g || !/10/.test(g.t) || !f || !/20/.test(f.t)) bad.push(`[${label}] ladder ${S(r.ladder)}`);
+      if (r.prices["single-topic"] !== 10 || r.prices.full !== 20) bad.push(`[${label}] prices ${S(r.prices)}`);
+      // relock (owner entry 214): no group row; one row for Full, or for single-topic on a one-paid-group reading
+      const g = r.ladder1.find(x => x.plan === "single-topic"), f = r.ladder.find(x => x.plan === "full");
+      const wrong = r.ladder.some(x => x.plan === "group" || x.plan === "single-topic") || r.ladder1.some(x => x.plan === "full");
+      if (!g || !/10/.test(g.t) || !f || !/20/.test(f.t) || wrong) bad.push(`[${label}] ladder ${S(r.ladder)} ${S(r.ladder1)}`);
     }
     const a = idx(p, /\/lensiq-owner-values\.js/), b = idx(p, /\/lensiq-rates\.js/);
     if (a < 0 || b < 0 || a > b) bad.push(`[${label}] owner values ${a} / table ${b} not loaded in order`);

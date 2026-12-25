@@ -46,7 +46,8 @@ async function openWithOffers(browser, base, lang) {
   return open(browser, base, lang, true, "iching", 1);
 }
 async function open(browser, base, lang, flag, pg, seed) {
-  const init = [CLOCK, SEEDED(seed || 1), `try { localStorage.setItem("lq-lang", ${S(lang)}); } catch (e) {}`, "window.LENSIQ_FORTUNE_PAID = true;", `window.LQ_FORTUNE_SELLER_LINKS = ${S(LIST)};`];
+  const init = [CLOCK, SEEDED(seed || 1), `try { localStorage.setItem("lq-lang", ${S(lang)}); } catch (e) {}`, "window.LENSIQ_FORTUNE_PAID = true;",
+    'window.LENSIQ_OWNER_VALUES = { prices: { "single-topic": 49, "full-system": 99 } };', `window.LQ_FORTUNE_SELLER_LINKS = ${S(LIST)};`];
   if (flag) init.push("window.LENSIQ_FORTUNE_SOURCES = true;");
   const page = await browser.newPage(null, { initScripts: init });
   await page.send("Emulation.setDeviceMetricsOverride", { width: 375, height: 800, deviceScaleFactor: 2, mobile: true });

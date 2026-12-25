@@ -11,7 +11,7 @@
 //      and the way back leads to the reading page with ?booth
 //   F4 two booth tabs: while the pay tab is in use, the idle reading tab does not end the unlock; after both are idle it ends
 //   F5 the customer's own phone: same steps and idle setting; the unlock stays, no idle helper requested, no reset; way back without ?booth
-//   F6 pay page note and demo box: shown while a sold price (full, group) or the ID is missing (and no QR without the ID), hidden when set,
+//   F6 pay page note and demo box: shown while a sold price (full, single-topic, bundle-3, couple) or the ID is missing (and no QR without the ID), hidden when set,
 //      although the disabled year / plus have no price
 //   F7 no Plus offer, ladder row or preview on a reading, TH / EN / ZH, with a membership price in the owner values
 //   F8 (relock2) the "next person" button of every one of the 14 reading pages ends the unlock at a booth, not only the pages whose button
@@ -23,7 +23,8 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
 const HTML_LANG = { th: "th", en: "en", zh: "zh-Hans" };
 const SYNTH = `(function(){var b="12345"+"67890"+"12",s=0;for(var i=0;i<12;i++)s+=+b[i]*(13-i);return b+((11-(s%11))%10);})()`;
 const PIN = ["pin", "booth", "g3"].join("-");
-const PRICES = { "single-topic": 10, "full-system": 20, membership: 30 };
+// relock3 (owner entry 214): the launch set is priced as a whole (a listed package without a price counts as a missing price)
+const PRICES = { "single-topic": 10, "full-system": 20, "bundle-3": 40, couple: 50, tourist: 60, membership: 30 };
 const owner = (prices, id = true) => `window.LENSIQ_OWNER_VALUES={${id ? `promptpayId:${SYNTH},` : ""}staffPin:${S(PIN)},vatIncluded:true,prices:${S(prices)}};`;
 const preset = (lang, { idle = 60000, prices = PRICES, id = true, values = true } = {}) => [
   `try{localStorage.setItem("lq-lang",${S(lang)});}catch(e){}`, `window.LENSIQ_PAY_ON=true;window.LENSIQ_FORTUNE_PAID=true;window.LENSIQ_BOOTH_IDLE_MS=${idle};`,
@@ -32,7 +33,8 @@ const STORE = `localStorage.getItem("lq-pay-unlock")`;
 const token = (ago = 0) => `(() => { const t = Date.now() - ${ago}; localStorage.setItem("lq-pay-unlock", JSON.stringify({ full: { m: "staff", at: t, exp: t + 86400000 } })); return 1; })()`;
 const vis = sel => `(() => { const e = document.querySelector(${S(sel)}); if (!e) return false;
   const r = e.getBoundingClientRect(); return r.width > 0 && r.height > 0 && getComputedStyle(e).visibility === "visible"; })()`;
-const PAY_READY = `document.readyState === "complete" && document.querySelectorAll("[data-pay-plan]").length > 0`;
+// relock3 (owner entry 214): the page is drawn (with no priced package it has no plan cards)
+const PAY_READY = `document.readyState === "complete" && !!document.getElementById("payRoot") && document.getElementById("payRoot").children.length > 1`;
 const PLAN = `(document.querySelector('[data-pay-plan][aria-pressed="true"]') || { getAttribute: () => null }).getAttribute("data-pay-plan")`;
 const BACK = `[data-pay="back"]`;
 const SECTIONS = `document.querySelectorAll(".fa-section").length >= 3 && !document.querySelector(".fa-loading, [aria-busy=true] .fa-section")`;
@@ -139,15 +141,16 @@ export default async function ({ base, launch, check }) {
 
   await check("F2 booth: 'ดูใหม่ / คนถัดไป' ends the unlock at once; the next reading is locked", () => inBrowser(launch, async b => {
     const p = await reading(b, base, "zodiac", "th", "&booth");
+    const animal = await withFull(p); // relock3: an animal with more than one paid group (a one-group reading offers single-topic, no Full)
     await p.evaluate(token()); assert(await p.evaluate(`window.LQPay.isUnlocked("full")`), "precondition: unlocked");
     await tap(p, "#zdAgain"); await sleep(300);
     assert((await p.evaluate(STORE)) === null, "the unlock survived the next-person button");
-    await READ.zodiac(p); await p.waitFor(`${OFFERS}.includes("full")`, 15000);
+    await READ.zodiac(p, animal); await p.waitFor(`${OFFERS}.includes("full")`, 15000);
   }));
 
   await check("F3 booth pay page left alone: notice, clean start, unlock gone, ?booth kept, the way back goes to the reading page", () => inBrowser(launch, async b => {
-    const p = await pay(b, base, "&booth&plan=group&from=zodiac", "th", { idle: 5000 });
-    assert((await p.evaluate(PLAN)) === "group", "tapped plan not chosen");
+    const p = await pay(b, base, "&booth&plan=single-topic&from=zodiac", "th", { idle: 5000 });
+    assert((await p.evaluate(PLAN)) === "single-topic", "tapped plan not chosen");
     // relock1: the unlock is as old as the page's last use (a real one is written by the touch itself), not newer than it
     await p.evaluate(token(1000)); await p.evaluate("window.__lqMark = 1");
     await p.waitFor(`[...document.querySelectorAll("[role=status]")].some(e => !e.hidden && /กลับหน้าเริ่มต้นใน/.test(e.textContent))`, 5000);
@@ -170,28 +173,29 @@ export default async function ({ base, launch, check }) {
     const p = await reading(b, base, "zodiac", "th", "", { idle: 2000 });
     await p.evaluate(token(3600000)); await tap(p, "#zdAgain"); await p.evaluate("window.__lqMark = 1"); await sleep(5000);
     assert(await p.evaluate(`window.__lqMark === 1 && window.LQPay.isUnlocked("full")`), "a personal phone lost its unlock");
-    const q = await pay(b, base, "&plan=group&from=zodiac", "th", { idle: 2000 }); await tap(q, "h1"); await q.evaluate("window.__lqMark = 1"); await sleep(5000);
+    const q = await pay(b, base, "&plan=single-topic&from=zodiac", "th", { idle: 2000 }); await tap(q, "h1"); await q.evaluate("window.__lqMark = 1"); await sleep(5000);
     assert(await q.evaluate(`window.__lqMark === 1 && window.LQPay.isUnlocked("full")`), "the pay page reset on a phone");
     assert(![...p.requests, ...q.requests].some(r => /lensiq-booth-idle/.test(r.url)), "idle helper requested on a phone");
     assert(!(await q.evaluate(`Object.keys(localStorage).some(k => /^lq-pay-seen/.test(k))`)), "booth note written on a phone");
     await q.reload(); await q.waitFor(PAY_READY, 15000); await sleep(300);
-    assert((await q.evaluate(PLAN)) === "group", "plan lost on reload (the bank app may push the tab out of memory)");
+    assert((await q.evaluate(PLAN)) === "single-topic", "plan lost on reload (the bank app may push the tab out of memory)");
     await tap(q, BACK); await q.waitFor(`/\\/zodiac\\.html$/.test(location.pathname)`, 8000);
     assert(!/booth/.test(await q.evaluate("location.search")), "?booth added on a phone");
   }));
 
   await check("F6 placeholder note + demo box: only while a sold price or the ID is missing; no QR without the ID; a bad ?plan / ?from is ignored", () => inBrowser(launch, async b => {
     const bad = [];
-    for (const [name, opt, want] of [["real values", {}, false], ["no values", { values: false }, true], ["no group price", { prices: { "full-system": 20 } }, true],
-      ["no ID", { id: false }, true]]) for (const lang of ["th", "en", "zh"]) {
+    // relock3 (owner entry 214): a package with no price is not listed (n = the packages listed), so a missing price no longer raises the note
+    for (const [name, opt, want, n] of [["real values", {}, false, 4], ["no values", { values: false }, true, 0], ["only full priced", { prices: { "full-system": 20 } }, false, 1],
+      ["couple unpriced", { prices: { "single-topic": 10, "full-system": 20, "bundle-3": 40 } }, false, 3], ["no ID", { id: false }, true, 4]]) for (const lang of ["th", "en", "zh"]) {
       const p = await pay(b, base, "&plan=full&from=zodiac", lang, opt);
       try {
         const st = await p.evaluate(`({ note: ${vis('[data-pay="placeholder-note"]')}, demo: ${vis('[data-pay="demo"]')}, qr: !!document.getElementById("payQr"),
           ready: !document.querySelector('[data-pay="not-ready"]'), n: document.querySelectorAll("[data-pay-plan]").length })`);
         if (st.note !== want || st.demo !== want) bad.push(`${name} ${lang}: note ${st.note} demo ${st.demo}, want ${want}`);
-        if (st.n !== 4) bad.push(`${name} ${lang}: ${st.n} plans`);
-        const can = opt.id !== false && opt.values !== false;
-        if (st.qr !== can || st.ready !== can) bad.push(`${name} ${lang}: QR ${st.qr} ready ${st.ready}, want ${can}`);
+        if (st.n !== n) bad.push(`${name} ${lang}: ${st.n} plans, want ${n}`);
+        const can = opt.id !== false && opt.values !== false && n > 0;
+        if (st.qr !== can || (n > 0 && st.ready !== can)) bad.push(`${name} ${lang}: QR ${st.qr} ready ${st.ready}, want ${can}`);
       } finally { await p.close(); }
     }
     const p = await pay(b, base, "&plan=toString&from=" + encodeURIComponent("//x.test/a"), "th");
@@ -210,8 +214,9 @@ export default async function ({ base, launch, check }) {
           text: [...document.querySelectorAll("[data-lq-paid]")].map(e => e.textContent).join(" ") })`);
         if (!st.offers.length) continue;
         n++;
-        if (!st.offers.includes("full")) bad.push(`${lang} ${page}: no full offer ${S(st.offers)}`);
-        if (st.offers.includes("plus") || /Plus/.test(st.text) || st.rows.length !== 2) bad.push(`${lang} ${page}: offers ${S(st.offers)} ladder ${S(st.rows)}`);
+        // relock3 (owner entry 214): exactly one of Full / single-topic (one paid group = single-topic only), never both, never group; one ladder row
+        if (st.offers.filter(o => o === "full" || o === "single-topic").length !== 1 || st.offers.includes("group")) bad.push(`${lang} ${page}: offers ${S(st.offers)}`);
+        if (st.offers.includes("plus") || /Plus/.test(st.text) || st.rows.length !== 1) bad.push(`${lang} ${page}: offers ${S(st.offers)} ladder ${S(st.rows)}`);
       } finally { await p.close(); }
     }
     if (n < 3) bad.push(`only ${n} readings with offers`);

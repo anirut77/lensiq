@@ -17,3 +17,10 @@ cf4e8584c1af84832c4ce97d91cf5799d4620b1f3279b82060f77d9dfc07066d  NOTE.txt
 266708c5884b2c304fd27d813034e5f6ac618fe40671e07eba8f7f361e229708  relock2/tests/e2e/golive-g3-1225.e2e.mjs
 266708c5884b2c304fd27d813034e5f6ac618fe40671e07eba8f7f361e229708  tests/e2e/golive-g3-1225.e2e.mjs  # repo file (same commit as lock 2026-12-24T20:10:25Z; field: ~/LENSIQ-field/evals/golive-g3-1225/relock2/tests/e2e/golive-g3-1225.e2e.mjs)
 # field only relock2/REASON.txt (lock 2026-12-24T20:10:25Z: no repo file uses it)
+# RE-LOCK relock3 (2026-12-26, branch integ-golive-214cf-1225, owner approval 2026-12-26 (Tum, in session; also inbox 215)): group/full assertions changed to the new package behaviour, none removed or skipped ... full reason: /Users/Aniroot/LENSIQ-field/evals/golive-g3-1225/relock3/REASON.txt
+# locked 2026-12-25T20:20:34Z (tools/eval-guard.mjs lock, 3 files)
+ef6419624c60ca1c2de56ab6594ae5ce83fcc10ad18c2f66a80ba85267b45a35  relock3/REASON.txt
+6541026b5b3ba855acb3c89afa72ff5c0074b80266f0c5094bdc3d8ae5f62abf  relock3/tests/unit/golive-g3-1225.test.js
+ba0d3c14a7b2aec6d8ec128fed067d3450df95a62183c0522836f53dc13c1ed1  relock3/tests/e2e/golive-g3-1225.e2e.mjs
+6541026b5b3ba855acb3c89afa72ff5c0074b80266f0c5094bdc3d8ae5f62abf  tests/unit/golive-g3-1225.test.js  # repo file (same commit as lock 2026-12-25T20:20:34Z; field: ~/LENSIQ-field/evals/golive-g3-1225/relock3/tests/unit/golive-g3-1225.test.js)
+ba0d3c14a7b2aec6d8ec128fed067d3450df95a62183c0522836f53dc13c1ed1  tests/e2e/golive-g3-1225.e2e.mjs  # repo file (same commit as lock 2026-12-25T20:20:34Z; field: ~/LENSIQ-field/evals/golive-g3-1225/relock3/tests/e2e/golive-g3-1225.e2e.mjs)

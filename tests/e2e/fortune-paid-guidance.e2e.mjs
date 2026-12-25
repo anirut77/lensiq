@@ -54,7 +54,9 @@ export default async function ({ base, launch, check }) {
       const bad = [], rows = [];
       let withOffers = 0;
       for (const lang of LANGS) for (const [p, readIt] of Object.entries(PAGES)) {
-        const page = await browser.newPage(null, { initScripts: [`try { localStorage.setItem("lq-lang", ${S(lang)}); } catch (e) {}`, "window.LENSIQ_FORTUNE_PAID = true;"] });
+        const page = await browser.newPage(null, { initScripts: [`try { localStorage.setItem("lq-lang", ${S(lang)}); } catch (e) {}`, "window.LENSIQ_FORTUNE_PAID = true;",
+    // relock16 (owner entry 214): a package with no price is not offered; test-only owner prices
+    'window.LENSIQ_OWNER_VALUES = { prices: { "single-topic": 49, "full-system": 99 } };'] });
         try {
           await page.send("Emulation.setDeviceMetricsOverride", { width: 375, height: 800, deviceScaleFactor: 2, mobile: true });
           await page.goto(`${base}/${p}.html?nosw`);

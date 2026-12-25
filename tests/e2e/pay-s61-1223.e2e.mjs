@@ -20,14 +20,15 @@ const S = JSON.stringify;
 const LANGS = ["th", "en", "zh"];
 const THEMES = ["light", "dark"];
 const NOT_SET = { th: "ราคายังไม่กำหนด", en: "Price not set yet", zh: "价格尚未设定" };
-const PLANS = ["full", "group", "year", "plus"];
+// relock (owner entry 214): the four plans of a phone are the launch set without the booth-only tourist reading
+const PLANS = ["full", "single-topic", "bundle-3", "couple"];
 
 // build the synthetic national-ID-shaped target in the page (never a literal in this file)
 const SYNTH = `(function(){var b="1234567890"+"12",s=0;for(var i=0;i<12;i++)s+=+b[i]*(13-i);return b+((11-(s%11))%10);})()`;
 const preset = (lang, o) => [
   `try{localStorage.setItem("lq-lang",${S(lang)});}catch(e){}`,
   ...(o.on ? [`window.LENSIQ_PAY_ON=true;`] : []),
-  ...(o.cfg ? [`window.LENSIQ_PROMPTPAY_ID=${SYNTH};window.LENSIQ_PRICES={full:20,group:10,year:30,plus:40};window.LENSIQ_STAFF_PIN="4829";`] : [])
+  ...(o.cfg ? [`window.LENSIQ_PROMPTPAY_ID=${SYNTH};window.LENSIQ_PRICES={full:20,"single-topic":10,"bundle-3":30,couple:40};window.LENSIQ_STAFF_PIN="4829";`] : [])
 ];
 
 const CHECKS = `(() => {
@@ -113,19 +114,14 @@ async function placeholders(browser, base, lang, theme, bad) {
   const label = `ON placeholders ${lang} ${theme}`; let p;
   try {
     p = await open(browser, base, lang, theme, { on: true });
-    for (const pl of PLANS) {
-      if (!(await p.evaluate(vis(`[data-pay-plan="${pl}"]`)))) { bad.push(`[${label}] plan ${pl} not drawn`); continue; }
-      const t = await p.evaluate(text(`[data-pay-plan="${pl}"] .pay-price`));
-      if (t !== NOT_SET[lang]) bad.push(`[${label}] plan ${pl} price text ${S(t)} is not the not-set label`);
-      if ((await p.evaluate(`document.querySelector('[data-pay-plan="${pl}"]').getAttribute("data-unlocked")`)) !== "0") bad.push(`[${label}] plan ${pl} not marked locked`);
-    }
+    // relock5 (owner entry 214): a package with no price is not listed; with the shipped placeholders nothing is listed and the page says so
+    for (const pl of PLANS) if (await p.evaluate(`!!document.querySelector('[data-pay-plan="${pl}"]')`)) bad.push(`[${label}] plan ${pl} listed without a price`);
+    if (!(await p.evaluate(vis(`[data-pay="none-listed"]`)))) bad.push(`[${label}] no "nothing on sale" line`);
     if (!(await p.evaluate(vis(`[data-pay="placeholder-note"]`)))) bad.push(`[${label}] placeholder note not visible`);
     const idHas = await p.evaluate(`(() => { const e = document.querySelector('[data-pay="id"]');
       return !!e && e.textContent.includes("PROMPTPAY_ID_PLACEHOLDER"); })()`);
     if (!idHas) bad.push(`[${label}] the placeholder ID is not shown as such`);
-    await p.evaluate(click(`[data-pay-plan="full"]`)); await sleep(300);
     if (await p.evaluate(`document.querySelectorAll("canvas").length`)) bad.push(`[${label}] a QR canvas was drawn from a placeholder`);
-    if (!(await p.evaluate(vis(`[data-pay="not-ready"]`)))) bad.push(`[${label}] no not-ready message after choosing a plan`);
     for (const sel of ['[data-pay="staff-open"]', "#paySlip", "#payPin"]) if (await p.evaluate(vis(sel))) bad.push(`[${label}] ${sel} shown while not configured`);
     if ((await p.evaluate(stored)) !== null) bad.push(`[${label}] a token was stored`);
     for (const r of p.requests) if (/\/(v1|api)\//.test(r.url)) bad.push(`[${label}] backend request ${r.url}`);
@@ -166,7 +162,7 @@ async function configured(browser, base, lang, theme, bad) {
     if (!tok || !tok.full || tok.full.m !== "staff" || !(tok.full.exp > Date.now())) bad.push(`[${label}] no valid staff token: ${S(tok)}`);
     if (tok && tok.full && tok.full.exp - Date.now() > 24 * 3600 * 1000 + 5000) bad.push(`[${label}] token lives longer than 24 h`);
     if ((await p.evaluate(`document.querySelector('[data-pay-plan="full"]').getAttribute("data-unlocked")`)) !== "1") bad.push(`[${label}] full not marked unlocked`);
-    if ((await p.evaluate(`document.querySelector('[data-pay-plan="group"]').getAttribute("data-unlocked")`)) !== "0") bad.push(`[${label}] group unlocked by the full token`);
+    if ((await p.evaluate(`document.querySelector('[data-pay-plan="single-topic"]').getAttribute("data-unlocked")`)) !== "0") bad.push(`[${label}] single-topic unlocked by the full token`);
     if (!(await p.evaluate(vis(`[data-pay="unlocked"]`)))) bad.push(`[${label}] no unlocked message`);
     layout(await p.evaluate(CHECKS), label + " (unlocked)", bad);
     // reload: still unlocked on this device (same context); then an expired token reads as locked
@@ -177,14 +173,14 @@ async function configured(browser, base, lang, theme, bad) {
     await p.goto(`${base}/pay/index.html?lang=${lang}&nosw`); await sleep(600);
     if ((await p.evaluate(`document.querySelector('[data-pay-plan="full"]').getAttribute("data-unlocked")`)) !== "0") bad.push(`[${label}] an expired token still unlocks`);
     // slip path on another plan: a small local file, hash flag only
-    await p.evaluate(click(`[data-pay-plan="group"]`));
+    await p.evaluate(click(`[data-pay-plan="single-topic"]`));
     await p.waitFor(`!!document.getElementById("paySlip")`, 5000);
     await p.evaluate(`(async () => { const png = Uint8Array.from(atob("iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNkYPhfDwAChwGA60e6kgAAAABJRU5ErkJggg=="), c => c.charCodeAt(0));
       const f = new File([png], "slip.png", { type: "image/png" }), dt = new DataTransfer(); dt.items.add(f);
       const i = document.getElementById("paySlip"); i.files = dt.files; i.dispatchEvent(new Event("change", { bubbles: true })); return true; })()`);
-    await p.waitFor(`!!localStorage.getItem("lq-pay-unlock") && !!JSON.parse(localStorage.getItem("lq-pay-unlock")).group`, 5000);
+    await p.waitFor(`!!localStorage.getItem("lq-pay-unlock") && !!JSON.parse(localStorage.getItem("lq-pay-unlock"))["single-topic"]`, 5000);
     const tok2 = JSON.parse(await p.evaluate(stored));
-    if (tok2.group.m !== "slip" || !/^[0-9a-f]{16}$/.test(tok2.group.h || "")) bad.push(`[${label}] slip token wrong: ${S(tok2.group)}`);
+    if (tok2["single-topic"].m !== "slip" || !/^[0-9a-f]{16}$/.test(tok2["single-topic"].h || "")) bad.push(`[${label}] slip token wrong: ${S(tok2["single-topic"])}`);
     if ((await p.evaluate(stored)).length > 600) bad.push(`[${label}] storage holds more than a hash flag`);
     if ((await p.evaluate(`Object.keys(localStorage).filter(k => /slip|image|photo/i.test(k)).length`)) !== 0) bad.push(`[${label}] a slip / image key in storage`);
     sameOriginGets(p, base, bad, label);

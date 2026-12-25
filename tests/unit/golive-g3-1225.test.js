@@ -145,14 +145,15 @@ test("G6 the disabled Plus is never offered; group / full / year unchanged; back
   try {
     for (const owner of [null, { prices: { "single-topic": 1, "full-system": 2, membership: 3 } }]) for (const l of ["th", "en", "zh"]) {
       if (owner) globalThis.LENSIQ_OWNER_VALUES = owner; else delete globalThis.LENSIQ_OWNER_VALUES;
-      assert.deepEqual(P.offers(sp, l).map(o => o.plan), ["group", "full", "year"], l);
-      assert.deepEqual(P.ladder(l, { monthly: true }).map(o => o.plan), ["group", "full", "year"], l);
-      assert.deepEqual(P.ladder(l).map(o => o.plan), ["group", "full"], l);
+      // relock3 (owner entry 214): one paid group = single-topic, no Full, no group, no year; a package with no price (no owner values) is not offered
+      assert.deepEqual(P.offers(sp, l).map(o => o.plan), owner ? ["single-topic"] : [], l);
+      assert.deepEqual(P.ladder(l, { monthly: true }).map(o => o.plan), owner ? ["full"] : [], l);
+      assert.deepEqual(P.ladder(l).map(o => o.plan), owner ? ["full"] : [], l);
       assert.ok(!/Plus/.test(JSON.stringify([P.offers(sp, l), P.preview(sp, l, null)])), l + ": no Plus text");
     }
     T.PACKAGES.membership.enabled = true;
-    assert.deepEqual(P.offers(sp, "th").map(o => o.plan), ["group", "full", "year", "plus"]);
-    assert.deepEqual(P.ladder("th").map(o => o.plan), ["group", "full", "plus"]);
+    assert.deepEqual(P.offers(sp, "th").map(o => o.plan), ["single-topic", "plus"]);
+    assert.deepEqual(P.ladder("th").map(o => o.plan), ["full", "plus"]);
   } finally { T.PACKAGES.membership.enabled = false; delete globalThis.LENSIQ_FORTUNE_PAID; delete globalThis.LENSIQ_OWNER_VALUES; }
 });
 

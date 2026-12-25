@@ -16,10 +16,11 @@ const S = JSON.stringify;
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 const LANGS = ["th", "en", "zh"];
 const HTML_LANG = { th: "th", en: "en", zh: "zh-Hans" };
-const PRICES = { group: 49, full: 99, year: 199, plus: 149 };
+// relock (owner entry 214): no "group" plan; a reading with one paid group offers single-topic (49 here) and no Full, otherwise Full (99)
+const PRICES = { "single-topic": 49, full: 99, year: 199, plus: 149 };
 // re-lock (14), golive G2 (owner entries 204 / 206): prices now come from the one table lensiq-prices.js, null until the owner fills them;
 // the init script sets the approved list above as test-only owner values; every assertion is unchanged
-const OWNER = `window.LENSIQ_OWNER_VALUES = ${S({ prices: { "single-topic": PRICES.group, "full-system": PRICES.full, "full-year": PRICES.year, membership: PRICES.plus } })};`;
+const OWNER = `window.LENSIQ_OWNER_VALUES = ${S({ prices: { "single-topic": PRICES["single-topic"], "full-system": PRICES.full, "full-year": PRICES.year, membership: PRICES.plus } })};`;
 const CURRENCY = { th: "บาท", en: "THB", zh: "泰铢" };
 const PRICE_RE = "(?:49|99|199|149)\\s*(?:บาท|THB|泰铢)|฿";
 const PAID_SEL = "[data-lq-paid], [data-lq-offer], [data-lq-buy], .lq-paid-price, .lq-paid-heads, .lq-paid-teaser, svg[data-icon=lock], [data-lq-locked]";
@@ -170,10 +171,10 @@ export default async function ({ base, launch, check }) {
           for (const b of r.bad) bad.push(`${lang} ${p}: ${b}`);
           // re-lock (10), review D1: a group may have no 49 offer (its free overview ends in a caution or guidance part)
           // re-lock (15) (golive G3, entries 204 / 206): the disabled Plus (membership) is not offered
-          if (r.plans.full !== 1 || r.plans.plus) bad.push(`${lang} ${p}: offers ${S(r.plans)}`);
+          if ((r.plans.full || 0) + (r.plans["single-topic"] || 0) !== 1 || r.plans.group || r.plans.plus) bad.push(`${lang} ${p}: offers ${S(r.plans)}`);
           // tapping connects no payment: no POST, no request to another origin, a short status note in the offer
           const n0 = page.requests.length;
-          const note = await page.evaluate(`(() => { const b = document.querySelector('[data-lq-offer="full"] [data-lq-buy]'); b.click();
+          const note = await page.evaluate(`(() => { const b = document.querySelector('[data-lq-offer="full"] [data-lq-buy], [data-lq-offer="single-topic"] [data-lq-buy]'); b.click();
             const n = b.closest("[data-lq-offer]").querySelector("[data-lq-paid-note]"); return n ? n.textContent.trim() : ""; })()`);
           await sleep(300);
           const after = page.requests.slice(n0).filter(q => q.method !== "GET" || !q.url.startsWith(base));
@@ -198,28 +199,34 @@ export default async function ({ base, launch, check }) {
           const pg = await openPage(browser, base, p, lang, { on: true });
           await PAGES[p](pg); await sleep(800);
           // re-lock (11), review D1: a page whose reading has a 49 group offer (the check below needs one)
-          if (await pg.evaluate(`document.querySelectorAll('[data-lq-offer="group"]').length > 0`)) { page = pg; break; }
+          if (await pg.evaluate(`document.querySelectorAll('[data-lq-offer]').length > 0`)) { page = pg; break; }
           await pg.close();
         }
         if (!page) { bad.push(lang + ": no reading with offers on any page (test not exercised)"); continue; }
         try {
           // re-lock (1): the groups are marked by element (a page can show two readings with the same group ids, e.g. astro)
-          const locked = await page.evaluate(`[...document.querySelectorAll(".fa-section")].filter(g => g.querySelector('[data-lq-offer="group"]'))
-            .map((g, i) => { g.setAttribute("data-t-locked", String(i)); return String(i); })`);
+          const locked = await page.evaluate(`[...document.querySelectorAll(".fa-section")].filter(g => g.getAttribute("data-section") !== "advice" && g.querySelector(".lq-more-body"))
+            .map((g, i) => {
+              g.setAttribute("data-t-locked", String(i));
+              g.setAttribute("data-t-len", String([...g.querySelectorAll(".lq-more-body")].reduce((a, b) => a + b.textContent.length, 0)));
+              return String(i); })`);
           await page.evaluate("window.LQFortuneCrisis.setActive(document)");
           await sleep(300);
           const st = await page.evaluate(`${PAID_STATE}(${S(PAID_SEL)}, ${S(PRICE_RE)})`);
           if (st.n || st.price) bad.push(lang + ": paid content in the crisis state " + S(st));
           const r = await page.evaluate(`((ids) => {
-            const out = [];
+            const out = []; let grew = 0;
             for (const id of ids) { const g = document.querySelector('.fa-section[data-t-locked="' + id + '"]');
               const bodies = g ? [...g.querySelectorAll(".lq-more-body")] : [];
-              if (!bodies.length || !bodies.some(b => b.textContent.trim().length > 10)) out.push(id + ": in-depth text not given back"); }
+              if (!bodies.length || !bodies.some(b => b.textContent.trim().length > 10)) out.push(id + ": in-depth text not given back");
+              // relock (owner entry 214): the groups are no longer marked by their own offer; the text given back is what the crisis state added
+              else if (bodies.reduce((a, b) => a + b.textContent.length, 0) > +g.getAttribute("data-t-len")) grew++; }
+            if (!grew) out.push("no group got in-depth text back (test not exercised)");
             const adv = document.querySelector('.fa-section[data-section="advice"]');
             if (adv && (adv.closest("[data-lq-paid]") || !adv.textContent.trim())) out.push("advice group not free");
             return out; })(${S(locked)})`);
           for (const b of r) bad.push(lang + ": " + b);
-          if (!locked.length) bad.push(lang + ": no group offer before the crisis (test not exercised)");
+          if (!locked.length) bad.push(lang + ": no group with in-depth text before the crisis (test not exercised)");
         } finally { await page.close(); }
       }
       assert(!bad.length, bad.join("\n"));

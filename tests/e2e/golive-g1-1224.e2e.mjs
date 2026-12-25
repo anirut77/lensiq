@@ -49,6 +49,8 @@ const token = plans => `try { const t = Date.now(), m = {}; for (const k of ${S(
 async function openPage(browser, base, p, lang, { paid = false, payOn = false, tok = null } = {}) {
   const init = [`try { localStorage.setItem("lq-lang", ${S(lang)}); } catch (e) {}`, RECORD_OPEN];
   if (paid) init.push(CONFIG_SWITCH);
+  // relock (owner entry 214): a package with no price is not offered, so the test sets test-only owner prices
+  if (paid) init.push('window.LENSIQ_OWNER_VALUES = { prices: { "single-topic": 49, "full-system": 99 } };');
   if (payOn) init.push("window.LENSIQ_PAY_ON = true;");
   if (tok) init.push(token(tok));
   const page = await browser.newPage(null, { isolated: true, initScripts: init });

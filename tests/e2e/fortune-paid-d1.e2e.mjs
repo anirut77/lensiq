@@ -30,7 +30,9 @@ export default async function ({ base, launch, check }) {
     await check("D1: no 49 group offer right after a caution paragraph or an advice box; each offer says it is not a remedy", async () => {
       const bad = [], rows = [];
       for (const lang of LANGS) for (const [p, readIt] of Object.entries(READ)) {
-        const page = await browser.newPage(null, { initScripts: [`try { localStorage.setItem("lq-lang", ${S(lang)}); } catch (e) {}`, "window.LENSIQ_FORTUNE_PAID = true;"] });
+        const page = await browser.newPage(null, { initScripts: [`try { localStorage.setItem("lq-lang", ${S(lang)}); } catch (e) {}`, "window.LENSIQ_FORTUNE_PAID = true;",
+          // relock16 (owner entry 214): a package with no price is not offered; test-only owner prices
+          'window.LENSIQ_OWNER_VALUES = { prices: { "single-topic": 49, "full-system": 99 } };'] });
         try {
           await page.send("Emulation.setDeviceMetricsOverride", { width: 375, height: 800, deviceScaleFactor: 2, mobile: true });
           await page.goto(`${base}/${p}.html?nosw`);
@@ -39,7 +41,9 @@ export default async function ({ base, launch, check }) {
           const r = await page.evaluate(`((nr) => { const vis = e => { const s = getComputedStyle(e), r = e.getBoundingClientRect();
               return s.display !== "none" && s.visibility !== "hidden" && r.height > 0; };
             const out = { n: 0, bad: [] };
-            for (const o of document.querySelectorAll('[data-lq-offer="group"]')) {
+            // relock (owner entry 214): no group offer at all; the one-group offer is single-topic (on a reading with one paid group)
+            if (document.querySelector('[data-lq-offer="group"]')) out.bad.push("a group offer is on the page");
+            for (const o of document.querySelectorAll('[data-lq-offer="single-topic"]')) {
               out.n++;
               let prev = o.previousElementSibling; while (prev && !vis(prev)) prev = prev.previousElementSibling;
               if (prev && (prev.matches(".lq-caution, [data-lq-remedy]") || prev.querySelector(".lq-caution, [data-lq-remedy]")))
@@ -51,7 +55,8 @@ export default async function ({ base, launch, check }) {
           for (const b of r.bad) bad.push(`${lang} ${p}: ${b}`);
         } catch (e) { bad.push(`${lang} ${p}: ${e.message}`); } finally { await page.close(); }
       }
-      console.log("    group offers " + rows.join(" "));
+      console.log("    single-topic offers " + rows.join(" "));
+      if (!rows.some(x => !/:0$/.test(x))) bad.push("no single-topic offer on any reading (test not exercised)");
       assert(!bad.length, bad.slice(0, 20).join("\n"));
     });
   } finally {
