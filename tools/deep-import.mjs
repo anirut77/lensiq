@@ -95,7 +95,8 @@ export const SYSTEMS = {
   // S47 (owner entry 191, OWNER APPROVED 2026-12-21): the relation-neutral pair rows (family / friends / business), compat's ids
   compatn: { orient: ["na"], noDates: true },
   // S54 (owner entry 198, approved 2026-12-22): feng shui, Thai only; the year / month stars change with the date
-  fengshui: { orient: ["na"], noDates: false }
+  fengshui: { orient: ["na"], noDates: false },
+  bazi: { orient: ["na"], noDates: false }
 };
 /** coverage per system: every area, or the required areas plus other areas of the 7 up to `count` distinct areas per item
  *  (palm / face batch 2: "overview" + 2 others that differ between items) */
@@ -119,7 +120,8 @@ export const COVER = {
   planner: { required: ["overview"], count: 3 },
   numbers: { required: ["overview"], count: 3 },
   compatn: { required: ["overview"], count: 3 },
-  fengshui: { required: ["overview"], count: 3 }
+  fengshui: { required: ["overview"], count: 3 },
+  bazi: { required: ["overview"], count: 3 }
 };
 const own = (o, k) => typeof k === "string" && Object.prototype.hasOwnProperty.call(o, k);
 /** the system entry of a name, or null (never an Object.prototype member such as "constructor") */
@@ -269,6 +271,11 @@ export function loadKB() {
     ...Object.keys(FK.kuaInfo).map(k => ["kua." + k, FK.kuaInfo[k]]), ...good4.map(k => ["dir." + k, FK.stars8[k]]), ["dir.quiet", []],
     ...recs.flatMap(k => FK.dirOrder.map(d => ["rec." + k + "." + d, []])),
     ...FK.roomOrder.flatMap(r => Object.keys(FK.dirs).flatMap(d => stars9.map(n => ["room." + r + "." + d + ".s" + n, [FK.rooms[r].th]])))]);
+  // bazi (lifecal-kb.js baziFacts item ids; god.<key> = the ten gods of lifecal.js tenGod10)
+  const G10 = ["BJ", "JC", "SS", "SG", "PC", "ZC", "QS", "ZG", "PY", "ZY"];
+  addSys("bazi", [...LK.STEM.map((s, i) => ["dm." + i, s]), ...Object.keys(LK.STRENGTH).map(k => ["str." + k, LK.STRENGTH[k]]),
+    ...LK.EL.map(e => ["el.hi." + e.key, [e.hi]]), ...LK.EL.map(e => ["el.lo." + e.key, [e.lo, e.act]]),
+    ...Object.keys(LK.GOD).map(g => ["luck." + g, LK.GOD[g]]), ...G10.map(g => ["god." + g, []])]);
   for (const s of Object.keys(kb)) kb[s].index = new Map(kb[s].ids.map((id, i) => [id, i]));
   const FA = require(join(REPO, "fortune-ai.js"));
   kb.filters = { hardLimit: t => FA.straight.hardLimit(t), isSafe: t => FA.safety.isSafe(t), sentences: t => FA.safety.sentences(t) };
