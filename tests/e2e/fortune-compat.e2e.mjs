@@ -230,8 +230,13 @@ export default async function ({ base, launch, check }) {
       });
     }
 
-    await check("P1 paid switch on: all 7 categories, the 5 beyond the free two marked data-lq-paid", async () => {
-      const page = await open(browser, "en", ["window.LENSIQ_FORTUNE_PAID = true;"]);
+    // RE-LOCK relock6 (2026-12-25, owner inbox entry 214 (d), slot golive 214d; ~/LENSIQ-field/evals/fortune-compat/relock6/REASON.txt):
+    // with the paid switch on the full reading is no longer free: it needs the couple package unlocked on this device (lensiq-pay-gate.js).
+    // P1 keeps every assertion (7 categories, the 5 marked data-lq-paid); only its set-up changes: the pay switch is on and couple is
+    // unlocked on the device. The closed state (free two + one offer) is locked in tests/e2e/golive-214d-1225.e2e.mjs (C1 / C3).
+    await check("P1 paid switch on, couple unlocked: all 7 categories, the 5 beyond the free two marked data-lq-paid", async () => {
+      const page = await open(browser, "en", ["window.LENSIQ_FORTUNE_PAID = true; window.LENSIQ_PAY_ON = true;",
+        'try { var t = Date.now(); localStorage.setItem("lq-pay-unlock", JSON.stringify({ couple: { m: "staff", at: t, exp: t + 3600000 } })); } catch (e) {}']);
       try {
         await phone(page, 375); await load(page, base, "en");
         await tick(page); await fill(page, 0, A); await fill(page, 1, B); await go(page);
