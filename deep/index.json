@@ -64,6 +64,9 @@
   ],
   "fengshui": [
    "na"
+  ],
+  "bazi": [
+   "na"
   ]
  },
  "files": {
@@ -584,6 +587,17 @@
     "wellbeing": "fengshui/zh/wellbeing.json?v=5c639aa25755",
     "family": "fengshui/zh/family.json?v=887f076b661a",
     "study": "fengshui/zh/study.json?v=da08dc3cda43"
+   }
+  },
+  "bazi": {
+   "th": {
+    "overview": "bazi/th/overview.json?v=4dc5ae1da9c6",
+    "love": "bazi/th/love.json?v=fd44331c6667",
+    "work": "bazi/th/work.json?v=9b7b91a1ead2",
+    "money": "bazi/th/money.json?v=a45a41933f4d",
+    "wellbeing": "bazi/th/wellbeing.json?v=12e724eb0ba5",
+    "family": "bazi/th/family.json?v=7aa4a8192af2",
+    "study": "bazi/th/study.json?v=a9c9bbf14513"
    }
   }
  }
