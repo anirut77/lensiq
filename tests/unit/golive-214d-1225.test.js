@@ -2,7 +2,7 @@
 // RE-LOCK relock1 (2026-12-25, test defect, product unchanged): G3 asserted G.closed(a.w, "bundle-3") === false AFTER the 25 h clock jump,
 // when that unlock has expired; the assertion now runs right after the unlock, before the jump (see ~/LENSIQ-field/evals/golive-214d-1225/relock1/REASON.txt).
 // tests/unit/golive-214d-1225.test.js — FIXED TEST SET: compat and report.html, basic free / full paid (owner inbox entry 214 (d),
-// 2026-12-25; docs: golive/11-dry-run item 7 / 8). Written and locked (evals-locks/golive-214d-1225.sha256) BEFORE lensiq-pay-gate.js
+// 2026-12-25; docs: golive/11-dry-run item 7 / 8). Written and locked (evals-locks/golive-214d-1225.sha256) BEFORE lensiq-gate-pack.js
 // exists. Synthetic values only; no network, no price, no provider. The page-level states are in tests/e2e/golive-214d-1225.e2e.mjs.
 //   G1  switch: the gate is on only when LENSIQ_FORTUNE_PAID is exactly true and the tester link (LENSIQ_BETA) is not set
 //   G2  plans: compat -> couple, the basic 3-system report -> bundle-3, the couple report -> couple, the year report -> full-year
@@ -23,7 +23,7 @@ const vm = require("node:vm");
 const ROOT = path.join(__dirname, "..", "..");
 const read = f => fs.readFileSync(path.join(ROOT, f), "utf8");
 const sha = f => crypto.createHash("sha256").update(fs.readFileSync(path.join(ROOT, f))).digest("hex");
-const G = require(path.join(ROOT, "lensiq-pay-gate.js"));
+const G = require(path.join(ROOT, "lensiq-gate-pack.js"));
 const U = require(path.join(ROOT, "lensiq-pay-unlock.js"));
 
 const mem = () => { const m = new Map(); return { getItem: k => (m.has(k) ? m.get(k) : null), setItem: (k, v) => { m.set(k, String(v)); }, removeItem: k => { m.delete(k); } }; };
@@ -153,15 +153,15 @@ test("G7 isolation", () => {
   const R = require(path.join(ROOT, "lensiq-rates.js"));
   for (const k of R.KEYS) assert.equal(R.TABLE.prices[k], null, k + " price stays null");
   const html = read("compat.html");
-  assert.equal((html.match(/lensiq-pay-gate\.js/g) || []).length, 1, "compat.html loads the gate once");
-  assert.ok(html.indexOf('src="compat.js') < html.indexOf('src="lensiq-pay-gate.js'), "after compat.js");
-  assert.ok(html.indexOf('src="lensiq-pay-gate.js') < html.indexOf('src="compat-ui.js'), "before compat-ui.js (it asks tierFor only on a tap)");
-  assert.ok(!/lensiq-pay-gate/.test(read("report.html")), "report.html does not name the gate (S1 request budget)");
+  assert.equal((html.match(/lensiq-gate-pack\.js/g) || []).length, 1, "compat.html loads the gate once");
+  assert.ok(html.indexOf('src="compat.js') < html.indexOf('src="lensiq-gate-pack.js'), "after compat.js");
+  assert.ok(html.indexOf('src="lensiq-gate-pack.js') < html.indexOf('src="compat-ui.js'), "before compat-ui.js (it asks tierFor only on a tap)");
+  assert.ok(!/lensiq-gate-pack/.test(read("report.html")), "report.html does not name the gate (S1 request budget)");
   const rj = read("report.js");
-  assert.equal((rj.match(/lensiq-pay-gate\.js/g) || []).length, 1, "report.js requests it once");
-  assert.match(rj, /LENSIQ_FORTUNE_PAID === true[^\n]*lensiq-pay-gate\.js|lensiq-pay-gate\.js[^\n]*LENSIQ_FORTUNE_PAID === true/, "only when switched on");
-  assert.ok(!/LENSIQ_FORTUNE_PAID\s*=/.test(read("lensiq-pay-gate.js")), "the gate never sets a switch");
-  assert.ok(!/fetch\(|XMLHttpRequest|sendBeacon|WebSocket/.test(read("lensiq-pay-gate.js")), "no network call");
-  assert.ok(!/\b\d{9,}\b/.test(read("lensiq-pay-gate.js")), "no phone-shaped digits");
-  assert.ok(Buffer.byteLength(read("lensiq-pay-gate.js")) < 12000, "small file");
+  assert.equal((rj.match(/lensiq-gate-pack\.js/g) || []).length, 1, "report.js requests it once");
+  assert.match(rj, /LENSIQ_FORTUNE_PAID === true[^\n]*lensiq-gate-pack\.js|lensiq-gate-pack\.js[^\n]*LENSIQ_FORTUNE_PAID === true/, "only when switched on");
+  assert.ok(!/LENSIQ_FORTUNE_PAID\s*=/.test(read("lensiq-gate-pack.js")), "the gate never sets a switch");
+  assert.ok(!/fetch\(|XMLHttpRequest|sendBeacon|WebSocket/.test(read("lensiq-gate-pack.js")), "no network call");
+  assert.ok(!/\b\d{9,}\b/.test(read("lensiq-gate-pack.js")), "no phone-shaped digits");
+  assert.ok(Buffer.byteLength(read("lensiq-gate-pack.js")) < 12000, "small file");
 });
