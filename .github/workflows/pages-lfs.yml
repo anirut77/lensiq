@@ -78,6 +78,18 @@ jobs:
           node-version: 22
       - name: assemble _site from the allowlist (fails on server.py / tests / tools / docs / package.json / *.py)
         run: node tools/build-site.mjs
+      # Owner values (prices, PromptPay ID, staff PIN, VAT): owner approval 2026-12-25 (inbox 214 a). The values live ONLY in the optional
+      # repository secret OWNER_VALUES_JSON (same JSON as owner-values.local.json) and are written into the BUILT _site/ copy of
+      # lensiq-owner-values.js by tools/owner-values.mjs (docs/OWNER-VALUES.md). Secret empty or absent: this step does nothing and the
+      # build is exactly as before. The value is read from the environment only (never echoed, never written to a file or the repo,
+      # never committed); the tool prints masked shapes only. An invalid value fails the build before anything is published.
+      - name: owner values from secret OWNER_VALUES_JSON (no-op when empty)
+        env:
+          OWNER_VALUES_JSON: ${{ secrets.OWNER_VALUES_JSON }}
+        run: |
+          set +x
+          if [ -z "$OWNER_VALUES_JSON" ]; then echo "no OWNER_VALUES_JSON secret - placeholders stay (no prices, no QR)"; exit 0; fi
+          node tools/owner-values.mjs inject --out _site --from-env OWNER_VALUES_JSON
       # dev-only "updated" dots (owner inbox 91/92): their manifest next to the site, from this checkout's history (fetch-depth 0
       # above). Only dev-updates/ pages read it, and only on a device that turned dev mode on; customer pages never load it.
       - name: dev dots manifest (_site/dev-updates/updates.json)
