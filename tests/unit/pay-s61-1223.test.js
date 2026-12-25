@@ -49,7 +49,7 @@ test("T1 config defaults: switch OFF, placeholder ID, null prices, placeholder P
   assert.equal(w.LENSIQ_PAY_ON, false);
   assert.equal(w.LENSIQ_PROMPTPAY_ID, "PROMPTPAY_ID_PLACEHOLDER");
   assert.equal(w.LENSIQ_STAFF_PIN, "STAFF_PIN_PLACEHOLDER");
-  assert.deepEqual(Object.keys(w.LENSIQ_PRICES).sort(), ["full", "group", "plus", "year"]);
+  assert.deepEqual(Object.keys(w.LENSIQ_PRICES).sort(), ["bundle-3", "couple", "full", "plus", "single-topic", "tourist", "year"]); // relock (owner entry 214): the launch set, no group
   for (const k of Object.keys(w.LENSIQ_PRICES)) assert.equal(w.LENSIQ_PRICES[k], null, k + " is a placeholder (null), never a price");
   assert.equal(w.LENSIQ_PAY_UNLOCK_HOURS, 24);
   assert.equal(runConfig({ LENSIQ_PAY_ON: true }).LENSIQ_PAY_ON, true);
@@ -64,14 +64,14 @@ test("T1 config defaults: switch OFF, placeholder ID, null prices, placeholder P
 
 test("T2 price state: only a finite number above 0 is a price; everything else is the not-set state", () => {
   const P = PAY();
-  assert.deepEqual(P.PLANS, ["full", "group", "year", "plus"]);
+  assert.deepEqual(P.PLANS, ["full", "single-topic", "bundle-3", "couple", "tourist", "year", "plus"]); // relock (owner entry 214)
   for (const v of [null, undefined, 0, -1, NaN, Infinity, "", "99", "abc", {}, [], true]) {
     const s = P.priceState("full", { full: v });
     assert.equal(s.set, false, String(v)); assert.equal(s.amount, null);
   }
   assert.equal(P.priceState("full", null).set, false);
   assert.equal(P.priceState("nope", { nope: 5 }).set, false, "unknown plan");
-  const ok = P.priceState("group", { group: 10.005 });
+  const ok = P.priceState("single-topic", { "single-topic": 10.005 });
   assert.equal(ok.set, true); assert.equal(ok.amount, 10.01);
   assert.equal(P.priceState("year", { year: 7 }).amount, 7);
   assert.equal(P.priceState("year", { year: 1e8 }).set, false, "above the PromptPay ceiling");

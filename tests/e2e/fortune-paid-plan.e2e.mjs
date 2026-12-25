@@ -64,9 +64,9 @@ export default async function ({ base, launch, check }) {
           const n0 = page.requests.length;
           const r = await page.evaluate(`(() => { ${vis}
             const out = { bad: [], groups: 0 };
-            const offers = [...document.querySelectorAll('[data-lq-offer="group"]')];
+            const offers = [...document.querySelectorAll('[data-lq-offer="single-topic"]')];
             out.groups = offers.length;
-            for (const o of offers) { const b = o.querySelector("[data-lq-buy]"), pr = window.LQPaid.PRICES.group;
+            for (const o of offers) { const b = o.querySelector("[data-lq-buy]"), pr = window.LQPaid.PRICES["single-topic"];
               if (!b || !b.textContent.includes(String(pr))) out.bad.push("group button without its price: " + (b ? b.textContent : "none")); }
             // re-lock (6): a reading with nothing to sell has no panel and no price at all (locked rule (c) of fortune-paid.e2e.mjs)
             // re-lock (11), review D1: a reading can have paid depth (full / Plus offers) but no 49 group offer; "nothing to sell"
@@ -74,12 +74,14 @@ export default async function ({ base, launch, check }) {
             const all = [...document.querySelectorAll("[data-lq-offer]")];
             out.groups = all.length;
             if (!all.length) { if (document.querySelector(".lq-paid-panel, .lq-paid-ladder")) out.bad.push("ladder without any offer"); return out; }
-            const full = document.querySelector('[data-lq-offer="full"]');
+            // relock (owner entry 214): one offer for the whole reading: Full, or single-topic when it has one paid group (never both, no group offer)
+            const full = document.querySelector('[data-lq-offer="full"], [data-lq-offer="single-topic"]');
+            const want = full && full.getAttribute("data-lq-offer") === "full" ? 99 : 49;
             const paidHeads = full ? full.querySelectorAll("ul.lq-paid-heads li").length : 0;
             const lad = [...document.querySelectorAll(".lq-paid-panel .lq-paid-ladder li")].map(li => li.textContent);
             // re-lock (7): no 199 row while the page has no month-by-month content (zodiac / iching have none)
             // re-lock (15) (golive G3, entries 204 / 206): the disabled Plus (membership) is not offered, so no 149 row
-            if (lad.length !== 2 || ![49, 99].every((n, i) => lad[i] && lad[i].includes(String(n)))) out.bad.push("panel ladder " + JSON.stringify(lad));
+            if (lad.length !== 1 || !lad[0].includes(String(want))) out.bad.push("panel ladder " + JSON.stringify(lad));
             (full || all[0]).querySelector("[data-lq-buy]").click();
             const pv = document.querySelector(".lq-paid-preview");
             if (!pv || !vis(pv)) { out.bad.push("no visible preview after the tap"); return out; }
@@ -90,7 +92,7 @@ export default async function ({ base, launch, check }) {
             const mf = pv.querySelector("[data-lq-made-for]");
             if (!mf || !vis(mf) || mf.textContent.trim().length < 4) out.bad.push("no 'made for' line");
             const pl = [...pv.querySelectorAll(".lq-paid-ladder li")].map(li => li.textContent);
-            if (pl.length !== 2 || ![49, 99].every((n, i) => pl[i] && pl[i].includes(String(n)))) out.bad.push("preview ladder " + JSON.stringify(pl));
+            if (pl.length !== 1 || !pl[0].includes(String(want))) out.bad.push("preview ladder " + JSON.stringify(pl));
             return out; })()`);
           if (r.groups) pages++;
           for (const b of r.bad) bad.push(`${lang} ${p}: ${b}`);
@@ -139,7 +141,7 @@ export default async function ({ base, launch, check }) {
       for (const lang of LANGS) {
         const page = await open(browser, base, "zodiac", lang);
         try {
-          await page.evaluate(`(() => { const b = document.querySelector('[data-lq-offer="group"] [data-lq-buy]'); if (b) b.click();
+          await page.evaluate(`(() => { const b = document.querySelector('[data-lq-offer] [data-lq-buy]'); if (b) b.click();
             const g = document.querySelector("[data-lq-goal]"); if (g) g.click(); })()`);
           await page.evaluate("window.LQFortuneCrisis.setActive(document)"); await sleep(300);
           const r = await page.evaluate(`(() => { const sel = ".lq-paid-preview, .lq-paid-ladder, [data-lq-plan], [data-lq-goal], [data-lq-offer], [data-lq-paid]";

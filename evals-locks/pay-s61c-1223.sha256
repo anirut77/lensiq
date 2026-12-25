@@ -4,3 +4,10 @@ af9e3479f25e406648988b01c0cb8bfe1116afc49883c35b0de2adda9eb4688d  pay-s61c-1223.
 058896658a5f9b8349191bb75dd9d72d2ccbeb4f725eb92425d4725bdb4ed1ae  pay-s61c-1223.e2e.mjs
 af9e3479f25e406648988b01c0cb8bfe1116afc49883c35b0de2adda9eb4688d  tests/unit/pay-s61c-1223.test.js  # repo file (same commit as lock 2026-12-23T15:23:34Z; field: ~/LENSIQ-field/evals/pay-s61c-1223/pay-s61c-1223.test.js)
 058896658a5f9b8349191bb75dd9d72d2ccbeb4f725eb92425d4725bdb4ed1ae  tests/e2e/pay-s61c-1223.e2e.mjs  # repo file (same commit as lock 2026-12-23T15:23:34Z; field: ~/LENSIQ-field/evals/pay-s61c-1223/pay-s61c-1223.e2e.mjs)
+# RE-LOCK relock1 (2026-12-26, branch integ-golive-214cf-1225, owner approval 2026-12-26 (Tum, in session; also inbox 215)): group/full assertions changed to the new package behaviour, none removed or skipped ... full reason: /Users/Aniroot/LENSIQ-field/evals/pay-s61c-1223/relock1/REASON.txt
+# locked 2026-12-25T20:20:34Z (tools/eval-guard.mjs lock, 3 files)
+ef6419624c60ca1c2de56ab6594ae5ce83fcc10ad18c2f66a80ba85267b45a35  relock1/REASON.txt
+e0d1556544f9cae5777dac1fa943dbb3e8d00cb89af354bbea8c8da277cd1ff6  relock1/tests/unit/pay-s61c-1223.test.js
+b5b0098d52547b142cc4220a77992752795f71898e7ee92a08482b57871d74a4  relock1/tests/e2e/pay-s61c-1223.e2e.mjs
+e0d1556544f9cae5777dac1fa943dbb3e8d00cb89af354bbea8c8da277cd1ff6  tests/unit/pay-s61c-1223.test.js  # repo file (same commit as lock 2026-12-25T20:20:34Z; field: ~/LENSIQ-field/evals/pay-s61c-1223/relock1/tests/unit/pay-s61c-1223.test.js)
+b5b0098d52547b142cc4220a77992752795f71898e7ee92a08482b57871d74a4  tests/e2e/pay-s61c-1223.e2e.mjs  # repo file (same commit as lock 2026-12-25T20:20:34Z; field: ~/LENSIQ-field/evals/pay-s61c-1223/relock1/tests/e2e/pay-s61c-1223.e2e.mjs)

@@ -28,10 +28,10 @@ const RD = require("../../fortune-read.js");
 const P = require("../../fortune-paid.js");
 const exportTool = () => import("../../tools/fortune-review-export.mjs");
 const LANGS = ["th", "en", "zh"];
-const PRICES = { group: 49, full: 99, year: 199, plus: 149 }; // owner order 2026-11-15 (approved list, THB, VAT included)
+const PRICES = { "single-topic": 49, full: 99, year: 199, plus: 149 }; // owner order 2026-11-15 (approved list, THB, VAT included)
 // re-lock (14), golive G2 (owner entries 204 / 206): prices now come from the one table lensiq-prices.js, null until the owner fills them;
 // this test sets the approved list above as test-only owner values; every assertion is unchanged
-globalThis.LENSIQ_OWNER_VALUES = { prices: { "single-topic": PRICES.group, "full-system": PRICES.full, "full-year": PRICES.year, membership: PRICES.plus } };
+globalThis.LENSIQ_OWNER_VALUES = { prices: { "single-topic": PRICES["single-topic"], "full-system": PRICES.full, "full-year": PRICES.year, membership: PRICES.plus } };
 const CURRENCY = { th: /บาท/, en: /THB|baht/i, zh: /泰铢/ };
 
 function withSwitch(on, fn) {
@@ -259,17 +259,14 @@ test("(c) every offer: approved price, price text with the currency in the readi
       assert.ok(typeof o.label === "string" && o.label.trim(), "label");
     }
     const byPlan = p => offers.filter(o => o.plan === p);
-    // re-lock (10), review D1: no 49 offer in a group whose free overview ends in a caution or guidance part (offerSafe false);
-    // exactly one per group with paid depth that ends in a neutral part
-    assert.equal(byPlan("group").length, paidGroups.filter(g => g.offerSafe === true).length, "one 49 offer per safe group with paid depth");
-    for (const o of byPlan("group")) assert.equal(sp.groups.find(gg => gg.id === o.group).offerSafe, true, "group offer only in a safe group");
-    for (const o of byPlan("group")) {
-      const g = sp.groups.find(gg => gg.id === o.group);
-      assert.ok(g && g.paid.length && o.headings.includes(g.title), "group offer lists its group heading");
-    }
-    assert.equal(byPlan("full").length, 1, "one full-reading offer");
-    assert.deepEqual(byPlan("full")[0].headings.slice(0, paidGroups.length), paidGroups.map(g => g.title), "full offer lists every paid group");
-    assert.equal(byPlan("year").length, Array.isArray(x.res.monthly) && x.res.monthly.length ? 1 : 0, "year offer only with month-by-month content");
+    // re-lock (16) (owner entry 214): no "group" plan any more; a reading with exactly one paid group offers single-topic and no Full
+    // (same content); two or more paid groups offer Full and no single-topic
+    assert.equal(byPlan("group").length, 0, "no 1-group offer");
+    assert.equal(byPlan("single-topic").length, paidGroups.length === 1 ? 1 : 0, "single-topic only on a one-paid-group reading");
+    for (const o of byPlan("single-topic")) assert.ok(o.group === paidGroups[0].id && o.headings.includes(paidGroups[0].title), "single-topic lists its group heading");
+    assert.equal(byPlan("full").length, paidGroups.length > 1 ? 1 : 0, "Full only when there is more than one paid group");
+    for (const o of byPlan("full")) assert.deepEqual(o.headings.slice(0, paidGroups.length), paidGroups.map(g => g.title), "full offer lists every paid group");
+    assert.equal(byPlan("year").length, 0, "relock16 (owner entry 214): the year offer is not on sale"); // was: only with month-by-month content
     // re-lock (15) (golive G3, entries 204 / 206): the disabled Plus (membership) is not offered
     assert.equal(byPlan("plus").length, 0, "no Plus offer while the membership is disabled");
   }

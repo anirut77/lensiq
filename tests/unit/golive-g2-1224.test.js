@@ -67,7 +67,7 @@ test("G1 the table: entry-206 keys, membership disabled, every price null, VAT n
   assert.equal(P.label("single-topic", "fr", {}), "ราคายังไม่กำหนด", "unknown language falls back to Thai");
   for (const l of ["th", "en", "zh"]) assert.deepEqual(Object.keys(P.NAMES[l]), KEYS, "a name for every key in " + l);
   for (const k of KEYS) assert.ok(!/[\u0E00-\u0E7F]/.test(P.NAMES.en[k] + P.NAMES.zh[k]), "no Thai in en / zh name " + k);
-  assert.deepEqual(P.LEGACY, { group: "single-topic", full: "full-system", year: "full-year", plus: "membership", plan: "goal-plan" });
+  assert.deepEqual(P.LEGACY, { full: "full-system", year: "full-year", plus: "membership", plan: "goal-plan" });
   // amounts: only a finite number above 0 up to the PromptPay ceiling, 2 decimals
   for (const v of [null, undefined, 0, -1, NaN, Infinity, "", "99", {}, [], true, 1e8]) assert.equal(P.amount(v), null, String(v));
   assert.equal(P.amount(10.005), 10.01); assert.equal(P.amount(7), 7);
@@ -79,10 +79,10 @@ test("G1 the table: entry-206 keys, membership disabled, every price null, VAT n
   assert.equal(P.vatIncluded(w), true); assert.ok(P.vatNote("th", w).length > 0);
   assert.equal(P.sellable("single-topic", w), true); assert.equal(P.sellable("membership", w), false, "membership is never sold");
   // the pay page's keys: a disabled table key is null there even with a value (plus = membership, year = full-year)
-  assert.deepEqual(P.forPay(w), { full: 22.5, group: 11, year: null, plus: null });
-  assert.deepEqual(P.forPay({}), { full: null, group: null, year: null, plus: null });
-  assert.deepEqual(P.forFortune({}), { group: null, full: null, year: null, plus: null, plan: null });
-  assert.deepEqual(P.forFortune(w), { group: 11, full: 22.5, year: null, plus: 44, plan: null });
+  assert.deepEqual(P.forPay(w), { full: 22.5, "single-topic": 11, "bundle-3": null, couple: null, tourist: null, year: null, plus: null });
+  assert.deepEqual(P.forPay({}), { full: null, "single-topic": null, "bundle-3": null, couple: null, tourist: null, year: null, plus: null });
+  assert.deepEqual(P.forFortune({}), { full: null, year: null, plus: null, plan: null, "single-topic": null });
+  assert.deepEqual(P.forFortune(w), { full: 22.5, year: null, plus: 44, plan: null, "single-topic": 11 });
 });
 
 test("G2 fortune-paid.js reads the one table: no price literal, null shows the not-set label, owner values flow through", () => {
@@ -100,18 +100,20 @@ test("G2 fortune-paid.js reads the one table: no price literal, null shows the n
   const had = Object.prototype.hasOwnProperty.call(globalThis, "LENSIQ_OWNER_VALUES");
   try {
     delete globalThis.LENSIQ_OWNER_VALUES;
-    assert.deepEqual(Object.keys(P.PRICES), ["group", "full", "year", "plus", "plan"]);
+    assert.deepEqual(Object.keys(P.PRICES), ["single-topic", "full", "year", "plus", "plan"]); // relock (owner entry 214): no group
     for (const k of Object.keys(P.PRICES)) assert.equal(P.PRICES[k], null, k);
     globalThis.LENSIQ_FORTUNE_PAID = true;
     for (const [l, want] of [["th", "ราคายังไม่กำหนด"], ["en", "Price not set yet"], ["zh", "价格尚未设定"]]) {
-      const lad = P.ladder(l, { monthly: true });
-      assert.deepEqual(lad.map(r => r.plan), ["group", "full", "year"]); // relock3 (G3): the disabled Plus (membership) has no row
-      for (const r of lad) { assert.equal(r.price, null); assert.ok(r.priceText.includes(want), l + " " + r.plan + ": " + r.priceText); assert.ok(!/\d/.test(r.priceText)); }
+      // relock4 (owner entry 214): a package with no price has no row and no offer (it used to show the not-set text); the not-set text stays
+      // in the table (P.label) and on a tapped plan of the pay page
+      assert.deepEqual(P.ladder(l, { monthly: true }), [], l + ": no price, no row");
+      assert.deepEqual(P.offers({ lang: l, groups: [{ id: "a", title: "A", free: [], paid: ["x"], offerSafe: true }] }, l), [], l + ": no price, no offer");
+      assert.ok(require("../../lensiq-rates.js").label("full-system", l, {}).includes(want));
     }
     globalThis.LENSIQ_OWNER_VALUES = { prices: { "single-topic": 12, "full-system": 34 } };
-    assert.equal(P.PRICES.group, 12); assert.equal(P.PRICES.full, 34); assert.equal(P.PRICES.year, null);
+    assert.equal(P.PRICES["single-topic"], 12); assert.equal(P.PRICES.full, 34); assert.equal(P.PRICES.year, null);
     const lad = P.ladder("th", {});
-    assert.match(lad.find(r => r.plan === "group").priceText, /12/); assert.match(lad.find(r => r.plan === "full").priceText, /34/);
+    assert.match(P.ladder("th", { single: true }).find(r => r.plan === "single-topic").priceText, /12/); assert.match(lad.find(r => r.plan === "full").priceText, /34/);
     assert.equal(lad.find(r => r.plan === "plus"), undefined, "relock3 (G3): no Plus row while the membership is disabled");
   } finally {
     delete globalThis.LENSIQ_FORTUNE_PAID;
@@ -130,13 +132,13 @@ test("G3 pay page wiring: owner values -> price table -> pay config, pre-set val
   // nothing injected: the pay config's placeholders stay exactly as before
   let w = {}; P.applyToPay(w); w = inPage(["lensiq-pay-config.js"], w);
   assert.equal(w.LENSIQ_PROMPTPAY_ID, "PROMPTPAY_ID_PLACEHOLDER"); assert.equal(w.LENSIQ_STAFF_PIN, "STAFF_PIN_PLACEHOLDER");
-  assert.deepEqual(plain(w.LENSIQ_PRICES), { full: null, group: null, year: null, plus: null });
+  assert.deepEqual(plain(w.LENSIQ_PRICES), { full: null, "single-topic": null, "bundle-3": null, couple: null, tourist: null, year: null, plus: null });
   // injected owner values reach the pay config
   const id = syntheticId(), pin = synthPin();
   w = { LENSIQ_OWNER_VALUES: { promptpayId: id, staffPin: pin, prices: { "single-topic": 10, "full-system": 20, membership: 30 } } };
   P.applyToPay(w); w = inPage(["lensiq-pay-config.js"], w);
   assert.equal(w.LENSIQ_PROMPTPAY_ID, id); assert.equal(w.LENSIQ_STAFF_PIN, pin);
-  assert.deepEqual(plain(w.LENSIQ_PRICES), { full: 20, group: 10, year: null, plus: null });
+  assert.deepEqual(plain(w.LENSIQ_PRICES), { full: 20, "single-topic": 10, "bundle-3": null, couple: null, tourist: null, year: null, plus: null });
   // values set before (as the e2e tests do) are never overwritten
   w = { LENSIQ_PRICES: { full: 5 }, LENSIQ_PROMPTPAY_ID: "x-pre", LENSIQ_STAFF_PIN: "pre-pin", LENSIQ_OWNER_VALUES: { promptpayId: id, staffPin: pin, prices: { "full-system": 20 } } };
   P.applyToPay(w);
