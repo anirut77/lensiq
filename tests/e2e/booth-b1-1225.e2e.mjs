@@ -23,7 +23,7 @@ const LANGS = ["th", "en", "zh"];
 const SIZES = [[390, 844, true], [820, 1180, true], [1180, 820, false]];
 const SYNTH = `(function(){var b="12345"+"67890"+"12",s=0;for(var i=0;i<12;i++)s+=+b[i]*(13-i);return b+((11-(s%11))%10);})()`;
 const PIN = ["pin", "booth", "b1"].join("-");
-const OWNER = `window.LENSIQ_OWNER_VALUES={promptpayId:${SYNTH},staffPin:${S(PIN)},prices:{"single-topic":10,"full-system":20}};`;
+const OWNER = `window.LENSIQ_OWNER_VALUES={promptpayId:${SYNTH},staffPin:${S(PIN)},prices:{"single-topic":10,"full-system":20,"bundle-3":30,"couple":25,"tourist":15}};`;
 const READY = `document.readyState === "complete" && !!document.getElementById("payRoot") && document.getElementById("payRoot").children.length > 0`;
 const click = sel => `(() => { const e = document.querySelector(${S(sel)}); if (!e) throw new Error("no " + ${S(sel)}); e.click(); return true; })()`;
 const state = s => `(document.getElementById("payBooth") || { getAttribute() { return ""; } }).getAttribute("data-state") === ${S(s)}`;
@@ -124,8 +124,8 @@ export default async function ({ base, launch, check }) {
           if (await p.evaluate(`window.LQPay.isUnlocked("full")`)) bad.push(`[${label}] a wrong PIN unlocked`);
           await p.evaluate(typePin(PIN)); await p.evaluate(click(`[data-pay="staff-ok"]`));
           await p.waitFor(state("done"), 5000); await layout(p, bad, label + " done");
-          if (!(await p.evaluate(`window.LQPay.isUnlocked("full") && !window.LQPay.isUnlocked("group")`))) bad.push(`[${label}] unlock state wrong`);
-          await p.evaluate(click(`[data-pay-plan="group"]`)); await p.waitFor(state("pay"), 5000);
+          if (!(await p.evaluate(`window.LQPay.isUnlocked("full") && !window.LQPay.isUnlocked("single-topic")`))) bad.push(`[${label}] unlock state wrong`);
+          await p.evaluate(click(`[data-pay-plan="single-topic"]`)); await p.waitFor(state("pay"), 5000);
           clean(p, base, bad, label); return p;
         });
       }
@@ -139,7 +139,9 @@ export default async function ({ base, launch, check }) {
         await p.evaluate(attach); await p.waitFor(state("check"), 5000); await layout(p, bad, `S3 ${lang} check`);
         const at = await p.evaluate(`[...document.querySelectorAll("#payBooth ol li")].findIndex(e => e.getAttribute("aria-current") === "step")`);
         if (at !== 2) bad.push(`[S3 ${lang}] current step ${at}, not the confirm step`);
-        await p.evaluate(click(`[data-pay-plan="plus"]`)); await p.waitFor(state("stop"), 5000); await layout(p, bad, `S3 ${lang} stop`);
+        // relock2 (owner entry 214): a package with no price is not listed, so "nothing to pay" is reached with the placeholder ID (the shop's account not set)
+        await p.evaluate(`window.LENSIQ_PROMPTPAY_ID = "PROMPTPAY_ID_PLACEHOLDER"; 1`);
+        await p.evaluate(click(`[data-pay-plan="couple"]`)); await p.waitFor(state("stop"), 5000); await layout(p, bad, `S3 ${lang} stop`);
         if (await p.evaluate(`!!document.querySelector('#payBooth [data-pb="staff"]')`)) bad.push(`[S3 ${lang}] staff button with nothing to pay`);
         clean(p, base, bad, `S3 ${lang}`); return p;
       });

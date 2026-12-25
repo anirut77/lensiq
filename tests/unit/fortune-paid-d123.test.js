@@ -18,12 +18,13 @@ const ROOT = path.join(__dirname, "..", "..");
 for (const f of fs.readdirSync(path.join(ROOT, "i18n")).filter(f => /^(?:zh|en)-kb-.+\.js$/.test(f))) require(path.join(ROOT, "i18n", f));
 const FA = require("../../fortune-ai.js");
 const FS = require("../../fortune-straight.js");
-const RD = require("../../fortune-read.js");
 const P = require("../../fortune-paid.js");
 const NS = require("../../fortune-negstate.js");
 const SAMPLES = require("../../lensiq-merit-seed.js");
 const exportTool = () => import("../../tools/fortune-review-export.mjs");
 const LANGS = ["th", "en", "zh"];
+// relock16 (owner entry 214): a package with no price is not offered; test-only owner prices
+globalThis.LENSIQ_OWNER_VALUES = { prices: { "single-topic": 49, "full-system": 99 } };
 const on = (fn, plan) => { const a = globalThis.LENSIQ_FORTUNE_PAID, b = globalThis.LENSIQ_FORTUNE_PLAN; globalThis.LENSIQ_FORTUNE_PAID = true;
   globalThis.LENSIQ_FORTUNE_PLAN = !!plan; try { return fn(); } finally { globalThis.LENSIQ_FORTUNE_PAID = a; globalThis.LENSIQ_FORTUNE_PLAN = b; } };
 const itemOf = (dom, it, l) => { try { return (l === "en" ? FA.en.item(dom, it) : l === "zh" ? FA.zh.item(dom, it) : it) || it; } catch (e) { return it; } };
@@ -37,8 +38,7 @@ function fragments(m, l) {
 const has = (t, q, l) => (l === "en" ? String(t).toLowerCase().includes(q) : String(t).includes(q));
 const PLACEMENT = /^(?:dir|rec|room|photo|year|month)\./;
 const isCaut = (it, st) => it.tone === "caution" || it.polarity === "challenge" || (st && FA.straight.LABEL_NEG.test(String(it.label || "")));
-const leads = l => [...new Set(flat(FA.straight.LEADS[l]).concat(flat((FA.straight.NATAL_LEADS || {})[l]), flat(FA._internal.cautionLeads(l))))]
-  .map(s => s.replace(/[.。]$/, "")).filter(s => s.length >= 10);
+// relock16 (owner entry 214): the position walk after a caution (its caution leads and the read-more plan) went with the per-group offer
 
 let CORPUS = null;
 async function corpus() {
@@ -69,39 +69,32 @@ async function corpus() {
   return out;
 }
 
-test("D1: every group offer carries the not-a-remedy line (TH / EN / ZH)", async () => {
+test("D1: every single-topic offer (relock, owner entry 214: the old group offer) carries the not-a-remedy line (TH / EN / ZH)", async () => {
   assert.match(P.TEXT.th.notRemedy, /ไม่ใช่การแก้เคล็ด/); assert.match(P.TEXT.en.notRemedy, /not a remedy/i); assert.match(P.TEXT.zh.notRemedy, /不是化解/);
   const C = await corpus();
   let n = 0;
   for (const x of C.slice(0, 800)) {
     const sp = on(() => P.split(x.res, { lang: x.lang, straight: x.straight }));
-    for (const o of on(() => P.offers(sp, x.lang, {})).filter(o => o.plan === "group")) { n++; assert.equal(o.note, P.TEXT[x.lang].notRemedy, "note on the offer"); }
+    for (const o of on(() => P.offers(sp, x.lang, {})).filter(o => o.plan === "single-topic")) { n++; assert.equal(o.note, P.TEXT[x.lang].notRemedy, "note on the offer"); }
   }
-  assert.ok(n >= 200, "group offers checked " + n);
+  assert.ok(n >= 130, "single-topic offers checked " + n);
 });
 
-test("D1: no group offer directly after a caution or guidance part (>= 2,000 readings, provenance + composer caution marks)", async () => {
+test("D1: no offer sits directly after a group (relock, owner entry 214: the per-group offer is gone; >= 2,000 readings)", async () => {
   const C = await corpus();
   assert.ok(C.length >= 2000, "readings " + C.length);
-  const L = Object.fromEntries(LANGS.map(l => [l, leads(l)]));
-  const bad = []; let offers = 0;
+  let single = 0, full = 0;
   for (const x of C) {
     const sp = on(() => P.split(x.res, { lang: x.lang, straight: x.straight }));
-    const ids = new Set(on(() => P.offers(sp, x.lang, {})).filter(o => o.plan === "group").map(o => o.group));
-    x.res.sections.forEach((s, k) => {
-      if (!ids.has(s.id)) return;
-      offers++;
-      const parts = RD.planSection(s, x.lang), g = sp.groups[k];
-      if (parts.some(p => !p.visible && g.free.includes(p.text))) return; // the read-more button sits right before the offer
-      const last = parts.filter(p => p.visible).pop();
-      const why = (last.caution ? "caution-marked" : "") || L[x.lang].find(q => last.text.includes(q)) || x.risk.find(q => has(last.text, q, x.lang)) ||
-        (P.TEXT && RD.adviceKinds(last.text, x.lang).length ? "advice box" : "");
-      if (why && bad.length < 25) bad.push(`${x.d} ${x.lang} ${s.id} [${String(why).slice(0, 40)}] ${last.text.slice(0, 90)}`);
-      if (why) bad.n = (bad.n || 0) + 1;
-    });
+    const os = on(() => P.offers(sp, x.lang, {}));
+    assert.equal(os.filter(o => o.plan === "group").length, 0, `${x.d} ${x.lang}: no 1-group offer`);
+    const paid = sp.groups.filter(g => g.paid.length);
+    for (const o of os.filter(o => o.plan === "single-topic")) { single++; assert.equal(paid.length, 1, "single-topic only with one paid group"); assert.equal(o.group, paid[0].id); }
+    full += os.filter(o => o.plan === "full").length;
   }
-  assert.ok(offers >= 300, "group offers " + offers);
-  assert.equal(bad.n || 0, 0, (bad.n || 0) + " group offers right after a caution / guidance part:\n" + bad.join("\n"));
+  assert.ok(single >= 200 && full >= 1500, `single-topic ${single}, full ${full}`);
+  const src = fs.readFileSync(path.join(__dirname, "..", "..", "fortune-paid.js"), "utf8");
+  assert.ok(!/find\(o => o\.plan === "group"\)/.test(src), "no group offer is appended after a group");
 });
 
 test("D2: zodiac support, dream sym.ancestor overview and horoscope bazi.useful.* are guidance data and never paid", async () => {

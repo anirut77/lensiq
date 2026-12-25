@@ -178,7 +178,9 @@ async function corpus() {
   CORPUS = out;
   return out;
 }
-const lockedAsBefore = (x, label, pay) => withGlobals({ LENSIQ_FORTUNE_PAID: true, LQPay: pay }, () => {
+// relock (owner entry 214): a package with no price is not offered, so "offers drawn" needs test-only owner prices
+const PRICES_ON = { prices: { "single-topic": 49, "full-system": 99 } };
+const lockedAsBefore = (x, label, pay) => withGlobals({ LENSIQ_FORTUNE_PAID: true, LQPay: pay, LENSIQ_OWNER_VALUES: PRICES_ON }, () => {
   const out = P.apply(x.res, { lang: x.lang });
   assert.notEqual(out, x.res, label + ": apply splits (locked as before)");
   const sp = P.split(x.res, { lang: x.lang });

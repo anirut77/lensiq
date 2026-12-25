@@ -31,10 +31,10 @@ const SEED = SAMPLES.map(s => Object.assign({}, s, { sample: false }));
 const exportTool = () => import("../../tools/fortune-review-export.mjs");
 const LANGS = ["th", "en", "zh"];
 const GOALS = ["work", "money", "love", "health", "protection", "barami"];
-const LADDER = { group: 49, full: 99, year: 199, plus: 149 };
+const LADDER = { "single-topic": 49, full: 99, year: 199, plus: 149 };
 // re-lock (14), golive G2 (owner entries 204 / 206): prices now come from the one table lensiq-prices.js, null until the owner fills them;
 // this test sets the ladder above (and the plan proposal) as test-only owner values; every assertion is unchanged
-globalThis.LENSIQ_OWNER_VALUES = { prices: { "single-topic": LADDER.group, "full-system": LADDER.full, "full-year": LADDER.year, membership: LADDER.plus, "goal-plan": 99 } };
+globalThis.LENSIQ_OWNER_VALUES = { prices: { "single-topic": LADDER["single-topic"], "full-system": LADDER.full, "full-year": LADDER.year, membership: LADDER.plus, "goal-plan": 99 } };
 
 function withSw(paid, plan, fn) {
   const a = globalThis.LENSIQ_FORTUNE_PAID, b = globalThis.LENSIQ_FORTUNE_PLAN;
@@ -154,15 +154,17 @@ test("conversion a + d: one 49 offer per group with paid depth, price in the but
   for (const l of LANGS) {
     // re-lock (7), round-3 review: the 199 row shows only when the page can deliver month-by-month content
     // re-lock (15) (golive G3, entries 204 / 206): the disabled Plus (membership) is not offered, so no 149 row
-    assert.deepEqual(P.ladder(l).map(r => r.plan), ["group", "full"], "no monthly content: no 199 row");
+    // re-lock (16) (owner entry 214): no group row; single-topic replaces Full when the reading has one paid group
+    assert.deepEqual(P.ladder(l).map(r => r.plan), ["full"], "no monthly content: no 199 row");
+    assert.deepEqual(P.ladder(l, { single: true }).map(r => r.plan), ["single-topic"]);
     const ld = P.ladder(l, { monthly: true });
-    assert.deepEqual(ld.map(r => r.plan), ["group", "full", "year"]);
+    assert.deepEqual(ld.map(r => r.plan), ["full"], "relock16: no year row"); // relock16 (owner entry 214)
     for (const r of ld) { assert.equal(r.price, LADDER[r.plan]); assert.ok(r.priceText.includes(String(r.price)), r.priceText); assert.ok(r.label.trim()); }
   }
   for (const x of C.slice(0, 300)) {
     const sp = withSw(true, false, () => P.split(x.res, { lang: x.lang, straight: x.straight }));
     const offers = withSw(true, false, () => P.offers(sp, x.lang, {}));
-    for (const o of offers.filter(o => o.plan === "group")) assert.ok(String(o.button).includes(String(o.price)), "price on the button: " + o.button);
+    for (const o of offers.filter(o => o.plan === "single-topic")) assert.ok(String(o.button).includes(String(o.price)), "price on the button: " + o.button);
   }
 });
 
@@ -189,7 +191,7 @@ test("conversion b + c: the pre-payment preview lists every paid group's heading
     if (x.f.headline && showHead) assert.ok(pv.madeFor.includes(String(x.f.headline).slice(0, 20)), "the reading's headline (birth data) shown");
     if (x.f.headline && !showHead) assert.ok(!pv.madeFor.includes(String(x.f.headline).slice(0, 12)), `${x.d} ${x.lang}: headline must not be shown`);
     if (x.lang !== "th") assert.ok(!/[\u0E00-\u0E7F]/.test(pv.madeFor.replace(nick || "\u0000", "")), `${x.lang}: Thai text in the made-for line`);
-    assert.deepEqual(pv.ladder.map(r => r.price), [49, 99], "no monthly content: no 199 row; re-lock (15): no Plus row");
+    assert.deepEqual(pv.ladder.map(r => r.price), [paid.length === 1 ? 49 : 99], "no monthly content: no 199 row; re-lock (15): no Plus row; re-lock (16): one row, single-topic when one paid group");
     assert.equal(withSw(true, false, () => P.preview(sp, x.lang, {}, { crisis: true })), null, "no preview in the crisis state");
   }
   assert.ok(n >= 500, "previews " + n);

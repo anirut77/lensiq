@@ -16,7 +16,7 @@ const SYNTH = `(function(){var b="1234567890"+"12",s=0;for(var i=0;i<12;i++)s+=+
 const preset = (lang, o) => [
   `try{localStorage.setItem("lq-lang",${S(lang)});}catch(e){}`,
   ...(o.on ? [`window.LENSIQ_PAY_ON=true;`] : []),
-  ...(o.cfg ? [`window.LENSIQ_PROMPTPAY_ID=${SYNTH};window.LENSIQ_PRICES={full:20,group:10,year:30,plus:40};`] : []),
+  ...(o.cfg ? [`window.LENSIQ_PROMPTPAY_ID=${SYNTH};window.LENSIQ_PRICES={full:20,"single-topic":10,"bundle-3":30,couple:40};`] : []),
   ...(o.pin ? [`window.LENSIQ_STAFF_PIN="4829";`] : []),
   ...(o.slipOff ? [`window.LENSIQ_PAY_SLIP_UNLOCK=false;`] : [])
 ];
@@ -109,32 +109,32 @@ async function slipUnlocks(browser, base, lang, theme, bad) {
     await p.waitFor(`document.querySelector('[data-pay-plan="full"]').getAttribute("data-unlocked") === "1"`, 5000);
     if (!(await p.evaluate(vis(`[data-pay="unlocked"]`)))) bad.push(`[${label}] no unlocked message`);
     if (!(await p.evaluate(vis(`[data-pay="slip-done"]`)))) bad.push(`[${label}] no honest slip note after a slip unlock`);
-    if ((await p.evaluate(unl("group"))) !== "0") bad.push(`[${label}] group unlocked by the full slip`);
+    if ((await p.evaluate(unl("single-topic"))) !== "0") bad.push(`[${label}] single-topic unlocked by the full slip`);
     let st = await p.evaluate(storage);
     let tok = null; try { tok = JSON.parse(st["lq-pay-unlock"]); } catch { /* bad */ }
     if (!tok || !tok.full || tok.full.m !== "slip" || !/^[0-9a-f]{16}$/.test(tok.full.h || "") || !(tok.full.exp > Date.now())) bad.push(`[${label}] slip token ${S(tok)}`);
     flagsOnly(st, label, bad);
     layout(await p.evaluate(CHECKS), label + " (unlocked)", bad);
     // the same slip on another plan: refused, visible message, nothing unlocked
-    await p.evaluate(click(`[data-pay-plan="group"]`));
+    await p.evaluate(click(`[data-pay-plan="single-topic"]`));
     await p.waitFor(`!!document.getElementById("paySlip")`, 5000);
     await p.evaluate(attach("A")); await sleep(600);
-    if ((await p.evaluate(unl("group"))) !== "0") bad.push(`[${label}] the same slip unlocked a second plan`);
+    if ((await p.evaluate(unl("single-topic"))) !== "0") bad.push(`[${label}] the same slip unlocked a second plan`);
     if (!(await p.evaluate(vis(`[data-pay="slip-msg"]`)))) bad.push(`[${label}] no message for a reused slip`);
     st = await p.evaluate(storage);
     try { tok = JSON.parse(st["lq-pay-unlock"]); } catch { tok = null; }
-    if (tok && tok.group) bad.push(`[${label}] a group token was stored for a reused slip`);
+    if (tok && tok["single-topic"]) bad.push(`[${label}] a single-topic token was stored for a reused slip`);
     layout(await p.evaluate(CHECKS), label + " (reused)", bad);
     // a different slip unlocks it
     await p.evaluate(attach("B"));
-    await p.waitFor(`document.querySelector('[data-pay-plan="group"]').getAttribute("data-unlocked") === "1"`, 5000);
+    await p.waitFor(`document.querySelector('[data-pay-plan="single-topic"]').getAttribute("data-unlocked") === "1"`, 5000);
     st = await p.evaluate(storage);
     flagsOnly(st, label, bad);
     let used = []; try { used = JSON.parse(st["lq-pay-used"]); } catch { /* bad */ }
     if (used.length !== 2) bad.push(`[${label}] lq-pay-used holds ${used.length} flags, expected 2`);
     // after a reload the plans stay unlocked
     await p.goto(`${base}/pay/index.html?lang=${lang}&nosw`); await sleep(800);
-    if ((await p.evaluate(unl("full"))) !== "1" || (await p.evaluate(unl("group"))) !== "1") bad.push(`[${label}] not unlocked after reload`);
+    if ((await p.evaluate(unl("full"))) !== "1" || (await p.evaluate(unl("single-topic"))) !== "1") bad.push(`[${label}] not unlocked after reload`);
     sameOriginGets(p, base, bad, label);
     for (const e of p.consoleErrors.slice(0, 3)) bad.push(`[${label}] console ${e.kind}: ${String(e.text || "").slice(0, 140)}`);
   } catch (e) { bad.push(`[${label}] ${String(e && e.message || e).slice(0, 200)}`); } finally { if (p) await p.close(); }

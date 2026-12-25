@@ -267,10 +267,12 @@ test("C6 fortune-paid.js in beta: nothing locked, no offer, no ladder, no previe
   const P = require(path.join(ROOT, "fortune-paid.js"));
   const sp = { lang: "th", monthly: [1, 2], groups: [{ id: "work", title: "การงาน", free: ["a"], paid: ["b", "c"], offerSafe: true }] };
   const res = { lang: "th", domain: "zodiac", sections: [{ id: "work", title: "การงาน", paragraphs: ["หนึ่ง", "สอง", "สาม"] }] };
-  withGlobals({ LENSIQ_FORTUNE_PAID: true, LENSIQ_BETA: false }, () => {
-    assert.ok(P.offers(sp, "th").length >= 3, "out of beta: offers as before");
+  // relock10 (owner entry 214): a package with no price is not offered, so the test sets test-only owner prices
+  withGlobals({ LENSIQ_FORTUNE_PAID: true, LENSIQ_BETA: false, LENSIQ_OWNER_VALUES: { prices: { "single-topic": 49, "full-system": 99 } } }, () => {
+    // relock10 (owner entry 214): exact list; one paid group = single-topic, no Full, no group
+    assert.deepEqual(P.offers(sp, "th").map(o => o.plan), ["single-topic"], "out of beta: offers as before");
     // relock9 (golive G3, entries 204 / 206): three rows, the disabled Plus (membership) is not offered
-    assert.deepEqual(P.ladder("th", { monthly: true }).map(r => r.plan), ["group", "full", "year"], "out of beta: ladder as before");
+    assert.deepEqual(P.ladder("th", { monthly: true }).map(r => r.plan), ["full"], "out of beta: ladder as before"); // relock10 (owner entry 214): no group row
     assert.ok(P.preview(sp, "th", null), "out of beta: preview as before");
   });
   for (const lang of ["th", "en", "zh"]) {

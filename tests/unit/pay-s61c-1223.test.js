@@ -42,7 +42,7 @@ test("C1 config: switch still OFF, placeholders unchanged, slip unlock on by def
   assert.equal(w.LENSIQ_PAY_ON, false);
   assert.equal(w.LENSIQ_PROMPTPAY_ID, "PROMPTPAY_ID_PLACEHOLDER");
   assert.equal(w.LENSIQ_STAFF_PIN, "STAFF_PIN_PLACEHOLDER");
-  for (const k of ["full", "group", "year", "plus"]) assert.equal(w.LENSIQ_PRICES[k], null, k);
+  for (const k of ["full", "single-topic", "bundle-3", "couple", "tourist", "year", "plus"]) assert.equal(w.LENSIQ_PRICES[k], null, k); // relock (owner entry 214)
   assert.equal(w.LENSIQ_PAY_SLIP_UNLOCK, true);
   assert.equal(runConfig({ LENSIQ_PAY_SLIP_UNLOCK: false }).LENSIQ_PAY_SLIP_UNLOCK, false);
   for (const v of [true, undefined, null, 0, "false", "no"]) assert.equal(runConfig({ LENSIQ_PAY_SLIP_UNLOCK: v }).LENSIQ_PAY_SLIP_UNLOCK, true, String(v));
