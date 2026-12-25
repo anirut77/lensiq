@@ -303,7 +303,7 @@
   var M = function () { return W.LQMember; };
   var A = function () { return W.LQApi; };
   // go-live 214d (owner entry 214 (d)): with LENSIQ_FORTUNE_PAID on, the basic summary is free and the full report is a package (the gate file, requested only then)
-  if (W.LENSIQ_FORTUNE_PAID === true && W.LENSIQ_BETA !== true && !W.LQPayGate) { var lqPg = doc.createElement("script"); lqPg.src = "lensiq-pay-gate.js?v=1"; lqPg.async = false; lqPg.onload = function () { try { renderGate(); } catch (e) { /* keep the page */ } }; (doc.head || doc.documentElement).appendChild(lqPg); }
+  if (W.LENSIQ_FORTUNE_PAID === true && W.LENSIQ_BETA !== true && !W.LQPayGate) { var lqPg = doc.createElement("script"); lqPg.src = "lensiq-gate-pack.js?v=1"; lqPg.async = false; lqPg.onload = function () { try { renderGate(); } catch (e) { /* keep the page */ } }; (doc.head || doc.documentElement).appendChild(lqPg); }
   var PG = function () { var g = W.LQPayGate; return g && g.on(W) ? g : null; };
   /** the plan that opens this report type, when the full report is closed now (the gate is on, no credits flow, not unlocked), else "" */
   var gatePlan = function () { var g = PG(); if (!g || st.mode === "paid") return ""; var p = g.PLANS[st.type] || "bundle-3"; return g.closed(W, p) ? p : ""; };
