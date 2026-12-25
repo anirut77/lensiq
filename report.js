@@ -302,6 +302,11 @@
   }
   var M = function () { return W.LQMember; };
   var A = function () { return W.LQApi; };
+  // go-live 214d (owner entry 214 (d)): with LENSIQ_FORTUNE_PAID on, the basic summary is free and the full report is a package (the gate file, requested only then)
+  if (W.LENSIQ_FORTUNE_PAID === true && W.LENSIQ_BETA !== true && !W.LQPayGate) { var lqPg = doc.createElement("script"); lqPg.src = "lensiq-pay-gate.js?v=1"; lqPg.async = false; lqPg.onload = function () { try { renderGate(); } catch (e) { /* keep the page */ } }; (doc.head || doc.documentElement).appendChild(lqPg); }
+  var PG = function () { var g = W.LQPayGate; return g && g.on(W) ? g : null; };
+  /** the plan that opens this report type, when the full report is closed now (the gate is on, no credits flow, not unlocked), else "" */
+  var gatePlan = function () { var g = PG(); if (!g || st.mode === "paid") return ""; var p = g.PLANS[st.type] || "bundle-3"; return g.closed(W, p) ? p : ""; };
   var st = /** @type {any} */ ({ type: "report_basic", mode: "sample", credits: null, last: null, saved: null, used: false });
 
   var params = new URLSearchParams(location.search);
@@ -352,13 +357,14 @@
     var g = $("rpGate"); g.textContent = "";
     var m = M(), signed = !!(m && m.signedIn && m.signedIn());
     var c = st.credits ? st.credits[st.type] : null;
-    $("rpMode").textContent = st.mode === "sample" ? T("rp.mode.sample", "โหมดตัวอย่าง: ยังไม่เปิดขายรายงาน หน้านี้สร้างรายงานฉบับเต็มในเครื่องให้ดูเป็นตัวอย่างได้ฟรี ไม่มีการชำระเงิน และไม่บันทึกข้อมูลใด")
+    var gated = !!PG() && st.mode !== "paid"; // go-live 214d: the free full sample / free modes are removed while the package gate is on
+    $("rpMode").textContent = gated ? PG().text(lang(), "reportMode") : st.mode === "sample" ? T("rp.mode.sample", "โหมดตัวอย่าง: ยังไม่เปิดขายรายงาน หน้านี้สร้างรายงานฉบับเต็มในเครื่องให้ดูเป็นตัวอย่างได้ฟรี ไม่มีการชำระเงิน และไม่บันทึกข้อมูลใด")
       : st.mode === "free" ? T("rp.mode.free", "ช่วงนี้ LENSIQ ใช้งานฟรี: สร้างรายงานได้โดยไม่ใช้เครดิต สมาชิกที่เข้าสู่ระบบจะได้รับการบันทึกรายงานไว้ในประวัติอัตโนมัติ")
       : T("rp.mode.paid", "รายงานฉบับนี้ใช้เครดิตรายงาน 1 ครั้ง (ตรวจสิทธิ์ที่เซิร์ฟเวอร์ก่อนแสดงผล) แล้วบันทึกไว้ในประวัติของบัญชีคุณ");
     if (W.LQRead) { try { W.LQRead.noticeify($("rpMode")); } catch (e) { /* plain text */ } }
     doc.querySelectorAll("[data-rp-credit]").forEach(function (el) {
       var f = el.getAttribute("data-rp-credit"), n = st.credits ? st.credits[f] : null;
-      el.textContent = st.mode === "paid" && n != null ? T("rp.credit.left", "เครดิตคงเหลือ {n}", { n: n }) : st.mode === "free" ? T("rp.credit.free", "ฟรีช่วงนี้") : T("rp.credit.sample", "ตัวอย่างฟรี");
+      el.textContent = gated ? PG().text(lang(), "credit") : st.mode === "paid" && n != null ? T("rp.credit.left", "เครดิตคงเหลือ {n}", { n: n }) : st.mode === "free" ? T("rp.credit.free", "ฟรีช่วงนี้") : T("rp.credit.sample", "ตัวอย่างฟรี");
     });
     var go = $("rpGo");
     go.disabled = false;
@@ -428,6 +434,8 @@
     // review round 2 (crisis v3 rule c / d): in a crisis or calm session no plan of any kind, no history link, closing line last
     var CR0 = W.LQFortuneCrisis, calm = document.documentElement.getAttribute("data-lq-crisis") === "1" || !!(CR0 && CR0.calmOn && CR0.calmOn());
     if (calm) rep = Object.assign({}, rep, { plan: null, plan30: null });
+    var gp = gatePlan(); // go-live 214d: closed = the basic summary only, then one offer; no part, month or plan of the full report is built
+    if (gp) rep = Object.assign({}, rep, { parts: [], months: null, plan: null, plan30: null });
     var out = $("rpOut"); out.textContent = ""; out.hidden = false;
     if (W.LQPeriod && rep.parts.some(function (/** @type {any} */ p) { return p.id === "period"; })) W.LQPeriod.style(doc); // the period block's frame style
     out.setAttribute("lang", rep.lang === "zh" ? "zh-Hans" : rep.lang || "th");
@@ -436,7 +444,7 @@
     // crisis-v3 rule b: the sample tag names payment ("no payment"), so it is hidden while html[data-lq-crisis] or
     // html[data-lq-calm] is set and comes back when the flag clears: [data-lq-upsell] (fortune-crisis.js CALM_CSS) and
     // [data-lq-crisis-sales] (nav.js, pure CSS on every page)
-    if (st.mode === "sample") head.appendChild(h("p", { class: "rp-sample", role: "note", "data-lq-upsell": "sample", "data-lq-crisis-sales": "", text: T("rp.sampleTag", "ตัวอย่างรายงาน (โหมดเดโม) — ไม่มีการชำระเงิน ไม่บันทึก") }));
+    if (st.mode === "sample" && !PG()) head.appendChild(h("p", { class: "rp-sample", role: "note", "data-lq-upsell": "sample", "data-lq-crisis-sales": "", text: T("rp.sampleTag", "ตัวอย่างรายงาน (โหมดเดโม) — ไม่มีการชำระเงิน ไม่บันทึก") }));
     // personal cover line (name typed on this page only — never saved or sent) + table of contents
     var forName = plainName(String(($("rpName") && $("rpName").value) || "").trim().slice(0, 60));
     if (forName) head.appendChild(h("p", { class: "rp-for", "data-lq-typed": "name", text: T("rp.for", "จัดทำสำหรับ {name}", { name: forName }) }));
@@ -456,6 +464,7 @@
       rep.summary.lines.forEach(function (/** @type {any} */ l) { ul.appendChild(h("li", null, h("b", { text: l.k + " " }), l.t)); });
       sm.appendChild(ul); out.appendChild(sm);
     }
+    if (gp) out.appendChild(PG().offer(doc, W, gp, rep.lang));
     rep.parts.forEach(function (/** @type {any} */ p) {
       // the period part (switch on only) is its own marked block: data-lq-period, the method line under it
       var part = h("section", p.id === "period" ? { class: "rp-part lq-period", id: "rp-p-" + p.id, "data-part": p.id, "data-lq-period": "" }
@@ -580,7 +589,7 @@
     try { r = build(); } catch (err) { msg.textContent = T("rp.err.build", "สร้างรายงานไม่สำเร็จ กรุณาลองใหม่ (ไม่มีการใช้เครดิต)"); return; }
     if (r.err) { msg.textContent = T(r.err, ERR[r.err] || ERR["rp.err.date"]); return; }
     var m = M(), signed = !!(m && m.signedIn && m.signedIn());
-    st.saveable = signed && st.mode !== "sample";
+    st.saveable = signed && st.mode !== "sample" && !gatePlan();
     if (st.mode !== "paid") { st.last = r.rep; if (W.LQSnap) W.LQSnap(); renderReport(r.rep); if (st.saveable) save(r.rep); return; }
     // paid: the server takes one credit first; the report is shown only when it says allowed
     if (!m || !signed || typeof m.useEntitlement !== "function") { msg.textContent = T("rp.gate.signin", "เข้าสู่ระบบเพื่อใช้สิทธิ์รายงานที่ซื้อไว้"); if (m && typeof m.signIn === "function") m.signIn(); return; }
@@ -627,6 +636,8 @@
     // re-compose an on-screen report in the new language (same input, same seed); nothing is charged again
     if (st.last && !$("rpOut").hidden) { var r = build(); if (r.rep) { st.last = r.rep; if (W.LQSnap) W.LQSnap({ again: true }); renderReport(r.rep); } } // from the fields as they are now (relock19)
   });
+  // back from the pay tab with the package unlocked: the closed report on screen opens by itself (go-live 214d)
+  ["focus", "pageshow", "storage"].forEach(function (ev) { W.addEventListener(ev, function () { try { if (st.last && !$("rpOut").hidden && PG() && !gatePlan() && $("rpOut").querySelector("[data-lq-gate]")) renderReport(st.last); } catch (e) { /* keep the page */ } }); });
   if (/[?&](?:kiosk|booth)(?:[=&#]|$)/.test(String(location.search || ""))) { var lqBi = document.createElement("script"); lqBi.src = "lensiq-booth-idle.js?v=1"; document.head.appendChild(lqBi); } // booth idle reset (owner inbox 78 b): ?booth / ?kiosk only, so a personal device never loads it
   W.__rp = { state: st, build: build };
 })(typeof window !== "undefined" ? window : /** @type {any} */ (globalThis));
