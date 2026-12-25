@@ -458,6 +458,28 @@
     return box;
   }
   const pageLang = () => { try { return langOf(W.LQI18N && W.LQI18N.lang); } catch (e) { return "th"; } };
+  /** a locked part is no lock when its words are also free text elsewhere on the page (astro draws a birth chart and today from the
+   *  same sentences; the layout cuts a sentence at a comma, so the tail is paid in one reading and shown whole in the other): give it
+   *  back, and drop the group offer / group of a group left with nothing locked @param {any} doc @param {any[]} recs */
+  function giveBack(doc, recs) {
+    for (let again = true; again;) {
+      again = false;
+      const txt = String((doc.body && doc.body.textContent) || "");
+      for (const rec of recs) for (const k of rec.locks) {
+        if (k.back || !k.text || !txt.includes(k.text)) continue;
+        k.back = again = true;
+        const keep = new Set(rec.locks.filter((/** @type {any} */ x) => x.body === k.body && !x.back).map((/** @type {any} */ x) => x.n));
+        while (k.body.firstChild) k.body.removeChild(k.body.firstChild);
+        for (const n of k.nodes) if (!keep.has(n)) k.body.appendChild(n);
+        const at = k.g.paid.indexOf(k.text); if (at >= 0) { k.g.paid.splice(at, 1); k.g.free.push(k.text); }
+        if (k.btn && k.btn.hidden) { k.btn.hidden = false; const bi = rec.buttons.indexOf(k.btn); if (bi >= 0) rec.buttons.splice(bi, 1); }
+        if (--k.mark.paid[0] <= 0) {
+          const gi = rec.groups.indexOf(k.mark); if (gi >= 0) rec.groups.splice(gi, 1);
+          for (const e of k.sec.querySelectorAll('[data-lq-offer="group"]')) e.remove();
+        }
+      }
+    }
+  }
   /** after FortuneAI.renderSections + fortune-read.js: lock the paid parts of each group, add the offers
    *  @param {any} container @param {any} [original] @param {any} [shown] */
   function decorate(container, original, shown) {
@@ -477,7 +499,8 @@
     DONE = DONE.filter(r => r.container !== container && r.container.isConnected !== false);
     if (beta()) { LAST = res; betaExtras(doc, container, l); return; } // tester link: the reading stays whole
     const sp = split(res, { lang: l, straight }), used = new Set();
-    const rec = { container, bodies: /** @type {any[]} */ ([]), buttons: /** @type {any[]} */ ([]), groups: /** @type {any[]} */ ([]), lang: l, monthly: res.monthly, sp };
+    const rec = { container, bodies: /** @type {any[]} */ ([]), buttons: /** @type {any[]} */ ([]), groups: /** @type {any[]} */ ([]), lang: l, monthly: res.monthly, sp,
+      locks: /** @type {any[]} */ ([]) };
     const groups = rec.groups;
     for (const sec of container.querySelectorAll(".fa-section[data-lq-grouped]")) {
       if (sec.closest(".fa-support")) continue;
@@ -491,26 +514,29 @@
       if (g) used.add(sp.groups.indexOf(g));
       const paid = g ? g.paid.slice() : [];
       let locked = 0;
+      const mine = /** @type {any[]} */ ([]);
       for (const body of bodies) {
         const nodes = [...body.childNodes];
         for (const n of nodes) {
           if (n.tagName !== "P") continue;
           const k = paid.indexOf(n.textContent);
           if (k < 0) continue;
-          paid.splice(k, 1); n.remove(); locked++;
+          paid.splice(k, 1); n.remove(); locked++; mine.push({ body, nodes, n, text: n.textContent, sec, g });
         }
         if (nodes.length !== body.childNodes.length) rec.bodies.push({ body, nodes });
       }
       if (!locked) continue;
       const btn = [...sec.querySelectorAll("button.lq-more")].find(b => b.closest(".fa-section") === sec);
       if (btn && bodies.every(b => !b.childNodes.length)) { btn.hidden = true; rec.buttons.push(btn); }
-      groups.push({ id, title, paid: [locked] });
+      const mark = { id, title, paid: [locked] };
+      groups.push(mark); for (const k of mine) { k.mark = mark; k.btn = btn; rec.locks.push(k); }
       // review D1: the element right before the offer is never a caution paragraph or an advice box
       const prev = btn && !btn.hidden ? btn : [...sec.children].reverse().find(e => !(e.classList && e.classList.contains("lq-more-body")) && !e.hidden);
       const risky = !prev || (prev.matches && (prev.matches(".lq-caution, [data-lq-remedy]") || !!prev.querySelector(".lq-caution, [data-lq-remedy]")));
       const ofr = g && g.offerSafe && !risky && offers({ lang: l, groups: [{ id, title, paid: [1], offerSafe: true }] }, l, { doc }).find(o => o.plan === "group");
       if (ofr) sec.appendChild(offerEl(doc, ofr, l));
     }
+    giveBack(doc, DONE.concat([rec]));
     if (!groups.length) { restore(rec); planOnly(doc, container, l); return; }
     DONE.push(rec);
     panelFor(doc, container, l);
