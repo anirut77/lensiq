@@ -23,6 +23,9 @@
   const KEY = "lq-pay-unlock";
   const USED_KEY = "lq-pay-used";
   const SEEN_KEY = "lq-pay-seen";
+  /** which readings a bought package was used on (owner entry 214: single-topic = its one reading, bundle-3 / tourist = up to three) */
+  const PICKS_KEY = "lq-pay-picks";
+  const PICK_LIMIT = /** @type {Record<string, number>} */ ({ "single-topic": 1, "bundle-3": 3, tourist: 3 });
   const USED_MAX = 200;
   const METHODS = ["slip", "staff"];
 
@@ -85,7 +88,32 @@
       if (!on() || !storage || !idOk(id)) return false;
       const map = read(); delete map[id]; return write(map);
     }
-    return { isUnlocked, unlock, slipUnlock, revoke, expiresAt, methodOf };
+    /** the picks of one package, valid only for the unlock they were made under (a new purchase starts again) @param {string} plan @returns {string[]} */
+    function picksOf(plan) {
+      if (!PICK_LIMIT[plan] || !isUnlocked(plan)) return [];
+      try {
+        const v = JSON.parse(storage.getItem(PICKS_KEY) || "null"), e = v && v[plan];
+        return e && e.at === read()[plan].at && Array.isArray(e.ids) ? e.ids.filter((/** @type {any} */ x) => typeof x === "string" && /^[a-z0-9]{1,20}$/.test(x)).slice(0, PICK_LIMIT[plan]) : [];
+      } catch (e) { return []; }
+    }
+    /** how many readings this package can still open @param {string} plan */
+    function picksLeft(plan) { return PICK_LIMIT[plan] && isUnlocked(plan) ? PICK_LIMIT[plan] - picksOf(plan).length : 0; }
+    /** use the package on one reading page @param {string} plan @param {any} page @returns {"ok"|"dup"|"full"|"locked"|"bad"|"fail"} */
+    function pick(plan, page) {
+      if (!PICK_LIMIT[plan] || typeof page !== "string" || !/^[a-z0-9]{1,20}$/.test(page)) return "bad";
+      if (!isUnlocked(plan) || !storage) return "locked";
+      const ids = picksOf(plan);
+      if (ids.indexOf(page) >= 0) return "dup";
+      if (ids.length >= PICK_LIMIT[plan]) return "full";
+      try {
+        const all = JSON.parse(storage.getItem(PICKS_KEY) || "null") || {};
+        all[plan] = { at: read()[plan].at, ids: ids.concat(page) };
+        storage.setItem(PICKS_KEY, JSON.stringify(all)); return "ok";
+      } catch (e) { return "fail"; }
+    }
+    /** is this reading page open through a package? @param {any} page */
+    function isPicked(page) { return Object.keys(PICK_LIMIT).some(k => picksOf(k).indexOf(page) >= 0); }
+    return { isUnlocked, unlock, slipUnlock, revoke, expiresAt, methodOf, picksOf, picksLeft, pick, isPicked };
   }
   function pageStore() {
     const g = /** @type {any} */ (root || {});
@@ -117,7 +145,7 @@
     }
     function end() {
       if (!o.on() || raw() === null) return false;
-      try { st.removeItem(KEY); st.removeItem(SEEN_KEY); return true; } catch (e) { return false; }
+      try { st.removeItem(KEY); st.removeItem(SEEN_KEY); st.removeItem(PICKS_KEY); return true; } catch (e) { return false; }
     }
     // Math.abs: a clock that was set back must not keep an unlock
     function check() { const v = o.on() ? raw() : null; return v !== null && Math.abs(now() - last(v)) >= o.idle() ? end() : false; }
@@ -163,6 +191,12 @@
   const unlock = (readingId, method, opt) => pageStore().unlock(readingId, method, opt);
   /** @param {string} readingId @param {string} hash */
   const slipUnlock = (readingId, hash) => pageStore().slipUnlock(readingId, hash);
+  /** @param {string} plan @param {string} page */
+  const pick = (plan, page) => pageStore().pick(plan, page);
+  /** @param {string} plan */
+  const picksLeft = plan => pageStore().picksLeft(plan);
+  /** @param {string} page */
+  const isPicked = page => { if (booth) booth.check(); return pageStore().isPicked(page); };
 
-  return { KEY, USED_KEY, enabled, slipUnlockOn, makeStore, isUnlocked, unlock, slipUnlock, atBooth, boothIdleMs, makeBooth, endCustomer };
+  return { KEY, USED_KEY, PICKS_KEY, PICK_LIMIT, pick, picksLeft, isPicked, enabled, slipUnlockOn, makeStore, isUnlocked, unlock, slipUnlock, atBooth, boothIdleMs, makeBooth, endCustomer };
 });

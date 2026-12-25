@@ -18,7 +18,7 @@
  *   staffPinOk(entered, configured) / makePinGuard()    staff PIN check (placeholder never matches) and a 5-try lock-out
  *   slipFileOk(file) / hashBytes(buf)  slip image check; sha-256 hex (only a 16-character flag of it is stored, never the file)
  * Integration points for a reading page (not wired in v1, see docs/CONFIG-NOTES.md): fortune-paid.js allowed()/apply() would call
- * LQPay.isUnlocked("full" | "group" | "year" | "plus") before it locks a group; the buy button would open pay/index.html. */
+ * LQPay.isUnlocked("full" | "single-topic" | "year" | "plus") before it locks a group; the buy button would open pay/index.html. */
 (function (root, factory) {
   const m = factory(root);
   if (typeof module !== "undefined" && module.exports) module.exports = m; else /** @type {any} */ (root).LQPay = m;
@@ -37,7 +37,9 @@
   const USED_KEY = U.USED_KEY;
   const PLACEHOLDER_ID = "PROMPTPAY_ID_PLACEHOLDER";
   const PLACEHOLDER_PIN = "STAFF_PIN_PLACEHOLDER";
-  const PLANS = ["full", "group", "year", "plus"];
+  const PLANS = ["full", "single-topic", "bundle-3", "couple", "tourist", "year", "plus"];
+  /** the packages on sale at launch, in the order the pay page lists them (owner entry 214: the agreed set only; no "1 group") */
+  const LAUNCH = ["full", "single-topic", "bundle-3", "couple", "tourist"];
   const MAX_AMOUNT = 9999999.99;
   const SLIP_MAX = 10 * 1024 * 1024;
   const SLIP_TYPES = ["image/jpeg", "image/png", "image/webp", "image/heic", "image/heif"];
@@ -46,7 +48,8 @@
     th: {
       title: "ชำระเงินด้วยพร้อมเพย์", offNote: "หน้านี้ยังไม่เปิดให้บริการ", back: "กลับหน้าแรก", backReading: "กลับไปอ่านคำทำนาย",
       intro: "เลือกรายการที่ต้องการ สแกน QR จ่ายผ่านแอปธนาคาร แล้วแนบสลิปหรือให้พนักงานยืนยัน เพื่อปลดล็อกบนเครื่องนี้",
-      choose: "เลือกรายการ", planFull: "คำทำนายฉบับเต็ม ทุกหมวด", planGroup: "อ่านเชิงลึก 1 หมวด", planYear: "ฉบับเต็ม พร้อมรายเดือนทั้งปี",
+      choose: "เลือกรายการ", planFull: "คำทำนายฉบับเต็ม ทุกหมวด", planSingle: "อ่านเชิงลึก 1 หัวข้อ", planBundle3: "ชุด 3 ศาสตร์", planCouple: "ดูคู่",
+        planTourist: "Tourist reading (EN / 中文)", planYear: "ฉบับเต็ม พร้อมรายเดือนทั้งปี",
       planPlus: "Plus อ่านเชิงลึกทุกหน้า", locked: "ล็อก", unlocked: "ปลดล็อกแล้ว", cur: "บาท",
       priceUnset: "ราคายังไม่กำหนด", idLabel: "พร้อมเพย์ของร้าน", idPlaceholder: "ตัวอย่าง (ยังไม่ได้ตั้งค่า)",
       placeholderNote: "ค่าในหน้านี้เป็นค่าตัวอย่าง ราคาและบัญชีรับเงินยังไม่ถูกตั้งค่า จึงยังไม่แสดง QR และยังไม่มีการเก็บเงิน",
@@ -57,7 +60,8 @@
       slipTitle: "แนบสลิป", slipHint: "เลือกรูปสลิปจากเครื่อง (ไม่เกิน 10 MB)", slipBad: "ไฟล์นี้ใช้ไม่ได้ เลือกรูปภาพไม่เกิน 10 MB",
       staffBtn: "พนักงานยืนยัน", pinLabel: "รหัสพนักงาน", pinOk: "ยืนยัน", pinWrong: "รหัสไม่ถูกต้อง", pinLocked: "ใส่ผิดหลายครั้ง รอสักครู่แล้วลองใหม่",
       pinUnset: "ยังไม่ได้ตั้งรหัสพนักงาน",
-      unlockedMsg: "ปลดล็อกบนเครื่องนี้แล้ว ใช้ได้ถึง {t}", demoTitle: "ตัวอย่างการปลดล็อก",
+      unlockedMsg: "ปลดล็อกบนเครื่องนี้แล้ว ใช้ได้ถึง {t}", pickHint: "เปิดหน้าดูดวงที่ต้องการ แล้วกดใช้แพ็กเกจกับหน้านั้น (เปิดได้ {n} หน้า ภายในเวลาที่กำหนด)",
+        pickOne: "เปิดได้ 1 หน้า: หน้าที่กดซื้อมา", noneListed: "ยังไม่มีรายการเปิดขาย", demoTitle: "ตัวอย่างการปลดล็อก",
       demoLocked: "เลือกรายการและชำระเงิน เนื้อหาตัวอย่างจะแสดงที่นี่", demoUnlocked: "นี่คือเนื้อหาตัวอย่างของรายการที่ปลดล็อกแล้ว บนเครื่องนี้เท่านั้น",
       slipUsed: "สลิปนี้เคยใช้ปลดล็อกบนเครื่องนี้แล้ว กรุณาแนบสลิปของรายการนี้ หรือให้พนักงานช่วยดู",
       slipDone: "ปลดล็อกจากสลิปที่แนบ ระบบยังไม่ได้ตรวจยอดเงินกับธนาคาร",
@@ -66,7 +70,8 @@
     en: {
       title: "Pay with PromptPay", offNote: "This page is not open yet.", back: "Back to home", backReading: "Back to your reading",
       intro: "Choose a reading, scan the QR in your banking app, then attach the slip or ask staff to confirm. It unlocks on this device.",
-      choose: "Choose a reading", planFull: "Full reading, every group", planGroup: "One group in depth", planYear: "Full reading with the year month by month",
+      choose: "Choose a reading", planFull: "Full reading, every group", planSingle: "One topic in depth", planBundle3: "Three-reading bundle", planCouple: "Couple reading",
+        planTourist: "Visitor reading", planYear: "Full reading with the year month by month",
       planPlus: "Plus, in depth on every page", locked: "Locked", unlocked: "Unlocked", cur: "THB",
       priceUnset: "Price not set yet", idLabel: "Shop PromptPay", idPlaceholder: "Placeholder (not set up yet)",
       placeholderNote: "The values on this page are placeholders. The price and the receiving account are not set, so no QR is shown and nothing is charged.",
@@ -77,7 +82,8 @@
       slipTitle: "Attach the slip", slipHint: "Choose the slip image from this device (up to 10 MB)", slipBad: "This file cannot be used. Choose an image up to 10 MB.",
       staffBtn: "Staff confirm", pinLabel: "Staff PIN", pinOk: "Confirm", pinWrong: "That PIN is not right.", pinLocked: "Too many tries. Wait a moment and try again.",
       pinUnset: "No staff PIN is set up yet.",
-      unlockedMsg: "Unlocked on this device until {t}", demoTitle: "Unlock demo",
+      unlockedMsg: "Unlocked on this device until {t}", pickHint: "Open the reading page you want and tap to use your package on it (it opens {n} pages before the time is up)",
+        pickOne: "It opens 1 page: the one you came from", noneListed: "Nothing is on sale yet", demoTitle: "Unlock demo",
       demoLocked: "Choose a reading and pay. Sample content appears here.", demoUnlocked: "This is sample content for the unlocked reading, on this device only.",
       slipUsed: "This slip has already unlocked a reading on this device. Attach the slip for this reading, or ask staff.",
       slipDone: "Unlocked from the attached slip. The money has not been checked with the bank.",
@@ -86,7 +92,7 @@
     zh: {
       title: "使用 PromptPay 付款", offNote: "此页面尚未开放。", back: "返回首页", backReading: "返回解读页面",
       intro: "选择项目，用银行 App 扫描二维码付款，再上传付款凭证或请工作人员确认，即可在本设备解锁。",
-      choose: "选择项目", planFull: "完整解读，所有类别", planGroup: "单一类别深度解读", planYear: "完整解读，含全年逐月",
+      choose: "选择项目", planFull: "完整解读，所有类别", planSingle: "单一主题深度解读", planBundle3: "三项解读套餐", planCouple: "双人合盘", planTourist: "游客解读", planYear: "完整解读，含全年逐月",
       planPlus: "Plus，每页深度解读", locked: "未解锁", unlocked: "已解锁", cur: "泰铢",
       priceUnset: "价格尚未设定", idLabel: "店铺 PromptPay", idPlaceholder: "示例（尚未设置）",
       placeholderNote: "本页的数值均为示例。价格和收款账户尚未设置，因此不显示二维码，也不会收费。",
@@ -97,7 +103,7 @@
       slipTitle: "上传付款凭证", slipHint: "从本设备选择凭证图片（不超过 10 MB）", slipBad: "此文件无法使用，请选择不超过 10 MB 的图片。",
       staffBtn: "工作人员确认", pinLabel: "工作人员密码", pinOk: "确认", pinWrong: "密码不正确。", pinLocked: "尝试次数过多，请稍后再试。",
       pinUnset: "尚未设置工作人员密码。",
-      unlockedMsg: "已在本设备解锁，有效期至 {t}", demoTitle: "解锁演示",
+      unlockedMsg: "已在本设备解锁，有效期至 {t}", pickHint: "打开想看的解读页面，点按即可在该页使用套餐（有效期内可开 {n} 页）", pickOne: "可开 1 页：您来自的那一页", noneListed: "暂无开售项目", demoTitle: "解锁演示",
       demoLocked: "选择项目并付款后，示例内容会显示在这里。", demoUnlocked: "这是已解锁项目的示例内容，仅在本设备显示。",
       slipUsed: "此付款凭证已在本设备解锁过项目。请上传本项目的凭证，或请工作人员协助。",
       slipDone: "已根据上传的付款凭证解锁。系统尚未向银行核对款项。",
@@ -196,6 +202,7 @@
     return /^zh/i.test(h) ? "zh" : /^en/i.test(h) ? "en" : "th";
   }
 
-  return { KEY, USED_KEY, PLANS, TEXT, PLACEHOLDER_ID, enabled, slipUnlockOn, priceState, priceLabel, idState, qrPayload, makeStore,
+  return { KEY, USED_KEY, PICK_LIMIT: U.PICK_LIMIT, pick: U.pick, picksLeft: U.picksLeft, isPicked: U.isPicked,
+    PLANS, LAUNCH, TEXT, PLACEHOLDER_ID, enabled, slipUnlockOn, priceState, priceLabel, idState, qrPayload, makeStore,
     isUnlocked, unlock, slipUnlock, staffPinOk, makePinGuard, slipFileOk, hashBytes, langOf, pinUsable };
 });

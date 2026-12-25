@@ -14,7 +14,9 @@
  *   full-year     the full reading with the year month by month (fortune-paid.js "year"; online, only when the result has 12 months)
  *   goal-plan     the goal-based plan (fortune-paid.js "plan", behind its own sub-switch LENSIQ_FORTUNE_PLAN)
  * Older keys (fortune-paid.js PRICES and the pay page's LENSIQ_PRICES) map onto the table (LEGACY below):
- *   group -> single-topic · full -> full-system · year -> full-year · plus -> membership · plan -> goal-plan
+ *   full -> full-system · year -> full-year · plus -> membership · plan -> goal-plan
+ *   The old "group" key (one group of a reading, "1 หมวด") is NOT a package any more (owner entry 214, 2026-12-25: it unlocked nothing and is not
+ *   sold); single-topic is its own key. An old plan=group link on the pay page is ignored (the choose screen shows).
  *   The pay page's "plus" used to mean a 24-hour unlock while fortune-paid.js meant a monthly plan: it is now the membership
  *   key, which is disabled, so the pay page shows it as not set and never sells it.
  * VAT: vatIncluded null = not decided (owner + accountant); true = prices include VAT, false = VAT is added on top. */
@@ -26,7 +28,7 @@
   const MAX = 9999999.99; // the PromptPay amount ceiling (same as lensiq-pay.js)
   /** @type {Record<string, {enabled: boolean, where: string[], langs: string[], period?: string, legacy?: string}>} */
   const PACKAGES = {
-    "single-topic": { enabled: true, where: ["booth", "online"], langs: ["th", "en", "zh"], legacy: "group" },
+    "single-topic": { enabled: true, where: ["booth", "online"], langs: ["th", "en", "zh"] },
     "full-system": { enabled: true, where: ["booth", "online"], langs: ["th", "en", "zh"], legacy: "full" },
     "bundle-3": { enabled: true, where: ["booth", "online"], langs: ["th", "en", "zh"] },
     "couple": { enabled: true, where: ["booth", "online"], langs: ["th", "en", "zh"] },
@@ -39,7 +41,7 @@
   /** the committed table: every price null, VAT not decided */
   const TABLE = { currency: "THB", vatIncluded: null, prices: KEYS.reduce((/** @type {any} */ o, k) => { o[k] = null; return o; }, {}) };
   /** older key -> table key */
-  const LEGACY = { group: "single-topic", full: "full-system", year: "full-year", plus: "membership", plan: "goal-plan" };
+  const LEGACY = { full: "full-system", year: "full-year", plus: "membership", plan: "goal-plan" };
   const NAMES = {
     th: { "single-topic": "ดูเชิงลึก 1 หัวข้อ", "full-system": "ดูครบทั้งศาสตร์", "bundle-3": "ชุด 3 ศาสตร์", "couple": "ดูคู่",
       "tourist": "Tourist reading", "membership": "สมาชิกรายเดือน (ยังไม่เปิด)", "full-year": "ฉบับเต็ม พร้อมรายเดือนทั้งปี", "goal-plan": "แผนตามเป้าหมาย" },
@@ -91,18 +93,22 @@
     const v = vatIncluded(w);
     return v === null ? "" : VAT[langOf(lang)][String(v)];
   }
-  /** fortune-paid.js keys (group / full / year / plus / plan) -> price or null @param {any} [w] */
+  /** fortune-paid.js keys (full / year / plus / plan, and single-topic) -> price or null @param {any} [w] */
   function forFortune(w) {
     /** @type {any} */
     const out = {};
     for (const k of Object.keys(LEGACY)) out[k] = price(/** @type {any} */ (LEGACY)[k], w);
+    out["single-topic"] = price("single-topic", w);
     return out;
   }
-  /** the pay page's LENSIQ_PRICES (full / group / year / plus): a key that is not on sale (enabled false) is null @param {any} [w] */
+  /** the pay page's LENSIQ_PRICES (full / single-topic / bundle-3 / couple / tourist / year / plus): a key that is not on sale
+   *  (enabled false) is null @param {any} [w] */
   function forPay(w) {
     /** @type {any} */
     const out = {};
-    for (const k of ["full", "group", "year", "plus"]) { const t = /** @type {any} */ (LEGACY)[k]; out[k] = PACKAGES[t].enabled ? price(t, w) : null; }
+    for (const k of ["full", "single-topic", "bundle-3", "couple", "tourist", "year", "plus"]) {
+      const t = /** @type {any} */ (LEGACY)[k] || k; out[k] = PACKAGES[t].enabled ? price(t, w) : null;
+    }
     return out;
   }
   /** pay page wiring (runs before lensiq-pay-config.js): fill LENSIQ_PRICES / LENSIQ_PROMPTPAY_ID / LENSIQ_STAFF_PIN from the table

@@ -14,7 +14,7 @@
 (function (/** @type {any} */ W) {
 W.LENSIQ_PAY_ON = W.LENSIQ_PAY_ON === true;
 W.LENSIQ_PROMPTPAY_ID = W.LENSIQ_PROMPTPAY_ID || "PROMPTPAY_ID_PLACEHOLDER";
-W.LENSIQ_PRICES = W.LENSIQ_PRICES || { full: null, group: null, year: null, plus: null };
+W.LENSIQ_PRICES = W.LENSIQ_PRICES || { full: null, "single-topic": null, "bundle-3": null, couple: null, tourist: null, year: null, plus: null };
 W.LENSIQ_STAFF_PIN = W.LENSIQ_STAFF_PIN || "STAFF_PIN_PLACEHOLDER";
 W.LENSIQ_PAY_UNLOCK_HOURS = W.LENSIQ_PAY_UNLOCK_HOURS || 24;
 W.LENSIQ_PAY_SLIP_UNLOCK = W.LENSIQ_PAY_SLIP_UNLOCK !== false;
