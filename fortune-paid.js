@@ -26,19 +26,20 @@
   const W = root;
   const isNode = typeof module !== "undefined" && module.exports && typeof require === "function";
   // prices: the one table, lensiq-rates.js (owner entries 204 / 206), read at call time; null = not set yet ("ราคายังไม่กำหนด"),
-  // never an invented number. Keys group / full / year / plus / plan map to single-topic / full-system / full-year / membership / goal-plan.
+  // never an invented number. Keys single-topic / full / year / plus / plan map to single-topic / full-system / full-year / membership / goal-plan (no "group" any more, entry 214).
   const PT = () => W.LQPrices || (isNode ? require("./lensiq-rates.js") : null);
   /** @type {Record<string, number|null>} */
   const PRICES = {};
-  for (const k of ["group", "full", "year", "plus", "plan"]) Object.defineProperty(PRICES, k, { enumerable: true, get: () => { const t = PT(); return t ? t.forFortune(W)[k] : null; } });
+  for (const k of ["single-topic", "full", "year", "plus", "plan"]) Object.defineProperty(PRICES, k, { enumerable: true, get: () => { const t = PT(); return t ? t.forFortune(W)[k] : null; } });
   const GOALS = ["work", "money", "love", "health", "protection", "barami"];
   const TEXT = {
     th: {
       groupLabel: "อ่านเชิงลึกหมวด {g}", fullLabel: "คำทำนายฉบับเต็ม ทุกหมวด", yearLabel: "ฉบับเต็ม พร้อมรายเดือนทั้งปี", plusLabel: "Plus: อ่านเชิงลึกทุกหน้าดูดวง",
       panelTitle: "อ่านเชิงลึกเพิ่มเติม", lead: "สิ่งที่จะได้อ่าน", currency: "บาท", perMonth: "ต่อเดือน", buy: "เลือก",
       freeNote: "ภาพรวม ข้อควรระวัง และคำแนะนำตามความเชื่อทุกข้ออ่านได้ฟรีเสมอ ส่วนเชิงลึกเป็นรายละเอียดเพิ่ม ไม่ใช่ทางแก้",
-      notOnSale: "ยังไม่เปิดขาย ระบบสั่งซื้อยังไม่เชื่อมต่อ และไม่มีการเก็บเงิน", monthly: "รายเดือน 12 เดือน", plusAll: "อ่านเชิงลึกทุกหมวด บนหน้าดูดวงทุกหน้า",
-      ladderTitle: "ราคาทั้งหมด", ladder_group: "อ่านเชิงลึก 1 หมวด", ladder_full: "ทุกหมวด", ladder_year: "ทุกหมวด พร้อมรายเดือนทั้งปี", ladder_plus: "Plus ทุกหน้าดูดวง",
+      notOnSale: "ยังไม่เปิดขาย ระบบสั่งซื้อยังไม่เชื่อมต่อ และไม่มีการเก็บเงิน", pickLead: "คุณมีแพ็กเกจที่ซื้อไว้ เปิดได้อีก {n} หน้า", pickBtn: "ใช้แพ็กเกจเปิดหน้านี้",
+        monthly: "รายเดือน 12 เดือน", plusAll: "อ่านเชิงลึกทุกหมวด บนหน้าดูดวงทุกหน้า",
+      ladderTitle: "ราคาทั้งหมด", "ladder_single-topic": "อ่านเชิงลึก 1 หัวข้อ", ladder_full: "ทุกหมวด", ladder_year: "ทุกหมวด พร้อมรายเดือนทั้งปี", ladder_plus: "Plus ทุกหน้าดูดวง",
       beforePay: "ก่อนชำระเงิน: สิ่งที่จะได้อ่าน", madeFor: "ทำสำหรับ", madeForAnon: "คำทำนายนี้ทำจากข้อมูลที่คุณกรอกในหน้านี้",
       payNote: "ชำระด้วย PromptPay ได้โดยไม่ต้องสมัครสมาชิก เมื่อเปิดขาย (ตอนนี้ยังไม่เปิด)",
       planTitle: "แผนมูตามเป้าหมาย (ตามความเชื่อ)", planLead: "เลือกเป้าหมายของคุณเอง แล้วเราจัดลำดับและตารางเวลาให้",
@@ -56,9 +57,10 @@
       groupLabel: "In-depth reading: {g}", fullLabel: "Full reading, every group", yearLabel: "Full reading with the year month by month",
       plusLabel: "Plus: in-depth text on every fortune page", panelTitle: "Read in more depth", lead: "You will get", currency: "THB", perMonth: "per month",
       buy: "Choose", freeNote: "The overview, every caution and every piece of belief guidance are always free. The in-depth text adds detail; it is not a remedy.",
-      notOnSale: "Not on sale yet. Ordering is not connected and nothing is charged.", monthly: "Month by month, 12 months",
+      notOnSale: "Not on sale yet. Ordering is not connected and nothing is charged.", pickLead: "You have a package bought on this device: it can open {n} more page(s)",
+        pickBtn: "Use it to open this page", monthly: "Month by month, 12 months",
       plusAll: "In-depth text for every group on every fortune page",
-      ladderTitle: "All prices", ladder_group: "One group in depth", ladder_full: "Every group", ladder_year: "Every group with the year month by month",
+      ladderTitle: "All prices", "ladder_single-topic": "One topic in depth", ladder_full: "Every group", ladder_year: "Every group with the year month by month",
       ladder_plus: "Plus, every fortune page", beforePay: "Before you pay: what you will get", madeFor: "Made for",
       madeForAnon: "This reading was made from what you entered on this page", payNote: "PromptPay without signing up, once sales open (not open yet)",
       planTitle: "Goal-based plan (by belief)", planLead: "Choose your own goal, and we arrange the order and the timing for you",
@@ -77,8 +79,8 @@
     zh: {
       groupLabel: "深入解读：{g}", fullLabel: "完整解读（全部类别）", yearLabel: "完整解读＋全年逐月", plusLabel: "Plus：所有占卜页面的深入解读", panelTitle: "深入阅读",
       lead: "您将获得", currency: "泰铢", perMonth: "每月", buy: "选择", freeNote: "总览、每一条注意事项和每一条依传统说法的建议始终免费。深入内容只是更多细节，不是化解方法。",
-      notOnSale: "尚未开售。下单功能未接通，不会收取任何费用。", monthly: "逐月解读（12 个月）", plusAll: "所有占卜页面全部类别的深入解读",
-      ladderTitle: "全部价格", ladder_group: "一个类别的深入解读", ladder_full: "全部类别", ladder_year: "全部类别＋全年逐月", ladder_plus: "Plus（所有占卜页面）",
+      notOnSale: "尚未开售。下单功能未接通，不会收取任何费用。", pickLead: "您在本设备已购买套餐，还可打开 {n} 页", pickBtn: "用套餐打开本页", monthly: "逐月解读（12 个月）", plusAll: "所有占卜页面全部类别的深入解读",
+      ladderTitle: "全部价格", "ladder_single-topic": "单一主题的深入解读", ladder_full: "全部类别", ladder_year: "全部类别＋全年逐月", ladder_plus: "Plus（所有占卜页面）",
       beforePay: "付款前：您将获得的内容", madeFor: "为您制作", madeForAnon: "本解读根据您在本页填写的资料制作", payNote: "开售后可用 PromptPay 付款，无需注册（目前尚未开放）",
       planTitle: "按目标的参拜安排（依传统说法）", planLead: "请先选择您自己的目标，我们为您安排顺序和时间",
       planFree: "安排中的地点、颜色和方位在您的解读和按习俗可以做的事中全部免费提供。付费部分是为您安排顺序和时间，不承诺任何结果。",
@@ -109,9 +111,13 @@
   const payOn = () => { try { const p = W.LQPay; return p && typeof p.enabled === "function" && typeof p.isUnlocked === "function" && p.enabled(W) === true ? p : null; }
     catch (e) { return null; } };
   /** a full / year reading bought on this device (LQPay unlock, with its expiry): the reading shows whole, no offer.
-   *  A "group" purchase opens no whole reading (the pay page does not yet say which group). "plus" is the monthly membership
+   *  There is no "group" plan any more (owner entry 214); a single-topic unlock opens a reading with exactly one paid group. "plus" is the monthly membership
    *  (lensiq-rates.js: disabled, design only), never a device unlock, so a "plus" token opens nothing. */
-  const bought = () => { const p = payOn(); try { return !!p && ["full", "year"].some(k => p.isUnlocked(k) === true); } catch (e) { return false; } };
+  /** the reading page's own name (zodiac, tarot ...): what single-topic / bundle-3 / tourist are used on */
+  const pageId = () => { const m = /([a-z0-9]+)\.html$/.exec(String((W.location && W.location.pathname) || "")); return m ? m[1] : ""; };
+  /** a full / year unlock, or this page chosen with a single-topic / bundle-3 / tourist package (owner entry 214: single-topic = only the reading it was bought on) */
+  const bought = () => { const p = payOn();
+    try { return !!p && (["full", "year"].some(k => p.isUnlocked(k) === true) || (!!pageId() && typeof p.isPicked === "function" && p.isPicked(pageId()) === true)); } catch (e) { return false; } };
   /** the pay page address: the tapped plan is chosen there, the reading page is its way back, a booth stays a booth
    *  @param {string} plan @param {any} [w] */
   function payUrl(plan, w) {
@@ -263,20 +269,23 @@
    *  @param {any} sp @param {string} [lang] @param {{crisis?: boolean, doc?: any}} [o] */
   function offers(sp, lang, o) {
     o = o || {};
-    if (!sp || o.crisis || beta() || bought() || !allowed(o.doc)) return [];
+    if (!sp || o.crisis || beta() || !allowed(o.doc)) return [];
     const l = langOf(lang || sp.lang), T = TEXT[l];
     const paid = sp.groups.filter((/** @type {any} */ g) => g.paid.length);
+    if (bought()) return [];
     if (!paid.length) return [];
     const titles = paid.map((/** @type {any} */ g) => g.title);
     /** @param {string} plan @param {string} label @param {string[]} headings @param {any} [extra] */
     const offer = (plan, label, headings, extra) => { const pt = priceText(/** @type {any} */ (PRICES)[plan], l, plan === "plus");
       return Object.assign({ plan, price: /** @type {any} */ (PRICES)[plan], priceText: pt, label, headings, button: T.buy + " · " + pt }, extra || {}); };
-    const out = paid.filter((/** @type {any} */ g) => g.offerSafe === true)
-      .map((/** @type {any} */ g) => offer("group", T.groupLabel.replace("{g}", g.title), [g.title], { group: g.id, note: T.notRemedy }));
-    out.push(offer("full", T.fullLabel, titles.slice()));
-    if (Array.isArray(sp.monthly) && sp.monthly.length) out.push(offer("year", T.yearLabel, titles.concat(T.monthly)));
+    /** @type {any[]} */
+    const out = [];
+    // owner entry 214 (c)+(f): no "1 group" plan; a reading with only one paid group offers single-topic and not Full (same content)
+    if (paid.length === 1) out.push(offer("single-topic", T.groupLabel.replace("{g}", paid[0].title), [paid[0].title], { group: paid[0].id, note: T.notRemedy }));
+    else out.push(offer("full", T.fullLabel, titles.slice()));
+    // owner entry 214: "year" is not on sale and a package with no price is not offered
     if (plusOn()) out.push(offer("plus", T.plusLabel, [T.plusAll].concat(titles)));
-    return out;
+    return out.filter(o => o.price !== null && o.price !== undefined);
   }
   /** rule b: may paid content show on this page? (crisis state, calm session) @param {any} [doc] */
   function allowed(doc) {
@@ -291,12 +300,12 @@
   }
 
   /* ---------------- owner order 2026-11-15 (2): ladder, preview, made-for, share card, funnel, goal-based plan ---------------- */
-  /** the price ladder shown together (one group · full · full with the year · Plus per month) @param {string} [lang] @param {{monthly?: any}} [o] */
+  /** the price ladder shown together (one group · full · full with the year · Plus per month) @param {string} [lang] @param {{monthly?: any, single?: boolean}} [o] */
   function ladder(lang, o) {
     const l = langOf(lang), T = /** @type {any} */ (TEXT[l]);
     if (beta()) return [];
     // the year row only when the page can deliver month-by-month content (round-3 review)
-    return ["group", "full", "year", "plus"].filter(plan => (plan === "year" ? !!(o && o.monthly) : plan !== "plus" || plusOn()))
+    return [o && o.single ? "single-topic" : "full", "plus"].filter(plan => (plan !== "plus" || plusOn()) && (/** @type {any} */ (PRICES))[plan] !== null)
       .map(plan => ({ plan, price: /** @type {any} */ (PRICES)[plan], priceText: priceText(/** @type {any} */ (PRICES)[plan], l, plan === "plus"),
       label: T["ladder_" + plan] }));
   }
@@ -314,12 +323,13 @@
    *  @param {any} sp @param {string} [lang] @param {any} [subj] @param {{crisis?: boolean, doc?: any}} [o] */
   function preview(sp, lang, subj, o) {
     o = o || {};
-    if (!sp || o.crisis || beta() || bought() || !allowed(o.doc)) return null;
+    if (!sp || o.crisis || beta() || !allowed(o.doc)) return null;
     const l = langOf(lang || sp.lang), paid = sp.groups.filter((/** @type {any} */ g) => g.paid.length);
+    if (bought()) return null;
     if (!paid.length) return null;
     const groups = paid.map((/** @type {any} */ g) => ({ title: g.title, lines: g.paid.slice(0, 2).map((/** @type {string} */ t) => line(t, l)) }));
     return { title: TEXT[l].beforePay, madeFor: madeFor(subj, l), groups,
-      ladder: ladder(l, { monthly: Array.isArray(sp.monthly) && sp.monthly.length }), note: TEXT[l].payNote };
+      ladder: ladder(l, { monthly: Array.isArray(sp.monthly) && sp.monthly.length, single: paid.length === 1 }), note: TEXT[l].payNote };
   }
   /** conversion f: a share card with no personal data unless the person chooses it (showName / showBirth)
    *  @param {any} res @param {{lang?: string, nickname?: string, headline?: string, showName?: boolean, showBirth?: boolean}} [o] */
@@ -445,7 +455,7 @@
     b.type = "button"; b.setAttribute("data-lq-buy", of.plan); b.setAttribute("aria-label", of.label + " · " + of.priceText);
     const note = el("p", "lq-paid-note"); note.setAttribute("data-lq-paid-note", ""); note.setAttribute("role", "status"); note.hidden = true;
     b.addEventListener("click", () => {
-      if (payOn() && /^(?:full|group|year)$/.test(of.plan)) { // T2: the pay page (pay switch on only); Plus = membership, not sold there
+      if (payOn() && /^(?:full|single-topic|year)$/.test(of.plan)) { // T2: the pay page (pay switch on only); Plus = membership, not sold there
         funnel("tap");
         try { W.dispatchEvent(new W.CustomEvent("lq-paid-request", { detail: { plan: of.plan, group: of.group || null, price: of.price } })); } catch (e) { /* no events */ }
         openPay(of.plan); return;
@@ -506,10 +516,7 @@
       if (btn && bodies.every(b => !b.childNodes.length)) { btn.hidden = true; rec.buttons.push(btn); }
       groups.push({ id, title, paid: [locked] });
       // review D1: the element right before the offer is never a caution paragraph or an advice box
-      const prev = btn && !btn.hidden ? btn : [...sec.children].reverse().find(e => !(e.classList && e.classList.contains("lq-more-body")) && !e.hidden);
-      const risky = !prev || (prev.matches && (prev.matches(".lq-caution, [data-lq-remedy]") || !!prev.querySelector(".lq-caution, [data-lq-remedy]")));
-      const ofr = g && g.offerSafe && !risky && offers({ lang: l, groups: [{ id, title, paid: [1], offerSafe: true }] }, l, { doc }).find(o => o.plan === "group");
-      if (ofr) sec.appendChild(offerEl(doc, ofr, l));
+      // owner entry 214: no per-group "1 group" offer after a group; the offers sit in the page panel (panelFor)
     }
     if (!groups.length) { restore(rec); planOnly(doc, container, l); return; }
     DONE.push(rec);
@@ -526,7 +533,11 @@
   function ladderEl(doc, l) {
     const ul = mk(doc, "ul", "lq-paid-ladder"); ul.setAttribute("aria-label", TEXT[l].ladderTitle);
     const monthly = DONE.some(r => r.container.isConnected !== false && Array.isArray(r.monthly) && r.monthly.length);
-    for (const r of ladder(l, { monthly })) { const li = mk(doc, "li", ""); li.appendChild(mk(doc, "span", "", r.label + " ")); li.appendChild(mk(doc, "b", "", r.priceText)); ul.appendChild(li); }
+    const seen = new Set(), titles = [];
+    for (const r of DONE) if (r.container.isConnected !== false) for (const g of r.groups) if (!seen.has(g.title)) { seen.add(g.title); titles.push(g.title); }
+    for (const r of ladder(l, { monthly, single: titles.length === 1 })) {
+      const li = mk(doc, "li", ""); li.appendChild(mk(doc, "span", "", r.label + " ")); li.appendChild(mk(doc, "b", "", r.priceText)); ul.appendChild(li);
+    }
     return ul;
   }
   /** conversion b + c: the pre-payment preview for every reading on the page (headings + first two paid lines, who it is for) */
@@ -547,7 +558,7 @@
       for (const t of g.lines) li.appendChild(mk(doc, "p", "lq-pv-line", t));
       ul.appendChild(li);
     }
-    box.appendChild(ul); box.appendChild(ladderEl(doc, l)); box.appendChild(mk(doc, "p", "lq-paid-free", pv.note));
+    box.appendChild(ul); { const lu = ladderEl(doc, l); if (lu.childNodes.length) box.appendChild(lu); } box.appendChild(mk(doc, "p", "lq-paid-free", pv.note));
     panel.parentNode.insertBefore(box, panel.nextSibling);
   }
   /** review D3: a plan is offered only when published, non-sample places exist for this page (none ship with the site) */
@@ -589,6 +600,21 @@
     blk.appendChild(row);
     return blk;
   }
+  /** a package bought on this device (single-topic: one reading, bundle-3 / tourist: up to three) that is not yet used on this page: one button uses it here
+   *  @param {any} doc @param {"th"|"en"|"zh"} l */
+  function pickEl(doc, l) {
+    const p = payOn(), id = pageId();
+    if (!p || !id || typeof p.picksLeft !== "function" || typeof p.pick !== "function") return null;
+    let plan = ""; try { plan = ["single-topic", "bundle-3", "tourist"].find(k => p.picksLeft(k) > 0) || ""; } catch (e) { plan = ""; }
+    if (!plan) return null;
+    const T = /** @type {any} */ (TEXT[l]), box = mk(doc, "section", "lq-paid-pick");
+    box.setAttribute("data-lq-pick", plan); box.setAttribute("data-lq-paid", ""); box.setAttribute("data-lq-upsell", "");
+    box.appendChild(mk(doc, "p", "lq-paid-lead", T.pickLead.replace("{n}", String(p.picksLeft(plan)))));
+    const b = mk(doc, "button", "chip lq-paid-buy", T.pickBtn); b.type = "button"; b.setAttribute("data-lq-use", plan);
+    b.addEventListener("click", () => { let r = "fail"; try { r = p.pick(plan, id); } catch (e) { r = "fail"; } if (r === "ok" || r === "dup") withdraw(); });
+    box.appendChild(b);
+    return box;
+  }
   /** one panel per page (a page can show two readings, e.g. astro: birth chart + today): the full / year / Plus offers cover
    *  every reading on the page that has paid depth; drawn after the last section of the reading decorated last
    *  @param {any} doc @param {any} container @param {"th"|"en"|"zh"} l */
@@ -599,13 +625,17 @@
     for (const r of live) for (const g of r.groups) if (!seen.has(g.title)) { seen.add(g.title); groups.push(g); }
     if (!groups.length) return;
     const monthly = live.map(r => r.monthly).find(m => Array.isArray(m) && m.length) || null;
-    const all = offers({ lang: l, groups, monthly }, l, { doc }).filter(o => o.plan !== "group");
+    const all = offers({ lang: l, groups, monthly }, l, { doc });
     const panel = doc.createElement("section"); panel.className = "lq-paid-panel";
     panel.setAttribute("data-lq-paid", ""); panel.setAttribute("data-lq-upsell", "");
     const h = doc.createElement("h3"); h.textContent = TEXT[l].panelTitle; panel.appendChild(h);
     const fn = doc.createElement("p"); fn.className = "lq-paid-free"; fn.textContent = TEXT[l].freeNote; panel.appendChild(fn);
-    panel.appendChild(ladderEl(doc, l));
+    const pk = pickEl(doc, l); if (pk) panel.appendChild(pk);
+    const lu = ladderEl(doc, l); if (lu.childNodes.length) panel.appendChild(lu);
     for (const o of all) panel.appendChild(offerEl(doc, o, l));
+    if (!all.length && !pk) { // nothing priced = nothing offered (entry 214)
+      const ns = doc.createElement("p"); ns.className = "lq-paid-free"; ns.setAttribute("data-lq-none", ""); ns.textContent = TEXT[l].notOnSale; panel.appendChild(ns);
+    }
     if (planEnabled() && planPlaces()) panel.appendChild(planEl(doc, l));
     const blk = sourcesEl(doc, l);
     if (blk) panel.appendChild(blk);

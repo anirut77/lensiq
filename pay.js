@@ -14,7 +14,7 @@
   const Pay = W.LQPay, root = document.getElementById("payRoot");
   if (!Pay || !root) return;
   const HTML_LANG = { th: "th", en: "en", zh: "zh-Hans" };
-  const NAME = { full: "planFull", group: "planGroup", year: "planYear", plus: "planPlus" };
+  const NAME = { full: "planFull", "single-topic": "planSingle", "bundle-3": "planBundle3", couple: "planCouple", tourist: "planTourist", year: "planYear", plus: "planPlus" };
   const guard = Pay.makePinGuard();
   const Q = new URLSearchParams(W.location.search), booth = !!W.LQPayUnlock && W.LQPayUnlock.atBooth(W);
   const from = /^[a-z0-9]{1,20}$/.test(Q.get("from") || "") ? Q.get("from") : "";
@@ -42,7 +42,10 @@
   };
 
   /** sold here? the price table knows (year and plus are disabled there); without the table every plan counts @param {string} k */
-  const sold = k => { const t = W.LQPrices, p = t && t.PACKAGES[t.LEGACY[k]]; return p ? p.enabled === true : true; };
+  const sold = k => { const t = W.LQPrices, p = t && t.PACKAGES[t.LEGACY[k] || k]; return p ? p.enabled === true : true; };
+  /** listed on this page: the launch set only (owner entry 214), and the visitor reading only at a booth @param {string} k */
+  const listed = k => Pay.LAUNCH.includes(k) && sold(k) && (k !== "tourist" || booth) && Pay.priceState(k, W.LENSIQ_PRICES || {}).set; // no price = not listed (entry 214)
+  if (plan && !listed(plan)) plan = null; // an old plan=group link (or a plan not on sale here): the choose screen
   /** the way back: this tab was opened by the reading, which is still open next to it, so close it; opened in the same tab = one step
    *  back; otherwise (the booth started again, or a bookmark) the link itself opens the page @param {any} T */
   function backLink(T) {
@@ -69,7 +72,7 @@
     const slipOn = Pay.slipUnlockOn(W);
     const store = Pay.makeStore({ storage: W.localStorage, hours: W.LENSIQ_PAY_UNLOCK_HOURS, on: () => true, slip: () => slipOn });
     const prices = W.LENSIQ_PRICES || {}, idS = Pay.idState(W.LENSIQ_PROMPTPAY_ID);
-    const sample = idS !== "ok" || Pay.PLANS.some(/** @param {string} k */ k => sold(k) && !Pay.priceState(k, prices).set);
+    const sample = idS !== "ok";
 
     root.appendChild(el("h1", "", T.title));
     root.appendChild(el("p", "pay-mut", T.intro));
@@ -82,8 +85,9 @@
     root.appendChild(box);
 
     root.appendChild(el("h2", "", T.choose));
+    if (!Pay.LAUNCH.some(listed)) { const n0 = el("p", "pay-mut", T.noneListed); n0.setAttribute("data-pay", "none-listed"); root.appendChild(n0); }
     const ul = el("ul", "pay-plans");
-    for (const k of Pay.PLANS) {
+    for (const k of Pay.LAUNCH.filter(listed)) {
       const li = el("li"), b = el("button", "pay-plan");
       const un = store.isUnlocked(k);
       b.type = "button"; b.setAttribute("data-pay-plan", k); b.setAttribute("data-unlocked", un ? "1" : "0"); b.setAttribute("aria-pressed", String(plan === k));
@@ -100,6 +104,12 @@
       const ps = Pay.priceState(plan, prices);
       if (store.isUnlocked(plan)) {
         const m = el("p", "pay-good", T.unlockedMsg.replace("{t}", fmtTime(store.expiresAt(plan), lang))); m.setAttribute("data-pay", "unlocked"); step.appendChild(m);
+        // owner entry 214: single-topic opens the one reading it was bought on; bundle-3 / tourist open up to three, chosen on the reading pages
+        const lim = Pay.PICK_LIMIT && Pay.PICK_LIMIT[plan];
+        if (lim) {
+          if (plan === "single-topic" && from) store.pick(plan, from);
+          const h = el("p", "pay-mut", plan === "single-topic" ? T.pickOne : T.pickHint.replace("{n}", String(lim))); h.setAttribute("data-pay", "pick-hint"); step.appendChild(h);
+        }
         if (store.methodOf(plan) === "slip") { const n = el("p", "pay-mut", T.slipDone); n.setAttribute("data-pay", "slip-done"); step.appendChild(n); }
       } else if (!ps.set || idS !== "ok") {
         const m = el("p", "pay-msg", !ps.set ? T.notReadyPrice : T.notReadyId); m.setAttribute("data-pay", "not-ready"); step.appendChild(m);
