@@ -1,4 +1,6 @@
 "use strict";
+// RE-LOCK relock1 (2026-12-25, test defect, product unchanged): G3 asserted G.closed(a.w, "bundle-3") === false AFTER the 25 h clock jump,
+// when that unlock has expired; the assertion now runs right after the unlock, before the jump (see ~/LENSIQ-field/evals/golive-214d-1225/relock1/REASON.txt).
 // tests/unit/golive-214d-1225.test.js — FIXED TEST SET: compat and report.html, basic free / full paid (owner inbox entry 214 (d),
 // 2026-12-25; docs: golive/11-dry-run item 7 / 8). Written and locked (evals-locks/golive-214d-1225.sha256) BEFORE lensiq-pay-gate.js
 // exists. Synthetic values only; no network, no price, no provider. The page-level states are in tests/e2e/golive-214d-1225.e2e.mjs.
@@ -60,6 +62,7 @@ test("G3 tier: off unchanged; free stays free; on = full only with this plan unl
   a.store.unlock("bundle-3", "staff");
   assert.equal(G.tier(a.w, "full", "couple"), "free", "bundle-3 does not open couple");
   assert.equal(G.tier(a.w, "full", "bundle-3"), "full");
+  assert.equal(G.closed(a.w, "bundle-3"), false);
   a.store.unlock("couple", "slip", { slipHash: "a".repeat(64) });
   assert.equal(G.tier(a.w, "full", "couple"), "full");
   assert.equal(G.tier(a.w, "free", "couple"), "free", "a base free is never raised");
@@ -68,7 +71,6 @@ test("G3 tier: off unchanged; free stays free; on = full only with this plan unl
   const noPay = win({ LENSIQ_PAY_ON: false });
   assert.equal(G.tier(noPay.w, "full", "couple"), "free", "pay switch off: nothing can be unlocked, so the full reading stays closed");
   assert.equal(G.tier({ LENSIQ_FORTUNE_PAID: true }, "full", "couple"), "free", "no unlock file: fail closed");
-  assert.equal(G.closed(a.w, "bundle-3"), false);
   assert.equal(G.closed(win().w, "bundle-3"), true);
   assert.equal(G.closed(off.w, "bundle-3"), false, "switch off: never closed");
   assert.equal(G.closed(win({ LENSIQ_BETA: true }).w, "bundle-3"), false, "tester link: never closed");

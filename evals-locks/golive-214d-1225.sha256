@@ -5,3 +5,9 @@ d29c7afe84b6ae5ee5e16e222a9606409fcb27bcb4016625308f5a12054fb6fd  golive-214d-12
 267bae21fc7968ee913bdebc77e607b44c53fac01168d2c8f81ab88d938a5d70  tests/unit/golive-214d-1225.test.js  # repo file (same commit as lock 2026-12-25T02:35:12Z; field: ~/LENSIQ-field/evals/golive-214d-1225/golive-214d-1225.test.js)
 d29c7afe84b6ae5ee5e16e222a9606409fcb27bcb4016625308f5a12054fb6fd  tests/e2e/golive-214d-1225.e2e.mjs  # repo file (same commit as lock 2026-12-25T02:35:12Z; field: ~/LENSIQ-field/evals/golive-214d-1225/golive-214d-1225.e2e.mjs)
 # field only NOTE.txt (lock 2026-12-25T02:35:12Z: no repo file uses it)
+# RE-LOCK relock1 (2026-12-25, slot golive 214d): G3 order defect in my own new unit test (closed() asserted after the unlock expired); same assertions; full reason: ~/LENSIQ-field/evals/golive-214d-1225/relock1/REASON.txt
+# locked 2026-12-25T02:37:42Z (tools/eval-guard.mjs lock, 2 files)
+0d79de14038855ee0cc2d71a9d465149372884729473806e883ddce5a1847de0  relock1/tests/unit/golive-214d-1225.test.js
+a785e9a0b2777ed7cf03b039b697aec1cd5dc2b4eb1fc92f42221373bbd69fdb  relock1/REASON.txt
+0d79de14038855ee0cc2d71a9d465149372884729473806e883ddce5a1847de0  tests/unit/golive-214d-1225.test.js  # repo file (same commit as lock 2026-12-25T02:37:42Z; field: ~/LENSIQ-field/evals/golive-214d-1225/relock1/tests/unit/golive-214d-1225.test.js)
+# field only relock1/REASON.txt (lock 2026-12-25T02:37:42Z: no repo file uses it)
