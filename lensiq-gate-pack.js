@@ -1,4 +1,4 @@
-/* lensiq-pay-gate.js — compat.html and report.html: basic free, full paid (owner inbox entry 214 (d), 2026-12-25; slot golive 214d).
+/* lensiq-gate-pack.js — compat.html and report.html: basic free, full paid (owner inbox entry 214 (d), 2026-12-25; slot golive 214d).
  * Default OFF: acts only when the paid switch LENSIQ_FORTUNE_PAID is a literal true and the tester link (LENSIQ_BETA) is not set; off, nothing
  * is requested, wrapped or drawn. On: the basic result stays free; the full one needs a package unlocked on this device (lensiq-pay-unlock.js:
  * LENSIQ_PAY_ON and an unexpired "lq-pay-unlock" entry; honour-based like the pay page). compat.html: the full compat reading = "couple"
