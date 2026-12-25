@@ -141,6 +141,9 @@
 //   ~/LENSIQ-field/evals/ux-s10f-art4-1213/relock41/): F6 pin only: the combined pages + scripts digest 14f9828a... -> 892838d1...:
 //   medicine.html, parking.html and village.html, each only in ?v literals (lensiq-plate.js ?v=7, gate-kit.js ?v=7, gate-rules.js ?v=2,
 //   medicine.js ?v=7; checked: no other byte of the listed files differs from main 2e6cd963). No assertion changed, no pin removed.
+// RE-LOCK relock50 (2026-12-25, merge train 4, branch integ-train4-1225 on main 5b42a49b; ~/LENSIQ-field/evals/ux-s10f-art4-1213/relock50/):
+//   F6 pin only: the combined pages + scripts digest a68427a5... -> 0d46f1f0... = main 5b42a49b + crowd.html crowd.js ?v=10 (relock39)
+//   + the ?v literals of medicine / parking / village (relock41). Hash-only; no assertion changed, no pin removed.
 "use strict";
 const test = require("node:test");
 const assert = require("node:assert/strict");
@@ -326,7 +329,7 @@ test("F6 switch OFF: zero byte change; inert when off on a system page", () => {
     "cat-health.html", "cat-hr.html", "cat-marketing.html", "cat-security.html", "cat-studio.html"].concat(PAGES.map(p => p + ".html"));
   const d = crypto.createHash("sha256");
   for (const f of FILES) d.update(f + "\0" + sha(f) + "\n");
-  assert.equal(d.digest("hex"), "a68427a5470ca61f04b69dcb64bed68d21e67108c7781963e82bd365066f493f", "pages + scripts as on main " +
+  assert.equal(d.digest("hex"), "0d46f1f0f1f772ba6791c28233123d0cc5decf0a16426b7cda0dd84b73b33885", "pages + scripts as on main " +
     "(g1e relock40: tools/build-site.mjs --list change of relock38 taken back (main + the pay/index.html ALLOW line); " +
     "g1d relock38, CI fix: lensiq-config.js loader merged into the beta block (fewer bytes, same behaviour); " +
     "g1c relock37: lensiq-config.js loads lensiq-pay-unlock.js, not lensiq-pay.js, owner-approved 2026-12-24 entry 204 T2; " +

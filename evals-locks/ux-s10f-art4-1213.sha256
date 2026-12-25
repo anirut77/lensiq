@@ -184,3 +184,8 @@ fdf58be801df9e535904f60b64e71b2231aeffb5ea92b18ea1cd80172a7778aa  relock39/REASO
 b02deaa6c466ff658110801c0eaa87ae31e995ace5ffde2247e3782d80418518  relock41/tests/unit/ux-s10f-art4-1213.test.js
 71040fa879c858c2ba93ae41e772a8fe6726f2c0d770edb0e4021340bd156931  relock41/REASON.txt
 b02deaa6c466ff658110801c0eaa87ae31e995ace5ffde2247e3782d80418518  tests/unit/ux-s10f-art4-1213.test.js  # repo file (same commit as lock 2026-12-24T17:47:40Z; field: ~/LENSIQ-field/evals/ux-s10f-art4-1213/relock41/tests/unit/ux-s10f-art4-1213.test.js)
+# RE-LOCK relock50 (2026-12-25, branch integ-train4-1225 on main 5b42a49b, merge train 4): hash-only re-pin of the F6 digest for crowd (relock39) + gate (relock41) combined ... full reason: ~/LENSIQ-field/evals/ux-s10f-art4-1213/relock50/REASON.txt
+# locked 2026-12-25T03:10:05Z (tools/eval-guard.mjs lock, 2 files)
+da552829fa627fbd80efc65f37b414776e58707a6c24c83b56d70a986dab161b  relock50/REASON.txt
+e04fdf1eee5f15e526a37779029b691bed202214bc1857b7bdb031c422278183  relock50/tests/unit/ux-s10f-art4-1213.test.js
+e04fdf1eee5f15e526a37779029b691bed202214bc1857b7bdb031c422278183  tests/unit/ux-s10f-art4-1213.test.js  # repo file (same commit as lock 2026-12-25T03:10:05Z; field: ~/LENSIQ-field/evals/ux-s10f-art4-1213/relock50/tests/unit/ux-s10f-art4-1213.test.js)
