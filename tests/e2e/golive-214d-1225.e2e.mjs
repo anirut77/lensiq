@@ -1,3 +1,6 @@
+// RE-LOCK relock2 (2026-12-25, test defect, product unchanged): open() now gives every page its own browser context (isolated: true); before,
+// C2's unlock and C5's lq-beta flag stayed in the shared profile and reached the next checks; C5 counted the cpResult section fortune-deep adds under ?beta=1 as a category, it now
+// compares the seven category ids. No assertion weakened.
 // tests/e2e/golive-214d-1225.e2e.mjs — compat.html and report.html: basic free, full paid (owner inbox entry 214 (d), 2026-12-25).
 // Written and locked (evals-locks/golive-214d-1225.sha256) BEFORE lensiq-pay-gate.js exists. No network, no price, no provider:
 // the pay switch and the unlock are set on the page the way the pay page would leave them (LENSIQ_PAY_ON + the "lq-pay-unlock" entry).
@@ -26,7 +29,8 @@ const unlockWith = (...plans) => `try { var __t = Date.now(), __m = {};
   ${S(plans)}.forEach(function (p) { __m[p] = { m: "staff", at: __t, exp: __t + 3600000 }; });
   localStorage.setItem("lq-pay-unlock", JSON.stringify(__m)); } catch (e) {}`;
 
-const open = (browser, lang, extra = []) => browser.newPage(null, { initScripts: [`try { localStorage.setItem("lq-lang", ${S(lang)}); } catch (e) {}`, ...extra] });
+// own browser context per page: an unlock or the tester flag kept in localStorage must not reach the next check
+const open = (browser, lang, extra = []) => browser.newPage(null, { isolated: true, initScripts: [`try { localStorage.setItem("lq-lang", ${S(lang)}); } catch (e) {}`, ...extra] });
 async function phone(page) {
   await page.send("Emulation.setDeviceMetricsOverride", { width: 375, height: 800, deviceScaleFactor: 2, mobile: true });
   await page.send("Emulation.setTouchEmulationEnabled", { enabled: true, maxTouchPoints: 5 });
@@ -192,7 +196,7 @@ export default async function ({ base, launch, check }) {
       try {
         await phone(page); await loadCompat(page, base, "th", "&beta=1"); await compute(page);
         const f = await page.evaluate(CP);
-        assert(f.cats.length === 7 && f.gates.length === 0, S(f));
+        assert(S(f.cats.filter(c => c !== "cpResult")) === ALL7 && f.gates.length === 0, S(f)); // fortune-deep adds its own section[data-section=cpResult] under ?beta=1
       } finally { await page.close(); }
     });
 

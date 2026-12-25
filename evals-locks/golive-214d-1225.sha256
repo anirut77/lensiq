@@ -11,3 +11,9 @@ d29c7afe84b6ae5ee5e16e222a9606409fcb27bcb4016625308f5a12054fb6fd  tests/e2e/goli
 a785e9a0b2777ed7cf03b039b697aec1cd5dc2b4eb1fc92f42221373bbd69fdb  relock1/REASON.txt
 0d79de14038855ee0cc2d71a9d465149372884729473806e883ddce5a1847de0  tests/unit/golive-214d-1225.test.js  # repo file (same commit as lock 2026-12-25T02:37:42Z; field: ~/LENSIQ-field/evals/golive-214d-1225/relock1/tests/unit/golive-214d-1225.test.js)
 # field only relock1/REASON.txt (lock 2026-12-25T02:37:42Z: no repo file uses it)
+# RE-LOCK relock2 (2026-12-25, slot golive 214d): isolation + beta-section defects in my own new e2e; same assertions; full reason: ~/LENSIQ-field/evals/golive-214d-1225/relock2/REASON.txt
+# locked 2026-12-25T02:39:36Z (tools/eval-guard.mjs lock, 2 files)
+4048f82a6b798ae07018ee6b41339c84b193d379101c7c5a5b2ab92aa035737d  relock2/tests/e2e/golive-214d-1225.e2e.mjs
+8afdda3ecefdb4f4b62436b979c98a57d7d5da42ade857e58b8699c09c03df2e  relock2/REASON.txt
+4048f82a6b798ae07018ee6b41339c84b193d379101c7c5a5b2ab92aa035737d  tests/e2e/golive-214d-1225.e2e.mjs  # repo file (same commit as lock 2026-12-25T02:39:36Z; field: ~/LENSIQ-field/evals/golive-214d-1225/relock2/tests/e2e/golive-214d-1225.e2e.mjs)
+# field only relock2/REASON.txt (lock 2026-12-25T02:39:36Z: no repo file uses it)
