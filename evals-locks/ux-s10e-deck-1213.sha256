@@ -176,3 +176,8 @@ e857d49bcd457a7bcd01ee43edca5b9a73aadffda864d960feba30c5b671d048  tests/unit/ux-
 abb07d9124b94350837c4eb24aab68ed0f418f30559bb38054ae1c2a17e69ea2  relock40/REASON.txt
 a900c8de8f2b6b21052cc4a3a29c553bdcdd65706111c13754697722a2efd4f3  relock40/tests/unit/ux-s10e-deck-1213.test.js
 a900c8de8f2b6b21052cc4a3a29c553bdcdd65706111c13754697722a2efd4f3  tests/unit/ux-s10e-deck-1213.test.js  # repo file (same commit as lock 2026-12-24T17:18:44Z; field: ~/LENSIQ-field/evals/ux-s10e-deck-1213/relock40/tests/unit/ux-s10e-deck-1213.test.js)
+# RE-LOCK relock42 (2026-12-25, branch integ-golive-214ab-1225 on main 8ed4f613): hash-only re-pin, tools/build-site.mjs customerFiles keeps art/ux + art/brand (owner approval 2026-12-25, inbox 214 b) ... full reason: ~/LENSIQ-field/evals/ux-s10e-deck-1213/relock42/REASON.txt
+# locked 2026-12-25T02:31:58Z (tools/eval-guard.mjs lock, 2 files)
+e5847ccff198668a9b97527ed0ec289454b832d975d081f814006040dfa3d60f  relock42/REASON.txt
+0705ec6a00890e675cfefc365e0c3cbf1dcfddd90cdadaf305c342be5de94e2b  relock42/tests/unit/ux-s10e-deck-1213.test.js
+0705ec6a00890e675cfefc365e0c3cbf1dcfddd90cdadaf305c342be5de94e2b  tests/unit/ux-s10e-deck-1213.test.js  # repo file (same commit as lock 2026-12-25T02:31:58Z; field: ~/LENSIQ-field/evals/ux-s10e-deck-1213/relock42/tests/unit/ux-s10e-deck-1213.test.js)
