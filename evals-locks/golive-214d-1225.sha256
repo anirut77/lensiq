@@ -25,3 +25,9 @@ d38a4fa7aced9c68af5cf7068a07872dc903084055c55ab575d4aeb63b6b25fe  relock3/REASON
 abec66fccd8517f7be63a2c586edff9e7925c9f71fdacfe8021d9cb6d1a4491c  tests/unit/golive-214d-1225.test.js  # repo file (same commit as lock 2026-12-25T03:02:55Z; field: ~/LENSIQ-field/evals/golive-214d-1225/relock3/tests/unit/golive-214d-1225.test.js)
 c3be378a444cfb02aed569d5c644f70e2fc7745eb86f6ccc7eb20b59a212aa11  tests/e2e/golive-214d-1225.e2e.mjs  # repo file (same commit as lock 2026-12-25T03:02:55Z; field: ~/LENSIQ-field/evals/golive-214d-1225/relock3/tests/e2e/golive-214d-1225.e2e.mjs)
 # field only relock3/REASON.txt (lock 2026-12-25T03:02:55Z: no repo file uses it)
+# RE-LOCK relock4 (2026-12-25, slot golive 214d): unused require removed from my own new unit test (lint baseline 31); no assertion touched; full reason: ~/LENSIQ-field/evals/golive-214d-1225/relock4/REASON.txt
+# locked 2026-12-25T03:04:23Z (tools/eval-guard.mjs lock, 2 files)
+75cf364c4a70c1241b80117c75bd1fcf3e5527d10178584ed523b5cc261dcd08  relock4/tests/unit/golive-214d-1225.test.js
+b6f999ae8cf3e1bb8b6d3ba81bae71d4aaf86095ac6b61fbce28cd71a6ee1ee5  relock4/REASON.txt
+75cf364c4a70c1241b80117c75bd1fcf3e5527d10178584ed523b5cc261dcd08  tests/unit/golive-214d-1225.test.js  # repo file (same commit as lock 2026-12-25T03:04:23Z; field: ~/LENSIQ-field/evals/golive-214d-1225/relock4/tests/unit/golive-214d-1225.test.js)
+# field only relock4/REASON.txt (lock 2026-12-25T03:04:23Z: no repo file uses it)
