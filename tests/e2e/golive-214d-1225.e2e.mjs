@@ -2,7 +2,7 @@
 // C2's unlock and C5's lq-beta flag stayed in the shared profile and reached the next checks; C5 counted the cpResult section fortune-deep adds under ?beta=1 as a category, it now
 // compares the seven category ids. No assertion weakened.
 // tests/e2e/golive-214d-1225.e2e.mjs — compat.html and report.html: basic free, full paid (owner inbox entry 214 (d), 2026-12-25).
-// Written and locked (evals-locks/golive-214d-1225.sha256) BEFORE lensiq-pay-gate.js exists. No network, no price, no provider:
+// Written and locked (evals-locks/golive-214d-1225.sha256) BEFORE lensiq-gate-pack.js exists. No network, no price, no provider:
 // the pay switch and the unlock are set on the page the way the pay page would leave them (LENSIQ_PAY_ON + the "lq-pay-unlock" entry).
 //   C0  compat, switch off: the free two categories, no offer, the gate inert (tierFor not wrapped, no pay file requested)
 //   C1  compat, LENSIQ_FORTUNE_PAID on, nothing bought: exactly communication + values, ONE couple offer after them, none of the other five

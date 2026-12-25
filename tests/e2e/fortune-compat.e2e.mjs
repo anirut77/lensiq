@@ -231,7 +231,7 @@ export default async function ({ base, launch, check }) {
     }
 
     // RE-LOCK relock6 (2026-12-25, owner inbox entry 214 (d), slot golive 214d; ~/LENSIQ-field/evals/fortune-compat/relock6/REASON.txt):
-    // with the paid switch on the full reading is no longer free: it needs the couple package unlocked on this device (lensiq-pay-gate.js).
+    // with the paid switch on the full reading is no longer free: it needs the couple package unlocked on this device (lensiq-gate-pack.js).
     // P1 keeps every assertion (7 categories, the 5 marked data-lq-paid); only its set-up changes: the pay switch is on and couple is
     // unlocked on the device. The closed state (free two + one offer) is locked in tests/e2e/golive-214d-1225.e2e.mjs (C1 / C3).
     await check("P1 paid switch on, couple unlocked: all 7 categories, the 5 beyond the free two marked data-lq-paid", async () => {

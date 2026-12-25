@@ -31,3 +31,9 @@ ffd61fea273a2010df83d863522b7b01e4b0ffffe392e893c46cc57616d77266  tests/e2e/fort
 3a1b74cc51bc366acc712bc91d55ddf2f14d48071d7bc39c51345c67c10ea982  relock6/REASON.txt
 33a2de28d33328bea1147ad57b8521509e249e2163d30693d67480999fef7d9c  tests/e2e/fortune-compat.e2e.mjs  # repo file (same commit as lock 2026-12-25T02:35:12Z; field: ~/LENSIQ-field/evals/fortune-compat/relock6/tests/e2e/fortune-compat.e2e.mjs)
 # field only relock6/REASON.txt (lock 2026-12-25T02:35:12Z: no repo file uses it)
+# RE-LOCK relock7 (2026-12-25, slot golive 214d): comment only (gate file name); same code and assertions as relock6; full reason: ~/LENSIQ-field/evals/fortune-compat/relock7/REASON.txt
+# locked 2026-12-25T03:02:55Z (tools/eval-guard.mjs lock, 2 files)
+b1f2a78d2a50e6a92d9217d60309770e66b842a8493f9fab13becae50c81753b  relock7/tests/e2e/fortune-compat.e2e.mjs
+61bfe5f02f020d39784dbc51686aaa90245de400457e3a0d9cb4593c1e843cd3  relock7/REASON.txt
+b1f2a78d2a50e6a92d9217d60309770e66b842a8493f9fab13becae50c81753b  tests/e2e/fortune-compat.e2e.mjs  # repo file (same commit as lock 2026-12-25T03:02:55Z; field: ~/LENSIQ-field/evals/fortune-compat/relock7/tests/e2e/fortune-compat.e2e.mjs)
+# field only relock7/REASON.txt (lock 2026-12-25T03:02:55Z: no repo file uses it)
