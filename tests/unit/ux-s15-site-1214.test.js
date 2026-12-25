@@ -163,9 +163,13 @@ test("H1 the public test site gains exactly fakjai/ and the art/ux + art/brand i
 test("H2 the customer file list is exactly what main's rules give", async () => {
   const b = await B(), files = tracked();
   const cust = b.customerFiles(files.filter(f => b.ALLOW.some(re => re.test(f)))).sort();
-  const mainCust = files.filter(f => MAIN_ALLOW.some(re => re.test(f)) && !MAIN_DEV(f)).concat([O9]).sort(); // relock24: + pay/index.html
+  // relock72 (owner approval 2026-12-25, inbox 214 b): the customer list = main's rules + the published art/ux/ and art/brand/ files (CUSTOMER_ART)
+  const artCust = files.filter(f => /^art\/(ux|brand)\//.test(f) && b.ALLOW.some(re => re.test(f)));
+  const mainCust = files.filter(f => MAIN_ALLOW.some(re => re.test(f)) && !MAIN_DEV(f)).concat([O9], artCust).sort(); // relock24: + pay/index.html
   assert.deepEqual(cust, mainCust);
-  assert.deepEqual(cust.filter(f => /^(fakjai|art\/ux|art\/brand|dev-updates)\//.test(f)), []);
+  assert.ok(artCust.length > 0 && artCust.every(f => cust.includes(f)), "art/ux + art/brand image files ride in the customer bundle");
+  assert.deepEqual(cust.filter(f => /^(fakjai|dev-updates|deep)\//.test(f)), []);
+  assert.deepEqual(cust.filter(f => /^(art\/ux|art\/brand)\//.test(f)).sort(), artCust.slice().sort());
 });
 
 test("H3 a real customer build: same files, byte copies (config lock / dev-hook strip only); nav.js pinned", async () => {
@@ -176,8 +180,9 @@ test("H3 a real customer build: same files, byte copies (config lock / dev-hook 
     const out = path.join(d, "site");
     const r = spawnSync(process.execPath, [path.join(ROOT, "tools", "build-site.mjs"), "--customer", "--out", out], { cwd: ROOT, encoding: "utf8" });
     assert.equal(r.status, 0, r.stdout + r.stderr);
-    const files = tracked(), want = files.filter(f => MAIN_ALLOW.some(re => re.test(f)) && !MAIN_DEV(f)).concat([O9]).sort(); // relock24: + pay/index.html
-    assert.deepEqual(b.listTree(out), want, "exactly main's customer files");
+    const files = tracked(), want = files.filter(f => MAIN_ALLOW.some(re => re.test(f)) && !MAIN_DEV(f)).concat([O9],
+      files.filter(f => /^art\/(ux|brand)\//.test(f) && b.ALLOW.some(re => re.test(f)))).sort(); // relock24: + pay/index.html; relock72: + art/ux + art/brand files
+    assert.deepEqual(b.listTree(out), want, "exactly main's customer files + the art/ux and art/brand files");
     for (const f of want) {
       const got = fs.readFileSync(path.join(out, f));
       if (f === "lensiq-config.js") assert.equal(shaB(got), shaB(b.lockCustomerConfig(read(f))), f);

@@ -564,7 +564,7 @@ test("A8 switch OFF: zero bytes, zero requests; speech never touched", () => {
     // relock35 (owner-approved 2026-12-24, entry 204): re-pinned only, build-site.mjs: one ALLOW line pay/index.html (O9)
     // relock37 (g1d CI fix, 2026-12-24): re-pinned only, build-site.mjs: --list waits for the pipe before exit (same text)
     // relock38 (g1e, 2026-12-25): re-pinned only, build-site.mjs: the --list change is taken back, same bytes as relock35 (main + the ALLOW line)
-    "tools/build-site.mjs": "31c75c2cf6539738ac55401ab8e38b0f8585b2c4bef562c597be3c3c7aef5105",
+    "tools/build-site.mjs": "2f38193ca3c5a1f5206d49924fc12a01ef1e741a61dff8a62e6dd1374fadd557",
   };
   // relock3 (S19 language batch, owner entry 137): zodiac / numbers / iching / dream.html carry the S19 ?v bumps; other pins as on main b2137093
   for (const [f, h] of Object.entries(PIN)) assert.equal(sha(f), h, f + " bytes as on main b2137093");

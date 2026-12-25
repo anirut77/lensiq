@@ -151,6 +151,7 @@
 //      files exam.html, exam-hall.html, exam-lab.html, ?v= only (lensiq-exam.js 13, zh-exam.js 15, exam-hall.js 11).
 //      Only the digest and its message changed; nothing else.
 // RE-LOCK relock62 (2026-12-25, merge train 5, branch integ-train5-1225 on integ-train4-1225 bb545884; ~/LENSIQ-field/evals/ux-s10f-art4-1213/relock62/):
+//   relock72 (golive-214ab2, 2026-12-25): F6 pin only, digest 20e616ba... -> 61848bec... = only tools/build-site.mjs changed (customerFiles keeps art/ux + art/brand, owner approval inbox 214 b)
 //   F6 pin only: the combined pages + scripts digest 0d46f1f0... -> 20e616ba... = train 4 + exam-hall.html (relock42) + exam.html / exam-hall.html /
 //   exam-lab.html ?v= literals (relock43), both lanes' own pins having been taken on main alone. Hash-only; no assertion changed, no pin removed.
 "use strict";
@@ -338,7 +339,7 @@ test("F6 switch OFF: zero byte change; inert when off on a system page", () => {
     "cat-health.html", "cat-hr.html", "cat-marketing.html", "cat-security.html", "cat-studio.html"].concat(PAGES.map(p => p + ".html"));
   const d = crypto.createHash("sha256");
   for (const f of FILES) d.update(f + "\0" + sha(f) + "\n");
-  assert.equal(d.digest("hex"), "20e616ba865d9d8a00c1420f49c5519d75c97a49af37b576b7dcfe55d86900b6", "pages + scripts as on main " +
+  assert.equal(d.digest("hex"), "61848bec3256e50a67ac0778daee9ba9434153e886043777157c76d621fe0aee", "pages + scripts as on main " +
     "(train5 relock62: train4 + exam hall S2 relock42 + exam fix relock43, the ?v= / preload literals of exam.html, exam-hall.html, exam-lab.html; " +
     "(g1e relock40: tools/build-site.mjs --list change of relock38 taken back (main + the pay/index.html ALLOW line); " +
     "g1d relock38, CI fix: lensiq-config.js loader merged into the beta block (fewer bytes, same behaviour); " +
