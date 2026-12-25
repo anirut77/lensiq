@@ -1,0 +1,4 @@
+# locked 2026-12-25T20:54:55Z (tools/eval-guard.mjs lock, 2 files)
+6b1461112801f9d0c387d473684b409e7c02e2035e7869dc2bff7df39228b290  fortune-paid-leak-1226.e2e.mjs
+1d6349164d17a87d67dfb3eec61f72e66accdae074b1277798b56fecfd6028dc  NOTE.txt
+6b1461112801f9d0c387d473684b409e7c02e2035e7869dc2bff7df39228b290  tests/e2e/fortune-paid-leak-1226.e2e.mjs  # repo file (same commit as lock 2026-12-25T20:54:55Z; field: ~/LENSIQ-field/evals/fortune-paid-leak-1226/fortune-paid-leak-1226.e2e.mjs)
