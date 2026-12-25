@@ -27,6 +27,7 @@
  * S56 (owner entry 199): EN / ZH rows for pet, taksa, lek7 and numbers (numbers partial) (LANGS_OF, fourteen systems).
  * S57 (team EN / ZH, Fable content pass): planner, luckycolor and lifegraph EN / ZH too (LANGS_OF, seventeen systems).
  * S59 (team EN / ZH, Fable content pass): feng shui EN / ZH too (LANGS_OF, all eighteen systems).
+ * Lane C (owner inbox 216, 2026-12-26): bazi (Thai only, 154 rows): SYSTEM_OF / FILE_RE name it; no page asks for it yet, so nothing is drawn.
  * S47 (owner entry 191, OWNER APPROVED 2026-12-21): compatn, the relation-neutral pair rows (Thai only), for family / friends /
  * business pair readings; compat stays the couple library. Same ids as compat (CAT.<category> with the bare category as alt).
  * S42o (owner entry 183, phase 2): compat (pair readings) and petread hand their facts to LQDeep.show the same way; their
@@ -42,7 +43,7 @@
   /** page facts domain -> deep library system */
   var SYSTEM_OF = { tarot: "tarot", horoscope: "birthday", zodiac: "zodiac", palm: "palm", face: "face", astro: "astro", iching: "iching", dream: "dream",
     numbers: "numbers", taksa: "taksa", lek7: "lek7", lifegraph: "lifegraph", luckycolor: "luckycolor", planner: "planner",
-    compat: "compat", pet: "pet", compatn: "compatn", fengshui: "fengshui" };
+    compat: "compat", pet: "pet", compatn: "compatn", fengshui: "fengshui", bazi: "bazi" };
   /** the page's own id prefix the library leaves out (the exact id is tried first, then the bare one) */
   var ALT = { dream: /^sym\./, planner: /^pl\.ev\./, luckycolor: /^GOALS\./, compat: /^CAT\./, compatn: /^CAT\./,
     pet: /^(species|coat|marks|eyes|ears|face|size|energy)\./ };
@@ -55,7 +56,7 @@
   /** up to 3 items per area (owner entry 183); the other S42i systems 1 */
   var PICK = { palm: 3, face: 3, numbers: 3, taksa: 3 };
   var MAX = { why: 400, point: 400, time: 240, action: 300, hook: 240, label: 80, points: 5, actions: 3, hooks: 2, cards: 5, cand: 24 };
-  var FILE_RE = new RegExp("^(tarot|birthday|zodiac|palm|face|astro|iching|dream|numbers|taksa|lek7|lifegraph|luckycolor|planner|compat|pet|compatn|fengshui)\\/(th|en|zh)\\/" +
+  var FILE_RE = new RegExp("^(tarot|birthday|zodiac|palm|face|astro|iching|dream|numbers|taksa|lek7|lifegraph|luckycolor|planner|compat|pet|compatn|fengshui|bazi)\\/(th|en|zh)\\/" +
     "(overview|love|work|money|wellbeing|family|study)\\.json(\\?v=[0-9a-f]{6,64})?$");
   var ITEM_RE = /^[A-Za-z0-9._-]{1,48}$/;
   /** a tarot position item of tarot.js buildFacts: card.<position>.<card id>[.r]; card ids m00-m21 and the four suits 01-14 */
