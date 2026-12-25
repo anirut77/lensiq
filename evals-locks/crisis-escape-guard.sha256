@@ -56,3 +56,9 @@ a2b60e1247083b6578a7783f201f152c542b7550f26c2aa63b08cfb30791420d  relock1/tests/
 381415c0b9e18da46b35051a1ca8548a14bcfa1d767256884bc00af7e7733bd5  tests/unit/crisis-escape-guard-lib.cjs  # repo file (same commit as lock 2026-12-17T06:40:11Z; field: ~/LENSIQ-field/evals/crisis-escape-guard/relock1/tests/unit/crisis-escape-guard-lib.cjs)
 a2b60e1247083b6578a7783f201f152c542b7550f26c2aa63b08cfb30791420d  tests/e2e/crisis-net-hotfix-inventory.json  # repo file (same commit as lock 2026-12-17T06:40:11Z; field: ~/LENSIQ-field/evals/crisis-escape-guard/relock1/tests/e2e/crisis-net-hotfix-inventory.json)
 # field only relock1/REASON.txt (lock 2026-12-17T06:40:11Z: no repo file uses it)
+# locked 2026-12-25T06:30:48Z (tools/eval-guard.mjs lock, 2 files)
+21159c9a3278bd92ab48316d223096abcedb9717d7109493086030f847ee3ff0  relock3/tests/unit/crisis-escape-guard-allow.json
+7f852c08960f3aa67d5d179611402426829543c8b355b521a72445bfe9277471  relock3/REASON.txt
+21159c9a3278bd92ab48316d223096abcedb9717d7109493086030f847ee3ff0  tests/unit/crisis-escape-guard-allow.json  # repo file (same commit as lock 2026-12-25T06:30:48Z; field: ~/LENSIQ-field/evals/crisis-escape-guard/relock3/tests/unit/crisis-escape-guard-allow.json)
+# field only relock3/REASON.txt (lock 2026-12-25T06:30:48Z: no repo file uses it)
+# RE-LOCK relock3 (2026-12-25, lane golive 214d2, branch integ-golive-214d2-1225): OWNER-APPROVED owner approval 2026-12-25 (inbox 215). tests/unit/crisis-escape-guard-allow.json priceText gains exactly 17 reasoned entries (11 lensiq-gate-pack.js, 6 lensiq-rates.js), nothing else changed. Full reason: ~/LENSIQ-field/evals/crisis-escape-guard/relock3/REASON.txt

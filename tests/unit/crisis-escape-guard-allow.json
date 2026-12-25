@@ -780,6 +780,91 @@
       "text": "ช่วงนี้ควรระวังรายจ่าย อย่ารีบซื้อของชิ้นใหญ่หรือตัดสินใจกู้เพราะแรงกดดัน ลองเก็บเงินสำรองและรอดูราคากับเงื่อนไขอีกระยะ ความมั่นคงจะมาจากการไม่ใจร้อนมากกว่าการคว้าให้ทัน",
       "reason": "reading text about the visitor's own spending, saving or work habits (part of the gentle reading that crisis v3 keeps on); names no price, product, seller or paid service. NOTE: owner entry 22 item 3 (2026-11-23): held depth text put back after the independent review (Fable) passed it; exact text only, nothing broader",
       "browser": true
+    },
+    {
+      "where": "lensiq-gate-pack.js",
+      "text": "ที่ซื้อได้",
+      "reason": "lensiq-gate-pack.js draws every offer, price and buy button inside a [data-lq-gate] / [data-lq-paid] container that carries data-lq-crisis-sales (hidden in the crisis and calm states, never drawn when the base tier is free); behind LENSIQ_FORTUNE_PAID, default off"
+    },
+    {
+      "where": "lensiq-gate-pack.js",
+      "text": "ราคายังไม่กำหนด",
+      "reason": "lensiq-gate-pack.js draws every offer, price and buy button inside a [data-lq-gate] / [data-lq-paid] container that carries data-lq-crisis-sales (hidden in the crisis and calm states, never drawn when the base tier is free); behind LENSIQ_FORTUNE_PAID, default off"
+    },
+    {
+      "where": "lensiq-gate-pack.js",
+      "text": "ระบบสั่งซื้อ",
+      "reason": "lensiq-gate-pack.js draws every offer, price and buy button inside a [data-lq-gate] / [data-lq-paid] container that carries data-lq-crisis-sales (hidden in the crisis and calm states, never drawn when the base tier is free); behind LENSIQ_FORTUNE_PAID, default off"
+    },
+    {
+      "where": "lensiq-gate-pack.js",
+      "text": "ชำระแล้ว",
+      "reason": "lensiq-gate-pack.js draws every offer, price and buy button inside a [data-lq-gate] / [data-lq-paid] container that carries data-lq-crisis-sales (hidden in the crisis and calm states, never drawn when the base tier is free); behind LENSIQ_FORTUNE_PAID, default off"
+    },
+    {
+      "where": "lensiq-gate-pack.js",
+      "text": "you can buy",
+      "reason": "lensiq-gate-pack.js draws every offer, price and buy button inside a [data-lq-gate] / [data-lq-paid] container that carries data-lq-crisis-sales (hidden in the crisis and calm states, never drawn when the base tier is free); behind LENSIQ_FORTUNE_PAID, default off"
+    },
+    {
+      "where": "lensiq-gate-pack.js",
+      "text": "Price not set yet",
+      "reason": "lensiq-gate-pack.js draws every offer, price and buy button inside a [data-lq-gate] / [data-lq-paid] container that carries data-lq-crisis-sales (hidden in the crisis and calm states, never drawn when the base tier is free); behind LENSIQ_FORTUNE_PAID, default off"
+    },
+    {
+      "where": "lensiq-gate-pack.js",
+      "text": "可购买",
+      "reason": "lensiq-gate-pack.js draws every offer, price and buy button inside a [data-lq-gate] / [data-lq-paid] container that carries data-lq-crisis-sales (hidden in the crisis and calm states, never drawn when the base tier is free); behind LENSIQ_FORTUNE_PAID, default off"
+    },
+    {
+      "where": "lensiq-gate-pack.js",
+      "text": "价格尚未设定",
+      "reason": "lensiq-gate-pack.js draws every offer, price and buy button inside a [data-lq-gate] / [data-lq-paid] container that carries data-lq-crisis-sales (hidden in the crisis and calm states, never drawn when the base tier is free); behind LENSIQ_FORTUNE_PAID, default off"
+    },
+    {
+      "where": "lensiq-gate-pack.js",
+      "text": "lq-paid-price",
+      "reason": "lensiq-gate-pack.js draws every offer, price and buy button inside a [data-lq-gate] / [data-lq-paid] container that carries data-lq-crisis-sales (hidden in the crisis and calm states, never drawn when the base tier is free); behind LENSIQ_FORTUNE_PAID, default off"
+    },
+    {
+      "where": "lensiq-gate-pack.js",
+      "text": "chip lq-paid-buy",
+      "reason": "lensiq-gate-pack.js draws every offer, price and buy button inside a [data-lq-gate] / [data-lq-paid] container that carries data-lq-crisis-sales (hidden in the crisis and calm states, never drawn when the base tier is free); behind LENSIQ_FORTUNE_PAID, default off"
+    },
+    {
+      "where": "lensiq-gate-pack.js",
+      "text": "data-lq-buy",
+      "reason": "lensiq-gate-pack.js draws every offer, price and buy button inside a [data-lq-gate] / [data-lq-paid] container that carries data-lq-crisis-sales (hidden in the crisis and calm states, never drawn when the base tier is free); behind LENSIQ_FORTUNE_PAID, default off"
+    },
+    {
+      "where": "lensiq-rates.js",
+      "text": "THB",
+      "reason": "lensiq-rates.js is the price table the gate reads; its price text is only drawn through lensiq-gate-pack.js / fortune-paid.js inside a [data-lq-gate] / [data-lq-paid] container that carries data-lq-crisis-sales (hidden in the crisis and calm states); behind LENSIQ_FORTUNE_PAID, default off"
+    },
+    {
+      "where": "lensiq-rates.js",
+      "text": "ราคายังไม่กำหนด",
+      "reason": "lensiq-rates.js is the price table the gate reads; its price text is only drawn through lensiq-gate-pack.js / fortune-paid.js inside a [data-lq-gate] / [data-lq-paid] container that carries data-lq-crisis-sales (hidden in the crisis and calm states); behind LENSIQ_FORTUNE_PAID, default off"
+    },
+    {
+      "where": "lensiq-rates.js",
+      "text": "Price not set yet",
+      "reason": "lensiq-rates.js is the price table the gate reads; its price text is only drawn through lensiq-gate-pack.js / fortune-paid.js inside a [data-lq-gate] / [data-lq-paid] container that carries data-lq-crisis-sales (hidden in the crisis and calm states); behind LENSIQ_FORTUNE_PAID, default off"
+    },
+    {
+      "where": "lensiq-rates.js",
+      "text": "价格尚未设定",
+      "reason": "lensiq-rates.js is the price table the gate reads; its price text is only drawn through lensiq-gate-pack.js / fortune-paid.js inside a [data-lq-gate] / [data-lq-paid] container that carries data-lq-crisis-sales (hidden in the crisis and calm states); behind LENSIQ_FORTUNE_PAID, default off"
+    },
+    {
+      "where": "lensiq-rates.js",
+      "text": "บาท",
+      "reason": "lensiq-rates.js is the price table the gate reads; its price text is only drawn through lensiq-gate-pack.js / fortune-paid.js inside a [data-lq-gate] / [data-lq-paid] container that carries data-lq-crisis-sales (hidden in the crisis and calm states); behind LENSIQ_FORTUNE_PAID, default off"
+    },
+    {
+      "where": "lensiq-rates.js",
+      "text": "data-lq-prices",
+      "reason": "lensiq-rates.js is the price table the gate reads; its price text is only drawn through lensiq-gate-pack.js / fortune-paid.js inside a [data-lq-gate] / [data-lq-paid] container that carries data-lq-crisis-sales (hidden in the crisis and calm states); behind LENSIQ_FORTUNE_PAID, default off"
     }
   ],
   "priceTextNote": "crisis-v3-protect (2026-11-18): unmarked price / sales words (tests/unit/crisis-price-scan-lib.cjs) allowed where they are not a sale. where = the file the string is in (static scan, tests/unit/crisis-price-scan.test.js P2; an entry that matches nothing fails); browser: true = may also be visible in the crisis state (tests/e2e/crisis-price-scan-kit.mjs), matched by text inside the visible element. Entries without browser: true never count on screen.",
