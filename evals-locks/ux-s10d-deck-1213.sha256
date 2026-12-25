@@ -152,3 +152,8 @@ b6a916c8be370cfaf19b99a339d9e15e6a1e5ea7fd6265be25a61a6a5dd9de92  tests/unit/ux-
 d3ebf373992ecb16dbcdd976a114b7431ca9667a267061682297ad5667fd60fb  relock34/tests/unit/ux-s10d-deck-1213.test.js
 5c4bcc08e2af083eda518ebef7487c731220d45040d69d2d3c1ccb9cdb8cb526  relock34/REASON.txt
 d3ebf373992ecb16dbcdd976a114b7431ca9667a267061682297ad5667fd60fb  tests/unit/ux-s10d-deck-1213.test.js  # repo file (same commit as lock 2026-12-24T17:41:35Z; field: ~/LENSIQ-field/evals/ux-s10d-deck-1213/relock34/tests/unit/ux-s10d-deck-1213.test.js)
+# RE-LOCK relock60 (2026-12-25, branch integ-train5-1225 on integ-train4-1225 bb545884, merge train 5): hash-only re-lock of the combined test file (train 4 relock31-33 + BaZi relock34) ... full reason: ~/LENSIQ-field/evals/ux-s10d-deck-1213/relock60/REASON.txt
+# locked 2026-12-25T03:15:30Z (tools/eval-guard.mjs lock, 2 files)
+ec8f5994f172eba498919e6f3af14292537a9099bc032199ea223b7630364aef  relock60/REASON.txt
+ba231f0a594d82600d4a5bebd46b86c4c63a7cb38abd8b5c233d51e98f0ae595  relock60/tests/unit/ux-s10d-deck-1213.test.js
+ba231f0a594d82600d4a5bebd46b86c4c63a7cb38abd8b5c233d51e98f0ae595  tests/unit/ux-s10d-deck-1213.test.js  # repo file (same commit as lock 2026-12-25T03:15:30Z; field: ~/LENSIQ-field/evals/ux-s10d-deck-1213/relock60/tests/unit/ux-s10d-deck-1213.test.js)

@@ -201,3 +201,8 @@ a846a083bc112dcb49bdaae0a2c0305618e6a5052268019527aa8df266c34d9b  relock42/REASO
 a49b2c1adfeb5f8fdcf1caa384a3c11203923bdb64f9502b42962e20d5e525eb  relock43/REASON.txt
 5ddf210a80fa0dc94b9ebeb542167618476cd30634fbe9bddaee0105192084f9  tests/unit/ux-s10f-art4-1213.test.js  # repo file (same commit as lock 2026-12-24T20:57:35Z; field: ~/LENSIQ-field/evals/ux-s10f-art4-1213/relock43/tests/unit/ux-s10f-art4-1213.test.js)
 # field only relock43/REASON.txt (lock 2026-12-24T20:57:35Z: no repo file uses it)
+# RE-LOCK relock62 (2026-12-25, branch integ-train5-1225 on integ-train4-1225 bb545884, merge train 5): hash-only re-pin of the F6 digest, train 4 + exam S2 (relock42) + exam fix (relock43) combined ... full reason: ~/LENSIQ-field/evals/ux-s10f-art4-1213/relock62/REASON.txt
+# locked 2026-12-25T03:15:30Z (tools/eval-guard.mjs lock, 2 files)
+794aa144a7550457454fafe4f5c13e51b4a303dd59dd388b614e53b4dbb37487  relock62/REASON.txt
+8cd2ecaae5b5c64bb330e43f43a18b384c46eb5f10a6b1b2e705e69330b78c9c  relock62/tests/unit/ux-s10f-art4-1213.test.js
+8cd2ecaae5b5c64bb330e43f43a18b384c46eb5f10a6b1b2e705e69330b78c9c  tests/unit/ux-s10f-art4-1213.test.js  # repo file (same commit as lock 2026-12-25T03:15:30Z; field: ~/LENSIQ-field/evals/ux-s10f-art4-1213/relock62/tests/unit/ux-s10f-art4-1213.test.js)
