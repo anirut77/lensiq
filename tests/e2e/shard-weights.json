@@ -401,6 +401,7 @@
   "walkfix-webkit.e2e.mjs": 16,
   "walkfix.e2e.mjs": 15,
   "walkfix2-webkit.e2e.mjs": 28,
-  "walkfix2.e2e.mjs": 131
+  "walkfix2.e2e.mjs": 131,
+  "fortune-paid-leak-1226.e2e.mjs": 70
  }
 }
