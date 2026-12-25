@@ -3249,13 +3249,78 @@
      }
     }
    }
+  },
+  "bazi": {
+   "orientations": [
+    "na"
+   ],
+   "langs": {
+    "th": {
+     "rows": 154,
+     "items": 38,
+     "status": {
+      "draft": 154
+     },
+     "files": {
+      "overview": {
+       "path": "bazi/th/overview.json",
+       "rows": 38,
+       "items": 38,
+       "bytes": 84356,
+       "sha256": "4dc5ae1da9c6b7823fb80a45591a2f220e39ed79e2bd6f9367668920934fe76b"
+      },
+      "love": {
+       "path": "bazi/th/love.json",
+       "rows": 21,
+       "items": 21,
+       "bytes": 45187,
+       "sha256": "fd44331c6667a786b368ac35a6b6370f91ba0c8444f80771c65f58d192bf05d2"
+      },
+      "work": {
+       "path": "bazi/th/work.json",
+       "rows": 33,
+       "items": 33,
+       "bytes": 70344,
+       "sha256": "9b7b91a1ead27979f4e252f3f4edcc58dc99c70a28b801caf327d2dd299c0c08"
+      },
+      "money": {
+       "path": "bazi/th/money.json",
+       "rows": 17,
+       "items": 17,
+       "bytes": 36728,
+       "sha256": "a45a41933f4d9c2525295794a115a1f762bf36240c87b4ecae92f4edf9c6314f"
+      },
+      "wellbeing": {
+       "path": "bazi/th/wellbeing.json",
+       "rows": 17,
+       "items": 17,
+       "bytes": 35844,
+       "sha256": "12e724eb0ba54c3571bf0d016774b03493058f1658f94fecc6d849f2c6fc2c3f"
+      },
+      "family": {
+       "path": "bazi/th/family.json",
+       "rows": 13,
+       "items": 13,
+       "bytes": 28616,
+       "sha256": "7aa4a8192af2db63a9e955ac54361a4681853ea00fb514c339159d77f1495fb8"
+      },
+      "study": {
+       "path": "bazi/th/study.json",
+       "rows": 15,
+       "items": 15,
+       "bytes": 31957,
+       "sha256": "a9c9bbf145130047d218072636a49927e6e4de02347df1051094a14dae8e0a98"
+      }
+     }
+    }
+   }
   }
  },
  "totals": {
-  "rows": 18502,
-  "bytes": 32336759,
+  "rows": 18656,
+  "bytes": 32669791,
   "status": {
-   "draft": 18502
+   "draft": 18656
   }
  },
  "import": {
