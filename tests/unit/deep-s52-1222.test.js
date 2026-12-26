@@ -229,7 +229,7 @@ function page({ lang = "th" } = {}) {
 const block = c => c.querySelectorAll(".lq-deep");
 
 test("T4 fortune-deep: LANGS_OF eighteen systems (relock2-relock4); EN / ZH dream readings draw their own language's rows; ja / fr nothing", async () => {
-  assert.deepEqual(Object.keys(DP.LANGS_OF).sort(), TEN.slice().sort());
+  assert.deepEqual(Object.keys(DP.LANGS_OF).sort(), TEN.concat(["bazi"]).sort()); // relock10 (lane O): + bazi
   for (const s of TEN) assert.deepEqual(DP.LANGS_OF[s], ["th", "en", "zh"], s);
   for (const lang of ["en", "zh"]) {
     for (const area of ["work", "love"]) {

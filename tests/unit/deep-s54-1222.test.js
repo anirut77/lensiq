@@ -234,7 +234,7 @@ const block = c => c.querySelectorAll(".lq-deep");
 test("T4 fortune-deep: fengshui in SYSTEM_OF / FILE_RE; Thai / EN / ZH readings draw their own rows (relock3); ja / fr and switch off nothing", async () => {
   assert.equal(DP.SYSTEM_OF.fengshui, "fengshui");
   for (const a of Object.keys(INDEX.files.fengshui.th)) assert.ok(DP.FILE_RE.test(INDEX.files.fengshui.th[a]), a);
-  assert.deepEqual(Object.keys(DP.LANGS_OF).sort(), TEN.slice().sort(), "all eighteen (relock3)");
+  assert.deepEqual(Object.keys(DP.LANGS_OF).sort(), TEN.concat(["bazi"]).sort(), "all eighteen (relock3) + bazi (relock10, lane O)");
   for (const area of ["work", "family"]) {
     const f = deepFile(DP.fileOf(INDEX, "fengshui", "th", area)), id = Object.keys(f.items)[0];
     const p = page();
