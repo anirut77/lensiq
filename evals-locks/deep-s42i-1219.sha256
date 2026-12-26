@@ -65,3 +65,8 @@ f45f69cdb3c7444275dd92047fcb39f52f7ecb4e3a7cdc0d0fe3d732c3eda5fd  tests/unit/dee
 d2cb1e6659e5612954ceea4ecec9ad61583e6c6bc03ec48a4b2dc6c6f6f276fd  relock11/REASON.txt
 82e3dd7bcdd77274fe772a7994bc2fb5d846fa0652d4e1db751a899b42665130  tests/unit/deep-s42i-1219.test.js  # repo file (same commit as lock 2026-12-25T21:44:42Z; field: ~/LENSIQ-field/evals/deep-s42i-1219/relock11/tests/unit/deep-s42i-1219.test.js)
 # field only relock11/REASON.txt (lock 2026-12-25T21:44:42Z: no repo file uses it)
+# locked 2026-12-26T15:43:21Z (tools/eval-guard.mjs lock, 2 files)
+a641da947906ddb6ccf38b5adae4455f91270aad7f74dfbfb3a25650a252c075  relock12/tests/unit/deep-s42i-1219.test.js
+d2ae9e6c48d9ec993f69c43cd7f52d4daf586e87aa802a90646711bc2a839d4d  relock12/REASON.txt
+a641da947906ddb6ccf38b5adae4455f91270aad7f74dfbfb3a25650a252c075  tests/unit/deep-s42i-1219.test.js  # repo file (same commit as lock 2026-12-26T15:43:21Z; field: ~/LENSIQ-field/evals/deep-s42i-1219/relock12/tests/unit/deep-s42i-1219.test.js)
+# RE-LOCK relock12 (2026-12-26, lane O, owner inbox 219): value only, bazi added to the EN / ZH systems map of I7; full reason: ~/LENSIQ-field/evals/deep-s42i-1219/relock12/REASON.txt
