@@ -1,0 +1,4 @@
+# locked 2026-12-26T13:50:56Z (tools/eval-guard.mjs lock, 2 files)
+1b7817be46de277037c1ee85912af6d881460c74899004ed213358ed8d004d23  site-base-url-1226.test.js
+42b153a37f4759fa5237d4104527e12364e5768cd8d565862354f919aa4b7f74  NOTE.txt
+1b7817be46de277037c1ee85912af6d881460c74899004ed213358ed8d004d23  tests/unit/site-base-url-1226.test.js  # repo file (same commit as lock 2026-12-26T13:50:56Z; field: ~/LENSIQ-field/evals/site-base-url-1226/site-base-url-1226.test.js)
