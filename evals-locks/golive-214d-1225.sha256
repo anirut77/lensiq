@@ -41,3 +41,8 @@ b6f999ae8cf3e1bb8b6d3ba81bae71d4aaf86095ac6b61fbce28cd71a6ee1ee5  relock4/REASON
 83aa6508e22faadeeccfdef849f0a85182988edcf9b70a2b2aa02e170cf303cc  relock6/REASON.txt
 b840f5f58c47f5e084abd8e072cf14fd62cfb62631271af947a6d30c0e72b6fc  relock6/tests/unit/golive-214d-1225.test.js
 b840f5f58c47f5e084abd8e072cf14fd62cfb62631271af947a6d30c0e72b6fc  tests/unit/golive-214d-1225.test.js  # repo file (same commit as lock 2026-12-26T08:51:04Z; field: ~/LENSIQ-field/evals/golive-214d-1225/relock6/tests/unit/golive-214d-1225.test.js)
+# RE-LOCK relock7 (2026-12-26, branch integ-fix-offer-pin-1226, owner approval 2026-12-26 (Tum, PARKED 217 item 3)): value-only re-pin of the fortune-paid.js sha256 literal in G7 after lane Q (#16 offer placement); no assertion removed or skipped; reason: /Users/Aniroot/LENSIQ-field/evals/golive-214d-1225/relock7/REASON.txt
+# locked 2026-12-26T15:48:36Z (tools/eval-guard.mjs lock, 2 files)
+2c617758ca873dda89094f876c394e13f48b917aff5623e61dd9a01c29408a41  relock7/REASON.txt
+e0453b44cd41a0fa3603ecf938f572171b9d46959426b6dfd97d034c43c0b766  relock7/tests/unit/golive-214d-1225.test.js
+e0453b44cd41a0fa3603ecf938f572171b9d46959426b6dfd97d034c43c0b766  tests/unit/golive-214d-1225.test.js  # repo file (same commit as lock 2026-12-26T15:48:36Z; field: ~/LENSIQ-field/evals/golive-214d-1225/relock7/tests/unit/golive-214d-1225.test.js)
