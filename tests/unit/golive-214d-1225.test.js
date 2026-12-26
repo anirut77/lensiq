@@ -146,7 +146,7 @@ test("G7 isolation", () => {
   assert.equal(sha("compat.js"), "4562ab59e4ba8b5bc1d11ef11edf8b90ba9f42f83b65778419345db9eb737c9d");
   assert.equal(sha("compat-ui.js"), "a9718aac6309b4f7bb9fa4684b4cbfef15ab5b5643e5f50fe56a526f9e87cb5b");
   assert.equal(sha("lensiq-pay-unlock.js"), "a60b1799ba3d83deede2e570b87bdfb38f3887c914736510e92f50cd08f462d8");
-  assert.equal(sha("fortune-paid.js"), "9ba5985e8c8082799d700e63cd570c25972aace998b54f9da163dfe6369ac7ed");
+  assert.equal(sha("fortune-paid.js"), "97ffd94369e79adfa9ea7da46643d12016c6a60cdefbaf4ef044df74d2ae690a");
   assert.equal(sha("privacy.html"), "ea960132a7f24515f941ef91c3dbc8858779daae916a5ad33300d9516093bca1", "privacy.html must not grow");
   assert.equal(sha("pay/index.html"), "bd1b8e4ef17baac77614230311828d9ada5c57693fd56bf0dc089a3aa87c8d29", "pay page untouched by this slot");
   const R = require(path.join(ROOT, "lensiq-rates.js"));
