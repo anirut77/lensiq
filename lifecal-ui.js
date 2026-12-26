@@ -241,5 +241,6 @@ if (typeof window !== "undefined" && typeof document !== "undefined" && document
   periodLoad(); // switch on only: fetch the period frame at page load, before any reading (nothing happens with the switch off)
   window.addEventListener("lq-lang", function () { renderOptions(); showMsg(); if (st.res && !$("#lcResult").hidden) render(false); });
   if (/[?&](?:kiosk|booth)(?:[=&#]|$)/.test(String(location.search || ""))) { var lqBi = document.createElement("script"); lqBi.src = "lensiq-booth-idle.js?v=1"; document.head.appendChild(lqBi); } // booth idle reset (owner inbox 78 b): ?booth / ?kiosk only, so a personal device never loads it
+  if (page === "bazi" && window.LENSIQ_BETA === true && window.LENSIQ_FORTUNE_DEEP === true && !document.querySelector('script[src*="fortune-deep.js"]')) { var lqDp = document.createElement("script"); lqDp.src = "fortune-deep.js?v=12"; document.head.appendChild(lqDp); } // Thai BaZi deep rows (lane H, owner inbox 217): ?beta=1 only, same file as the beta block gives the other pages
   window.__lc = { state: st, compute: compute, render: render, page: page };
 })();
