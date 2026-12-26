@@ -8,3 +8,8 @@
 727fa6db2a4478b77afb34f4c56643786bec81b2c9d8a0541e6c184cc4d0e10a  relock5/tests/unit/lang-s23c-1214.test.js
 a1d61e7416b45cd5ecc96942afb2b4a39c5e08d18b10f1302fae19eb9127ddb2  relock5/REASON.txt
 727fa6db2a4478b77afb34f4c56643786bec81b2c9d8a0541e6c184cc4d0e10a  tests/unit/lang-s23c-1214.test.js  # repo file (same commit as lock 2026-12-20T02:03:24Z; field: ~/LENSIQ-field/evals/lang-s23c-1214/relock5/tests/unit/lang-s23c-1214.test.js)
+# locked 2026-12-26T07:31:57Z (tools/eval-guard.mjs lock, 2 files)
+c3bda32739b1d8a123d9e644bda90507b1e36be7377aac74addc41061dd3e3bf  relock6/tests/unit/lang-s23c-1214.test.js
+c4afa3ecabe1fa6836f5da2c6934ecfe0fdd9dac24d6351e2cb295a0c24878fd  relock6/REASON.txt
+c3bda32739b1d8a123d9e644bda90507b1e36be7377aac74addc41061dd3e3bf  tests/unit/lang-s23c-1214.test.js  # repo file (same commit as lock 2026-12-26T07:31:57Z; field: ~/LENSIQ-field/evals/lang-s23c-1214/relock6/tests/unit/lang-s23c-1214.test.js)
+# field only relock6/REASON.txt (lock 2026-12-26T07:31:57Z: no repo file uses it)
