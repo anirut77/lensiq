@@ -54,6 +54,12 @@
 //   -> 18656, rows bytes 32336759 -> 32669791 (deep/ files 32789188 bytes, cap 33554432 unchanged); every row of main byte-identical; the importer changed
 //   only by the bazi entries (sha 8d547db1 -> bd217845). Exact values stay exact values; no regex, cap or rule changed; nothing loosened. The change
 //   itself is locked in tests/unit/deep-bazi-th-1226.test.js. No row text.
+// RE-LOCK relock9 (2026-12-26, lane K deep-bazi-enzh-1226, owner inbox 218; ~/LENSIQ-field/evals/deep-s54-1222/relock9/):
+//   the pinned counts, row totals, byte totals, digests and system / language lists follow the import of the 308 English + Chinese BaZi rows (154 EN +
+//   154 ZH, system bazi; rows 18656 -> 18964, rows bytes 32669791 -> 33014344, deep/ files 33137689 bytes under the 36 MiB cap); every row of main byte-identical;
+//   the importer is unchanged (sha bd217845). Exact values stay exact values; no regex, cap or rule changed; nothing loosened.
+//   T1 the index has th / en / zh for bazi too (data only; TEN stays the LANGS_OF systems), bazi has 154 + 154 rows, rows 18964, the EN / ZH id set 12634 ids with its digest;
+//   T2 the bazi digest covers all languages. The change itself is locked in tests/unit/deep-bazi-enzh-1226.test.js. No row text.
 const test = require("node:test");
 const assert = require("node:assert/strict");
 const fs = require("node:fs");
@@ -91,13 +97,14 @@ const digest = s => {
 
 test("T1 18 systems; counts per system x language; rejects per system x language x rule; missing; the EN / ZH id set", () => {
   assert.deepEqual(Object.keys(INDEX.files), ALL);
-  for (const s of ALL) assert.deepEqual(Object.keys(INDEX.files[s]), TEN.includes(s) ? ["th", "en", "zh"] : ["th"], s);
+  for (const s of ALL) assert.deepEqual(Object.keys(INDEX.files[s]), TEN.concat(["bazi"]).includes(s) ? ["th", "en", "zh"] : ["th"], s); // relock9: + bazi (data only)
   const c = (s, l) => ROWS.filter(r => r.system === s && r.lang === l).length;
   assert.deepEqual(ALL.map(s => c(s, "th")), [1092, 56, 84, 267, 348, 207, 147, 210, 153, 384, 63, 324, 99, 96, 252, 624, 147, 1623, 154]); // relock2: fix10 / new3
   assert.deepEqual(TEN.map(s => [c(s, "en"), c(s, "zh")]), [[1092, 1092], [56, 56], [84, 84], [267, 267], [348, 348], [207, 207], [147, 147],
     [210, 210], [321, 321], [147, 147], [146, 147], [381, 384], [63, 63], [621, 623], [252, 252], [99, 99], [96, 96],
     [1623, 1623]]); // relock1, relock2, relock3
-  assert.equal(ROWS.length, 18656); assert.equal(MAN.totals.rows, 18656); // relock1 (S56); relock2 (S57); relock3 (S59)
+  assert.deepEqual([c("bazi", "en"), c("bazi", "zh")], [154, 154]); // relock9
+  assert.equal(ROWS.length, 18964); assert.equal(MAN.totals.rows, 18964); // relock1 (S56); relock2 (S57); relock3 (S59); relock9
   const rej = MAN.import.rejected, by = {};
   assert.equal(rej.length, 26); // relock1 (S56); relock2 (S57)
   for (const x of rej) {
@@ -114,8 +121,8 @@ test("T1 18 systems; counts per system x language; rejects per system x language
   assert.equal(MAN.import.missing.length, 125); // relock1 (S56); relock2 (S57)
   assert.equal(MAN.import.missing.filter(x => String(x).startsWith("fengshui.")).length, 0); // relock2 (S57): new3
   const ids = ROWS.filter(r => r.lang !== "th").map(r => r.row_id).sort();
-  assert.equal(ids.length, 12326); // relock1, relock2, relock3
-  assert.equal(crypto.createHash("sha256").update(ids.join("\n")).digest("base64url").slice(0, 22), "eo71MZuJFc5uGjBSlfmyEX", "relock1: + the four new EN / ZH sets; relock2, relock3: + team");
+  assert.equal(ids.length, 12634); // relock1, relock2, relock3; relock9: + 308 bazi
+  assert.equal(crypto.createHash("sha256").update(ids.join("\n")).digest("base64url").slice(0, 22), "uD_GHzqFfmHgn_obck3w_Z", "relock1: + the four new EN / ZH sets; relock2, relock3: team; relock9");
 });
 
 test("T2 caps: deep/ within 36 MiB; feng shui files 1.5 MB / 250 KiB gzip, every other file 600 KiB / 150 KiB; digests", () => {
@@ -139,8 +146,8 @@ test("T2 caps: deep/ within 36 MiB; feng shui files 1.5 MB / 250 KiB gzip, every
     zodiac: "AXSgFjUGCSQEALL3k-A6z8", palm: "_VwjMTZZcM_cYXb2zEhMWH", face: "GcAzy5EmXoKIGgiaE5i5ik", astro: "HZAf41pcGIK_1cOnbbYOxx",
     compat: "RV-1HPLfjoAlg61gnOkrAT", iching: "OlbXGTEIi4ubxdjmPIupDD", pet: "X3yWgtzVlAq_8jgMLvnRHb", taksa: "P5jnqqw2oPe54_APAzJQqT",
     lek7: "B09LqlDHNY1Ot8e_HCK-3P", dream: "Tv352YVLpCxmG_Msm-nJSR", luckycolor: "SlS3sUOrfyMy8HXGe7hzc1", lifegraph: "D_aSgSNCUUbkpKCif5tjmq",
-    // relock7 (lane C): + bazi; relock2; relock3; relock5 (S66b)
-    planner: "pW6c1J26d63h2QCHrHO2P1", numbers: "CVLs79912Sh3C7IkY-VsuW", compatn: "NEHxP5y9_6uGEXEfFLzdsB", fengshui: "7AkpD_JvefZfYG39NG6kRB", bazi: "sNOTqd1guB7Q0e-SQuZigo" },
+    // relock7 (lane C): + bazi; relock2; relock3; relock5 (S66b); relock9: the bazi digest covers its EN / ZH files
+    planner: "pW6c1J26d63h2QCHrHO2P1", numbers: "CVLs79912Sh3C7IkY-VsuW", compatn: "NEHxP5y9_6uGEXEfFLzdsB", fengshui: "7AkpD_JvefZfYG39NG6kRB", bazi: "OxSTXAA0RgLaDMxhm5qA4w" },
   "the 17 others as on main c7a87d05");
 });
 

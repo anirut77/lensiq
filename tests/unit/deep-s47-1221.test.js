@@ -70,6 +70,11 @@
 //   -> 18656, rows bytes 32336759 -> 32669791 (deep/ files 32789188 bytes, cap 33554432 unchanged); every row of main byte-identical; the importer changed
 //   only by the bazi entries (sha 8d547db1 -> bd217845). Exact values stay exact values; no regex, cap or rule changed; nothing loosened. The change
 //   itself is locked in tests/unit/deep-bazi-th-1226.test.js. No row text.
+// RE-LOCK relock13 (2026-12-26, lane K deep-bazi-enzh-1226, owner inbox 218; ~/LENSIQ-field/evals/deep-s47-1221/relock13/):
+//   the pinned counts, row totals, byte totals, digests and system / language lists follow the import of the 308 English + Chinese BaZi rows (154 EN +
+//   154 ZH, system bazi; rows 18656 -> 18964, rows bytes 32669791 -> 33014344, deep/ files 33137689 bytes under the 36 MiB cap); every row of main byte-identical;
+//   the importer is unchanged (sha bd217845). Exact values stay exact values; no regex, cap or rule changed; nothing loosened.
+//   N2 rows 18964. The change itself is locked in tests/unit/deep-bazi-enzh-1226.test.js. No row text.
 const test = require("node:test");
 const assert = require("node:assert/strict");
 const fs = require("node:fs");
@@ -138,7 +143,7 @@ test("N2 committed data: 17 systems, compatn Thai only with 136 rows, its 11 rej
   assert.ok(rej.filter(x => x.rules.includes("R02-item")).every(x => /^compatn\.CAT\.(communication|values|daily|decisions|longterm)\./.test(x.row_id)));
   const have = new Set(ROWS.map(r => r.row_id));
   for (const x of MAN.import.rejected) assert.ok(!have.has(x.row_id), "rejected and absent: " + x.row_id);
-  assert.equal(ROWS.length, 18656); assert.equal(MAN.totals.rows, 18656); // relock4, relock5; relock6 (S56); relock7 (S57); relock8 (S59)
+  assert.equal(ROWS.length, 18964); assert.equal(MAN.totals.rows, 18964); // relock4, relock5; relock6 (S56); relock7 (S57); relock8 (S59); relock13
   assert.equal(MAN.import.rejected.length, 26); // relock5: + 18 Thai fengshui; relock6 (S56); relock7 (S57)
   assert.equal(MAN.import.missing.length, 125); // relock5: + 27 fengshui; relock6 (S56); relock7 (S57)
   assert.equal(MAN.import.missing.filter(x => String(x).startsWith("compatn.")).length, 0); // relock3; relock4: the 5 Thai keys filled (fix9)
@@ -167,7 +172,7 @@ test("N2 committed data: 17 systems, compatn Thai only with 136 rows, its 11 rej
     lek7: "B09LqlDHNY1Ot8e_HCK-3P", dream: "Tv352YVLpCxmG_Msm-nJSR", luckycolor: "SlS3sUOrfyMy8HXGe7hzc1", lifegraph: "D_aSgSNCUUbkpKCif5tjmq",
     planner: "pW6c1J26d63h2QCHrHO2P1", numbers: "CVLs79912Sh3C7IkY-VsuW", compatn: "NEHxP5y9_6uGEXEfFLzdsB",
     fengshui: "7AkpD_JvefZfYG39NG6kRB",
-    bazi: "sNOTqd1guB7Q0e-SQuZigo" }, "relock11 (lane C): + bazi; relock3 (S49); relock4: tarot / birthday / dream / compatn follow S52; relock5: + fengshui; relock7 (S57)");
+    bazi: "OxSTXAA0RgLaDMxhm5qA4w" }, "relock13 (bazi EN / ZH); relock11 (lane C): + bazi; relock3 (S49); relock4: tarot / birthday / dream / compatn follow S52; relock5: + fengshui; relock7 (S57)");
 });
 
 test("N3 compatn rows are relation-neutral: no romantic-couple word in any reading text", () => {

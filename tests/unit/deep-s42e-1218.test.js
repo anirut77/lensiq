@@ -97,6 +97,12 @@
 //   only by the bazi entries (sha 8d547db1 -> bd217845). Exact values stay exact values; no regex, cap or rule changed; nothing loosened. The change
 //   itself is locked in tests/unit/deep-bazi-th-1226.test.js. No row text. E7 READS / SYSTEMS + bazi; the near-miss system name "bazi" in the injected
 //   index becomes "bazi-th" (same kind of assertion, as relock18 did for fengshui).
+// RE-LOCK relock26 (2026-12-26, lane K deep-bazi-enzh-1226, owner inbox 218; ~/LENSIQ-field/evals/deep-s42e-1218/relock26/):
+//   the pinned counts, row totals, byte totals, digests and system / language lists follow the import of the 308 English + Chinese BaZi rows (154 EN +
+//   154 ZH, system bazi; rows 18656 -> 18964, rows bytes 32669791 -> 33014344, deep/ files 33137689 bytes under the 36 MiB cap); every row of main byte-identical;
+//   the importer is unchanged (sha bd217845). Exact values stay exact values; no regex, cap or rule changed; nothing loosened.
+//   E8 rows 18964; EN / ZH rows may also be of the system bazi (the list of systems with EN / ZH gains "bazi"). The change itself is locked in tests/unit/deep-bazi-
+//   enzh-1226.test.js. No row text.
 const test = require("node:test");
 const assert = require("node:assert/strict");
 const fs = require("node:fs");
@@ -266,12 +272,12 @@ test("E8 this import: counts per system, draft status, rejected ids listed, tota
   // relock13, relock14, relock17 (S52), relock18, relock20; relock24: + bazi
   assert.deepEqual(SYSTEMS.map(count), [1092, 56, 84, 267, 348, 207, 147, 210, 153, 384, 63, 324, 99, 96, 252, 624, 147, 1623, 154]);
   // relock11 (S44b, OWNER APPROVED entry 189): the Thai counts above unchanged; + 3347 EN / ZH rows of the five systems
-  assert.equal(ROWS.length, 18656); // relock17, relock18, relock19; relock20 (S57); relock22 (S59); relock24: + 154 bazi
-  assert.equal(MAN.totals.rows, 18656); // relock20 (S57); relock22 (S59); relock24
+  assert.equal(ROWS.length, 18964); // relock17, relock18, relock19; relock20 (S57); relock22 (S59); relock24: + 154 bazi; relock26: + 308 bazi EN / ZH
+  assert.equal(MAN.totals.rows, 18964); // relock20 (S57); relock22 (S59); relock24; relock26
   assert.ok(ROWS.every(r => r.status === "draft"), "every row is a draft");
   assert.ok(ROWS.every(r => r.lang === "th" || (["en", "zh"].includes(r.lang) &&
     ["tarot", "birthday", "zodiac", "palm", "face", "astro", "iching", "compat", "compatn", "dream", "pet", "taksa", "lek7", "numbers",
-    "planner", "luckycolor", "lifegraph", "fengshui"].includes(r.system))), // relock17, relock19, relock20, relock22
+    "planner", "luckycolor", "lifegraph", "fengshui", "bazi"].includes(r.system))), // relock17, relock19, relock20, relock22; relock26: bazi
     "Thai, plus EN / ZH for tarot / birthday / zodiac / palm / face only (relock11; was Thai only)");
   assert.equal(MAN.import.rejected.length, 26); // relock19: + 58 EN / ZH; relock17: 99 EN / ZH + 21 Thai compatn; relock18: + 18 Thai fengshui; relock20: - 18
   assert.equal(MAN.import.rejected.filter(x => /\.(en|zh)$/.test(x.row_id)).length, 5, "relock11: the EN / ZH rejects (relock15: 70; relock17: 99; relock19: 157)");

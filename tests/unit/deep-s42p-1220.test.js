@@ -90,6 +90,11 @@
 //   -> 18656, rows bytes 32336759 -> 32669791 (deep/ files 32789188 bytes, cap 33554432 unchanged); every row of main byte-identical; the importer changed
 //   only by the bazi entries (sha 8d547db1 -> bd217845). Exact values stay exact values; no regex, cap or rule changed; nothing loosened. The change
 //   itself is locked in tests/unit/deep-bazi-th-1226.test.js. No row text.
+// RE-LOCK relock16 (2026-12-26, lane K deep-bazi-enzh-1226, owner inbox 218; ~/LENSIQ-field/evals/deep-s42p-1220/relock16/):
+//   the pinned counts, row totals, byte totals, digests and system / language lists follow the import of the 308 English + Chinese BaZi rows (154 EN +
+//   154 ZH, system bazi; rows 18656 -> 18964, rows bytes 32669791 -> 33014344, deep/ files 33137689 bytes under the 36 MiB cap); every row of main byte-identical;
+//   the importer is unchanged (sha bd217845). Exact values stay exact values; no regex, cap or rule changed; nothing loosened.
+//   P2 rows 18964. The change itself is locked in tests/unit/deep-bazi-enzh-1226.test.js. No row text.
 const test = require("node:test");
 const assert = require("node:assert/strict");
 const fs = require("node:fs");
@@ -169,8 +174,8 @@ test("P2 the committed deep/: counts, no rejects, numbers positional rows gone, 
   // relock2 (S44b, OWNER APPROVED entry 189): + the EN / ZH rows of the five systems; the Thai counts above unchanged
   const lc = (s, l) => ROWS.filter(r => r.system === s && r.lang === l).length;
   assert.deepEqual(["tarot", "birthday", "zodiac", "palm", "face"].map(s => [lc(s, "en"), lc(s, "zh")]), [[1092, 1092], [56, 56], [84, 84], [267, 267], [348, 348]]);
-  assert.equal(ROWS.length, 18656); // relock8, relock9; relock10 (S56); relock11 (S57); relock12 (S59)
-  assert.equal(MAN.totals.rows, 18656); // relock10 (S56); relock11 (S57); relock12 (S59)
+  assert.equal(ROWS.length, 18964); // relock8, relock9; relock10 (S56); relock11 (S57); relock12 (S59); relock16
+  assert.equal(MAN.totals.rows, 18964); // relock10 (S56); relock11 (S57); relock12 (S59); relock16
   // relock8, relock9 (+ 18 fengshui); // relock2: EN / ZH rows failing R08 / R09 stay rejected (S46); relock5: + 11 compatn; relock10 (S56); relock11 (S57)
   assert.equal(MAN.import.rejected.length, 26);
   const enzh = MAN.import.rejected.filter(x => /\.(en|zh)$/.test(x.row_id)), cn = MAN.import.rejected.filter(x => /^compatn\..*\.na$/.test(x.row_id)); // relock5

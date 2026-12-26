@@ -96,6 +96,11 @@
 //   -> 18656, rows bytes 32336759 -> 32669791 (deep/ files 32789188 bytes, cap 33554432 unchanged); every row of main byte-identical; the importer changed
 //   only by the bazi entries (sha 8d547db1 -> bd217845). Exact values stay exact values; no regex, cap or rule changed; nothing loosened. The change
 //   itself is locked in tests/unit/deep-bazi-th-1226.test.js. No row text.
+// RE-LOCK relock14 (2026-12-26, lane K deep-bazi-enzh-1226, owner inbox 218; ~/LENSIQ-field/evals/deep-s44b-1220/relock14/):
+//   the pinned counts, row totals, byte totals, digests and system / language lists follow the import of the 308 English + Chinese BaZi rows (154 EN +
+//   154 ZH, system bazi; rows 18656 -> 18964, rows bytes 32669791 -> 33014344, deep/ files 33137689 bytes under the 36 MiB cap); every row of main byte-identical;
+//   the importer is unchanged (sha bd217845). Exact values stay exact values; no regex, cap or rule changed; nothing loosened.
+//   B3 the EN / ZH system list gains bazi ([154, 154]); B4 EN / ZH rows 12326 -> 12634. The change itself is locked in tests/unit/deep-bazi-enzh-1226.test.js. No row text.
 const test = require("node:test");
 const assert = require("node:assert/strict");
 const fs = require("node:fs");
@@ -114,7 +119,7 @@ const ALL = ["tarot", "birthday", "zodiac", "palm", "face", "astro", "compat", "
   "planner", "numbers", "compatn", "fengshui", "bazi"]; // relock12 (lane C), relock3 (S47, owner entry 191), relock7 (S54, owner entry 198)
 const FIVE = ["tarot", "birthday", "zodiac", "palm", "face"];
 const TEN = FIVE.concat(["astro", "iching", "compat", "compatn", "dream", "pet", "taksa", "lek7", "numbers", "planner", "luckycolor",
-  "lifegraph", "fengshui"]); // relock5 (S49), relock6 (S52): + dream; relock8 (S56): + four; relock9 (S57): + three; relock10 (S59)
+  "lifegraph", "fengshui", "bazi"]); // relock14: + bazi; relock5 (S49), relock6 (S52): + dream; relock8 (S56): + four; relock9 (S57): + three; relock10 (S59)
 const json = rel => JSON.parse(fs.readFileSync(path.join(DEEP, rel), "utf8"));
 const INDEX = json("index.json"), MAN = json("manifest.json");
 const file = (s, l, a) => json(INDEX.files[s][l][a].replace(/\?.*$/, ""));
@@ -239,9 +244,9 @@ test("B3 Thai unchanged; EN / ZH only for the five; counts; the R08 / R09 reject
   assert.deepEqual(ALL.map(s => count(s, "th")), [1092, 56, 84, 267, 348, 207, 147, 210, 153, 384, 63, 324, 99, 96, 252, 624, 147, 1623, 154]); // relock3: + compatn; relock7: + fengshui; relock9
   assert.deepEqual(TEN.map(s => [count(s, "en"), count(s, "zh")]), [[1092, 1092], [56, 56], [84, 84], [267, 267], [348, 348], [207, 207],
     [210, 210], [147, 147], [147, 147], [321, 321], [146, 147], [381, 384], [63, 63], [621, 623], [252, 252], [99, 99], [96, 96],
-    [1623, 1623]]); // relock5, relock6, relock8, relock9, relock10
-  assert.equal(ROWS.length, 18656); // relock6, relock7; relock8 (S56); relock9 (S57); relock10 (S59)
-  assert.equal(MAN.totals.rows, 18656); // relock8 (S56); relock9 (S57); relock10 (S59)
+    [1623, 1623], [154, 154]]); // relock5, relock6, relock8, relock9, relock10; relock14: bazi
+  assert.equal(ROWS.length, 18964); // relock6, relock7; relock8 (S56); relock9 (S57); relock10 (S59); relock14
+  assert.equal(MAN.totals.rows, 18964); // relock8 (S56); relock9 (S57); relock10 (S59); relock14
   for (const s of TEN) for (const l of ["en", "zh"]) assert.equal(MAN.systems[s].langs[l].rows, count(s, l), s + " " + l);
   assert.equal(MAN.import.rejected.length, 26); // relock6, relock7 (+ 18 Thai fengshui); relock3: the 149 EN / ZH rejects below + 11 Thai compatn rows; relock8 (S56); relock9 (S57)
   const cn = MAN.import.rejected.filter(x => /^compatn\..*\.na$/.test(x.row_id));
@@ -270,7 +275,7 @@ test("B3 Thai unchanged; EN / ZH only for the five; counts; the R08 / R09 reject
 test("B4 every EN / ZH row: own language, .en / .zh id, draft, item_name; no R07 / R08 / R09 / R13 / R14 hit", async () => {
   const d = await D(), kb = d.loadKB();
   const lang = ROWS.filter(r => r.lang !== "th");
-  assert.equal(lang.length, 18502 - 6176); // relock6: 5659; relock8 (S56): 7539; relock9 (S57): 8931; relock10 (S59): 12177
+  assert.equal(lang.length, 18502 - 6176 + 308); // relock14: + 308 bazi EN / ZH; relock6: 5659; relock8 (S56): 7539; relock9 (S57): 8931; relock10 (S59): 12177
   for (const r of lang) {
     assert.ok(TEN.includes(r.system), r.row_id); // relock5, relock6
     assert.equal(r.row_id, [r.system, r.item_id, r.area, r.orientation, r.lang].join("."));

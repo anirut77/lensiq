@@ -39,6 +39,12 @@
 //   -> 18656, rows bytes 32336759 -> 32669791 (deep/ files 32789188 bytes, cap 33554432 unchanged); every row of main byte-identical; the importer changed
 //   only by the bazi entries (sha 8d547db1 -> bd217845). Exact values stay exact values; no regex, cap or rule changed; nothing loosened. The change
 //   itself is locked in tests/unit/deep-bazi-th-1226.test.js. No row text. the importer sha pin follows the bazi entries.
+// RE-LOCK relock6 (2026-12-26, lane K deep-bazi-enzh-1226, owner inbox 218; ~/LENSIQ-field/evals/deep-s56-1222/relock6/):
+//   the pinned counts, row totals, byte totals, digests and system / language lists follow the import of the 308 English + Chinese BaZi rows (154 EN +
+//   154 ZH, system bazi; rows 18656 -> 18964, rows bytes 32669791 -> 33014344, deep/ files 33137689 bytes under the 36 MiB cap); every row of main byte-identical;
+//   the importer is unchanged (sha bd217845). Exact values stay exact values; no regex, cap or rule changed; nothing loosened.
+//   T1 the index has th / en / zh for bazi too (data only), bazi has 154 + 154 rows, rows 18964; T2 a new exact digest line for the bazi EN / ZH files. The change itself is
+//   locked in tests/unit/deep-bazi-enzh-1226.test.js. No row text.
 const test = require("node:test");
 const assert = require("node:assert/strict");
 const fs = require("node:fs");
@@ -79,13 +85,14 @@ const sha = f => crypto.createHash("sha256").update(fs.readFileSync(path.join(RO
 
 test("T1 18 systems, fourteen with EN / ZH; counts per system x language; rejects per system x language x rule; missing; EN / ZH ids", () => {
   assert.deepEqual(Object.keys(INDEX.files), ALL);
-  for (const s of ALL) assert.deepEqual(Object.keys(INDEX.files[s]), FOURTEEN.includes(s) ? ["th", "en", "zh"] : ["th"], s);
+  for (const s of ALL) assert.deepEqual(Object.keys(INDEX.files[s]), FOURTEEN.concat(["bazi"]).includes(s) ? ["th", "en", "zh"] : ["th"], s); // relock6: + bazi
   const c = (s, l) => ROWS.filter(r => r.system === s && r.lang === l).length;
   assert.deepEqual(ALL.map(s => c(s, "th")), [1092, 56, 84, 267, 348, 207, 147, 210, 153, 384, 63, 324, 99, 96, 252, 624, 147, 1623, 154], "Thai unchanged; relock1: fengshui fix10 / new3");
   assert.deepEqual(TEN.map(s => [c(s, "en"), c(s, "zh")]), [[1092, 1092], [56, 56], [84, 84], [267, 267], [348, 348], [207, 207], [147, 147],
     [210, 210], [321, 321], [147, 147]], "the ten older EN / ZH sets unchanged");
   assert.deepEqual(FOUR.map(s => [c(s, "en"), c(s, "zh")]), [[146, 147], [381, 384], [63, 63], [621, 623]]); // relock1
-  assert.equal(ROWS.length, 18656); assert.equal(MAN.totals.rows, 18656); // relock1 (S57); relock2 (S59)
+  assert.deepEqual([c("bazi", "en"), c("bazi", "zh")], [154, 154]); // relock6
+  assert.equal(ROWS.length, 18964); assert.equal(MAN.totals.rows, 18964); // relock1 (S57); relock2 (S59); relock6
   const rej = MAN.import.rejected, by = {};
   assert.equal(rej.length, 26); // relock1 (S57)
   for (const x of rej) {
@@ -131,9 +138,10 @@ test("T2 caps unchanged; Thai and the older EN / ZH files as on main; the new EN
     zodiac: "ItAhicse1ASoUw_YAByIlY", palm: "YkCsw7CBsK8tGRxMl8A7Zl", face: "WEKrb6_SkoKklNrXcQi9Hy", astro: "sGXUzQAIxuRbBR8IAjS4ut",
     compat: "DbbXRFYFBL0elNvBX0ODZ4", iching: "qP-Z3sT0TR6D9UnRQ7rOG3", pet: "lcL-s5PXc8ylVE6RRkupgv", taksa: "Stvg4416nc6vGBArbf2KBT",
     lek7: "g0nkYjcghN6QTZFuSZAq3u", dream: "SoxMHYZgoodx83j97TPIgu", luckycolor: "lmyBJIaG7nwbblGNz5dMOe", lifegraph: "g_C-HPx2w_n5NVfiU3s9lm",
-    // relock4 (lane C): + bazi
+    // relock4 (lane C): + bazi; relock6: the bazi digest covers its EN / ZH files
     planner: "jHXmqsg9qvxeQZWfx0SzwA", numbers: "AD52wsYqHfaljEzm-ulZCl", compatn: "MX0DfF-lVDm45U0YT_2syP", fengshui: "75L85HDRqC9X0NwK72xndd", bazi: "sNOTqd1guB7Q0e-SQuZigo" },
   "Thai as on main dc0414d8; relock1: fengshui");
+  assert.equal(digest("bazi", ["en", "zh"]), "ZGFEb62YFwRRQzoaRStkSb", "relock6: the 308 bazi EN / ZH rows");
   assert.deepEqual(Object.fromEntries(TEN.map(s => [s, digest(s, ["en", "zh"])])), { tarot: "Nz0iZLobiDO8PicYWg8zhE",
     birthday: "7aTc16sFemIoqbIEctj_qJ", zodiac: "tZfd40jQZoA7JkBBcp2a11", palm: "U_0fRRM9UZPbdEjQkYIAT4", face: "_I58BPqzBkC-KHfbl4xkbZ",
     astro: "aDR3aep6w_Q2e6rRWFJPau", compat: "2QQpXgu3NtrFUGCtwop7Eb", iching: "E_xpDNXjGZF60ic8lflAjK", dream: "VKwcU_3_HrBJMbaW0cA-31",

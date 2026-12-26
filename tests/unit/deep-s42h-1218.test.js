@@ -104,6 +104,12 @@
 //   -> 18656, rows bytes 32336759 -> 32669791 (deep/ files 32789188 bytes, cap 33554432 unchanged); every row of main byte-identical; the importer changed
 //   only by the bazi entries (sha 8d547db1 -> bd217845). Exact values stay exact values; no regex, cap or rule changed; nothing loosened. The change
 //   itself is locked in tests/unit/deep-bazi-th-1226.test.js. No row text.
+// RE-LOCK relock23 (2026-12-26, lane K deep-bazi-enzh-1226, owner inbox 218; ~/LENSIQ-field/evals/deep-s42h-1218/relock23/):
+//   the pinned counts, row totals, byte totals, digests and system / language lists follow the import of the 308 English + Chinese BaZi rows (154 EN +
+//   154 ZH, system bazi; rows 18656 -> 18964, rows bytes 32669791 -> 33014344, deep/ files 33137689 bytes under the 36 MiB cap); every row of main byte-identical;
+//   the importer is unchanged (sha bd217845). Exact values stay exact values; no regex, cap or rule changed; nothing loosened.
+//   H3 bazi joins the systems with EN / ZH rows ([154, 154]) and the row totals are 18964; H4 the EN / ZH own-script rule covers bazi. The change itself is locked in
+//   tests/unit/deep-bazi-enzh-1226.test.js. No row text.
 const test = require("node:test");
 const assert = require("node:assert/strict");
 const fs = require("node:fs");
@@ -244,12 +250,12 @@ test("H3 deep/ holds exactly the eleven systems; counts of this import", () => {
   const lc = (s, l) => ROWS.filter(r => r.system === s && r.lang === l).length;
   assert.deepEqual(["tarot", "birthday", "zodiac", "palm", "face"].map(s => [lc(s, "en"), lc(s, "zh")]), [[1092, 1092], [56, 56], [84, 84], [267, 267], [348, 348]]); // relock16
   const FOUR = ["astro", "compat", "iching", "compatn", "dream", "pet", "taksa", "lek7", "numbers", "planner", "luckycolor",
-    "lifegraph", "fengshui"]; // relock15 (S49), relock16 (S52): + dream; relock18 (S56); relock19 (S57); relock20 (S59)
+    "lifegraph", "fengshui", "bazi"]; // relock23: + bazi; relock15 (S49), relock16 (S52): + dream; relock18 (S56); relock19 (S57); relock20 (S59)
   assert.deepEqual(FOUR.map(s => [lc(s, "en"), lc(s, "zh")]), [[207, 207], [147, 147], [210, 210], [147, 147], [321, 321], [146, 147], [381, 384], [63, 63], [621, 623],
-    [252, 252], [99, 99], [96, 96], [1623, 1623]]); // relock18, relock19, relock20
+    [252, 252], [99, 99], [96, 96], [1623, 1623], [154, 154]]); // relock18, relock19, relock20; relock23: bazi
   assert.equal(ROWS.filter(r => r.lang !== "th" && !["tarot", "birthday", "zodiac", "palm", "face"].concat(FOUR).includes(r.system)).length, 0);
-  assert.equal(ROWS.length, 18656); // relock16, relock17, relock18; relock19 (S57); relock20 (S59); relock22: + 154 bazi
-  assert.equal(MAN.totals.rows, 18656); // relock19 (S57); relock20 (S59); relock22
+  assert.equal(ROWS.length, 18964); // relock16, relock17, relock18; relock19 (S57); relock20 (S59); relock22: + 154 bazi; relock23: + 308
+  assert.equal(MAN.totals.rows, 18964); // relock19 (S57); relock20 (S59); relock22; relock23
   assert.equal(MAN.import.rejected.length, 26); // relock16 (S52), relock17 (+ 18 fengshui Thai), relock18 (+ 58 EN / ZH); relock19 (S57)
   const byRule = {};
   for (const x of MAN.import.rejected) for (const r of x.rules) byRule[r] = (byRule[r] || 0) + 1;
@@ -275,7 +281,7 @@ test("H4 every committed row passes the CLI with --strict; no duplicates; drafts
     assert.equal(r.status, "draft");
     // relock10 (S44b, OWNER APPROVED entry 189): Thai, or EN / ZH for the five systems with item_name; each row's own script rule
     assert.ok(r.lang === "th" || (["en", "zh"].includes(r.lang) && ["tarot", "birthday", "zodiac", "palm", "face", "astro", "compat", "iching", "compatn", "dream", "pet", "taksa", "lek7",
-      "numbers", "planner", "luckycolor", "lifegraph", "fengshui"].includes(r.system)), // relock18, relock19, relock20
+      "numbers", "planner", "luckycolor", "lifegraph", "fengshui", "bazi"].includes(r.system)), // relock18, relock19, relock20; relock23: bazi
       r.row_id); // relock15, relock16 (+ dream)
     if (r.lang !== "th") assert.ok(typeof r.item_name === "string" && r.item_name.trim() !== "" && !d.devNote(r.item_name, r.lang), r.row_id);
     assert.ok(typeof r.item_th === "string" && r.item_th.trim() !== "", r.row_id);

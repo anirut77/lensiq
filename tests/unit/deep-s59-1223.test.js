@@ -31,6 +31,11 @@
 //   only by the bazi entries (sha 8d547db1 -> bd217845). Exact values stay exact values; no regex, cap or rule changed; nothing loosened. The change
 //   itself is locked in tests/unit/deep-bazi-th-1226.test.js. No row text. T1 bazi has the Thai file only (the other eighteen keep th / en / zh); the
 //   importer sha pin follows the bazi entries.
+// RE-LOCK relock5 (2026-12-26, lane K deep-bazi-enzh-1226, owner inbox 218; ~/LENSIQ-field/evals/deep-s59-1223/relock5/):
+//   the pinned counts, row totals, byte totals, digests and system / language lists follow the import of the 308 English + Chinese BaZi rows (154 EN +
+//   154 ZH, system bazi; rows 18656 -> 18964, rows bytes 32669791 -> 33014344, deep/ files 33137689 bytes under the 36 MiB cap); every row of main byte-identical;
+//   the importer is unchanged (sha bd217845). Exact values stay exact values; no regex, cap or rule changed; nothing loosened.
+//   T1 bazi has th / en / zh like the other seventeen (154 + 154 rows), rows 18964. The change itself is locked in tests/unit/deep-bazi-enzh-1226.test.js. No row text.
 const test = require("node:test");
 const assert = require("node:assert/strict");
 const fs = require("node:fs");
@@ -74,7 +79,7 @@ const items = (s, l) => new Set(ROWS.filter(r => r.system === s && r.lang === l)
 
 test("T1 18 systems, all with EN / ZH; counts per system x language; rejects and missing as on main; EN / ZH ids", () => {
   assert.deepEqual(Object.keys(INDEX.files), ALL);
-  for (const s of ALL) assert.deepEqual(Object.keys(INDEX.files[s]), s === "bazi" ? ["th"] : ["th", "en", "zh"], s); // relock3 (lane C): bazi Thai only
+  for (const s of ALL) assert.deepEqual(Object.keys(INDEX.files[s]), ["th", "en", "zh"], s); // relock3 (lane C): bazi Thai only; relock5: bazi has th / en / zh too
   assert.deepEqual(EIGHTEEN.concat(["bazi"]).sort(), ALL.slice().sort()); // relock3 (lane C): + bazi
   const c = (s, l) => ROWS.filter(r => r.system === s && r.lang === l).length;
   assert.deepEqual(ALL.map(s => c(s, "th")), [1092, 56, 84, 267, 348, 207, 147, 210, 153, 384, 63, 324, 99, 96, 252, 624, 147, 1623, 154], "Thai as on main");
@@ -82,7 +87,8 @@ test("T1 18 systems, all with EN / ZH; counts per system x language; rejects and
     [210, 210], [321, 321], [147, 147]], "the ten older EN / ZH sets unchanged");
   assert.deepEqual(FOUR.concat(THREE).map(s => [c(s, "en"), c(s, "zh")]), [[146, 147], [381, 384], [63, 63], [621, 623], [252, 252], [99, 99], [96, 96]]);
   assert.deepEqual([c("fengshui", "en"), c("fengshui", "zh")], [1623, 1623], "541 ids x 3 areas per language");
-  assert.equal(ROWS.length, 18656); assert.equal(MAN.totals.rows, 18656);
+  assert.deepEqual([c("bazi", "en"), c("bazi", "zh")], [154, 154]); // relock5
+  assert.equal(ROWS.length, 18964); assert.equal(MAN.totals.rows, 18964); // relock5
   const rej = MAN.import.rejected, by = {};
   assert.equal(rej.length, 26);
   for (const x of rej) {
@@ -98,8 +104,10 @@ test("T1 18 systems, all with EN / ZH; counts per system x language; rejects and
   const ms = {};
   for (const k of MAN.import.missing) { const s = String(k).split(".")[0]; ms[s] = (ms[s] || 0) + 1; }
   assert.deepEqual(ms, { face: 9, pet: 13, taksa: 3, dream: 6, numbers: 94 }, "as on main: no feng shui key");
-  const old = ROWS.filter(r => r.lang !== "th" && r.system !== "fengshui").map(r => r.row_id);
+  const old = ROWS.filter(r => r.lang !== "th" && r.system !== "fengshui" && r.system !== "bazi").map(r => r.row_id); // relock5: bazi has its own line below
   assert.equal(old.length, 9080); assert.equal(idDigest(old), "LSW3KRz5S71zdx9x0DesNP", "the other EN / ZH ids as on main");
+  const bzx = ROWS.filter(r => r.lang !== "th" && r.system === "bazi").map(r => r.row_id); // relock5: the 308 bazi EN / ZH ids
+  assert.equal(bzx.length, 308); assert.equal(idDigest(bzx), "B0UgxV_u73-RAMLR0f13KO");
   const fsx = ROWS.filter(r => r.lang !== "th" && r.system === "fengshui").map(r => r.row_id);
   assert.equal(fsx.length, 3246); assert.equal(idDigest(fsx), "9aBI76VJgW4o99VjXpkOvk");
   for (const l of ["en", "zh"]) assert.deepEqual([...items("fengshui", l)].sort(), [...items("fengshui", "th")].sort(), "fengshui " + l);
@@ -125,7 +133,7 @@ test("T2 caps unchanged; every file of main byte-identical; the feng shui EN / Z
     zodiac: "ItAhicse1ASoUw_YAByIlY", palm: "YkCsw7CBsK8tGRxMl8A7Zl", face: "WEKrb6_SkoKklNrXcQi9Hy", astro: "sGXUzQAIxuRbBR8IAjS4ut",
     compat: "DbbXRFYFBL0elNvBX0ODZ4", iching: "qP-Z3sT0TR6D9UnRQ7rOG3", pet: "lcL-s5PXc8ylVE6RRkupgv", taksa: "Stvg4416nc6vGBArbf2KBT",
     lek7: "g0nkYjcghN6QTZFuSZAq3u", dream: "SoxMHYZgoodx83j97TPIgu", luckycolor: "lmyBJIaG7nwbblGNz5dMOe", lifegraph: "g_C-HPx2w_n5NVfiU3s9lm",
-    // relock3 (lane C): + bazi
+    // relock3 (lane C): + bazi; relock5: the bazi EN / ZH ids are pinned in T1
     planner: "jHXmqsg9qvxeQZWfx0SzwA", numbers: "AD52wsYqHfaljEzm-ulZCl", compatn: "MX0DfF-lVDm45U0YT_2syP", fengshui: "75L85HDRqC9X0NwK72xndd", bazi: "sNOTqd1guB7Q0e-SQuZigo" },
   "Thai as on main 50bc02a3");
   assert.deepEqual(Object.fromEntries(TEN.map(s => [s, digest(s, ["en", "zh"])])), { tarot: "Nz0iZLobiDO8PicYWg8zhE",

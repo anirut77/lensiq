@@ -1,0 +1,5 @@
+# locked 2026-12-26T10:43:09Z (tools/eval-guard.mjs lock, 2 files)
+c76ee66262ca7b1831627bb5314248197e2c076cd88486b9e30079701ff82702  deep-bazi-enzh-1226.test.js
+02f6fadeb222d47f186994aaaa9f43585e8210414da166efb916ec990f1f70b3  NOTE.txt
+c76ee66262ca7b1831627bb5314248197e2c076cd88486b9e30079701ff82702  tests/unit/deep-bazi-enzh-1226.test.js  # repo file (same commit as lock 2026-12-26T10:43:09Z; field: ~/LENSIQ-field/evals/deep-bazi-enzh-1226/deep-bazi-enzh-1226.test.js)
+# field only NOTE.txt (lock 2026-12-26T10:43:09Z: no repo file uses it)
