@@ -114,3 +114,9 @@ dd76a168afd8dba5e49e7f036b73b0e7353dd6baac6003e3b4a4d410abaaa840  relock15/REASO
 5ce8da1b23b0e1e7adef6c96fd83bf9e3e1ac4da6fb3a8413f534b594d5e901a  relock19/REASON.txt
 5c51c11e4ddfc4f85363c9f191c941f2d0c583f06b55635afa02521c1c4454a7  tests/unit/deep-s42l-1219.test.js  # repo file (same commit as lock 2026-12-26T07:33:04Z; field: ~/LENSIQ-field/evals/deep-s42l-1219/relock19/tests/unit/deep-s42l-1219.test.js)
 # field only relock19/REASON.txt (lock 2026-12-26T07:33:04Z: no repo file uses it)
+# RE-LOCK relock20 (2026-12-26, lane K deep-bazi-enzh-1226, owner inbox 218): the pinned counts, row totals, byte totals, digests and lists follow the import of the 308 EN + ZH BaZi rows (rows 18656 -> 18964); value only ... full reason: ~/LENSIQ-field/evals/deep-s42l-1219/relock20/REASON.txt
+# locked 2026-12-26T10:59:02Z (tools/eval-guard.mjs lock, 2 files)
+2e9cb3c108a27926c08c165ef86d0b011be1ff4b877807b28dae7672dc7f19a2  relock20/tests/unit/deep-s42l-1219.test.js
+53adec31a9a4a67346dadb0c5d490297f692e973db0123a55099ae318b78f76f  relock20/REASON.txt
+2e9cb3c108a27926c08c165ef86d0b011be1ff4b877807b28dae7672dc7f19a2  tests/unit/deep-s42l-1219.test.js  # repo file (same commit as lock 2026-12-26T10:59:02Z; field: ~/LENSIQ-field/evals/deep-s42l-1219/relock20/tests/unit/deep-s42l-1219.test.js)
+# field only relock20/REASON.txt (lock 2026-12-26T10:59:02Z: no repo file uses it)

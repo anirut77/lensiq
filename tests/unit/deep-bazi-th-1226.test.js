@@ -11,6 +11,12 @@
 //   B2 no bazi row rejected; the 26 rejects and the 125 gaps of main unchanged
 //   B3 importer changed only by the bazi entries (pinned); the 154 rows pass --strict alone; no developer-note label
 //   B4 manifest / index follow the files; deep/ within the unchanged 32 MiB cap
+// RE-LOCK relock2 (2026-12-26, lane K deep-bazi-enzh-1226, owner inbox 218; ~/LENSIQ-field/evals/deep-bazi-th-1226/relock2/):
+//   the pinned counts, row totals, byte totals, digests and system / language lists follow the import of the 308 English + Chinese BaZi rows (154 EN +
+//   154 ZH, system bazi; rows 18656 -> 18964, rows bytes 32669791 -> 33014344, deep/ files 33137689 bytes under the 36 MiB cap); every row of main byte-identical;
+//   the importer is unchanged (sha bd217845). Exact values stay exact values; no regex, cap or rule changed; nothing loosened.
+//   B1 / B3 count only the Thai bazi rows (system bazi, lang th) and the rows of main other than bazi; B4 the bazi languages are th / en / zh and the totals are those of the
+//   import. The change itself is locked in tests/unit/deep-bazi-enzh-1226.test.js. No row text.
 const test = require("node:test");
 const assert = require("node:assert/strict");
 const fs = require("node:fs");
@@ -33,7 +39,7 @@ for (const [system, L] of Object.entries(INDEX.files)) for (const [lang, A] of O
   }
 }
 const pin = rows => short(rows.map(([r]) => r.row_id + "\0" + JSON.stringify(r)).sort().join("\n"));
-const BZ = ROWS.filter(([, k]) => k.system === "bazi"), OLD = ROWS.filter(([, k]) => k.system !== "bazi");
+const BZ = ROWS.filter(([, k]) => k.system === "bazi" && k.lang === "th"), OLD = ROWS.filter(([, k]) => k.system !== "bazi");
 const G10 = ["BJ", "JC", "SS", "SG", "PC", "ZC", "QS", "ZG", "PY", "ZY"], EL = ["wood", "fire", "earth", "metal", "water"];
 
 test("B1 154 new Thai rows; every row of main byte-identical", () => {
@@ -90,9 +96,9 @@ test("B4 manifest / index follow the files; within 36 MiB", () => {
     assert.deepEqual([f.bytes, f.sha256], [b.length, sha(b)], f.path);
     assert.equal(INDEX.files[s][l][a], f.path + "?v=" + sha(b).slice(0, 12));
   }
-  assert.deepEqual(Object.keys(MAN.systems.bazi.langs), ["th"]);
-  assert.equal(MAN.totals.rows, 18656); assert.equal(MAN.totals.bytes, total); assert.equal(total, 32669791);
-  assert.equal(total - 32336759, 333032, "the bazi files, 333,032 bytes");
+  assert.deepEqual(Object.keys(MAN.systems.bazi.langs), ["th", "en", "zh"]);
+  assert.equal(MAN.totals.rows, 18964); assert.equal(MAN.totals.bytes, total); assert.equal(total, 33014344);
+  assert.equal(total - 32336759 - 344553, 333032, "the Thai bazi files, 333,032 bytes (+ 344,553 EN / ZH)");
   const all = total + ["index.json", "manifest.json"].reduce((n, f) => n + fs.statSync(path.join(DEEP, f)).size, 0);
-  assert.equal(all, 32789188); assert.ok(all <= 36 * 1024 * 1024); assert.equal(36 * 1024 * 1024 - all, 4959548);
+  assert.equal(all, 33137689); assert.ok(all <= 36 * 1024 * 1024); assert.equal(36 * 1024 * 1024 - all, 4611047);
 });

@@ -59,6 +59,12 @@
 //   -> 18656, rows bytes 32336759 -> 32669791 (deep/ files 32789188 bytes, cap 33554432 unchanged); every row of main byte-identical; the importer changed
 //   only by the bazi entries (sha 8d547db1 -> bd217845). Exact values stay exact values; no regex, cap or rule changed; nothing loosened. The change
 //   itself is locked in tests/unit/deep-bazi-th-1226.test.js. No row text.
+// RE-LOCK relock12 (2026-12-26, lane K deep-bazi-enzh-1226, owner inbox 218; ~/LENSIQ-field/evals/deep-s46-1220/relock12/):
+//   the pinned counts, row totals, byte totals, digests and system / language lists follow the import of the 308 English + Chinese BaZi rows (154 EN +
+//   154 ZH, system bazi; rows 18656 -> 18964, rows bytes 32669791 -> 33014344, deep/ files 33137689 bytes under the 36 MiB cap); every row of main byte-identical;
+//   the importer is unchanged (sha bd217845). Exact values stay exact values; no regex, cap or rule changed; nothing loosened.
+//   T1 bazi has 154 EN + 154 ZH rows (new exact line), rows 18964, the committed EN / ZH id set (12634 ids) with its digest. The change itself is locked in tests/unit/deep-
+//   bazi-enzh-1226.test.js. No row text.
 const test = require("node:test");
 const assert = require("node:assert/strict");
 const fs = require("node:fs");
@@ -93,8 +99,9 @@ test("T1 counts per system x language; rejects per system x language and by rule
   assert.deepEqual(["pet", "taksa", "lek7", "numbers"].map(s => [c(s, "en"), c(s, "zh")]), [[146, 147], [381, 384], [63, 63], [621, 623]]); // relock6 (S56), relock7
   assert.deepEqual(["planner", "luckycolor", "lifegraph"].map(s => [c(s, "en"), c(s, "zh")]), [[252, 252], [99, 99], [96, 96]]); // relock7 (S57)
   assert.deepEqual([c("fengshui", "en"), c("fengshui", "zh")], [1623, 1623]); // relock8 (S59)
-  assert.equal(ROWS.length, 18656); // relock4, relock5; relock6 (S56); relock7 (S57); relock8 (S59)
-  assert.equal(MAN.totals.rows, 18656); // relock6 (S56); relock7 (S57); relock8 (S59)
+  assert.deepEqual([c("bazi", "en"), c("bazi", "zh")], [154, 154]); // relock12
+  assert.equal(ROWS.length, 18964); // relock4, relock5; relock6 (S56); relock7 (S57); relock8 (S59); relock12
+  assert.equal(MAN.totals.rows, 18964); // relock6 (S56); relock7 (S57); relock8 (S59); relock12
   assert.equal(MAN.import.rejected.length, 26); // relock4, relock5 (+ 18 Thai fengshui); relock1: + 11 Thai compatn rows; relock6 (S56); relock7 (S57)
   const cn = MAN.import.rejected.filter(x => /^compatn\..*\.na$/.test(x.row_id));
   assert.equal(cn.length, 21); // relock2 (S48), relock4 (S52)
@@ -118,8 +125,8 @@ test("T1 counts per system x language; rejects per system x language and by rule
     []); // relock2: the 2 fixlang orphans came back with fixed ids (fixlang3)
   assert.equal(MAN.import.missing.length, 125); // relock4, relock5 (+ 27 fengshui); relock1: + 11 compatn keys; relock6 (S56); relock7 (S57)
   const ids = ROWS.filter(r => r.lang !== "th").map(r => r.row_id).sort();
-  assert.equal(ids.length, 12326); // relock4, relock6, relock7, relock8
-  assert.equal(crypto.createHash("sha256").update(ids.join("\n")).digest("base64url").slice(0, 22), "eo71MZuJFc5uGjBSlfmyEX"); // relock4, relock6, relock7, relock8
+  assert.equal(ids.length, 12634); // relock4, relock6, relock7, relock8; relock12: + 308 bazi
+  assert.equal(crypto.createHash("sha256").update(ids.join("\n")).digest("base64url").slice(0, 22), "uD_GHzqFfmHgn_obck3w_Z"); // relock4, relock6, relock7, relock8; relock12
 });
 
 test("T2 every committed EN / ZH row is clean under R07 / R08 / R09 / R13 / R14; no rejected id committed", async () => {

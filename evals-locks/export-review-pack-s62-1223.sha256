@@ -8,3 +8,9 @@
 b92b65c513fc1534bf46f6f6fc02a7b56feacb9ba40dc6cef24251f0eebe96a5  relock1/REASON.txt
 9e879f761863b44eedc47d4d79c57122dc2b7927cd09c247b43e667fe24c7685  tests/unit/export-review-pack-s62-1223.test.js  # repo file (same commit as lock 2026-12-25T21:44:44Z; field: ~/LENSIQ-field/evals/export-review-pack-s62-1223/relock1/tests/unit/export-review-pack-s62-1223.test.js)
 # field only relock1/REASON.txt (lock 2026-12-25T21:44:44Z: no repo file uses it)
+# RE-LOCK relock2 (2026-12-26, lane K deep-bazi-enzh-1226, owner inbox 218): the pinned counts, row totals, byte totals, digests and lists follow the import of the 308 EN + ZH BaZi rows (rows 18656 -> 18964); value only ... full reason: ~/LENSIQ-field/evals/export-review-pack-s62-1223/relock2/REASON.txt
+# locked 2026-12-26T10:59:03Z (tools/eval-guard.mjs lock, 2 files)
+fa3e25448d886a9541b4855089ec2f0da3b5477758c2a0bf62dc212bc1acc6c4  relock2/tests/unit/export-review-pack-s62-1223.test.js
+330afa1c34323e9c788a0a27580b31e3969833438e8ef69e632d9bbe9193569f  relock2/REASON.txt
+fa3e25448d886a9541b4855089ec2f0da3b5477758c2a0bf62dc212bc1acc6c4  tests/unit/export-review-pack-s62-1223.test.js  # repo file (same commit as lock 2026-12-26T10:59:03Z; field: ~/LENSIQ-field/evals/export-review-pack-s62-1223/relock2/tests/unit/export-review-pack-s62-1223.test.js)
+# field only relock2/REASON.txt (lock 2026-12-26T10:59:03Z: no repo file uses it)

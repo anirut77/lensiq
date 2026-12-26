@@ -11,6 +11,12 @@
 //   ~/LENSIQ-field/evals/export-review-pack-s62-1223/relock1/):
 //   U5 the real library holds 19 systems (bazi, Thai only): 55 CSVs; the two languages bazi lacks are the exact missing list. Nothing loosened.
 //   U6 the tool is dependency-free, never launches a browser, never writes inside the repo by default
+// RE-LOCK relock2 (2026-12-26, lane K deep-bazi-enzh-1226, owner inbox 218; ~/LENSIQ-field/evals/export-review-pack-s62-1223/relock2/):
+//   the pinned counts, row totals, byte totals, digests and system / language lists follow the import of the 308 English + Chinese BaZi rows (154 EN +
+//   154 ZH, system bazi; rows 18656 -> 18964, rows bytes 32669791 -> 33014344, deep/ files 33137689 bytes under the 36 MiB cap); every row of main byte-identical;
+//   the importer is unchanged (sha bd217845). Exact values stay exact values; no regex, cap or rule changed; nothing loosened.
+//   U5 54 -> 57 CSVs (19 systems x 3 languages), every system has all three languages, nothing missing. The change itself is locked in tests/unit/deep-bazi-enzh-1226.test.js.
+//   No row text.
 const test = require("node:test");
 const assert = require("node:assert/strict");
 const fs = require("node:fs");
@@ -128,12 +134,12 @@ test("U5 real deep/: 54 CSVs, rows equal the manifest per system x language", as
   const man = JSON.parse(fs.readFileSync(path.join(ROOT, "deep", "manifest.json"), "utf8"));
   const idx = JSON.parse(fs.readFileSync(path.join(ROOT, "deep", "index.json"), "utf8"));
   const systems = Object.keys(man.systems);
-  assert.equal(systems.length, 19); // relock1 (lane C): + bazi, Thai only
+  assert.equal(systems.length, 19); // relock1 (lane C): + bazi, Thai only; relock2: th / en / zh
   assert.deepEqual(Object.keys(idx.files).sort(), systems.slice().sort());
   const csvs = fs.readdirSync(o).filter(f => f.endsWith(".csv"));
-  assert.equal(csvs.length, 55); // relock1 (lane C): 18 systems x 3 + bazi x 1
+  assert.equal(csvs.length, 57); // relock1 (lane C): 18 systems x 3 + bazi x 1; relock2: 19 systems x 3
   let total = 0;
-  for (const s of systems) for (const l of s === "bazi" ? ["th"] : ["th", "en", "zh"]) {
+  for (const s of systems) for (const l of ["th", "en", "zh"]) { // relock2: bazi has th / en / zh
     const want = man.systems[s].langs[l].rows;
     const rows = parseCsv(fs.readFileSync(path.join(o, `deep-review-${s}-${l}.csv`), "utf8"));
     assert.equal(rows.length - 1, want, `${s} ${l}`);
@@ -141,7 +147,7 @@ test("U5 real deep/: 54 CSVs, rows equal the manifest per system x language", as
     total += want;
   }
   assert.equal(total, sum.totalRows);
-  assert.deepEqual(sum.missing, [{ system: "bazi", lang: "en" }, { system: "bazi", lang: "zh" }]); // relock1 (lane C): bazi is Thai only (was: nothing missing)
+  assert.deepEqual(sum.missing, []); // relock1 (lane C): bazi was Thai only (missing en, zh); relock2: nothing missing again
 });
 
 test("U6 dependency-free, no browser, default output outside the repo", () => {

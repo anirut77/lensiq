@@ -73,6 +73,12 @@
 //   -> 18656, rows bytes 32336759 -> 32669791 (deep/ files 32789188 bytes, cap 33554432 unchanged); every row of main byte-identical; the importer changed
 //   only by the bazi entries (sha 8d547db1 -> bd217845). Exact values stay exact values; no regex, cap or rule changed; nothing loosened. The change
 //   itself is locked in tests/unit/deep-bazi-th-1226.test.js. No row text.
+// RE-LOCK relock14 (2026-12-26, lane K deep-bazi-enzh-1226, owner inbox 218; ~/LENSIQ-field/evals/deep-s45-1220/relock14/):
+//   the pinned counts, row totals, byte totals, digests and system / language lists follow the import of the 308 English + Chinese BaZi rows (154 EN +
+//   154 ZH, system bazi; rows 18656 -> 18964, rows bytes 32669791 -> 33014344, deep/ files 33137689 bytes under the 36 MiB cap); every row of main byte-identical;
+//   the importer is unchanged (sha bd217845). Exact values stay exact values; no regex, cap or rule changed; nothing loosened.
+//   T1 bazi has 154 EN + 154 ZH rows (new exact line) and the rows are 18964; T3 the digest of bazi covers all languages. The change itself is locked in tests/unit/deep-bazi-
+//   enzh-1226.test.js. No row text.
 const test = require("node:test");
 const assert = require("node:assert/strict");
 const fs = require("node:fs");
@@ -115,8 +121,9 @@ test("T1 Thai counts unchanged from S42p; EN / ZH counts; only EN / ZH R08 / R09
   assert.deepEqual(["pet", "taksa", "lek7", "numbers"].map(s => [lc(s, "en"), lc(s, "zh")]), [[146, 147], [381, 384], [63, 63], [621, 623]]); // relock8 (S56), relock9
   assert.deepEqual(["planner", "luckycolor", "lifegraph"].map(s => [lc(s, "en"), lc(s, "zh")]), [[252, 252], [99, 99], [96, 96]]); // relock9 (S57)
   assert.deepEqual([lc("fengshui", "en"), lc("fengshui", "zh")], [1623, 1623]); // relock10 (S59)
-  assert.equal(ROWS.length, 18656); // relock6, relock7; relock8 (S56); relock9 (S57); relock10 (S59)
-  assert.equal(MAN.totals.rows, 18656); // relock8 (S56); relock9 (S57); relock10 (S59)
+  assert.deepEqual([lc("bazi", "en"), lc("bazi", "zh")], [154, 154]); // relock14
+  assert.equal(ROWS.length, 18964); // relock6, relock7; relock8 (S56); relock9 (S57); relock10 (S59); relock14
+  assert.equal(MAN.totals.rows, 18964); // relock8 (S56); relock9 (S57); relock10 (S59); relock14
   assert.equal(MAN.import.rejected.length, 26); // relock6, relock7 (+ 18 Thai fengshui); relock3: + 11 Thai compatn rows; relock8 (S56); relock9 (S57)
   const fsr = MAN.import.rejected.filter(x => /^fengshui\..*\.na$/.test(x.row_id)); // relock7 (S54): the Thai fengshui rejects, R07 / R08 / R09 only
   assert.equal(fsr.length, 0); // relock9 (S57): fix10 replaced all 18
@@ -148,7 +155,7 @@ test("T3 per-system digests of the S45 import", () => {
     pet: "X3yWgtzVlAq_8jgMLvnRHb", taksa: "P5jnqqw2oPe54_APAzJQqT", lek7: "B09LqlDHNY1Ot8e_HCK-3P", dream: "Tv352YVLpCxmG_Msm-nJSR",
     luckycolor: "SlS3sUOrfyMy8HXGe7hzc1", lifegraph: "D_aSgSNCUUbkpKCif5tjmq", planner: "pW6c1J26d63h2QCHrHO2P1", numbers: "CVLs79912Sh3C7IkY-VsuW",
     // relock13 (lane C): + bazi; relock3; relock5; relock6: tarot / birthday / dream / compatn; relock7: + fengshui; relock9 (S57)
-    compatn: "NEHxP5y9_6uGEXEfFLzdsB", fengshui: "7AkpD_JvefZfYG39NG6kRB", bazi: "sNOTqd1guB7Q0e-SQuZigo" };
+    compatn: "NEHxP5y9_6uGEXEfFLzdsB", fengshui: "7AkpD_JvefZfYG39NG6kRB", bazi: "OxSTXAA0RgLaDMxhm5qA4w" }; // relock14: bazi with its EN / ZH rows
   const got = {};
   for (const [s, L] of Object.entries(INDEX.files)) {
     const h = crypto.createHash("sha256");

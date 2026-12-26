@@ -17,6 +17,12 @@
 //   only by the bazi entries (sha 8d547db1 -> bd217845). Exact values stay exact values; no regex, cap or rule changed; nothing loosened. The change
 //   itself is locked in tests/unit/deep-bazi-th-1226.test.js. No row text. F1 the rows of main other than the 149 fix10 rows are now 18507 (the 18353 of
 //   main + the 154 bazi rows), F3 importer sha, F4 totals. First relock of this phase.
+// RE-LOCK relock3 (2026-12-26, lane K deep-bazi-enzh-1226, owner inbox 218; ~/LENSIQ-field/evals/deep-fix10-1225/relock3/):
+//   the pinned counts, row totals, byte totals, digests and system / language lists follow the import of the 308 English + Chinese BaZi rows (154 EN +
+//   154 ZH, system bazi; rows 18656 -> 18964, rows bytes 32669791 -> 33014344, deep/ files 33137689 bytes under the 36 MiB cap); every row of main byte-identical;
+//   the importer is unchanged (sha bd217845). Exact values stay exact values; no regex, cap or rule changed; nothing loosened.
+//   F1 the rows other than the 149 fix10 rows are now 18815 (18353 + 154 Thai + 308 EN / ZH bazi rows); F4 totals. The change itself is locked in tests/unit/deep-bazi-
+//   enzh-1226.test.js. No row text.
 const test = require("node:test");
 const assert = require("node:assert/strict");
 const fs = require("node:fs");
@@ -76,7 +82,7 @@ test("F1 149 new EN / ZH rows; every row of main byte-identical", () => {
   assert.equal(IDS.length, 149); assert.equal(FRESH.size, 149);
   const neu = ROWS.filter(([r]) => FRESH.has(r.row_id)), old = ROWS.filter(([r]) => !FRESH.has(r.row_id));
   assert.equal(neu.length, 149); assert.equal(pin(neu), "rOxH9M1qRYgPrKjKBX_ct9");
-  assert.equal(old.length, 18507); assert.equal(pin(old), "mqZpmHtShrH_bY1OoNsJEh", "main's rows as they were, + the 154 bazi rows (relock1)");
+  assert.equal(old.length, 18815); assert.equal(pin(old), "-T07bsrmq5Bskf6I2acXc_", "main's rows as they were, + the 154 Thai + 308 EN / ZH bazi rows (relock1, relock3)");
 });
 
 test("F2 the 26 rejects left; no bare ambiguous EN / ZH id; 125 coverage gaps", () => {
@@ -114,6 +120,6 @@ test("F4 manifest / index follow the files; within 36 MiB", () => {
     assert.deepEqual([f.bytes, f.sha256], [b.length, sha(b)], f.path);
     assert.equal(INDEX.files[s][l][a], f.path + "?v=" + sha(b).slice(0, 12));
   }
-  assert.equal(MAN.totals.rows, 18656); assert.equal(MAN.totals.bytes, total); assert.equal(total, 32669791);
+  assert.equal(MAN.totals.rows, 18964); assert.equal(MAN.totals.bytes, total); assert.equal(total, 33014344);
   assert.ok(total + ["index.json", "manifest.json"].reduce((n, f) => n + fs.statSync(path.join(DEEP, f)).size, 0) <= 36 * 1024 * 1024);
 });

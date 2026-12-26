@@ -35,6 +35,12 @@
 //   -> 18656, rows bytes 32336759 -> 32669791 (deep/ files 32789188 bytes, cap 33554432 unchanged); every row of main byte-identical; the importer changed
 //   only by the bazi entries (sha 8d547db1 -> bd217845). Exact values stay exact values; no regex, cap or rule changed; nothing loosened. The change
 //   itself is locked in tests/unit/deep-bazi-th-1226.test.js. No row text. the importer sha pin follows the bazi entries.
+// RE-LOCK relock5 (2026-12-26, lane K deep-bazi-enzh-1226, owner inbox 218; ~/LENSIQ-field/evals/deep-s57-1222/relock5/):
+//   the pinned counts, row totals, byte totals, digests and system / language lists follow the import of the 308 English + Chinese BaZi rows (154 EN +
+//   154 ZH, system bazi; rows 18656 -> 18964, rows bytes 32669791 -> 33014344, deep/ files 33137689 bytes under the 36 MiB cap); every row of main byte-identical;
+//   the importer is unchanged (sha bd217845). Exact values stay exact values; no regex, cap or rule changed; nothing loosened.
+//   T1 the index has th / en / zh for bazi too (data only), bazi has 154 + 154 rows, rows 18964. The change itself is locked in tests/unit/deep-bazi-enzh-1226.test.js. No row
+//   text.
 const test = require("node:test");
 const assert = require("node:assert/strict");
 const fs = require("node:fs");
@@ -77,7 +83,7 @@ const items = (s, l) => new Set(ROWS.filter(r => r.system === s && r.lang === l)
 
 test("T1 18 systems, seventeen with EN / ZH; counts per system x language; rejects per system x language x rule; missing; EN / ZH ids", () => {
   assert.deepEqual(Object.keys(INDEX.files), ALL);
-  for (const s of ALL) assert.deepEqual(Object.keys(INDEX.files[s]), SEVENTEEN.concat(["fengshui"]).includes(s) ? ["th", "en", "zh"] : ["th"], s); // relock1 (S59)
+  for (const s of ALL) assert.deepEqual(Object.keys(INDEX.files[s]), SEVENTEEN.concat(["fengshui", "bazi"]).includes(s) ? ["th", "en", "zh"] : ["th"], s); // relock1 (S59); relock5
   const c = (s, l) => ROWS.filter(r => r.system === s && r.lang === l).length;
   assert.deepEqual(ALL.map(s => c(s, "th")), [1092, 56, 84, 267, 348, 207, 147, 210, 153, 384, 63, 324, 99, 96, 252, 624, 147, 1623, 154],
     "Thai as on main except fengshui (fix10 + new3)");
@@ -85,7 +91,8 @@ test("T1 18 systems, seventeen with EN / ZH; counts per system x language; rejec
     [210, 210], [321, 321], [147, 147]], "the ten older EN / ZH sets unchanged");
   assert.deepEqual(FOUR.map(s => [c(s, "en"), c(s, "zh")]), [[146, 147], [381, 384], [63, 63], [621, 623]]);
   assert.deepEqual(THREE.map(s => [c(s, "en"), c(s, "zh")]), [[252, 252], [99, 99], [96, 96]]);
-  assert.equal(ROWS.length, 18656); assert.equal(MAN.totals.rows, 18656); // relock1 (S59)
+  assert.deepEqual([c("bazi", "en"), c("bazi", "zh")], [154, 154]); // relock5
+  assert.equal(ROWS.length, 18964); assert.equal(MAN.totals.rows, 18964); // relock1 (S59); relock5
   const rej = MAN.import.rejected, by = {};
   assert.equal(rej.length, 26);
   for (const x of rej) {

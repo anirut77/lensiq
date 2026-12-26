@@ -13,6 +13,12 @@
 // RE-LOCK relock2 (2026-12-26, lane C deep-bazi-th-1226, branch integ-deep-bazi-th-1226 on main 13ada87e, owner inbox 216;
 //   ~/LENSIQ-field/evals/polish-s66b-1224/relock2/):
 //   P3 the base total + 333032 bytes (the 154 Thai BaZi rows, no feng shui row); the 16-byte window and every feng shui pin unchanged. Nothing loosened.
+// RE-LOCK relock4 (2026-12-26, lane K deep-bazi-enzh-1226, owner inbox 218; ~/LENSIQ-field/evals/polish-s66b-1224/relock4/):
+//   the pinned counts, row totals, byte totals, digests and system / language lists follow the import of the 308 English + Chinese BaZi rows (154 EN +
+//   154 ZH, system bazi; rows 18656 -> 18964, rows bytes 32669791 -> 33014344, deep/ files 33137689 bytes under the 36 MiB cap); every row of main byte-identical;
+//   the importer is unchanged (sha bd217845). Exact values stay exact values; no regex, cap or rule changed; nothing loosened.
+//   P3 the base total gains the 344553 bytes of the 308 bazi EN / ZH rows (no feng shui row); the 16-byte window and every feng shui pin unchanged. The change itself is
+//   locked in tests/unit/deep-bazi-enzh-1226.test.js. No row text.
 const test = require("node:test");
 const assert = require("node:assert/strict");
 const fs = require("node:fs");
@@ -53,7 +59,8 @@ const EDITED = { // the two files after the edit (one row each)
   "fengshui/en/overview.json": "ba01d2c6760bc8fa40754f16cc3351ebe627f2673931cbbde8d115aa07464602",
   "fengshui/zh/money.json": "3dff5ed1e214093f4bc648170538fa307eea8884c147a0bc569b09b8cb490e40"
 };
-const MAIN_TOTAL = 32142514 + 194244 + 333032; // manifest totals.bytes on main 39b6854c + the 149 fix10 rows (relock1) + the 154 bazi rows (relock2); the 16-byte window is unchanged
+// relock4: + the 308 bazi EN / ZH rows (344553 bytes); the 16-byte window is unchanged
+const MAIN_TOTAL = 32142514 + 194244 + 333032 + 344553; // main 39b6854c + the 149 fix10 rows (relock1) + the 154 bazi rows (relock2)
 
 test("P1 no EN feng shui row says 'guest room'; no ZH feng shui row says 钱财; the two edited rows keep every field", () => {
   let en = 0, zh = 0;
