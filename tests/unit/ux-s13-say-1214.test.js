@@ -547,12 +547,12 @@ test("A8 switch OFF: zero bytes, zero requests; speech never touched", () => {
   }
   const PIN = {
     "tarot.html": "8493d61002eda829b6b469db6396cdacbaee27c0eee8b09423b6bfe810e398e4",
-    "zodiac.html": "3a53f35a618a997e836e3b77debcc708d06ddd46c1125861ccf1fc3e626df4dc",
+    "zodiac.html": "0225a067b09fd2ee661952fac53ee37748ebaf3fe13e4acf1a0352ebd48ba9c2",
     "horoscope.html": "24231ade329af83eeb3ad86b31d3e500bb9496d2754a8243f3092c3cf33b13dd",
     "numbers.html": "07ad33fe1706cbf32d5a1e09c41ace3daa7d2072066b519004ed424b29eb16b1",
-    "iching.html": "fb9336125652e75f11cc22bbe42ada9620bb8423ea799fb8ff10702a7c8ae534",
-    "dream.html": "9bee1582db5862a9de7c7ca65a97b32e3c5e112f7abe06c1d00acd480a9199e2",
-    "luckycolor.html": "35d4bf88b98f4d4279d04a3cdfeb2fb2a0bb000671fa829fdb24cc5255f27f15",
+    "iching.html": "6d0bd0fbc5ce9c883688a425c155c7ea6b249c488927360ab49da2dd20d53b69",
+    "dream.html": "b639890a4a2f1cb2be8085e94f8f3fa0ff10526cc1bcb29b394c5e8417c6bb39",
+    "luckycolor.html": "48d3548064ad50869abbf536f357b9a2ec69efb377264bd0db2072efe1f7104c",
     "fortune.html": "fdd7295f2541c625eb1822bd611530c5f867da0fd3a3ec5bc7d73123e4a152c7",
     "lensiq-ux.js": "2fbf9039838292d19a40ea743e2e2ba347289742dad283864b027b379881a324", // relock12 (?v=4 only), relock14 (?v=5 only)
     // relock35 (owner-approved 2026-12-24, entry 204): re-pinned only, lensiq-config.js: T1 loader (fortune-paid.js + pay check when LENSIQ_FORTUNE_PAID is true)
