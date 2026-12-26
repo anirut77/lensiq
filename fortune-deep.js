@@ -52,7 +52,7 @@
    *  iching, compat and compatn hold EN / ZH rows too; S52 (owner entry 196, 2026-12-22): dream too */
   var LANGS_OF = { tarot: LANGS, birthday: LANGS, zodiac: LANGS, palm: LANGS, face: LANGS, astro: LANGS, iching: LANGS, compat: LANGS, compatn: LANGS,
     dream: LANGS, pet: LANGS, taksa: LANGS, lek7: LANGS, numbers: LANGS,
-    planner: LANGS, luckycolor: LANGS, lifegraph: LANGS, fengshui: LANGS };
+    planner: LANGS, luckycolor: LANGS, lifegraph: LANGS, fengshui: LANGS, bazi: LANGS };
   /** up to 3 items per area (owner entry 183); the other S42i systems 1 */
   var PICK = { palm: 3, face: 3, numbers: 3, taksa: 3 };
   var MAX = { why: 400, point: 400, time: 240, action: 300, hook: 240, label: 80, points: 5, actions: 3, hooks: 2, cards: 5, cand: 24 };
