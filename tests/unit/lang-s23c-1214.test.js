@@ -22,6 +22,9 @@
 //   S11 face-reading dictionaries (en/zh-kb-face.js, en/zh-fortune-faceread.js) keep main's bytes (e2e reading-hash pins)
 //   S12 Thai sources unchanged (sha256 as on main), each changed page differs from main only in i18n ?v literals; booth notice /
 //      consent entries kept; owner wording kept; no accuracy claim added. S11 and S12 pass on main by design (guards).
+// RE-LOCK relock6 (2026-12-26, lane H integ-bazi-deep-wire-1226r on main 5468c256, OWNER-APPROVED 2026-12-26 via the coordinator;
+//   ~/LENSIQ-field/evals/lang-s23c-1214/relock6/): S12 pin only: the sha256 of lifecal-ui.js re-pinned to its new bytes (one beta-only
+//   line that loads fortune-deep.js?v=12 on the bazi page; no Thai text changed). No assertion changed, no pin removed.
 // RE-LOCK relock5 (2026-12-20, slot S43e2 integ-ux-s43e2-1220 on main ba6d06d9, OWNER-APPROVED: owner inbox entry 187, parked 161;
 //   ~/LENSIQ-field/evals/lang-s23c-1214/relock5/): S12 pin only: the sha256 of lifecal-ui.js re-pinned to its new bytes (two colour
 //   maps for the lifegraph badges and the bazi earth + metal letters, darkened the minimum for WCAG AA; the pz() line wrapped; no
@@ -171,7 +174,7 @@ test("S12 Thai sources and page text unchanged; owner wording kept; no accuracy 
     "lensiq-i18n-rt.js": "73cef8236c03e077abfad69dea4a6cc5f29e016ed3caf4e0b000640ec8730bc0",
     "lensiq-i18n.js": "d74615120907a10c82320eb8ed34ebdbf0b157ed97550459dba5cee3ddd15bcc",
     // relock5 (S43e2, owner entry 187): pin only: badge / earth + metal letter colours darkened for AA, no Thai text or logic change
-    "lifecal-ui.js": "0d8d98afccc53038b969eb5b1c26963d9a9f9a6c798ced91a1d1f6a6655ce78f",
+    "lifecal-ui.js": "4e2d335d74eed03c545da1e8856bde15032c0d1f90f69b17cbe177b4d4974f5f",
   };
   for (const [f, h] of Object.entries(SRC)) assert.equal(sha(read(f)), h, f + " as on main 45277179 (Thai source / logic)");
   // the pages: bytes as on main once every ?v literal is set aside (only ?v may move; also keeps S25b lensiq-busy.js ?v=5 apart)
