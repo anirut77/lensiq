@@ -5,3 +5,8 @@
 3af474ca17b89c240df334bbe2231273bae8a80cb8c4e065af0648f0bcd26b29  tests/unit/golive-b-1226.test.js  # repo file (same commit as lock 2026-12-25T20:47:19Z; field: ~/LENSIQ-field/evals/golive-b-1226/golive-b-1226.test.js)
 43799139801b04e6d8da9a4faee973150e8266fa15d93766e8cd4a229e7198da  tests/e2e/golive-b-1226.e2e.mjs  # repo file (same commit as lock 2026-12-25T20:47:19Z; field: ~/LENSIQ-field/evals/golive-b-1226/golive-b-1226.e2e.mjs)
 # field only NOTE.txt (lock 2026-12-25T20:47:19Z: no repo file uses it)
+# RE-LOCK relock1 (2026-12-26, owner approval 2026-12-26 (Tum, in session); full reason: /Users/Aniroot/LENSIQ-field/evals/golive-b-1226/relock1/REASON.txt)
+# locked 2026-12-26T07:30:22Z (tools/eval-guard.mjs lock, 2 files)
+0c2f6f4ec799fc2fe6e3a421b783a4dc8833c349466b0287f4e6c5258266b30a  relock1/REASON.txt
+7e55e4331cd452e9826e8a14babcee0dd7c44cfa55624efe95aa203f5a3b8465  relock1/tests/e2e/golive-b-1226.e2e.mjs
+7e55e4331cd452e9826e8a14babcee0dd7c44cfa55624efe95aa203f5a3b8465  tests/e2e/golive-b-1226.e2e.mjs  # repo file (same commit as lock 2026-12-26T07:30:22Z; field: ~/LENSIQ-field/evals/golive-b-1226/relock1/tests/e2e/golive-b-1226.e2e.mjs)

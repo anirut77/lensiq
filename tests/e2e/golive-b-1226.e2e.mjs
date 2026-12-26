@@ -73,7 +73,7 @@ export default async function ({ base, launch, check }) {
       try {
         const T = await p.evaluate(`LQPay.TEXT.th`);
         for (let i = 0; i < 5; i++) await tryPin(p, "bad" + i);
-        await p.evaluate(click(`[data-pay-plan="group"]`)); await sleep(200);
+        await p.evaluate(click(`[data-pay-plan="single-topic"]`)); await sleep(200);
         await p.evaluate(click(`[data-pay-plan="full"]`)); await sleep(200);
         await p.waitFor(`!!document.querySelector('[data-pay="staff-open"]')`, 5000);
         let m = await tryPin(p, PIN); assert(m === T.pinLocked, `after plan change: "${m}"`);
