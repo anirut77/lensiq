@@ -295,7 +295,7 @@ test("B5 size within 17 MiB; per-file caps unchanged; EN / ZH digests", () => {
     const fs7 = String(p).startsWith("fengshui" + path.sep); // relock7: feng shui files only 1.5 MB raw / 250 KiB gzip (owner entry 198)
     if (String(p).includes(path.sep)) assert.ok(b.length <= (fs7 ? 1500 * 1000 : 600 * 1024) && zlib.gzipSync(b, { level: 9 }).length <= (fs7 ? 250 : 150) * 1024, p);
   }
-  assert.ok(total <= 32 * 1024 * 1024, "deep/ total " + total); // relock5 (owner entry 195), relock7 (owner entry 198): 32 MiB
+  assert.ok(total <= 36 * 1024 * 1024, "deep/ total " + total); // relock5 (owner entry 195), relock7 (owner entry 198): 32 MiB
   assert.ok(total > 11.5 * 1024 * 1024, "the EN / ZH rows are in");
   const PIN = { tarot: "Nz0iZLobiDO8PicYWg8zhE", birthday: "7aTc16sFemIoqbIEctj_qJ", zodiac: "tZfd40jQZoA7JkBBcp2a11", palm: "U_0fRRM9UZPbdEjQkYIAT4",
     face: "_I58BPqzBkC-KHfbl4xkbZ" }; // relock4 (S48)

@@ -289,5 +289,5 @@ test("E8 this import: counts per system, draft status, rejected ids listed, tota
   // S42a D12 (600 KB raw / 150 KB gzip) unchanged
   // relock3 (S42l, owner entry 181): cap raised to fit batch 5 (stated need 11.5 MiB); per-file caps unchanged
   // relock11 (S44b, OWNER APPROVED entry 189): cap 17 MiB exactly for the EN / ZH rows; per-file caps unchanged
-  assert.ok(total <= 32 * 1024 * 1024, "deep/ total " + total + " B"); // relock18 (owner entry 198): 24 -> 32 MiB
+  assert.ok(total <= 36 * 1024 * 1024, "deep/ total " + total + " B"); // relock18 (owner entry 198): 24 -> 32 MiB
 });

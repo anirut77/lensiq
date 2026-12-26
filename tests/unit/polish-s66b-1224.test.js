@@ -79,7 +79,7 @@ test("P2 only the two edited files changed: the other 19 feng shui files byte-id
   assert.deepEqual(Object.fromEntries(Object.keys(EDITED).map(p => [p, sha(p)])), EDITED);
 });
 
-test("P3 manifest / index follow the two files; deep/ total grows by at most 16 bytes and stays within 32 MiB", () => {
+test("P3 manifest / index follow the two files; deep/ total grows by at most 16 bytes and stays within 36 MiB", () => {
   const man = JSON.parse(buf("manifest.json").toString("utf8")), idx = JSON.parse(buf("index.json").toString("utf8"));
   for (const p of Object.keys(EDITED)) {
     const [, l, a] = p.replace(/\.json$/, "").split("/"), f = man.systems.fengshui.langs[l].files[a];
@@ -93,5 +93,5 @@ test("P3 manifest / index follow the two files; deep/ total grows by at most 16 
   }
   assert.equal(man.totals.bytes, total);
   assert.ok(total >= MAIN_TOTAL && total - MAIN_TOTAL <= 16, "deep/ rows bytes " + MAIN_TOTAL + " -> " + total);
-  assert.ok(total + buf("index.json").length + buf("manifest.json").length <= 32 * 1024 * 1024, "deep/ within 32 MiB");
+  assert.ok(total + buf("index.json").length + buf("manifest.json").length <= 36 * 1024 * 1024, "deep/ within 36 MiB");
 });

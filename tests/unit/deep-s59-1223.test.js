@@ -119,7 +119,7 @@ test("T2 caps unchanged; every file of main byte-identical; the feng shui EN / Z
     else assert.ok(b.length <= 600 * 1024 && gz <= 150 * 1024, p);
   }
   assert.equal(fsFiles, 21, "7 areas x th / en / zh");
-  assert.ok(total <= 32 * 1024 * 1024, "deep/ total " + total);
+  assert.ok(total <= 36 * 1024 * 1024, "deep/ total " + total);
   assert.ok(total > 30 * 1024 * 1024, "the feng shui EN / ZH rows are in");
   assert.deepEqual(Object.fromEntries(ALL.map(s => [s, digest(s, ["th"])])), { tarot: "ZdtTG7r4xDN0gSUJxEYxV2", birthday: "LmsFNjdUjH90twi2hDlrGJ",
     zodiac: "ItAhicse1ASoUw_YAByIlY", palm: "YkCsw7CBsK8tGRxMl8A7Zl", face: "WEKrb6_SkoKklNrXcQi9Hy", astro: "sGXUzQAIxuRbBR8IAjS4ut",

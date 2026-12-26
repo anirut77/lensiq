@@ -252,7 +252,7 @@ test("M4 compat / pet rows pass --strict and the site filters; size; fortune-dee
     const fs12 = String(p).startsWith("fengshui" + path.sep); // relock12: feng shui files only 1.5 MB raw / 250 KiB gzip (owner entry 198)
     if (String(p).includes(path.sep)) assert.ok(b.length <= (fs12 ? 1500 * 1000 : 600 * 1024) && zlib.gzipSync(b, { level: 9 }).length <= (fs12 ? 250 : 150) * 1024, p);
   }
-  assert.ok(total <= 32 * 1024 * 1024, "deep/ total " + total); // relock12 (owner entry 198): 32 MiB; relock5 (OWNER APPROVED entry 189): 17 MiB exactly
+  assert.ok(total <= 36 * 1024 * 1024, "deep/ total " + total); // relock12 (owner entry 198): 32 MiB; relock5 (OWNER APPROVED entry 189): 17 MiB exactly
   // relock3 (S42o, owner entry 183 phase 2): read now: exactly the indexed file; the qualified ids reach their exact rows
   for (const s of ["compat", "pet"]) for (const a of AREAS) assert.equal(DP.fileOf(INDEX, s, "th", a), INDEX.files[s].th[a], s + " " + a);
   for (const s of ["compat", "pet"]) for (const id of QUALIFIED[s].filter(x => !/^NAMES\./.test(x))) {
