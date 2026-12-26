@@ -109,3 +109,9 @@ f5627ce49b431ad99fc301373c52c11253fb32ed45a1dc3fa3b14d3b1118854a  tests/unit/dee
 7dbb8b7596b5821d418e210a173310f0f58fa9372414404bb8656ca23bd92eec  relock18/REASON.txt
 00137d23b75b391a572801861f1d47308613dea551012632800eb4632e8a04b6  tests/unit/deep-s42m-1219.test.js  # repo file (same commit as lock 2026-12-25T21:44:43Z; field: ~/LENSIQ-field/evals/deep-s42m-1219/relock18/tests/unit/deep-s42m-1219.test.js)
 # field only relock18/REASON.txt (lock 2026-12-25T21:44:43Z: no repo file uses it)
+# RE-LOCK relock19 (2026-12-26, owner approval 2026-12-26 (Tum, in session; inbox 218 option b), branch integ-deep-cap36-1226): deep/ cap 32 MiB -> 36 MiB, value only; no assertion removed or weakened ... full reason: ~/LENSIQ-field/evals/deep-s42m-1219/relock19/REASON.txt
+# locked 2026-12-26T07:33:04Z (tools/eval-guard.mjs lock, 2 files)
+311cdb41dda00b255ac04ce549106db77e7193724d4aa41ceb5cc10535f2d997  relock19/tests/unit/deep-s42m-1219.test.js
+bb988e8a4326347d7e470e4362bc48abe9c8c4b481b5c0f07cb967846b47703d  relock19/REASON.txt
+311cdb41dda00b255ac04ce549106db77e7193724d4aa41ceb5cc10535f2d997  tests/unit/deep-s42m-1219.test.js  # repo file (same commit as lock 2026-12-26T07:33:04Z; field: ~/LENSIQ-field/evals/deep-s42m-1219/relock19/tests/unit/deep-s42m-1219.test.js)
+# field only relock19/REASON.txt (lock 2026-12-26T07:33:04Z: no repo file uses it)

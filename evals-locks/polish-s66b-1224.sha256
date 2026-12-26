@@ -15,3 +15,9 @@ c2d9b67afdeee38d45aff2c56ca3f982b65587e6848b443f4b90422489994bf8  NOTE.txt
 e63d2c3b27f145355abb8103b1dfeb49b7e7792a7946f53ebc1c2c2c067aef19  relock2/REASON.txt
 07124aa6e5ee67e44be35dca6a9275285d3e15f83b463ed24075a702f1dfa2c6  tests/unit/polish-s66b-1224.test.js  # repo file (same commit as lock 2026-12-25T21:44:44Z; field: ~/LENSIQ-field/evals/polish-s66b-1224/relock2/tests/unit/polish-s66b-1224.test.js)
 # field only relock2/REASON.txt (lock 2026-12-25T21:44:44Z: no repo file uses it)
+# RE-LOCK relock3 (2026-12-26, owner approval 2026-12-26 (Tum, in session; inbox 218 option b), branch integ-deep-cap36-1226): deep/ cap 32 MiB -> 36 MiB, value only; no assertion removed or weakened ... full reason: ~/LENSIQ-field/evals/polish-s66b-1224/relock3/REASON.txt
+# locked 2026-12-26T07:33:06Z (tools/eval-guard.mjs lock, 2 files)
+e31c92a8776a7c4ce838797b0601a41d3bc6395693cdcc4240d823303b2d9bdf  relock3/tests/unit/polish-s66b-1224.test.js
+4391e8be6a7f457df0defa365dbe1c766c5acfb3fe9788e210c82ee0a325ca7a  relock3/REASON.txt
+e31c92a8776a7c4ce838797b0601a41d3bc6395693cdcc4240d823303b2d9bdf  tests/unit/polish-s66b-1224.test.js  # repo file (same commit as lock 2026-12-26T07:33:06Z; field: ~/LENSIQ-field/evals/polish-s66b-1224/relock3/tests/unit/polish-s66b-1224.test.js)
+# field only relock3/REASON.txt (lock 2026-12-26T07:33:06Z: no repo file uses it)
