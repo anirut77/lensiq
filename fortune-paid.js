@@ -665,6 +665,12 @@
     if (planEnabled() && planPlaces()) panel.appendChild(planEl(doc, l));
     const blk = sourcesEl(doc, l);
     if (blk) panel.appendChild(blk);
+    // tabbed page (horoscope): when the reading decorated last sits in a hidden tab pane, the offer goes to the end of the first pane
+    // (the one shown first); a pane that is shown, a page without tab panes: the panel stays at the end of the reading as before
+    try {
+      const pane = container.closest && container.closest('[role="tabpanel"]'), first = pane && pane.parentNode && pane.parentNode.querySelector(':scope > [role="tabpanel"]');
+      if (pane && pane.hidden && first && first !== pane && !first.hidden) container = first;
+    } catch (e) { /* keep the reading's own container */ }
     // at the end of the reading (after the reminder, before the help line): the panel and the plan are never next to a group
     const help = [...container.children].find((/** @type {any} */ e) => e.matches && e.matches(".lq-helpline, .lq-helpline-result"));
     if (help) container.insertBefore(panel, help); else container.appendChild(panel);

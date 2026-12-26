@@ -15,7 +15,8 @@
   if (!Pay || !root) return;
   const HTML_LANG = { th: "th", en: "en", zh: "zh-Hans" };
   const NAME = { full: "planFull", "single-topic": "planSingle", "bundle-3": "planBundle3", couple: "planCouple", tourist: "planTourist", year: "planYear", plus: "planPlus" };
-  const guard = Pay.makePinGuard();
+  /** the 5-try staff PIN lock is kept over a reload (sessionStorage: two numbers, no PIN); no / throwing storage = memory only */
+  const guard = Pay.makePinGuard({ store: (() => { try { return W.sessionStorage || undefined; } catch (e) { return undefined; } })() });
   const Q = new URLSearchParams(W.location.search), booth = !!W.LQPayUnlock && W.LQPayUnlock.atBooth(W);
   const from = /^[a-z0-9]{1,20}$/.test(Q.get("from") || "") ? Q.get("from") : "";
   /** @type {string|null} */

@@ -163,20 +163,46 @@
     for (let i = 0; i < configured.length; i++) d |= (a.charCodeAt(i) || 0) ^ configured.charCodeAt(i);
     return d === 0;
   }
-  /** @param {{now?: () => number, max?: number, lockMs?: number}} [o] */
+  const PIN_LOCK_KEY = "lq-pay-pin-lock";
+  /** the failure count and the lock-until time may live in a store (sessionStorage: kept over a reload, gone with the tab); a store that is
+   *  missing, throws or holds junk leaves the guard on memory. Only numbers are stored (count, lock start, lock end): never the PIN, never what was typed.
+   *  @param {{now?: () => number, max?: number, lockMs?: number, store?: any}} [o] */
   function makePinGuard(o) {
     const now = (o && o.now) || Date.now, max = (o && o.max) || 5, lockMs = (o && o.lockMs) || 60000;
-    let fails = 0, until = 0;
+    const st = o && o.store && typeof o.store.getItem === "function" && typeof o.store.setItem === "function" ? o.store : null;
+    let fails = 0, until = 0, since = 0;
+    function load() {
+      if (!st) return;
+      try {
+        const j = JSON.parse(st.getItem(PIN_LOCK_KEY) || "null");
+        if (j && typeof j === "object") {
+          fails = Number.isInteger(j.f) && j.f > 0 ? Math.min(j.f, max) : 0;
+          // a lock time must agree with its start (u <= s + lockMs): a record that does not is junk and is ignored, like a missing one
+          const ok = typeof j.u === "number" && Number.isFinite(j.u) && j.u > 0 && typeof j.s === "number" && j.u <= j.s + lockMs;
+          if (!ok && j.u) fails = 0;
+          until = ok ? j.u : 0; since = ok ? j.s : 0;
+        }
+      } catch (e) { /* no store / junk: keep the memory values */ }
+    }
+    function save() {
+      if (!st) return;
+      try {
+        if (!fails && !until) st.removeItem(PIN_LOCK_KEY);
+        else st.setItem(PIN_LOCK_KEY, JSON.stringify(until ? { f: fails, u: until, s: since } : { f: fails }));
+      } catch (e) { /* memory only */ }
+    }
     return {
       /** @param {any} entered @param {any} configured @returns {"ok"|"wrong"|"locked"|"unset"} */
       try(entered, configured) {
         if (!pinUsable(configured)) return "unset";
+        load();
         const t = now();
         if (until && t < until) return "locked";
-        if (until) { until = 0; fails = 0; }
-        if (staffPinOk(entered, configured)) { fails = 0; return "ok"; }
+        if (until) { until = 0; fails = 0; save(); }
+        if (staffPinOk(entered, configured)) { fails = 0; save(); return "ok"; }
         fails++;
-        if (fails >= max) { until = t + lockMs; return "locked"; }
+        if (fails >= max) { until = t + lockMs; since = t; save(); return "locked"; }
+        save();
         return "wrong";
       }
     };
