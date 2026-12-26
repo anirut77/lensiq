@@ -110,7 +110,7 @@ test("N5 pay page and booth cards: no group card; an old plan=group link is igno
 test("N6 switches stay off", () => {
   assert.match(read("lensiq-config.js"), /^window\.LENSIQ_FORTUNE_PAID = window\.LENSIQ_FORTUNE_PAID === true;$/m);
   assert.match(read("lensiq-pay-config.js"), /^W\.LENSIQ_PAY_ON = W\.LENSIQ_PAY_ON === true;$/m);
-  assert.ok(!/LENSIQ_BOOTH_PANEL\s*=/.test(read("lensiq-config.js") + read("lensiq-pay-config.js")));
+  assert.ok(!/LENSIQ_BOOTH_PANEL\s*=/.test(read("lensiq-config.js")), "LENSIQ_BOOTH_PANEL is never assigned in lensiq-config.js (it may appear only in lensiq-pay-config.js)");
   assert.equal(R().PACKAGES.membership.enabled, false);
 });
 

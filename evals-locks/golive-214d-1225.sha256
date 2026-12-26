@@ -46,3 +46,8 @@ b840f5f58c47f5e084abd8e072cf14fd62cfb62631271af947a6d30c0e72b6fc  tests/unit/gol
 2c617758ca873dda89094f876c394e13f48b917aff5623e61dd9a01c29408a41  relock7/REASON.txt
 e0453b44cd41a0fa3603ecf938f572171b9d46959426b6dfd97d034c43c0b766  relock7/tests/unit/golive-214d-1225.test.js
 e0453b44cd41a0fa3603ecf938f572171b9d46959426b6dfd97d034c43c0b766  tests/unit/golive-214d-1225.test.js  # repo file (same commit as lock 2026-12-26T15:48:36Z; field: ~/LENSIQ-field/evals/golive-214d-1225/relock7/tests/unit/golive-214d-1225.test.js)
+# RE-LOCK relock8 (2026-12-27, branch integ-golive-switchon-pre, lane L, owner approval 2026-12-26 in writing): value-only re-pin of the pay/index.html sha256 literal in G7 (cache ?v bumps on the pay page); no assertion removed, skipped or loosened; reason: /Users/Aniroot/LENSIQ-field/evals/golive-214d-1225/relock8/REASON.txt
+# locked 2026-12-26T23:29:20Z (tools/eval-guard.mjs lock, 2 files)
+21cf90688ca16fad6559aa207f5a752ffb58f0fb844e76b04be14eb4907f3b02  relock8/REASON.txt
+abd05efc6bfa7307a64c040da50cf4b677647f237b27cb445ed7f29ba0ca6dff  relock8/tests/unit/golive-214d-1225.test.js
+abd05efc6bfa7307a64c040da50cf4b677647f237b27cb445ed7f29ba0ca6dff  tests/unit/golive-214d-1225.test.js  # repo file (same commit as lock 2026-12-26T23:29:20Z; field: ~/LENSIQ-field/evals/golive-214d-1225/relock8/tests/unit/golive-214d-1225.test.js)

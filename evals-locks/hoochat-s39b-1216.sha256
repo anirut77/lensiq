@@ -56,3 +56,8 @@ d2dbb0cc05f08733405d7231fdec4a20a0cdb4f5f31a99f713a9e3d0ace34857  relock3/REASON
 fdf02680f7d03eb995944d3d5900888c984018f9b53357c773d8a0b1bcf8a8fc  tests/unit/hoochat-s39b-1216.test.js  # repo file (same commit as lock 2026-12-16T12:44:39Z; field: ~/LENSIQ-field/evals/hoochat-s39b-1216/relock3/hoochat-s39b-1216.test.js)
 # field only relock3/REASON.txt (lock 2026-12-16T12:44:39Z: no repo file uses it)
 # RE-LOCK 3 2026-12-16 (slot S39 round 5, coordinator direction after Fable narrow NO on 97719bd2): EN feel-branch as on main; S3 two feel / felt EN_ORD lines now must be distress (safe direction), can't-go-on-holiday stays chart; no number changed. REASON.txt in ~/LENSIQ-field/evals/hoochat-s39b-1216/relock3/.
+# RE-LOCK relock4 (2026-12-27, branch integ-golive-switchon-pre, lane L, owner approval 2026-12-26 in writing): value-only lifecal.js ?v 7 -> 8 literal (line 272); no assertion removed, skipped or loosened; reason: /Users/Aniroot/LENSIQ-field/evals/hoochat-s39b-1216/relock4/REASON.txt
+# locked 2026-12-26T23:29:32Z (tools/eval-guard.mjs lock, 2 files)
+d8e1758e857cfe20422019c32710809afbb29ed449db775bb16ed2d218f1f9ba  relock4/REASON.txt
+7400f90de5f760a520d4eb1b1d6af626d8daf18fa3a1b40d0fbd42a6e31a14ed  relock4/tests/unit/hoochat-s39b-1216.test.js
+7400f90de5f760a520d4eb1b1d6af626d8daf18fa3a1b40d0fbd42a6e31a14ed  tests/unit/hoochat-s39b-1216.test.js  # repo file (same commit as lock 2026-12-26T23:29:32Z; field: ~/LENSIQ-field/evals/hoochat-s39b-1216/relock4/tests/unit/hoochat-s39b-1216.test.js)
