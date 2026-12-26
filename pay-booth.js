@@ -72,7 +72,7 @@
     const d = w.document, page = d && d.getElementById("payRoot");
     if (!page || !active(w)) return;
     const css = d.createElement("link");
-    css.setAttribute("rel", "stylesheet"); css.setAttribute("href", "../pay-booth.css?v=1"); d.head.appendChild(css);
+    css.setAttribute("rel", "stylesheet"); css.setAttribute("href", "../pay-booth.css?v=2"); d.head.appendChild(css);
     d.documentElement.classList.add("pay-booth-on");
     const box = d.createElement("section"); box.id = "payBooth"; box.className = "pb";
     page.parentNode.insertBefore(box, page);
