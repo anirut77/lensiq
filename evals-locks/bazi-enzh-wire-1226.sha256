@@ -3,3 +3,8 @@
 835c1172a53416a9fb272a794b09fb1e604e4213d91726afd355ef7c37122a1c  NOTE.txt
 4d6c2c559ba7f3c5c4c3f796099199b13606fc097beac4d5b82f2f01dd4c1b72  tests/unit/bazi-enzh-wire-1226.test.js  # repo file (same commit as lock 2026-12-26T15:17:51Z; field: ~/LENSIQ-field/evals/bazi-enzh-wire-1226/bazi-enzh-wire-1226.test.js)
 # field only NOTE.txt (lock 2026-12-26T15:17:51Z: no repo file uses it)
+# locked 2026-12-26T21:10:27Z (tools/eval-guard.mjs lock, 2 files)
+35eaef1b767a7002f840fa5f28c264ca00b297d83dd4bdcd028af95650764994  relock1/tests/unit/bazi-enzh-wire-1226.test.js
+4feb3711ddf4df5a56f95449e26ae1f206700fc74abd80cb8c3b7ee339ffb8f6  relock1/REASON.txt
+35eaef1b767a7002f840fa5f28c264ca00b297d83dd4bdcd028af95650764994  tests/unit/bazi-enzh-wire-1226.test.js  # repo file (same commit as lock 2026-12-26T21:10:27Z; field: ~/LENSIQ-field/evals/bazi-enzh-wire-1226/relock1/tests/unit/bazi-enzh-wire-1226.test.js)
+# RE-LOCK relock1 (2026-12-27, lane O): value only, E6 pins of fortune-paid.js and lensiq-pay.js follow main; full reason: ~/LENSIQ-field/evals/bazi-enzh-wire-1226/relock1/REASON.txt
