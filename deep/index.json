@@ -598,6 +598,24 @@
     "wellbeing": "bazi/th/wellbeing.json?v=12e724eb0ba5",
     "family": "bazi/th/family.json?v=7aa4a8192af2",
     "study": "bazi/th/study.json?v=a9c9bbf14513"
+   },
+   "en": {
+    "overview": "bazi/en/overview.json?v=21b53f1dfe33",
+    "love": "bazi/en/love.json?v=7ddf7c6f06f6",
+    "work": "bazi/en/work.json?v=097f8f4f918a",
+    "money": "bazi/en/money.json?v=fef445996ab9",
+    "wellbeing": "bazi/en/wellbeing.json?v=75d8c7b6d6da",
+    "family": "bazi/en/family.json?v=796c51e00f65",
+    "study": "bazi/en/study.json?v=231354c77331"
+   },
+   "zh": {
+    "overview": "bazi/zh/overview.json?v=c727210f0833",
+    "love": "bazi/zh/love.json?v=879319d193c6",
+    "work": "bazi/zh/work.json?v=5d16e50ac5cc",
+    "money": "bazi/zh/money.json?v=877bffb80d4b",
+    "wellbeing": "bazi/zh/wellbeing.json?v=51c58ce37cf2",
+    "family": "bazi/zh/family.json?v=ec16557a2f42",
+    "study": "bazi/zh/study.json?v=25acb6bd55ac"
    }
   }
  }
