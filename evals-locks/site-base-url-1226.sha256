@@ -2,3 +2,12 @@
 1b7817be46de277037c1ee85912af6d881460c74899004ed213358ed8d004d23  site-base-url-1226.test.js
 42b153a37f4759fa5237d4104527e12364e5768cd8d565862354f919aa4b7f74  NOTE.txt
 1b7817be46de277037c1ee85912af6d881460c74899004ed213358ed8d004d23  tests/unit/site-base-url-1226.test.js  # repo file (same commit as lock 2026-12-26T13:50:56Z; field: ~/LENSIQ-field/evals/site-base-url-1226/site-base-url-1226.test.js)
+# locked 2026-12-26T13:52:51Z (tools/eval-guard.mjs lock, 2 files)
+1b7817be46de277037c1ee85912af6d881460c74899004ed213358ed8d004d23  relock1/tests/unit/site-base-url-1226.test.js
+e511655d0ad2ffc10d7d06ae5a1a6a24b8e4e590792b86f82d142832c0237787  relock1/REASON.txt
+1b7817be46de277037c1ee85912af6d881460c74899004ed213358ed8d004d23  tests/unit/site-base-url-1226.test.js  # repo file (same commit as lock 2026-12-26T13:52:51Z; field: ~/LENSIQ-field/evals/site-base-url-1226/relock1/tests/unit/site-base-url-1226.test.js)
+# locked 2026-12-26T13:53:01Z (tools/eval-guard.mjs lock, 2 files)
+2a5604fb29235f3f49af7b3a4b6938d36c5f213ff3db1bfff858fbd6afc2f1a7  relock2/tests/unit/site-base-url-1226.test.js
+c77342a1118f7ffb56c985ed9d93c23ce23c97e2fad46a44943fc6efe23a2472  relock2/REASON.txt
+2a5604fb29235f3f49af7b3a4b6938d36c5f213ff3db1bfff858fbd6afc2f1a7  tests/unit/site-base-url-1226.test.js  # repo file (same commit as lock 2026-12-26T13:53:01Z; field: ~/LENSIQ-field/evals/site-base-url-1226/relock2/tests/unit/site-base-url-1226.test.js)
+# RE-LOCK relock2 (2026-12-26, lane M, owner inbox 219): own new test R2 whitelist also accepts the placeholder "https://..." already in the booth-cards usage line (relock1 = no-op duplicate); full reason: ~/LENSIQ-field/evals/site-base-url-1226/relock2/REASON.txt

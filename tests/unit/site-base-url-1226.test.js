@@ -101,7 +101,7 @@ test("R2 hygiene: template and built file unchanged in shape, shared scripts unt
   const mine = ["tools/owner-values.mjs", "tools/booth-cards.mjs", "docs/OWNER-VALUES.md", "tests/unit/site-base-url-1226.test.js"];
   for (const f of mine) {
     const t = read(f);
-    for (const m of t.match(/https:\/\/[A-Za-z0-9.-]+/g) || []) assert.match(m, /example\.invalid|sample\.example|home\.example|other\.invalid|github\.com|claude\.com|<the/i, f + " " + m);
+    for (const m of t.match(/https:\/\/[A-Za-z0-9.-]+/g) || []) assert.match(m, /example\.invalid|sample\.example|home\.example|other\.invalid|github\.com|claude\.com|<the|^https:\/\/\.\.\.$/i, f + " " + m);
     for (const l of t.split("\n")) assert.ok(l.length <= 400, f + " line too long");
   }
 });
