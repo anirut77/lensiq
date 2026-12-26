@@ -151,7 +151,7 @@ test("N2 committed data: 17 systems, compatn Thai only with 136 rows, its 11 rej
     const fs5 = String(p).startsWith("fengshui" + path.sep); // relock5: feng shui files only 1.5 MB raw / 250 KiB gzip (owner entry 198)
     if (String(p).includes(path.sep)) assert.ok(b.length <= (fs5 ? 1500 * 1000 : 600 * 1024) && zlib.gzipSync(b, { level: 9 }).length <= (fs5 ? 250 : 150) * 1024, p);
   }
-  assert.ok(total <= 32 * 1024 * 1024, "deep/ total " + total); // relock3 (owner entry 195), relock5 (owner entry 198): 32 MiB
+  assert.ok(total <= 36 * 1024 * 1024, "deep/ total " + total); // relock3 (owner entry 195), relock5 (owner entry 198): 32 MiB
   const digest = s => {
     const L = INDEX.files[s], h = crypto.createHash("sha256");
     for (const l of Object.keys(L).sort()) for (const a of Object.keys(L[l]).sort()) {

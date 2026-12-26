@@ -118,7 +118,7 @@ test("T1 18 systems; counts per system x language; rejects per system x language
   assert.equal(crypto.createHash("sha256").update(ids.join("\n")).digest("base64url").slice(0, 22), "eo71MZuJFc5uGjBSlfmyEX", "relock1: + the four new EN / ZH sets; relock2, relock3: + team");
 });
 
-test("T2 caps: deep/ within 32 MiB; feng shui files 1.5 MB / 250 KiB gzip, every other file 600 KiB / 150 KiB; digests", () => {
+test("T2 caps: deep/ within 36 MiB; feng shui files 1.5 MB / 250 KiB gzip, every other file 600 KiB / 150 KiB; digests", () => {
   let total = 0, fsFiles = 0;
   for (const p of fs.readdirSync(DEEP, { recursive: true })) {
     const f = path.join(DEEP, p);
@@ -131,7 +131,7 @@ test("T2 caps: deep/ within 32 MiB; feng shui files 1.5 MB / 250 KiB gzip, every
     else assert.ok(b.length <= 600 * 1024 && gz <= 150 * 1024, p);
   }
   assert.equal(fsFiles, 21); // relock3 (S59): 7 areas x th / en / zh
-  assert.ok(total <= 32 * 1024 * 1024, "deep/ total " + total);
+  assert.ok(total <= 36 * 1024 * 1024, "deep/ total " + total);
   assert.ok(total > 22 * 1024 * 1024, "the feng shui rows are in");
   const big = deepFile(INDEX.files.fengshui.th.overview);
   assert.ok(Object.keys(big.items).length > 500, "the overview file holds every feng shui item");

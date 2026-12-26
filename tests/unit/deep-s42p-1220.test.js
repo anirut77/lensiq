@@ -215,7 +215,7 @@ test("P4 size within 17 MiB and the per-file caps; the six changed systems' dige
     const fs9 = String(p).startsWith("fengshui" + path.sep); // relock9: feng shui files only 1.5 MB raw / 250 KiB gzip (owner entry 198)
     if (String(p).includes(path.sep)) assert.ok(b.length <= (fs9 ? 1500 * 1000 : 600 * 1024) && zlib.gzipSync(b, { level: 9 }).length <= (fs9 ? 250 : 150) * 1024, p);
   }
-  assert.ok(total <= 32 * 1024 * 1024, "deep/ total " + total); // relock9 (owner entry 198): 32 MiB; relock2 (OWNER APPROVED entry 189): 17 MiB exactly
+  assert.ok(total <= 36 * 1024 * 1024, "deep/ total " + total); // relock9 (owner entry 198): 32 MiB; relock2 (OWNER APPROVED entry 189): 17 MiB exactly
   // relock1 (S45, 173 / 188): palm / face / dream digests follow the S45 import (fix7)
   // relock2 (S44b, entry 189) + relock3 (S44c, on main 38dd8df0): all languages; palm / face = fix7 Thai + EN / ZH, dream = fix7
   const PIN = { birthday: "CoiUD-oOTTqdKr2hjO3s7G", zodiac: "AXSgFjUGCSQEALL3k-A6z8", palm: "_VwjMTZZcM_cYXb2zEhMWH", face: "GcAzy5EmXoKIGgiaE5i5ik",

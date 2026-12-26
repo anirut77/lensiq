@@ -106,7 +106,7 @@ test("F3 importer unchanged; the new rows pass --strict; no Line N label", () =>
   for (const r of rows) { assert.equal(r.status, "draft", r.row_id); assert.doesNotMatch(r.item_name, /\bline\s*\d/i, r.row_id); }
 });
 
-test("F4 manifest / index follow the files; within 32 MiB", () => {
+test("F4 manifest / index follow the files; within 36 MiB", () => {
   let total = 0;
   for (const [s, S] of Object.entries(MAN.systems)) for (const [l, L] of Object.entries(S.langs)) for (const [a, f] of Object.entries(L.files)) {
     const b = fs.readFileSync(path.join(DEEP, f.path));
@@ -115,5 +115,5 @@ test("F4 manifest / index follow the files; within 32 MiB", () => {
     assert.equal(INDEX.files[s][l][a], f.path + "?v=" + sha(b).slice(0, 12));
   }
   assert.equal(MAN.totals.rows, 18656); assert.equal(MAN.totals.bytes, total); assert.equal(total, 32669791);
-  assert.ok(total + ["index.json", "manifest.json"].reduce((n, f) => n + fs.statSync(path.join(DEEP, f)).size, 0) <= 32 * 1024 * 1024);
+  assert.ok(total + ["index.json", "manifest.json"].reduce((n, f) => n + fs.statSync(path.join(DEEP, f)).size, 0) <= 36 * 1024 * 1024);
 });

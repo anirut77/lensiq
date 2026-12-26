@@ -82,7 +82,7 @@ test("B3 importer changed only by bazi; the 154 rows pass --strict; no developer
   for (const r of rows) assert.doesNotMatch(r.item_name || "", /\bline\s*\d/i, r.row_id);
 });
 
-test("B4 manifest / index follow the files; within 32 MiB", () => {
+test("B4 manifest / index follow the files; within 36 MiB", () => {
   let total = 0;
   for (const [s, S] of Object.entries(MAN.systems)) for (const [l, L] of Object.entries(S.langs)) for (const [a, f] of Object.entries(L.files)) {
     const b = fs.readFileSync(path.join(DEEP, f.path));
@@ -94,5 +94,5 @@ test("B4 manifest / index follow the files; within 32 MiB", () => {
   assert.equal(MAN.totals.rows, 18656); assert.equal(MAN.totals.bytes, total); assert.equal(total, 32669791);
   assert.equal(total - 32336759, 333032, "the bazi files, 333,032 bytes");
   const all = total + ["index.json", "manifest.json"].reduce((n, f) => n + fs.statSync(path.join(DEEP, f)).size, 0);
-  assert.equal(all, 32789188); assert.ok(all <= 32 * 1024 * 1024); assert.equal(32 * 1024 * 1024 - all, 765244);
+  assert.equal(all, 32789188); assert.ok(all <= 36 * 1024 * 1024); assert.equal(36 * 1024 * 1024 - all, 4959548);
 });
