@@ -36,3 +36,8 @@ b6f999ae8cf3e1bb8b6d3ba81bae71d4aaf86095ac6b61fbce28cd71a6ee1ee5  relock4/REASON
 6b8d1d8f97844f55e95198568c6e29728639a28a0edec873015dd5c71d0b72a6  relock5/REASON.txt
 7378e4242dde8e33aa631ab4cb5e7c24eaad63fd2a4ad69ee2a91860ce38a271  relock5/tests/unit/golive-214d-1225.test.js
 7378e4242dde8e33aa631ab4cb5e7c24eaad63fd2a4ad69ee2a91860ce38a271  tests/unit/golive-214d-1225.test.js  # repo file (same commit as lock 2026-12-26T00:08:03Z; field: ~/LENSIQ-field/evals/golive-214d-1225/relock5/tests/unit/golive-214d-1225.test.js)
+# RE-LOCK relock6 (2026-12-26, branch integ-fix-astro-en-1226r, owner approval 2026-12-26 (Tum, in session)): value-only re-pin of the fortune-paid.js sha256 literal in G7 after lane A (giveBack leak fix); no assertion removed or skipped; reason: /Users/Aniroot/LENSIQ-field/evals/golive-214d-1225/relock6/REASON.txt
+# locked 2026-12-26T08:51:04Z (tools/eval-guard.mjs lock, 2 files)
+83aa6508e22faadeeccfdef849f0a85182988edcf9b70a2b2aa02e170cf303cc  relock6/REASON.txt
+b840f5f58c47f5e084abd8e072cf14fd62cfb62631271af947a6d30c0e72b6fc  relock6/tests/unit/golive-214d-1225.test.js
+b840f5f58c47f5e084abd8e072cf14fd62cfb62631271af947a6d30c0e72b6fc  tests/unit/golive-214d-1225.test.js  # repo file (same commit as lock 2026-12-26T08:51:04Z; field: ~/LENSIQ-field/evals/golive-214d-1225/relock6/tests/unit/golive-214d-1225.test.js)
