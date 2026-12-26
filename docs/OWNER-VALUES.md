@@ -109,25 +109,22 @@ payer types the amount), `take-home` (A6: "ดูต่อที่บ้าน"
 - `--out` inside the repo or a built site is refused. Never commit or publish the cards.
 - Before printing many: scan the price QR with a bank app and check the shop name, and write the account name on the card's line.
 
-## 3. Booth end screen: "ดูต่อที่บ้าน" QR (plan only, not built)
+## 3. Site base URL for the "ดูต่อที่บ้าน" QR: owner value `siteBaseUrl` (lane M, owner inbox 219)
 
-Not built, because doing it needs a pinned page or a file another builder owns:
-- The booth's real end screen is the reading result on the 14 fortune pages. They are hash / `?v` pinned, and their scripts
-  come through `nav.js` (K3P hash pin, untouchable) and `lensiq-config.js` (T1, G1 is editing it).
-- The QR needs the public online address. `deploy/site-url.prod.json` has an empty base (owner O4: domain).
+One optional field in the owner values: `siteBaseUrl`. Key spelling: camelCase like `promptpayId` / `staffPin`; the inbox name
+`site_base_url` means exactly this key (the template is unchanged: the field is optional and absent by default).
 
-Plan (one slot, after T1 / T2 merge and the domain is chosen):
-1. Add owner value `onlineUrl` (https only, the production base) to the template, `validate()` and `render()`. Add a
-   new OFF switch `LENSIQ_BOOTH_HOME_QR` (default false) next to the other booth settings in `lensiq-config.js`.
-2. New file `lensiq-booth-home.js` (no network): `homeUrl(page, lang)` = `onlineUrl` + the same reading page + `?lang=` only.
-   It never carries birth data, a name, an unlock token or `?booth`. It returns null unless `onlineUrl` is an https URL.
-3. Load it the same way T1 loads `fortune-paid.js`: from `lensiq-config.js`, only under `?booth` with the switch on. It draws a
-   box at the end of the reading (after the help line, never before a caution): "ดูต่อที่บ้าน" + QR (the
-   `vendor/qrcode-generator` already used by the pay page) + one line saying that the reading at home starts fresh and that
-   nothing is carried over from the booth. Mark it as a paid / sales element so it hides in the crisis state.
-4. Locked tests first: unit (URL builder: https only, no personal data, no token; switch default false) and a new e2e (booth
-   page shows the box only with the switch and `onlineUrl`; hidden in the crisis state; the idle reset clears it;
-   personal device never shows it). Relock the `lensiq-config.js` `?v` pins as T1 did.
+- Empty, null or absent = no QR at all on the take-home card (the DRAFT card with a placeholder, no link). The log says only
+  `siteBaseUrl: set` or `siteBaseUrl: not set (QR hidden)`; the address itself is never printed (same style as the other values).
+- Valid = a plain https address: no user / password, no `?` query, no `#` fragment. `http:`, `javascript:` and relative values are refused.
+  A trailing slash is stripped. Example shape only: `https://<the public site>`.
+- The QR encodes the base + `/` (the card is generic). The helper `homeLink(base, page, lang)` in `tools/owner-values.mjs` adds only a plain
+  page name and `?lang=th|en|zh`: it never produces `?booth`, `?kiosk`, `?beta`, a PIN, a price or any personal data.
+- `--online-url` on `tools/booth-cards.mjs` still wins when both are given. `siteBaseUrl` is not written into the built
+  `lensiq-owner-values.js` (the browser files and `lensiq-config.js` do not read it); `--from-env OWNER_VALUES_JSON` works unchanged.
+- An on-screen end-of-reading QR (the plan from the earlier version of this section) is still not built: it needs the pinned reading
+  pages / `nav.js` / `lensiq-config.js`. When it is built it should read this same value.
+- Tests (locked before the code, `evals-locks/site-base-url-1226.sha256`): `tests/unit/site-base-url-1226.test.js`.
 
 ## 4. Tests (locked before code: `evals-locks/golive-g2-1224.sha256`)
 

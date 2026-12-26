@@ -21,7 +21,28 @@ const Prices = require("../lensiq-rates.js");
 const Pay = require("../lensiq-pay.js");
 export const OUT_NAME = "lensiq-owner-values.js";
 export const LOCAL_NAME = "owner-values.local.json";
-const TOP = ["promptpayId", "staffPin", "vatIncluded", "prices", "_comment"];
+const TOP = ["promptpayId", "staffPin", "vatIncluded", "prices", "siteBaseUrl", "_comment"];
+
+/** the public site base for the "ดูต่อที่บ้าน" QR: a plain https address (no user, query or hash), trailing slash stripped; else null
+ *  (key siteBaseUrl; owner inbox 219 calls it site_base_url) @param {any} s @returns {string|null} */
+export function siteBaseUrl(s) {
+  if (typeof s !== "string") return null;
+  const t = s.trim();
+  if (!t || /[?#\s]/.test(t)) return null;
+  let u; try { u = new URL(t); } catch { return null; }
+  if (u.protocol !== "https:" || u.username || u.password || !u.hostname || u.search || u.hash) return null;
+  return u.origin + u.pathname.replace(/\/+$/, "");
+}
+
+/** base + a plain page name + optional ?lang= (th|en|zh) only: never ?booth / ?kiosk / ?beta, a PIN, a price or personal data; else null
+ *  @param {any} base @param {string} [page] @param {string} [lang] @returns {string|null} */
+export function homeLink(base, page, lang) {
+  const b = siteBaseUrl(base);
+  if (!b) return null;
+  if (page !== undefined && !/^[a-z0-9-]+\.html$/.test(page)) return null;
+  if (lang !== undefined && !["th", "en", "zh"].includes(lang)) return null;
+  return b + "/" + (page || "") + (lang ? "?lang=" + lang : "");
+}
 
 /** masked shape: digits -> #, letters -> x (the value itself is never printed) @param {any} v */
 export const mask = v => String(v).replace(/\d/g, "#").replace(/[A-Za-z]/g, "x").replace(/[^#x]/g, "·").slice(0, 24);
@@ -57,6 +78,9 @@ export function validate(o) {
       summary.push("price " + k + ": set");
     }
   }
+  const sb = o.siteBaseUrl;
+  if (sb !== undefined && sb !== null && sb !== "" && !siteBaseUrl(sb)) errors.push("siteBaseUrl must be a plain https address (no user, ? or #)");
+  summary.push("siteBaseUrl: " + (siteBaseUrl(sb) ? "set" : "not set (QR hidden)"));
   return { ok: errors.length === 0, errors, summary };
 }
 

@@ -15,7 +15,7 @@ import { createRequire } from "node:module";
 import { basename, dirname, join, relative, resolve, sep } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { assertFreeSpace } from "./disk-guard.mjs";
-import { LOCAL_NAME, OUT_NAME, repoStatus, validate } from "./owner-values.mjs";
+import { LOCAL_NAME, OUT_NAME, homeLink, repoStatus, validate } from "./owner-values.mjs";
 
 const repo = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const require = createRequire(import.meta.url);
@@ -132,8 +132,8 @@ ${duo("ชื่อบัญชี ____________________", "Account name", "账�
 }
 
 /** @param {any} o */
-function homeCard(o) {
-  const url = onlineUrl(o.onlineUrl);
+function homeCard(o, v) {
+  const url = onlineUrl(o.onlineUrl) || homeLink(v && v.siteBaseUrl); // owner value siteBaseUrl; none = no QR
   return page("A6", "take-home", `${tri("ดูต่อที่บ้าน", "Continue at home", "回家继续看", "h1")}
 ${tri("สแกนเพื่อเปิดหน้าดูดวงบนมือถือของคุณ", "Scan to open the reading site on your phone", "扫码在手机上打开解读网站")}
 ${url ? qrSvg(url, "ดูต่อที่บ้าน").replace('class="qr"', 'class="qr mid"') : noQr("ONLINE_URL_PLACEHOLDER").replace('class="qr none"', 'class="qr none mid"')}
@@ -171,7 +171,7 @@ ${tri("รอสักครู่ ขอดูยอดก่อน", "One mome
 /** the three cards for a VALID owner-values object @param {any} v @param {{sample?: boolean, onlineUrl?: any}} o
  *  @returns {{name: string, size: "A5"|"A6", html: string}[]} */
 export function buildCards(v, o) {
-  return [{ name: "price-qr", size: "A5", html: priceCard(v, o) }, { name: "take-home", size: "A6", html: homeCard(o) }, { name: "staff", size: "A5", html: staffCard(o) }];
+  return [{ name: "price-qr", size: "A5", html: priceCard(v, o) }, { name: "take-home", size: "A6", html: homeCard(o, v) }, { name: "staff", size: "A5", html: staffCard(o) }];
 }
 
 /** why this folder must not receive the cards, or "" @param {string} dir */
@@ -234,7 +234,7 @@ export async function main(argv, io = {}) {
     const set = priced(v);
     log("price card: " + (set.length ? set.join(", ") : "no price set (DRAFT)") + (Pay.idState(v.promptpayId) === "ok" ? "" : "; no PromptPay ID (DRAFT)"));
     if (set.length && set.length < LAUNCH.length) log("left out, no price: " + LAUNCH.filter(k => !set.includes(k)).join(", "));
-    if (!url) log("take-home card: no --online-url (DRAFT)");
+    if (!url && !homeLink(v.siteBaseUrl)) log("take-home card: no --online-url and no siteBaseUrl (DRAFT, no QR)");
   }
   const out = resolve(a["--out"]); mkdirSync(out, { recursive: true });
   const files = buildCards(v, o).map(c => { const f = join(out, c.name + "-" + c.size + ".html"); writeFileSync(f, c.html); return f; });
