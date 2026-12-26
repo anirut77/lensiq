@@ -4,6 +4,7 @@
 // Why a page file and not the beta block of lensiq-config.js: that line (page list) and the file bytes are pinned by locked tests
 // (deep-s54 .. s59 T5, golive-214d "must not grow"); so bazi.html loads one tiny file, bazi-deep.js, which adds fortune-deep.js?v=12
 // only under ?beta=1 (LENSIQ_BETA and LENSIQ_FORTUNE_DEEP both true), the same script the other pages get from the beta block.
+// RE-LOCK relock1 (2026-12-26, same phase, before any merge): W2 script count 16 -> 20 (miscounted in the first lock: main holds 19 script tags); same assertion.
 //   W1 bazi-deep.js: beta + switch -> one fortune-deep.js tag; no beta / no switch / already there -> none; no network, no innerHTML
 //   W2 bazi.html: main's bytes plus the one tag, after lensiq-config.js and before lifecal-ui.js; CSP and every other tag as on main
 //   W3 the real BaZi facts (lifecal + lifecal-kb) of 40 birth moments all find their Thai rows; Thai draws only bazi/th files; EN / ZH,
@@ -62,7 +63,7 @@ test("W2 bazi.html: main's bytes plus the one tag; order; CSP", () => {
   const without = lines.filter(l => l !== TAG).join("\n");
   assert.equal(crypto.createHash("sha256").update(without).digest("hex"), "108d0d66341ac393f9c367b3e630d39e02ba52845d9dfa14529753d51f795722", "main's bazi.html");
   assert.match(html, /script-src 'self' 'wasm-unsafe-eval';/);
-  assert.equal((html.match(/<script\b/g) || []).length, 16, "fifteen scripts of main + one");
+  assert.equal((html.match(/<script\b/g) || []).length, 20, "nineteen scripts of main + one");
   assert.doesNotMatch(html, /fortune-deep/, "the page itself names no deep file");
   assert.ok(fs.statSync(path.join(ROOT, "bazi-deep.js")).isFile());
 });
