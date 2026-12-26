@@ -84,7 +84,8 @@ function drawn(model, opts, tpl) {
 test("A1 the switch: window.LENSIQ_CARD_SHOW_ADDRESS in lensiq-config.js, default false, true only when set first", () => {
   const src = read("lensiq-config.js");
   assert.match(src, /LENSIQ_CARD_SHOW_ADDRESS/, "lensiq-config.js names the switch");
-  const run = pre => { const w = Object.assign({}, pre); const ctx = { window: w, document: { documentElement: { dataset: {} }, querySelector: () => null },
+  const run = pre => { const w = Object.assign({}, pre); const ctx = { window: w,
+      document: { documentElement: { dataset: {}, appendChild() {} }, querySelector: () => null, createElement: () => ({ setAttribute() {}, appendChild() {} }) },
     location: { hostname: "example.org", search: "", pathname: "/petread.html", protocol: "https:" }, navigator: { userAgent: "" }, console };
     ctx.self = w; ctx.globalThis = ctx; vm.createContext(ctx); vm.runInContext(src, ctx); return w.LENSIQ_CARD_SHOW_ADDRESS; };
   assert.equal(run({}), false, "default false");

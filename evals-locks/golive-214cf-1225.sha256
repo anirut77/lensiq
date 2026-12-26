@@ -5,3 +5,8 @@
 6032988b6bccec30f99510f132bf66a984c8c6193efe4a59c07e74da5081601a  tests/unit/golive-214cf-1225.test.js  # repo file (same commit as lock 2026-12-25T20:19:44Z; field: ~/LENSIQ-field/evals/golive-214cf-1225/golive-214cf-1225.test.js)
 1f4f4e9e9c3996ec2a554a03d7fa98dc8fd0b0e770134a6fd4d114bf38aaddda  tests/e2e/golive-214cf-1225.e2e.mjs  # repo file (same commit as lock 2026-12-25T20:19:44Z; field: ~/LENSIQ-field/evals/golive-214cf-1225/golive-214cf-1225.e2e.mjs)
 # field only NOTE.txt (lock 2026-12-25T20:19:44Z: no repo file uses it)
+# RE-LOCK relock1 (2026-12-27, branch integ-golive-switchon-pre, lane L, owner approval 2026-12-26 in writing): N6 third assertion: LENSIQ_BOOTH_PANEL appears only in lensiq-pay-config.js (was: nowhere in config; conflicted with booth-b1-1225 N4); no assertion removed, skipped or loosened; reason: /Users/Aniroot/LENSIQ-field/evals/golive-214cf-1225/relock1/REASON.txt
+# locked 2026-12-26T23:29:32Z (tools/eval-guard.mjs lock, 2 files)
+81f9e29246f18241eee171f95f3f7898d5c7366e3e7fefd854a8682f17d0a852  relock1/REASON.txt
+caa6304d2fe81dc4e3f3ead777fb0e1c797a3eafc220707d48d5b05175659569  relock1/tests/unit/golive-214cf-1225.test.js
+caa6304d2fe81dc4e3f3ead777fb0e1c797a3eafc220707d48d5b05175659569  tests/unit/golive-214cf-1225.test.js  # repo file (same commit as lock 2026-12-26T23:29:32Z; field: ~/LENSIQ-field/evals/golive-214cf-1225/relock1/tests/unit/golive-214cf-1225.test.js)

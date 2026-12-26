@@ -6,3 +6,8 @@ d148eb6afd825b84cf37a0e42d9abec57bd891a49bffa8aed12a10883e094b2c  fortune-theme-
 6a6025122ee63e8b5b789bceb9e148395ed157ec5f03e4076070cb9aad15770e  tests/unit/fortune-theme-golive.test.js  # repo file
 d148eb6afd825b84cf37a0e42d9abec57bd891a49bffa8aed12a10883e094b2c  tests/e2e/fortune-theme-golive.e2e.mjs  # repo file
 05999f5463fc8b51eabbf419c0ef42524d1d5cb56ad773e596036a276422f7ea  tests/e2e/fortune-theme-golive-crisis.e2e.mjs  # repo file
+# RE-LOCK relock1 (2026-12-27, branch integ-golive-switchon-pre, lane L, owner approval 2026-12-26 in writing): test-fake fix: fake html element gains appendChild; no assertion removed, skipped or loosened; reason: /Users/Aniroot/LENSIQ-field/evals/fortune-theme-golive/relock1/REASON.txt
+# locked 2026-12-26T23:29:32Z (tools/eval-guard.mjs lock, 2 files)
+d2b70add3281f999f6c7e8ce97c90e8789c1a3511fb3e822c3b4ac9e0abadfb8  relock1/REASON.txt
+fd79247ba04eb1f24ed83e7908ffca74a689e23333f5eb0130c650d3dbe228ee  relock1/tests/unit/fortune-theme-golive.test.js
+fd79247ba04eb1f24ed83e7908ffca74a689e23333f5eb0130c650d3dbe228ee  tests/unit/fortune-theme-golive.test.js  # repo file (same commit as lock 2026-12-26T23:29:32Z; field: ~/LENSIQ-field/evals/fortune-theme-golive/relock1/tests/unit/fortune-theme-golive.test.js)

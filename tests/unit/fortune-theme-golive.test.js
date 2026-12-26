@@ -52,7 +52,7 @@ function fakeDoc(classes, withEntry) {
   const html = {
     classList: { contains: c => cls.has(c), add: (...c) => c.forEach(x => cls.add(x)), remove: (...c) => c.forEach(x => cls.delete(x)),
       toggle: (c, on) => { if (on === undefined ? !cls.has(c) : on) cls.add(c); else cls.delete(c); } },
-    hasAttribute: () => false, getAttribute: () => null, setAttribute() {}, removeAttribute() {}
+    hasAttribute: () => false, getAttribute: () => null, setAttribute() {}, removeAttribute() {}, appendChild() {}
   };
   const doc = { documentElement: html, readyState: "complete", getElementById: id => id === "lqFtEntry" ? ent : null,
     querySelector: s => /lqFtEntry/.test(s) ? ent : null, querySelectorAll: () => [], addEventListener() {}, createElement: () => ({ setAttribute() {}, appendChild() {} }) };

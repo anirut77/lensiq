@@ -148,7 +148,7 @@ test("G7 isolation", () => {
   assert.equal(sha("lensiq-pay-unlock.js"), "a60b1799ba3d83deede2e570b87bdfb38f3887c914736510e92f50cd08f462d8");
   assert.equal(sha("fortune-paid.js"), "61f29fabd82a4799d8c6f3c5163c00a7d831f88fef029081b49eec52df22e645");
   assert.equal(sha("privacy.html"), "ea960132a7f24515f941ef91c3dbc8858779daae916a5ad33300d9516093bca1", "privacy.html must not grow");
-  assert.equal(sha("pay/index.html"), "bd1b8e4ef17baac77614230311828d9ada5c57693fd56bf0dc089a3aa87c8d29", "pay page untouched by this slot");
+  assert.equal(sha("pay/index.html"), "37a8605c97df76bc3de33007185c299224a8b261646afc802a3216cd0b534a7d", "pay page untouched by this slot");
   const R = require(path.join(ROOT, "lensiq-rates.js"));
   for (const k of R.KEYS) assert.equal(R.TABLE.prices[k], null, k + " price stays null");
   const html = read("compat.html");

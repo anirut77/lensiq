@@ -343,7 +343,7 @@ test("C1 cache (RE-LOCK 1: the S39 ?v): the changed module files carry their new
   const S = fresh("hoochat/hoochat-config.js");
   assert.equal(S.HOOCHAT_ON, false);
   assert.deepEqual(S.SCRIPTS, ["../lensiq-thai-canon.js?v=3", "../fortune-crisis-net.js?v=1", "../lensiq-helpline.js?v=2",
-    "../horoscope-kb.js?v=6", "../horoscope.js?v=34", "../lifecal.js?v=7", "../astro-kb.js?v=3", "../astro.js?v=19", "../zodiac-kb.js?v=3",
+    "../horoscope-kb.js?v=6", "../horoscope.js?v=34", "../lifecal.js?v=8", "../astro-kb.js?v=3", "../astro.js?v=19", "../zodiac-kb.js?v=3",
     "../zodiac.js?v=20", "../lensiq-planner.js?v=4", "../fortune-period.js?v=6",
     "hoochat-i18n.js?v=3", "hoochat-facts.js?v=1", "hoochat-check.js?v=1", "hoochat-topic.js?v=5", "hoochat-store.js?v=1",
     "hoochat-credit.js?v=1", "hoochat-mock.js?v=2", "hoochat-bank.js?v=1", "hoochat-match.js?v=5", "hoochat-deliver.js?v=1", "hoochat-tele.js?v=1",

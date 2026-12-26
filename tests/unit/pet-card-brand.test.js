@@ -82,7 +82,8 @@ function withBrand(b, show, fn) {
 test("N1 the setting: window.LENSIQ_CARD_BRAND in lensiq-config.js, default \"LENSIQ\", a non-empty string set first is kept", () => {
   const src = read("lensiq-config.js");
   assert.match(src, /LENSIQ_CARD_BRAND/, "lensiq-config.js names the brand setting");
-  const run = pre => { const w = Object.assign({}, pre); const ctx = { window: w, document: { documentElement: { dataset: {} }, querySelector: () => null },
+  const run = pre => { const w = Object.assign({}, pre); const ctx = { window: w,
+      document: { documentElement: { dataset: {}, appendChild() {} }, querySelector: () => null, createElement: () => ({ setAttribute() {}, appendChild() {} }) },
     location: { hostname: "example.org", search: "", pathname: "/petread.html", protocol: "https:" }, navigator: { userAgent: "" }, console };
     ctx.self = w; ctx.globalThis = ctx; vm.createContext(ctx); vm.runInContext(src, ctx); return w.LENSIQ_CARD_BRAND; };
   assert.equal(run({}), "LENSIQ", "default");
