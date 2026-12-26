@@ -11,3 +11,8 @@ e511655d0ad2ffc10d7d06ae5a1a6a24b8e4e590792b86f82d142832c0237787  relock1/REASON
 c77342a1118f7ffb56c985ed9d93c23ce23c97e2fad46a44943fc6efe23a2472  relock2/REASON.txt
 2a5604fb29235f3f49af7b3a4b6938d36c5f213ff3db1bfff858fbd6afc2f1a7  tests/unit/site-base-url-1226.test.js  # repo file (same commit as lock 2026-12-26T13:53:01Z; field: ~/LENSIQ-field/evals/site-base-url-1226/relock2/tests/unit/site-base-url-1226.test.js)
 # RE-LOCK relock2 (2026-12-26, lane M, owner inbox 219): own new test R2 whitelist also accepts the placeholder "https://..." already in the booth-cards usage line (relock1 = no-op duplicate); full reason: ~/LENSIQ-field/evals/site-base-url-1226/relock2/REASON.txt
+# locked 2026-12-26T13:53:33Z (tools/eval-guard.mjs lock, 2 files)
+491d2eb09f7b81fe0241e21b60c6d66a511c8bca74647661b04f528820bc1bac  relock3/tests/unit/site-base-url-1226.test.js
+0a461a94e4783d4f434f25c1196fb99ef8be6c6d4df59ff89a154b96ab6fd6e9  relock3/REASON.txt
+491d2eb09f7b81fe0241e21b60c6d66a511c8bca74647661b04f528820bc1bac  tests/unit/site-base-url-1226.test.js  # repo file (same commit as lock 2026-12-26T13:53:33Z; field: ~/LENSIQ-field/evals/site-base-url-1226/relock3/tests/unit/site-base-url-1226.test.js)
+# RE-LOCK relock3 (2026-12-26, lane M, owner inbox 219): own new test R2 long-line check covers code and test files only (an existing 401-char doc line is untouched); full reason: ~/LENSIQ-field/evals/site-base-url-1226/relock3/REASON.txt
