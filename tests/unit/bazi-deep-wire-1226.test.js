@@ -1,0 +1,166 @@
+"use strict";
+// tests/unit/bazi-deep-wire-1226.test.js - lane H (owner inbox 217, 2026-12-26): bazi.html shows the 154 Thai BaZi deep rows behind ?beta=1,
+// on main 5468c256. Locked before the code (~/LENSIQ-field/evals/bazi-deep-wire-1226/, evals-locks/bazi-deep-wire-1226.sha256). No row text.
+// Why a page file and not the beta block of lensiq-config.js: that line (page list) and the file bytes are pinned by locked tests
+// (deep-s54 .. s59 T5, golive-214d "must not grow"); so bazi.html loads one tiny file, bazi-deep.js, which adds fortune-deep.js?v=12
+// only under ?beta=1 (LENSIQ_BETA and LENSIQ_FORTUNE_DEEP both true), the same script the other pages get from the beta block.
+//   W1 bazi-deep.js: beta + switch -> one fortune-deep.js tag; no beta / no switch / already there -> none; no network, no innerHTML
+//   W2 bazi.html: main's bytes plus the one tag, after lensiq-config.js and before lifecal-ui.js; CSP and every other tag as on main
+//   W3 the real BaZi facts (lifecal + lifecal-kb) of 40 birth moments all find their Thai rows; Thai draws only bazi/th files; EN / ZH,
+//      other languages and the switch off draw and fetch nothing
+//   W4 not touched: lensiq-config / fortune-deep / lifecal-ui / nav / sw bytes as on main;
+//      no precache of deep/; the build keeps bazi in BETA_PAGES; deep/ rows unchanged (154 bazi)
+const test = require("node:test");
+const assert = require("node:assert/strict");
+const fs = require("node:fs");
+const path = require("node:path");
+const vm = require("node:vm");
+const crypto = require("node:crypto");
+
+const ROOT = path.join(__dirname, "..", "..");
+const read = f => fs.readFileSync(path.join(ROOT, f), "utf8");
+const sha = f => crypto.createHash("sha256").update(fs.readFileSync(path.join(ROOT, f))).digest("hex");
+const DEEP = path.join(ROOT, "deep");
+const INDEX = JSON.parse(read("deep/index.json"));
+const DP = require(path.join(ROOT, "fortune-deep.js"));
+const TAG = '<script src="bazi-deep.js?v=1"></script>';
+
+function fakeDoc(existing) {
+  const added = [], doc = {
+    currentScript: { src: "https://site.example/lq/bazi-deep.js?v=1" }, head: { appendChild: e => { added.push(e); return e; } },
+    documentElement: { appendChild: e => { added.push(e); return e; } },
+    createElement: () => ({}), querySelector: sel => (existing && sel.includes("fortune-deep.js") ? {} : null) };
+  return { doc, added };
+}
+function runWire(win, existing) {
+  const f = fakeDoc(existing);
+  const w = Object.assign({ document: f.doc, location: { pathname: "/lq/bazi.html", search: "" } }, win);
+  vm.runInNewContext(read("bazi-deep.js"), { window: w, document: f.doc, console });
+  return f.added;
+}
+
+test("W1 bazi-deep.js: fortune-deep.js only under ?beta=1 with the deep switch; nothing else", () => {
+  const on = runWire({ LENSIQ_BETA: true, LENSIQ_FORTUNE_DEEP: true });
+  assert.equal(on.length, 1); assert.equal(on[0].src, "https://site.example/lq/fortune-deep.js?v=12"); assert.equal(on[0].async, false);
+  assert.equal(runWire({ LENSIQ_BETA: false, LENSIQ_FORTUNE_DEEP: true }).length, 0, "no beta");
+  assert.equal(runWire({ LENSIQ_FORTUNE_DEEP: true }).length, 0, "beta unset");
+  assert.equal(runWire({ LENSIQ_BETA: true, LENSIQ_FORTUNE_DEEP: false }).length, 0, "switch off");
+  assert.equal(runWire({ LENSIQ_BETA: "1", LENSIQ_FORTUNE_DEEP: true }).length, 0, "strict true only");
+  assert.equal(runWire({ LENSIQ_BETA: true, LENSIQ_FORTUNE_DEEP: true }, true).length, 0, "already loaded: not twice");
+  const src = read("bazi-deep.js");
+  assert.ok(src.length < 1200, "tiny: " + src.length);
+  assert.doesNotMatch(src, /fetch\s*\(|XMLHttpRequest|sendBeacon|WebSocket|innerHTML|eval\s*\(|https?:\/\//, "no network, no markup, no absolute url");
+  assert.equal((src.match(/fortune-deep\.js\?v=\d+/g) || []).join(), "fortune-deep.js?v=12", "same version as the beta block");
+  for (const l of src.split("\n")) assert.ok(l.length <= 200, "line length");
+});
+
+test("W2 bazi.html: main's bytes plus the one tag; order; CSP", () => {
+  const html = read("bazi.html"), lines = html.split("\n");
+  assert.equal(lines.filter(l => l === TAG).length, 1);
+  const cfg = lines.indexOf('<script src="lensiq-config.js?v=45"></script>'), me = lines.indexOf(TAG), ui = lines.indexOf('<script src="lifecal-ui.js?v=16"></script>');
+  assert.ok(cfg > 0 && me === cfg + 1 && ui > me, "right after lensiq-config.js, before lifecal-ui.js");
+  const without = lines.filter(l => l !== TAG).join("\n");
+  assert.equal(crypto.createHash("sha256").update(without).digest("hex"), "108d0d66341ac393f9c367b3e630d39e02ba52845d9dfa14529753d51f795722", "main's bazi.html");
+  assert.match(html, /script-src 'self' 'wasm-unsafe-eval';/);
+  assert.equal((html.match(/<script\b/g) || []).length, 16, "fifteen scripts of main + one");
+  assert.doesNotMatch(html, /fortune-deep/, "the page itself names no deep file");
+  assert.ok(fs.statSync(path.join(ROOT, "bazi-deep.js")).isFile());
+});
+
+/* ---------------- fortune-deep.js on a stand-in bazi page ---------------- */
+function makeDom() {
+  class El {
+    constructor(tag) { this.tagName = String(tag).toUpperCase(); this.nodeType = 1; this.children = []; this.attrs = {}; this._t = ""; this.className = ""; this.parentElement = null; }
+    set innerHTML(v) { throw new Error("innerHTML used"); }
+    get innerHTML() { throw new Error("innerHTML read"); }
+    insertAdjacentHTML() { throw new Error("insertAdjacentHTML used"); }
+    set textContent(v) { for (const c of this.children) c.parentElement = null; this.children = []; this._t = String(v); }
+    get textContent() { return this._t + this.children.map(c => c.textContent).join(""); }
+    appendChild(c) { if (c.parentElement) c.remove(); c.parentElement = this; this.children.push(c); return c; }
+    insertBefore(c, ref) { if (!ref) return this.appendChild(c); if (c.parentElement) c.remove(); c.parentElement = this; this.children.splice(this.children.indexOf(ref), 0, c); return c; }
+    remove() { const p = this.parentElement; if (p) { p.children = p.children.filter(x => x !== this); this.parentElement = null; } }
+    setAttribute(k, v) { this.attrs[k] = String(v); }
+    getAttribute(k) { return k in this.attrs ? this.attrs[k] : null; }
+    hasAttribute(k) { return k in this.attrs; }
+    addEventListener() {}
+    get isConnected() { let e = this; while (e.parentElement) e = e.parentElement; return e === docEl; }
+    matches(sel) { return sel.split(",").map(s => s.trim()).some(s => (s[0] === "." ? (" " + this.className + " ").includes(" " + s.slice(1) + " ") : this.tagName === s.toUpperCase())); }
+    querySelectorAll(sel) { const out = []; const walk = e => { for (const c of e.children) { if (c.matches(sel)) out.push(c); walk(c); } }; walk(this); return out; }
+    querySelector(sel) { return this.querySelectorAll(sel)[0] || null; }
+  }
+  const docEl = new El("html"), head = docEl.appendChild(new El("head")), body = docEl.appendChild(new El("body"));
+  const doc = { documentElement: docEl, head, body, readyState: "complete", currentScript: { src: "https://site.example/lq/fortune-deep.js?v=12" },
+    createElement: t => new El(t), getElementById: id => docEl.querySelectorAll("style").find(e => e.id === id) || null,
+    querySelectorAll: s => docEl.querySelectorAll(s), addEventListener() {} };
+  docEl.attrs.lang = "th";
+  return doc;
+}
+const flush = async () => { for (let i = 0; i < 20; i++) await new Promise(r => setImmediate(r)); };
+function page({ lang = "th", on = true } = {}) {
+  const doc = makeDom();
+  doc.documentElement.lang = lang; doc.documentElement.attrs.lang = lang;
+  const requests = [], hooks = [];
+  const fetch = url => {
+    requests.push(String(url));
+    const u = new URL(url), rel = u.pathname.replace(/^\/lq\/deep\//, "");
+    const ok = u.origin === "https://site.example" && u.pathname.startsWith("/lq/deep/") && fs.existsSync(path.join(DEEP, rel));
+    return Promise.resolve(ok ? { ok: true, json: () => Promise.resolve(JSON.parse(read("deep/" + rel))) } : { ok: false, status: 404, json: () => Promise.reject(new Error("404")) });
+  };
+  const FA = { interpret: facts => Promise.resolve({ lang, sections: [{ id: "overview", paragraphs: ["x"] }], domain: facts.domain }),
+    registerHooks: h => { hooks.push(h); return () => {}; }, safety: { isSafe: () => true }, straight: { hardLimit: () => false }, crisis: { allow: () => true } };
+  const win = { document: doc, location: { href: "https://site.example/lq/bazi.html", origin: "https://site.example", pathname: "/lq/bazi.html" },
+    fetch, FortuneAI: FA, LENSIQ_FORTUNE_DEEP: on, LENSIQ_BETA: true, addEventListener() {} };
+  vm.runInNewContext(read("fortune-deep.js"), { window: win, URL, Promise, WeakMap, setInterval, clearInterval, setTimeout, clearTimeout, console });
+  const container = doc.body.appendChild(doc.createElement("div"));
+  const reading = async f => { const res = await FA.interpret(f); for (const h of hooks) h.decorate(container, res, res, {}); await flush(); };
+  const paths = () => requests.map(r => new URL(r).pathname.replace(/^\/lq\/deep\//, ""));
+  return { container, reading, requests, paths };
+}
+const block = c => c.querySelectorAll(".lq-deep");
+const deepFile = rel => JSON.parse(read("deep/" + rel.replace(/\?.*$/, "")));
+
+test("W3 real BaZi facts find their Thai rows; Thai draws only bazi/th; EN / ZH / other languages / switch off draw and fetch nothing", async () => {
+  const LC = require(path.join(ROOT, "lifecal.js")), KB = require(path.join(ROOT, "lifecal-kb.js"));
+  const have = new Set();
+  for (const f of Object.values(INDEX.files.bazi.th)) for (const id of Object.keys(deepFile(f).items)) have.add(id);
+  assert.equal(DP.SYSTEM_OF.bazi, "bazi"); assert.equal(Object.prototype.hasOwnProperty.call(DP.LANGS_OF, "bazi"), false, "Thai only");
+  const seen = new Set(); let n = 0;
+  for (let i = 0; i < 40; i++) {
+    const B = LC.bazi({ y: 1950 + i * 1.7 | 0, m: 1 + (i * 5) % 12, d: 1 + (i * 7) % 28, h: (i * 3) % 24, mi: 0, tz: 7 }), F = KB.baziFacts(B, "overall", { age: 20 + i });
+    assert.equal(F.domain, "bazi");
+    for (const it of F.items) { assert.ok(have.has(it.id), "a row for " + it.id); seen.add(it.id); n++; }
+  }
+  assert.ok(n >= 150 && seen.size >= 20, "a spread of facts: " + n + " / " + seen.size);
+  const B = LC.bazi({ y: 1990, m: 5, d: 17, h: 9, mi: 30, tz: 7 }), F = KB.baziFacts(B, "overall", { age: 36 });
+  const first = F.items.map(it => ({ id: it.id, label: "", strength: it.strength }));
+  for (const topic of ["overall", "love", "work"]) {
+    const p = page();
+    await p.reading({ domain: "bazi", topic, items: first });
+    assert.equal(block(p.container).length, 1, topic + ": drawn");
+    assert.equal(p.paths()[0], "index.json");
+    assert.ok(p.paths().slice(1).length >= 1 && p.paths().slice(1).every(x => /^bazi\/th\/[a-z]+\.json$/.test(x)), topic + ": own Thai files only");
+    assert.ok(block(p.container)[0].textContent.length > 20, topic + ": text");
+  }
+  for (const lang of ["en", "zh", "ja", "fr"]) {
+    const p = page({ lang });
+    await p.reading({ domain: "bazi", topic: "overall", items: first });
+    assert.equal(block(p.container).length, 0, lang); assert.equal(p.requests.length, 0, lang + ": no request");
+  }
+  const off = page({ on: false });
+  await off.reading({ domain: "bazi", topic: "overall", items: first });
+  assert.equal(block(off.container).length, 0, "switch off"); assert.equal(off.requests.length, 0, "switch off: no request");
+});
+
+test("W4 untouched files; no precache; bazi stays a beta page; deep rows unchanged", () => {
+  const want = {
+    "lensiq-config.js": "771ec374a7393da5ce4479d7ee3f6c3d4a0ec423caa9cca2e6278ff1de77b626", "fortune-deep.js": "74307f2dd8147d342c0d39895ef9fbcc228add436119a7ce84d6a253130a8fd1",
+    "lifecal-ui.js": "0d8d98afccc53038b969eb5b1c26963d9a9f9a6c798ced91a1d1f6a6655ce78f", "nav.js": "a845a62e0b65b9957e5bdcfba15b8303a39072ab9e372c1dc0254c347e6fd3f0",
+    "sw.js": "595bdcf4e45d8ba894ebccbddbdc23b4374866356bef69400f8786da1efb61b6" };
+  for (const [f, h] of Object.entries(want)) assert.equal(sha(f), h, f);
+  assert.doesNotMatch(read("bazi-deep.js"), /paid|unlock|LQPay|price|checkout|gate/i, "no paid / unlock logic in the wire file");
+  for (const f of ["nav.js", "sw.js"]) assert.doesNotMatch(read(f), /fortune-deep|deep\/|bazi-deep/, f + ": no precache");
+  assert.match(read("tools/build-site.mjs"), /BETA_PAGES = Object\.freeze\(\["faceread", "palm", "horoscope", "tarot", "iching", "bazi",/);
+  const rows = Object.values(INDEX.files.bazi.th).reduce((s, f) => s + Object.values(deepFile(f).items).reduce((a, o) => a + Object.keys(o).length, 0), 0);
+  assert.equal(rows, 154); assert.deepEqual(Object.keys(INDEX.files.bazi), ["th"]);
+  for (const f of fs.readdirSync(ROOT).filter(x => x.endsWith(".html") && x !== "bazi.html")) assert.doesNotMatch(read(f), /bazi-deep/, f);
+});
