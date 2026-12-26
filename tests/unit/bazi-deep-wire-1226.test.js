@@ -34,7 +34,7 @@ test("W1 lifecal-ui.js: main's bytes plus one beta-only line that adds fortune-d
   assert.equal(at.length, 1);
   assert.equal(lines.filter(l => /fortune-deep/.test(l)).length, 1, "one mention");
   const i = lines.findIndex(l => LINE.test(l));
-  assert.match(lines[i + 1], /^  window\.__lc = \{ state: st/, "just before the page's export line");
+  assert.match(lines[i + 1], /^ {2}window\.__lc = \{ state: st/, "just before the page's export line");
   const without = lines.filter(l => !LINE.test(l)).join("\n");
   assert.equal(crypto.createHash("sha256").update(without).digest("hex"), MAIN_UI, "main's lifecal-ui.js");
   assert.doesNotMatch(at[0], /fetch\s*\(|XMLHttpRequest|sendBeacon|innerHTML|https?:\/\//, "no network call, no markup, no absolute url");
