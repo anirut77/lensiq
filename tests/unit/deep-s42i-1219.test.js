@@ -419,7 +419,7 @@ test("I7 languages: EN / ZH rows for the five systems only (relock3); any other 
   for (const l of ["ja", "ko", "vi", "lo", "my", "", null, undefined, "x-th"]) assert.equal(DP.langOf(l), null, String(l));
   const FIVE = { tarot: "tarot", horoscope: "birthday", zodiac: "zodiac", palm: "palm", face: "face", astro: "astro", iching: "iching", dream: "dream",
     numbers: "numbers", taksa: "taksa", lek7: "lek7", lifegraph: "lifegraph", luckycolor: "luckycolor",
-    planner: "planner", fengshui: "fengshui" }; // relock3, relock5, relock6 (S52), relock8 (S56), relock9 (S57), relock10 (S59)
+    planner: "planner", fengshui: "fengshui", bazi: "bazi" }; // relock3, relock5, relock6 (S52), relock8 (S56), relock9 (S57), relock10 (S59), relock12 (lane O: + bazi)
   for (const lang of ["en", "zh", "ja", "fr"]) for (const domain of Object.keys(SYSTEM_OF)) {
     const p = page({ lang });
     p.doc.documentElement.attrs.lang = lang;
