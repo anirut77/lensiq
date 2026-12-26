@@ -11,6 +11,12 @@
 //      other languages and the switch off draw and fetch nothing
 //   W4 not touched: lensiq-config / fortune-deep / lifecal-ui / nav / sw bytes as on main;
 //      no precache of deep/; the build keeps bazi in BETA_PAGES; deep/ rows unchanged (154 bazi)
+// RE-LOCK relock4 (2026-12-26, lane K deep-bazi-enzh-1226, owner inbox 218; ~/LENSIQ-field/evals/bazi-deep-wire-1226/relock4/):
+//   the pinned counts, row totals, byte totals, digests and system / language lists follow the import of the 308 English + Chinese BaZi rows (154 EN +
+//   154 ZH, system bazi; rows 18656 -> 18964, rows bytes 32669791 -> 33014344, deep/ files 33137689 bytes under the 36 MiB cap); every row of main byte-identical;
+//   the importer is unchanged (sha bd217845). Exact values stay exact values; no regex, cap or rule changed; nothing loosened.
+//   W4 the Thai bazi row count stays exactly 154 and the Thai behaviour is unchanged; the languages of INDEX.files.bazi are now exactly th, en, zh (owner approval 2026-12-26,
+//   BaZi EN+ZH import, inbox 218). Nothing else changed. The change itself is locked in tests/unit/deep-bazi-enzh-1226.test.js. No row text.
 const test = require("node:test");
 const assert = require("node:assert/strict");
 const fs = require("node:fs");
@@ -158,5 +164,5 @@ test("W4 untouched files; no precache; bazi stays a beta page; deep rows unchang
   for (const f of ["nav.js", "sw.js"]) assert.doesNotMatch(read(f), /fortune-deep|deep\/|bazi-deep/, f + ": no precache");
   assert.match(read("tools/build-site.mjs"), /BETA_PAGES = Object\.freeze\(\["faceread", "palm", "horoscope", "tarot", "iching", "bazi",/);
   const rows = Object.values(INDEX.files.bazi.th).reduce((s, f) => s + Object.values(deepFile(f).items).reduce((a, o) => a + Object.keys(o).length, 0), 0);
-  assert.equal(rows, 154); assert.deepEqual(Object.keys(INDEX.files.bazi), ["th"]);
+  assert.equal(rows, 154); assert.deepEqual(Object.keys(INDEX.files.bazi), ["th", "en", "zh"]);
 });
