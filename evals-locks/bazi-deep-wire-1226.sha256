@@ -8,3 +8,8 @@ efc1b6c2e5b3b5d271fd7f15eba9b75bca48acb384fb15e9fa8ea343a0f6efc0  relock1/tests/
 697d6d1582fa3930d443cbe5b86ec4529263c275ba40a361fd7388b675490c58  relock1/REASON.txt
 efc1b6c2e5b3b5d271fd7f15eba9b75bca48acb384fb15e9fa8ea343a0f6efc0  tests/unit/bazi-deep-wire-1226.test.js  # repo file (same commit as lock 2026-12-26T01:52:00Z; field: ~/LENSIQ-field/evals/bazi-deep-wire-1226/relock1/tests/unit/bazi-deep-wire-1226.test.js)
 # field only relock1/REASON.txt (lock 2026-12-26T01:52:00Z: no repo file uses it)
+# locked 2026-12-26T02:08:23Z (tools/eval-guard.mjs lock, 2 files)
+95106c57ad93b05c92850ce1c15af64280b3dc297ae01c246ee013a2123866cb  relock2/tests/unit/bazi-deep-wire-1226.test.js
+d691749753555ec19a125d498f21e64e8721008059634635dc3f1a8bc2a86ff0  relock2/REASON.txt
+95106c57ad93b05c92850ce1c15af64280b3dc297ae01c246ee013a2123866cb  tests/unit/bazi-deep-wire-1226.test.js  # repo file (same commit as lock 2026-12-26T02:08:23Z; field: ~/LENSIQ-field/evals/bazi-deep-wire-1226/relock2/tests/unit/bazi-deep-wire-1226.test.js)
+# field only relock2/REASON.txt (lock 2026-12-26T02:08:23Z: no repo file uses it)
