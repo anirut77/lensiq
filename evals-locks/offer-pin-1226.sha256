@@ -1,0 +1,6 @@
+# locked 2026-12-26T15:19:53Z (tools/eval-guard.mjs lock, 3 files)
+8c6b7304dd989e6410e64d1973adc70c1622b8183a7cf1398dff0a8a8698ab6b  offer-pin-1226.test.js
+82ecb7b347fbf31df73babe694523c9eceb4c375663902778e5a1eba8c089b17  offer-pin-1226.e2e.mjs
+7ffb371c1f27bc7df9287615fd465e312b77eeaf734c11b79a94c6d328784d09  NOTE.txt
+8c6b7304dd989e6410e64d1973adc70c1622b8183a7cf1398dff0a8a8698ab6b  tests/unit/offer-pin-1226.test.js  # repo file (same commit as lock 2026-12-26T15:19:53Z; field: ~/LENSIQ-field/evals/offer-pin-1226/offer-pin-1226.test.js)
+82ecb7b347fbf31df73babe694523c9eceb4c375663902778e5a1eba8c089b17  tests/e2e/offer-pin-1226.e2e.mjs  # repo file (same commit as lock 2026-12-26T15:19:53Z; field: ~/LENSIQ-field/evals/offer-pin-1226/offer-pin-1226.e2e.mjs)
