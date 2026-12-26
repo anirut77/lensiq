@@ -229,7 +229,7 @@ function page({ lang = "th" } = {}) {
 const block = c => c.querySelectorAll(".lq-deep");
 
 test("T3 fortune-deep: EN / ZH for the nine systems; astro / iching readings and compat / compatn pages draw their own language; ja / fr nothing", async () => {
-  assert.deepEqual(Object.keys(DP.LANGS_OF).sort(), TEN.slice().sort()); // relock1
+  assert.deepEqual(Object.keys(DP.LANGS_OF).sort(), TEN.concat(["bazi"]).sort()); // relock1; relock10 (lane O): + bazi
   for (const s of TEN) assert.deepEqual(DP.LANGS_OF[s], ["th", "en", "zh"], s);
   for (const lang of ["en", "zh"]) {
     for (const s of ["astro", "iching"]) {

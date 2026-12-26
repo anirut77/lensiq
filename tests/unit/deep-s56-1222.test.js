@@ -229,7 +229,7 @@ const block = c => c.querySelectorAll(".lq-deep");
 const first = (s, l, a) => { const f = deepFile(DP.fileOf(INDEX, s, l, a)); return [f, Object.keys(f.items)[0]]; };
 
 test("T4 fortune-deep: fourteen systems with EN / ZH; taksa / lek7 / numbers readings and the pet page draw their own language", async () => {
-  assert.deepEqual(Object.keys(DP.LANGS_OF).sort(), FOURTEEN.slice().sort());
+  assert.deepEqual(Object.keys(DP.LANGS_OF).sort(), FOURTEEN.concat(["bazi"]).sort()); // relock7 (lane O): + bazi
   for (const s of FOURTEEN) assert.deepEqual(DP.LANGS_OF[s], ["th", "en", "zh"], s);
   for (const [s, area] of [["taksa", "work"], ["lek7", "love"], ["numbers", "money"], ["pet", "overview"]]) {
     for (const lang of ["en", "zh", "th"]) {

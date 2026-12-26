@@ -247,7 +247,7 @@ const block = c => c.querySelectorAll(".lq-deep");
 const first = (s, l, a) => { const f = deepFile(DP.fileOf(INDEX, s, l, a)); return [f, Object.keys(f.items)[0]]; };
 
 test("T4 fortune-deep: seventeen systems with EN / ZH; planner / luckycolor pages and lifegraph / numbers readings draw their own language", async () => {
-  assert.deepEqual(Object.keys(DP.LANGS_OF).sort(), SEVENTEEN.concat(["fengshui"]).sort()); // relock1 (S59)
+  assert.deepEqual(Object.keys(DP.LANGS_OF).sort(), SEVENTEEN.concat(["fengshui", "bazi"]).sort()); // relock1 (S59); relock6 (lane O): + bazi
   for (const s of SEVENTEEN) assert.deepEqual(DP.LANGS_OF[s], ["th", "en", "zh"], s);
   assert.deepEqual(DP.LANGS_OF.fengshui, ["th", "en", "zh"], "relock1 (S59): fengshui holds EN / ZH too");
   const PAGE = ["planner", "luckycolor"];

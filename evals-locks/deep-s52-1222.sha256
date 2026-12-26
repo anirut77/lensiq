@@ -57,3 +57,8 @@ bbe60781a97d07735a058f2632834e1cf561548494386e2b5901ebd2df67964b  relock7/REASON
 f311988287514b681ba76ebd2cc0b41637966509cf03143c3b9050c3e2e0ce51  relock9/REASON.txt
 93d1d857dbfc127ed7d013b3d667c22d0fa6a8df1c914da0c609873ce16fa293  tests/unit/deep-s52-1222.test.js  # repo file (same commit as lock 2026-12-26T10:59:03Z; field: ~/LENSIQ-field/evals/deep-s52-1222/relock9/tests/unit/deep-s52-1222.test.js)
 # field only relock9/REASON.txt (lock 2026-12-26T10:59:03Z: no repo file uses it)
+# locked 2026-12-26T15:17:50Z (tools/eval-guard.mjs lock, 2 files)
+8c5d4c3aac90929002d422f21a26266909a377e2c16f3ce7078254bd99d13cef  relock10/tests/unit/deep-s52-1222.test.js
+905011e944ca07224e83b0038d6739382ade63eb47ca00e296ab015640d2911a  relock10/REASON.txt
+8c5d4c3aac90929002d422f21a26266909a377e2c16f3ce7078254bd99d13cef  tests/unit/deep-s52-1222.test.js  # repo file (same commit as lock 2026-12-26T15:17:50Z; field: ~/LENSIQ-field/evals/deep-s52-1222/relock10/tests/unit/deep-s52-1222.test.js)
+# RE-LOCK relock10 (2026-12-26, lane O, owner inbox 219): value only, bazi (en, zh) added to the LANGS_OF expectation; full reason: ~/LENSIQ-field/evals/deep-s52-1222/relock10/REASON.txt

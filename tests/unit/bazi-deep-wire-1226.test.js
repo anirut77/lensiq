@@ -123,11 +123,11 @@ function page({ lang = "th", on = true } = {}) {
 const block = c => c.querySelectorAll(".lq-deep");
 const deepFile = rel => JSON.parse(read("deep/" + rel.replace(/\?.*$/, "")));
 
-test("W3 real BaZi facts find their Thai rows; Thai draws only bazi/th; EN / ZH / other languages / switch off draw and fetch nothing", async () => {
+test("W3 real BaZi facts find their Thai rows; Thai draws only bazi/th; EN / ZH draw their own rows (relock5); other languages / switch off draw and fetch nothing", async () => {
   const LC = require(path.join(ROOT, "lifecal.js")), KB = require(path.join(ROOT, "lifecal-kb.js"));
   const have = new Set();
   for (const f of Object.values(INDEX.files.bazi.th)) for (const id of Object.keys(deepFile(f).items)) have.add(id);
-  assert.equal(DP.SYSTEM_OF.bazi, "bazi"); assert.equal(Object.prototype.hasOwnProperty.call(DP.LANGS_OF, "bazi"), false, "Thai only");
+  assert.equal(DP.SYSTEM_OF.bazi, "bazi"); assert.deepEqual(DP.LANGS_OF.bazi, ["th", "en", "zh"], "relock5 (lane O): th, en, zh");
   const seen = new Set(); let n = 0;
   for (let i = 0; i < 40; i++) {
     const B = LC.bazi({ y: 1950 + i * 1.7 | 0, m: 1 + (i * 5) % 12, d: 1 + (i * 7) % 28, h: (i * 3) % 24, mi: 0, tz: 7 }), F = KB.baziFacts(B, "overall", { age: 20 + i });
@@ -145,7 +145,13 @@ test("W3 real BaZi facts find their Thai rows; Thai draws only bazi/th; EN / ZH 
     assert.ok(p.paths().slice(1).length >= 1 && p.paths().slice(1).every(x => /^bazi\/th\/[a-z]+\.json$/.test(x)), topic + ": own Thai files only");
     assert.ok(block(p.container)[0].textContent.length > 20, topic + ": text");
   }
-  for (const lang of ["en", "zh", "ja", "fr"]) {
+  for (const lang of ["en", "zh"]) { // relock5 (lane O): EN / ZH draw their own rows only (full check: bazi-enzh-wire-1226.test.js)
+    const p = page({ lang });
+    await p.reading({ domain: "bazi", topic: "overall", items: first });
+    assert.equal(block(p.container).length, 1, lang + ": drawn");
+    assert.ok(p.paths().slice(1).length >= 1 && p.paths().slice(1).every(x => new RegExp("^bazi/" + lang + "/[a-z]+\\.json$").test(x)), lang + ": own files only");
+  }
+  for (const lang of ["ja", "fr"]) {
     const p = page({ lang });
     await p.reading({ domain: "bazi", topic: "overall", items: first });
     assert.equal(block(p.container).length, 0, lang); assert.equal(p.requests.length, 0, lang + ": no request");
@@ -157,7 +163,7 @@ test("W3 real BaZi facts find their Thai rows; Thai draws only bazi/th; EN / ZH 
 
 test("W4 untouched files; no precache; bazi stays a beta page; deep rows unchanged", () => {
   const want = {
-    "lensiq-config.js": "771ec374a7393da5ce4479d7ee3f6c3d4a0ec423caa9cca2e6278ff1de77b626", "fortune-deep.js": "74307f2dd8147d342c0d39895ef9fbcc228add436119a7ce84d6a253130a8fd1",
+    "lensiq-config.js": "771ec374a7393da5ce4479d7ee3f6c3d4a0ec423caa9cca2e6278ff1de77b626", "fortune-deep.js": "beab4ae290213beb282caa5d37dd6420a1ac1d5b77cbaec24d06fe52dcb8992f",
     "lifecal-ui.js": "4e2d335d74eed03c545da1e8856bde15032c0d1f90f69b17cbe177b4d4974f5f", "nav.js": "a845a62e0b65b9957e5bdcfba15b8303a39072ab9e372c1dc0254c347e6fd3f0",
     "sw.js": "595bdcf4e45d8ba894ebccbddbdc23b4374866356bef69400f8786da1efb61b6" };
   for (const [f, h] of Object.entries(want)) assert.equal(sha(f), h, f);
