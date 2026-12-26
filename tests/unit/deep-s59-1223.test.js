@@ -235,7 +235,7 @@ const block = c => c.querySelectorAll(".lq-deep");
 const first = (s, l, a) => { const f = deepFile(DP.fileOf(INDEX, s, l, a)); return [f, Object.keys(f.items)[0]]; };
 
 test("T4 fortune-deep: all eighteen systems with EN / ZH; EN / ZH feng shui readings draw their own language", async () => {
-  assert.deepEqual(Object.keys(DP.LANGS_OF).sort(), EIGHTEEN.slice().sort());
+  assert.deepEqual(Object.keys(DP.LANGS_OF).sort(), EIGHTEEN.concat(["bazi"]).sort()); // relock6 (lane O): + bazi
   for (const s of EIGHTEEN) assert.deepEqual(DP.LANGS_OF[s], ["th", "en", "zh"], s);
   for (const area of ["work", "family", "overview"]) for (const lang of ["en", "zh", "th"]) {
     const [f, id] = first("fengshui", lang, area);

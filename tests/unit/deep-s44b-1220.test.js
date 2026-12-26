@@ -364,7 +364,7 @@ test("B6 fortune-deep: EN / ZH readings of the five draw their own rows; the oth
   const both = ["th", "en", "zh"];
   assert.deepEqual(JSON.parse(JSON.stringify(DP.LANGS_OF)), { tarot: both, birthday: both, zodiac: both, palm: both, face: both, astro: both,
     iching: both, compat: both, compatn: both, dream: both, pet: both, taksa: both, lek7: both, numbers: both,
-    planner: both, luckycolor: both, lifegraph: both, fengshui: both }); // relock5, relock6, relock8, relock9, relock10
+    planner: both, luckycolor: both, lifegraph: both, fengshui: both, bazi: both }); // relock5, relock6, relock8, relock9, relock10, relock15 (lane O: + bazi)
   for (const s of FIVE) for (const lang of ["en", "zh"]) {
     const F = file(s, lang, "work");
     const [item, ori] = Object.entries(F.items).map(([k, o]) => [k, o.upright ? "upright" : Object.keys(o)[0]])[0];
