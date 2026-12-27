@@ -30,3 +30,8 @@ feeec684e6b7f6b3e5daaefa8bfa8c6eea184c31bb6071148e19ec43fa73931e  relock4/tests/
 9ce135187bdbd335f3e4e1340f56a430041892b262a24c969438066f8ad068f2  relock4/tests/e2e/golive-g1-1224.e2e.mjs
 feeec684e6b7f6b3e5daaefa8bfa8c6eea184c31bb6071148e19ec43fa73931e  tests/unit/golive-g1-1224.test.js  # repo file (same commit as lock 2026-12-25T20:20:33Z; field: ~/LENSIQ-field/evals/golive-g1-1224/relock4/tests/unit/golive-g1-1224.test.js)
 9ce135187bdbd335f3e4e1340f56a430041892b262a24c969438066f8ad068f2  tests/e2e/golive-g1-1224.e2e.mjs  # repo file (same commit as lock 2026-12-25T20:20:33Z; field: ~/LENSIQ-field/evals/golive-g1-1224/relock4/tests/e2e/golive-g1-1224.e2e.mjs)
+# RE-LOCK relock5 (2026-12-27, branch integ-golive-switchon-pre2, lane L v2, owner approval 27 Dec PARKED 220 option (a)): value-only re-pin of G1 (lensiq-pay-config.js ?v=2 -> 3, fortune-paid.js ?v=1 -> 2); no assertion removed, skipped or loosened; reason: ~/LENSIQ-field/evals/golive-g1-1224/relock5/REASON.txt
+# locked 2026-12-27T14:47:09Z (tools/eval-guard.mjs lock, 2 files)
+31b7ea07ae06dfccb2ee53761ca5d89df3cb27ac8210899692c2e5e775a49d40  relock5/REASON.txt
+434cbecd75cbd50fde72c5aa59e152f037c1299fda7e94d6c1d960adc65890dc  relock5/tests/unit/golive-g1-1224.test.js
+434cbecd75cbd50fde72c5aa59e152f037c1299fda7e94d6c1d960adc65890dc  tests/unit/golive-g1-1224.test.js  # repo file (same commit as lock 2026-12-27T14:47:09Z; field: ~/LENSIQ-field/evals/golive-g1-1224/relock5/tests/unit/golive-g1-1224.test.js)

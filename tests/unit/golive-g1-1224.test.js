@@ -3,9 +3,9 @@
 // golive/07 + 08). Written and locked (evals-locks/golive-g1-1224.sha256) BEFORE the product change, on main 39b6854c.
 // Every customer switch stays OFF in the shipped files (LENSIQ_UX_ON, LENSIQ_FORTUNE_PAID, LENSIQ_PAY_ON); the switches are set
 // here in sandboxes only. No price, PromptPay ID or PIN is invented: the pay switch and the unlock store are stubbed.
-//   G1 T1: lensiq-config.js loads fortune-negstate.js?v=1 + fortune-paid.js?v=1 itself when LENSIQ_FORTUNE_PAID is exactly true
+//   G1 T1: lensiq-config.js loads fortune-negstate.js?v=1 + fortune-paid.js?v=2 itself when LENSIQ_FORTUNE_PAID is exactly true
 //      (nav.js runs before the config on the fortune pages and never sees the switch), on nav.js's 14 merit-hook pages only, once,
-//      never when off / beta handles it / already loaded; T2: the same loader adds lensiq-pay-config.js?v=2 + lensiq-pay-unlock.js?v=1
+//      never when off / beta handles it / already loaded; T2: the same loader adds lensiq-pay-config.js?v=3 + lensiq-pay-unlock.js?v=1
 //      (relock1, g1c, owner-approved 2026-12-24 (entry 204) T2: the unlock check only, never lensiq-pay.js with the pay-page texts)
 //      (the unlock check; its own switch LENSIQ_PAY_ON stays off); the customer bundle config behaves the same
 //   G2 nav.js bytes untouched (K3P pin)
@@ -31,8 +31,8 @@ const read = f => fs.readFileSync(path.join(ROOT, f), "utf8");
 const sha = f => crypto.createHash("sha256").update(fs.readFileSync(path.join(ROOT, f))).digest("hex");
 const MERIT_PAGES = ["faceread", "palm", "horoscope", "tarot", "fengshui", "numbers", "iching", "zodiac", "astro", "dream", "bazi", "taksa", "lek7", "lifegraph"];
 const OTHER_PAGES = ["compat", "planner", "luckycolor", "petread", "report", "fortune", "index", "pricing", "admin"];
-const PAY_FILES = ["lensiq-pay-config.js?v=2", "lensiq-pay-unlock.js?v=1"]; // relock1 (g1c): the unlock check only
-const PAID_FILES = ["fortune-negstate.js?v=1", "fortune-paid.js?v=1"];
+const PAY_FILES = ["lensiq-pay-config.js?v=3", "lensiq-pay-unlock.js?v=1"]; // relock1 (g1c): the unlock check only
+const PAID_FILES = ["fortune-negstate.js?v=1", "fortune-paid.js?v=2"];
 
 /* ---------------- lensiq-config.js in a sandbox (same stand-ins as tests/unit/beta-s38-1216.test.js) ---------------- */
 function storage(init = {}) {
@@ -84,7 +84,7 @@ test("G1 T1 + T2 loader: switch exactly true -> pay check + fortune-paid.js, onc
     for (const e of on.added) assert.equal(e.async, false, p + ": ordered (async false)");
     for (const s of fullSrc(on)) assert.ok(s.startsWith("http://localhost/lq/"), p + ": next to lensiq-config.js: " + s);
     // nav.js already inserted fortune-paid.js (switch preset before nav.js): only the pay check is added
-    const navDid = fakeDoc(["fortune-paid.js?v=1"]);
+    const navDid = fakeDoc(["fortune-paid.js?v=2"]);
     runConfig({ doc: navDid, page: p + ".html", pre: { LENSIQ_FORTUNE_PAID: true } });
     assert.deepEqual(paidOrPay(scripts(navDid)), PAY_FILES, p + ": fortune-paid.js not twice");
     const lqPaid = fakeDoc();

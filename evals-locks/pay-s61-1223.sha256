@@ -36,3 +36,8 @@ ef6419624c60ca1c2de56ab6594ae5ce83fcc10ad18c2f66a80ba85267b45a35  relock5/REASON
 d04571b69fff1a655751b40e78ff8faecd0cd2b9b3e70f0fd33acce9d96193de  relock5/tests/e2e/pay-s61-1223.e2e.mjs
 8ea24853481a7340f1727194eb55c274ec300d503bb28883c34d57abc2b8cd49  tests/unit/pay-s61-1223.test.js  # repo file (same commit as lock 2026-12-25T20:20:34Z; field: ~/LENSIQ-field/evals/pay-s61-1223/relock5/tests/unit/pay-s61-1223.test.js)
 d04571b69fff1a655751b40e78ff8faecd0cd2b9b3e70f0fd33acce9d96193de  tests/e2e/pay-s61-1223.e2e.mjs  # repo file (same commit as lock 2026-12-25T20:20:34Z; field: ~/LENSIQ-field/evals/pay-s61-1223/relock5/tests/e2e/pay-s61-1223.e2e.mjs)
+# RE-LOCK relock6 (2026-12-27, branch integ-golive-switchon-pre2, lane L v2, owner approval 27 Dec PARKED 220 option (a)): value-only re-pin of T8 (lensiq-pay-config.js ?v=2 -> 3); no assertion removed, skipped or loosened; reason: ~/LENSIQ-field/evals/pay-s61-1223/relock6/REASON.txt
+# locked 2026-12-27T14:47:09Z (tools/eval-guard.mjs lock, 2 files)
+73db6f17c8024a2ef5c18aac2b92aaa16e180a0d434fd2359bc342b21d152e77  relock6/REASON.txt
+3bb64309e4235a9347a541ee11ab8ff0b64849248a373829446eabf70b28cab7  relock6/tests/unit/pay-s61-1223.test.js
+3bb64309e4235a9347a541ee11ab8ff0b64849248a373829446eabf70b28cab7  tests/unit/pay-s61-1223.test.js  # repo file (same commit as lock 2026-12-27T14:47:09Z; field: ~/LENSIQ-field/evals/pay-s61-1223/relock6/tests/unit/pay-s61-1223.test.js)

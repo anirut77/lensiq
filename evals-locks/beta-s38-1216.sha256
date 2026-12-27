@@ -28,3 +28,8 @@ db725532abdfd4206090c05c807341a560a74ed3339e876f7560887a715e4555  relock9/REASON
 ef6419624c60ca1c2de56ab6594ae5ce83fcc10ad18c2f66a80ba85267b45a35  relock10/REASON.txt
 77845ae68feecce3f9aa0ed98caf3047cdc02819edb0d0a88f7df10a3f879de4  relock10/tests/unit/beta-s38-1216.test.js
 77845ae68feecce3f9aa0ed98caf3047cdc02819edb0d0a88f7df10a3f879de4  tests/unit/beta-s38-1216.test.js  # repo file (same commit as lock 2026-12-25T20:20:21Z; field: ~/LENSIQ-field/evals/beta-s38-1216/relock10/tests/unit/beta-s38-1216.test.js)
+# RE-LOCK relock11 (2026-12-27, branch integ-golive-switchon-pre2, lane L v2, owner approval 27 Dec PARKED 220 option (a)): value-only re-pin of C10 (fortune-paid.js ?v=1 -> 2), two >200-char lines split first; no assertion removed, skipped or loosened; reason: ~/LENSIQ-field/evals/beta-s38-1216/relock11/REASON.txt
+# locked 2026-12-27T14:47:09Z (tools/eval-guard.mjs lock, 2 files)
+d075d577d24e2e61a3d8e7c0fc71689da68cae272c9085ae6008ef014dff7466  relock11/REASON.txt
+6274b9d98b13130c4c91d6eb6a7d6823b130e893e4347da16b69de32db812390  relock11/tests/unit/beta-s38-1216.test.js
+6274b9d98b13130c4c91d6eb6a7d6823b130e893e4347da16b69de32db812390  tests/unit/beta-s38-1216.test.js  # repo file (same commit as lock 2026-12-27T14:47:09Z; field: ~/LENSIQ-field/evals/beta-s38-1216/relock11/tests/unit/beta-s38-1216.test.js)

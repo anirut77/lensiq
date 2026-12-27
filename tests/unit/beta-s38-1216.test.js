@@ -42,7 +42,7 @@
 //     asserts it is unchanged by the flag.
 //   - 127 E5 (fix the product, not the test): nav.js runs before lensiq-config.js on the fortune pages, so the beta flag reaches
 //     nav.js too late to load fortune-paid.js. C10 added: with the flag on, lensiq-config.js itself loads fortune-negstate.js?v=1
-//     then fortune-paid.js?v=1 once on nav.js's merit-hook pages; never twice, never when off, never on other pages.
+//     then fortune-paid.js?v=2 once on nav.js's merit-hook pages; never twice, never when off, never on other pages.
 //   Nothing else changed.
 // RE-LOCK relock2 (2026-12-16, slot S38, same owner approval, entry 159; ~/LENSIQ-field/evals/beta-s38-1216/relock2/): fixture bug in
 //   relock1's C10: the document stand-in fakeDoc() answered querySelector only for lensiq-ux.js / lensiq-beta.js, so C10's "not when
@@ -232,15 +232,15 @@ test("C5 on: lensiq-beta.js?v=1 once, on the reading pages only; off: never", ()
 
 // relock1 (owner entry 159, 127 E5): the merit-hook pages of nav.js (nav.js meritHook list; nav.js itself is not touched)
 const MERIT_PAGES = ["faceread", "palm", "horoscope", "tarot", "fengshui", "numbers", "iching", "zodiac", "astro", "dream", "bazi", "taksa", "lek7", "lifegraph"];
-test("C10 beta: lensiq-config.js loads fortune-negstate.js?v=1 then fortune-paid.js?v=1 once on the merit-hook pages; nowhere else; never off", () => {
+test("C10 beta: lensiq-config.js loads fortune-negstate.js?v=1 then fortune-paid.js?v=2 once on the merit-hook pages; nowhere else; never off", () => {
   const nav = read("nav.js");
   for (const p of MERIT_PAGES) assert.match(nav, new RegExp("\\b" + p + "\\b"), p + " is a nav.js merit-hook page");
   for (const p of MERIT_PAGES) {
     const doc = fakeDoc();
     runConfig({ doc, page: p + ".html", search: "?beta=1" });
     const s = scripts(doc).filter(x => /^fortune-(paid|negstate)\.js/.test(x));
-    assert.deepEqual(s, ["fortune-negstate.js?v=1", "fortune-paid.js?v=1"], p + ": " + scripts(doc).join(","));
-    const again = fakeDoc(["fortune-paid.js?v=1"]);
+    assert.deepEqual(s, ["fortune-negstate.js?v=1", "fortune-paid.js?v=2"], p + ": " + scripts(doc).join(","));
+    const again = fakeDoc(["fortune-paid.js?v=2"]);
     runConfig({ doc: again, page: p + ".html", search: "?beta=1" });
     assert.deepEqual(scripts(again).filter(x => /^fortune-(paid|negstate)/.test(x)), [], p + ": not when fortune-paid.js is already there");
     const loaded = fakeDoc();
@@ -371,7 +371,10 @@ async function setup(vars = {}) {
   const rows = async () => (await env.DB.prepare("SELECT * FROM beta_feedback ORDER BY created_at").all()).results;
   return { env, call, rows };
 }
-const good = (o = {}) => ({ page: "compat", section: "cpResult", rating: "down", text: "อยากให้อธิบายเรื่องงานมากขึ้น", lang: "th", version: "0.10.0-b1", ts: new Date().toISOString(), ...o });
+const good = (o = {}) => ({
+  page: "compat", section: "cpResult", rating: "down", text: "อยากให้อธิบายเรื่องงานมากขึ้น", lang: "th",
+  version: "0.10.0-b1", ts: new Date().toISOString(), ...o
+});
 const COLUMNS = ["app_version", "client_ts", "created_at", "id", "lang", "page", "rating", "section", "text"];
 
 test("W1 off unless BETA_FEEDBACK = \"test\"; the committed wrangler.toml does not switch it on", async () => {
@@ -410,7 +413,10 @@ test("W2 on: stored with exactly the payload columns + id + created_at; no IP, c
   assert.equal(all.length, 1);
   assert.deepEqual(Object.keys(all[0]).sort(), COLUMNS);
   const row = all[0];
-  assert.deepEqual([row.page, row.section, row.rating, row.text, row.lang, row.app_version], ["compat", "cpResult", "down", "อยากให้อธิบายเรื่องงานมากขึ้น", "th", "0.10.0-b1"]);
+  assert.deepEqual(
+    [row.page, row.section, row.rating, row.text, row.lang, row.app_version],
+    ["compat", "cpResult", "down", "อยากให้อธิบายเรื่องงานมากขึ้น", "th", "0.10.0-b1"]
+  );
   assert.ok(Math.abs(row.created_at - Date.now() / 1000) < 120);
   const dump = JSON.stringify(await env.DB.prepare("SELECT * FROM beta_feedback").all());
   assert.doesNotMatch(dump, /198\.51\.100|UA-MARK/, "no IP or user agent stored");
