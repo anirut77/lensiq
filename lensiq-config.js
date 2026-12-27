@@ -176,8 +176,8 @@ window.LENSIQ_FORTUNE_THEME = window.LENSIQ_FORTUNE_THEME || "a";
   var me = /** @type {any} */ (d.currentScript), dir = me && me.src ? me.src.replace(/[^/]*$/, "") : "", P = location.pathname;
   var add = function (/** @type {string} */ f) { var s = d.createElement("script"); s.src = dir + f; s.async = false; (d.head || d.documentElement).appendChild(s); };
   if (/\/(faceread|palm|horoscope|tarot|fengshui|numbers|iching|zodiac|astro|dream|bazi|taksa|lek7|lifegraph)\.html$/.test(P)) {
-    if (!on && !W.LQPay && !d.querySelector('script[src*="lensiq-pay-unlock.js"]')) { add("lensiq-pay-config.js?v=2"); add("lensiq-pay-unlock.js?v=1"); }
-    if (!W.LQPaid && !d.querySelector('script[src*="fortune-paid.js"]')) { add("fortune-negstate.js?v=1"); add("fortune-paid.js?v=1"); }
+    if (!on && !W.LQPay && !d.querySelector('script[src*="lensiq-pay-unlock.js"]')) { add("lensiq-pay-config.js?v=3"); add("lensiq-pay-unlock.js?v=1"); }
+    if (!W.LQPaid && !d.querySelector('script[src*="fortune-paid.js"]')) { add("fortune-negstate.js?v=1"); add("fortune-paid.js?v=2"); }
   }
   if (!on) return;
   if (/\/(luckycolor|planner)\.html$/.test(P) && !W.FortuneAI) add("fortune-ai.js?v=49");
