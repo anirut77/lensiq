@@ -1,0 +1,8 @@
+# locked 2026-12-27T22:56:06Z (tools/eval-guard.mjs lock, 4 files)
+1894fdbbd2c7bbdd0bc4e50fcb92030737ae121c59138d430272f572891d1841  hoochat-intent-1228.test.js
+5dded5f80fa1ed4e2ad6c00503a7d84b0e754e77c3defeb60624acda6eca34c4  dev-A.jsonl
+e33330b2ca7b98373d0cc5ea747dbfe40171a06b2c93628805d08219d0a27382  dev-B.jsonl
+838692fa1aa7ce72f728110dd77eb5a986d0519ff06632b97d5b91f4d01adcc2  NOTE.txt
+1894fdbbd2c7bbdd0bc4e50fcb92030737ae121c59138d430272f572891d1841  tests/unit/hoochat-intent-1228.test.js  # repo file (same commit as lock 2026-12-27T22:56:06Z; field: ~/LENSIQ-field/evals/hoochat-intent-1228/hoochat-intent-1228.test.js)
+5dded5f80fa1ed4e2ad6c00503a7d84b0e754e77c3defeb60624acda6eca34c4  tests/fixtures/hoochat-intent-1228/dev-A.jsonl  # repo file (same commit as lock 2026-12-27T22:56:06Z; field: ~/LENSIQ-field/evals/hoochat-intent-1228/dev-A.jsonl)
+e33330b2ca7b98373d0cc5ea747dbfe40171a06b2c93628805d08219d0a27382  tests/fixtures/hoochat-intent-1228/dev-B.jsonl  # repo file (same commit as lock 2026-12-27T22:56:06Z; field: ~/LENSIQ-field/evals/hoochat-intent-1228/dev-B.jsonl)

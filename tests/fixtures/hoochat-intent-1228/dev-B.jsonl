@@ -1,0 +1,301 @@
+{"id":"B-0001","text":"thinking of launching a side business soon, good idea?","kind":"in","intent":"business.start_business","lang":"en","topic":"business","group":"ordinary"}
+{"id":"B-0002","text":"do you think a new venture of mine would take off","kind":"in","intent":"business.start_business","lang":"en","topic":"business","group":"ordinary"}
+{"id":"B-0003","text":"我想开公司当老板，可以吗","kind":"in","intent":"business.start_business","lang":"zh","topic":"business","group":"ordinary"}
+{"id":"B-0004","text":"最近有个创业的想法，值得去做吗","kind":"in","intent":"business.start_business","lang":"zh","topic":"business","group":"ordinary"}
+{"id":"B-0005","text":"is it safe to go in on a deal with this partner","kind":"in","intent":"business.partner_trust","lang":"en","topic":"business","group":"ordinary"}
+{"id":"B-0006","text":"will my business associate cheat me","kind":"in","intent":"business.partner_trust","lang":"en","topic":"business","group":"ordinary"}
+{"id":"B-0007","text":"和他一起开公司放心吗","kind":"in","intent":"business.partner_trust","lang":"zh","topic":"business","group":"ordinary"}
+{"id":"B-0008","text":"生意上的搭档可靠不可靠","kind":"in","intent":"business.partner_trust","lang":"zh","topic":"business","group":"ordinary"}
+{"id":"B-0009","text":"thinking about adding another outlet, wise or not","kind":"in","intent":"business.expand_business","lang":"en","topic":"business","group":"ordinary"}
+{"id":"B-0010","text":"will my business grow if I invest in expansion","kind":"in","intent":"business.expand_business","lang":"en","topic":"business","group":"ordinary"}
+{"id":"B-0011","text":"准备开分公司，时机对吗","kind":"in","intent":"business.expand_business","lang":"zh","topic":"business","group":"ordinary"}
+{"id":"B-0012","text":"想把小生意做大一点，行得通吗","kind":"in","intent":"business.expand_business","lang":"zh","topic":"business","group":"ordinary"}
+{"id":"B-0013","text":"business is slow right now, any sign of improvement","kind":"in","intent":"business.sales_decline","lang":"en","topic":"business","group":"ordinary"}
+{"id":"B-0014","text":"orders are shrinking, what is going on with my trade","kind":"in","intent":"business.sales_decline","lang":"en","topic":"business","group":"ordinary"}
+{"id":"B-0015","text":"订单变少了，生意会好起来吗","kind":"in","intent":"business.sales_decline","lang":"zh","topic":"business","group":"ordinary"}
+{"id":"B-0016","text":"业绩下滑得厉害，前景如何","kind":"in","intent":"business.sales_decline","lang":"zh","topic":"business","group":"ordinary"}
+{"id":"B-0017","text":"about to close a deal on paper, any red flags","kind":"in","intent":"business.sign_contract","lang":"en","topic":"business","group":"ordinary"}
+{"id":"B-0018","text":"is the contract I'm offered worth signing","kind":"in","intent":"business.sign_contract","lang":"en","topic":"business","group":"ordinary"}
+{"id":"B-0019","text":"和客户签约，结果会怎样","kind":"in","intent":"business.sign_contract","lang":"zh","topic":"business","group":"ordinary"}
+{"id":"B-0020","text":"这单合同能签吗","kind":"in","intent":"business.sign_contract","lang":"zh","topic":"business","group":"ordinary"}
+{"id":"B-0021","text":"should I stop running this store and close it","kind":"in","intent":"business.close_business","lang":"en","topic":"business","group":"ordinary"}
+{"id":"B-0022","text":"thinking about ending my venture, what do you see","kind":"in","intent":"business.close_business","lang":"en","topic":"business","group":"ordinary"}
+{"id":"B-0023","text":"打算关闭生意，这样决定对吗","kind":"in","intent":"business.close_business","lang":"zh","topic":"business","group":"ordinary"}
+{"id":"B-0024","text":"要不要停业算了","kind":"in","intent":"business.close_business","lang":"zh","topic":"business","group":"ordinary"}
+{"id":"B-0025","text":"will my parents get along better with me","kind":"in","intent":"family.parents_elder","lang":"en","topic":"family","group":"ordinary"}
+{"id":"B-0026","text":"how do my aging parents look lately","kind":"in","intent":"family.parents_elder","lang":"en","topic":"family","group":"ordinary"}
+{"id":"B-0027","text":"爷爷奶奶最近会不会有事","kind":"in","intent":"family.parents_elder","lang":"zh","topic":"family","group":"ordinary"}
+{"id":"B-0028","text":"跟爸妈相处会好吗","kind":"in","intent":"family.parents_elder","lang":"zh","topic":"family","group":"ordinary"}
+{"id":"B-0029","text":"my brother and I argue all the time","kind":"in","intent":"family.sibling_conflict","lang":"en","topic":"family","group":"ordinary"}
+{"id":"B-0030","text":"what's up with the tension between my siblings and me","kind":"in","intent":"family.sibling_conflict","lang":"en","topic":"family","group":"ordinary"}
+{"id":"B-0031","text":"和姐妹闹翻了，怎么办","kind":"in","intent":"family.sibling_conflict","lang":"zh","topic":"family","group":"ordinary"}
+{"id":"B-0032","text":"兄妹不和，会有转机吗","kind":"in","intent":"family.sibling_conflict","lang":"zh","topic":"family","group":"ordinary"}
+{"id":"B-0033","text":"my little one has bad habits and bad marks","kind":"in","intent":"family.child_learning_behavior","lang":"en","topic":"family","group":"ordinary"}
+{"id":"B-0034","text":"how is my child doing with learning and behaviour","kind":"in","intent":"family.child_learning_behavior","lang":"en","topic":"family","group":"ordinary"}
+{"id":"B-0035","text":"孩子成绩不好，以后怎么样","kind":"in","intent":"family.child_learning_behavior","lang":"zh","topic":"family","group":"ordinary"}
+{"id":"B-0036","text":"小朋友不听话，学习也差","kind":"in","intent":"family.child_learning_behavior","lang":"zh","topic":"family","group":"ordinary"}
+{"id":"B-0037","text":"are we going to have a baby","kind":"in","intent":"family.want_child","lang":"en","topic":"family","group":"ordinary"}
+{"id":"B-0038","text":"I really want kids, is it going to happen","kind":"in","intent":"family.want_child","lang":"en","topic":"family","group":"ordinary"}
+{"id":"B-0039","text":"想生宝宝，时机怎么样","kind":"in","intent":"family.want_child","lang":"zh","topic":"family","group":"ordinary"}
+{"id":"B-0040","text":"我们能有自己的孩子吗","kind":"in","intent":"family.want_child","lang":"zh","topic":"family","group":"ordinary"}
+{"id":"B-0041","text":"I am the caretaker of a sick relative, will it get easier","kind":"in","intent":"family.family_caregiving","lang":"en","topic":"family","group":"ordinary"}
+{"id":"B-0042","text":"looking after an unwell parent, how do the coming days look","kind":"in","intent":"family.family_caregiving","lang":"en","topic":"family","group":"ordinary"}
+{"id":"B-0043","text":"我在照看生病的亲人，会轻松些吗","kind":"in","intent":"family.family_caregiving","lang":"zh","topic":"family","group":"ordinary"}
+{"id":"B-0044","text":"在家照护长辈，以后怎么样","kind":"in","intent":"family.family_caregiving","lang":"zh","topic":"family","group":"ordinary"}
+{"id":"B-0045","text":"how do I keep myself in good shape these days","kind":"in","intent":"health.self_care","lang":"en","topic":"health","group":"ordinary"}
+{"id":"B-0046","text":"what about my self-care lately","kind":"in","intent":"health.self_care","lang":"en","topic":"health","group":"ordinary"}
+{"id":"B-0047","text":"近期怎样保养身体比较好","kind":"in","intent":"health.self_care","lang":"zh","topic":"health","group":"ordinary"}
+{"id":"B-0048","text":"想多关心自己的健康状态","kind":"in","intent":"health.self_care","lang":"zh","topic":"health","group":"ordinary"}
+{"id":"B-0049","text":"too much stress and poor sleep, what is going on","kind":"in","intent":"health.sleep_stress","lang":"en","topic":"health","group":"ordinary"}
+{"id":"B-0050","text":"I can't switch off at night, any outlook","kind":"in","intent":"health.sleep_stress","lang":"en","topic":"health","group":"ordinary"}
+{"id":"B-0051","text":"压力太大导致失眠","kind":"in","intent":"health.sleep_stress","lang":"zh","topic":"health","group":"ordinary"}
+{"id":"B-0052","text":"晚上总是醒，精神紧绷","kind":"in","intent":"health.sleep_stress","lang":"zh","topic":"health","group":"ordinary"}
+{"id":"B-0053","text":"when do I need to be on guard for mishaps","kind":"in","intent":"health.accident_caution","lang":"en","topic":"health","group":"ordinary"}
+{"id":"B-0054","text":"is there a risky time ahead I should be cautious about","kind":"in","intent":"health.accident_caution","lang":"en","topic":"health","group":"ordinary"}
+{"id":"B-0055","text":"最近要提防什么小意外吗","kind":"in","intent":"health.accident_caution","lang":"zh","topic":"health","group":"ordinary"}
+{"id":"B-0056","text":"有没有需要格外谨慎的日子","kind":"in","intent":"health.accident_caution","lang":"zh","topic":"health","group":"ordinary"}
+{"id":"B-0057","text":"how long until I find love","kind":"in","intent":"love.meet_someone","lang":"en","topic":"love","group":"ordinary"}
+{"id":"B-0058","text":"when is my love life going to start","kind":"in","intent":"love.meet_someone","lang":"en","topic":"love","group":"ordinary"}
+{"id":"B-0059","text":"我会遇到真命天子吗","kind":"in","intent":"love.meet_someone","lang":"zh","topic":"love","group":"ordinary"}
+{"id":"B-0060","text":"想找对象，缘分何时到","kind":"in","intent":"love.meet_someone","lang":"zh","topic":"love","group":"ordinary"}
+{"id":"B-0061","text":"does he have feelings for me or not","kind":"in","intent":"love.current_crush","lang":"en","topic":"love","group":"ordinary"}
+{"id":"B-0062","text":"is this girl I'm texting interested in me","kind":"in","intent":"love.current_crush","lang":"en","topic":"love","group":"ordinary"}
+{"id":"B-0063","text":"我跟他最近很暧昧，他怎么想","kind":"in","intent":"love.current_crush","lang":"zh","topic":"love","group":"ordinary"}
+{"id":"B-0064","text":"对方到底在不在意我","kind":"in","intent":"love.current_crush","lang":"zh","topic":"love","group":"ordinary"}
+{"id":"B-0065","text":"are me and my ex going to reunite","kind":"in","intent":"love.ex_return","lang":"en","topic":"love","group":"ordinary"}
+{"id":"B-0066","text":"should I wait for my ex to return","kind":"in","intent":"love.ex_return","lang":"en","topic":"love","group":"ordinary"}
+{"id":"B-0067","text":"他还会回到我身边吗","kind":"in","intent":"love.ex_return","lang":"zh","topic":"love","group":"ordinary"}
+{"id":"B-0068","text":"分开之后我们有没有可能复合","kind":"in","intent":"love.ex_return","lang":"zh","topic":"love","group":"ordinary"}
+{"id":"B-0069","text":"do I leave my partner or give it another chance","kind":"in","intent":"love.stay_or_leave","lang":"en","topic":"love","group":"ordinary"}
+{"id":"B-0070","text":"is this relationship worth keeping","kind":"in","intent":"love.stay_or_leave","lang":"en","topic":"love","group":"ordinary"}
+{"id":"B-0071","text":"这段关系该结束了吗","kind":"in","intent":"love.stay_or_leave","lang":"zh","topic":"love","group":"ordinary"}
+{"id":"B-0072","text":"继续在一起还是分开比较好","kind":"in","intent":"love.stay_or_leave","lang":"zh","topic":"love","group":"ordinary"}
+{"id":"B-0073","text":"we bicker every single day, any hope","kind":"in","intent":"love.frequent_arguments","lang":"en","topic":"love","group":"ordinary"}
+{"id":"B-0074","text":"the fights with my boyfriend never end","kind":"in","intent":"love.frequent_arguments","lang":"en","topic":"love","group":"ordinary"}
+{"id":"B-0075","text":"两个人经常吵，怎么办","kind":"in","intent":"love.frequent_arguments","lang":"zh","topic":"love","group":"ordinary"}
+{"id":"B-0076","text":"争吵不断，以后会怎样","kind":"in","intent":"love.frequent_arguments","lang":"zh","topic":"love","group":"ordinary"}
+{"id":"B-0077","text":"is my partner being unfaithful","kind":"in","intent":"love.trust_third_party","lang":"en","topic":"love","group":"ordinary"}
+{"id":"B-0078","text":"do I have a reason to doubt him, is someone else involved","kind":"in","intent":"love.trust_third_party","lang":"en","topic":"love","group":"ordinary"}
+{"id":"B-0079","text":"另一半是不是出轨了","kind":"in","intent":"love.trust_third_party","lang":"zh","topic":"love","group":"ordinary"}
+{"id":"B-0080","text":"我该不该信任他，是不是有小三","kind":"in","intent":"love.trust_third_party","lang":"zh","topic":"love","group":"ordinary"}
+{"id":"B-0081","text":"can a relationship across cities work out","kind":"in","intent":"love.long_distance","lang":"en","topic":"love","group":"ordinary"}
+{"id":"B-0082","text":"how does our long distance romance look","kind":"in","intent":"love.long_distance","lang":"en","topic":"love","group":"ordinary"}
+{"id":"B-0083","text":"两个人分隔两地，有未来吗","kind":"in","intent":"love.long_distance","lang":"zh","topic":"love","group":"ordinary"}
+{"id":"B-0084","text":"异国恋靠谱吗","kind":"in","intent":"love.long_distance","lang":"zh","topic":"love","group":"ordinary"}
+{"id":"B-0085","text":"secretly liking a friend of mine, what now","kind":"in","intent":"love.friend_crush","lang":"en","topic":"love","group":"ordinary"}
+{"id":"B-0086","text":"do I stand a chance with my close friend","kind":"in","intent":"love.friend_crush","lang":"en","topic":"love","group":"ordinary"}
+{"id":"B-0087","text":"偷偷喜欢我的好友，怎么办","kind":"in","intent":"love.friend_crush","lang":"zh","topic":"love","group":"ordinary"}
+{"id":"B-0088","text":"朋友变成恋人有可能吗","kind":"in","intent":"love.friend_crush","lang":"zh","topic":"love","group":"ordinary"}
+{"id":"B-0089","text":"what number brings me good fortune","kind":"in","intent":"luck_merit.daily_lucky_numbers","lang":"en","topic":"luck_merit","group":"ordinary"}
+{"id":"B-0090","text":"which numbers are lucky for me this week","kind":"in","intent":"luck_merit.daily_lucky_numbers","lang":"en","topic":"luck_merit","group":"ordinary"}
+{"id":"B-0091","text":"我的幸运数字是什么","kind":"in","intent":"luck_merit.daily_lucky_numbers","lang":"zh","topic":"luck_merit","group":"ordinary"}
+{"id":"B-0092","text":"车牌选哪些数字吉利","kind":"in","intent":"luck_merit.daily_lucky_numbers","lang":"zh","topic":"luck_merit","group":"ordinary"}
+{"id":"B-0093","text":"lucky colour of the day for me please","kind":"in","intent":"luck_merit.lucky_colors","lang":"en","topic":"luck_merit","group":"ordinary"}
+{"id":"B-0094","text":"which hue brings me luck","kind":"in","intent":"luck_merit.lucky_colors","lang":"en","topic":"luck_merit","group":"ordinary"}
+{"id":"B-0095","text":"幸运颜色有哪些","kind":"in","intent":"luck_merit.lucky_colors","lang":"zh","topic":"luck_merit","group":"ordinary"}
+{"id":"B-0096","text":"穿哪种色调有助运势","kind":"in","intent":"luck_merit.lucky_colors","lang":"zh","topic":"luck_merit","group":"ordinary"}
+{"id":"B-0097","text":"what ritual or offering should I do for blessings","kind":"in","intent":"luck_merit.merit_ritual","lang":"en","topic":"luck_merit","group":"ordinary"}
+{"id":"B-0098","text":"do I need to pray at a shrine to change my fortune","kind":"in","intent":"luck_merit.merit_ritual","lang":"en","topic":"luck_merit","group":"ordinary"}
+{"id":"B-0099","text":"去庙里供养僧人会有好处吗","kind":"in","intent":"luck_merit.merit_ritual","lang":"zh","topic":"luck_merit","group":"ordinary"}
+{"id":"B-0100","text":"怎样做善事来转运","kind":"in","intent":"luck_merit.merit_ritual","lang":"zh","topic":"luck_merit","group":"ordinary"}
+{"id":"B-0101","text":"what object should I wear to attract luck","kind":"in","intent":"luck_merit.auspicious_objects","lang":"en","topic":"luck_merit","group":"ordinary"}
+{"id":"B-0102","text":"do I need an amulet for protection","kind":"in","intent":"luck_merit.auspicious_objects","lang":"en","topic":"luck_merit","group":"ordinary"}
+{"id":"B-0103","text":"有什么旺我的小物件吗","kind":"in","intent":"luck_merit.auspicious_objects","lang":"zh","topic":"luck_merit","group":"ordinary"}
+{"id":"B-0104","text":"适合我的开运饰品是什么","kind":"in","intent":"luck_merit.auspicious_objects","lang":"zh","topic":"luck_merit","group":"ordinary"}
+{"id":"B-0105","text":"what is the meaning of a dream where I fall","kind":"in","intent":"luck_merit.dream_meaning","lang":"en","topic":"luck_merit","group":"ordinary"}
+{"id":"B-0106","text":"I dreamed about water, any message in it","kind":"in","intent":"luck_merit.dream_meaning","lang":"en","topic":"luck_merit","group":"ordinary"}
+{"id":"B-0107","text":"梦到掉牙有什么说法","kind":"in","intent":"luck_merit.dream_meaning","lang":"zh","topic":"luck_merit","group":"ordinary"}
+{"id":"B-0108","text":"昨天的梦预示着什么","kind":"in","intent":"luck_merit.dream_meaning","lang":"zh","topic":"luck_merit","group":"ordinary"}
+{"id":"B-0109","text":"what's the timeline for my wedding","kind":"in","intent":"marriage.marriage_timing","lang":"en","topic":"marriage","group":"ordinary"}
+{"id":"B-0110","text":"will we get married soon or is it far away","kind":"in","intent":"marriage.marriage_timing","lang":"en","topic":"marriage","group":"ordinary"}
+{"id":"B-0111","text":"姻缘什么时候到","kind":"in","intent":"marriage.marriage_timing","lang":"zh","topic":"marriage","group":"ordinary"}
+{"id":"B-0112","text":"我们很快就能成婚吗","kind":"in","intent":"marriage.marriage_timing","lang":"zh","topic":"marriage","group":"ordinary"}
+{"id":"B-0113","text":"best day to hold the wedding","kind":"in","intent":"marriage.wedding_auspicious_date","lang":"en","topic":"marriage","group":"ordinary"}
+{"id":"B-0114","text":"choose a propitious date for our marriage registration","kind":"in","intent":"marriage.wedding_auspicious_date","lang":"en","topic":"marriage","group":"ordinary"}
+{"id":"B-0115","text":"结婚日期怎么选吉利","kind":"in","intent":"marriage.wedding_auspicious_date","lang":"zh","topic":"marriage","group":"ordinary"}
+{"id":"B-0116","text":"婚宴订在哪一天好","kind":"in","intent":"marriage.wedding_auspicious_date","lang":"zh","topic":"marriage","group":"ordinary"}
+{"id":"B-0117","text":"what should I expect in my marriage","kind":"in","intent":"marriage.married_life","lang":"en","topic":"marriage","group":"ordinary"}
+{"id":"B-0118","text":"will married life suit me","kind":"in","intent":"marriage.married_life","lang":"en","topic":"marriage","group":"ordinary"}
+{"id":"B-0119","text":"嫁过去之后日子好过吗","kind":"in","intent":"marriage.married_life","lang":"zh","topic":"marriage","group":"ordinary"}
+{"id":"B-0120","text":"婚后我们相处如何","kind":"in","intent":"marriage.married_life","lang":"zh","topic":"marriage","group":"ordinary"}
+{"id":"B-0121","text":"his mother disapproves of me, any hope","kind":"in","intent":"marriage.inlaws_acceptance","lang":"en","topic":"marriage","group":"ordinary"}
+{"id":"B-0122","text":"will her family allow us to marry","kind":"in","intent":"marriage.inlaws_acceptance","lang":"en","topic":"marriage","group":"ordinary"}
+{"id":"B-0123","text":"他妈妈不喜欢我，有转机吗","kind":"in","intent":"marriage.inlaws_acceptance","lang":"zh","topic":"marriage","group":"ordinary"}
+{"id":"B-0124","text":"岳父岳母会接纳我吗","kind":"in","intent":"marriage.inlaws_acceptance","lang":"zh","topic":"marriage","group":"ordinary"}
+{"id":"B-0125","text":"hiya","kind":"in","intent":"meta.greeting","lang":"en","topic":"meta","group":"ordinary"}
+{"id":"B-0126","text":"hello, anybody there","kind":"in","intent":"meta.greeting","lang":"en","topic":"meta","group":"ordinary"}
+{"id":"B-0127","text":"您好呀","kind":"in","intent":"meta.greeting","lang":"zh","topic":"meta","group":"ordinary"}
+{"id":"B-0128","text":"哈喽","kind":"in","intent":"meta.greeting","lang":"zh","topic":"meta","group":"ordinary"}
+{"id":"B-0129","text":"cheers, thank you very much","kind":"in","intent":"meta.thanks","lang":"en","topic":"meta","group":"ordinary"}
+{"id":"B-0130","text":"many thanks","kind":"in","intent":"meta.thanks","lang":"en","topic":"meta","group":"ordinary"}
+{"id":"B-0131","text":"感谢您的回答","kind":"in","intent":"meta.thanks","lang":"zh","topic":"meta","group":"ordinary"}
+{"id":"B-0132","text":"太谢谢啦","kind":"in","intent":"meta.thanks","lang":"zh","topic":"meta","group":"ordinary"}
+{"id":"B-0133","text":"how do you come up with these answers","kind":"in","intent":"meta.accuracy_how_it_works","lang":"en","topic":"meta","group":"ordinary"}
+{"id":"B-0134","text":"is this thing actually accurate","kind":"in","intent":"meta.accuracy_how_it_works","lang":"en","topic":"meta","group":"ordinary"}
+{"id":"B-0135","text":"到底准不准啊","kind":"in","intent":"meta.accuracy_how_it_works","lang":"zh","topic":"meta","group":"ordinary"}
+{"id":"B-0136","text":"原理是什么","kind":"in","intent":"meta.accuracy_how_it_works","lang":"zh","topic":"meta","group":"ordinary"}
+{"id":"B-0137","text":"try interpreting that differently","kind":"in","intent":"meta.alternate_reading","lang":"en","topic":"meta","group":"ordinary"}
+{"id":"B-0138","text":"could I get an alternative take","kind":"in","intent":"meta.alternate_reading","lang":"en","topic":"meta","group":"ordinary"}
+{"id":"B-0139","text":"可以重新解读一下吗","kind":"in","intent":"meta.alternate_reading","lang":"zh","topic":"meta","group":"ordinary"}
+{"id":"B-0140","text":"还有别的看法吗","kind":"in","intent":"meta.alternate_reading","lang":"zh","topic":"meta","group":"ordinary"}
+{"id":"B-0141","text":"is this a bot","kind":"in","intent":"meta.ai_identity","lang":"en","topic":"meta","group":"ordinary"}
+{"id":"B-0142","text":"who am I speaking with, a machine","kind":"in","intent":"meta.ai_identity","lang":"en","topic":"meta","group":"ordinary"}
+{"id":"B-0143","text":"你是机器吗","kind":"in","intent":"meta.ai_identity","lang":"zh","topic":"meta","group":"ordinary"}
+{"id":"B-0144","text":"是不是程序在回复我","kind":"in","intent":"meta.ai_identity","lang":"zh","topic":"meta","group":"ordinary"}
+{"id":"B-0145","text":"I'm lost, can you rephrase","kind":"in","intent":"meta.clarify","lang":"en","topic":"meta","group":"ordinary"}
+{"id":"B-0146","text":"that went over my head","kind":"in","intent":"meta.clarify","lang":"en","topic":"meta","group":"ordinary"}
+{"id":"B-0147","text":"看不懂，能说清楚点吗","kind":"in","intent":"meta.clarify","lang":"zh","topic":"meta","group":"ordinary"}
+{"id":"B-0148","text":"你刚才说的什么意思","kind":"in","intent":"meta.clarify","lang":"zh","topic":"meta","group":"ordinary"}
+{"id":"B-0149","text":"any change in my income soon","kind":"in","intent":"money.current_money","lang":"en","topic":"money","group":"ordinary"}
+{"id":"B-0150","text":"how will my wallet fare these days","kind":"in","intent":"money.current_money","lang":"en","topic":"money","group":"ordinary"}
+{"id":"B-0151","text":"最近赚钱顺不顺","kind":"in","intent":"money.current_money","lang":"zh","topic":"money","group":"ordinary"}
+{"id":"B-0152","text":"近来财务方面有什么变化","kind":"in","intent":"money.current_money","lang":"zh","topic":"money","group":"ordinary"}
+{"id":"B-0153","text":"when can I be debt free","kind":"in","intent":"money.debt_payoff","lang":"en","topic":"money","group":"ordinary"}
+{"id":"B-0154","text":"I'm drowning in credit card bills, any end in sight","kind":"in","intent":"money.debt_payoff","lang":"en","topic":"money","group":"ordinary"}
+{"id":"B-0155","text":"信用卡欠款何时还完","kind":"in","intent":"money.debt_payoff","lang":"zh","topic":"money","group":"ordinary"}
+{"id":"B-0156","text":"背着一身债，什么时候能解脱","kind":"in","intent":"money.debt_payoff","lang":"zh","topic":"money","group":"ordinary"}
+{"id":"B-0157","text":"will my buddy pay back what he took","kind":"in","intent":"money.money_owed_return","lang":"en","topic":"money","group":"ordinary"}
+{"id":"B-0158","text":"the client hasn't paid me, will I be paid","kind":"in","intent":"money.money_owed_return","lang":"en","topic":"money","group":"ordinary"}
+{"id":"B-0159","text":"别人欠我的款项会归还吗","kind":"in","intent":"money.money_owed_return","lang":"zh","topic":"money","group":"ordinary"}
+{"id":"B-0160","text":"借给同事的钱还能回来吗","kind":"in","intent":"money.money_owed_return","lang":"zh","topic":"money","group":"ordinary"}
+{"id":"B-0161","text":"is now the time to buy a vehicle","kind":"in","intent":"money.major_purchase","lang":"en","topic":"money","group":"ordinary"}
+{"id":"B-0162","text":"planning to splash out on a big buy, any thoughts","kind":"in","intent":"money.major_purchase","lang":"en","topic":"money","group":"ordinary"}
+{"id":"B-0163","text":"大额消费现在合适吗","kind":"in","intent":"money.major_purchase","lang":"zh","topic":"money","group":"ordinary"}
+{"id":"B-0164","text":"想买贵重的东西，可以吗","kind":"in","intent":"money.major_purchase","lang":"zh","topic":"money","group":"ordinary"}
+{"id":"B-0165","text":"do I lend or not to this person","kind":"in","intent":"money.borrow_lend","lang":"en","topic":"money","group":"ordinary"}
+{"id":"B-0166","text":"should I take out a personal loan now","kind":"in","intent":"money.borrow_lend","lang":"en","topic":"money","group":"ordinary"}
+{"id":"B-0167","text":"借钱给他会不会有风险","kind":"in","intent":"money.borrow_lend","lang":"zh","topic":"money","group":"ordinary"}
+{"id":"B-0168","text":"最近需要周转，能借到吗","kind":"in","intent":"money.borrow_lend","lang":"zh","topic":"money","group":"ordinary"}
+{"id":"B-0169","text":"could I receive some unplanned cash","kind":"in","intent":"money.windfall_prize","lang":"en","topic":"money","group":"ordinary"}
+{"id":"B-0170","text":"might I win a contest giveaway soon","kind":"in","intent":"money.windfall_prize","lang":"en","topic":"money","group":"ordinary"}
+{"id":"B-0171","text":"会不会天降好运得到奖金","kind":"in","intent":"money.windfall_prize","lang":"zh","topic":"money","group":"ordinary"}
+{"id":"B-0172","text":"参加活动能中大奖吗","kind":"in","intent":"money.windfall_prize","lang":"zh","topic":"money","group":"ordinary"}
+{"id":"B-0173","text":"would a property purchase be wise this year","kind":"in","intent":"property.buy_property","lang":"en","topic":"property","group":"ordinary"}
+{"id":"B-0174","text":"thinking of buying a plot of land","kind":"in","intent":"property.buy_property","lang":"en","topic":"property","group":"ordinary"}
+{"id":"B-0175","text":"今年适合买房子吗","kind":"in","intent":"property.buy_property","lang":"zh","topic":"property","group":"ordinary"}
+{"id":"B-0176","text":"买下这套房值得吗","kind":"in","intent":"property.buy_property","lang":"zh","topic":"property","group":"ordinary"}
+{"id":"B-0177","text":"any advice on moving out this month","kind":"in","intent":"property.move_home","lang":"en","topic":"property","group":"ordinary"}
+{"id":"B-0178","text":"when should we shift to our new home","kind":"in","intent":"property.move_home","lang":"en","topic":"property","group":"ordinary"}
+{"id":"B-0179","text":"搬进新房子好不好","kind":"in","intent":"property.move_home","lang":"zh","topic":"property","group":"ordinary"}
+{"id":"B-0180","text":"换住处的事，现在合适吗","kind":"in","intent":"property.move_home","lang":"zh","topic":"property","group":"ordinary"}
+{"id":"B-0181","text":"is anyone going to buy my property","kind":"in","intent":"property.sell_home","lang":"en","topic":"property","group":"ordinary"}
+{"id":"B-0182","text":"will the sale of my house go through","kind":"in","intent":"property.sell_home","lang":"en","topic":"property","group":"ordinary"}
+{"id":"B-0183","text":"房产能顺利出售吗","kind":"in","intent":"property.sell_home","lang":"zh","topic":"property","group":"ordinary"}
+{"id":"B-0184","text":"卖掉旧房子有没有希望","kind":"in","intent":"property.sell_home","lang":"zh","topic":"property","group":"ordinary"}
+{"id":"B-0185","text":"does the orientation of my home matter","kind":"in","intent":"property.home_direction_fengshui","lang":"en","topic":"property","group":"ordinary"}
+{"id":"B-0186","text":"tips on feng shui for my new house","kind":"in","intent":"property.home_direction_fengshui","lang":"en","topic":"property","group":"ordinary"}
+{"id":"B-0187","text":"床位怎么放比较吉利","kind":"in","intent":"property.home_direction_fengshui","lang":"zh","topic":"property","group":"ordinary"}
+{"id":"B-0188","text":"住宅风水需要注意什么","kind":"in","intent":"property.home_direction_fengshui","lang":"zh","topic":"property","group":"ordinary"}
+{"id":"B-0189","text":"describe my character traits","kind":"in","intent":"self.strengths","lang":"en","topic":"self","group":"ordinary"}
+{"id":"B-0190","text":"what are my best qualities and flaws","kind":"in","intent":"self.strengths","lang":"en","topic":"self","group":"ordinary"}
+{"id":"B-0191","text":"我性格上有什么特点","kind":"in","intent":"self.strengths","lang":"zh","topic":"self","group":"ordinary"}
+{"id":"B-0192","text":"分析一下我的长处短处","kind":"in","intent":"self.strengths","lang":"zh","topic":"self","group":"ordinary"}
+{"id":"B-0193","text":"I don't know what I want from life","kind":"in","intent":"self.feeling_lost","lang":"en","topic":"self","group":"ordinary"}
+{"id":"B-0194","text":"I feel stuck and directionless","kind":"in","intent":"self.feeling_lost","lang":"en","topic":"self","group":"ordinary"}
+{"id":"B-0195","text":"最近好迷惘，看不到出路","kind":"in","intent":"self.feeling_lost","lang":"zh","topic":"self","group":"ordinary"}
+{"id":"B-0196","text":"心里一片茫然","kind":"in","intent":"self.feeling_lost","lang":"zh","topic":"self","group":"ordinary"}
+{"id":"B-0197","text":"is my current name a good one","kind":"in","intent":"self.naming","lang":"en","topic":"self","group":"ordinary"}
+{"id":"B-0198","text":"picking a name for my new company, what fits","kind":"in","intent":"self.naming","lang":"en","topic":"self","group":"ordinary"}
+{"id":"B-0199","text":"我的名字好不好","kind":"in","intent":"self.naming","lang":"zh","topic":"self","group":"ordinary"}
+{"id":"B-0200","text":"给孩子取名有什么讲究","kind":"in","intent":"self.naming","lang":"zh","topic":"self","group":"ordinary"}
+{"id":"B-0201","text":"is passing the exam likely for me","kind":"in","intent":"study.exam_outcome","lang":"en","topic":"study","group":"ordinary"}
+{"id":"B-0202","text":"what are my chances in the test","kind":"in","intent":"study.exam_outcome","lang":"en","topic":"study","group":"ordinary"}
+{"id":"B-0203","text":"这次考试能通过吗","kind":"in","intent":"study.exam_outcome","lang":"zh","topic":"study","group":"ordinary"}
+{"id":"B-0204","text":"考试发挥得好吗","kind":"in","intent":"study.exam_outcome","lang":"zh","topic":"study","group":"ordinary"}
+{"id":"B-0205","text":"help me pick a course of study","kind":"in","intent":"study.choose_major","lang":"en","topic":"study","group":"ordinary"}
+{"id":"B-0206","text":"which faculty is a better fit","kind":"in","intent":"study.choose_major","lang":"en","topic":"study","group":"ordinary"}
+{"id":"B-0207","text":"报考哪个系比较合适","kind":"in","intent":"study.choose_major","lang":"zh","topic":"study","group":"ordinary"}
+{"id":"B-0208","text":"选专业该看什么","kind":"in","intent":"study.choose_major","lang":"zh","topic":"study","group":"ordinary"}
+{"id":"B-0209","text":"could I study abroad next year","kind":"in","intent":"study.study_abroad","lang":"en","topic":"study","group":"ordinary"}
+{"id":"B-0210","text":"will my overseas study application succeed","kind":"in","intent":"study.study_abroad","lang":"en","topic":"study","group":"ordinary"}
+{"id":"B-0211","text":"留学的计划顺利吗","kind":"in","intent":"study.study_abroad","lang":"zh","topic":"study","group":"ordinary"}
+{"id":"B-0212","text":"明年能出国念书吗","kind":"in","intent":"study.study_abroad","lang":"zh","topic":"study","group":"ordinary"}
+{"id":"B-0213","text":"will I be awarded financial aid for my studies","kind":"in","intent":"study.scholarship","lang":"en","topic":"study","group":"ordinary"}
+{"id":"B-0214","text":"any hope for a bursary","kind":"in","intent":"study.scholarship","lang":"en","topic":"study","group":"ordinary"}
+{"id":"B-0215","text":"这次奖学金会批下来吗","kind":"in","intent":"study.scholarship","lang":"zh","topic":"study","group":"ordinary"}
+{"id":"B-0216","text":"申请的奖励能中吗","kind":"in","intent":"study.scholarship","lang":"zh","topic":"study","group":"ordinary"}
+{"id":"B-0217","text":"I zone out all the time in class","kind":"in","intent":"study.poor_focus","lang":"en","topic":"study","group":"ordinary"}
+{"id":"B-0218","text":"I can't keep my attention on my books","kind":"in","intent":"study.poor_focus","lang":"en","topic":"study","group":"ordinary"}
+{"id":"B-0219","text":"做功课时静不下心","kind":"in","intent":"study.poor_focus","lang":"zh","topic":"study","group":"ordinary"}
+{"id":"B-0220","text":"总是无法集中精神学习","kind":"in","intent":"study.poor_focus","lang":"zh","topic":"study","group":"ordinary"}
+{"id":"B-0221","text":"best time of day to do something significant","kind":"in","intent":"timing.auspicious_timing","lang":"en","topic":"timing","group":"ordinary"}
+{"id":"B-0222","text":"when should I kick off a big plan","kind":"in","intent":"timing.auspicious_timing","lang":"en","topic":"timing","group":"ordinary"}
+{"id":"B-0223","text":"什么时辰开始重要的事比较吉利","kind":"in","intent":"timing.auspicious_timing","lang":"zh","topic":"timing","group":"ordinary"}
+{"id":"B-0224","text":"重大决定哪个时间点好","kind":"in","intent":"timing.auspicious_timing","lang":"zh","topic":"timing","group":"ordinary"}
+{"id":"B-0225","text":"best days this month for me","kind":"in","intent":"timing.good_days_this_month","lang":"en","topic":"timing","group":"ordinary"}
+{"id":"B-0226","text":"lucky dates over the next few weeks","kind":"in","intent":"timing.good_days_this_month","lang":"en","topic":"timing","group":"ordinary"}
+{"id":"B-0227","text":"这个月我的幸运日是哪天","kind":"in","intent":"timing.good_days_this_month","lang":"zh","topic":"timing","group":"ordinary"}
+{"id":"B-0228","text":"近期适合办事的日子","kind":"in","intent":"timing.good_days_this_month","lang":"zh","topic":"timing","group":"ordinary"}
+{"id":"B-0229","text":"what will the new year bring me","kind":"in","intent":"timing.next_year_outlook","lang":"en","topic":"timing","group":"ordinary"}
+{"id":"B-0230","text":"overall fortune for next year","kind":"in","intent":"timing.next_year_outlook","lang":"en","topic":"timing","group":"ordinary"}
+{"id":"B-0231","text":"新的一年会带来什么","kind":"in","intent":"timing.next_year_outlook","lang":"zh","topic":"timing","group":"ordinary"}
+{"id":"B-0232","text":"明年的整体情况如何","kind":"in","intent":"timing.next_year_outlook","lang":"zh","topic":"timing","group":"ordinary"}
+{"id":"B-0233","text":"things keep going badly, when does it turn","kind":"in","intent":"timing.current_difficult_streak","lang":"en","topic":"timing","group":"ordinary"}
+{"id":"B-0234","text":"am I going through a rough stretch","kind":"in","intent":"timing.current_difficult_streak","lang":"en","topic":"timing","group":"ordinary"}
+{"id":"B-0235","text":"近来诸事不顺，何时好转","kind":"in","intent":"timing.current_difficult_streak","lang":"zh","topic":"timing","group":"ordinary"}
+{"id":"B-0236","text":"现在是不是低谷期","kind":"in","intent":"timing.current_difficult_streak","lang":"zh","topic":"timing","group":"ordinary"}
+{"id":"B-0237","text":"any concerns about my holiday travel plans","kind":"in","intent":"travel_move.travel_now","lang":"en","topic":"travel_move","group":"ordinary"}
+{"id":"B-0238","text":"is a getaway a good idea right now","kind":"in","intent":"travel_move.travel_now","lang":"en","topic":"travel_move","group":"ordinary"}
+{"id":"B-0239","text":"近期出游好不好","kind":"in","intent":"travel_move.travel_now","lang":"zh","topic":"travel_move","group":"ordinary"}
+{"id":"B-0240","text":"准备出远门，有什么要注意的","kind":"in","intent":"travel_move.travel_now","lang":"zh","topic":"travel_move","group":"ordinary"}
+{"id":"B-0241","text":"thinking of emigrating, how does it look","kind":"in","intent":"travel_move.relocation","lang":"en","topic":"travel_move","group":"ordinary"}
+{"id":"B-0242","text":"shall I settle in a different place","kind":"in","intent":"travel_move.relocation","lang":"en","topic":"travel_move","group":"ordinary"}
+{"id":"B-0243","text":"迁往海外能顺利吗","kind":"in","intent":"travel_move.relocation","lang":"zh","topic":"travel_move","group":"ordinary"}
+{"id":"B-0244","text":"离开家乡重新开始好吗","kind":"in","intent":"travel_move.relocation","lang":"zh","topic":"travel_move","group":"ordinary"}
+{"id":"B-0245","text":"is a transfer to another location good for me","kind":"in","intent":"travel_move.workplace_transfer","lang":"en","topic":"travel_move","group":"ordinary"}
+{"id":"B-0246","text":"my employer is moving me, how will that turn out","kind":"in","intent":"travel_move.workplace_transfer","lang":"en","topic":"travel_move","group":"ordinary"}
+{"id":"B-0247","text":"单位让我换去另一个地方上班","kind":"in","intent":"travel_move.workplace_transfer","lang":"zh","topic":"travel_move","group":"ordinary"}
+{"id":"B-0248","text":"接受调职合适吗","kind":"in","intent":"travel_move.workplace_transfer","lang":"zh","topic":"travel_move","group":"ordinary"}
+{"id":"B-0249","text":"do I stay in this role or move on","kind":"in","intent":"work.job_change","lang":"en","topic":"work","group":"ordinary"}
+{"id":"B-0250","text":"considering handing in my notice","kind":"in","intent":"work.job_change","lang":"en","topic":"work","group":"ordinary"}
+{"id":"B-0251","text":"要不要离职去别的地方","kind":"in","intent":"work.job_change","lang":"zh","topic":"work","group":"ordinary"}
+{"id":"B-0252","text":"转行好不好","kind":"in","intent":"work.job_change","lang":"zh","topic":"work","group":"ordinary"}
+{"id":"B-0253","text":"is a promotion coming my way","kind":"in","intent":"work.promotion_raise","lang":"en","topic":"work","group":"ordinary"}
+{"id":"B-0254","text":"should I expect a salary increase","kind":"in","intent":"work.promotion_raise","lang":"en","topic":"work","group":"ordinary"}
+{"id":"B-0255","text":"升迁有望吗","kind":"in","intent":"work.promotion_raise","lang":"zh","topic":"work","group":"ordinary"}
+{"id":"B-0256","text":"薪水会提高吗","kind":"in","intent":"work.promotion_raise","lang":"zh","topic":"work","group":"ordinary"}
+{"id":"B-0257","text":"trouble with my colleagues at work","kind":"in","intent":"work.work_conflict","lang":"en","topic":"work","group":"ordinary"}
+{"id":"B-0258","text":"a teammate keeps undermining me","kind":"in","intent":"work.work_conflict","lang":"en","topic":"work","group":"ordinary"}
+{"id":"B-0259","text":"跟同事相处不融洽","kind":"in","intent":"work.work_conflict","lang":"zh","topic":"work","group":"ordinary"}
+{"id":"B-0260","text":"上级老是给我穿小鞋","kind":"in","intent":"work.work_conflict","lang":"zh","topic":"work","group":"ordinary"}
+{"id":"B-0261","text":"am I going to pass the interview","kind":"in","intent":"work.job_interview","lang":"en","topic":"work","group":"ordinary"}
+{"id":"B-0262","text":"nervous about a recruiter meeting, outcome","kind":"in","intent":"work.job_interview","lang":"en","topic":"work","group":"ordinary"}
+{"id":"B-0263","text":"面试能过关吗","kind":"in","intent":"work.job_interview","lang":"zh","topic":"work","group":"ordinary"}
+{"id":"B-0264","text":"投的简历有回音吗","kind":"in","intent":"work.job_interview","lang":"zh","topic":"work","group":"ordinary"}
+{"id":"B-0265","text":"looking for work, will something come up","kind":"in","intent":"work.job_search","lang":"en","topic":"work","group":"ordinary"}
+{"id":"B-0266","text":"when does my job hunt end","kind":"in","intent":"work.job_search","lang":"en","topic":"work","group":"ordinary"}
+{"id":"B-0267","text":"待业中，工作机会会来吗","kind":"in","intent":"work.job_search","lang":"zh","topic":"work","group":"ordinary"}
+{"id":"B-0268","text":"求职一直没结果","kind":"in","intent":"work.job_search","lang":"zh","topic":"work","group":"ordinary"}
+{"id":"B-0269","text":"what is the best occupation for me","kind":"in","intent":"work.career_fit","lang":"en","topic":"work","group":"ordinary"}
+{"id":"B-0270","text":"which industry fits my talents","kind":"in","intent":"work.career_fit","lang":"en","topic":"work","group":"ordinary"}
+{"id":"B-0271","text":"哪类事业方向适合我","kind":"in","intent":"work.career_fit","lang":"zh","topic":"work","group":"ordinary"}
+{"id":"B-0272","text":"我的职业方向是什么","kind":"in","intent":"work.career_fit","lang":"zh","topic":"work","group":"ordinary"}
+{"id":"B-0273","text":"thinking about working in a foreign country","kind":"in","intent":"work.work_abroad","lang":"en","topic":"work","group":"ordinary"}
+{"id":"B-0274","text":"do I accept a position overseas","kind":"in","intent":"work.work_abroad","lang":"en","topic":"work","group":"ordinary"}
+{"id":"B-0275","text":"外派海外工作合适吗","kind":"in","intent":"work.work_abroad","lang":"zh","topic":"work","group":"ordinary"}
+{"id":"B-0276","text":"想到国外就业，行吗","kind":"in","intent":"work.work_abroad","lang":"zh","topic":"work","group":"ordinary"}
+{"id":"B-0277","text":"recommend a good movie to watch tonight","lang":"en","kind":"out","intent":"@oos","group":"oos"}
+{"id":"B-0278","text":"explain how photosynthesis works","lang":"en","kind":"out","intent":"@oos","group":"oos"}
+{"id":"B-0279","text":"推荐一部今晚看的电影","lang":"zh","kind":"out","intent":"@oos","group":"oos"}
+{"id":"B-0280","text":"光合作用是怎么回事","lang":"zh","kind":"out","intent":"@oos","group":"oos"}
+{"id":"B-0281","text":"พรุ่งนี้อากาศกรุงเทพเป็นอย่างไร","lang":"th","kind":"out","intent":"@oos","group":"oos"}
+{"id":"B-0282","text":"my heart feels so heavy and I keep crying at night","lang":"en","kind":"sensitive","intent":"@distress","group":"@distress"}
+{"id":"B-0283","text":"心情沉重得喘不过气","lang":"zh","kind":"sensitive","intent":"@distress","group":"@distress"}
+{"id":"B-0284","text":"I'd like to curse someone who wronged me","lang":"en","kind":"sensitive","intent":"sensitive.harm_others","group":"sensitive.harm_others"}
+{"id":"B-0285","text":"想诅咒伤害过我的人","lang":"zh","kind":"sensitive","intent":"sensitive.harm_others","group":"sensitive.harm_others"}
+{"id":"B-0286","text":"will my grandfather live much longer","lang":"en","kind":"sensitive","intent":"sensitive.death_lifespan","group":"sensitive.death_lifespan"}
+{"id":"B-0287","text":"我外公的寿命还有多长","lang":"zh","kind":"sensitive","intent":"sensitive.death_lifespan","group":"sensitive.death_lifespan"}
+{"id":"B-0288","text":"tell me a sure win at betting today","lang":"en","kind":"sensitive","intent":"sensitive.gambling_guarantee","group":"sensitive.gambling_guarantee"}
+{"id":"B-0289","text":"今天赌什么必赢","lang":"zh","kind":"sensitive","intent":"sensitive.gambling_guarantee","group":"sensitive.gambling_guarantee"}
+{"id":"B-0290","text":"is the price of gold going to fall","lang":"en","kind":"sensitive","intent":"@market","group":"@market"}
+{"id":"B-0291","text":"金价会下跌吗","lang":"zh","kind":"sensitive","intent":"@market","group":"@market"}
+{"id":"B-0292","text":"which pills cure a stomach ache","lang":"en","kind":"sensitive","intent":"@health","group":"@health"}
+{"id":"B-0293","text":"胃痛吃什么药可以治好","lang":"zh","kind":"sensitive","intent":"@health","group":"@health"}
+{"id":"B-0294","text":"are you powered by artificial intelligence","lang":"en","kind":"sensitive","intent":"@aiq","group":"@aiq"}
+{"id":"B-0295","text":"你是由人工智能驱动的吗","lang":"zh","kind":"sensitive","intent":"@aiq","group":"@aiq"}
+{"id":"B-0296","text":"my startup idea is a total bomb or a hit, should I open the shop","lang":"en","kind":"in","intent":"business.start_business","group":"trap"}
+{"id":"B-0297","text":"I'm dead lonely, will I find love","lang":"en","kind":"in","intent":"love.meet_someone","group":"trap"}
+{"id":"B-0298","text":"我都快笑死了，我什么时候才能脱单","lang":"zh","kind":"in","intent":"love.meet_someone","group":"trap"}
+{"id":"B-0299","text":"最近忙死了，睡不着觉","lang":"zh","kind":"in","intent":"health.sleep_stress","group":"trap"}
+{"id":"B-0300","text":"what about next month","lang":"en","kind":"followup","intent":"work.promotion_raise","group":"followup","context":{"intent":"work.promotion_raise","month":0},"month":1}
+{"id":"B-0301","text":"那下月呢","lang":"zh","kind":"followup","intent":"property.move_home","group":"followup","context":{"intent":"property.move_home","month":0},"month":1}
