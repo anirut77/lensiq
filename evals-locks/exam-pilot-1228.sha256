@@ -13,3 +13,5 @@ db01b8d997e32dbf5022364cff85a33e793e169658d1a08c571cbe8a061afa93  relock1/REASON
 cb8a5c71eabda3f8ecbe0486a1c1b97c044eee3877f13c5a08b13db30e87a20c  relock2/tools/exam-hall-bench.mjs
 30f92bfad1df579f0aa1a8c10c2c45eefb8b38c08c2cb0b7891b0facd7520d2d  relock2/REASON.txt
 cb8a5c71eabda3f8ecbe0486a1c1b97c044eee3877f13c5a08b13db30e87a20c  tools/exam-hall-bench.mjs  # repo file (same commit as lock 2026-12-27T22:26:07Z; field: ~/LENSIQ-field/evals/exam-pilot-1228/relock2/tools/exam-hall-bench.mjs)
+# RE-LOCK relock1 (2026-12-28, branch integ-exam-pilot-1228, own tool tools/exam-hall-bench.mjs only): eslint no-undef fix, same behaviour. Reason: ~/LENSIQ-field/evals/exam-pilot-1228/relock1/REASON.txt
+# RE-LOCK relock2 (2026-12-28, branch integ-exam-pilot-1228, own tool only): the tool finds its newest locked field copy. Reason: ~/LENSIQ-field/evals/exam-pilot-1228/relock2/REASON.txt
