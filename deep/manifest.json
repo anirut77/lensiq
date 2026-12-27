@@ -3325,7 +3325,7 @@
        "rows": 38,
        "items": 38,
        "bytes": 45861,
-       "sha256": "21b53f1dfe33bc11e93c80fbece1e5a37ce1451967a0e51790ab03c4276344e0"
+       "sha256": "ab4d1fa5dbc5f468d89ca30d956b9aaf2912889035ad531ce249e8c61f12e1d1"
       },
       "love": {
        "path": "bazi/en/love.json",
@@ -3339,7 +3339,7 @@
        "rows": 33,
        "items": 33,
        "bytes": 38211,
-       "sha256": "097f8f4f918a0d7f0329fb927b168ce767e041059566521e630599b792415d14"
+       "sha256": "023bd472973219356877f1062de745e464b9ca1a514be165099a387399d2592b"
       },
       "money": {
        "path": "bazi/en/money.json",
@@ -3383,14 +3383,14 @@
        "rows": 38,
        "items": 38,
        "bytes": 40544,
-       "sha256": "c727210f08334778e39483878e0b2a0dd9ca3577535ea7d141a372647e08c3f2"
+       "sha256": "c6bc16c14dc6ca6783f5de67998c8e4746472b8cdf749bba4008766ef64be5af"
       },
       "love": {
        "path": "bazi/zh/love.json",
        "rows": 21,
        "items": 21,
-       "bytes": 21949,
-       "sha256": "879319d193c627f84ae0d1b687d3abe251548bbce574964a137570454c904de9"
+       "bytes": 21952,
+       "sha256": "946cb6848d19b989ebae03d581a791e2979756d2f9770690af16830f2e5ede7e"
       },
       "work": {
        "path": "bazi/zh/work.json",
@@ -3403,15 +3403,15 @@
        "path": "bazi/zh/money.json",
        "rows": 17,
        "items": 17,
-       "bytes": 18082,
-       "sha256": "877bffb80d4b1ab64c78116dfcfedb9f030267684ab8b213c25b2703151eeafa"
+       "bytes": 18085,
+       "sha256": "1da54e38dce4c895e99c8880b79f2617df13d315a5616b1882f70f4509575990"
       },
       "wellbeing": {
        "path": "bazi/zh/wellbeing.json",
        "rows": 17,
        "items": 17,
-       "bytes": 18028,
-       "sha256": "51c58ce37cf2fe465b33f6de18f35c9f3220016f03f8d2497db4b1e993bfc9b8"
+       "bytes": 18019,
+       "sha256": "21d8b5976283ca0fc475a7b377b04b5b4f40e606f591d1b28f16281f0ef22b1a"
       },
       "family": {
        "path": "bazi/zh/family.json",
@@ -3434,7 +3434,7 @@
  },
  "totals": {
   "rows": 18964,
-  "bytes": 33014344,
+  "bytes": 33014341,
   "status": {
    "draft": 18964
   }

@@ -600,20 +600,20 @@
     "study": "bazi/th/study.json?v=a9c9bbf14513"
    },
    "en": {
-    "overview": "bazi/en/overview.json?v=21b53f1dfe33",
+    "overview": "bazi/en/overview.json?v=ab4d1fa5dbc5",
     "love": "bazi/en/love.json?v=7ddf7c6f06f6",
-    "work": "bazi/en/work.json?v=097f8f4f918a",
+    "work": "bazi/en/work.json?v=023bd4729732",
     "money": "bazi/en/money.json?v=fef445996ab9",
     "wellbeing": "bazi/en/wellbeing.json?v=75d8c7b6d6da",
     "family": "bazi/en/family.json?v=796c51e00f65",
     "study": "bazi/en/study.json?v=231354c77331"
    },
    "zh": {
-    "overview": "bazi/zh/overview.json?v=c727210f0833",
-    "love": "bazi/zh/love.json?v=879319d193c6",
+    "overview": "bazi/zh/overview.json?v=c6bc16c14dc6",
+    "love": "bazi/zh/love.json?v=946cb6848d19",
     "work": "bazi/zh/work.json?v=5d16e50ac5cc",
-    "money": "bazi/zh/money.json?v=877bffb80d4b",
-    "wellbeing": "bazi/zh/wellbeing.json?v=51c58ce37cf2",
+    "money": "bazi/zh/money.json?v=1da54e38dce4",
+    "wellbeing": "bazi/zh/wellbeing.json?v=21d8b5976283",
     "family": "bazi/zh/family.json?v=ec16557a2f42",
     "study": "bazi/zh/study.json?v=25acb6bd55ac"
    }
