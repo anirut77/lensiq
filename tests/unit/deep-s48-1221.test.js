@@ -75,6 +75,10 @@
 //   the importer is unchanged (sha bd217845). Exact values stay exact values; no regex, cap or rule changed; nothing loosened.
 //   T1 rows 18964 and the EN / ZH id set (12634, digest); T2 ZH rows 6166 -> 6320; see the next lines for the person counts and digests. The change itself is locked in
 //   tests/unit/deep-bazi-enzh-1226.test.js. No row text.
+// RE-LOCK relock12 (2026-12-27, lane S deep-bazi-enzh-fix1-1227; ~/LENSIQ-field/evals/deep-s48-1221/relock12/):
+//   the per-system digest of bazi (OxST.. -> wxgT..) follows the 12 owner-QA'd BaZi EN / ZH rows.
+//   Exact values stay exact values; the importer is unchanged; every other row of deep/ byte-identical; nothing loosened. The change itself is locked
+//   in tests/unit/deep-bazi-enzh-fix1-1227.test.js. No row text.
 const test = require("node:test");
 const assert = require("node:assert/strict");
 const fs = require("node:fs");
@@ -209,5 +213,5 @@ test("T5 size within 17 MiB and the per-file caps; per-system digests, Thai file
     compat: "RV-1HPLfjoAlg61gnOkrAT", iching: "OlbXGTEIi4ubxdjmPIupDD", pet: "X3yWgtzVlAq_8jgMLvnRHb", taksa: "P5jnqqw2oPe54_APAzJQqT",
     lek7: "B09LqlDHNY1Ot8e_HCK-3P", dream: "Tv352YVLpCxmG_Msm-nJSR", luckycolor: "SlS3sUOrfyMy8HXGe7hzc1", lifegraph: "D_aSgSNCUUbkpKCif5tjmq",
     planner: "pW6c1J26d63h2QCHrHO2P1", numbers: "CVLs79912Sh3C7IkY-VsuW", compatn: "NEHxP5y9_6uGEXEfFLzdsB",
-    fengshui: "7AkpD_JvefZfYG39NG6kRB", bazi: "OxSTXAA0RgLaDMxhm5qA4w" }); // relock11: bazi EN / ZH; relock9 (lane C): + bazi; relock3
+    fengshui: "7AkpD_JvefZfYG39NG6kRB", bazi: "wxgTzt3qnkECsPctmBzpFl" }); // relock11: bazi EN / ZH; relock9 (lane C): + bazi; relock3
 });

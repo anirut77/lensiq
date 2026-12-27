@@ -3,3 +3,9 @@ c76ee66262ca7b1831627bb5314248197e2c076cd88486b9e30079701ff82702  deep-bazi-enzh
 02f6fadeb222d47f186994aaaa9f43585e8210414da166efb916ec990f1f70b3  NOTE.txt
 c76ee66262ca7b1831627bb5314248197e2c076cd88486b9e30079701ff82702  tests/unit/deep-bazi-enzh-1226.test.js  # repo file (same commit as lock 2026-12-26T10:43:09Z; field: ~/LENSIQ-field/evals/deep-bazi-enzh-1226/deep-bazi-enzh-1226.test.js)
 # field only NOTE.txt (lock 2026-12-26T10:43:09Z: no repo file uses it)
+# RE-LOCK relock1 (2026-12-27, lane S deep-bazi-enzh-fix1-1227): value only, the pinned EN / ZH digests, zh bytes 162513 -> 162510, byte total 33014344 -> 33014341, deep/ files 33137689 -> 33137686; full reason: ~/LENSIQ-field/evals/deep-bazi-enzh-1226/relock1/REASON.txt
+# locked 2026-12-27T02:33:06Z (tools/eval-guard.mjs lock, 2 files)
+043c4994ff6a33c6e0a04ca60d9f069258544ec48cb7b042bf9143233e065b82  relock1/tests/unit/deep-bazi-enzh-1226.test.js
+2d3ff3514754dbfbf5cc2c9b2c0414e7658a9131219fd5b02239f238cfbf9fed  relock1/REASON.txt
+043c4994ff6a33c6e0a04ca60d9f069258544ec48cb7b042bf9143233e065b82  tests/unit/deep-bazi-enzh-1226.test.js  # repo file (same commit as lock 2026-12-27T02:33:06Z; field: ~/LENSIQ-field/evals/deep-bazi-enzh-1226/relock1/tests/unit/deep-bazi-enzh-1226.test.js)
+# field only relock1/REASON.txt (lock 2026-12-27T02:33:06Z: no repo file uses it)

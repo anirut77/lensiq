@@ -45,6 +45,10 @@
 //   the importer is unchanged (sha bd217845). Exact values stay exact values; no regex, cap or rule changed; nothing loosened.
 //   T1 the index has th / en / zh for bazi too (data only), bazi has 154 + 154 rows, rows 18964; T2 a new exact digest line for the bazi EN / ZH files. The change itself is
 //   locked in tests/unit/deep-bazi-enzh-1226.test.js. No row text.
+// RE-LOCK relock8 (2026-12-27, lane S deep-bazi-enzh-fix1-1227; ~/LENSIQ-field/evals/deep-s56-1222/relock8/):
+//   the digest of the 308 bazi EN / ZH rows (ZGFE.. -> YluA..) follows the 12 owner-QA'd BaZi rows.
+//   Exact values stay exact values; the importer is unchanged; every other row of deep/ byte-identical; nothing loosened. The change itself is locked
+//   in tests/unit/deep-bazi-enzh-fix1-1227.test.js. No row text.
 const test = require("node:test");
 const assert = require("node:assert/strict");
 const fs = require("node:fs");
@@ -141,7 +145,7 @@ test("T2 caps unchanged; Thai and the older EN / ZH files as on main; the new EN
     // relock4 (lane C): + bazi; relock6: the bazi digest covers its EN / ZH files
     planner: "jHXmqsg9qvxeQZWfx0SzwA", numbers: "AD52wsYqHfaljEzm-ulZCl", compatn: "MX0DfF-lVDm45U0YT_2syP", fengshui: "75L85HDRqC9X0NwK72xndd", bazi: "sNOTqd1guB7Q0e-SQuZigo" },
   "Thai as on main dc0414d8; relock1: fengshui");
-  assert.equal(digest("bazi", ["en", "zh"]), "ZGFEb62YFwRRQzoaRStkSb", "relock6: the 308 bazi EN / ZH rows");
+  assert.equal(digest("bazi", ["en", "zh"]), "YluAYFGrOb63wVQCCjV2Ek", "relock6: the 308 bazi EN / ZH rows");
   assert.deepEqual(Object.fromEntries(TEN.map(s => [s, digest(s, ["en", "zh"])])), { tarot: "Nz0iZLobiDO8PicYWg8zhE",
     birthday: "7aTc16sFemIoqbIEctj_qJ", zodiac: "tZfd40jQZoA7JkBBcp2a11", palm: "U_0fRRM9UZPbdEjQkYIAT4", face: "_I58BPqzBkC-KHfbl4xkbZ",
     astro: "aDR3aep6w_Q2e6rRWFJPau", compat: "2QQpXgu3NtrFUGCtwop7Eb", iching: "E_xpDNXjGZF60ic8lflAjK", dream: "VKwcU_3_HrBJMbaW0cA-31",

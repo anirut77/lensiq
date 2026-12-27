@@ -62,3 +62,9 @@ f311988287514b681ba76ebd2cc0b41637966509cf03143c3b9050c3e2e0ce51  relock9/REASON
 905011e944ca07224e83b0038d6739382ade63eb47ca00e296ab015640d2911a  relock10/REASON.txt
 8c5d4c3aac90929002d422f21a26266909a377e2c16f3ce7078254bd99d13cef  tests/unit/deep-s52-1222.test.js  # repo file (same commit as lock 2026-12-26T15:17:50Z; field: ~/LENSIQ-field/evals/deep-s52-1222/relock10/tests/unit/deep-s52-1222.test.js)
 # RE-LOCK relock10 (2026-12-26, lane O, owner inbox 219): value only, bazi (en, zh) added to the LANGS_OF expectation; full reason: ~/LENSIQ-field/evals/deep-s52-1222/relock10/REASON.txt
+# RE-LOCK relock11 (2026-12-27, lane S deep-bazi-enzh-fix1-1227): value only, the digest of the 308 bazi EN / ZH rows (ZGFE.. -> YluA..) follows the 12 owner-QA'd BaZi rows.; full reason: ~/LENSIQ-field/evals/deep-s52-1222/relock11/REASON.txt
+# locked 2026-12-27T02:43:51Z (tools/eval-guard.mjs lock, 2 files)
+e7ba11b499d26b01611bb171f15a5b39e20dd2c168f29d0a1b9419784abfb094  relock11/tests/unit/deep-s52-1222.test.js
+5a7e124ff1e1fcba13d9c647721f142d41b56d6eaf88776c6b38787aca83860c  relock11/REASON.txt
+e7ba11b499d26b01611bb171f15a5b39e20dd2c168f29d0a1b9419784abfb094  tests/unit/deep-s52-1222.test.js  # repo file (same commit as lock 2026-12-27T02:43:51Z; field: ~/LENSIQ-field/evals/deep-s52-1222/relock11/tests/unit/deep-s52-1222.test.js)
+# field only relock11/REASON.txt (lock 2026-12-27T02:43:51Z: no repo file uses it)

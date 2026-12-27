@@ -75,6 +75,10 @@
 //   154 ZH, system bazi; rows 18656 -> 18964, rows bytes 32669791 -> 33014344, deep/ files 33137689 bytes under the 36 MiB cap); every row of main byte-identical;
 //   the importer is unchanged (sha bd217845). Exact values stay exact values; no regex, cap or rule changed; nothing loosened.
 //   N2 rows 18964. The change itself is locked in tests/unit/deep-bazi-enzh-1226.test.js. No row text.
+// RE-LOCK relock14 (2026-12-27, lane S deep-bazi-enzh-fix1-1227; ~/LENSIQ-field/evals/deep-s47-1221/relock14/):
+//   the per-system digest of bazi (OxST.. -> wxgT..) follows the 12 owner-QA'd BaZi EN / ZH rows.
+//   Exact values stay exact values; the importer is unchanged; every other row of deep/ byte-identical; nothing loosened. The change itself is locked
+//   in tests/unit/deep-bazi-enzh-fix1-1227.test.js. No row text.
 const test = require("node:test");
 const assert = require("node:assert/strict");
 const fs = require("node:fs");
@@ -172,7 +176,7 @@ test("N2 committed data: 17 systems, compatn Thai only with 136 rows, its 11 rej
     lek7: "B09LqlDHNY1Ot8e_HCK-3P", dream: "Tv352YVLpCxmG_Msm-nJSR", luckycolor: "SlS3sUOrfyMy8HXGe7hzc1", lifegraph: "D_aSgSNCUUbkpKCif5tjmq",
     planner: "pW6c1J26d63h2QCHrHO2P1", numbers: "CVLs79912Sh3C7IkY-VsuW", compatn: "NEHxP5y9_6uGEXEfFLzdsB",
     fengshui: "7AkpD_JvefZfYG39NG6kRB",
-    bazi: "OxSTXAA0RgLaDMxhm5qA4w" }, "relock13 (bazi EN / ZH); relock11 (lane C): + bazi; relock3 (S49); relock4: tarot / birthday / dream / compatn follow S52; relock5: + fengshui; relock7 (S57)");
+    bazi: "wxgTzt3qnkECsPctmBzpFl" }, "relock13 (bazi EN / ZH); relock11 (lane C): + bazi; relock3 (S49); relock4: tarot / birthday / dream / compatn follow S52; relock5: + fengshui; relock7 (S57)");
 });
 
 test("N3 compatn rows are relation-neutral: no romantic-couple word in any reading text", () => {

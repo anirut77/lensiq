@@ -19,6 +19,10 @@
 //   the importer is unchanged (sha bd217845). Exact values stay exact values; no regex, cap or rule changed; nothing loosened.
 //   P3 the base total gains the 344553 bytes of the 308 bazi EN / ZH rows (no feng shui row); the 16-byte window and every feng shui pin unchanged. The change itself is
 //   locked in tests/unit/deep-bazi-enzh-1226.test.js. No row text.
+// RE-LOCK relock5 (2026-12-27, lane S deep-bazi-enzh-fix1-1227; ~/LENSIQ-field/evals/polish-s66b-1224/relock5/):
+//   MAIN_TOTAL follows the zh bytes 162513 -> 162510 (rows bytes 33014344 -> 33014341) of the 12 owner-QA'd BaZi rows.
+//   Exact values stay exact values; the importer is unchanged; every other row of deep/ byte-identical; nothing loosened. The change itself is locked
+//   in tests/unit/deep-bazi-enzh-fix1-1227.test.js. No row text.
 const test = require("node:test");
 const assert = require("node:assert/strict");
 const fs = require("node:fs");
@@ -60,7 +64,7 @@ const EDITED = { // the two files after the edit (one row each)
   "fengshui/zh/money.json": "3dff5ed1e214093f4bc648170538fa307eea8884c147a0bc569b09b8cb490e40"
 };
 // relock4: + the 308 bazi EN / ZH rows (344553 bytes); the 16-byte window is unchanged
-const MAIN_TOTAL = 32142514 + 194244 + 333032 + 344553; // main 39b6854c + the 149 fix10 rows (relock1) + the 154 bazi rows (relock2)
+const MAIN_TOTAL = 32142514 + 194244 + 333032 + 344550; // main 39b6854c + the 149 fix10 rows (relock1) + the 154 bazi rows (relock2)
 
 test("P1 no EN feng shui row says 'guest room'; no ZH feng shui row says 钱财; the two edited rows keep every field", () => {
   let en = 0, zh = 0;

@@ -15,3 +15,9 @@ febf8a72185889f1d3e4c1fdde883d19405acb08edebb3c2aceebb811c8ad5ab  relock2/tests/
 0812f3d2c46403cabaf06b27637f0d4e79ac7811b71a829574f71db5e3d1b35e  relock2/REASON.txt
 febf8a72185889f1d3e4c1fdde883d19405acb08edebb3c2aceebb811c8ad5ab  tests/unit/deep-bazi-th-1226.test.js  # repo file (same commit as lock 2026-12-26T10:59:01Z; field: ~/LENSIQ-field/evals/deep-bazi-th-1226/relock2/tests/unit/deep-bazi-th-1226.test.js)
 # field only relock2/REASON.txt (lock 2026-12-26T10:59:01Z: no repo file uses it)
+# RE-LOCK relock3 (2026-12-27, lane S deep-bazi-enzh-fix1-1227): value only, the byte total 33014344 -> 33014341 and deep/ files 33137689 -> 33137686 (zh bytes 162513 -> 162510) follow the 12 owner; full reason: ~/LENSIQ-field/evals/deep-bazi-th-1226/relock3/REASON.txt
+# locked 2026-12-27T02:33:16Z (tools/eval-guard.mjs lock, 2 files)
+10ad8546f55656d4731b5eb3df658d2476762f7ab942ddf79de774e84e74fdc9  relock3/tests/unit/deep-bazi-th-1226.test.js
+dfbeaf79e403c411ac9d5b9dea15012a2051ef580621c4f3f0cfb1f0e222bc23  relock3/REASON.txt
+10ad8546f55656d4731b5eb3df658d2476762f7ab942ddf79de774e84e74fdc9  tests/unit/deep-bazi-th-1226.test.js  # repo file (same commit as lock 2026-12-27T02:33:16Z; field: ~/LENSIQ-field/evals/deep-bazi-th-1226/relock3/tests/unit/deep-bazi-th-1226.test.js)
+# field only relock3/REASON.txt (lock 2026-12-27T02:33:16Z: no repo file uses it)

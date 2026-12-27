@@ -58,6 +58,10 @@
 //   the importer is unchanged (sha bd217845). Exact values stay exact values; no regex, cap or rule changed; nothing loosened.
 //   T1 the index has th / en / zh for bazi too (data only; TEN stays the LANGS_OF systems), bazi has 154 + 154 rows, rows 18964, the EN / ZH id set 12634 ids with its digest;
 //   T2 a new exact digest line for the bazi EN / ZH files. The change itself is locked in tests/unit/deep-bazi-enzh-1226.test.js. No row text.
+// RE-LOCK relock11 (2026-12-27, lane S deep-bazi-enzh-fix1-1227; ~/LENSIQ-field/evals/deep-s52-1222/relock11/):
+//   the digest of the 308 bazi EN / ZH rows (ZGFE.. -> YluA..) follows the 12 owner-QA'd BaZi rows.
+//   Exact values stay exact values; the importer is unchanged; every other row of deep/ byte-identical; nothing loosened. The change itself is locked
+//   in tests/unit/deep-bazi-enzh-fix1-1227.test.js. No row text.
 const test = require("node:test");
 const assert = require("node:assert/strict");
 const fs = require("node:fs");
@@ -154,7 +158,7 @@ test("T2 size within 24 MiB and the per-file caps; Thai files as on main except 
     compatn: "-LDzTEnIxIDCtk8sinJn31", pet: "QtuZCSP7B4o6HFAeNYQvkU", taksa: "RHzR4jLv32j4gChD5IH-lG", lek7: "8F9a_HenISp5jbDfbKZyZJ",
     numbers: "-mhEvDuF5H6v2-zjcyz_lE", planner: "tRuzDZIt6iTv7RhnIPvC2D", luckycolor: "f11d1_6wnUtFG1YQObmSO5",
     lifegraph: "4VEz_V_XlQPHvV2S9FQZnR", fengshui: "9-p3vwy3h616h6upmvcTkT" }, /* relock2, relock3, relock4, relock5 */ "EN / ZH: zodiac / palm / face / astro / compat / iching as on main");
-  assert.equal(digest("bazi", ["en", "zh"]), "ZGFEb62YFwRRQzoaRStkSb", "relock9: the 308 bazi EN / ZH rows");
+  assert.equal(digest("bazi", ["en", "zh"]), "YluAYFGrOb63wVQCCjV2Ek", "relock9: the 308 bazi EN / ZH rows");
 });
 
 test("T3 fix9: its 30 ids committed and none rejected; the 5 Thai compatn rows added; the ZH Death card heading passes the filters", async () => {

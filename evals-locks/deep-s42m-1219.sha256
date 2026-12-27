@@ -121,3 +121,9 @@ f1f76af18679a72b9f00164a50e031fbb0b0fd57445afb695cf67b81a1369dfd  relock20/tests
 ffe9696386b2ebdd5c8e33d08b3bf202ae04ce24d609138aee8f1b2323cc7a84  relock20/REASON.txt
 f1f76af18679a72b9f00164a50e031fbb0b0fd57445afb695cf67b81a1369dfd  tests/unit/deep-s42m-1219.test.js  # repo file (same commit as lock 2026-12-26T10:59:02Z; field: ~/LENSIQ-field/evals/deep-s42m-1219/relock20/tests/unit/deep-s42m-1219.test.js)
 # field only relock20/REASON.txt (lock 2026-12-26T10:59:02Z: no repo file uses it)
+# RE-LOCK relock21 (2026-12-27, lane S deep-bazi-enzh-fix1-1227): value only, the per-system digest of bazi (OxST.. -> wxgT..) follows the 12 owner-QA'd BaZi EN / ZH rows.; full reason: ~/LENSIQ-field/evals/deep-s42m-1219/relock21/REASON.txt
+# locked 2026-12-27T02:43:50Z (tools/eval-guard.mjs lock, 2 files)
+fe5e247bd1b25fddc117bee0e452e7656b4a61a2ac2cf5d827c98f8fb9ad2268  relock21/tests/unit/deep-s42m-1219.test.js
+a2a6b6ca4878a8edcd39518ec0329e853e019ab7d8e8a3057d4724cc71963498  relock21/REASON.txt
+fe5e247bd1b25fddc117bee0e452e7656b4a61a2ac2cf5d827c98f8fb9ad2268  tests/unit/deep-s42m-1219.test.js  # repo file (same commit as lock 2026-12-27T02:43:50Z; field: ~/LENSIQ-field/evals/deep-s42m-1219/relock21/tests/unit/deep-s42m-1219.test.js)
+# field only relock21/REASON.txt (lock 2026-12-27T02:43:50Z: no repo file uses it)

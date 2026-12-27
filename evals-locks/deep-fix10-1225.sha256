@@ -21,3 +21,9 @@ fe4dad5e9a69cf5909a4334155b18c056e9d8ee8c6de47e07c7d2ce9143d8ac6  relock3/tests/
 71777eb7e5d51ca8d13fbd411da8a7d93a6779b0ca4699d180808a96a162a3d4  relock3/REASON.txt
 fe4dad5e9a69cf5909a4334155b18c056e9d8ee8c6de47e07c7d2ce9143d8ac6  tests/unit/deep-fix10-1225.test.js  # repo file (same commit as lock 2026-12-26T10:59:01Z; field: ~/LENSIQ-field/evals/deep-fix10-1225/relock3/tests/unit/deep-fix10-1225.test.js)
 # field only relock3/REASON.txt (lock 2026-12-26T10:59:01Z: no repo file uses it)
+# RE-LOCK relock4 (2026-12-27, lane S deep-bazi-enzh-fix1-1227): value only, the byte total 33014344 -> 33014341 and the digest of the other rows (-T07b.. -> 3hCC..) follow the 12 owner-QA'd rows.; full reason: ~/LENSIQ-field/evals/deep-fix10-1225/relock4/REASON.txt
+# locked 2026-12-27T02:33:18Z (tools/eval-guard.mjs lock, 2 files)
+db6d2d263d3609beae53f0de5da667ea223124134ef4a319dd69a4c1e0ee8fe8  relock4/tests/unit/deep-fix10-1225.test.js
+2ec9d88320b2c249aa8952563e75cb1eb8df1c28fedebd3d573cddbde743aaa2  relock4/REASON.txt
+db6d2d263d3609beae53f0de5da667ea223124134ef4a319dd69a4c1e0ee8fe8  tests/unit/deep-fix10-1225.test.js  # repo file (same commit as lock 2026-12-27T02:33:18Z; field: ~/LENSIQ-field/evals/deep-fix10-1225/relock4/tests/unit/deep-fix10-1225.test.js)
+# field only relock4/REASON.txt (lock 2026-12-27T02:33:18Z: no repo file uses it)
