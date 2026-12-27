@@ -4,3 +4,9 @@
 3e01ba2c8b607909be21d0b312d3164b796593d4a4ff398bb8140be7ae4eac9d  NOTE.txt
 34b46f431f826313f742c351d3a767b91a214f4005a4b099b72de31e48a3d248  tests/unit/booth-home-qr-1227.test.js  # repo file (same commit as lock 2026-12-27T01:51:50Z; field: ~/LENSIQ-field/evals/booth-home-qr-1227/booth-home-qr-1227.test.js)
 50d895073b8e4868ddc6c25a3dfea2d1ec9f3896dfa66363eb397199371b72e8  tests/e2e/booth-home-qr-1227.e2e.mjs  # repo file (same commit as lock 2026-12-27T01:51:50Z; field: ~/LENSIQ-field/evals/booth-home-qr-1227/booth-home-qr-1227.e2e.mjs)
+# RE-LOCK relock1 (2026-12-27, branch integ-booth-home-qr-1227r, OWNER-APPROVED PARKED 219 (1)): Q1 only: compare plain JSON copies (render() freezes the built object, delete threw); no assertion changed. Full reason: ~/LENSIQ-field/evals/booth-home-qr-1227/relock1/REASON.txt
+# locked 2026-12-27T04:54:28Z (tools/eval-guard.mjs lock, 2 files)
+e11dd2608822204982e7f86fc6aafee110a597a8405ba40a5024d79e9989a674  relock1/tests/unit/booth-home-qr-1227.test.js
+20e1cf8ada3729a7ac5869e49b813d1d067c35737707e994352e3b11775b3bf7  relock1/REASON.txt
+e11dd2608822204982e7f86fc6aafee110a597a8405ba40a5024d79e9989a674  tests/unit/booth-home-qr-1227.test.js  # repo file (same commit as lock 2026-12-27T04:54:28Z; field: ~/LENSIQ-field/evals/booth-home-qr-1227/relock1/tests/unit/booth-home-qr-1227.test.js)
+# field only relock1/REASON.txt (lock 2026-12-27T04:54:28Z: no repo file uses it)
