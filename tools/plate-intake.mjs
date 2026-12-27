@@ -193,11 +193,17 @@ const pct = w => (w && w.p != null ? `${w.x}/${w.n} ${(w.p * 100).toFixed(0)}% (
 export function formatReport(r) {
   const L = [], c = r.coverage;
   L.push("LENSIQ plate intake (numbers only; no file name, no plate text, nothing copied)");
-  L.push(`photos decodable: ${r.photos} · HEIC / RAW (convert to JPEG first): ${r.heic} · size bands small ${r.sizeBands.small} / hd ${r.sizeBands.hd} / large ${r.sizeBands.large} / unknown ${r.sizeBands.unknown}`);
-  L.push(`labelling sheet: ${r.labelSheet ? "found" : "NOT found (copy docs/field-pilot/plates-photo-labels.csv next to the photos)"} · line errors ${r.labelErrors} · labelled photos in folder ${r.labelledRows} · labelled but file missing ${r.labelledMissingFile} · photos without a label ${r.unlabelled}`);
+  L.push(`photos decodable: ${r.photos} · HEIC / RAW (convert to JPEG first): ${r.heic}`
+    + ` · size bands small ${r.sizeBands.small} / hd ${r.sizeBands.hd} / large ${r.sizeBands.large} / unknown ${r.sizeBands.unknown}`);
+  const sheet = r.labelSheet ? "found" : "NOT found (copy docs/field-pilot/plates-photo-labels.csv next to the photos)";
+  L.push(`labelling sheet: ${sheet} · line errors ${r.labelErrors} · labelled photos in folder ${r.labelledRows}`
+    + ` · labelled but file missing ${r.labelledMissingFile} · photos without a label ${r.unlabelled}`);
   L.push(`licence / consent lines in the source sheet: ${r.sources.withLicence} of ${r.sources.rows} rows filled`);
   L.push(`coverage vs the ~100-photo target (photo can carry several tags): ${c.photos} labelled photos, ${c.unknownTags} unknown tag(s)`);
-  for (const [tag, need] of Object.entries(TARGETS)) { const have = c.byTag[tag] || 0; L.push(`  ${tag.padEnd(14)} ${String(have).padStart(3)} / ${need}${have >= need ? "  ok" : "  need " + (need - have) + " more"}`); }
+  for (const [tag, need] of Object.entries(TARGETS)) {
+    const have = c.byTag[tag] || 0;
+    L.push(`  ${tag.padEnd(14)} ${String(have).padStart(3)} / ${need}${have >= need ? "  ok" : "  need " + (need - have) + " more"}`);
+  }
   if (r.score) {
     const s = r.score, a = s.all;
     L.push(`score of the shipped auto-read path on ${s.photos} labelled photos (${s.undecodable} could not be decoded and are left out)`);
