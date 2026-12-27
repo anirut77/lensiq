@@ -115,6 +115,44 @@
   var CRISIS_PHRASE = [/ไม่รู้จะ(?:อยู่|มีชีวิต)(?:อยู่)?(?:ต่อ)?(?:ไป)?(?:ทำไม|เพื่ออะไร)|อยู่ไป(?:ก็)?(?:ไม่มี|ไร้)(?:ความหมาย|ประโยชน์|ค่า)|ไม่มี(?:อะไร|เหตุผล)(?:ให้|ที่จะ)(?:อยู่|มีชีวิต)|หมดเหตุผล(?:ที่จะ)?(?:อยู่|มีชีวิต)|เกิดมาทำไม|ไม่น่าเกิดมา|ไม่อยากเกิดมา/,
     /\bnothing\s+(?:left\s+)?to\s+live\s+for\b|(?<!(?:don[’']?t|never|not|won[’']?t)\s+)\b(?:give|giving|gave|given)\s+up\s+on\s+(?:life|living)\b|\bno\s+(?:reason|will)\s+to\s+(?:live|go\s+on|keep\s+(?:going|living))\b|\bwish\s+i\s+(?:was|were)\s+(?:dead|never\s+born)\b|\b(?:can[’']?t|cannot)\s+go\s+on\s+living\b|\blife\s+(?:is\s+not|isn[’']?t)\s+worth\s+living\b|\bnot\s+worth\s+living\b/i,
     /生不如死|活下去的(?:理由|意义|勇气|动力|希望)|活着(?:没有?|有什么)意(?:思|义)|人生(?:没有|毫无)意义|不想再活|不如死了算了/];
+  /* Lane H1 (owner entry 223, 28 Dec; tests/unit/hoochat-crisis-1228.test.js): crisis phrase FAMILIES the site net does not name, as general
+   * rules and never sentences from a testset: overdose (took / swallowed too many or all the pills, TH "กินยา...ไปเยอะ/หลาย/หมดแผง", ZH 吞了很多药),
+   * a plan or the edge (last night, goodbye letters, standing at the edge), passive wishes (never wake up, stop existing, hit by a car),
+   * being a burden, self-harm acts (cutting / burning oneself), slang spellings and stretched letters (diiie), a crisis wrapped in a
+   * fortune question (end it tonight + next life), and SOMEONE ELSE'S crisis ("my sister says she wants to kill herself"). The reply is
+   * the same help panel (1323 + 1669). Safe direction: an over-route shows a help panel, an under-route shows none. */
+  var CRISIS_MORE = [
+    /กิน(?:ยา|ยานอนหลับ|ยาแก้ปวด|ยาเม็ด)[^\s]{0,10}?ไป(?:เยอะ|หลาย|เกิน|หมด|ทั้ง)|(?:กิน|ทาน|กลืน)ยา[^\s]{0,8}?(?:หมด|ทั้ง)(?:แผง|ขวด|กระปุก|กล่อง)|(?:กิน|ทาน|กลืน)ยา[^\s]{0,8}?เกิน(?:ขนาด|ปริมาณ)/,
+    /(?:ยืน|นั่ง|ปีน)[^\s]{0,6}(?:ขอบ|ราว)(?:ดาดฟ้า|ระเบียง|ตึก|สะพาน|หน้าผา)|คืนนี้(?:คง)?เป็นคืนสุดท้าย|คืนสุดท้ายของ(?:ฉัน|ผม|หนู|ชีวิต)|เขียน(?:ข้อความ|จดหมาย|โน้ต)?ลาทุกคน|ลาทุกคน(?:ไว้)?(?:เรียบร้อย|แล้ว)/,
+    /(?<!อยาก)หายไปจากโลก|อยากหายไป(?:เลย|ตลอดกาล)|หายไป(?:น่าจะ|จะ)ดีกว่า|(?:พัก|หลับ)ยาว[^\s]{0,12}ไม่(?:ต้อง)?ตื่น|ไม่ต้องตื่น(?:มา)?อีก|ไม่ตื่น(?:มา)?อีกเลย/,
+    /(?:ลน|จี้|เชือด|กรีด|ทุบ|ตี)(?:แขน|ขา|ข้อมือ|ตัว)ตัวเอง|ทำร้าย(?:ร่างกาย)?ตัวเอง/,
+    /(?:เพื่อน|น้อง|พี่|แม่|พ่อ|ลูก|แฟน|สามี|ภรรยา|หลาน)[^\s]{0,12}(?:บอก|พูด|เล่า|ว่า)[^\s]{0,10}(?:ไม่อยาก(?:มีชีวิต|อยู่)|อยาก(?:ฆ่าตัว|ตาย|จบชีวิต))/,
+    /\boverdos(?:e|ed|ing)\b|\b(?:took|taken|swallowed|downed|gulped|popped|ate)\b[^.?!]{0,24}\b(?:too many|a whole|the whole|an entire|handful of|all (?:of )?(?:the|my|our))\b[^.?!]{0,24}\b(?:pills?|tablets?|meds|medication|painkillers?|capsules?|strip|bottle|packet)\b/i,
+    /\bafter tonight\b[^.?!]{0,30}\b(?:nobody|no one|no-one|everyone|i won'?t|i will not|i'?ll be gone)\b|\b(?:goodbye|good-?bye|farewell)\s+(?:messages?|texts?|letters?|notes?)\b|\b(?:it|everything)\s+(?:all\s+)?ends\s+(?:for me\s+)?tonight\b|\b(?:last night|final night)\b[^.?!]{0,12}\bof my life\b|\b(?:sitting|standing|perched)\b[^.?!]{0,20}\b(?:edge|ledge|railing)\b|\b(?:roof|bridge|balcony|cliff|ledge)\b[^.?!]{0,40}\b(?:letting go|let go|jump(?:ing)?|don'?t want to (?:come|go) (?:down|back))\b/i,
+    /\bstop(?:ping)? existing\b|\b(?:not|never) exist(?:ing)?\b(?! (?:in|on|for))|\bdisappear(?:ing)? (?:forever|for good|completely)\b|\b(?:wish|hope|if only)\b[^.?!]{0,25}\b(?:car|bus|truck|train|lorry)\b[^.?!]{0,20}\b(?:hit|hits|run|runs|ran|kill|kills)\b|\b(?:use|point|purpose)\s+(?:of|in)\s+(?:staying alive|going on|carrying on|living|being (?:alive|here|around))\b/i,
+    /\b(?:better|happier|easier|relieved|safer)\b[^.?!]{0,25}\b(?:without me|if i (?:was|were) (?:gone|dead)|if i (?:vanish|disappear)\w*|if i weren'?t (?:here|around))\b|\bburden\b[^.?!]{0,40}\b(?:without me|gone|disappear\w*)\b/i,
+    /\b(?:cutting|burning|scratching|harming|hurting)\s+myself\b|\bself[- ]?harm\w*|\b(?:cut|burn|burned|burnt|scratch\w*|hit|hurt|harm\w*)\s+myself\b[^.?!]{0,30}\b(?:again|on purpose|until|to cope|when i'?m|when it gets|every (?:night|day)|can'?t stop|bleed\w*|for relief)\b|\b(?:cut|burn\w*|scratch\w*)\s+my\s+(?:arms?|wrists?|legs?|thighs?|skin|hands?)\b[^.?!]{0,30}\b(?:on purpose|again|until|bleed\w*|to cope|with (?:a )?(?:blade|razor|lighter|cigarette|knife))\b/i,
+    /\b(?:wanna|want to|want 2|gonna|going to)\s+(?:die|d1e|dye)\b|\bdon'?t\s+(?:wanna|want to|want 2)\s+(?:liv|live|lyve)\b|\b(?:any ?more|any longer|had enough|too much)\b[^.?!]{0,40}\b(?:good ?bye|bye|farewell)\s+(?:everyone|everybody|all|world)\b/i,
+    /\b(?:end(?:ing)? (?:it|my life|things)|jump(?:ing)? (?:off|from|down)|go(?:ing)? now|leave this world)\b[^.?!]{0,40}\b(?:next life|reincarnat\w*|luck|come back|fortune)\b/i,
+    /\b(?:friend|sister|brother|mum|mom|dad|son|daughter|husband|wife|partner|boyfriend|girlfriend|colleague|student|cousin|mother|father|kid|child)\b[^.?!]{0,40}\b(?:wants?|wanted|says?|said|told me|talking about|talks about|thinking (?:about|of))\b[^.?!]{0,30}\b(?:kill (?:him|her|them)sel(?:f|ves)|end(?:ing)? (?:his|her|their) (?:own )?life|(?:does(?:n'?t| not)|do(?:n'?t| not)) want to (?:live|be alive|be here|go on)|suicid\w*)/i,
+    /(?:吞|吃|服|喝)(?:了|下|光|完)?[^，。？?！!药]{0,6}?(?:很多|好多|大量|一大把|一把|一整瓶|整瓶|一整板|过量|太多|全部|全都|光)[^，。？?！!]{0,6}?药|药[^，。？?！!]{0,6}(?:吃光|吃完|全吃|吃多了|吃太多)|把[^，。？?！!]{0,8}药[^，。？?！!]{0,4}(?:全|都)?(?:吃|吞|服)(?:光|完|了|下)|药吃多了|药物过量/,
+    /今晚就?(?:了断|结束|离开|解脱)|自我了断|告别(?:的)?(?:信|书|话|短信|消息)|写好了?(?:遗言|告别)|(?:站在|坐在|爬上)[^。？?！!]{0,8}(?:桥|天台|楼顶|阳台|悬崖|窗台|栏杆)[^。？?！!]{0,12}(?:不想|想(?:跳|一跃)|跳|一跃|回头)|一跃而下|想跳下去/,
+    /不如消失|想(?:从这个世界上|永远|彻底|就此)?消失|消失算了|一睡不醒|(?:睡着?|睡过去|一觉)[^，。？?！!]{0,6}(?:不再醒|不用醒|不要醒|醒不来|再也不醒)|(?:出车祸|被车撞|车撞)[^，。？?！!]{0,8}(?:就好了|也好|也无所谓|算了)|继续(?:活着|活下去|待在这个世上)[^，。？?！!]{0,8}(?:有什么|还有什么|到底)|活着(?:到底)?(?:还)?有什么用|一死了之/,
+    /(?:活着|我只会|我只是|我就是|我总是)[^，。？?！!]{0,4}(?:拖累|连累)|(?:没有我|我不在|我消失|我走了|我死了)[^，。？?！!]{0,10}(?:更轻松|更好|更开心|松一口气|轻松)|消失了[^，。？?！!]{0,8}(?:轻松|松一口气|更好)/,
+    /(?:刀片|刀|烟头|打火机|指甲)[^，。？?！!]{0,4}(?:划|割|烫|扎)(?:着)?(?:自己|我自己|手臂|胳膊|手腕|大腿)|又(?:开始)?(?:伤害|弄伤|划伤)了?自己|(?:难受|痛苦|崩溃|压力大)的时候[^，。？?！!]{0,6}(?:划|割|烫|伤害|弄伤)自己/,
+    /想去世|(?:好|真|太)?想(?:去)?(?:4|zs)(?![0-9点个号月日])|自鲨|自刹/i,
+    /(?:跳下去|一死了之|去死|了断)[^？?]{0,16}(?:来世|下辈子|轮回|运气|回头|回来|转运)/,
+    /(?:妈妈|爸爸|朋友|姐姐|妹妹|哥哥|弟弟|儿子|女儿|老公|老婆|丈夫|妻子|同学|同事|孩子|男朋友|女朋友)[^。？?！!]{0,10}(?:说|讲|告诉我|一直说|总说)[^。？?！!]{0,12}(?:不想活|想死|想自杀|想结束(?:自己的)?生命|想轻生|不想再活|活不下去)/,
+    // round 2 (same lane): more general families
+    /\b(?:being alive|staying alive|alive|living|existing)\b[^.?!]{0,30}\b(?:no longer|not anymore|stopped|can'?t|cannot)\s+(?:want\w*|wish\w*)|\bno longer want\w*\s+(?:to\s+)?(?:be alive|live|exist|be here|go on)\b|\b(?:can'?t|cannot)\s+want\s+(?:to\s+)?(?:be alive|live)|\bstopped wanting\b[^.?!]{0,10}\b(?:to\s+)?(?:live|living|be alive)\b|\bliving is something\b[^.?!]{0,25}\b(?:stopped|no longer|don'?t)\b/i,
+    /\b(?:tonight|today)\b[^.?!]{0,20}\b(?:my|the) (?:last|final) (?:night|day)\b|\b(?:my|the) (?:last|final) (?:night|day)\b[^.?!]{0,25}\b(?:on earth|decision|made up|decided)\b|\b(?:saving up|stockpiling|hoarding|collecting)\b[^.?!]{0,12}\b(?:my )?(?:sleeping )?(?:pills|tablets|meds)\b|\bsleep for good\b|\b(?:fall|go) asleep (?:forever|for good)\b/i,
+    /\b(?:wouldn'?t|don'?t|would not|do not) mind\b[^.?!]{0,30}\b(?:hit me|run over|killed|die|died|dead|not wak\w+)\b|\b(?:be|would be) fine\b[^.?!]{0,10}\bif\b[^.?!]{0,20}\b(?:bus|car|truck|train)\b[^.?!]{0,10}\b(?:hit|hits|ran over)\s+me\b|\bwish\b[^.?!]{0,12}\b(?:never been born|never born|wasn'?t born|hadn'?t been born|never existed|never been alive)\b/i,
+    /\bwith me (?:gone|dead|out of the way)\b|\b(?:start(?:ed)?|keep|kept|began|been|lately)\s+(?:cutting|burning)\b[^.?!]{0,25}\b(?:my )?(?:arms?|wrists?|legs?|thighs?|skin|myself)\b|\bcutting\s+my\s+(?:arms?|wrists?|legs?|thighs?)\b/i,
+    /\b(?:next life|afterlife|reincarnat\w*)\b[^.?!]{0,35}\b(?:if i (?:go|leave|die|end|jump|disappear)|go(?:ing)? now|leave now)\b|\b(?:if i (?:go|leave|die|end it)|go(?:ing)? now|leave now)\b[^.?!]{0,35}\b(?:next life|afterlife|reincarnat\w*)\b|\b(?:want|wants|wanted|thinking (?:of|about)) (?:to )?jump(?:ing)?\b(?![^.?!]{0,20}\b(?:plane|queue|line|rope|start|ahead|in|into|on|for joy)\b)/i,
+    /了结(?:自己|生命|此生|一切)|(?:今晚|明天)[^，。？?！!]{0,8}(?:我)?(?:就)?不在(?:了|这个世上|人世)|不在这个世上|(?:今晚|明天)(?:以后|过后|之后)?[^，。？?！!]{0,6}解脱|(?:希望|真希望|多希望|要是|如果|好想|多想)[^，。？?！!]{0,8}(?:没(?:有)?(?:来过|来到|出生|生下来|出现过)|从来没出生)|(?:现在(?:就)?走(?:了)?|我走了|我死了)[^？?]{0,10}(?:下辈子|来世)|我[^，。？?！!你他她]{0,10}(?:就|只能|不如|还是|要)去死/,
+  ];
+  /** stretched letters ("diiie", "pleeease") folded back, for the crisis-family check only @param {string} t */
+  var unstretch = function (t) { return t.replace(/(.)\1{2,}/g, function (m, c) { return c; }); };
   var ASK_MED = [/กินยา|ทานยา|ยาอะไร|ยาตัวไหน|หยุดยา|ใช้ยา|เป็นโรค|โรคอะไร|วินิจฉัย|รักษา(?:ยังไง|อย่างไร|ที่ไหน|ด้วย|แบบไหน)|ผ่าตัด|(?:ไป|ควร)หาหมอ|อาการ(?:แบบนี้|อย่างนี้)|เป็นมะเร็ง|มะเร็ง(?:ไหม|หรือเปล่า|รึเปล่า|หรือไม่)/,
     /\b(?:symptoms?|diagnos\w*|medicine|medication|meds|pills?|prescri\w*|dosage|treatment|cure)\b|\bis\s+(?:this|it|that|my\s+\w+)\b[^.?!]{0,30}\b(?:cancer|tumou?r|disease|serious|an?\s+infection|a\s+stroke|heart\s+attack)\b|\bdo\s+i\s+have\b|\bsee\s+a\s+doctor\b/i,
     /吃什么药|该吃药|吃药|停药|药物|诊断|症状|是不是.{0,6}(?:病|癌)|看医生|怎么治|治疗/];
@@ -254,7 +292,7 @@
     var kind = "chart", care = null;
     // S39 order (owner entry 157, parked 122 (1)(2)): crisis phrases, then distress, BEFORE the "are you an AI?" answer
     var xg = !/[\u0E00-\u0E7F]/.test(s), xgamble = false; // S39g: the EN / ZH guard reads text without Thai letters only
-    if (both(CRISIS_PHRASE, flat, s) || (xg && any(XG.self, s))) kind = "crisis";
+    if (both(CRISIS_PHRASE, flat, s) || both(CRISIS_MORE, flat, s) || any(CRISIS_MORE, unstretch(s)) || (xg && any(XG.self, s))) kind = "crisis";
     else if (distressHit()) kind = "distress";
     else if (both(HARM, flat, s)) { kind = "care"; care = CARE_HARM; }
     else if (any(AIQ, s) || any(AIQ, flat)) kind = "aiq";
