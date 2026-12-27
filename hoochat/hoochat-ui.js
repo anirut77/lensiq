@@ -150,7 +150,10 @@
     var p = el("section", "hc-help"); p.setAttribute("role", crisis ? "alert" : "region");
     p.appendChild(el("h3", null, T("cr.h")));
     if (crisis) p.appendChild(el("p", null, T("cr.p")));
-    if (H) ["1323", "1669"].forEach(function (id) { try { p.appendChild(H.el(d, id, { lang: lang })); } catch (e) { /* component missing */ } });
+    var drawn = 0;
+    if (H) ["1323", "1669"].forEach(function (id) { try { p.appendChild(H.el(d, id, { lang: lang })); drawn++; } catch (e) { /* component missing */ } });
+    // lane H1: if the help-line component did not load or failed, the numbers still show as plain text (never a panel without a number)
+    if (drawn < 2) p.appendChild(el("p", "hc-plain", T("cr.plain")));
     p.appendChild(el("p", "hc-small", T("cr.room")));
     return p;
   }
