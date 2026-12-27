@@ -91,6 +91,8 @@ export function render(o) {
   if (typeof o.promptpayId === "string" && Pay.idState(o.promptpayId.trim()) === "ok") out.promptpayId = o.promptpayId.trim();
   if (typeof o.staffPin === "string" && Pay.pinUsable(o.staffPin)) out.staffPin = o.staffPin.trim();
   if (typeof o.vatIncluded === "boolean") out.vatIncluded = o.vatIncluded;
+  const home = siteBaseUrl(o.siteBaseUrl); // lane R: the booth screen's "ดูต่อที่บ้าน" QR reads it as homeUrl (valid https base only, else no key)
+  if (home) out.homeUrl = home;
   out.prices = {};
   for (const k of Prices.KEYS) { const v = o.prices && o.prices[k]; out.prices[k] = Prices.PACKAGES[k].enabled ? Prices.amount(v) : null; }
   return "/* lensiq-owner-values.js — written at deploy time by tools/owner-values.mjs from the owner's git-ignored values; never commit this version. */\n" +
