@@ -34,8 +34,9 @@ test("Q1 render(): siteBaseUrl reaches the built browser file as homeUrl only wh
     assert.equal(validate({ siteBaseUrl: bad }).ok, false, bad);
     assert.ok(!("homeUrl" in built(render({ siteBaseUrl: bad, prices: {} }))), "render never carries an invalid value: " + bad);
   }
-  const a = built(render({ prices: { full: null } })), b = built(render({ siteBaseUrl: SYN, prices: { full: null } }));
-  delete b.homeUrl; assert.deepEqual(JSON.parse(JSON.stringify(b)), JSON.parse(JSON.stringify(a)), "no other value changes");
+  const a = built(render({ prices: { full: null } }));
+  let b;
+  b = JSON.parse(JSON.stringify(built(render({ siteBaseUrl: SYN, prices: { full: null } })))); delete b.homeUrl; assert.deepEqual(b, JSON.parse(JSON.stringify(a)), "no other value changes");
   assert.ok(!/siteBaseUrl|site_base_url/.test(render({ siteBaseUrl: SYN, prices: {} })));
 });
 
