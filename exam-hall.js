@@ -247,7 +247,8 @@
       clearInterval(hbTimer); hbTimer = setInterval(heartbeat, 5000); heartbeat();
     } catch (e) {
       console.warn(e);
-      engine(() => T("exam.hall.camErr", "เปิดกล้องไม่สำเร็จ: {m}", { m: (LQCam.errorText && LQCam.errorText(e)) || e.message || e.name }), "err");
+      engine(() => T("exam.hall.camErr", "เปิดกล้องไม่สำเร็จ: {m}", { m: (LQCam.errorText && LQCam.errorText(e)) || e.message || e.name }) + " " +
+        T("exam.hall.camNext", "ถ้ายังเปิดกล้องไม่ได้: อนุญาตกล้องในการตั้งค่าเว็บไซต์ของเบราว์เซอร์แล้วโหลดหน้านี้ใหม่ หรือใช้เครื่องอื่น ระหว่างนี้หน้านี้ยังไม่ได้เฝ้าดูที่นั่ง ให้ผู้คุมสอบดูแลห้องด้วยตนเองตามปกติ"), "err");
     }
   }
   const qCanvas = document.createElement("canvas"); qCanvas.width = 160; qCanvas.height = 90;

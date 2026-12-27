@@ -204,7 +204,8 @@
     } catch (e) {
       console.warn(e); calWanted = false;
       const msg = window.LQCam && LQCam.errorText ? LQCam.errorText(e) : e.message;
-      engine(() => T("exam.lab.camErr", "เปิดกล้องไม่สำเร็จ: {m}", { m: msg || e.name }), "err");
+      engine(() => T("exam.lab.camErr", "เปิดกล้องไม่สำเร็จ: {m}", { m: msg || e.name }) + " " +
+        T("exam.lab.camNext", "ถ้าเปิดกล้องไม่ได้ โปรดแจ้งผู้คุมสอบเพื่อขอทางเลือกอื่น เช่น สอบในห้องที่มีผู้คุมสอบดูแล การเปิดกล้องไม่ได้ไม่ทำให้คุณเสียสิทธิ์สอบ"), "err");
     }
   }
   function checkCamLabel() {
