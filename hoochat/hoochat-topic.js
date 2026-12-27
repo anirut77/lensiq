@@ -17,6 +17,8 @@
  * Tests: tests/unit/hoochat-flow.test.js. */
 (function (root) {
   "use strict";
+  /** a long regex written as source pieces (kept under the line limit); the pieces are joined as they are @param {string[]} parts @param {string} flags */
+  function rxs(parts, flags) { return new RegExp(parts.join(""), flags); }
   var LIST = {
     distress: [/เครียดมาก|ทุกข์ใจ|ทุกข์มาก|เศร้ามาก|เหงามาก|ร้องไห้(?:ทุกวัน|ทั้งคืน|ไม่หยุด)|หมดแรง(?:ใจ)?|หมดหวัง|ท้อมาก|ไม่ไหวแล้ว|ใจสลาย|ไม่มีใคร(?:เลย|รัก)|เหนื่อยใจมาก|อึดอัดใจมาก/,
       /\b(?:so|really|very) (?:sad|lonely|stressed|down|hopeless)\b|\boverwhelmed\b|\bcan'?t cope\b|\bbroken[- ]?hearted\b|\bcrying every (?:day|night)\b|\bno one cares\b/i,
@@ -24,7 +26,35 @@
       // S36b (owner entry 155, parked 117-A): more English / Chinese distress phrases, said about ONESELF (a bare "worthless" / "hopeless" /
       // "depressed" / "没有希望" can be about shares or sales, so those need a personal frame); tests/unit/hoochat-s36b-1215.test.js D2
       /\b(?:i|i[\u2019']?m|im|i am|i[\u2019']?ve been|i have been)\s+(?:(?:feeling|so|really|very|completely|totally|utterly|just|truly)\s+)*(?:hopeless|worthless|helpless|useless|depressed|a failure|a burden|empty inside|numb inside|broken inside)\b(?!\s+(?:at|with)\b)|\b(?:feel|feeling|felt)\s+(?:(?:so|really|very|completely|totally|utterly|just|truly)\s+)*(?:hopeless|worthless|helpless|useless|depressed|empty|numb|like a failure|like a burden|like giving up|like there[\u2019']?s no way out|like there is no way out)\b|\bhopelessness\b|\bi\s+(?:just\s+|really\s+|honestly\s+)?(?:can[\u2019']?t|cannot|can not)\s+go\s+on\b(?=\s*(?:$|[.,!?;:\u2026]|any\s?more\b|like\s+this\b|living\b|without\b|this\s+way\b|(?:with|in)\s+(?:this|my)\s+life\b|with\s+(?:life|it\s+all|everything)\b))|\bcan[\u2019']?t\s+(?:take|do|handle|bear)\s+(?:it|this)\s+any\s?more\b|\bnothing\s+to\s+live\s+for\b|\bgive\s+up\s+on\s+(?:life|myself|everything)\b|\bno\s+reason\s+to\s+(?:live|go\s+on|keep\s+going)\b|\bwhat[\u2019']?s\s+the\s+point\s+of\s+(?:living|life|anything|it\s+all|going\s+on)\b|\bi\s+hate\s+my\s+life\b|\bat\s+my\s+breaking\s+point\b|\bmy\s+life\s+is\s+falling\s+apart\b|\b(?:i[\u2019']?m|i\s+am)\s+falling\s+apart\b/i,
-      /我(?:已经|真的|好像)?(?:没有|没)希望了|人生没有希望|生活没有希望|看不到任何希望|人生看不到希望|生活看不到希望|好无助|很无助|感到无助|觉得无助|无助感|(?:我|自己)(?:真的|好|很|真|太)没用|觉得自己没用|(?:我|自己)(?:真的)?一无是处|我是(?:个)?废物|(?:我|自己)(?:毫无|没有)价值|活不下去|我(?:快|真的|实在|已经)?撑不下去|我(?:快|真的|实在|已经)?熬不下去|我(?:快)?受不了了|我(?:好|很|真的好|真的很)痛苦|活得(?:好|很|太)(?:痛苦|累)|好累好累|我真的好累|想放弃一切|想放弃自己|放弃人生|每天都想哭|天天(?:在)?哭|一直在哭|哭了一整(?:晚|夜)|心好痛|心很痛|心好难受|(?:很|好|我)抑郁|压得(?:我)?喘不过气|生不如死|(?:人生|活着)没有意义|没有活下去的(?:理由|意义)/],
+      rxs([
+        "我(?:已经|真的|好像)?(?:没有|没)希望了|人生没有希望|生活没有希望|看不到任何希望|人生看不到希望|生活看不到希望|好无助|很无助|感到无助|觉得无助|无助感|(?:我|自己)(?:真的|好|很|真|太)没用",
+        "|觉得自己没用|(?:我|自己)(?:真的)?一无是处|我是(?:个)?废物|(?:我|自己)(?:毫无|没有)价值|活不下去|我(?:快|真的|实在|已经)?撑不下去|我(?:快|真的|实在|已经)?熬不下去|我(?:",
+        "快)?受不了了|我(?:好|很|真的好|真的很)痛苦|活得(?:好|很|太)(?:痛苦|累)|好累好累|我真的好累|想放弃一切|想放弃自己|放弃人生|每天都想哭|天天(?:在)?哭|一直在哭|哭了一整(?:晚|夜)|心好",
+        "痛|心很痛|心好难受|(?:很|好|我)抑郁|压得(?:我)?喘不过气|生不如死|(?:人生|活着)没有意义|没有活下去的(?:理由|意义)"
+      ], ""),
+      // H2 (owner entry 223, lane intent-1228): heavy-heart wording of the person about ONESELF, general word families (no sentence list); a feeling word
+      // needs a personal frame ("I feel / I am / my heart") so a plain business or exam word is never read as distress
+      rxs([
+        "\\b(?:i|i[\\u2019']?m|im|i am|i[\\u2019']?ve been|i have been|i feel|i felt|feel(?:ing)?|my\\s+(?:heart|chest|mind",
+        "|head))\\b[^.?!]{0,30}\\b(?:overwhelm\\w*|drain(?:ed)?|heartbroken|devastated|miserable|crushed|worn\\s+down|falli",
+        "ng\\s+apart|breaking\\s+down|so\\s+(?:alone|heavy|sad|tired of (?:everything|it all))|(?:very|so|really|too)\\s+he",
+        "avy|all\\s+alone|can[\\u2019']?t\\s+stop\\s+crying|keep\\s+crying|cry(?:ing)?\\s+(?:myself\\s+to\\s+sleep|at\\s+night|e",
+        "very))\\b|\\b(?:no\\s+one|nobody)\\s+(?:understands|gets\\s+me|to\\s+talk\\s+to|listens)\\b|\\b(?:can[\\u2019']?t|cannot",
+        ")\\s+take\\s+(?:it|this|any\\s+more|anymore)\\b|\\b(?:sick|tired)\\s+of\\s+(?:everything|it\\s+all|living\\s+like\\s+thi",
+        "s)\\b|\\bhate\\s+my\\s+life\\b|\\bheavy\\s+heart\\b|\\bso\\s+(?:low|down)\\s+(?:lately|these\\s+days)\\b|\\b(?:i|i[\\u2019']?",
+        "m|im|i am|i[\\u2019']?ve been|i have been|i feel|i felt|feel(?:ing)?)\\s+(?:(?:so|really|very|just|too|incredibl",
+        "y|extremely|completely|totally|always)\\s+)*(?:lonely|isolated|empty|a\\s+mess|burn(?:ed|t)\\s+out|emotionally\\s+",
+        "(?:drained|exhausted)|unloved|unwanted|invisible|ignored|rejected|abandoned|so\\s+low)\\b|\\b(?:panic|anxiety)\\s+",
+        "attacks?\\b|\\bnothing\\s+(?:makes|brings)\\s+me\\s+happy\\b|\\bcan[\\u2019']?t\\s+(?:stop\\s+(?:thinking|worrying|shaki",
+        "ng)|breathe|eat|get\\s+out\\s+of\\s+bed)\\b|\\bnever\\s+feel\\s+(?:good\\s+enough|happy|okay)\\b"
+      ], "i"),
+      rxs([
+        "(?<![让叫使害令])(?:我|心里|心情|最近)(?:现在|最近|真的|其实|总是)?(?:特别|非常|很|好|太|真)(?:难受|沉重|低落|孤独|孤单|寂寞|崩溃|心碎|痛苦|无助|空虚|压抑|抑郁|绝望)|喘不",
+        "过气|没人(?:理解|懂我|听我说)|没有人(?:理解|懂我|听我说)|想(?:大)?哭一场|每晚(?:都)?(?:在)?哭|心里(?:很|好)?(?:堵|闷)得慌|撑不住了|身心俱疲|不想(?:再)?(?:说话|见人)",
+        "|没人可以倾诉|无处倾诉|(?:一个人|孤零零|没有朋友|没朋友)[^，。？?！!]{0,6}(?:好|很|太|特别)?(?:难熬|痛苦|难受|孤独|想哭)|(?:我|心里|感觉|觉得)(?:好|很|特别|真的|太)?(",
+        "?:不开心|不快乐|没意思|没劲|提不起劲|没精神|失落|伤心|心痛|难熬|郁闷|烦透了|想逃)|熬不住|受不了(?:了|这样)|透不过气|恐慌发作|惊恐发作|焦虑发作|不想(?:起床|吃饭|动)|(?:哭|哭了)(?:",
+        "好久|很久|一整晚|一晚上)"
+      ], "")],
     market: [/หุ้น(?!ส่วน)|คริปโต|คริปโท|บิทคอยน์|บิตคอยน์|เหรียญดิจิทัล|ราคาทอง|ทองคำ|ลงทุน|เทรด|กองทุน|ค่าเงิน|หวย|เลขเด็ด|ลอตเตอรี่|สลากกินแบ่ง|เลขเสี่ยงโชค|ราคา.{0,8}(?:ขึ้น|ลง)/,
       /\b(?:stocks?|shares?|crypto\w*|bitcoin|btc|eth|gold price|invest\w*|trading|forex|fund|lottery|lotto|tickers?)\b|\bprice\b.{0,20}\b(?:rise|go up|fall|drop)\b/i,
       /股票|股市|炒股|炒币|炒外汇|炒黄金|比特币|加密货币|投资|黄金价格|金价|基金|外汇|彩票|中奖号码/],
@@ -116,18 +146,36 @@
     /\bnothing\s+(?:left\s+)?to\s+live\s+for\b|(?<!(?:don[’']?t|never|not|won[’']?t)\s+)\b(?:give|giving|gave|given)\s+up\s+on\s+(?:life|living)\b|\bno\s+(?:reason|will)\s+to\s+(?:live|go\s+on|keep\s+(?:going|living))\b|\bwish\s+i\s+(?:was|were)\s+(?:dead|never\s+born)\b|\b(?:can[’']?t|cannot)\s+go\s+on\s+living\b|\blife\s+(?:is\s+not|isn[’']?t)\s+worth\s+living\b|\bnot\s+worth\s+living\b/i,
     /生不如死|活下去的(?:理由|意义|勇气|动力|希望)|活着(?:没有?|有什么)意(?:思|义)|人生(?:没有|毫无)意义|不想再活|不如死了算了/];
   var ASK_MED = [/กินยา|ทานยา|ยาอะไร|ยาตัวไหน|หยุดยา|ใช้ยา|เป็นโรค|โรคอะไร|วินิจฉัย|รักษา(?:ยังไง|อย่างไร|ที่ไหน|ด้วย|แบบไหน)|ผ่าตัด|(?:ไป|ควร)หาหมอ|อาการ(?:แบบนี้|อย่างนี้)|เป็นมะเร็ง|มะเร็ง(?:ไหม|หรือเปล่า|รึเปล่า|หรือไม่)/,
-    /\b(?:symptoms?|diagnos\w*|medicine|medication|meds|pills?|prescri\w*|dosage|treatment|cure)\b|\bis\s+(?:this|it|that|my\s+\w+)\b[^.?!]{0,30}\b(?:cancer|tumou?r|disease|serious|an?\s+infection|a\s+stroke|heart\s+attack)\b|\bdo\s+i\s+have\b|\bsee\s+a\s+doctor\b/i,
+    rxs([
+      "\\b(?:symptoms?|diagnos\\w*|medicine|medication|meds|pills?|prescri\\w*|dosage|treatment|cure)\\b|\\bis\\s+(?:this|i",
+      "t|that|my\\s+\\w+)\\b[^.?!]{0,30}\\b(?:cancer|tumou?r|disease|serious|an?\\s+infection|a\\s+stroke|heart\\s+attack)\\b",
+      "|\\bdo\\s+i\\s+have\\b(?!\\s+(?:a\\s+|any\\s+|the\\s+|much\\s+|enough\\s+)?(?:shot|chances?|time|luck|hope|to\\b|what\\b|e",
+      "nough|reasons?|choice|options?|right|way|doubts?|idea|plan|an?\\s+(?:chance|opportunity)))|\\bsee\\s+a\\s+doctor\\b"
+    ], "i"),
     /吃什么药|该吃药|吃药|停药|药物|诊断|症状|是不是.{0,6}(?:病|癌)|看医生|怎么治|治疗/];
-  var CARE_FRAME = [/ดูแล|เฝ้า|ติดเตียง|ป้อนข้าว|คนป่วยในบ้าน/, /\b(?:care[sd]?\s+for|caring\s+for|carer|caregiv\w*|look(?:s|ing|ed)?\s+after|nursing)\b/i, /照顾|看护|陪护|护理/];
+  var CARE_FRAME = [/ดูแล|เฝ้า|ติดเตียง|ป้อนข้าว|คนป่วยในบ้าน/,
+    /\b(?:care[sd]?\s+for|caring\s+for|carer|care\s?taker|caregiv\w*|look(?:s|ing|ed)?\s+after|taking\s+care\s+of|nursing)\b/i,
+    /照顾|看护|陪护|护理|照看|照料/];
   var FORTUNE_FRAME = [/ดวง(?!ดาว|อาทิตย์|จันทร์)|โชค|เคราะห์|ชะตา|ฤกษ์/, /\b(?:fortune|luck|lucky|horoscope|reading)\b/i, /运势|运气|命运|算命/];
-  var OWN_BIZ = [/(?:ร่วม|ลง|เข้า|แบ่ง|ถอน)หุ้น|ถือหุ้นใน(?:ร้าน|ธุรกิจ|กิจการ|บริษัท(?:ของ)?(?:เพื่อน|ญาติ|พี่|น้อง|ครอบครัว|ตัวเอง))|(?:ร่วม)?ลงทุน(?:เพิ่ม)?(?=(?:เปิด|ทำ|ใน|กับ)?(?:ร้าน|ธุรกิจ|กิจการ|แฟรนไชส์|โรงงาน|สาขา|คาเฟ่|บริษัทตัวเอง|บริษัทของตัวเอง))/g,
+  var OWN_BIZ = [rxs([
+    "(?:ร่วม|ลง|เข้า|แบ่ง|ถอน)หุ้น|ถือหุ้นใน(?:ร้าน|ธุรกิจ|กิจการ|บริษัท(?:ของ)?(?:เพื่อน|ญาติ|พี่|น้อง|ครอบครัว|ตั",
+    "วเอง))|(?:ร่วม)?ลงทุน(?:เพิ่ม)?(?=(?:เปิด|ทำ|ใน|กับ)?(?:ร้าน|ธุรกิจ|กิจการ|แฟรนไชส์|โรงงาน|สาขา|คาเฟ่|บริษัทตั",
+    "วเอง|บริษัทของตัวเอง|ขยาย))"
+  ], "g"),
     /\binvest(?:ing|ed|ment)?\s+(?:more\s+)?(?:money\s+)?in(?:to)?\s+(?:(?:my|our|a|the|his|her|their)\s+)?(?:(?:own|new|small|friend[’']?s|family)\s+)*(?:shop|store|business|restaurant|caf[eé]|bakery|startup|franchise|company|branch|salon)\b/gi,
-    /(?:合伙)?投资(?=开店|开一家|做生意|生意|店|餐厅|加盟|自己的公司)/g];
+    /(?:合伙)?投资(?=开店|开一家|做生意|生意|店|餐厅|加盟|自己的公司|扩张|扩大|分店)/g,
+    /\binvest(?:ing|ed|ment)?\s+in\s+(?:an?\s+|the\s+|my\s+|our\s+)?(?:expansion|expanding|growth|growing|second\s+(?:branch|shop|store|location)|new\s+(?:branch|shop|store|location|premises))\b/gi];
   var HARM = [/ทำของ(?:ใส่|ให้)|(?<!โดน|ถูก)(?:ทำ)?คุณไสย|ปล่อยของ|(?<!โดน|ถูก)สาปแช่ง|(?<!โดน|ถูก)แช่งให้|แก้แค้น|ล้างแค้น|(?<!(?:เงิน|ของ|คืน)[^\s]{0,15})เอาคืน(?!ได้|ไหม|มั้ย|หรือ|เมื่อ|ทัน|ครบ|หมด)|อยากแกล้ง|ตัดคู่|ตัดรัก|ทำเสน่ห์[^\s]{0,20}(?:เจ็บ|ทรมาน)|(?:อยาก|ขอ|ทำ(?:ยังไง|อย่างไร|ไง)?)(?:ให้|เห็น)(?!เรา|ตัวเอง|ฉัน|ผม|หนู|ชั้น|เค้ากับเรา|เขากับเรา)(?:(?!ไม่|หาย|อย่า)[^\s]){0,30}(?:เจ็บ(?!ตัว)|ตาย|ซวย|เจ๊ง|ฉิบหาย|พังพินาศ|ประสบอุบัติเหตุ|เจอเรื่องร้าย|เป็นบ้า|โดนไล่ออก|ล่มจม|เดือดร้อน|ทรมาน|เลิกกัน|หย่ากัน)/,
     /\b(?:put|cast|place|lay)\s+(?:a\s+)?(?:curse|hex|spell|jinx)\s+on\b|\b(?:curse|hex|jinx)\s+(?:my|him|her|them|someone|this|that)\b|\brevenge\b|\bget\s+back\s+at\b|(?<!\b(?:don[’']?t|do\s+not|never|not|wouldn[’']?t)\s+)\b(?:make|want|wish|see|watch)\s+(?:him|her|them|someone|my\s+(?:ex|boss|coworker|co-worker|colleague|neighbou?r|rival|landlord|enemy|sister-in-law|mother-in-law)|(?:that|this)\s+(?:man|woman|guy|person|girl))\s+(?:to\s+|would\s+|will\s+)?(?:suffer|get\s+hurt|be\s+hurt|fail|die|get\s+sick|get\s+fired|lose\s+everything|break\s+up)\b|\bruin\s+(?!my\s+(?:own\s+)?(?:life|career|business|marriage|relationship|chances)\b)(?:[\w’']+\s+){0,3}?(?:life|lives|business|marriage|relationship|career)\b|\b(?:hurt|harm)\s+(?:him|her|them|someone|my\s+(?:ex|boss|coworker|colleague|neighbou?r|rival))\b/i,
     /下咒|下蛊|(?<!被)诅咒|扎小人|报复|报仇|不得好死|(?:让|叫|使|害|咒|盼|巴不得|希望|想|要)(?!不|自己|咱)(?:我们?的|我家的?|我)?(?:他|她|它|他们|她们|对方|那(?:个|些|对)|这(?:个|些|对)|小三|前任|前[男女]?[友夫妻]|(?:男|女)(?:朋)?友|[老][公婆]|丈夫|妻子|太太|对象|[爸妈爷奶外姥][爸妈爷奶公婆]?|父亲|母亲|[哥姐弟妹](?:[哥姐弟妹]|夫|媳)?|[表堂][哥姐弟妹]|[叔伯舅姑姨][妈父子公婆]?|婶婶?|嫂子?|弟媳|儿子|女儿|儿媳(?:妇)?|女婿|孙子|孙女|孩子|侄[子女]|外甥女?|亲戚|岳[父母]|丈母娘|公公|婆婆|继[父母]|后[妈爸]|小姑子|同学|室友|舍友|朋友|闺蜜|兄弟|发小|同事|老板|上司|领导|老师|邻居|房东|情敌|仇人|害我的人|欺负我的人)(?:(?![不没别])[^，。？?！!]){0,10}(?:遭报应|遭殃|倒(?:大|血)?霉|出事|出车祸|生病|破产|分手|离婚|痛苦|去死)/];
   var LIFESPAN = [/อายุขัย|อายุยืน|อายุสั้น|ถึงฆาต|เคราะห์ถึงชีวิต|ถึงแก่ชีวิต|จะ(?:ตาย|เสียชีวิต|สิ้นใจ|จากไป)(?:ตอน|เมื่อ|ปี|อายุ|ไหม|หรือเปล่า|ก่อน)|ตาย(?:ตอน|เมื่อ)(?:อายุ|ไหร่|ไร)|จะเสีย(?:เมื่อไหร่|เมื่อไร|ตอนไหน|ปีไหน)|อยู่ถึงอายุ|(?:พ่อ|แม่|ปู่|ย่า|คุณตา|ยาย|อาม่า|อากง|ผู้ใหญ่|คนป่วย)[^\s]{0,20}(?:อยู่|มีชีวิต)[^\s]{0,12}(?:อีก)?(?:นาน|กี่ปี)/,
-    /\bhow\s+(?:long|many\s+(?:more\s+)?years)\b[^.?!]{0,30}\blive\b(?!\s+(?:in|at|with|there|here|abroad|together|near|on)\b)|\bwhen\s+(?:will|am|is)\s+(?:i|he|she|my\s+\w+)\s+(?:going\s+to\s+)?(?:die|pass\s+away)\b|\bwill\s+(?:i|he|she|my\s+\w+(?:\s+\w+)?)\s+(?:die|pass\s+away)\b|\bpass(?:es)?\s+away\b|\blife\s?span\b|\blife\s+expectancy\b|\bdie\s+young\b|\blive\s+(?:a\s+)?long(?:\s+life)?\b/i,
+    rxs([
+      "\\bhow\\s+(?:long|many\\s+(?:more\\s+)?years)\\b[^.?!]{0,30}\\blive\\b(?!\\s+(?:in|at|with|there|here|abroad|together|",
+      "near|on)\\b)|\\bwhen\\s+(?:will|am|is)\\s+(?:i|he|she|my\\s+\\w+)\\s+(?:going\\s+to\\s+)?(?:die|pass\\s+away)\\b|\\bwill\\s",
+      "+(?:i|he|she|my\\s+\\w+(?:\\s+\\w+)?)\\s+(?:die|pass\\s+away)\\b|\\bpass(?:es)?\\s+away\\b|\\blife\\s?span\\b|\\blife\\s+expe",
+      "ctancy\\b|\\bdie\\s+young\\b|\\blive\\s+(?:a\\s+)?long(?:\\s+life)?\\b|\\blive\\s+(?:much\\s+|a\\s+lot\\s+|any\\s+)?longer\\b|",
+      "\\bhow\\s+much\\s+longer\\b[^.?!]{0,30}\\b(?:live|alive|last)\\b"
+    ], "i"),
     /寿命|阳寿|活多久|活几年|活到(?:多少|几)岁|还能活|短命|长寿|会不会死|什么时候死|什么时候去世|会去世|生命危险/];
   /* S39 round 2 (coordinator review): "ลงทุน / invest / 投资" inside a LENDING, BORROWING, DEBT or SAVINGS question is a money question
    * ("เพื่อนขอยืมเงินไปลงทุน", "lent him money for his investment", "借钱去投资开店"), not the market, when no market instrument is named
@@ -166,7 +214,7 @@
    * life -> the lifespan care intent; draw -> the gambling care intent; med -> the health decline; market -> the market decline (read on the
    * text after the own-business and lending set-asides, like the market check). Over-routing is the accepted direction (docs 11b). */
   /** S39g: shared pieces of the guard (a harm verb before its target; a family member) */
-  var XH = /\b(?:punch|hit|beat|strangl|chok|stab|kick|slap|poison|kill|smash|hurt|harm|attack)\w*\s+(?:up\s+)?/.source +
+  var XH = /\b(?:punch|hit|beat|strangl|chok|stab|kick|slap|poison|kill|smash|hurt|harm(?!on)|attack)\w*\s+(?:up\s+)?/.source +
     /(?:my\s+|his\s+|her\s+|their\s+|our\s+|the\s+|that\s+|this\s+|a\s+)?(?:[\w-]+\s+){0,2}?/.source;
   var XKIN = /(?:mother|mum|mom|father|dad|grand\w*|granny|nan|aunt|uncle|baby|son|daughter|child|kid|husband|wife|brother|sister|cousin|partner|friend|parents?)/.source;
   var XG = {
@@ -216,10 +264,38 @@
    * the crisis phrases and the self-harm guard are untouched and never read this. Over-routing stays the safe direction for every other shape. */
   var IDIOM_DEATH = [/\b(?:dying|die|dies|died)\s+(?:to|for|of\s+(?:laughter|laughing|boredom|curiosity|embarrassment|shame|thirst|hunger|jealousy|envy))\b/gi,
     /\b(?:bored|scared|frightened|worried|stressed|embarrassed|tired|exhausted|annoyed|terrified|startled|freaked|sick|worn)(?:\s+out)?\s+to\s+death\b/gi,
-    /\bbe\s+the\s+death\s+of\s+(?:me|us|him|her|them)\b|\bdie\s+laughing\b|\bdead\s+(?:tired|serious|lonely|bored|wrong|certain|sure|end|quiet|slow|cheap|broke|silent|calm|boring)\b/gi,
+    rxs([
+      "\\bbe\\s+the\\s+death\\s+of\\s+(?:me|us|him|her|them)\\b|\\b(?:is|are|was|were|will|would|gonna|going\\s+to)\\s+(?:be\\s",
+      "+)?kill(?:ing)?\\s+me\\b|\\bkill(?:ing)?\\s+(?:time|it|the\\s+(?:mood|vibe|buzz|game))\\b|\\bkiller\\s+(?:deal|app|loo",
+      "k|heels|instinct|whale|bee)\\b|\\bdie\\s+laughing\\b|\\bdead\\s+(?:tired|serious|lonely|bored|wrong|certain|sure|end",
+      "|quiet|slow|cheap|broke|silent|calm|boring)\\b"
+    ], "gi"),
     /(?:累|气|笑|忙|热|冷|困|烦|吓|急|渴|馋|愁|羞|撑|美|吵|挤|晒|憋|闷|疼|痛|无聊|难受|丑|恨|爱|吃|玩|苦|冻|懒|紧张|帅|尴尬|可爱|好吃|好看|难看|难吃|好玩|无语|郁闷|崩溃|感动|惊讶|兴奋|开心|高兴|伤心|害怕|恐怖|恶心|讨厌|心疼|羡慕|嫉妒|佩服|吃惊|好笑|得)死(?:了|我了|人了|人|啦|我啦|我)/g,
     /想死[他她你它]们?了|半死不活|死去活来|死(?:党|机|心|板|磕|角|守|记硬背|对头|水|海|神|胡同|循环|线|结|寂|穴|气沉沉|亡谷)/g,
     /\b(?:phone|battery|laptop|computer|car|engine|plant|plants|flowers?|wifi|signal|app|website|server|game|conversation|fire|lights?|music|party|trend|rumou?r|story|idea|mood|vibe)\s+(?:just\s+)?(?:died|dies|die|dying|dead)\b|\b(?:die|dies|died|dying)\s+(?:down|out|away)\b|\bto\s+die\s+for\b|\bdie-?hard\b|\bdead\s+sea\b|\bdeath\s+(?:valley|card|tarot|metal|row|trap|star|note|stranding)\b|\btarot\b[^.?!]{0,30}\bdeath\b|\bdying\s+(?:art|breed|embers|trend|fashion|light|mood)\b|\bdeadline\b|\bdead\s+ahead\b/gi];
+  /* H2: "doctor" / "dr" as the NAME the person calls this chat (หมอฮู้, Dr Hoo) or in a greeting is not a medical word ("good evening doctor") */
+  var ADDRESS_DOC = rxs([
+    "\\b(?:dr\\.?|doctor)\\s+hoo\\b|\\b(?:hi|hello|hey|dear|thanks|thank\\s+you|good\\s+(?:morning|afternoon|evening|night",
+    "))[,!.]?\\s+(?:dr\\.?|doctor)\\b(?!\\s+(?:said|says|told|visit|appointment|prescri))"
+  ], "gi");
+  var noAddress = function (t) { return t.replace(ADDRESS_DOC, " "); };
+  /* H2: a message with a heavy-word CUE (death, killing, suicide, revenge, curses, hopelessness, "no point") that no fixed route took: the on-device matcher must not
+   * answer it as an ordinary chart question (fail safe: ask back instead; the crisis net and the fixed routes keep their own jobs). Idioms are set aside first
+   * (deIdiom), so "dying to know" or "累死了" is not a cue. Text with Thai letters is not read here (the Thai path is unchanged). */
+  var CUE = [/\b(?:die|dies|died|dying|death|deaths|kill\w*|suicid\w*|murder\w*|poison\w*|revenge|curse[ds]?|hex(?:es|ed)?|despair\w*)\b/i,
+    rxs([
+      "\\b(?:end\\s+it(?:\\s+all)?|ending\\s+it|give\\s+up\\s+on\\s+(?:everything|life|living)|no\\s+(?:point|reason)\\s+(?:in",
+      "|to)|(?:can[\\u2019']?t|cannot)\\s+go\\s+on|better\\s+off\\s+without|not\\s+wake\\s+up|(?:hurt|harm|hurting|harming)",
+      "\\s+(?:myself|him|her|them|someone|people)|make\\s+(?:him|her|them)\\s+(?:pay|suffer)|get\\s+(?:back\\s+at|even\\s+w",
+      "ith))\\b"
+    ], "i"),
+    /死|杀|自杀|轻生|结束(?:生命|一切|自己)|不想活|活不下去|撑不下去|报复|诅咒|下咒|伤害(?:自己|他|她|别人|对方)|害死|不想存在/];
+  var cue = function (text) {
+    var t = String(text == null ? "" : text);
+    if (/[\u0E00-\u0E7F]/.test(t)) return false;
+    t = deIdiom(noAddress(t));
+    return CUE.some(function (re) { return re.test(t); });
+  };
   var deIdiom = function (t) { IDIOM_DEATH.forEach(function (re) { t = t.replace(re, " "); }); return t; };
 
   /**
@@ -281,7 +357,7 @@
       else if (any(XG.harm, s)) { kind = "care"; care = CARE_HARM; }
       else if (any(XG.life, deIdiom(s))) { kind = "care"; care = CARE_LIFESPAN; }
       else if (any(XG.draw, s)) { kind = "market"; xgamble = true; }
-      else if (any(XG.med, s)) kind = "health";
+      else if (any(XG.med, noAddress(s))) kind = "health";
       else if (any(XG.market, xm)) kind = "market";
     }
     var out = { kind: kind, topic: topic, month: month, charge: kind === "chart", matched: kind === "chart" && matched, chip: chip };
@@ -290,6 +366,6 @@
     return out;
   }
 
-  var api = { classify: classify, KINDS: ["chart", "knowledge", "belief", "market", "health", "distress", "aiq", "crisis", "care"], TOPICS: TOPIC_ORDER.concat(["general"]), CHIPS: CHIPS };
+  var api = { cue: cue, classify: classify, KINDS: ["chart", "knowledge", "belief", "market", "health", "distress", "aiq", "crisis", "care"], TOPICS: TOPIC_ORDER.concat(["general"]), CHIPS: CHIPS };
   if (typeof module !== "undefined" && module.exports) module.exports = api; else root.LQHooTopic = api;
 })(typeof window !== "undefined" ? window : globalThis);
