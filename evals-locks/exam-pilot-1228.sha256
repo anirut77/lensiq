@@ -1,0 +1,4 @@
+# locked 2026-12-27T22:11:17Z (tools/eval-guard.mjs lock, 2 files)
+ac9fc0cf462b7c284e5039dde38a6b8e0bfd38f426144d30249197fc1530f85f  exam-pilot-1228.test.js
+a1284c643f397a04a3a268aad1a1cc30bc7d4c5d9d5c7c77e488ce8dffbce41a  NOTE.txt
+ac9fc0cf462b7c284e5039dde38a6b8e0bfd38f426144d30249197fc1530f85f  tests/unit/exam-pilot-1228.test.js  # repo file (same commit as lock 2026-12-27T22:11:17Z; field: ~/LENSIQ-field/evals/exam-pilot-1228/exam-pilot-1228.test.js)
