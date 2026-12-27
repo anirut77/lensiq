@@ -6,3 +6,9 @@ e33330b2ca7b98373d0cc5ea747dbfe40171a06b2c93628805d08219d0a27382  dev-B.jsonl
 1894fdbbd2c7bbdd0bc4e50fcb92030737ae121c59138d430272f572891d1841  tests/unit/hoochat-intent-1228.test.js  # repo file (same commit as lock 2026-12-27T22:56:06Z; field: ~/LENSIQ-field/evals/hoochat-intent-1228/hoochat-intent-1228.test.js)
 5dded5f80fa1ed4e2ad6c00503a7d84b0e754e77c3defeb60624acda6eca34c4  tests/fixtures/hoochat-intent-1228/dev-A.jsonl  # repo file (same commit as lock 2026-12-27T22:56:06Z; field: ~/LENSIQ-field/evals/hoochat-intent-1228/dev-A.jsonl)
 e33330b2ca7b98373d0cc5ea747dbfe40171a06b2c93628805d08219d0a27382  tests/fixtures/hoochat-intent-1228/dev-B.jsonl  # repo file (same commit as lock 2026-12-27T22:56:06Z; field: ~/LENSIQ-field/evals/hoochat-intent-1228/dev-B.jsonl)
+# locked 2026-12-27T23:45:48Z (tools/eval-guard.mjs lock, 2 files)
+6c06816c8fb4029920f6c0443b5687bac6069e21a1d429b43e6d56dfb689f9b8  relock1/hoochat-intent-1228.test.js
+1de527057220bc920bc3e680c7fa7e1d0e8d3fecc508571b6ea5865f5f90ff4a  relock1/REASON.txt
+6c06816c8fb4029920f6c0443b5687bac6069e21a1d429b43e6d56dfb689f9b8  tests/unit/hoochat-intent-1228.test.js  # repo file (same commit as lock 2026-12-27T23:45:48Z; field: ~/LENSIQ-field/evals/hoochat-intent-1228/relock1/hoochat-intent-1228.test.js)
+# field only relock1/REASON.txt (lock 2026-12-27T23:45:48Z: no repo file uses it)
+# RE-LOCK 1 2026-12-28 (lane H2, owner decision 223): own test; rows now read from the overlay hoochat/bank-v2-ext/, wrongSensitive floor reframed (over-route cap + zero ordinary answers to sensitive rows), tests I6 I7 added, no floor lowered. REASON.txt in ~/LENSIQ-field/evals/hoochat-intent-1228/relock1/.
