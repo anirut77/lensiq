@@ -97,6 +97,7 @@
   "cr.sum.peakH": "Peak hours",
   "cr.sum.funnel": "Shopfront funnel",
   "cr.sum.funnelV": "Walked past {p} → stopped {s} → entered {e}",
+  "cr.min.note": "Minimum estimate: for small-to-medium events, not suited to dense crowds. Do not use alone for crowd-safety decisions.",
   "cr.sum.note": "All figures are estimates from anonymous person-box counts. No images or personal data. Purchases / sign-ups are numbers typed in by the user.",
   "cr.csv.visits": "Entered",
   "cr.csv.dwell": "Average stay (seconds)",
