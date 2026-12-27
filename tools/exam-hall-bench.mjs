@@ -15,7 +15,7 @@
 //   node tools/exam-hall-bench.mjs [--seconds=60] [--students=30] [--dev]     --dev: skip the eval-guard check, writes nothing
 import { execFileSync } from "node:child_process";
 import { createHash } from "node:crypto";
-import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from "node:fs";
 import { createRequire } from "node:module";
 import { cpus, homedir, loadavg, totalmem, release } from "node:os";
 import { dirname, join, resolve } from "node:path";
@@ -104,7 +104,7 @@ async function setup(page, base, fake) {
   await page.evaluate((r, c) => { document.querySelector("#gRows").value = String(r); document.querySelector("#gCols").value = String(c); document.querySelector("#gFirst").value = "1"; document.querySelector("#makeGrid").click(); }, ROWS, COLS);
   await page.evaluate(`document.querySelector("#fps").value = "5"; document.querySelector("#minLeave").value = "0"`);
 }
-async function seatsInPage(page) { return page.evaluate(() => __LQ_EXAM_HALL.seats); }
+async function seatsInPage(page) { return page.evaluate("__LQ_EXAM_HALL.seats"); }
 function trimSeats(seats) { return seats.slice(0, N); }
 
 async function measureWindow(page, secs, pid) {
@@ -169,13 +169,20 @@ async function partC(browser, base) {
   } finally { await page.close(); }
 }
 
+/** the newest locked field copy of this tool: relockN/tools/ with the highest N, else tools/ (re-locks never overwrite in place) */
+function lockedCopy() {
+  const n = readdirSync(FIELD).map(d => /^relock(\d+)$/.exec(d)).filter(Boolean).map(m => +m[1]).sort((a, b) => b - a);
+  for (const i of n) { const f = join(FIELD, "relock" + i, "tools", "exam-hall-bench.mjs"); if (existsSync(f)) return f; }
+  return join(FIELD, "tools", "exam-hall-bench.mjs");
+}
+
 async function main() {
   assertFreeSpace({ label: "tools/exam-hall-bench.mjs" });
   if (loadavg()[0] >= 6) throw new Error("load average " + loadavg()[0].toFixed(1) + " >= 6: not a clean run");
   let lock = null;
   if (!DEV) {
-    const g = assertLocked(PHASE, [join(FIELD, "tools", "exam-hall-bench.mjs")]);
-    if (g.files[0].sha256 !== sha(join(repo, "tools", "exam-hall-bench.mjs"))) throw new Error("differs from its locked field copy");
+    const copy = lockedCopy(), g = assertLocked(PHASE, [copy]);
+    if (g.files[0].sha256 !== sha(join(repo, "tools", "exam-hall-bench.mjs"))) throw new Error("differs from its locked field copy " + copy);
     lock = g.lockCommit;
   }
   const machine = { cpu: cpus()[0].model, logicalCores: cpus().length, ramGB: Math.round(totalmem() / 1073741824), os: release(), node: process.version };
