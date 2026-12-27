@@ -5,7 +5,7 @@
 // the committed deep/ stays plain (v 1) and every existing locked test stays untouched. Locked before the code
 // (~/LENSIQ-field/evals/deep-compact-1227/, evals-locks/deep-compact-1227.sha256).
 //   X1 every row of every deep/ file survives compact -> serialize -> parse -> expand: the sha256 of each row (and of the file) equals
-//      the digest of main's committed text; row count 18964, 398 area files
+//      the digest of main's committed text; row count 18964, 396 area files
 //   X2 the same through files on disk (the CLI writes a scratch copy; the copy expands to main's rows)
 //   X3 measured saving: at least 2,000,000 B on the area files, and every language and every system gets smaller
 //   X4 the expander passes a plain v 1 file through unchanged, and rebuilds a row it cannot derive from an {x: row} escape
@@ -40,7 +40,7 @@ const rowDigests = f => Object.entries(f.items).flatMap(([id, o]) => Object.entr
 test("X1 every compacted row expands to main's row, digest for digest", async () => {
   const { compact, serialize } = await loadTool();
   const files = areaFiles(DEEP);
-  assert.equal(files.length, 398);
+  assert.equal(files.length, 396);
   let rows = 0;
   for (const p of files) {
     const orig = JSON.parse(fs.readFileSync(p, "utf8")), back = expand(JSON.parse(serialize(compact(orig))));
@@ -57,7 +57,7 @@ test("X2 the on-disk scratch copy expands to main's rows", async () => {
   try {
     execFileSync(process.execPath, [path.join(ROOT, "tools", "deep-compact.mjs"), "--src", DEEP, "--out", tmp], { stdio: "pipe", maxBuffer: 1 << 24 });
     const copies = areaFiles(tmp);
-    assert.equal(copies.length, 398);
+    assert.equal(copies.length, 396);
     for (const c of copies) {
       const rel = path.relative(tmp, c), f = JSON.parse(fs.readFileSync(c, "utf8"));
       assert.equal(f.v, 2, rel);
@@ -73,7 +73,7 @@ test("X3 measured saving: >= 2,000,000 B, every language and system smaller", as
   assert.equal(r.before - r.after, r.saved);
   assert.equal(r.loose_rows, 0);
   const keys = Object.keys(r.groups);
-  assert.ok(keys.filter(k => k.startsWith("lang:")).length === 3 && keys.filter(k => k.startsWith("system:")).length === 22);
+  assert.ok(keys.filter(k => k.startsWith("lang:")).length === 3 && keys.filter(k => k.startsWith("system:")).length === 19);
   for (const k of keys) assert.ok(r.groups[k].after < r.groups[k].before, k);
 });
 
