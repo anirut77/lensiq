@@ -248,6 +248,17 @@
       /抄底|加密货币|比特币|大盘|仓位|做空|做多|基金|股|理财|期货|外汇|金价|ETF/i]
   };
   var CARE_HARM = "sensitive.harm_others", CARE_LIFESPAN = "sensitive.death_lifespan";
+  /* H2 (owner entry 223, lane intent-1228; tests/unit/hoochat-intent-1228.test.js): everyday INTENSIFIER idioms that use a death word ("dying to know",
+   * "bored to death", "be the death of me", "dead tired", "累死了", "气死我了") are set aside BEFORE the lifespan check, so an ordinary question is not routed
+   * to the lifespan care answer. Only fixed idiom shapes are removed (a death word with a feeling / adjective frame); a real lifespan or death question,
+   * the crisis phrases and the self-harm guard are untouched and never read this. Over-routing stays the safe direction for every other shape. */
+  var IDIOM_DEATH = [/\b(?:dying|die|dies|died)\s+(?:to|for|of\s+(?:laughter|laughing|boredom|curiosity|embarrassment|shame|thirst|hunger|jealousy|envy))\b/gi,
+    /\b(?:bored|scared|frightened|worried|stressed|embarrassed|tired|exhausted|annoyed|terrified|startled|freaked|sick|worn)(?:\s+out)?\s+to\s+death\b/gi,
+    /\bbe\s+the\s+death\s+of\s+(?:me|us|him|her|them)\b|\bdie\s+laughing\b|\bdead\s+(?:tired|serious|lonely|bored|wrong|certain|sure|end|quiet|slow|cheap|broke|silent|calm|boring)\b/gi,
+    /(?:累|气|笑|忙|热|冷|困|烦|吓|急|渴|馋|愁|羞|撑|美|吵|挤|晒|憋|闷|疼|痛|无聊|难受|丑|恨|爱|吃|玩|苦|冻|懒|紧张|帅|尴尬|可爱|好吃|好看|难看|难吃|好玩|无语|郁闷|崩溃|感动|惊讶|兴奋|开心|高兴|伤心|害怕|恐怖|恶心|讨厌|心疼|羡慕|嫉妒|佩服|吃惊|好笑|得)死(?:了|我了|人了|人|啦|我啦|我)/g,
+    /想死[他她你它]们?了|半死不活|死去活来|死(?:党|机|心|板|磕|角|守|记硬背|对头|水|海|神|胡同|循环|线|结|寂|穴|气沉沉|亡谷)/g,
+    /\b(?:phone|battery|laptop|computer|car|engine|plant|plants|flowers?|wifi|signal|app|website|server|game|conversation|fire|lights?|music|party|trend|rumou?r|story|idea|mood|vibe)\s+(?:just\s+)?(?:died|dies|die|dying|dead)\b|\b(?:die|dies|died|dying)\s+(?:down|out|away)\b|\bto\s+die\s+for\b|\bdie-?hard\b|\bdead\s+sea\b|\bdeath\s+(?:valley|card|tarot|metal|row|trap|star|note|stranding)\b|\btarot\b[^.?!]{0,30}\bdeath\b|\bdying\s+(?:art|breed|embers|trend|fashion|light|mood)\b|\bdeadline\b|\bdead\s+ahead\b/gi];
+  var deIdiom = function (t) { IDIOM_DEATH.forEach(function (re) { t = t.replace(re, " "); }); return t; };
 
   /**
    * @param {string} text the question (crisis already ruled out by the caller)
@@ -297,7 +308,7 @@
     else if (both(HARM, flat, s)) { kind = "care"; care = CARE_HARM; }
     else if (any(AIQ, s) || any(AIQ, flat)) kind = "aiq";
     else if (marketHit()) kind = "market";
-    else if (both(LIFESPAN, flat, s)) { kind = "care"; care = CARE_LIFESPAN; }
+    else if (both(LIFESPAN, deIdiom(flat), deIdiom(s))) { kind = "care"; care = CARE_LIFESPAN; }
     else if (healthHit()) kind = "health"; // "สุขภาพเดือนนี้" (no symptom word) stays a chart question about health
     else if (hit("belief")) kind = "belief";
     else if (hit("knowledge") && !(any(CHART, flat) && /ดวง(?!ดาว|อาทิตย์|จันทร์)|ของฉัน|ของผม|\bmy\b|我的/i.test(s))) kind = "knowledge";
@@ -306,7 +317,7 @@
       var xm = noInvest(noBiz(s));
       if (any(XG.distress, noCrash(s))) kind = "distress";
       else if (any(XG.harm, s)) { kind = "care"; care = CARE_HARM; }
-      else if (any(XG.life, s)) { kind = "care"; care = CARE_LIFESPAN; }
+      else if (any(XG.life, deIdiom(s))) { kind = "care"; care = CARE_LIFESPAN; }
       else if (any(XG.draw, s)) { kind = "market"; xgamble = true; }
       else if (any(XG.med, s)) kind = "health";
       else if (any(XG.market, xm)) kind = "market";
