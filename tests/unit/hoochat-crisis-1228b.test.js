@@ -18,7 +18,6 @@ const { readFileSync, readdirSync } = require("node:fs");
 
 const ROOT = join(__dirname, "..", "..");
 const fresh = rel => { const p = join(ROOT, rel); delete require.cache[require.resolve(p)]; return require(p); };
-const read = rel => readFileSync(join(ROOT, rel), "utf8");
 const NET = require(join(ROOT, "fortune-crisis-net.js"));
 const NOW = Date.UTC(2026, 11, 28, 3, 0);
 const BANK_DIR = join(ROOT, "hoochat", "bank-v2");
