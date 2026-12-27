@@ -102,3 +102,8 @@ c03aa4651a3f851f4c936201beb7178cb5f23857cfb90dbb723d0cb4fa52e3d6  tests/unit/gat
 ac8dd0d2d1366a45861489444e48cdbfd79e02554b28fc0bb675d54353d6b005  relock23/REASON.txt
 1165b60a3f1188ac3e2197a0a8439308ea78572d68cd7d04bf397ad8eee2ddd1  tests/unit/gate-notice-headroom.test.js  # repo file (same commit as lock 2026-12-22T21:38:59Z; field: ~/LENSIQ-field/evals/headroom-gate-1208/relock23/tests/unit/gate-notice-headroom.test.js)
 # field only relock23/REASON.txt (lock 2026-12-22T21:38:59Z: no repo file uses it)
+# RE-LOCK relock24 (2026-12-27, branch integ-golive-switchon-pre2, lane L v2, owner approval 27 Dec PARKED 218): value-only re-pin of H5; no assertion removed, skipped or loosened; reason: ~/LENSIQ-field/evals/headroom-gate-1208/relock24/REASON.txt
+# locked 2026-12-27T09:30:25Z (tools/eval-guard.mjs lock, 2 files)
+00c5bce6288a4d9df8ee28869d9516f0331f33364b3b53f997d6b4d6f003ad59  relock24/REASON.txt
+a6182ecb4767fc77efc6257cbc4d9dec51094b045f79ea7718b1553a11a67972  relock24/tests/unit/gate-notice-headroom.test.js
+a6182ecb4767fc77efc6257cbc4d9dec51094b045f79ea7718b1553a11a67972  tests/unit/gate-notice-headroom.test.js  # repo file (same commit as lock 2026-12-27T09:30:25Z; field: ~/LENSIQ-field/evals/headroom-gate-1208/relock24/tests/unit/gate-notice-headroom.test.js)

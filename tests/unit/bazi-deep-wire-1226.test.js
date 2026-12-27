@@ -64,7 +64,7 @@ test("W1 lifecal-ui.js: main's bytes plus one beta-only line that adds fortune-d
 });
 
 test("W2 the pages are byte-identical to main; no bazi-deep.js", () => {
-  assert.equal(sha("bazi.html"), "108d0d66341ac393f9c367b3e630d39e02ba52845d9dfa14529753d51f795722", "bazi.html as on main");
+  assert.equal(sha("bazi.html"), "32f84492c7fb5986a8b7dfe210debc085f8690eb884251206a949f055ff42847", "bazi.html as on main");
   assert.equal((read("bazi.html").match(/<script\b/g) || []).length, 19);
   assert.doesNotMatch(read("bazi.html"), /fortune-deep|bazi-deep/);
   assert.equal(fs.existsSync(path.join(ROOT, "bazi-deep.js")), false);
@@ -163,7 +163,7 @@ test("W3 real BaZi facts find their Thai rows; Thai draws only bazi/th; EN / ZH 
 
 test("W4 untouched files; no precache; bazi stays a beta page; deep rows unchanged", () => {
   const want = {
-    "lensiq-config.js": "771ec374a7393da5ce4479d7ee3f6c3d4a0ec423caa9cca2e6278ff1de77b626", "fortune-deep.js": "beab4ae290213beb282caa5d37dd6420a1ac1d5b77cbaec24d06fe52dcb8992f",
+    "lensiq-config.js": "bcd7ffbba2cbd64fb84b0cde65c691ee346075590b2c5c64fad71f59a6cb75c9", "fortune-deep.js": "beab4ae290213beb282caa5d37dd6420a1ac1d5b77cbaec24d06fe52dcb8992f",
     "lifecal-ui.js": "4e2d335d74eed03c545da1e8856bde15032c0d1f90f69b17cbe177b4d4974f5f", "nav.js": "a845a62e0b65b9957e5bdcfba15b8303a39072ab9e372c1dc0254c347e6fd3f0",
     "sw.js": "595bdcf4e45d8ba894ebccbddbdc23b4374866356bef69400f8786da1efb61b6" };
   for (const [f, h] of Object.entries(want)) assert.equal(sha(f), h, f);

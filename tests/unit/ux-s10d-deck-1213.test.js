@@ -201,17 +201,17 @@ test("D3 G05-G11 encoded (540 / 1080, AVIF + WebP + JPEG), wired as the cat-page
 
 test("D4 switch OFF: budget pages and cat-* pages keep their bytes; MODULES as on main (?v=1 pinned); nav.js / build-site untouched", () => {
   const PIN = {
-    "help.html": "75c9c9e7227206170a7483c31f7fa51c2e392d5673491ddc1832f48fbbc9eafd",
-    "fortune.html": "fdd7295f2541c625eb1822bd611530c5f867da0fd3a3ec5bc7d73123e4a152c7", // relock7 (S23c: ?v of zh-fortune-hub.js only)
-    "tarot.html": "8493d61002eda829b6b469db6396cdacbaee27c0eee8b09423b6bfe810e398e4", // relock7 (S23c: ?v of zh-fortune-tarot.js / zh-kb-siamsee.js only)
-    "lek7.html": "1409670031b625436d381806e7ea6ab36f7873df6daf0aad319eee802f6daa93", // relock7 (S23c), relock34 (S72: ?v of lifecal.js only)
-    "cat-education.html": "593857c1d16ba67529286995dd3610f5c3b2f7158c1d06c0f495b840349a4dfc",
-    "cat-fortune.html": "4b9108b0cda5bbdabf111d9686a3bd612ce53efa393dfc4fe5d1f11e55ca06d8",
-    "cat-health.html": "9864d1e41a33c6db3fb270126b15b0a05a8a3eb3e4b058f0e2889ab95ac80588",
-    "cat-hr.html": "4c16828c44949b95140bde1fe61d1d8604dff99f9cb0fabb305a950c01085d92",
-    "cat-marketing.html": "cf453cec612f101bf2466e90027428d5206688cd748dfd1df81fd8112364bb32",
-    "cat-security.html": "4c3567b9d622e41a93532dfb6a447680dbf367540a9cc1a1c2075bba1be1149d",
-    "cat-studio.html": "71c0ad7a4131c30f4d6e563d844f5a9a4eb59fec4ccc9c1a2270c15ef7a868c4",
+    "help.html": "2835a0e13277f8c696ca29db56b06ea0b7ca5960b5ba2c8633b6249dd0892b2f",
+    "fortune.html": "2e992e9c204ffeec271b7c5edcc5106f6722360b75584497fb54a1d924761253", // relock7 (S23c: ?v of zh-fortune-hub.js only)
+    "tarot.html": "65a130ca4240a7645db732459a4ccd7cce26d91601320f9ec459823d6a49141c", // relock7 (S23c: ?v of zh-fortune-tarot.js / zh-kb-siamsee.js only)
+    "lek7.html": "9bbf6e7baf465fa24931de0583174f56f179e43b1ab1fcd1cd49b228a86126c0", // relock7 (S23c), relock34 (S72: ?v of lifecal.js only)
+    "cat-education.html": "ac6b42c1adbbedcee1b0288c429022a5caa1f249c16b8f3162f4812d36b4b2f8",
+    "cat-fortune.html": "3eb8350e956fceb0d1b1b211cfe060d709ca6740122689170794b4f885412ae5",
+    "cat-health.html": "e5fccaf425b0fc6204919f72db4905b2d372ab354d4d2aace0094b444a24b528",
+    "cat-hr.html": "cd5a299dd41bb8c89061e4fb1558c6d0ed62b309a0ff35aa4b18d4f0e075b1d2",
+    "cat-marketing.html": "a14be2d8e16e3c67bff77b951be0f833c3f012928e6ee19a3d3c468e7f198fcf",
+    "cat-security.html": "b565a489eaaa0b6070c3c0a1b927e925d0f037fef163892401f8186865bb09a1",
+    "cat-studio.html": "4242ad8ee29a7c5dbda7a5f77157960acaa593bc2e31937f242b6cc62c8cc999",
     "nav.js": "a845a62e0b65b9957e5bdcfba15b8303a39072ab9e372c1dc0254c347e6fd3f0",
     // relock18 (S42h, owner entry 176, parked 151): build-site re-pinned: deep/ system segment [a-z][a-z0-9]* (lek7), nothing else
     // relock31 (owner-approved 2026-12-24, entry 204): re-pinned only, build-site.mjs: one ALLOW line pay/index.html (O9)

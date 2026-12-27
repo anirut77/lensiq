@@ -29,3 +29,8 @@ d028985546378386239f598d11827d08477e394d0c9dab1c2bc75ef1c0befc7d  tests/unit/baz
 e1b0354be2e2e829d92f90daf3158938030e227c933ceb7bdf297a9df51bf806  relock5/REASON.txt
 02b1f1ab63680ba92bde7ca7c54b0d047bed8a29deed65e5ec3c15bf143728d5  tests/unit/bazi-deep-wire-1226.test.js  # repo file (same commit as lock 2026-12-26T15:17:51Z; field: ~/LENSIQ-field/evals/bazi-deep-wire-1226/relock5/tests/unit/bazi-deep-wire-1226.test.js)
 # RE-LOCK relock5 (2026-12-26, lane O, owner inbox 219): value only, bazi (en, zh) added to the LANGS_OF expectation; full reason: ~/LENSIQ-field/evals/bazi-deep-wire-1226/relock5/REASON.txt
+# RE-LOCK relock6 (2026-12-27, branch integ-golive-switchon-pre2, lane L v2, owner approval 27 Dec PARKED 218): value-only re-pin of W2 and W4; no assertion removed, skipped or loosened; reason: ~/LENSIQ-field/evals/bazi-deep-wire-1226/relock6/REASON.txt
+# locked 2026-12-27T09:30:23Z (tools/eval-guard.mjs lock, 2 files)
+5311166afb393832bc740402a307fe500904b689c2c7f00eae609162edc0b1f3  relock6/REASON.txt
+ec26ac0b29fd1f3280bd8eaeaa52a469fd33053686512f84a6b4025daa478e66  relock6/tests/unit/bazi-deep-wire-1226.test.js
+ec26ac0b29fd1f3280bd8eaeaa52a469fd33053686512f84a6b4025daa478e66  tests/unit/bazi-deep-wire-1226.test.js  # repo file (same commit as lock 2026-12-27T09:30:23Z; field: ~/LENSIQ-field/evals/bazi-deep-wire-1226/relock6/tests/unit/bazi-deep-wire-1226.test.js)

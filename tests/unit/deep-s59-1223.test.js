@@ -259,7 +259,7 @@ test("T4 fortune-deep: all eighteen systems with EN / ZH; EN / ZH feng shui read
   }
 });
 
-test("T5 shipping: fortune-deep.js?v=12 under ?beta=1; lensiq-config.js?v=45 on every page; no precache; file bytes as on main", () => {
+test("T5 shipping: fortune-deep.js?v=12 under ?beta=1; lensiq-config.js?v=46 on every page; no precache; file bytes as on main", () => {
   const cfg = read("lensiq-config.js");
   assert.equal((cfg.match(/fortune-deep\.js\?v=\d+/g) || []).join(), "fortune-deep.js?v=12");
   const at = cfg.indexOf("fortune-deep.js?v=12"), beta = cfg.lastIndexOf("beta", at);
@@ -270,8 +270,8 @@ test("T5 shipping: fortune-deep.js?v=12 under ?beta=1; lensiq-config.js?v=45 on 
   let n = 0;
   for (const f of fs.readdirSync(ROOT).filter(x => x.endsWith(".html")).concat(["tools/cat-pages.mjs", "tools/promo-meta.mjs"])) {
     const t = read(f);
-    assert.doesNotMatch(t, /lensiq-config\.js\?v=(?!45\b)\d+/, f);
-    n += (t.match(/lensiq-config\.js\?v=45\b/g) || []).length;
+    assert.doesNotMatch(t, /lensiq-config\.js\?v=(?!46\b)\d+/, f);
+    n += (t.match(/lensiq-config\.js\?v=46\b/g) || []).length;
   }
   assert.equal(n, 101);
   for (const f of ["nav.js", "sw.js"]) assert.doesNotMatch(read(f), /fortune-deep|deep\//, f + ": no precache");

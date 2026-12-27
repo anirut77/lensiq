@@ -182,7 +182,7 @@ test("S2 beta: on, and fortune-deep.js?v=12 once on the 17 reading pages only (r
       // relock5: compat / petread have no paid layer and get no fortune-ai.js from the config: fortune-deep.js is the first script added
       const own2 = ["compat", "petread"].includes(name);
       if (own2) assert.equal(i, 0, p + ": the first script the beta block adds: " + all.join(","));
-      const first = own2 ? null : ["luckycolor", "planner"].includes(name) ? all.find(x => /^fortune-ai\.js\?v=\d+$/.test(x)) : "fortune-paid.js?v=1";
+      const first = own2 ? null : ["luckycolor", "planner"].includes(name) ? all.find(x => /^fortune-ai\.js\?v=\d+$/.test(x)) : "fortune-paid.js?v=2";
       if (!own2) assert.ok(first && all.indexOf(first) >= 0 && all.indexOf(first) < i, p + ": after " + first);
       assert.equal(all.filter(x => /^fortune-ai\.js/.test(x)).length, ["luckycolor", "planner"].includes(name) ? 1 : 0, p + ": fortune-ai.js only on luckycolor / planner");
     }

@@ -92,3 +92,8 @@ e62c818638166f8521837d9b2fd23801712ea89dbc49c8eaa235877ad06ec5c0  tests/unit/dee
 56d554edd39cb3e17a2794c67933285ad557b953ad2b6a47b31fdf8b14b4f3ec  relock15/REASON.txt
 319d21823ec288a1a33be2989d9fd6ac33633fe03cc99f2088c19ac97a8aeec3  tests/unit/deep-s44b-1220.test.js  # repo file (same commit as lock 2026-12-26T15:17:50Z; field: ~/LENSIQ-field/evals/deep-s44b-1220/relock15/tests/unit/deep-s44b-1220.test.js)
 # RE-LOCK relock15 (2026-12-26, lane O, owner inbox 219): value only, bazi (en, zh) added to the LANGS_OF expectation; full reason: ~/LENSIQ-field/evals/deep-s44b-1220/relock15/REASON.txt
+# RE-LOCK relock16 (2026-12-27, branch integ-golive-switchon-pre2, lane L v2, owner approval 27 Dec PARKED 218): value-only re-pin of B7; no assertion removed, skipped or loosened; reason: ~/LENSIQ-field/evals/deep-s44b-1220/relock16/REASON.txt
+# locked 2026-12-27T09:30:24Z (tools/eval-guard.mjs lock, 2 files)
+95bf9d57759859373b74637bdfe2a6ff529cb72ceaf35b42aa6597c8088c4004  relock16/REASON.txt
+ab0787fc1301bd633737144de5bc8ba6a7b53a1ad0b7d1ec906b75ddc5f292b1  relock16/tests/unit/deep-s44b-1220.test.js
+ab0787fc1301bd633737144de5bc8ba6a7b53a1ad0b7d1ec906b75ddc5f292b1  tests/unit/deep-s44b-1220.test.js  # repo file (same commit as lock 2026-12-27T09:30:24Z; field: ~/LENSIQ-field/evals/deep-s44b-1220/relock16/tests/unit/deep-s44b-1220.test.js)

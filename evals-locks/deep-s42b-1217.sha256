@@ -82,3 +82,8 @@ b6cec1c4f673a9e0e36da4f423032f4f90b9441207a862368a54304145fbec99  relock13/REASO
 427196ca7d971917c6cbcb55da4ab0841a583c90e99bce93a43cb4b1cc3a5bff  relock14/REASON.txt
 3389d5bca0c9fb541a564611e68eb7535d896f60af69b14b2e6d462d516ccaae  tests/unit/deep-s42b-1217.test.js  # repo file (same commit as lock 2026-12-25T21:44:42Z; field: ~/LENSIQ-field/evals/deep-s42b-1217/relock14/tests/unit/deep-s42b-1217.test.js)
 # field only relock14/REASON.txt (lock 2026-12-25T21:44:42Z: no repo file uses it)
+# RE-LOCK relock15 (2026-12-27, branch integ-golive-switchon-pre2, lane L v2, owner approval 27 Dec PARKED 218): value-only re-pin of S2; no assertion removed, skipped or loosened; reason: ~/LENSIQ-field/evals/deep-s42b-1217/relock15/REASON.txt
+# locked 2026-12-27T09:30:24Z (tools/eval-guard.mjs lock, 2 files)
+a0c8395dad0af7dd08b8b3edc8590ba09be1ff877712fb9b88984eba4d26be6c  relock15/REASON.txt
+0cb010c7f122207b2a9b7f28143916ae972d7665ab26ef37b16749e7f2356c5f  relock15/tests/unit/deep-s42b-1217.test.js
+0cb010c7f122207b2a9b7f28143916ae972d7665ab26ef37b16749e7f2356c5f  tests/unit/deep-s42b-1217.test.js  # repo file (same commit as lock 2026-12-27T09:30:24Z; field: ~/LENSIQ-field/evals/deep-s42b-1217/relock15/tests/unit/deep-s42b-1217.test.js)

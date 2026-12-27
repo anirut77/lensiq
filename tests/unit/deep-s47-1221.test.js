@@ -370,19 +370,19 @@ test("N6 real compat.js pair readings: couple -> compat rows; family / friends /
 });
 
 /* ---------------- shipping ---------------- */
-test("N7 shipping: fortune-deep.js?v=12 in the beta block; lensiq-config.js?v=45 on every page; compat-ui.js?v=6 (relock3-relock8)", () => {
+test("N7 shipping: fortune-deep.js?v=12 in the beta block; lensiq-config.js?v=46 on every page; compat-ui.js?v=6 (relock3-relock8)", () => {
   const cfg = read("lensiq-config.js");
   assert.equal((cfg.match(/fortune-deep\.js\?v=\d+/g) || []).join(), "fortune-deep.js?v=12"); // relock3, relock5, relock6, relock7
   const pages = fs.readdirSync(ROOT).filter(f => f.endsWith(".html"));
   let n = 0;
   for (const p of pages) {
     const s = read(p);
-    assert.doesNotMatch(s, /lensiq-config\.js\?v=(?!45")/, p); // relock3
-    n += (s.match(/lensiq-config\.js\?v=45"/g) || []).length;
+    assert.doesNotMatch(s, /lensiq-config\.js\?v=(?!46")/, p); // relock3
+    n += (s.match(/lensiq-config\.js\?v=46"/g) || []).length;
   }
   for (const t of ["tools/cat-pages.mjs", "tools/promo-meta.mjs"]) {
     const s = read(t);
-    assert.doesNotMatch(s, /lensiq-config\.js\?v=(?!45)/, t); n += (s.match(/lensiq-config\.js\?v=45/g) || []).length; // relock3
+    assert.doesNotMatch(s, /lensiq-config\.js\?v=(?!46)/, t); n += (s.match(/lensiq-config\.js\?v=46/g) || []).length; // relock3
   }
   assert.equal(n, 101);
   assert.equal((read("compat.html").match(/compat-ui\.js\?v=\d+/g) || []).join(), "compat-ui.js?v=6");

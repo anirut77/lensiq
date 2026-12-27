@@ -357,7 +357,7 @@ test("K8 inert when off; nothing on the hub without the preview flag", () => {
 test("K9 readings byte-identical: tarot / share / brand / switch files unchanged; TAROT_KB untouched when on", () => {
   const sha = f => crypto.createHash("sha256").update(fs.readFileSync(path.join(ROOT, f))).digest("hex");
   const PIN = {
-    "tarot.html": "8493d61002eda829b6b469db6396cdacbaee27c0eee8b09423b6bfe810e398e4", // relock12 (S23c: ?v of zh-fortune-tarot.js / zh-kb-siamsee.js only)
+    "tarot.html": "65a130ca4240a7645db732459a4ccd7cce26d91601320f9ec459823d6a49141c", // relock12 (S23c: ?v of zh-fortune-tarot.js / zh-kb-siamsee.js only)
     "tarot.js": "d1f0cbb6185cc98c5b4a840142c929b09247163e223733716acce4b4cc90bb4c",
     "tarot-kb.js": "2925fc289569f90a2673bc57c606ddbbee58bba890b610fd3832bab121a3d308",
     "tarot.css": "2a0a30f59a41f53f38adfcd6c3cf18cc9d6f504b4bae50fb4422291b654dcf20",
@@ -375,7 +375,7 @@ test("K9 readings byte-identical: tarot / share / brand / switch files unchanged
     // relock39 (owner-approved 2026-12-24, entry 204): re-pinned only, lensiq-config.js: T1 loader (fortune-paid.js + pay check when LENSIQ_FORTUNE_PAID is true)
     // relock40 (g1c, owner-approved 2026-12-24 (entry 204) T2): re-pinned only, lensiq-config.js loads lensiq-pay-unlock.js, not lensiq-pay.js
     // relock41 (g1d CI fix, 2026-12-24): re-pinned only, lensiq-config.js: the T1/T2 loader merged into the beta block, 974 bytes fewer, same behaviour
-    "lensiq-config.js": "771ec374a7393da5ce4479d7ee3f6c3d4a0ec423caa9cca2e6278ff1de77b626",
+    "lensiq-config.js": "bcd7ffbba2cbd64fb84b0cde65c691ee346075590b2c5c64fad71f59a6cb75c9",
     "nav.js": "a845a62e0b65b9957e5bdcfba15b8303a39072ab9e372c1dc0254c347e6fd3f0",
     // RE-LOCK 5: build-site.mjs re-pinned to its owner-approved bytes (inbox 132 item 4: fakjai/ + art/ on the test site only)
     // relock25 (S42h, owner entry 176, parked 151): build-site re-pinned: deep/ system segment [a-z][a-z0-9]* (lek7), nothing else

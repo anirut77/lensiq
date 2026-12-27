@@ -165,7 +165,7 @@ test("I2 ?beta=1: fortune-deep.js?v=12 once, after the paid layer (luckycolor / 
     if (!s.length) continue;
     got.push(name);
     assert.deepEqual(s, ["fortune-deep.js?v=12"], p);
-    const all = scripts(doc), first = ["luckycolor", "planner"].includes(name) ? all.find(x => /^fortune-ai\.js\?v=\d+$/.test(x)) : "fortune-paid.js?v=1";
+    const all = scripts(doc), first = ["luckycolor", "planner"].includes(name) ? all.find(x => /^fortune-ai\.js\?v=\d+$/.test(x)) : "fortune-paid.js?v=2";
     // relock2: compat / petread: no paid layer, no fortune-ai.js from the config (the pages load it): the first script added
     if (["compat", "petread"].includes(name)) assert.equal(all.indexOf("fortune-deep.js?v=12"), 0, p + ": " + all.join(","));
     else assert.ok(first && all.indexOf(first) >= 0 && all.indexOf(first) < all.indexOf("fortune-deep.js?v=12"), p + ": after " + first);

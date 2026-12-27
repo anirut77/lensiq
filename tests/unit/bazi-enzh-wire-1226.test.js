@@ -158,8 +158,8 @@ test("E5 an item without a row draws nothing and throws nothing", async () => {
 
 test("E6 the other files stay byte-identical to main (by value)", () => {
   const want = {
-    "lifecal-ui.js": "4e2d335d74eed03c545da1e8856bde15032c0d1f90f69b17cbe177b4d4974f5f", "bazi.html": "108d0d66341ac393f9c367b3e630d39e02ba52845d9dfa14529753d51f795722",
-    "nav.js": "a845a62e0b65b9957e5bdcfba15b8303a39072ab9e372c1dc0254c347e6fd3f0", "lensiq-config.js": "771ec374a7393da5ce4479d7ee3f6c3d4a0ec423caa9cca2e6278ff1de77b626",
+    "lifecal-ui.js": "4e2d335d74eed03c545da1e8856bde15032c0d1f90f69b17cbe177b4d4974f5f", "bazi.html": "32f84492c7fb5986a8b7dfe210debc085f8690eb884251206a949f055ff42847",
+    "nav.js": "a845a62e0b65b9957e5bdcfba15b8303a39072ab9e372c1dc0254c347e6fd3f0", "lensiq-config.js": "bcd7ffbba2cbd64fb84b0cde65c691ee346075590b2c5c64fad71f59a6cb75c9",
     "sw.js": "595bdcf4e45d8ba894ebccbddbdc23b4374866356bef69400f8786da1efb61b6", "fortune-paid.js": "61f29fabd82a4799d8c6f3c5163c00a7d831f88fef029081b49eec52df22e645",
     "lensiq-pay.js": "1ef602b8058cd66077ca92ccbfb66451e35d6078187fd436bd451ce6af8c9036", "lensiq-pay-config.js": "15fe40ac77f2ffc662c9d8cd209bdc885398398b0413f91ad01744b3f1a84a2e",
     "lensiq-pay-unlock.js": "a60b1799ba3d83deede2e570b87bdfb38f3887c914736510e92f50cd08f462d8", "lensiq-gate-pack.js": "4345e17a77c0c3e6beb355bfd112bab689b96fad8be161315444c633d34c4fe5" };

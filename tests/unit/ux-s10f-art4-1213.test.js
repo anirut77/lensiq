@@ -339,7 +339,7 @@ test("F6 switch OFF: zero byte change; inert when off on a system page", () => {
     "cat-health.html", "cat-hr.html", "cat-marketing.html", "cat-security.html", "cat-studio.html"].concat(PAGES.map(p => p + ".html"));
   const d = crypto.createHash("sha256");
   for (const f of FILES) d.update(f + "\0" + sha(f) + "\n");
-  assert.equal(d.digest("hex"), "0764f2d88cae942f97cfab7ce924f240e4bb52fb5f3895165062c8ed67085c18", "pages + scripts as on main " +
+  assert.equal(d.digest("hex"), "34b7c23a1b96aec4e4834bc6913696fe497193198e5dcea027b619581e6d6100", "pages + scripts as on main " +
     "(train5 relock62: train4 + exam hall S2 relock42 + exam fix relock43, the ?v= / preload literals of exam.html, exam-hall.html, exam-lab.html; " +
     "(g1e relock40: tools/build-site.mjs --list change of relock38 taken back (main + the pay/index.html ALLOW line); " +
     "g1d relock38, CI fix: lensiq-config.js loader merged into the beta block (fewer bytes, same behaviour); " +

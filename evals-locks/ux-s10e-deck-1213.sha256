@@ -196,3 +196,8 @@ e5847ccff198668a9b97527ed0ec289454b832d975d081f814006040dfa3d60f  relock42/REASO
 7e3995835e1b3c7099969f660d035cfdebfa1cd25d07ac3c529165b8bddbbf87  relock72/REASON.txt
 95b79da4e5ac1ca953121278243fcbd45d5ebbd3808df2c9dbff74844334217e  relock72/tests/unit/ux-s10e-deck-1213.test.js
 95b79da4e5ac1ca953121278243fcbd45d5ebbd3808df2c9dbff74844334217e  tests/unit/ux-s10e-deck-1213.test.js  # repo file (same commit as lock 2026-12-25T05:14:13Z; field: ~/LENSIQ-field/evals/ux-s10e-deck-1213/relock72/tests/unit/ux-s10e-deck-1213.test.js)
+# RE-LOCK relock73 (2026-12-27, branch integ-golive-switchon-pre2, lane L v2, owner approval 27 Dec PARKED 218): value-only re-pin of E5; no assertion removed, skipped or loosened; reason: ~/LENSIQ-field/evals/ux-s10e-deck-1213/relock73/REASON.txt
+# locked 2026-12-27T09:30:23Z (tools/eval-guard.mjs lock, 2 files)
+94316b32b394204e924d7d40764ee054b5384abe5f4389a2d27cf32b2c87e310  relock73/REASON.txt
+610aeed4317601101a174de233f86a24830c5b86148095bb3bf63240686ecc1e  relock73/tests/unit/ux-s10e-deck-1213.test.js
+610aeed4317601101a174de233f86a24830c5b86148095bb3bf63240686ecc1e  tests/unit/ux-s10e-deck-1213.test.js  # repo file (same commit as lock 2026-12-27T09:30:23Z; field: ~/LENSIQ-field/evals/ux-s10e-deck-1213/relock73/tests/unit/ux-s10e-deck-1213.test.js)

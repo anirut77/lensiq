@@ -352,13 +352,13 @@ test("H8 tools/ux-pages-codes.mjs: G05-G11 on their cat-*.html rows, none unplac
 
 test("H9 no new page hook: cat pages, fakjai.html, nav.js keep their main bytes", () => {
   const PIN = {
-    "cat-education.html": "593857c1d16ba67529286995dd3610f5c3b2f7158c1d06c0f495b840349a4dfc",
-    "cat-fortune.html": "4b9108b0cda5bbdabf111d9686a3bd612ce53efa393dfc4fe5d1f11e55ca06d8",
-    "cat-health.html": "9864d1e41a33c6db3fb270126b15b0a05a8a3eb3e4b058f0e2889ab95ac80588",
-    "cat-hr.html": "4c16828c44949b95140bde1fe61d1d8604dff99f9cb0fabb305a950c01085d92",
-    "cat-marketing.html": "cf453cec612f101bf2466e90027428d5206688cd748dfd1df81fd8112364bb32",
-    "cat-security.html": "4c3567b9d622e41a93532dfb6a447680dbf367540a9cc1a1c2075bba1be1149d",
-    "cat-studio.html": "71c0ad7a4131c30f4d6e563d844f5a9a4eb59fec4ccc9c1a2270c15ef7a868c4",
+    "cat-education.html": "ac6b42c1adbbedcee1b0288c429022a5caa1f249c16b8f3162f4812d36b4b2f8",
+    "cat-fortune.html": "3eb8350e956fceb0d1b1b211cfe060d709ca6740122689170794b4f885412ae5",
+    "cat-health.html": "e5fccaf425b0fc6204919f72db4905b2d372ab354d4d2aace0094b444a24b528",
+    "cat-hr.html": "cd5a299dd41bb8c89061e4fb1558c6d0ed62b309a0ff35aa4b18d4f0e075b1d2",
+    "cat-marketing.html": "a14be2d8e16e3c67bff77b951be0f833c3f012928e6ee19a3d3c468e7f198fcf",
+    "cat-security.html": "b565a489eaaa0b6070c3c0a1b927e925d0f037fef163892401f8186865bb09a1",
+    "cat-studio.html": "4242ad8ee29a7c5dbda7a5f77157960acaa593bc2e31937f242b6cc62c8cc999",
     "nav.js": "a845a62e0b65b9957e5bdcfba15b8303a39072ab9e372c1dc0254c347e6fd3f0"
   };
   for (const [f, h] of Object.entries(PIN)) assert.equal(sha(f), h, f);

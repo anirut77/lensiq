@@ -172,3 +172,8 @@ b61b9ae66e375247e1d5b8912dc5a9d5c05b57dac0df2c27f11fc5f7fc90bbf8  tests/unit/ux-
 9f275d6bf5e2878bb7daa93105f067060a406ebbd08e79c5ef00101778378223  relock73/REASON.txt
 172b567e455d39a8a585570cad06d64c248ee5727ba6dbd98939075658c3bb80  relock73/tests/unit/ux-s13-say-1214.test.js
 172b567e455d39a8a585570cad06d64c248ee5727ba6dbd98939075658c3bb80  tests/unit/ux-s13-say-1214.test.js  # repo file (same commit as lock 2026-12-26T23:44:29Z; field: ~/LENSIQ-field/evals/ux-s13-say-1214/relock73/tests/unit/ux-s13-say-1214.test.js)
+# RE-LOCK relock74 (2026-12-27, branch integ-golive-switchon-pre2, lane L v2, owner approval 27 Dec PARKED 218): value-only re-pin of A8; no assertion removed, skipped or loosened; reason: ~/LENSIQ-field/evals/ux-s13-say-1214/relock74/REASON.txt
+# locked 2026-12-27T09:30:24Z (tools/eval-guard.mjs lock, 2 files)
+c96f8c6baa44619966630523b94c17a224c67f14c263f83d39a4b9d2bd2169dc  relock74/REASON.txt
+153c8b19e68cf15e1619d2eadc7caa85e17093e614f48561795aea4c388fbf5e  relock74/tests/unit/ux-s13-say-1214.test.js
+153c8b19e68cf15e1619d2eadc7caa85e17093e614f48561795aea4c388fbf5e  tests/unit/ux-s13-say-1214.test.js  # repo file (same commit as lock 2026-12-27T09:30:24Z; field: ~/LENSIQ-field/evals/ux-s13-say-1214/relock74/tests/unit/ux-s13-say-1214.test.js)

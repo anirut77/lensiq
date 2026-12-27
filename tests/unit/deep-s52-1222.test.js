@@ -277,7 +277,7 @@ test("T5 the dream EN / ZH rows: item_name; no ZH polite you / persona name; hoo
   assert.deepEqual(refused, { "astro.en.day.sun.3": 1, "dream.zh.ancestor": 1 }, "two headings refused (reported): drawn without a heading");
 });
 
-test("T6 shipping: fortune-deep.js?v=12 in the beta block; lensiq-config.js?v=45 on every page; no precache; nav / sw / compat-ui bytes", () => {
+test("T6 shipping: fortune-deep.js?v=12 in the beta block; lensiq-config.js?v=46 on every page; no precache; nav / sw / compat-ui bytes", () => {
   const cfg = read("lensiq-config.js");
   assert.equal((cfg.match(/fortune-deep\.js\?v=\d+/g) || []).join(), "fortune-deep.js?v=12"); // relock1, relock2, relock3
   const at = cfg.indexOf("fortune-deep.js?v=12"), beta = cfg.lastIndexOf("beta", at);
@@ -286,8 +286,8 @@ test("T6 shipping: fortune-deep.js?v=12 in the beta block; lensiq-config.js?v=45
   let n = 0;
   for (const f of fs.readdirSync(ROOT).filter(x => x.endsWith(".html")).concat(["tools/cat-pages.mjs", "tools/promo-meta.mjs"])) {
     const t = read(f);
-    assert.doesNotMatch(t, /lensiq-config\.js\?v=(?!45\b)\d+/, f);
-    n += (t.match(/lensiq-config\.js\?v=45\b/g) || []).length;
+    assert.doesNotMatch(t, /lensiq-config\.js\?v=(?!46\b)\d+/, f);
+    n += (t.match(/lensiq-config\.js\?v=46\b/g) || []).length;
   }
   assert.equal(n, 101);
   for (const f of ["nav.js", "sw.js"]) assert.doesNotMatch(read(f), /fortune-deep|deep\//, f + ": no precache");

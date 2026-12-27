@@ -216,3 +216,8 @@ fcbca82a66e7fcaed6b284dda45dbd5c0124063081c130a5aea42cdca999b852  relock72/REASO
 873a6e6c912091835ab18fae55bf2bf1d66aff26788aeaf15a88d22f4c77de63  relock73/REASON.txt
 bde4435ba1def8bc354e4bb9f660369b8f3890488f4c829c6a8ac844aab46516  relock73/tests/unit/ux-s10f-art4-1213.test.js
 bde4435ba1def8bc354e4bb9f660369b8f3890488f4c829c6a8ac844aab46516  tests/unit/ux-s10f-art4-1213.test.js  # repo file (same commit as lock 2026-12-26T23:44:29Z; field: ~/LENSIQ-field/evals/ux-s10f-art4-1213/relock73/tests/unit/ux-s10f-art4-1213.test.js)
+# RE-LOCK relock74 (2026-12-27, branch integ-golive-switchon-pre2, lane L v2, owner approval 27 Dec PARKED 218): value-only re-pin of F6; no assertion removed, skipped or loosened; reason: ~/LENSIQ-field/evals/ux-s10f-art4-1213/relock74/REASON.txt
+# locked 2026-12-27T09:30:24Z (tools/eval-guard.mjs lock, 2 files)
+6b0b170267257edb45874210d8a18da231836d578b7fb0c862343d5a97d8057d  relock74/REASON.txt
+f865f2f253192de83e350bfac580b5b1aeb7dd8b53023c89a8672e99a7d683cd  relock74/tests/unit/ux-s10f-art4-1213.test.js
+f865f2f253192de83e350bfac580b5b1aeb7dd8b53023c89a8672e99a7d683cd  tests/unit/ux-s10f-art4-1213.test.js  # repo file (same commit as lock 2026-12-27T09:30:24Z; field: ~/LENSIQ-field/evals/ux-s10f-art4-1213/relock74/tests/unit/ux-s10f-art4-1213.test.js)

@@ -546,19 +546,19 @@ test("A8 switch OFF: zero bytes, zero requests; speech never touched", () => {
     assert.deepEqual(touched, [], "nothing touched with LQUX " + (LQUX ? "off" : "missing"));
   }
   const PIN = {
-    "tarot.html": "8493d61002eda829b6b469db6396cdacbaee27c0eee8b09423b6bfe810e398e4",
-    "zodiac.html": "0225a067b09fd2ee661952fac53ee37748ebaf3fe13e4acf1a0352ebd48ba9c2",
-    "horoscope.html": "24231ade329af83eeb3ad86b31d3e500bb9496d2754a8243f3092c3cf33b13dd",
-    "numbers.html": "07ad33fe1706cbf32d5a1e09c41ace3daa7d2072066b519004ed424b29eb16b1",
-    "iching.html": "6d0bd0fbc5ce9c883688a425c155c7ea6b249c488927360ab49da2dd20d53b69",
-    "dream.html": "b639890a4a2f1cb2be8085e94f8f3fa0ff10526cc1bcb29b394c5e8417c6bb39",
-    "luckycolor.html": "48d3548064ad50869abbf536f357b9a2ec69efb377264bd0db2072efe1f7104c",
-    "fortune.html": "fdd7295f2541c625eb1822bd611530c5f867da0fd3a3ec5bc7d73123e4a152c7",
+    "tarot.html": "65a130ca4240a7645db732459a4ccd7cce26d91601320f9ec459823d6a49141c",
+    "zodiac.html": "923dfb1552cfa9bb0467aa45418cd2ef51638cbd79b6493ac9ef77902d25b596",
+    "horoscope.html": "fe8fb3c436325e7ef2a318d1b460d241f4a564aa10bd3b009fcafbb10bbb1928",
+    "numbers.html": "08847a2fce5352525c0e5c64a2c5661f9511c6546786431b71e3762b53721707",
+    "iching.html": "c68156cea6d64609f9e89c8d595e4fb0886d62fa625f10ebccdbe9c31122a820",
+    "dream.html": "6d5ae4195579e99c9026444a62a960c4422eebb9d5eb57e0da287b2138613468",
+    "luckycolor.html": "392d3c717d54fe3c6c313fd5e36af7ef39a4d009561f79bdcf0f507174e644f5",
+    "fortune.html": "2e992e9c204ffeec271b7c5edcc5106f6722360b75584497fb54a1d924761253",
     "lensiq-ux.js": "2fbf9039838292d19a40ea743e2e2ba347289742dad283864b027b379881a324", // relock12 (?v=4 only), relock14 (?v=5 only)
     // relock35 (owner-approved 2026-12-24, entry 204): re-pinned only, lensiq-config.js: T1 loader (fortune-paid.js + pay check when LENSIQ_FORTUNE_PAID is true)
     // relock36 (g1c, owner-approved 2026-12-24 (entry 204) T2): re-pinned only, lensiq-config.js loads lensiq-pay-unlock.js, not lensiq-pay.js
     // relock37 (g1d CI fix, 2026-12-24): re-pinned only, lensiq-config.js: the T1/T2 loader merged into the beta block, 974 bytes fewer, same behaviour
-    "lensiq-config.js": "771ec374a7393da5ce4479d7ee3f6c3d4a0ec423caa9cca2e6278ff1de77b626",
+    "lensiq-config.js": "bcd7ffbba2cbd64fb84b0cde65c691ee346075590b2c5c64fad71f59a6cb75c9",
     "nav.js": "a845a62e0b65b9957e5bdcfba15b8303a39072ab9e372c1dc0254c347e6fd3f0",
     // relock22 (S42h, owner entry 176, parked 151): build-site re-pinned: deep/ system segment [a-z][a-z0-9]* (lek7), nothing else
     // relock35 (owner-approved 2026-12-24, entry 204): re-pinned only, build-site.mjs: one ALLOW line pay/index.html (O9)

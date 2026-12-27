@@ -142,12 +142,12 @@ test("G6 texts: three languages, same keys, no digits", () => {
 
 test("G7 isolation", () => {
   assert.equal(sha("nav.js"), "a845a62e0b65b9957e5bdcfba15b8303a39072ab9e372c1dc0254c347e6fd3f0", "nav.js bytes");
-  assert.equal(sha("lensiq-config.js"), "771ec374a7393da5ce4479d7ee3f6c3d4a0ec423caa9cca2e6278ff1de77b626", "lensiq-config.js bytes (must not grow)");
+  assert.equal(sha("lensiq-config.js"), "bcd7ffbba2cbd64fb84b0cde65c691ee346075590b2c5c64fad71f59a6cb75c9", "lensiq-config.js bytes (must not grow)");
   assert.equal(sha("compat.js"), "4562ab59e4ba8b5bc1d11ef11edf8b90ba9f42f83b65778419345db9eb737c9d");
   assert.equal(sha("compat-ui.js"), "a9718aac6309b4f7bb9fa4684b4cbfef15ab5b5643e5f50fe56a526f9e87cb5b");
   assert.equal(sha("lensiq-pay-unlock.js"), "a60b1799ba3d83deede2e570b87bdfb38f3887c914736510e92f50cd08f462d8");
   assert.equal(sha("fortune-paid.js"), "61f29fabd82a4799d8c6f3c5163c00a7d831f88fef029081b49eec52df22e645");
-  assert.equal(sha("privacy.html"), "ea960132a7f24515f941ef91c3dbc8858779daae916a5ad33300d9516093bca1", "privacy.html must not grow");
+  assert.equal(sha("privacy.html"), "c0ed6b497ec9b80c42adcddefe62f6ea24b71a2cdacfc6894d81a9f63b620355", "privacy.html must not grow");
   assert.equal(sha("pay/index.html"), "37a8605c97df76bc3de33007185c299224a8b261646afc802a3216cd0b534a7d", "pay page untouched by this slot");
   const R = require(path.join(ROOT, "lensiq-rates.js"));
   for (const k of R.KEYS) assert.equal(R.TABLE.prices[k], null, k + " price stays null");

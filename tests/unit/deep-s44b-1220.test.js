@@ -403,7 +403,7 @@ test("B6 fortune-deep: EN / ZH readings of the five draw their own rows; the oth
 });
 
 /* ---------------- B7: shipping ---------------- */
-test("B7 fortune-deep.js?v=12 in the beta block only; pages name lensiq-config.js?v=45 (relock5-relock10)", () => {
+test("B7 fortune-deep.js?v=12 in the beta block only; pages name lensiq-config.js?v=46 (relock5-relock10)", () => {
   const cfg = read("lensiq-config.js");
   assert.equal(cfg.split("fortune-deep.js?v=12").length - 1, 1); // relock5, relock7, relock8, relock9, relock10
   assert.ok(!cfg.includes("fortune-deep.js?v=4") && !cfg.includes("fortune-deep.js?v=5") && !cfg.includes("fortune-deep.js?v=6") && !cfg.includes("fortune-deep.js?v=7") &&
@@ -417,7 +417,7 @@ test("B7 fortune-deep.js?v=12 in the beta block only; pages name lensiq-config.j
     assert.ok(!t.includes("lensiq-config.js?v=37") && !t.includes("lensiq-config.js?v=38") && !t.includes("lensiq-config.js?v=39") && !t.includes("lensiq-config.js?v=40") &&
       !t.includes("lensiq-config.js?v=41") && !t.includes("lensiq-config.js?v=42") && !t.includes("lensiq-config.js?v=43") &&
       !t.includes("lensiq-config.js?v=44"), f); // relock7, relock8, relock9, relock10
-    n39 += t.split("lensiq-config.js?v=45").length - 1; // relock9, relock10
+    n39 += t.split("lensiq-config.js?v=46").length - 1; // relock9, relock10
   }
   assert.equal(n39, 101);
 });
