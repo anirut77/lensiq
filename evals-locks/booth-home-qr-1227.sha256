@@ -1,0 +1,6 @@
+# locked 2026-12-27T01:51:50Z (tools/eval-guard.mjs lock, 3 files)
+34b46f431f826313f742c351d3a767b91a214f4005a4b099b72de31e48a3d248  booth-home-qr-1227.test.js
+50d895073b8e4868ddc6c25a3dfea2d1ec9f3896dfa66363eb397199371b72e8  booth-home-qr-1227.e2e.mjs
+3e01ba2c8b607909be21d0b312d3164b796593d4a4ff398bb8140be7ae4eac9d  NOTE.txt
+34b46f431f826313f742c351d3a767b91a214f4005a4b099b72de31e48a3d248  tests/unit/booth-home-qr-1227.test.js  # repo file (same commit as lock 2026-12-27T01:51:50Z; field: ~/LENSIQ-field/evals/booth-home-qr-1227/booth-home-qr-1227.test.js)
+50d895073b8e4868ddc6c25a3dfea2d1ec9f3896dfa66363eb397199371b72e8  tests/e2e/booth-home-qr-1227.e2e.mjs  # repo file (same commit as lock 2026-12-27T01:51:50Z; field: ~/LENSIQ-field/evals/booth-home-qr-1227/booth-home-qr-1227.e2e.mjs)
