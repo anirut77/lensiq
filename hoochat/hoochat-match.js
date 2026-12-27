@@ -602,7 +602,6 @@
   function scoreAll(ix, n) {
     var q = ix.lex ? lexFeats(n, ix.lang) : feats(n), qv = unit(ix, q), topicHit = {};
     // H2: English keywords are whole words (padded with spaces); Chinese keywords are substrings of the folded text
-    var padEn = false;
     Object.keys(ix.topics).forEach(function (t) { if (ix.topics[t].kw.some(function (k) { return n.indexOf(k) >= 0; })) topicHit[t] = true; });
     // intent keyword spans; a hit lying wholly inside another intent's LONGER hit does not count ("ฤกษ์" inside "ฤกษ์แต่ง")
     var spans = [];
@@ -711,8 +710,15 @@
    * o.now = the clock (for the context age).
    * @param {any} ix @param {string} text @param {{ctx?: any, intent?: string, now?: number}} [o]
    */
+  var TP = function () { try { return root.LQHooTopic || (isNode ? require("./hoochat-topic.js") : null); } catch (e) { return null; } };
   function match(ix, text, o) {
     var R = matchCore(ix, text, o);
+    // H2: a heavy-word cue (death, killing, revenge, hopelessness: hoochat-topic.js cue()) that no fixed route took is never answered as an ordinary
+    // chart question on the English / Chinese index: ask back instead (fail safe). A tapped chip is the person's own choice and stays.
+    if (ix && ix.lex && R.action === "answer" && !(o && o.intent)) {
+      var tp = TP();
+      if (tp && typeof tp.cue === "function" && tp.cue(text)) return result(ix, "none", null, { month: R.month, abstain: "cue", confidence: R.confidence });
+    }
     // H2: when the lexical path recognises almost nothing (a vague message), the old character-gram path may still ask ONE clarifying question (typos, near words); it never answers
     if (ix && ix.lex && ix.old && R.action === "none" && R.confidence < LEX_VAGUE && !(o && o.intent)) {
       var R2 = matchCore(ix.old, text, o);
