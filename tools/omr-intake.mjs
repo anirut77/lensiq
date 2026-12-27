@@ -78,7 +78,7 @@ export function truthOf(cell, labels) {
 const same = (a, b) => a.length === b.length && a.every((v, i) => v === b[i]);
 const acc = () => ({ sheets: 0, refused: 0, rows: 0, flagged: 0, clear: 0, clearFl: 0, empty: 0, emptyFl: 0, amb: 0, ambFl: 0, silent: 0, unknownKey: 0 });
 /** RGBA of one photo: 8-bit RGB PNG directly, anything else through macOS sips (BMP, longest side PHOTO_SIDE) in tmp */
-function loadPhoto(path, tmp, k) {
+export function loadPhoto(path, tmp, k) {
   if (/\.png$/i.test(path)) { try { return decodePngRgb(readFileSync(path)); } catch { /* not 8-bit RGB: sips below */ } }
   const out = join(tmp, `p${k}.bmp`);
   execFileSync("sips", ["-s", "format", "bmp", "-Z", String(PHOTO_SIDE), path, "--out", out], { stdio: "ignore" });
