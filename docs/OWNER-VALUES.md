@@ -120,10 +120,14 @@ One optional field in the owner values: `siteBaseUrl`. Key spelling: camelCase l
   A trailing slash is stripped. Example shape only: `https://<the public site>`.
 - The QR encodes the base + `/` (the card is generic). The helper `homeLink(base, page, lang)` in `tools/owner-values.mjs` adds only a plain
   page name and `?lang=th|en|zh`: it never produces `?booth`, `?kiosk`, `?beta`, a PIN, a price or any personal data.
-- `--online-url` on `tools/booth-cards.mjs` still wins when both are given. `siteBaseUrl` is not written into the built
-  `lensiq-owner-values.js` (the browser files and `lensiq-config.js` do not read it); `--from-env OWNER_VALUES_JSON` works unchanged.
-- An on-screen end-of-reading QR (the plan from the earlier version of this section) is still not built: it needs the pinned reading
-  pages / `nav.js` / `lensiq-config.js`. When it is built it should read this same value.
+- `--online-url` on `tools/booth-cards.mjs` still wins when both are given. `--from-env OWNER_VALUES_JSON` works unchanged.
+- **Booth screen (lane R, owner entry 220, `evals-locks/booth-home-qr-1227.sha256`):** a valid `siteBaseUrl` is written into the BUILT
+  `lensiq-owner-values.js` as the browser key `homeUrl` (the normalised base only; an empty or invalid value writes no key). The booth
+  panel of `pay/index.html` (`pay-booth.js`, only while `LENSIQ_BOOTH_PANEL` + `LENSIQ_PAY_ON` + a booth address are on, all OFF by default)
+  draws a small QR and a TH / EN / ZH caption in its final "done" state. The QR text is `<base>/?lang=<th|en|zh>`: never `?booth`,
+  `?kiosk` or `?beta`. No key or an invalid one = nothing is drawn (no placeholder, no gap). The QR is drawn on the device with the in-repo
+  `vendor/qrcode-generator` and `lensiq-promptpay.js`; nothing is fetched from elsewhere. The reading pages, `nav.js` and
+  `lensiq-config.js` are not touched.
 - Tests (locked before the code, `evals-locks/site-base-url-1226.sha256`): `tests/unit/site-base-url-1226.test.js`.
 
 ## 4. Tests (locked before code: `evals-locks/golive-g2-1224.sha256`)

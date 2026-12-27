@@ -20,6 +20,9 @@ html.pay-booth-on body{margin:0}
 .pb-row{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
 .pb-btn{flex:1 1 120px;min-height:48px;padding:8px 12px;border:2px solid var(--pacc);border-radius:12px;background:var(--pbg);color:var(--pfg);font:inherit;font-weight:700;cursor:pointer}
 .pb-main{background:var(--pacc);color:var(--paccfg)}
+.pb-home{display:flex;align-items:center;gap:12px;margin-top:10px}
+.pb-homeqr{flex:0 0 auto;width:132px;height:132px;image-rendering:pixelated;background:#fff;border:4px solid #fff}
+.pb-homecap{font-size:16px;font-weight:700}
 .pb-btn:focus-visible{outline:3px solid var(--pfg);outline-offset:2px}
 @media (min-width:760px){
   html.pay-booth-on{scroll-padding-top:12px}
@@ -32,5 +35,7 @@ html.pay-booth-on body{margin:0}
   .pb-th{font-size:17px;margin-top:10px}
   .pb-row{margin-top:22px;flex-direction:column}
   .pb-btn{flex:0 0 auto;min-height:60px;font-size:20px}
+  .pb-home{margin-top:22px}
+  .pb-homecap{font-size:20px}
   html.pay-booth-on .pay-main{box-sizing:border-box;width:100%;max-width:680px}
 }
