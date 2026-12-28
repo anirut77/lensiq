@@ -79,6 +79,7 @@ import { AI_CHAT_OFF_BODY, aiChatEnabled, isChatFeature, isChatPath } from "./ai
 import { chatRoute, crisisFirst } from "./ai/chat-route.js";
 import { OFF_BODY as HOOCHAT_CLASSIFY_OFF, classifyRoute, hoochatClassifyEnabled, isClassifyPath } from "./ai/hoochat-classify.js";
 import * as keystore from "./ai/keystore.js";
+import { aiAdminRoute, isAiAdminRoute } from "./ai/admin-routes.js";
 import { LEGACY_KEY_UNUSED, getGateway, legacyKeyUnused } from "./ai/settings.js";
 import { medRoute } from "./med.js";
 import * as merit from "./merit.js";
@@ -538,6 +539,25 @@ async function adminRoute(request, env, url, deps) {
     return reply(r);
   }
 
+  // Owner AI admin (ai/admin-routes.js, lane H8, owner entry 227): providers, fallback chain, caps, encrypted keys, dashboard. Owner session only
+  // (a reviewer account never gets here: default-deny above). Keys / headers: 2-step on + password + fresh code in the request itself.
+  if (isAiAdminRoute(route)) {
+    const inline = async precheck => {
+      const o = await auth.getOwner(env.DB);
+      if (!o || !o.totp_enabled) throw new HttpError(403, "turn on 2-step verification before managing keys", { code: "owner_totp_required" });
+      const b = await body();
+      const { password: _p, totp: _t, ...plain } = b;
+      precheck(plain);
+      try { return await auth.requireInlineReauth(env, sess, b); } catch (e) {
+        if (e && e.extra && e.extra.code === "reauth_inline_required") await act("reauth.failed", { route: "/ai-admin", missing: true, inline: true });
+        throw e;
+      }
+    };
+    const r = isReviewer ? null : await aiAdminRoute({ env, m, route, url, deps, act, reauthed, reauthedOptional, inline });
+    if (r) return reply(r[0], r[1]);
+    return reply({ error: "not found" }, 404);
+  }
+
   // stream G: one organisation (orgs.js). Status changes, owner invitations and licence orders need the owner's re-auth.
   const og = /^\/orgs\/([a-f0-9]{32})(?:\/(owner-invite|licences|audit)(?:\/([a-f0-9]{32}))?)?$/.exec(route);
   if (og) {
@@ -966,6 +986,8 @@ async function adminRoute(request, env, url, deps) {
  *  backend/scripts/build-admin.mjs). HTTP headers a <meta> cannot carry: frame-ancestors 'none' + X-Frame-Options. */
 export const ADMIN_ASSETS = new Set(["/admin", "/admin/", "/admin.html", "/admin.js", "/admin-lead-notify.js", "/admin-orgs.js", "/admin-seller.js", "/admin-measurements.js",
   "/admin.css", "/lensiq-api.js",
+  // owner AI admin page (lane H8): noindex, never linked from a customer page, served from the Worker's own origin only
+  "/admin/ai.html", "/admin/ai.js",
   "/lensiq-config.js",
   // round 17 P5: AI Gateway section text in English / Chinese (Thai stays the default)
   "/lensiq-i18n.js", "/i18n/zh-admin.js", "/i18n/en-admin.js",
@@ -1002,6 +1024,7 @@ async function adminAsset(request, env, url) {
   if (!r.ok) return null;
   const h = new Headers(r.headers);
   for (const [k, v] of Object.entries(ADMIN_PAGE_HEADERS)) h.set(k, v);
+  h.set("X-Robots-Tag", "noindex, nofollow, noarchive"); // the back office is never indexed
   return new Response(r.body, { status: r.status, headers: h });
 }
 

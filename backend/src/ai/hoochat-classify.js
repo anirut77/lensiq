@@ -16,13 +16,16 @@
 //             (free text, extra keys) is dropped and the answer is {fallback: true, reason}.
 // Tests: tests/unit/hoochat-aiclass-1228.test.js (fakes only).
 import { HttpError, log, readJson } from "../util.js";
+import { makeChainProvider } from "./admin-chain.js";
 import { reserveBudget } from "./db.js";
 import { INTENTS, INTENT_IDS } from "./hoochat-intents.js";
 
 export const HOOCHAT_CLASSIFY_PATH = "/v1/ai/hoochat_classify";
 const FEATURE = "hoochat_classify";
 /** placeholders for the owner: nothing runs until he sets HOOCHAT_CLASSIFY_DAILY */
-export const CONFIG = Object.freeze({ maxMessageChars: 500, bodyBytes: 4 * 1024, timeoutMs: 4000, dailyDefault: 0, dailyMaxCeiling: 20000 });
+export const CONFIG = Object.freeze({ maxMessageChars: 500, bodyBytes: 4 * 1024, timeoutMs: 4000, chainTimeoutMs: 15000, dailyDefault: 0, dailyMaxCeiling: 20000 });
+/** why the chain gave no answer (lane H8): the route then answers its fixed fallback body and the site uses its rules + helpline */
+const CHAIN_REASONS = ["not_configured", "over_cap", "all_failed"];
 export const OFF_BODY = Object.freeze({ fallback: true, reason: "off" });
 
 /** @param {any} env */
@@ -71,8 +74,10 @@ export function buildRequest(message, prior) {
 /** STUB provider (marked): no model, no key, no network; always "not configured". Replace through deps.hoochatProvider once the owner has chosen. */
 export const stubProvider = Object.freeze({ id: "stub", /** @param {any} _input */ classify: async _input => ({ ok: false, reason: "not_configured" }) });
 
-/** @param {any} env @param {any} deps */
-const providerOf = (env, deps) => (deps && deps.hoochatProvider) || stubProvider;
+/** An injected provider wins; else, with a database, the owner's fallback chain from the AI admin (lane H8: it answers "not_configured"
+ *  until the owner has saved providers + a chain AND set the master key, exactly like the stub); else the STUB. @param {any} env @param {any} deps */
+const providerOf = (env, deps) => (deps && deps.hoochatProvider) ||
+  (env && env.DB ? makeChainProvider(env, deps, { feature: FEATURE, validate: validateVerdict }) : stubProvider);
 
 /** @param {Promise<any>} p @param {number} ms */
 function withTimeout(p, ms) {
@@ -114,10 +119,15 @@ export async function classifyRoute(env, request, deps = {}) {
   const req = buildRequest(ok.message, ok.prior);
   const input = { message: ok.message, prior: ok.prior, system: req.system, text: req.text, schema: req.schema };
   /** @type {any} */ let raw;
-  try { raw = await withTimeout(Promise.resolve().then(() => providerOf(env, deps).classify(input)), deps.hoochatTimeoutMs || CONFIG.timeoutMs); }
+  const injected = !!(deps && deps.hoochatProvider);
+  try { raw = await withTimeout(Promise.resolve().then(() => providerOf(env, deps).classify(input)), deps.hoochatTimeoutMs || (injected ? CONFIG.timeoutMs : CONFIG.chainTimeoutMs)); }
   catch { log("hoochat.classify", { reason: "provider_error" }); return fb("provider_error", 200); }
   if (raw && raw.timeout === true && Object.keys(raw).length === 1) { log("hoochat.classify", { reason: "timeout" }); return fb("timeout", 200); }
-  if (raw && raw.ok === false) { log("hoochat.classify", { reason: "not_configured" }); return fb("not_configured", 200); }
+  if (raw && raw.ok === false) {
+    const why = CHAIN_REASONS.includes(raw.reason) ? raw.reason : "not_configured";
+    log("hoochat.classify", { reason: why });
+    return fb(why, 200);
+  }
   const v = validateVerdict(raw);
   if (!v) { log("hoochat.classify", { reason: "bad_output" }); return fb("bad_output", 200); }
   log("hoochat.classify", { reason: "ok", crisis: v.crisis });

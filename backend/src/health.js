@@ -15,7 +15,7 @@ export const MIGRATIONS = [
   "0014_leads_viewed.sql",
   "0015_merit.sql", "0016_merit_review.sql", "0017_tryon.sql", "0018_accounts.sql",
   "0019_merit_batches.sql", "0020_lead_notify.sql", "0021_seller.sql", "0022_gate_camera.sql",
-  "0023_beta_feedback.sql"
+  "0023_beta_feedback.sql", "0024_ai_admin.sql"
 ];
 /** Columns / tables added by migrations 0008 and later, with the migration that adds each (schema probe): a failing
  *  probe names exactly the migration that is missing. */
@@ -59,7 +59,11 @@ const PROBES = [
   ["0021_seller.sql", "SELECT hash, mime, data FROM seller_logos LIMIT 0"],
   ["0021_seller.sql", "SELECT lines_frozen_json, logo_hash FROM seller_docs LIMIT 0"],
   ["0022_gate_camera.sql", "SELECT site, plate, crop, received_at FROM gate_camera_events LIMIT 0"],
-  ["0023_beta_feedback.sql", "SELECT page, section, rating, text, lang, app_version, client_ts, created_at FROM beta_feedback LIMIT 0"]
+  ["0023_beta_feedback.sql", "SELECT page, section, rating, text, lang, app_version, client_ts, created_at FROM beta_feedback LIMIT 0"],
+  ["0024_ai_admin.sql", "SELECT id, type, enabled, model, timeout_ms, price_in, price_out, daily_cap, key_enc, last4, headers_enc FROM ai_admin_providers LIMIT 0"],
+  ["0024_ai_admin.sql", "SELECT feature, chain, global_daily_cap, breaker_n, breaker_minutes FROM ai_admin_routes LIMIT 0"],
+  ["0024_ai_admin.sql", "SELECT day, feature, provider_id, requests, failures, fallbacks, cost_micros, crisis FROM ai_admin_usage LIMIT 0"],
+  ["0024_ai_admin.sql", "SELECT provider_id, fails, open_until FROM ai_admin_breaker LIMIT 0"]
 ];
 
 /** @param {Env} env */

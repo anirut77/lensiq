@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy"
+  content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<title>AI หลังบ้าน (เจ้าของเท่านั้น)</title>
+<style>
+:root { color-scheme: light dark; --bg: #f6f7f9; --fg: #1d2330; --muted: #5b6475; --card: #fff; --line: #d6dae3; --accent: #1f5fbf; --bad: #b3261e; --ok: #1b7a3d; --warn-bg: #fff4d6; }
+@media (prefers-color-scheme: dark) {
+  :root { --bg: #14171d; --fg: #e8ebf2; --muted: #a2abbd; --card: #1d222b; --line: #333b49; --accent: #7ab0ff; --bad: #ff8a80; --ok: #6fd18c; --warn-bg: #3a3118; }
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--fg); font: 16px/1.5 system-ui, "Noto Sans Thai", "Sarabun", sans-serif; }
+main { max-width: 980px; margin: 0 auto; padding: 16px; }
+h1 { font-size: 1.4rem; margin: 8px 0; } h2 { font-size: 1.15rem; margin: 0 0 8px; }
+section, .card { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 14px; margin: 14px 0; }
+.note { background: var(--warn-bg); border-radius: 8px; padding: 10px 12px; margin: 8px 0; font-size: .92rem; }
+.muted { color: var(--muted); font-size: .9rem; }
+.bad { color: var(--bad); } .ok { color: var(--ok); }
+label { display: block; font-size: .88rem; color: var(--muted); margin-top: 8px; }
+input[type=text], input[type=number], input[type=password], select, textarea {
+  width: 100%; padding: 8px; border: 1px solid var(--line); border-radius: 6px; background: var(--bg); color: var(--fg); font: inherit;
+}
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 0 12px; }
+button { font: inherit; padding: 8px 14px; border-radius: 8px; border: 1px solid var(--line); background: var(--card); color: var(--fg); cursor: pointer; margin: 8px 8px 0 0; min-height: 40px; }
+button.primary { background: var(--accent); color: #fff; border-color: var(--accent); }
+button.danger { color: var(--bad); }
+table { width: 100%; border-collapse: collapse; font-size: .9rem; }
+th, td { text-align: right; padding: 6px 8px; border-bottom: 1px solid var(--line); }
+th:first-child, td:first-child { text-align: left; }
+[hidden] { display: none !important; }
+</style>
+</head>
+<body>
+<main>
+<h1>AI หลังบ้าน · AI admin</h1>
+<p class="muted">หน้านี้สำหรับเจ้าของเท่านั้น ไม่เชื่อมจากหน้าลูกค้า ใช้ได้เมื่อเข้าสู่ระบบหลังบ้านแล้ว (<a href="/admin.html">/admin.html</a>) · Owner only, not linked from customer pages.</p>
+<p id="aiStatus" role="status">กำลังโหลด… (Loading)</p>
+<noscript><p class="bad">ต้องเปิด JavaScript ในหน้านี้</p></noscript>
+
+<section id="aiAuth" hidden>
+<h2>ยังไม่ได้เข้าสู่ระบบ (Sign in)</h2>
+<p>เปิด <a href="/admin.html">/admin.html</a> เข้าสู่ระบบด้วยบัญชีเจ้าของ แล้วกลับมาหน้านี้ (ใช้เบราว์เซอร์เดียวกัน)</p>
+</section>
+
+<section id="aiMaster" hidden>
+<h2>กุญแจหลัก (Master key)</h2>
+<p id="aiMasterText"></p>
+</section>
+
+<div id="aiMain" hidden>
+<section>
+<h2>ยืนยันตัวตน (Confirm identity)</h2>
+<p class="muted">ก่อนแก้ค่า ให้ยืนยันรหัสผ่าน + รหัส 6 หลัก หนึ่งครั้ง (ใช้ได้ 5 นาที) · One confirmation opens a 5-minute window for edits (not for keys).</p>
+<div class="grid">
+<div><label for="aiReauthPw">รหัสผ่าน (Password)</label><input id="aiReauthPw" type="password" autocomplete="off"></div>
+<div><label for="aiReauthTotp">รหัส 6 หลัก (Code)</label><input id="aiReauthTotp" type="text" inputmode="numeric" maxlength="6" autocomplete="off"></div>
+</div>
+<button id="aiReauthBtn" class="primary" type="button">ยืนยัน (Confirm)</button>
+</section>
+
+<section>
+<h2>ผู้ให้บริการ AI (Providers)</h2>
+<div class="note">
+<strong>ข้อความลูกค้าถูกส่งไปต่างประเทศ</strong> (ผู้ให้บริการ AI ในต่างประเทศ) — อ่านข้อความของแต่ละรายด้านล่างก่อนเปิดใช้
+· each provider card says which country the text goes to. (FOR LAWYER: ทนายตรวจถ้อยคำก่อนเปิดใช้จริง)
+</div>
+<div class="note">
+<strong>Custom / Local AI:</strong> ต้องเป็น URL แบบ HTTPS ที่ Cloudflare เข้าถึงได้จากอินเทอร์เน็ต
+— Worker เข้า localhost หรือเครือข่ายในบ้านไม่ได้ ใช้ URL สาธารณะ หรือ Cloudflare Tunnel
+· The endpoint must be HTTPS and reachable from Cloudflare; private / local hosts are blocked.
+</div>
+<div class="note">ตั้ง timeout ของแต่ละรายให้สั้น (เช่น 1500 – 2500 ms) เมื่อมีหลายราย เพราะหน้าเว็บลูกค้ารอไม่นาน
+· Keep each timeout short when there are several providers. วงเงิน 0 = ไม่เรียกเลย (0 = nothing runs).</div>
+<div id="aiProviders"></div>
+<h2>เพิ่มผู้ให้บริการ (Add provider)</h2>
+<div class="grid">
+<div><label for="aiAddType">ชนิด (Type)</label><select id="aiAddType"></select></div>
+<div><label for="aiAddId">รหัสเรียก (id: a-z 0-9 -)</label><input id="aiAddId" type="text" maxlength="31" autocomplete="off"></div>
+<div id="aiAddUrlBox" hidden>
+<label for="aiAddUrl">Base URL (ต้องเป็น HTTPS สาธารณะ, ตัวอย่าง: ai.example.org/v1 ขึ้นต้นด้วย https)</label>
+<input id="aiAddUrl" type="text" maxlength="300" autocomplete="off">
+</div>
+<div id="aiAddWsBox" hidden><label for="aiAddWs">Workspace id</label><input id="aiAddWs" type="text" maxlength="64" autocomplete="off"></div>
+</div>
+<button id="aiAddBtn" class="primary" type="button">เพิ่ม (Add)</button>
+</section>
+
+<section>
+<h2>ลำดับสำรอง (Fallback chain) · hoochat_classify</h2>
+<p class="muted">รายที่ 1 ตอบก่อน ถ้าล้มเหลว/เกินวงเงิน/พักอยู่ จะไปรายถัดไป ถ้าทุกรายใช้ไม่ได้ เว็บใช้กฎของเว็บ + เบอร์สายด่วน · 1st answers first; all down means rules + helpline.</p>
+<div id="aiChain" class="grid"></div>
+<div class="grid">
+<div><label for="aiGlobalCap">วงเงินรวมต่อวัน (Global daily cap, 0 = ไม่เรียก)</label><input id="aiGlobalCap" type="number" min="0" step="1"></div>
+<div><label for="aiBreakerN">ล้มเหลวกี่ครั้งติดกันถึงพัก (Breaker N)</label><input id="aiBreakerN" type="number" min="1" max="20" step="1"></div>
+<div><label for="aiBreakerMin">พักกี่นาที (Breaker minutes)</label><input id="aiBreakerMin" type="number" min="1" max="1440" step="1"></div>
+</div>
+<button id="aiRouteBtn" class="primary" type="button">บันทึกลำดับ (Save chain)</button>
+</section>
+
+<section>
+<h2>สรุป (Dashboard)</h2>
+<label for="aiDays">ย้อนหลัง (Days)</label>
+<select id="aiDays"></select>
+<div id="aiDash"></div>
+</section>
+</div>
+
+<section id="aiSecret" hidden>
+<h2 id="aiSecretTitle">ตั้งกุญแจ (Set key)</h2>
+<p class="muted">กุญแจถูกเข้ารหัสในฐานข้อมูล ไม่ถูกส่งกลับมาแสดง (เห็นแค่ 4 ตัวท้าย) · Stored encrypted, never shown again.</p>
+<label for="aiKey">กุญแจ API (API key)</label>
+<input id="aiKey" type="password" autocomplete="off" spellcheck="false">
+<div id="aiHeadersBox" hidden>
+<label for="aiHeaders">Header เพิ่มเติม (Extra headers: ชื่อ: ค่า ต่อบรรทัด, สูงสุด 8)</label>
+<textarea id="aiHeaders" rows="3" autocomplete="off" spellcheck="false"></textarea>
+</div>
+<div class="grid">
+<div><label for="aiPw">รหัสผ่าน (Password)</label><input id="aiPw" type="password" autocomplete="off"></div>
+<div><label for="aiTotp">รหัส 6 หลักใหม่ (Fresh code)</label><input id="aiTotp" type="text" inputmode="numeric" maxlength="6" autocomplete="off"></div>
+</div>
+<button id="aiSecretSave" class="primary" type="button">บันทึก (Save)</button>
+<button id="aiSecretCancel" type="button">ยกเลิก (Cancel)</button>
+</section>
+</main>
+<script src="/admin/ai.js" defer></script>
+</body>
+</html>

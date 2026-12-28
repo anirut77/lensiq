@@ -23,6 +23,15 @@
     zh: "您的消息会被发送处理，以便理解您的问题，不会被保存。"
   };
   var NOTICE_FOR_LAWYER = true;
+  /** FOR LAWYER (lane H8, owner entry 227): the notice for the owner AI admin, where the message may go to several AI providers abroad.
+   *  It makes no "not stored" promise (each provider has its own retention). notice() returns it; the old NOTICE constant stays untouched
+   *  (pinned by test C7). The page still has to show it before the first send: a go-live step (entry 228 a), this module is not loaded yet. */
+  var NOTICE_ABROAD = {
+    th: "ข้อความของคุณจะถูกส่งไปประมวลผลโดยผู้ให้บริการ AI ในต่างประเทศ เพื่อช่วยทำความเข้าใจคำถามเท่านั้น ผู้ให้บริการแต่ละรายมีนโยบายข้อมูลของตนเอง",
+    en: "Your message is sent to AI service providers abroad, only to help understand your question. Each provider has its own data policy.",
+    zh: "您的消息将发送给境外的 AI 服务提供商处理，仅用于理解您的问题。各服务提供商有各自的数据政策。"
+  };
+  var NOTICE_ABROAD_FOR_LAWYER = true;
   var ID_RE = /^[a-z][a-z0-9_]*\.[a-z0-9_]+$/;
   var KEYS = ["confidence", "crisis", "distress", "intent"];
 
@@ -101,9 +110,10 @@
         return { source: "ai", fail: null, crisis: v.crisis, distress: v.distress, intent: intent, confidence: v.confidence, helpline: v.crisis || v.distress };
       }, function () { clearTimeout(timer); return rulesOnly(false, "network", t); });
     }
-    return { enabled: enabled, verdict: verdict, used: function () { return sent; }, notice: function (lang) { return NOTICE[lang] || NOTICE.th; } };
+    return { enabled: enabled, verdict: verdict, used: function () { return sent; }, notice: function (lang) { return NOTICE_ABROAD[lang] || NOTICE_ABROAD.th; } };
   }
 
-  var api = { create: create, validate: validate, heavyCue: heavyCue, CONFIG: CONFIG, NOTICE: NOTICE, NOTICE_FOR_LAWYER: NOTICE_FOR_LAWYER, AI_CLASSIFY_ON: AI_CLASSIFY_ON };
+  var api = { create: create, validate: validate, heavyCue: heavyCue, CONFIG: CONFIG, NOTICE: NOTICE, NOTICE_FOR_LAWYER: NOTICE_FOR_LAWYER,
+    NOTICE_ABROAD: NOTICE_ABROAD, NOTICE_ABROAD_FOR_LAWYER: NOTICE_ABROAD_FOR_LAWYER, AI_CLASSIFY_ON: AI_CLASSIFY_ON };
   if (isNode) module.exports = api; else root.LQHooAiClass = api;
 })(typeof window !== "undefined" ? window : globalThis);
