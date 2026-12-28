@@ -133,7 +133,7 @@
     const BOX = { relInk: 1.05, relAmb: 0.95, lineMin: 0.03, lineK: 1.6, narrowMax: 99, shadeEdge: 0.1, fitKeep: 0.75, brightClamp: 0,
       grainMax: 0.048, absFaint: 0.09, mark: 0.04, solid: 0.3, cancel: 0.8, ringInk: 0.28, ringFaint: 0.13, ring: 8, ringAmb: 5,
       noisyGrain: 0.04, noisyLine: 0.25, weakRel: 1.5, lightRL: 2 / 3,
-      faintK: 5, sigX: 0.0015, sigR: 0.0006, floor: 0.15, vouchX: 1.27, vouchR: 0.42, layoutMin: 0.17, ringFaintN: 8, ringFaintDirs: 2 };
+      faintK: 5, sigX: 0.0015, sigR: 0.0006, floor: 0.15, vouchX: 1.27, vouchR: 0.42, layoutMin: 0.17, ringFaintN: 8, ringFaintDirs: 2, ringSoftR: 0.6, ringSoftN: 3 };
     const PPM_MIN = 3.2;
     function boxFeatures(gray, w, h, H, b, ringMax) {
       const s = b.s, at = (u, v) => { const [x, y] = apply(H, b.x + u, b.y + v); return sample(gray, w, h, x, y); };
@@ -460,6 +460,9 @@
         // BOX.ringFaintDirs sides, is the shape of a light circle drawn round the box, whatever the noise of this photo (a
         // grainy photo lifts tr over a 15 % circle whose weakest side sinks into the noise; never seen round an empty box)
         if (k === "E" && f.ringF >= BOX.ringFaintN && f.dirsF >= BOX.ringFaintDirs) k = "L";
+        // O2 (owner entry 229): the weakest side of a faint circle can sink into this photo's grain (lr under tr) while its ring
+        // score is still over BOX.ringSoftR of tr and faint ink lies in BOX.ringSoftN sectors; no threshold moved (tr is as before)
+        if (k === "E" && f.lr >= BOX.ringSoftR * fz.tr && f.ringF >= BOX.ringSoftN) k = "L";
         // any photo: a mark only just past the ink yardstick (rel < weakRel) whose strokes are under two thirds as dark
         // as the printed border (relLine < lightRL) is a light pencil stroke, not a pen / dark pencil answer: "too light"
         if (k === "M" && f.rel < BOX.weakRel && f.relLine < BOX.lightRL && f.cK < BOX.solid && !(f.ring >= BOX.ring && f.dirs >= 4)) return "L";
