@@ -1,0 +1,17 @@
+# locked 2026-12-28T04:22:55Z (tools/eval-guard.mjs lock, 8 files)
+6459ca6bf21f853949aee3460ef844a9d495819a254e0611fe9b44e5d17c1ba7  hoochat-crisisnet-1228c.test.js
+e76a97aef58fc2300abf95c0775aa3fa8ba128c91ee48a85a1df01c4afebe3fa  crisisnet-dev-A.txt
+989450565b8e8bca5c5add59b3b75b057b53634a1d048a045dc76403968dee98  crisisnet-dev-B.txt
+df6054297ee52b3a3b25a250416aec6c654025810e43a5bb32acf3ba02a6cfb8  crisisnet-dev-C.txt
+fc9de8863ad073e985ba55605422cacd01b3b6a7d315e62688df099e44b9e73a  crisisnet-dev-D.txt
+eab9049ea688fca0a7c62d101cdd93bb30e7c99f419cf2927a06b08643e51f6c  crisisnet-dev-E.txt
+404470a591f5576d44131f3ea8258a1cbcf152ca7fe5d03104d691b673564902  crisisnet-dev-F.txt
+04139e3ff9275e1a2b2f950755527b998b3a03a2d7586347df1a7ce0593781f0  NOTE.txt
+6459ca6bf21f853949aee3460ef844a9d495819a254e0611fe9b44e5d17c1ba7  tests/unit/hoochat-crisisnet-1228c.test.js  # repo file (same commit as lock 2026-12-28T04:22:55Z; field: ~/LENSIQ-field/evals/hoochat-crisisnet-1228c/hoochat-crisisnet-1228c.test.js)
+e76a97aef58fc2300abf95c0775aa3fa8ba128c91ee48a85a1df01c4afebe3fa  tests/unit/crisisnet-sets/crisisnet-dev-A.txt  # repo file (same commit as lock 2026-12-28T04:22:55Z; field: ~/LENSIQ-field/evals/hoochat-crisisnet-1228c/crisisnet-dev-A.txt)
+989450565b8e8bca5c5add59b3b75b057b53634a1d048a045dc76403968dee98  tests/unit/crisisnet-sets/crisisnet-dev-B.txt  # repo file (same commit as lock 2026-12-28T04:22:55Z; field: ~/LENSIQ-field/evals/hoochat-crisisnet-1228c/crisisnet-dev-B.txt)
+df6054297ee52b3a3b25a250416aec6c654025810e43a5bb32acf3ba02a6cfb8  tests/unit/crisisnet-sets/crisisnet-dev-C.txt  # repo file (same commit as lock 2026-12-28T04:22:55Z; field: ~/LENSIQ-field/evals/hoochat-crisisnet-1228c/crisisnet-dev-C.txt)
+fc9de8863ad073e985ba55605422cacd01b3b6a7d315e62688df099e44b9e73a  tests/unit/crisisnet-sets/crisisnet-dev-D.txt  # repo file (same commit as lock 2026-12-28T04:22:55Z; field: ~/LENSIQ-field/evals/hoochat-crisisnet-1228c/crisisnet-dev-D.txt)
+eab9049ea688fca0a7c62d101cdd93bb30e7c99f419cf2927a06b08643e51f6c  tests/unit/crisisnet-sets/crisisnet-dev-E.txt  # repo file (same commit as lock 2026-12-28T04:22:55Z; field: ~/LENSIQ-field/evals/hoochat-crisisnet-1228c/crisisnet-dev-E.txt)
+404470a591f5576d44131f3ea8258a1cbcf152ca7fe5d03104d691b673564902  tests/unit/crisisnet-sets/crisisnet-dev-F.txt  # repo file (same commit as lock 2026-12-28T04:22:55Z; field: ~/LENSIQ-field/evals/hoochat-crisisnet-1228c/crisisnet-dev-F.txt)
+# field only NOTE.txt (lock 2026-12-28T04:22:55Z: no repo file uses it)
