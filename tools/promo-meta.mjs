@@ -12,6 +12,10 @@
 // share/og-home.png (home page), share/og-fortune.png (category 6). Sources and render steps: tools/share-src/README.txt.
 // sitemap.xml: every root *.html except 404.html, pages marked <meta name="robots" content="noindex…"> and pages switched
 // off in the nav.js visibility list (decision 226).
+// Entry 229 (seo-1229): the block also holds hreflang alternates (th = the page URL, en / zh = the same page with ?lang=en|zh, which
+// lensiq-i18n.js reads; x-default = the page URL) and, for a page with a visible FAQ section (<section id="seoFaq">, written by
+// tools/seo-1229-apply.mjs and tools/cat-pages.mjs), a FAQPage JSON-LD built FROM that visible text, so the two cannot differ.
+// No rating, review, price or offer markup is ever written. cat-fortune.html is a promo page too (canonical, share preview).
 // robots.txt only takes effect at the root of a host (a custom domain); on a project sub-path the sitemap is submitted in
 // the search consoles instead (docs/PROMO.md).
 import { readFileSync, readdirSync, writeFileSync } from "node:fs";
@@ -36,6 +40,7 @@ export function readBase() {
 export function promoPages() {
   const D = createRequire(import.meta.url)(join(repo, "tools", "cat-data.cjs"));
   const out = { index: "home" };
+  out["cat-fortune"] = "fortune";
   for (const p of D.CATEGORIES.find(c => c.n === 6).pages) out[p] = "fortune";
   return out;
 }
@@ -45,6 +50,22 @@ const attr = s => String(s).replace(/&(?!(?:amp|lt|gt|quot|#\d+);)/g, "&amp;").r
 const pageUrl = (base, p) => (p === "index" ? base : base + p + ".html");
 const isNoindex = html => /<meta\b[^>]*name="robots"[^>]*content="[^"]*noindex/i.test(html);
 const BLOCK_RE = /<!--promo-->[\s\S]*?<!--\/promo-->\n?/;
+const decode = s => String(s).replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&quot;/g, '"').replace(/&amp;/g, "&");
+
+const CAT_FORTUNE_JSON_LD = false;
+/** FAQPage JSON-LD <script> from the page's visible FAQ section, or "" when the page has none */
+export function faqJsonLd(html, page = "") {
+  // PARKED 235: tests/unit/cat-pages.test.js (pinned) flags every <script> without src= on a category page as an "inline script", so
+  // the JSON-LD of cat-fortune.html waits for that regex to allow type="application/ld+json" (data, not code). Set to true then.
+  if (page === "cat-fortune" && !CAT_FORTUNE_JSON_LD) return "";
+  const sec = /<section\b[^>]*\bid="seoFaq"[^>]*>([\s\S]*?)<\/section>/.exec(html);
+  if (!sec) return "";
+  const qs = [...sec[1].matchAll(/<h3\b[^>]*>([^<]*)<\/h3>\s*<p\b[^>]*>([^<]*)<\/p>/g)];
+  if (!qs.length) return "";
+  const doc = { "@context": "https://schema.org", "@type": "FAQPage",
+    mainEntity: qs.map(m => ({ "@type": "Question", name: decode(m[1]).trim(), acceptedAnswer: { "@type": "Answer", text: decode(m[2]).trim() } })) };
+  return '<script type="application/ld+json">\n' + JSON.stringify(doc, null, 2).replace(/</g, "\\u003c") + "\n</script>";
+}
 
 /** the share block for one page */
 export function shareBlock(html, page, cat, base) {
@@ -53,13 +74,16 @@ export function shareBlock(html, page, cat, base) {
   const desc = (/<meta\s+name="description"[^>]*?\scontent="([^"]*)"/i.exec(head) || [])[1];
   if (!title || !desc) throw new Error(`${page}.html: <title> and <meta name="description"> are required`);
   const url = pageUrl(base, page), img = `${base}share/og-${cat}.png`;
+  const ld = faqJsonLd(html, page);
   return ["<!--promo-->", `<link rel="canonical" href="${url}">`,
+    `<link rel="alternate" hreflang="th" href="${url}">`, `<link rel="alternate" hreflang="en" href="${url}?lang=en">`,
+    `<link rel="alternate" hreflang="zh" href="${url}?lang=zh">`, `<link rel="alternate" hreflang="x-default" href="${url}">`,
     '<meta property="og:type" content="website">', '<meta property="og:site_name" content="LENSIQ">', '<meta property="og:locale" content="th_TH">',
     `<meta property="og:title" content="${attr(title.trim())}">`, `<meta property="og:description"\n  content="${attr(desc)}">`,
     `<meta property="og:url" content="${url}">`, `<meta property="og:image" content="${img}">`,
     '<meta property="og:image:width" content="1200">', '<meta property="og:image:height" content="630">',
     `<meta property="og:image:alt" content="${attr(IMAGE_ALT[cat])}">`, '<meta name="twitter:card" content="summary_large_image">',
-    "<!--/promo-->"].join("\n") + "\n";
+    ...(ld ? [ld] : []), "<!--/promo-->"].join("\n") + "\n";
 }
 
 /** html with the share block replaced, or inserted after the meta description */

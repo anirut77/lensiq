@@ -101,3 +101,20 @@
   "zodiac.src.2": "Krungsri 大城银行：2026 年哪些生肖犯太岁（泰文）",
   "zodiac.src.3": "Jean Meeus，Astronomical Algorithms（朔日与春节的计算，与“生辰八字”页共用）"
 } });
+/* seo-faq-1229: text of the visible FAQ block (tools/seo-1229-data.mjs) */
+(function (root) {
+  "use strict";
+  var dict = {
+    "zh": {
+      "seo.faq.h": "常见问题",
+      "seo.zodiac.q1": "查犯太岁需要知道什么？",
+      "seo.zodiac.a1": "出生的生肖年和想查看的年份。",
+      "seo.zodiac.q2": "怎样看生肖配对？",
+      "seo.zodiac.a2": "对照两个人的生肖年。",
+      "seo.zodiac.q3": "犯太岁的年份要避免开始新事物吗？",
+      "seo.zodiac.a3": "不必，应同时考虑自身准备情况和实际状况。"
+    }
+  };
+  if (root.LQI18N && typeof root.LQI18N.add === "function") root.LQI18N.add(dict);
+  else (root.LQI18N_Q = root.LQI18N_Q || []).push(dict);
+})(typeof window !== "undefined" ? window : globalThis);

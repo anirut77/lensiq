@@ -251,3 +251,20 @@
   else (root.LQI18N_Q = root.LQI18N_Q || []).push(dict);
   if (typeof module === "object" && module.exports) module.exports = dict;
 })(typeof window !== "undefined" ? window : globalThis);
+/* seo-faq-1229: text of the visible FAQ block (tools/seo-1229-data.mjs) */
+(function (root) {
+  "use strict";
+  var dict = {
+    "en": {
+      "seo.faq.h": "Frequently asked questions",
+      "seo.fengshui.q1": "What is the Gua number for?",
+      "seo.fengshui.a1": "It is used to match directions according to feng shui belief.",
+      "seo.fengshui.q2": "Can I reuse last year's annual star chart?",
+      "seo.fengshui.a2": "Use the stated year, because the chart changes every year.",
+      "seo.fengshui.q3": "Do I have to rebuild my home to change direction?",
+      "seo.fengshui.a3": "Not necessarily. Try moving small items first."
+    }
+  };
+  if (root.LQI18N && typeof root.LQI18N.add === "function") root.LQI18N.add(dict);
+  else (root.LQI18N_Q = root.LQI18N_Q || []).push(dict);
+})(typeof window !== "undefined" ? window : globalThis);

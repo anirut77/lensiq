@@ -75,3 +75,20 @@
   };
   if (typeof module === "object" && module.exports) module.exports = dict;
 })(typeof window !== "undefined" ? window : globalThis);
+/* seo-faq-1229: text of the visible FAQ block (tools/seo-1229-data.mjs) */
+(function (root) {
+  "use strict";
+  var dict = {
+    "zh": {
+      "seo.faq.h": "常见问题",
+      "seo.dream.q1": "只记得一部分梦也能解读吗？",
+      "seo.dream.a1": "可以，从记得最清楚的部分开始。",
+      "seo.dream.q2": "噩梦会成真吗？",
+      "seo.dream.a2": "梦境无法预先证实任何事件。",
+      "seo.dream.q3": "有梦中得来的幸运号码吗？",
+      "seo.dream.a3": "本页只解释象征意义，不提供下注号码。"
+    }
+  };
+  if (root.LQI18N && typeof root.LQI18N.add === "function") root.LQI18N.add(dict);
+  else (root.LQI18N_Q = root.LQI18N_Q || []).push(dict);
+})(typeof window !== "undefined" ? window : globalThis);

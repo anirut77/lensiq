@@ -96,3 +96,20 @@
   else (root.LQI18N_Q = root.LQI18N_Q || []).push(dict);
   if (typeof module === "object" && module.exports) module.exports = dict;
 })(typeof window !== "undefined" ? window : globalThis);
+/* seo-faq-1229: text of the visible FAQ block (tools/seo-1229-data.mjs) */
+(function (root) {
+  "use strict";
+  var dict = {
+    "zh": {
+      "seo.faq.h": "常见问题",
+      "seo.fortune.q1": "从哪里开始比较好？",
+      "seo.fortune.a1": "如果知道出生日期，可以先从生日运势看整体概况。",
+      "seo.fortune.q2": "不知道出生时间可以玩什么？",
+      "seo.fortune.a2": "可以试试抽牌或讲述梦境。",
+      "seo.fortune.q3": "每次都要打开摄像头吗？",
+      "seo.fortune.a3": "不需要。塔罗和易经页面无需拍照即可使用。"
+    }
+  };
+  if (root.LQI18N && typeof root.LQI18N.add === "function") root.LQI18N.add(dict);
+  else (root.LQI18N_Q = root.LQI18N_Q || []).push(dict);
+})(typeof window !== "undefined" ? window : globalThis);

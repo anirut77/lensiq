@@ -131,3 +131,20 @@
   "rp.err.busy": "核验过于频繁，请稍后再试",
   "rp.err.check": "核验额度失败，未使用额度，请重试"
 } });
+/* seo-faq-1229: text of the visible FAQ block (tools/seo-1229-data.mjs) */
+(function (root) {
+  "use strict";
+  var dict = {
+    "zh": {
+      "seo.faq.h": "常见问题",
+      "seo.report.q1": "想看整体概况该选什么？",
+      "seo.report.a1": "选择多学问的基础报告。",
+      "seo.report.q2": "有适合两个人的报告吗？",
+      "seo.report.a2": "有，双人运势报告。",
+      "seo.report.q3": "可以保存起来以后再看吗？",
+      "seo.report.a3": "可以保存为 PDF 或打印。"
+    }
+  };
+  if (root.LQI18N && typeof root.LQI18N.add === "function") root.LQI18N.add(dict);
+  else (root.LQI18N_Q = root.LQI18N_Q || []).push(dict);
+})(typeof window !== "undefined" ? window : globalThis);

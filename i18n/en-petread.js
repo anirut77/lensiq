@@ -89,3 +89,20 @@
   "pet.z.req": "(required)",
   "pet.z.opt": "(optional)"
 } });
+/* seo-faq-1229: text of the visible FAQ block (tools/seo-1229-data.mjs) */
+(function (root) {
+  "use strict";
+  var dict = {
+    "en": {
+      "seo.faq.h": "Frequently asked questions",
+      "seo.petread.q1": "Which animals are supported?",
+      "seo.petread.a1": "Dogs and cats.",
+      "seo.petread.q2": "What information is needed?",
+      "seo.petread.a2": "A photo of your pet and the traits you choose from what you observe.",
+      "seo.petread.q3": "Can it replace watching my pet's behaviour?",
+      "seo.petread.a3": "No. Rely on your pet's real behaviour first."
+    }
+  };
+  if (root.LQI18N && typeof root.LQI18N.add === "function") root.LQI18N.add(dict);
+  else (root.LQI18N_Q = root.LQI18N_Q || []).push(dict);
+})(typeof window !== "undefined" ? window : globalThis);

@@ -44,5 +44,12 @@
   "cat.studio.name": "Studio & Media",
   "cat.studio.intro": "Portrait and ID photo studio, event photo booth, booth analytics and document conversion.",
   "cat.studio.title": "Studio & Media | LENSIQ",
-  "cat.studio.count": "4 tools"
+  "cat.studio.count": "4 tools",
+  "seo.faq.h": "Frequently asked questions",
+  "seo.cat_fortune.q1": "Which one shows the star of my birth day?",
+  "seo.cat_fortune.a1": "Start with Thai Taksa.",
+  "seo.cat_fortune.q2": "Which page covers the Chinese elements?",
+  "seo.cat_fortune.a2": "Choose Bazi to read the five-element chart.",
+  "seo.cat_fortune.q3": "What do I use to pick a day to open a shop?",
+  "seo.cat_fortune.a3": "Go to the auspicious-day planner and compare it with the days you are ready."
 } });

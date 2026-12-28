@@ -100,3 +100,20 @@
   "zodiac.src.2": "Krungsri Bank: Which zodiac animals clash with Tai Sui in 2026 (in Thai)",
   "zodiac.src.3": "Jean Meeus, Astronomical Algorithms (new moon and Chinese New Year calculations, shared with the Birth-date Horoscope page)"
 } });
+/* seo-faq-1229: text of the visible FAQ block (tools/seo-1229-data.mjs) */
+(function (root) {
+  "use strict";
+  var dict = {
+    "en": {
+      "seo.faq.h": "Frequently asked questions",
+      "seo.zodiac.q1": "What do I need to know to check a clash year?",
+      "seo.zodiac.a1": "Your birth zodiac year and the year you want to check.",
+      "seo.zodiac.q2": "How do I check a compatible pair?",
+      "seo.zodiac.a2": "Compare the zodiac years of both people.",
+      "seo.zodiac.q3": "Should I avoid starting anything new in a clash year?",
+      "seo.zodiac.a3": "Not necessarily. Consider your readiness and the facts as well."
+    }
+  };
+  if (root.LQI18N && typeof root.LQI18N.add === "function") root.LQI18N.add(dict);
+  else (root.LQI18N_Q = root.LQI18N_Q || []).push(dict);
+})(typeof window !== "undefined" ? window : globalThis);
