@@ -55,7 +55,7 @@ const decode = s => String(s).replace(/&lt;/g, "<").replace(/&gt;/g, ">").replac
 const CAT_FORTUNE_JSON_LD = false;
 /** FAQPage JSON-LD <script> from the page's visible FAQ section, or "" when the page has none */
 export function faqJsonLd(html, page = "") {
-  // PARKED 235: tests/unit/cat-pages.test.js (pinned) flags every <script> without src= on a category page as an "inline script", so
+  // PARKED 236: tests/unit/cat-pages.test.js (pinned) flags every <script> without src= on a category page as an "inline script", so
   // the JSON-LD of cat-fortune.html waits for that regex to allow type="application/ld+json" (data, not code). Set to true then.
   if (page === "cat-fortune" && !CAT_FORTUNE_JSON_LD) return "";
   const sec = /<section\b[^>]*\bid="seoFaq"[^>]*>([\s\S]*?)<\/section>/.exec(html);
