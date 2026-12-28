@@ -89,3 +89,20 @@
   "pet.z.req": "（必选）",
   "pet.z.opt": "（可选）"
 } });
+/* seo-faq-1229: text of the visible FAQ block (tools/seo-1229-data.mjs) */
+(function (root) {
+  "use strict";
+  var dict = {
+    "zh": {
+      "seo.faq.h": "常见问题",
+      "seo.petread.q1": "支持哪些动物？",
+      "seo.petread.a1": "狗和猫。",
+      "seo.petread.q2": "需要提供什么信息？",
+      "seo.petread.a2": "宠物的照片，以及根据观察选择的特征。",
+      "seo.petread.q3": "能代替观察宠物的行为吗？",
+      "seo.petread.a3": "不能，应以宠物的真实行为为准。"
+    }
+  };
+  if (root.LQI18N && typeof root.LQI18N.add === "function") root.LQI18N.add(dict);
+  else (root.LQI18N_Q = root.LQI18N_Q || []).push(dict);
+})(typeof window !== "undefined" ? window : globalThis);

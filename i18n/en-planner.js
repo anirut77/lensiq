@@ -153,3 +153,20 @@
   "pl.why.work": "Texts on starting work favour Monday and Thursday (teachers' day); some also favour Wednesday. This page also looks at the waxing moon, then compares each day with your birth weekday.",
   "pl.emptyOwner": "This occasion follows the owner's birth weekday. Enter a birth weekday in the owner section, then search again."
 } });
+/* seo-faq-1229: text of the visible FAQ block (tools/seo-1229-data.mjs) */
+(function (root) {
+  "use strict";
+  var dict = {
+    "en": {
+      "seo.faq.h": "Frequently asked questions",
+      "seo.planner.q1": "What occasions can I pick a day for?",
+      "seo.planner.a1": "Moving into a new home, opening a shop or starting work.",
+      "seo.planner.q2": "Can I keep the days I choose?",
+      "seo.planner.a2": "You can save them to your calendar.",
+      "seo.planner.q3": "What if a good day falls on a day I cannot do it?",
+      "seo.planner.a3": "Choose a day when the people and the place are ready first."
+    }
+  };
+  if (root.LQI18N && typeof root.LQI18N.add === "function") root.LQI18N.add(dict);
+  else (root.LQI18N_Q = root.LQI18N_Q || []).push(dict);
+})(typeof window !== "undefined" ? window : globalThis);

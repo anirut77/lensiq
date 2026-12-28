@@ -120,5 +120,14 @@
   "call.samaritans.go": "拨打 02 113 6789",
   "call.samaritans.sub": "倾听热线，12:00–22:00",
   "call.samaritans.org": "泰国撒玛利亚会（Samaritans of Thailand）",
-  "help.line.note": "目前没有经核实的泰国中文热线；不在泰国时请拨打当地紧急电话。"
+  "help.line.note": "目前没有经核实的泰国中文热线；不在泰国时请拨打当地紧急电话。",
+  /* seo-faq-1229 keys */
+  "seo.faq.h": "常见问题",
+  "seo.luckycolor.q1": "颜色可以看哪些方面？",
+  "seo.luckycolor.a1": "工作、财务和感情。",
+  "seo.luckycolor.q2": "为什么颜色每天都变？",
+  "seo.luckycolor.a2": "这张表按塔克萨流运的规则依日期而定。",
+  "seo.luckycolor.q3": "没有对应颜色的衣服怎么办？",
+  "seo.luckycolor.a3": "可以用相近颜色的配饰，或选自己穿着有自信的衣服。"
+  /* /seo-faq-1229 */
 } });

@@ -251,3 +251,20 @@
   else (root.LQI18N_Q = root.LQI18N_Q || []).push(dict);
   if (typeof module === "object" && module.exports) module.exports = dict;
 })(typeof window !== "undefined" ? window : globalThis);
+/* seo-faq-1229: text of the visible FAQ block (tools/seo-1229-data.mjs) */
+(function (root) {
+  "use strict";
+  var dict = {
+    "zh": {
+      "seo.faq.h": "常见问题",
+      "seo.fengshui.q1": "命卦数字有什么用？",
+      "seo.fengshui.a1": "按风水观念用来对照方位。",
+      "seo.fengshui.q2": "可以沿用往年的流年飞星图吗？",
+      "seo.fengshui.a2": "应看指定年份，因为飞星图每年不同。",
+      "seo.fengshui.q3": "需要拆改房子来改变方位吗？",
+      "seo.fengshui.a3": "不必，可以先从挪动小物件开始。"
+    }
+  };
+  if (root.LQI18N && typeof root.LQI18N.add === "function") root.LQI18N.add(dict);
+  else (root.LQI18N_Q = root.LQI18N_Q || []).push(dict);
+})(typeof window !== "undefined" ? window : globalThis);

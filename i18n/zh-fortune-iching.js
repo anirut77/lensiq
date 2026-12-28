@@ -132,3 +132,20 @@
   "iching.kw.57": "柔和|持续|温和的影响", "iching.kw.58": "快乐|交谈|友谊", "iching.kw.59": "放松|重新凝聚|释放压力", "iching.kw.60": "界限|适度|纪律",
   "iching.kw.61": "真诚|信任|心心相印", "iching.kw.62": "小事重要|谦虚|一步一步", "iching.kw.63": "成功|守住|留意细节", "iching.kw.64": "接近成功|希望|收尾细心"
 } });
+/* seo-faq-1229: text of the visible FAQ block (tools/seo-1229-data.mjs) */
+(function (root) {
+  "use strict";
+  var dict = {
+    "zh": {
+      "seo.faq.h": "常见问题",
+      "seo.iching.q1": "应该怎么提问？",
+      "seo.iching.a1": "可以问还有什么值得多考虑的。",
+      "seo.iching.q2": "为什么要掷六次？",
+      "seo.iching.a2": "每掷一次得一爻，凑满六爻。",
+      "seo.iching.q3": "变爻是什么？",
+      "seo.iching.a3": "在解读下一卦时阴阳互换的那一爻。"
+    }
+  };
+  if (root.LQI18N && typeof root.LQI18N.add === "function") root.LQI18N.add(dict);
+  else (root.LQI18N_Q = root.LQI18N_Q || []).push(dict);
+})(typeof window !== "undefined" ? window : globalThis);

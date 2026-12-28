@@ -49,3 +49,20 @@
   else (root.LQI18N_Q = root.LQI18N_Q || []).push(dict);
   if (typeof module === "object" && module.exports) module.exports = dict;
 })(typeof window !== "undefined" ? window : globalThis);
+/* seo-faq-1229: text of the visible FAQ block (tools/seo-1229-data.mjs) */
+(function (root) {
+  "use strict";
+  var dict = {
+    "en": {
+      "seo.faq.h": "Frequently asked questions",
+      "seo.dream.q1": "Can I read a dream I only partly remember?",
+      "seo.dream.a1": "Yes. Start with what you remember most clearly.",
+      "seo.dream.q2": "Will a bad dream come true?",
+      "seo.dream.a2": "A dream cannot confirm what will happen.",
+      "seo.dream.q3": "Are there lucky numbers from dreams?",
+      "seo.dream.a3": "This page explains symbols and gives no betting numbers."
+    }
+  };
+  if (root.LQI18N && typeof root.LQI18N.add === "function") root.LQI18N.add(dict);
+  else (root.LQI18N_Q = root.LQI18N_Q || []).push(dict);
+})(typeof window !== "undefined" ? window : globalThis);

@@ -243,3 +243,20 @@
   if (root.LQI18N && root.LQI18N.add) root.LQI18N.add(dict);
   else { (root.LQI18N_Q = root.LQI18N_Q || []).push(dict); (root.LQI18N_PENDING = root.LQI18N_PENDING || []).push(dict); }
 })(typeof window !== "undefined" ? window : globalThis);
+/* seo-faq-1229: text of the visible FAQ block (tools/seo-1229-data.mjs) */
+(function (root) {
+  "use strict";
+  var dict = {
+    "en": {
+      "seo.faq.h": "Frequently asked questions",
+      "seo.horoscope.q1": "What information does the birthday reading use?",
+      "seo.horoscope.a1": "It starts with the day, month and year of birth.",
+      "seo.horoscope.q2": "How does the base chart differ from today's reading?",
+      "seo.horoscope.a2": "The base chart gives an overview; today's reading focuses on a single day.",
+      "seo.horoscope.q3": "Why do the traditions read differently?",
+      "seo.horoscope.a3": "Each tradition uses its own calendar and way of interpreting."
+    }
+  };
+  if (root.LQI18N && typeof root.LQI18N.add === "function") root.LQI18N.add(dict);
+  else (root.LQI18N_Q = root.LQI18N_Q || []).push(dict);
+})(typeof window !== "undefined" ? window : globalThis);

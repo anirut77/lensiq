@@ -87,3 +87,71 @@
   "กรุณาเลือกเดือน": "请选择月份",
   "วันที่ไม่ถูกต้องสำหรับเดือนนี้": "这个月没有这一天，请重新选择",
 } });
+/* seo-faq-1229: text of the visible FAQ block (tools/seo-1229-data.mjs) */
+(function (root) {
+  "use strict";
+  var dict = {
+    "zh": {
+      "seo.faq.h": "常见问题",
+      "seo.bazi.q1": "四柱是什么意思？",
+      "seo.bazi.a1": "指出生的年柱、月柱、日柱和时柱。",
+      "seo.bazi.q2": "为什么叫八字？",
+      "seo.bazi.a2": "每一柱有两个字，合起来共八个字。",
+      "seo.bazi.q3": "十年大运是什么？",
+      "seo.bazi.a3": "典籍用来把解读按每十年划分的时间段。"
+    }
+  };
+  if (root.LQI18N && typeof root.LQI18N.add === "function") root.LQI18N.add(dict);
+  else (root.LQI18N_Q = root.LQI18N_Q || []).push(dict);
+})(typeof window !== "undefined" ? window : globalThis);
+/* seo-faq-1229: text of the visible FAQ block (tools/seo-1229-data.mjs) */
+(function (root) {
+  "use strict";
+  var dict = {
+    "zh": {
+      "seo.faq.h": "常见问题",
+      "seo.lek7.q1": "需要从什么信息开始？",
+      "seo.lek7.a1": "使用出生的日、月、年。",
+      "seo.lek7.q2": "月之位用哪种月份？",
+      "seo.lek7.a2": "使用农历（阴历）月份。",
+      "seo.lek7.q3": "与看吉祥号码有何不同？",
+      "seo.lek7.a3": "本命盘依出生日期建立，吉祥号码则解读一组数字。"
+    }
+  };
+  if (root.LQI18N && typeof root.LQI18N.add === "function") root.LQI18N.add(dict);
+  else (root.LQI18N_Q = root.LQI18N_Q || []).push(dict);
+})(typeof window !== "undefined" ? window : globalThis);
+/* seo-faq-1229: text of the visible FAQ block (tools/seo-1229-data.mjs) */
+(function (root) {
+  "use strict";
+  var dict = {
+    "zh": {
+      "seo.faq.h": "常见问题",
+      "seo.lifegraph.q1": "这张图结合了哪些学问？",
+      "seo.lifegraph.a1": "塔克萨、八字和西方占星。",
+      "seo.lifegraph.q2": "从哪里开始看？",
+      "seo.lifegraph.a2": "选择感兴趣的年龄，再逐项查看。",
+      "seo.lifegraph.q3": "曲线下降代表会有坏事吗？",
+      "seo.lifegraph.a3": "曲线无法确定未来，可把它当作回顾计划的契机。"
+    }
+  };
+  if (root.LQI18N && typeof root.LQI18N.add === "function") root.LQI18N.add(dict);
+  else (root.LQI18N_Q = root.LQI18N_Q || []).push(dict);
+})(typeof window !== "undefined" ? window : globalThis);
+/* seo-faq-1229: text of the visible FAQ block (tools/seo-1229-data.mjs) */
+(function (root) {
+  "use strict";
+  var dict = {
+    "zh": {
+      "seo.faq.h": "常见问题",
+      "seo.taksa.q1": "塔克萨从什么开始？",
+      "seo.taksa.a1": "从与出生日对应的星开始。",
+      "seo.taksa.q2": "八个位置分别是什么？",
+      "seo.taksa.a2": "Boriwan、Ayu、Det、Si、Mula、Utsaha、Montri 和 Kalakini。",
+      "seo.taksa.q3": "看到 Kalakini 这个词需要担心吗？",
+      "seo.taksa.a3": "这只是典籍中一个位置的名称，并不表示会发生坏事。"
+    }
+  };
+  if (root.LQI18N && typeof root.LQI18N.add === "function") root.LQI18N.add(dict);
+  else (root.LQI18N_Q = root.LQI18N_Q || []).push(dict);
+})(typeof window !== "undefined" ? window : globalThis);

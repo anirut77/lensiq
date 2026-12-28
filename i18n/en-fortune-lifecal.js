@@ -86,3 +86,71 @@
   "กรุณาเลือกเดือน": "Please select a month",
   "วันที่ไม่ถูกต้องสำหรับเดือนนี้": "This month does not have that day; please choose again",
 } });
+/* seo-faq-1229: text of the visible FAQ block (tools/seo-1229-data.mjs) */
+(function (root) {
+  "use strict";
+  var dict = {
+    "en": {
+      "seo.faq.h": "Frequently asked questions",
+      "seo.bazi.q1": "What are the four pillars?",
+      "seo.bazi.a1": "The pillars of the year, month, day and hour of birth.",
+      "seo.bazi.q2": "Why is it called eight characters?",
+      "seo.bazi.a2": "Each pillar has two characters, eight in all.",
+      "seo.bazi.q3": "What is a ten-year luck cycle?",
+      "seo.bazi.a3": "A span the texts use to divide a reading into ten-year periods."
+    }
+  };
+  if (root.LQI18N && typeof root.LQI18N.add === "function") root.LQI18N.add(dict);
+  else (root.LQI18N_Q = root.LQI18N_Q || []).push(dict);
+})(typeof window !== "undefined" ? window : globalThis);
+/* seo-faq-1229: text of the visible FAQ block (tools/seo-1229-data.mjs) */
+(function (root) {
+  "use strict";
+  var dict = {
+    "en": {
+      "seo.faq.h": "Frequently asked questions",
+      "seo.lek7.q1": "What information do I start with?",
+      "seo.lek7.a1": "The day, month and year of birth.",
+      "seo.lek7.q2": "Which kind of month is used for the month base?",
+      "seo.lek7.a2": "The month of the lunar calendar.",
+      "seo.lek7.q3": "How is it different from reading lucky numbers?",
+      "seo.lek7.a3": "This chart is built from the birth date, while lucky numbers read a set of digits."
+    }
+  };
+  if (root.LQI18N && typeof root.LQI18N.add === "function") root.LQI18N.add(dict);
+  else (root.LQI18N_Q = root.LQI18N_Q || []).push(dict);
+})(typeof window !== "undefined" ? window : globalThis);
+/* seo-faq-1229: text of the visible FAQ block (tools/seo-1229-data.mjs) */
+(function (root) {
+  "use strict";
+  var dict = {
+    "en": {
+      "seo.faq.h": "Frequently asked questions",
+      "seo.lifegraph.q1": "Which traditions does this graph combine?",
+      "seo.lifegraph.a1": "Taksa, Bazi and Western astrology.",
+      "seo.lifegraph.q2": "Where do I start reading?",
+      "seo.lifegraph.a2": "Pick the age you are interested in and go through one topic at a time.",
+      "seo.lifegraph.q3": "Does a falling line mean something bad will happen?",
+      "seo.lifegraph.a3": "The graph cannot tell the future for certain; use it as a chance to review your plans."
+    }
+  };
+  if (root.LQI18N && typeof root.LQI18N.add === "function") root.LQI18N.add(dict);
+  else (root.LQI18N_Q = root.LQI18N_Q || []).push(dict);
+})(typeof window !== "undefined" ? window : globalThis);
+/* seo-faq-1229: text of the visible FAQ block (tools/seo-1229-data.mjs) */
+(function (root) {
+  "use strict";
+  var dict = {
+    "en": {
+      "seo.faq.h": "Frequently asked questions",
+      "seo.taksa.q1": "What does Taksa start from?",
+      "seo.taksa.a1": "The planet linked with your birth day.",
+      "seo.taksa.q2": "What are the eight positions?",
+      "seo.taksa.a2": "Boriwan, Ayu, Det, Si, Mula, Utsaha, Montri and Kalakini.",
+      "seo.taksa.q3": "Should the word Kalakini worry me?",
+      "seo.taksa.a3": "It is the name of a position in the texts and does not confirm that anything bad will happen."
+    }
+  };
+  if (root.LQI18N && typeof root.LQI18N.add === "function") root.LQI18N.add(dict);
+  else (root.LQI18N_Q = root.LQI18N_Q || []).push(dict);
+})(typeof window !== "undefined" ? window : globalThis);
