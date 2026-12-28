@@ -7,3 +7,8 @@ e88f30715374a52af7783c34685bb22b138a3cb125b07b6f35b09fbf56f16516  tests/unit/hoo
 aa1d9a65ed50d725a9c91e65b452155f5ac57780481eb98b78d9e4832a0621b1  relock1/REASON.txt
 6a4eb20a9ca9dc04f4e42f7add15226c2b9cd41b01f4532f98167978ab5db9b4  tests/unit/hoochat-evalall-1228.test.js  # repo file (same commit as lock 2026-12-28T03:53:00Z; field: ~/LENSIQ-field/evals/hoochat-evalall-1228/relock1/hoochat-evalall-1228.test.js)
 # RE-LOCK relock1 (2026-12-28, integ-hoochat-evaltool-1228, own unmerged test): unused imports removed only, no assertion changed. Reason: ~/LENSIQ-field/evals/hoochat-evalall-1228/relock1/REASON.txt
+# locked 2026-12-28T09:18:26Z (tools/eval-guard.mjs lock, 2 files)
+41d23907f3a3c091b1bf447faf0420dcbaa0b1079703cf1789ffe8b2afe60f7d  relock2/hoochat-evalall-1228.test.js
+e73c79b6aa76e40d3b215a80123e5e7e54177e4c36eb697db3f2d51aae3f2314  relock2/REASON.txt
+41d23907f3a3c091b1bf447faf0420dcbaa0b1079703cf1789ffe8b2afe60f7d  tests/unit/hoochat-evalall-1228.test.js  # repo file (same commit as lock 2026-12-28T09:18:26Z; field: ~/LENSIQ-field/evals/hoochat-evalall-1228/relock2/hoochat-evalall-1228.test.js)
+# RE-LOCK relock2 (2026-12-28, owner approval Tum 28 Dec for PARKED 230): value-only, R1 clarify 0 -> 1 and clarifyRate 0 -> 0.083 (H2 stricter ZH clarify makes s09 clarify). Reason: ~/LENSIQ-field/evals/hoochat-evalall-1228/relock2/REASON.txt

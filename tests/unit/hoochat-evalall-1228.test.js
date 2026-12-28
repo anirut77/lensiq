@@ -58,7 +58,7 @@ test("R1 runEval on a synthetic 3-language set", async () => {
   const E = await imp("tools/hoochat-eval-all.mjs");
   const R = await E.runEval({ bank: BANK, rows: ROWS, lang: "auto" });
   assert.equal(R.total, 12); assert.equal(R.inScope, 11); assert.equal(R.correct, 9);
-  assert.equal(R.accuracy, 0.818); assert.equal(R.clarify, 0); assert.equal(R.clarifyRate, 0);
+  assert.equal(R.accuracy, 0.818); assert.equal(R.clarify, 1); assert.equal(R.clarifyRate, 0.083);
   assert.equal(R.wrongSensitive, 0); assert.equal(R.bankPrecision, 1);
   assert.deepEqual(R.failIds.sort(), ["s09", "s11"]);
   assert.deepEqual(Object.keys(R.perLang).sort(), ["en", "th", "zh"]);
