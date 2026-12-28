@@ -256,7 +256,7 @@ function client(o = {}) {
 test("C1 inert when off: no fetch, no storage, shipped switch false, module not loaded by the config", async () => {
   const A = fresh("hoochat/hoochat-aiclass.js");
   assert.equal(A.AI_CLASSIFY_ON, false);
-  const { c, calls } = client({ enabled: undefined });
+  const { calls } = client({ enabled: undefined });
   const off = fresh("hoochat/hoochat-aiclass.js").create({ endpoint: "https://api.example/x", fetch: async () => { calls.push(1); return okResp(GOOD); }, rules: () => false, heavy: () => true });
   assert.equal(off.enabled(), false, "default off");
   const v = await off.verdict("แฟนเก่ากลับมาไหม", {});

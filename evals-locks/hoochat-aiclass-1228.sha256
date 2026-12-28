@@ -2,3 +2,8 @@
 39ad2ed01d067b42147d0d17f9e4ea1ea115c77aeceb7a357a128b796cb1e97c  hoochat-aiclass-1228.test.js
 6c5b72df65ec74215d30797d0deab9335794532dbf13732e44166f3ff6a45e1e  NOTE.txt
 39ad2ed01d067b42147d0d17f9e4ea1ea115c77aeceb7a357a128b796cb1e97c  tests/unit/hoochat-aiclass-1228.test.js  # repo file (same commit as lock 2026-12-28T03:55:20Z; field: ~/LENSIQ-field/evals/hoochat-aiclass-1228/hoochat-aiclass-1228.test.js)
+# locked 2026-12-28T03:59:43Z (tools/eval-guard.mjs lock, 2 files)
+78da5ee85a52de9c20a5a69b499bd2d909bc066078f7644dd2dc9b569aa1a473  relock1/tests/unit/hoochat-aiclass-1228.test.js
+b20cf7efeb7a9489d0aa959f7eb688992d2c20e769c44ef4c7bd785097df15bd  relock1/REASON.txt
+78da5ee85a52de9c20a5a69b499bd2d909bc066078f7644dd2dc9b569aa1a473  tests/unit/hoochat-aiclass-1228.test.js  # repo file (same commit as lock 2026-12-28T03:59:43Z; field: ~/LENSIQ-field/evals/hoochat-aiclass-1228/relock1/tests/unit/hoochat-aiclass-1228.test.js)
+# RE-LOCK relock1 (2026-12-28, lane H3 integ-hoochat-aiclass-1228): lint only, one unused destructured const removed; no assertion changed. Full reason: ~/LENSIQ-field/evals/hoochat-aiclass-1228/relock1/REASON.txt

@@ -208,8 +208,31 @@
         function (e) { clearTimeout(timer); throw e; });
     }
 
-    /** @param {string} question @param {{chip?: string, intent?: string, topic?: string}} [opt] @returns {Promise<any>} */
+    /** H3 (owner entries 225 + 226): the optional AI classifier safety net (hoochat-aiclass.js, injected as o.aiclass; off / absent = the rules path
+     *  below, unchanged). The rules' crisis check comes first and the AI is never asked about a crisis the rules already see. Then
+     *  crisis = OR(AI, rules) -> the crisis panel; AI distress -> the fixed distress answer + panel; AI down + a heavy cue -> the normal answer with
+     *  the help panel added; the AI's intent only helps when the matcher is unsure (askRules hint). Answers always come from our bank.
+     *  @param {string} question @param {{chip?: string, intent?: string, topic?: string}} [opt] @returns {Promise<any>} */
     function ask(question, opt) {
+      var ai = o.aiclass, text = String(question == null ? "" : question).trim();
+      if (!ai || typeof ai.enabled !== "function" || !ai.enabled() || !text) return askRules(question, opt, null);
+      var c = crisis(text);
+      if (c !== false || Tp.classify(text, opt).kind === "crisis") return askRules(question, opt, null);
+      return Promise.resolve(ai.verdict(text, { prior: convo ? convo.intent : null })).then(function (/** @type {any} */ v) {
+        if (v && v.crisis === true) return { type: "crisis", panel: true, by: "ai" };
+        if (v && v.distress === true) {
+          return { type: "answer", source: "fixed", kind: "distress", cls: { kind: "distress" }, panel: true, layout: parseLayout(Mk.fixed("distress", lang)),
+            quote: { cost: 0, why: "offtopic", key: "q.off", label: I.t("q.off", lang) } };
+        }
+        return askRules(question, opt, v && v.intent ? v.intent : null).then(function (/** @type {any} */ r) {
+          if (v && v.helpline === true && r && r.type !== "crisis") r.panel = true;
+          return r;
+        });
+      }, function () { return askRules(question, opt, null); });
+    }
+
+    /** @param {string} question @param {{chip?: string, intent?: string, topic?: string}} [opt] @param {string|null} [hint] the AI's intent id @returns {Promise<any>} */
+    function askRules(question, opt, hint) {
       var text = String(question == null ? "" : question).trim();
       if (!text) return Promise.resolve({ type: "blocked", why: "empty" });
       var c = crisis(text);
@@ -251,6 +274,11 @@
       if (ix) {
         mres = Mt.match(ix, text, { ctx: ctx, intent: opt && opt.intent, now: now() });
         if (opt && opt.chip && mres.action !== "answer") mres = null; // an old chip keeps its own path
+        // H3: the AI's intent, only when the matcher found nothing; the EN / ZH parking below still applies (no opt.intent is set)
+        if (hint && mres && mres.action === "none" && !(opt && opt.chip) && ix.intents[hint]) {
+          var viaAi = Mt.match(ix, text, { ctx: ctx, intent: hint, now: now() });
+          if (viaAi && viaAi.action === "answer") mres = viaAi;
+        }
         // S39h (owner item 148, docs 11c): EN / ZH answers parked: a question without Thai letters, or any question on an English /
         // Chinese page (main asked those back), never takes a bank answer from the matcher (the ask-back / clarify chips at most); a
         // tapped intent chip keeps its answer. Thai questions on a Thai page: unchanged

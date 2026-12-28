@@ -77,6 +77,7 @@ import { fortuneRun, fortuneStatus } from "./fortune.js";
 import { adminGateway, adminPutGateway, adminUsage, aiRoute, providersInfo } from "./ai/gateway.js";
 import { AI_CHAT_OFF_BODY, aiChatEnabled, isChatFeature, isChatPath } from "./ai/chat.js";
 import { chatRoute, crisisFirst } from "./ai/chat-route.js";
+import { OFF_BODY as HOOCHAT_CLASSIFY_OFF, classifyRoute, hoochatClassifyEnabled, isClassifyPath } from "./ai/hoochat-classify.js";
 import * as keystore from "./ai/keystore.js";
 import { LEGACY_KEY_UNUSED, getGateway, legacyKeyUnused } from "./ai/settings.js";
 import { medRoute } from "./med.js";
@@ -148,6 +149,8 @@ async function publicRoute(request, env, url, deps) {
   // AI chat rooms (S9, ai/chat.js): OFF unless AI_CHAT = "test" (written only in [env.test.vars], as "off") — refused before
   // the request cap, the tester gate or any database access; the consent-screen data of the rooms too
   if ((isChatPath(p) || (p === "/v1/ai/providers" && isChatFeature(url.searchParams.get("feature")))) && !aiChatEnabled(env)) return reply(AI_CHAT_OFF_BODY, 404);
+  // ฝากใจ classifier (ai/hoochat-classify.js, entries 225 + 226): OFF unless HOOCHAT_CLASSIFY = "test" — refused before the counter and D1
+  if (isClassifyPath(p) && !hoochatClassifyEnabled(env)) return reply(HOOCHAT_CLASSIFY_OFF, 404);
   // S9-D (item 71): crisis text in a chat room is answered with the crisis panel path BEFORE the request counter and the
   // tester gate (no 403 / 429 / 503 for a person in crisis); no D1, nothing sent. Other text goes on unchanged.
   if (isChatPath(p) && m === "POST") {
@@ -323,6 +326,13 @@ async function publicRoute(request, env, url, deps) {
     }
     const info = await providersInfo(env, url.searchParams.get("feature") || "", deps);
     return info ? reply(info) : reply({ error: "unknown feature", fallback: true, reason: "unavailable" }, 404);
+  }
+  if (isClassifyPath(p) && m === "POST") {
+    if (!originAllowed(request, allow, { required: true })) return reply({ error: "origin not allowed", fallback: true, reason: "bad_request" }, 403);
+    const st = await gate();
+    if (!st.ok) return json(testerBody(st), st.status, gateHeaders(st));
+    const [body, status] = await classifyRoute(env, request, deps);
+    return reply(body, status);
   }
   const aim = /^\/v1\/ai\/([a-z][a-z0-9_]{1,40})$/.exec(p);
   if (aim && m === "POST") {
