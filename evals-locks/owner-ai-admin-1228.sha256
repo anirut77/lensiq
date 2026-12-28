@@ -1,0 +1,4 @@
+# locked 2026-12-28T09:39:23Z (tools/eval-guard.mjs lock, 2 files)
+e299b2be738d2949b939dc900868a736088253621c4818c2eb0dcd6e4bbdc0c1  owner-ai-admin-1228.test.js
+f9df60f7d1910cde66cca65a695d156b3b949788164ca4d376968094e75573f8  NOTE.txt
+e299b2be738d2949b939dc900868a736088253621c4818c2eb0dcd6e4bbdc0c1  tests/unit/owner-ai-admin-1228.test.js  # repo file (same commit as lock 2026-12-28T09:39:23Z; field: ~/LENSIQ-field/evals/owner-ai-admin-1228/owner-ai-admin-1228.test.js)
