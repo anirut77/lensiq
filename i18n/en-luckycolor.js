@@ -120,5 +120,14 @@
   "call.samaritans.go": "Call 02 113 6789",
   "call.samaritans.sub": "A listening line, 12:00–22:00",
   "call.samaritans.org": "Samaritans of Thailand",
-  "help.line.note": "Outside Thailand, call your local emergency number."
+  "help.line.note": "Outside Thailand, call your local emergency number.",
+  /* seo-faq-1229 keys */
+  "seo.faq.h": "Frequently asked questions",
+  "seo.luckycolor.q1": "What can the colours be checked for?",
+  "seo.luckycolor.a1": "Work, money and love.",
+  "seo.luckycolor.q2": "Why does the colour change every day?",
+  "seo.luckycolor.a2": "The table follows the day, according to the Taksa transit method.",
+  "seo.luckycolor.q3": "What if I have no shirt in that colour?",
+  "seo.luckycolor.a3": "Use an accessory in a similar colour, or wear what you feel confident in."
+  /* /seo-faq-1229 */
 } });

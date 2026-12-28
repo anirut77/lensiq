@@ -153,3 +153,20 @@
   "pl.why.work": "开始新工作的传统说法偏好星期一和星期四（老师日），也有说法偏好星期三。本页也参考上弦月，再与您出生的星期几对照。",
   "pl.emptyOwner": "这件事依据主人出生的星期几。请在主人栏填写出生的星期几，然后再查一次。"
 } });
+/* seo-faq-1229: text of the visible FAQ block (tools/seo-1229-data.mjs) */
+(function (root) {
+  "use strict";
+  var dict = {
+    "zh": {
+      "seo.faq.h": "常见问题",
+      "seo.planner.q1": "可以为哪些事情选日子？",
+      "seo.planner.a1": "乔迁新居、开店或开始新工作。",
+      "seo.planner.q2": "可以保存选好的日期吗？",
+      "seo.planner.a2": "可以保存到日历。",
+      "seo.planner.q3": "吉日正好不方便怎么办？",
+      "seo.planner.a3": "先选择人和场地都准备好的日子。"
+    }
+  };
+  if (root.LQI18N && typeof root.LQI18N.add === "function") root.LQI18N.add(dict);
+  else (root.LQI18N_Q = root.LQI18N_Q || []).push(dict);
+})(typeof window !== "undefined" ? window : globalThis);

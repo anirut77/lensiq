@@ -185,3 +185,20 @@
   else (root.LQI18N_Q = root.LQI18N_Q || []).push(dict);
   if (typeof module === "object" && module.exports) module.exports = dict;
 })(typeof window !== "undefined" ? window : globalThis);
+/* seo-faq-1229: text of the visible FAQ block (tools/seo-1229-data.mjs) */
+(function (root) {
+  "use strict";
+  var dict = {
+    "zh": {
+      "seo.faq.h": "常见问题",
+      "seo.numbers.q1": "可以解读哪些数字？",
+      "seo.numbers.a1": "例如手机号码、车牌号和门牌号。",
+      "seo.numbers.q2": "可以用虚构的数字试试吗？",
+      "seo.numbers.a2": "可以，适合在不透露真实号码的情况下学习。",
+      "seo.numbers.q3": "需要换号码吗？",
+      "seo.numbers.a3": "不必，数字无法保证生活中的结果。"
+    }
+  };
+  if (root.LQI18N && typeof root.LQI18N.add === "function") root.LQI18N.add(dict);
+  else (root.LQI18N_Q = root.LQI18N_Q || []).push(dict);
+})(typeof window !== "undefined" ? window : globalThis);

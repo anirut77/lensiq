@@ -17,23 +17,59 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#0e1430">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='1' y='1' width='30' height='30' rx='9' fill='%230e1430'/%3E%3Cpath d='M8 12V8h4M24 12V8h-4M8 20v4h4M24 20v4h-4' stroke='%2322d3ee' stroke-width='2.2' fill='none' stroke-linecap='round'/%3E%3Ccircle cx='16' cy='16' r='4.2' fill='%23674ff2'/%3E%3C/svg%3E">
-<title data-i18n="horoscope.title">ดวงวันเดือนปีเกิด | LENSIQ</title>
+<title data-i18n="horoscope.title">ดูดวงวันเกิด อ่านพื้นดวงและดวงวันนี้ | LENSIQ</title>
 <meta name="description" data-i18n-attr="content:horoscope.metaDesc"
-  content="ดูดวงจากวันเดือนปีเกิด รวมโหราศาสตร์ไทย ทักษา ราศี ลัคนา ปาจื้อ เลขศาสตร์ ดวงวันนี้ และดวงคู่ ตามความเชื่อ คำนวณในเบราว์เซอร์ ไม่บันทึกข้อมูล">
+  content="กรอกวันเดือนปีเกิดแล้วอ่านมุมมองจากทักษา ราศี และเลขศาสตร์กับหมอฮู้ ใช้ทบทวนเรื่องที่อยากใส่ใจวันนี้">
 <!--promo-->
 <link rel="canonical" href="https://anirut77.github.io/lensiq/horoscope.html">
+<link rel="alternate" hreflang="th" href="https://anirut77.github.io/lensiq/horoscope.html">
+<link rel="alternate" hreflang="en" href="https://anirut77.github.io/lensiq/horoscope.html?lang=en">
+<link rel="alternate" hreflang="zh" href="https://anirut77.github.io/lensiq/horoscope.html?lang=zh">
+<link rel="alternate" hreflang="x-default" href="https://anirut77.github.io/lensiq/horoscope.html">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="LENSIQ">
 <meta property="og:locale" content="th_TH">
-<meta property="og:title" content="ดวงวันเดือนปีเกิด | LENSIQ">
+<meta property="og:title" content="ดูดวงวันเกิด อ่านพื้นดวงและดวงวันนี้ | LENSIQ">
 <meta property="og:description"
-  content="ดูดวงจากวันเดือนปีเกิด รวมโหราศาสตร์ไทย ทักษา ราศี ลัคนา ปาจื้อ เลขศาสตร์ ดวงวันนี้ และดวงคู่ ตามความเชื่อ คำนวณในเบราว์เซอร์ ไม่บันทึกข้อมูล">
+  content="กรอกวันเดือนปีเกิดแล้วอ่านมุมมองจากทักษา ราศี และเลขศาสตร์กับหมอฮู้ ใช้ทบทวนเรื่องที่อยากใส่ใจวันนี้">
 <meta property="og:url" content="https://anirut77.github.io/lensiq/horoscope.html">
 <meta property="og:image" content="https://anirut77.github.io/lensiq/share/og-fortune.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="LENSIQ · ศาสตร์ดูดวงและฤกษ์มงคล">
 <meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "ดูดวงวันเกิดใช้ข้อมูลอะไร?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "เริ่มด้วยวัน เดือน และปีเกิด"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "พื้นดวงต่างจากดวงวันนี้อย่างไร?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "พื้นดวงอ่านภาพรวม ส่วนดวงวันนี้เน้นช่วงวันเดียว"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "ทำไมแต่ละศาสตร์อ่านต่างกัน?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "แต่ละตำราใช้ปฏิทินและวิธีตีความต่างกัน"
+      }
+    }
+  ]
+}
+</script>
 <!--/promo-->
 <link rel="stylesheet" href="styles.css?v=24">
 <link rel="stylesheet" href="horoscope.css?v=4">
@@ -229,6 +265,17 @@ background:none;color:#4b36c9;font:inherit;text-decoration:underline}:is(.ft-her
       <button data-i18n="fortune.common.statsClear" class="btn ghost" id="hsStatsClear" type="button">ล้างสถิติ</button>
     </section>
   </div>
+<!--seo-faq-->
+<section class="seo-faq" id="seoFaq" aria-labelledby="seoFaqH">
+  <h2 id="seoFaqH" data-i18n="seo.faq.h">คำถามที่พบบ่อย</h2>
+  <h3 data-i18n="seo.horoscope.q1">ดูดวงวันเกิดใช้ข้อมูลอะไร?</h3>
+  <p data-i18n="seo.horoscope.a1">เริ่มด้วยวัน เดือน และปีเกิด</p>
+  <h3 data-i18n="seo.horoscope.q2">พื้นดวงต่างจากดวงวันนี้อย่างไร?</h3>
+  <p data-i18n="seo.horoscope.a2">พื้นดวงอ่านภาพรวม ส่วนดวงวันนี้เน้นช่วงวันเดียว</p>
+  <h3 data-i18n="seo.horoscope.q3">ทำไมแต่ละศาสตร์อ่านต่างกัน?</h3>
+  <p data-i18n="seo.horoscope.a3">แต่ละตำราใช้ปฏิทินและวิธีตีความต่างกัน</p>
+</section>
+<!--/seo-faq-->
 </main>
 
 <div class="hs-idle" id="hsIdle" hidden role="status"></div>

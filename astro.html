@@ -17,22 +17,58 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#0e1430">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='1' y='1' width='30' height='30' rx='9' fill='%230e1430'/%3E%3Cpath d='M8 12V8h4M24 12V8h-4M8 20v4h4M24 20v4h-4' stroke='%2322d3ee' stroke-width='2.2' fill='none' stroke-linecap='round'/%3E%3Ccircle cx='16' cy='16' r='4.2' fill='%23674ff2'/%3E%3C/svg%3E">
-<title data-i18n="astro.title">ราศีตะวันตก Big Three | LENSIQ</title>
-<meta name="description" data-i18n-attr="content:astro.metaDesc" content="คำนวณราศีอาทิตย์ ราศีจันทร์ และลัคนาแบบโหราศาสตร์ตะวันตก (Tropical) จากวัน เวลา และจังหวัดที่เกิด พร้อมดวงรายวันตามดวงจันทร์">
+<title data-i18n="astro.title">คำนวณลัคนา ราศีอาทิตย์และจันทร์แบบตะวันตก | LENSIQ</title>
+<meta name="description" data-i18n-attr="content:astro.metaDesc" content="ใช้วัน เวลา และจังหวัดเกิดเพื่อหาลัคนาและราศีแบบตะวันตก หมอฮู้ชวนอ่านความหมายของทั้งสามตำแหน่งตามความเชื่อ">
 <!--promo-->
 <link rel="canonical" href="https://anirut77.github.io/lensiq/astro.html">
+<link rel="alternate" hreflang="th" href="https://anirut77.github.io/lensiq/astro.html">
+<link rel="alternate" hreflang="en" href="https://anirut77.github.io/lensiq/astro.html?lang=en">
+<link rel="alternate" hreflang="zh" href="https://anirut77.github.io/lensiq/astro.html?lang=zh">
+<link rel="alternate" hreflang="x-default" href="https://anirut77.github.io/lensiq/astro.html">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="LENSIQ">
 <meta property="og:locale" content="th_TH">
-<meta property="og:title" content="ราศีตะวันตก Big Three | LENSIQ">
+<meta property="og:title" content="คำนวณลัคนา ราศีอาทิตย์และจันทร์แบบตะวันตก | LENSIQ">
 <meta property="og:description"
-  content="คำนวณราศีอาทิตย์ ราศีจันทร์ และลัคนาแบบโหราศาสตร์ตะวันตก (Tropical) จากวัน เวลา และจังหวัดที่เกิด พร้อมดวงรายวันตามดวงจันทร์">
+  content="ใช้วัน เวลา และจังหวัดเกิดเพื่อหาลัคนาและราศีแบบตะวันตก หมอฮู้ชวนอ่านความหมายของทั้งสามตำแหน่งตามความเชื่อ">
 <meta property="og:url" content="https://anirut77.github.io/lensiq/astro.html">
 <meta property="og:image" content="https://anirut77.github.io/lensiq/share/og-fortune.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="LENSIQ · ศาสตร์ดูดวงและฤกษ์มงคล">
 <meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Big Three มีอะไรบ้าง?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "ราศีอาทิตย์ ราศีจันทร์ และลัคนา"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "ไม่รู้เวลาเกิดดูได้ไหม?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "ควรเว้นการสรุปลัคนาเพราะขึ้นกับเวลาเกิด"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "ทำไมต้องระบุจังหวัด?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "ตำแหน่งที่เกิดใช้คำนวณขอบฟ้าในขณะเกิด"
+      }
+    }
+  ]
+}
+</script>
 <!--/promo-->
 <link rel="stylesheet" href="styles.css?v=24">
 <link rel="stylesheet" href="fortune-kit.css?v=2">
@@ -182,6 +218,17 @@ background:none;color:#4b36c9;font:inherit;text-decoration:underline}:is(.ft-her
         (คลาดเคลื่อนราว 0.01–0.02° หรือไม่กี่นาทีของเวลา) ลัคนาคำนวณจากเวลาดาราคติท้องถิ่น ละติจูดเกิน ±66° ไม่รองรับ</p>
     </section>
   </div>
+<!--seo-faq-->
+<section class="seo-faq" id="seoFaq" aria-labelledby="seoFaqH">
+  <h2 id="seoFaqH" data-i18n="seo.faq.h">คำถามที่พบบ่อย</h2>
+  <h3 data-i18n="seo.astro.q1">Big Three มีอะไรบ้าง?</h3>
+  <p data-i18n="seo.astro.a1">ราศีอาทิตย์ ราศีจันทร์ และลัคนา</p>
+  <h3 data-i18n="seo.astro.q2">ไม่รู้เวลาเกิดดูได้ไหม?</h3>
+  <p data-i18n="seo.astro.a2">ควรเว้นการสรุปลัคนาเพราะขึ้นกับเวลาเกิด</p>
+  <h3 data-i18n="seo.astro.q3">ทำไมต้องระบุจังหวัด?</h3>
+  <p data-i18n="seo.astro.a3">ตำแหน่งที่เกิดใช้คำนวณขอบฟ้าในขณะเกิด</p>
+</section>
+<!--/seo-faq-->
 </main>
 
 <div class="fk-idle" id="asIdle" hidden role="status"></div>

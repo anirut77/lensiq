@@ -131,3 +131,20 @@
   "iching.kw.57": "Gentleness|Persistence|Gentle influence", "iching.kw.58": "Joy|Conversation|Friendship", "iching.kw.59": "Relaxing|Regrouping|Releasing pressure", "iching.kw.60": "Boundaries|Moderation|Discipline",
   "iching.kw.61": "Sincerity|Trust|Heart-to-heart", "iching.kw.62": "Small things matter|Humility|One step at a time", "iching.kw.63": "Success|Maintaining it|Minding details", "iching.kw.64": "Nearing success|Hope|Careful finish"
 } });
+/* seo-faq-1229: text of the visible FAQ block (tools/seo-1229-data.mjs) */
+(function (root) {
+  "use strict";
+  var dict = {
+    "en": {
+      "seo.faq.h": "Frequently asked questions",
+      "seo.iching.q1": "What kind of question should I ask?",
+      "seo.iching.a1": "Try asking what else is worth considering.",
+      "seo.iching.q2": "Why six throws?",
+      "seo.iching.a2": "Each throw makes one line, until there are six lines.",
+      "seo.iching.q3": "What is a changing line?",
+      "seo.iching.a3": "A line that flips between yin and yang when you read the next hexagram."
+    }
+  };
+  if (root.LQI18N && typeof root.LQI18N.add === "function") root.LQI18N.add(dict);
+  else (root.LQI18N_Q = root.LQI18N_Q || []).push(dict);
+})(typeof window !== "undefined" ? window : globalThis);
