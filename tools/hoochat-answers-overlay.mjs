@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 // tools/hoochat-answers-overlay.mjs — additive answer overlay for the HOOCHAT bank (lane Q2, owner entry 228).
-// hoochat/bank-v2 is hash-pinned, so rewritten answers live in an overlay folder (hoochat/bank-v2-answers-th-safety/). The bank parser refuses
+// The module bank-v2 folder is hash-pinned, so rewritten answers live in an overlay folder (bank-v2-answers-th-safety, beside it).
+// The bank parser refuses
 // two answers with the same key, so this tool drops the base answer of every key the overlay names and appends the overlay rows.
 // It touches no pinned file and loads nothing at runtime; its output feeds tools/hoochat-bank-v2-build.mjs (file arguments) at build time.
 //   node tools/hoochat-answers-overlay.mjs <bank-folder-or-files> --overlay <answers.jsonl> --out <merged.jsonl>
