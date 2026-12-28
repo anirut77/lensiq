@@ -9,7 +9,7 @@
   const N = { th: "ไทย", en: "EN", zh: "中文" };
   const TEXT = { th: Object.assign({ label: "ภาษา" }, N), en: Object.assign({ label: "Language" }, N), zh: Object.assign({ label: "语言" }, N) };
   const LANGS = ["th", "en", "zh"];
-  const CSS = "position:fixed;left:16px;top:16px;z-index:70;gap:6px;padding:6px;border-radius:99px;background:#1b2a4a";
+  const CSS = "position:fixed;left:16px;bottom:16px;z-index:70;gap:6px;padding:6px;border-radius:99px;background:#1b2a4a";
   const BTN = "min-width:56px;min-height:48px;border-radius:99px;border:2px solid #fff;font:700 1rem sans-serif";
   const BOOTH = /[?&](?:kiosk|booth)(?:[=&#]|$)/;
   function atBooth(w) {
