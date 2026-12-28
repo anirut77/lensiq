@@ -419,3 +419,20 @@
   if (root.LQI18N && root.LQI18N.add) root.LQI18N.add(dict);
   else { (root.LQI18N_Q = root.LQI18N_Q || []).push(dict); (root.LQI18N_PENDING = root.LQI18N_PENDING || []).push(dict); }
 })(typeof window !== "undefined" ? window : globalThis);
+/* seo-faq-1229: text of the visible FAQ block (tools/seo-1229-data.mjs) */
+(function (root) {
+  "use strict";
+  var dict = {
+    "zh": {
+      "seo.faq.h": "常见问题",
+      "seo.horoscope.q1": "生日运势需要什么信息？",
+      "seo.horoscope.a1": "从出生的日、月、年开始。",
+      "seo.horoscope.q2": "本命盘与今日运势有何不同？",
+      "seo.horoscope.a2": "本命盘看整体概况，今日运势只看当天。",
+      "seo.horoscope.q3": "为什么各门学问解读不同？",
+      "seo.horoscope.a3": "每种传统使用不同的历法和解读方式。"
+    }
+  };
+  if (root.LQI18N && typeof root.LQI18N.add === "function") root.LQI18N.add(dict);
+  else (root.LQI18N_Q = root.LQI18N_Q || []).push(dict);
+})(typeof window !== "undefined" ? window : globalThis);

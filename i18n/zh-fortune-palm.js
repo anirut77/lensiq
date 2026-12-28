@@ -452,3 +452,20 @@
   }
   if (typeof module === "object" && module.exports) module.exports = dict;
 })(typeof window !== "undefined" ? window : globalThis);
+/* seo-faq-1229: text of the visible FAQ block (tools/seo-1229-data.mjs) */
+(function (root) {
+  "use strict";
+  var dict = {
+    "zh": {
+      "seo.faq.h": "常见问题",
+      "seo.palm.q1": "手应该怎么拍？",
+      "seo.palm.a1": "自然张开手，让整个手掌都拍到。",
+      "seo.palm.q2": "照片太暗怎么办？",
+      "seo.palm.a2": "移到自然光附近重新拍摄。",
+      "seo.palm.q3": "手相能看出寿命吗？",
+      "seo.palm.a3": "不能，手相不能用来确认寿命。"
+    }
+  };
+  if (root.LQI18N && typeof root.LQI18N.add === "function") root.LQI18N.add(dict);
+  else (root.LQI18N_Q = root.LQI18N_Q || []).push(dict);
+})(typeof window !== "undefined" ? window : globalThis);

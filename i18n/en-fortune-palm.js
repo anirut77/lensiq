@@ -450,3 +450,20 @@
   }
   if (typeof module === "object" && module.exports) module.exports = dict;
 })(typeof window !== "undefined" ? window : globalThis);
+/* seo-faq-1229: text of the visible FAQ block (tools/seo-1229-data.mjs) */
+(function (root) {
+  "use strict";
+  var dict = {
+    "en": {
+      "seo.faq.h": "Frequently asked questions",
+      "seo.palm.q1": "How should I photograph my hand?",
+      "seo.palm.a1": "Spread your hand comfortably so the whole palm shows.",
+      "seo.palm.q2": "What if the photo is dark?",
+      "seo.palm.a2": "Move near natural light and take it again.",
+      "seo.palm.q3": "Can a palm show how long I will live?",
+      "seo.palm.a3": "No. It cannot be used to confirm lifespan."
+    }
+  };
+  if (root.LQI18N && typeof root.LQI18N.add === "function") root.LQI18N.add(dict);
+  else (root.LQI18N_Q = root.LQI18N_Q || []).push(dict);
+})(typeof window !== "undefined" ? window : globalThis);

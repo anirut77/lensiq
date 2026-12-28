@@ -183,3 +183,20 @@
   else (root.LQI18N_Q = root.LQI18N_Q || []).push(dict);
   if (typeof module === "object" && module.exports) module.exports = dict;
 })(typeof window !== "undefined" ? window : globalThis);
+/* seo-faq-1229: text of the visible FAQ block (tools/seo-1229-data.mjs) */
+(function (root) {
+  "use strict";
+  var dict = {
+    "en": {
+      "seo.faq.h": "Frequently asked questions",
+      "seo.numbers.q1": "Which numbers can be read?",
+      "seo.numbers.a1": "For example phone numbers, licence plates and house numbers.",
+      "seo.numbers.q2": "Can I try a made-up number?",
+      "seo.numbers.a2": "Yes. It suits learning without revealing a real number.",
+      "seo.numbers.q3": "Do I have to change my number?",
+      "seo.numbers.a3": "Not necessarily. Numbers cannot guarantee outcomes in life."
+    }
+  };
+  if (root.LQI18N && typeof root.LQI18N.add === "function") root.LQI18N.add(dict);
+  else (root.LQI18N_Q = root.LQI18N_Q || []).push(dict);
+})(typeof window !== "undefined" ? window : globalThis);

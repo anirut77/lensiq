@@ -524,3 +524,20 @@
     ]
   };
 })(typeof window !== "undefined" ? window : globalThis);
+/* seo-faq-1229: text of the visible FAQ block (tools/seo-1229-data.mjs) */
+(function (root) {
+  "use strict";
+  var dict = {
+    "en": {
+      "seo.faq.h": "Frequently asked questions",
+      "seo.faceread.q1": "Can I use a photo I already took?",
+      "seo.faceread.a1": "Yes. Choose a clear photo of yourself.",
+      "seo.faceread.q2": "What lighting should I use?",
+      "seo.faceread.a2": "Use even light from the front.",
+      "seo.faceread.q3": "Can a face show whether someone is trustworthy?",
+      "seo.faceread.a3": "No. Judge by actions instead."
+    }
+  };
+  if (root.LQI18N && typeof root.LQI18N.add === "function") root.LQI18N.add(dict);
+  else (root.LQI18N_Q = root.LQI18N_Q || []).push(dict);
+})(typeof window !== "undefined" ? window : globalThis);

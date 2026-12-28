@@ -131,3 +131,20 @@
   "rp.err.busy": "Too many checks; please try again later",
   "rp.err.check": "The credit check failed, no credit was used; please try again"
 } });
+/* seo-faq-1229: text of the visible FAQ block (tools/seo-1229-data.mjs) */
+(function (root) {
+  "use strict";
+  var dict = {
+    "en": {
+      "seo.faq.h": "Frequently asked questions",
+      "seo.report.q1": "What should I pick for an overview?",
+      "seo.report.a1": "Choose the basic multi-tradition report.",
+      "seo.report.q2": "Is there a report for two people?",
+      "seo.report.a2": "Yes, there is a compatibility report.",
+      "seo.report.q3": "Can I keep it to read later?",
+      "seo.report.a3": "You can save it as a PDF or print it."
+    }
+  };
+  if (root.LQI18N && typeof root.LQI18N.add === "function") root.LQI18N.add(dict);
+  else (root.LQI18N_Q = root.LQI18N_Q || []).push(dict);
+})(typeof window !== "undefined" ? window : globalThis);

@@ -66,3 +66,20 @@
   "compat.rolesH": "Suggested roles (each person's strengths)",
   "compat.catsH": "Each area in detail (tap \"Read more\" to open)",
 } });
+/* seo-faq-1229: text of the visible FAQ block (tools/seo-1229-data.mjs) */
+(function (root) {
+  "use strict";
+  var dict = {
+    "en": {
+      "seo.faq.h": "Frequently asked questions",
+      "seo.compat.q1": "Can I use it with friends?",
+      "seo.compat.a1": "Yes. Try it as a pair or as a whole group.",
+      "seo.compat.q2": "What do I need to prepare?",
+      "seo.compat.a2": "The birth dates of people who agree to take part.",
+      "seo.compat.q3": "What if the reading says we do not match?",
+      "seo.compat.a3": "Talk about your real experience together before drawing any conclusion about the relationship."
+    }
+  };
+  if (root.LQI18N && typeof root.LQI18N.add === "function") root.LQI18N.add(dict);
+  else (root.LQI18N_Q = root.LQI18N_Q || []).push(dict);
+})(typeof window !== "undefined" ? window : globalThis);

@@ -291,3 +291,20 @@
   else (root.LQI18N_Q = root.LQI18N_Q || []).push(dict);
   if (typeof module === "object" && module.exports) module.exports = dict;
 })(typeof window !== "undefined" ? window : globalThis);
+/* seo-faq-1229: text of the visible FAQ block (tools/seo-1229-data.mjs) */
+(function (root) {
+  "use strict";
+  var dict = {
+    "zh": {
+      "seo.faq.h": "常见问题",
+      "seo.tarot.q1": "使用哪一副牌？",
+      "seo.tarot.a1": "使用莱德-韦特-史密斯（Rider–Waite–Smith）牌组。",
+      "seo.tarot.q2": "问感情问题该怎么问？",
+      "seo.tarot.a2": "可以问今天想把什么沟通得更清楚。",
+      "seo.tarot.q3": "不喜欢结果需要重新抽吗？",
+      "seo.tarot.a3": "不必，想想哪一部分与现实生活相符。"
+    }
+  };
+  if (root.LQI18N && typeof root.LQI18N.add === "function") root.LQI18N.add(dict);
+  else (root.LQI18N_Q = root.LQI18N_Q || []).push(dict);
+})(typeof window !== "undefined" ? window : globalThis);

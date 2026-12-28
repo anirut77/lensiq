@@ -526,3 +526,20 @@
     ]
   };
 })(typeof window !== "undefined" ? window : globalThis);
+/* seo-faq-1229: text of the visible FAQ block (tools/seo-1229-data.mjs) */
+(function (root) {
+  "use strict";
+  var dict = {
+    "zh": {
+      "seo.faq.h": "常见问题",
+      "seo.faceread.q1": "可以用已拍好的照片吗？",
+      "seo.faceread.a1": "可以，请选择自己脸部清晰的照片。",
+      "seo.faceread.q2": "应该用什么样的光线拍照？",
+      "seo.faceread.a2": "使用来自正面、均匀的光线。",
+      "seo.faceread.q3": "能从面相看出一个人是否可信吗？",
+      "seo.faceread.a3": "不能，应该根据行为来判断。"
+    }
+  };
+  if (root.LQI18N && typeof root.LQI18N.add === "function") root.LQI18N.add(dict);
+  else (root.LQI18N_Q = root.LQI18N_Q || []).push(dict);
+})(typeof window !== "undefined" ? window : globalThis);

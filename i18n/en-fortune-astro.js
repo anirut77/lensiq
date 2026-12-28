@@ -100,3 +100,20 @@
   else (root.LQI18N_Q = root.LQI18N_Q || []).push(dict);
   if (typeof module === "object" && module.exports) module.exports = dict;
 })(typeof window !== "undefined" ? window : globalThis);
+/* seo-faq-1229: text of the visible FAQ block (tools/seo-1229-data.mjs) */
+(function (root) {
+  "use strict";
+  var dict = {
+    "en": {
+      "seo.faq.h": "Frequently asked questions",
+      "seo.astro.q1": "What are the Big Three?",
+      "seo.astro.a1": "The Sun sign, the Moon sign and the rising sign (ascendant).",
+      "seo.astro.q2": "Can I use it without my birth time?",
+      "seo.astro.a2": "Hold off on concluding the rising sign, because it depends on the birth time.",
+      "seo.astro.q3": "Why do I need to give a province?",
+      "seo.astro.a3": "The birthplace is used to work out the horizon at the moment of birth."
+    }
+  };
+  if (root.LQI18N && typeof root.LQI18N.add === "function") root.LQI18N.add(dict);
+  else (root.LQI18N_Q = root.LQI18N_Q || []).push(dict);
+})(typeof window !== "undefined" ? window : globalThis);
