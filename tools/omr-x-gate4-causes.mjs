@@ -11,6 +11,7 @@ import { homedir, tmpdir } from "node:os";
 import { join, dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { generatorParts, FMTS, NOISE } from "./omr-x-break4.mjs";
+import { assertLocked } from "./eval-guard.mjs";
 
 const require = createRequire(import.meta.url);
 const HERE = dirname(fileURLToPath(import.meta.url));
@@ -135,6 +136,7 @@ export function summarise(R) {
 
 const isMain = process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url);
 if (isMain) {
+  assertLocked("omr-xfix4-1207", ["bases.json"]);
   const man = JSON.parse(readFileSync(join(homedir(), "LENSIQ-field", "evals", "omr-xfix4-1207", "bases.json"), "utf8"));
   const want = (arg("--sets") || "new4,new3,fable,mine").split(","), sets = {}, nb = +(arg("--bases") || 99);
   for (const k of want) sets[k] = man[k].slice(0, nb);
