@@ -96,3 +96,20 @@
   else (root.LQI18N_Q = root.LQI18N_Q || []).push(dict);
   if (typeof module === "object" && module.exports) module.exports = dict;
 })(typeof window !== "undefined" ? window : globalThis);
+/* seo-faq-1229: text of the visible FAQ block (tools/seo-1229-data.mjs) */
+(function (root) {
+  "use strict";
+  var dict = {
+    "en": {
+      "seo.faq.h": "Frequently asked questions",
+      "seo.fortune.q1": "Where should I start?",
+      "seo.fortune.a1": "If you know your birth date, start with the birthday reading for an overview.",
+      "seo.fortune.q2": "What can I try without my birth time?",
+      "seo.fortune.a2": "Try drawing cards or telling a dream.",
+      "seo.fortune.q3": "Do I need to turn on the camera every time?",
+      "seo.fortune.a3": "No. The tarot and I Ching pages work without taking a photo."
+    }
+  };
+  if (root.LQI18N && typeof root.LQI18N.add === "function") root.LQI18N.add(dict);
+  else (root.LQI18N_Q = root.LQI18N_Q || []).push(dict);
+})(typeof window !== "undefined" ? window : globalThis);

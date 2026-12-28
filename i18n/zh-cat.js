@@ -44,5 +44,12 @@
   "cat.studio.name": "影棚与媒体",
   "cat.studio.intro": "形象照与证件照影棚、活动拍照亭、展位分析与文档转换。",
   "cat.studio.title": "影棚与媒体 | LENSIQ",
-  "cat.studio.count": "4 个工具"
+  "cat.studio.count": "4 个工具",
+  "seo.faq.h": "常见问题",
+  "seo.cat_fortune.q1": "想知道生日对应的星该选哪个？",
+  "seo.cat_fortune.a1": "从泰国塔克萨（Taksa）开始。",
+  "seo.cat_fortune.q2": "想看中国五行该去哪一页？",
+  "seo.cat_fortune.a2": "选择八字来阅读五行命盘。",
+  "seo.cat_fortune.q3": "想选开店日期用什么？",
+  "seo.cat_fortune.a3": "前往吉日规划，再对照自己方便的日子。"
 } });

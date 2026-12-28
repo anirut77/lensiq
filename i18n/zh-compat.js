@@ -66,3 +66,20 @@
   "compat.rolesH": "建议角色（每个人的长处）",
   "compat.catsH": "各方面详情（点“阅读更多”展开）",
 } });
+/* seo-faq-1229: text of the visible FAQ block (tools/seo-1229-data.mjs) */
+(function (root) {
+  "use strict";
+  var dict = {
+    "zh": {
+      "seo.faq.h": "常见问题",
+      "seo.compat.q1": "可以和朋友一起用吗？",
+      "seo.compat.a1": "可以，可以两个人一起看，也可以整个群体一起看。",
+      "seo.compat.q2": "需要准备什么？",
+      "seo.compat.a2": "需要同意参加者的出生日期。",
+      "seo.compat.q3": "解读显示不合怎么办？",
+      "seo.compat.a3": "在对关系下结论之前，先聊聊彼此的真实经历。"
+    }
+  };
+  if (root.LQI18N && typeof root.LQI18N.add === "function") root.LQI18N.add(dict);
+  else (root.LQI18N_Q = root.LQI18N_Q || []).push(dict);
+})(typeof window !== "undefined" ? window : globalThis);

@@ -101,3 +101,20 @@
   else (root.LQI18N_Q = root.LQI18N_Q || []).push(dict);
   if (typeof module === "object" && module.exports) module.exports = dict;
 })(typeof window !== "undefined" ? window : globalThis);
+/* seo-faq-1229: text of the visible FAQ block (tools/seo-1229-data.mjs) */
+(function (root) {
+  "use strict";
+  var dict = {
+    "zh": {
+      "seo.faq.h": "常见问题",
+      "seo.astro.q1": "Big Three 指什么？",
+      "seo.astro.a1": "太阳星座、月亮星座和上升星座。",
+      "seo.astro.q2": "不知道出生时间可以看吗？",
+      "seo.astro.a2": "上升星座取决于出生时间，建议先不要下结论。",
+      "seo.astro.q3": "为什么要填写省份？",
+      "seo.astro.a3": "出生地点用于计算出生时刻的地平线。"
+    }
+  };
+  if (root.LQI18N && typeof root.LQI18N.add === "function") root.LQI18N.add(dict);
+  else (root.LQI18N_Q = root.LQI18N_Q || []).push(dict);
+})(typeof window !== "undefined" ? window : globalThis);

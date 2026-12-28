@@ -288,3 +288,20 @@
   else (root.LQI18N_Q = root.LQI18N_Q || []).push(dict);
   if (typeof module === "object" && module.exports) module.exports = dict;
 })(typeof window !== "undefined" ? window : globalThis);
+/* seo-faq-1229: text of the visible FAQ block (tools/seo-1229-data.mjs) */
+(function (root) {
+  "use strict";
+  var dict = {
+    "en": {
+      "seo.faq.h": "Frequently asked questions",
+      "seo.tarot.q1": "Which deck is used?",
+      "seo.tarot.a1": "The Rider–Waite–Smith deck.",
+      "seo.tarot.q2": "How should I ask about love?",
+      "seo.tarot.a2": "Try asking what you would like to communicate more clearly today.",
+      "seo.tarot.q3": "If I do not like the answer, should I draw again?",
+      "seo.tarot.a3": "Not necessarily. Think about which part fits your real life."
+    }
+  };
+  if (root.LQI18N && typeof root.LQI18N.add === "function") root.LQI18N.add(dict);
+  else (root.LQI18N_Q = root.LQI18N_Q || []).push(dict);
+})(typeof window !== "undefined" ? window : globalThis);
