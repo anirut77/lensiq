@@ -29,7 +29,10 @@ export function compact(f) {
     && typeof r.time_hint === "string" && isStrArr(r.deep_points) && isStrArr(r.actions) && isStrArr(r.question_hooks);
   // dictionary: every string value (field or list element) that repeats and is worth an index
   const cnt = new Map(), add = s => cnt.set(s, (cnt.get(s) || 0) + 1);
-  const eachStr = (r, fn) => { fn(r.item_th); if (r.item_name !== undefined) fn(r.item_name); fn(r.why); fn(r.time_hint); for (const k of ["deep_points", "actions", "question_hooks"]) r[k].forEach(fn); };
+  const eachStr = (r, fn) => {
+    fn(r.item_th); if (r.item_name !== undefined) fn(r.item_name); fn(r.why); fn(r.time_hint);
+    for (const k of ["deep_points", "actions", "question_hooks"]) r[k].forEach(fn);
+  };
   for (const [id, o] of Object.entries(f.items)) for (const [or, r] of Object.entries(o)) if (fits(id, or, r)) eachStr(r, add);
   const cand = [...cnt].filter(([s, n]) => n >= 2).map(([s, n]) => ({ s, n, len: Buffer.byteLength(JSON.stringify(s)) })).sort((a, b) => b.n * b.len - a.n * a.len);
   let d = cand.map(c => c.s), idx = new Map(d.map((s, i) => [s, i]));
