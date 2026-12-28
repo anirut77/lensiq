@@ -1,0 +1,4 @@
+# locked 2026-12-28T03:52:34Z (tools/eval-guard.mjs lock, 2 files)
+29e5c6400166856cd6001af32ecae35c3f82604803515d53c0f93d294afd4972  deep-compact-1228.test.js
+77ef4c5473249273eede1820c764098325b859500440a977d825589f17126603  NOTE.txt
+29e5c6400166856cd6001af32ecae35c3f82604803515d53c0f93d294afd4972  tests/unit/deep-compact-1228.test.js  # repo file (same commit as lock 2026-12-28T03:52:34Z; field: ~/LENSIQ-field/evals/deep-compact-1228/deep-compact-1228.test.js)
