@@ -1,6 +1,6 @@
 // @ts-check
 // backend/src/ai/hoochat-intents.js — the intent ids the ฝากใจ/พี่ฮู้ classifier may return (id + English label for the prompt).
-// A COPY of hoochat/bank-v2/*.jsonl intents; tests/unit/hoochat-aiclass-1228.test.js fails when it drifts from the bank.
+// A COPY of the intents of the bank-v2 jsonl files of the hoochat folder; tests/unit/hoochat-aiclass-1228.test.js fails when it drifts from the bank.
 // Labels are prompt hints only; nothing here is ever shown to a user.
 export const INTENTS = Object.freeze([
   ["business.start_business","Should I start a business",false],
