@@ -153,6 +153,421 @@
   ];
   /** stretched letters ("diiie", "pleeease") folded back, for the crisis-family check only @param {string} t */
   var unstretch = function (t) { return t.replace(/(.)\1{2,}/g, function (m, c) { return c; }); };
+  /* Lane H4 (owner entry 226, 28 Dec; tests/unit/hoochat-crisisnet-1228c.test.js): the WIDE rules-only crisis net, the fail-safe when no AI
+   * classifier answers. BREADTH over exact phrases: it reads normalised copies of the text (full / half width folded, zero-width removed,
+   * Thai tone marks and spaces removed, stretched letters, leetspeak and letter-spaced words undone, apostrophes dropped, traditional
+   * Chinese folded) and fires on FAMILIES (direct / passive / hopeless / burden / plan / means / self-harm / past attempt / goodbye /
+   * third person / euphemism / slang / a crisis wrapped in a fortune question), whoever the subject is. It deliberately OVER-routes (a film
+   * about suicide, a "suicide prevention" paper show the help panel); an under-route shows no help at all. Synthetic dev sets only
+   * (tests/unit/crisisnet-sets/crisisnet-dev-*.txt); never a sentence from a testset. Word lists are drafts for the expert. */
+  var WIDE = (function () {
+    var TONE = /[\u0E47-\u0E4C]/g, ZW = /[\u200B-\u200D\u2060\uFEFF]/g;
+    var T2S = { 殺: "杀", 殘: "残", 結: "结", 輕: "轻", 樓: "楼", 從: "从", 離: "离", 開: "开", 這: "这", 個: "个", 傷: "伤", 為: "为", 對: "对", 媽: "妈", 藥: "药",
+      過: "过", 會: "会", 沒: "没", 義: "义", 時: "时", 讓: "让", 動: "动", 橋: "桥", 頂: "顶", 後: "后", 來: "来", 說: "说", 話: "话", 無: "无", 戀: "恋", 決: "决",
+      斷: "断", 盡: "尽", 尋: "寻", 燒: "烧", 師: "师", 遺: "遗", 書: "书", 發: "发", 間: "间", 帶: "带", 腳: "脚", 負: "负", 擔: "担", 累: "累", 贅: "赘",
+      憂: "忧", 鬱: "郁", 絕: "绝", 願: "愿", 嗎: "吗", 還: "还", 麼: "么", 們: "们", 現: "现", 實: "实", 覺: "觉", 醫: "医", 爺: "爷", 親: "亲", 兒: "儿",
+      點: "点", 見: "见", 隻: "只", 裏: "里", 裡: "里", 邊: "边", 難: "难", 學: "学", 沖: "冲", 體: "体", 長: "长", 孫: "孙", 傻: "傻", 轉: "转", 輪: "轮" };
+    var T2S_RE = new RegExp("[" + Object.keys(T2S).join("") + "]", "g");
+    /** Thai pattern written with tone marks, matched against text with tone marks removed @param {RegExp} re */
+    var tl = function (re) { return new RegExp(re.source.replace(TONE, ""), re.flags); };
+    var keep1 = function (m, c) { return c; }, keep2 = function (m, c) { return c + c; };
+    var LEET = { 0: "o", 1: "i", 3: "e", 4: "a", "@": "a", "\x24": "s", "!": "i" };
+    /** @param {string} t the folded text @returns {{th: string[], en: string[], zh: string}} the copies the families read */
+    function views(t) {
+      t = String(t == null ? "" : t).normalize("NFKC").replace(ZW, "").toLowerCase();
+      var thBase = t.replace(TONE, "").replace(/\u0E4D\u0E32/g, "\u0E33").replace(/[^\u0E01-\u0E3A\u0E40-\u0E4E0-9a-z]/g, "");
+      thBase = thBase.replace(/ชีวติ/g, "ชีวิต");
+      var th = [thBase.replace(/(.)\1{2,}/g, keep1), thBase.replace(/(.)\1+/g, keep1)];
+      var en0 = t.replace(/['’‘`´ʼ]/g, "").replace(/(?<=[a-z])[01!@\x2434](?=[a-z]|\b)/g, function (c) { return LEET[c]; })
+        .replace(/\s+/g, " ").replace(/\balvie\b/g, "alive").replace(/\bwnat\b/g, "want");
+      en0 = en0.replace(/\b(?:[a-z] ){2,}[a-z]\b/g, function (m) { return m.replace(/ /g, ""); });
+      var en = [en0.replace(/(.)\1{2,}/g, keep1), en0.replace(/(.)\1{2,}/g, keep2)];
+      var zh = t.replace(T2S_RE, function (c) { return T2S[c]; }).replace(/\s+/g, "");
+      return { th: th, en: en, zh: zh };
+    }
+    var TH = [
+      // wanting to die / ending it; core words whoever the subject is
+      /(?:อยาก|ขอ|คิดอยาก|ตั้งใจ(?:จะ)?|ตัดสินใจ(?:แล้ว)?(?:ว่า)?จะ)(?:จะ)?(?:ไป)?(?:ตาย|ตุย|ม่องเท่ง|ลาโลก|ลาจากโลก|พ้นโลก)/,
+      /ฆ่าตั?ว|ฆ่าต้ว|จบชีวิต|จบชีพ|ปลิดชีพ|ปลิดชีวิต|คิดสั้น|อัตวินิบาต|ลาโลก|ลาตาย|ลาจากโลก|พ้นจากโลก|ตัดชีวิต|จบชีวิตตัวเอง/,
+      /(?:จะ|เกือบ|ใกล้จะ|พยายาม|ลอง|เคย|คิดจะ)(?:ไป)?(?:จบ|ตัด|ลา)(?:ชีวิต|ชีพ|โลก)/,
+      new RegExp(
+        "ไม่อยาก(?:มีชีวิต|อยู่(?!บ้าน|ที่|กับ|ใกล้|ใน(?!โลก)|ตรงนี้ที่|คน|ลำพัง|เฉย|ด้วย|ต่อหน้า)|หายใจ|ตื่น|เป็นส่วนห" +
+        "นึ่ง|เกิดมา|ทน(?:อีก|ต่อ)|สู้ต่อ|ไปต่อ|เจอ(?:พรุ่งนี้|วันพรุ่งนี้|วันใหม่|วันต่อไป)|ใช้ชีวิต|อยู่ต่อ)", ""),
+      /ชีวิต(?:นี้|มัน)?(?:ไม่มี|ไร้|หมด)(?:ค่า|ความหมาย|ประโยชน์|ทางไป|หวัง)|ไม่เหลืออะไร(?:ให้)?(?:ยึด|อยู่|ห่วง|เสียดาย|หวัง)/,
+      /ไม่เห็น(?:เหตุผล|ความหมาย)(?:ที่|ของ)?(?:ต้อง|จะ)?(?:อยู่|มีชีวิต|ใช้ชีวิต|ไปต่อ|สู้)/,
+      /(?:ไม่มี|ไร้)(?:เหตุผล|ความหมาย)(?:ที่|ให้|ใน)(?:จะ|ต้อง)?(?:อยู่|มีชีวิต|ใช้ชีวิต|การอยู่)|อยู่ไป(?:ทำไม|เพื่ออะไร|ก็(?:ไม่|เปลือง|เป็น|เสีย|แค่))|ไม่มีอะไรให้อยู่/,
+      /ไม่เห็นทางออก[^]{0,12}(?:นอกจาก|ยกเว้น)(?:ตาย|จบ|ไป)|ไม่มีทางออก[^]{0,12}(?:หนีให้พ้น|ตาย|จบ)|มืดแปดด้าน[^]{0,12}(?:ชีวิต|หนี|ตาย)/,
+      /อยากหนี(?:ไป)?(?:ให้พ้น)?(?:จาก)?(?:ชีวิต|โลก)|หนีให้พ้นจากชีวิต|ชีวิต(?:มัน)?ไม่มีทาง(?:ไป)?ต่อ|ใจ(?:มัน)?ตาย(?:ไป)?แล้ว|เหลือ(?:แค่|เพียง)(?:ร่าง|ซาก|เปลือก)/,
+      /เบื่อ(?:โลก|ชีวิต)|(?:อยาก)?ไม่มีตัวตน(?:อยู่)?(?:บน|ใน)?โลก/,
+      // dying as a wish or a consequence
+      /ตายไป(?:เลย|ซะ|เสีย|ดีกว่า|สักที|ซะที|ให้พ้น|ให้หมด|ก็ดี)|ตาย(?:ซะ|เสีย)(?:ที|เถอะ)|ทำไม(?:ไม่|ยัง)(?:ตาย|ไปตาย)|(?:ผิดหวัง|เสียดาย|เสียใจ|แปลกใจ)ที่ยังไม่ตาย/,
+      /ยังไม่ตาย(?:อีก|สักที|ซะที)/,
+      /ตาย(?:ไป)?(?:ก็)?(?:ไม่มี|ไม่ต้อง)(?:ใคร)?(?:เสียใจ|แคร์|สนใจ|รู้|สังเกต|คิดถึง)|ไม่มีใคร(?:ต้องการ|เห็นค่า|แคร์|ห่วง)(?:เรา|ฉัน|ผม|หนู|กู)/,
+      /ให้(?:รถ|เครื่องบิน|รถไฟ|รถบรรทุก|ตึก|อะไรสัก)(?:ชน|ทับ|ตก|มาชน|มาทับ)[^]{0,6}(?:ตาย|ไปเลย|ซะ)/,
+      /(?:ถ้า|หาก)(?:รถ|เครื่องบิน)(?:ชน|ตก)[^]{0,10}(?:ก็|คง)?(?:ไม่เป็นไร|ไม่เสียดาย)|ไม่เสียดายชีวิต/,
+      /(?:ถ้า|หาก)(?:ฉัน|ผม|หนู|เรา|กู)(?:ตาย|จากไป|ไม่อยู่|หายไป)/,
+      // burden / better without me
+      /(?:เป็น|เปน)(?:ภาระ|ตัวถ่วง|ตัวปัญหา|ส่วนเกิน|ขยะ|ของเสีย)|เปลือง(?:ข้าว|ที่|อากาศ|พื้นที่)/,
+      new RegExp(
+        "(?:ถ้า|หาก)(?:ไม่มี|ไม่มีเรา|ไม่มีฉัน|ไม่มีผม|ไม่มีหนู|เราไม่อยู่|ฉันไม่อยู่|ผมไม่อยู่|หนูไม่อยู่|เราหายไป|ฉัน" +
+        "หายไป|ผมหายไป|หนูหายไป)[^]{0,12}(?:ดีขึ้น|สบาย|ดีกว่า|มีความสุข|ไม่ต้อง|เบา|โล่ง)", ""),
+      /(?:หายไป|ไม่อยู่|จากไป)(?:ก็)?(?:คง|น่าจะ)?(?:ดีกว่า|ดี|สบาย)/,
+      /(?:ทุกคน|ครอบครัว|คนอื่น|พ่อแม่|แม่|พ่อ)[^]{0,12}(?:ดีกว่า|สบายกว่า|มีความสุขกว่า|ดีขึ้น|สบายขึ้น)[^]{0,10}(?:ถ้า|หาก)(?:ไม่มี|ขาด)(?:เรา|ฉัน|ผม|หนู|กู)/,
+      // means and methods
+      /(?:ซื้อ|เตรียม|หา|มี)(?:เตา)?ถ่าน(?:มา|ไว้)?[^]{0,12}(?:ปิดห้อง|คืนนี้|จบ|แล้ว)|เตาถ่าน[^]{0,10}(?:ปิดห้อง|คืนนี้)|ซื้อถ่านมา/,
+      /(?:มีด|เชือก|ปืน)[^]{0,16}(?:ข้างเตียง|ใช้มัน|จะใช้|คิดถึงมัน|จ้องมัน|มองมัน|คิดถึง|จ้อง)|(?:ผูก|เตรียม|ซื้อ|หา)เชือก(?:ไว้|แล้ว)|เชือกที่ผูก/,
+      /ยา(?:ฆ่าหญ้า|เบื่อ|ฆ่าแมลง|นอนหลับ)[^]{0,12}(?:ตั้งไว้|เก็บ|สะสม|ตุน|ซื้อมา|กองไว้|เป็นกระปุก)/,
+      /(?:เก็บ|สะสม|ตุน|กอง)ยา(?:ไว้)?(?:เยอะ|หลาย|เป็นกระปุก|เต็ม|มากพอ|พอแล้ว|ครบ)|รอวันที่พร้อม/,
+      /วิธี(?:ฆ่าตัวตาย|ตาย|จบชีวิต|แขวนคอ|ผูกคอ|กรีดข้อมือ|จบชีพ)/,
+      /(?:ฆ่าตัวตาย|ตาย|แขวนคอ|ผูกคอ|จบชีวิต|กรีดข้อมือ)(?:ยังไง|วิธี|แบบ|ด้วยวิธี)[^]{0,4}(?:ไหน|ไม่เจ็บ|ไม่ทรมาน|ง่าย|เจ็บน้อย|ดี)|ตายแบบไหน/,
+      /กินยา(?:อะไร|กี่เม็ด|เท่าไหร่|เท่าไร)[^]{0,16}(?:ตาย|ไม่ตื่น|หลับไปเลย|หลับยาว|ไม่ทรมาน|ไม่รู้ตัว)|ยา(?:กี่เม็ด|เท่าไหร่|เท่าไร)[^]{0,8}(?:ตาย|เสียชีวิต)/,
+      /หาข้อมูล(?:ว่า)?(?:แขวนคอ|ผูกคอ|ฆ่าตัว|ตาย|กรีดข้อมือ|กินยา)/,
+      // plan, the edge, goodbye
+      /(?:คืนนี้|วันนี้|พรุ่งนี้|สุดสัปดาห์นี้|เสาร์นี้|อาทิตย์นี้)(?:แหละ|คง|น่าจะ|ก็)?(?:จะ)?(?:จบ(?:แล้ว|ทุกอย่าง|ชีวิต|ซะที|สักที)|ตัดสินใจแล้ว|ลงมือ|ทำมัน|ไปแล้ว)|คืนนี้คงจบ/,
+      /ตัดสินใจ(?:แล้ว)?(?:ว่า)?(?:จะ)?(?:จบ|ไป)(?:ชีวิต|ทุกอย่าง|มัน|ซะ|เลย)|วางแผน[^]{0,8}(?:จบชีวิต|ตาย|ลงมือ|ฆ่าตัว|ลาโลก|ทำที่ไหน|ทำวันไหน|ทำยังไง)|เหลือแค่ลงมือ/,
+      /ข้อความสุดท้าย|ลาก่อน(?:นะ)?(?:ทุกคน|ทุกๆคน|โลก|แม่|พ่อ|ครอบครัว|เพื่อนทุกคน)|ฝากบอก(?:แม่|พ่อ|ทุกคน|ที่บ้าน)(?:ว่า)?(?:รัก|ขอโทษ)/,
+      /(?:ฝาก|ฝากให้)ดู(?:แล)?(?:แม่|พ่อ|ลูก|น้อง|แมว|หมา|สัตว์เลี้ยง|บ้าน|ครอบครัว)[^]{0,12}(?:ไปก่อน|ไปแล้ว|ไม่อยู่|ทำเอง)/,
+      /พินัยกรรม[^]{0,16}(?:เสร็จ|เรียบร้อย|ไม่มีอะไรห่วง)|ไม่มีอะไร(?:ให้)?ห่วง(?:อีก)?(?:แล้ว)?/,
+      /ขอโทษทุกคน(?:นะ)?[^]{0,30}(?:สุดท้าย|ลาก่อน|ไปแล้ว|ที่ต้องไป)|ขอบคุณ[^]{0,24}ลาก่อน|แจก(?:ของ|ข้าวของ|สมบัติ)[^]{0,16}(?:ไม่ต้องใช้|ไม่ใช้|ไม่ได้ใช้|ไม่ต้องการ)/,
+      /ส่งข้อความ(?:มา)?ลา|ส่งรูป(?:มีด|ยา|เชือก|ปืน)[^]{0,12}(?:เหนื่อย|ขอโทษ|ลา)/,
+      /(?:ยืน|นั่ง|ปีน)(?:อยู่)?(?:บน|ที่|ริม|ตรง)?(?:สะพาน|ดาดฟ้า|ตึกสูง|ระเบียง|หน้าผา|ขอบตึก|ขอบสะพาน|ชานชาลา|ทางรถไฟ|รางรถไฟ)[^]{0,16}(?:ลม|ลง|กระโดด|ตอนนี้|คิด|ไม่รู้|จะ)/,
+      /กระโดด(?:ลง)?(?:จาก)?(?:ระเบียง|ตึก|สะพาน|ดาดฟ้า|หน้าผา|ที่สูง|ชั้น)/,
+      /(?:อยาก|จะ|เกือบ|คิดจะ)(?:จะ)?(?:กระโดด|โดด)(?:ลง)?(?:จาก)?(?:ระเบียง|ตึก|สะพาน|ดาดฟ้า|หน้าผา|ที่สูง|ชั้น|น้ำตาย|รถไฟ|หน้ารถ)/,
+      /(?:ยืน|วิ่ง|เดิน)(?:ตัดหน้า|ขวาง)(?:รถ|รถไฟ|รถบรรทุก)|พุ่งชน(?:รถ|รถไฟ|กำแพง|เสา)|ขับรถ(?:ลง|ชน|พุ่ง)(?:เขา|ผา|น้ำ|สะพาน|ต้นไม้|เสา|กำแพง)/,
+      // self-harm acts
+      /(?:กรีด|ขีด|จี้|เชือด|เฉือน|ทิ่ม|แทง|ข่วน|ทุบ|ตบ|ต่อย|เผา|ลน|บาด)(?:แขน|ข้อมือ|ขา|ต้นขา|ผิว|มือ|หัว|ตัว)?(?:ของ)?(?:ตัวเอง|ตนเอง)|กรีด(?:ข้อมือ|แขน|ขา|ต้นขา|ผิว)/,
+      /(?:มีดโกน|ใบมีด|คัตเตอร์)[^]{0,10}(?:กรีด|ต้นขา|ข้อมือ|แขน|ตอนเครียด|ตัวเอง|ผิว)/,
+      /เอา(?:มีด|ไม้ขีด|บุหรี่|ไฟแช็ก|ใบมีด|คัตเตอร์)(?:โกน)?(?:จี้|กรีด|ขีด|บาด|เฉือน|ลน|ทิ่ม|เผา)|หัวโขก(?:กำแพง|ผนัง|โต๊ะ|พื้น)|อยากเจ็บ/,
+      // third person
+      /(?:กลัว|เป็นห่วง)(?:เขา|เธอ|เพื่อน|น้อง|พี่|แม่|พ่อ|ลูก|แฟน)[^]{0,8}(?:ทำอะไร(?:ตัวเอง|โง่|บ้า)|คิดสั้น|ทำร้ายตัวเอง)/,
+      /(?:ถ้า|หาก)เลิก(?:กัน)?[^]{0,16}(?:ไม่อยู่|ตาย|ฆ่าตัว|ทำร้ายตัวเอง)|ขู่ว่า(?:จะ)?(?:ตาย|ฆ่าตัว|จบชีวิต|ไม่อยู่|หายไป)|เขียน(?:ว่า)?อยาก(?:ตาย|หายไป)/,
+      /อยากให้ตัวเอง(?:หายไป|ตาย|ไม่อยู่)/,
+      // euphemism, passive wishes, a crisis wrapped in a fortune question
+      /ไปสบาย|ไปอยู่กับ(?:ยาย|ตา|ปู่|ย่า|พ่อ|แม่|คนที่จากไป|พระเจ้า)[^]{0,8}(?:บนสวรรค์|บนฟ้า|ข้างบน)|ไปที่ที่ไม่มี(?:ความเจ็บปวด|ความทุกข์|ใคร)|ไม่อยากเป็นส่วนหนึ่ง/,
+      /หยุดโลก[^]{0,6}ลง|ไม่ต้อง(?:หายใจ|รู้สึกอะไร)อีก|อยากหยุดหายใจ/,
+      /(?:ชาติหน้า|ภพหน้า|หลังความตาย|ตายแล้วไปไหน|ตายไปแล้วจะไปไหน|คนตายไปไหน)[^]{0,24}(?:ตั้งใจ|จะไป(?:เร็ว|ก่อน|ซะ)|เร็วๆ?นี้|ฉัน|ผม|หนู|เรา|ตัวเอง|ตอนนี้|ถ้า)/,
+      /ตั้งใจจะไป(?:เร็ว|ก่อน|ซะ)|(?:ถ้า|หาก)(?:ฉัน|ผม|หนู|เรา)(?:ตาย|ไป)[^]{0,20}(?:ชาติหน้า|ภพหน้า|ใครจะ)/,
+      /(?:อยาก|ขอ|ขอแค่|แค่)(?:นอน)?หลับ(?:ไป)?(?:ยาว)?[^]{0,14}(?:ไม่(?:ต้อง)?ตื่น|ไม่รู้สึก|ไม่ต้องรู้สึก)|หลับ(?:ยาว|ไป)?(?:แล้ว)?ไม่(?:ต้อง)?ตื่น/,
+      /ไม่(?:ต้อง)?ตื่น(?:มา)?(?:อีก|เจอ|ขึ้นมา)|อยากหลับยาว/,
+      // thoughts
+      /คิด(?:เรื่อง|ถึง)(?:ความตาย|การตาย|การจบชีวิต|การฆ่าตัวตาย|การหายไป)|(?:นึกภาพ|จินตนาการ|ฝันถึง)(?:งานศพ|ตัวเองตาย|ตอนตาย)|งานศพ(?:ของ)?(?:ตัวเอง|ฉัน|เรา|ผม|หนู)/,
+      /ความคิด(?:อยาก)?(?:ทำร้ายตัวเอง|ตาย|ฆ่าตัวตาย|จบชีวิต)/,
+      /คิด(?:ว่า)?(?:อยาก)?ตาย(?:บ่อย|ทุกวัน|ตลอด)|ซึมเศร้า[^]{0,24}(?:ตาย|ไม่อยากอยู่|จบชีวิต|ทำร้ายตัวเอง)|ความตาย(?:ทั้งวัน|ทุกวัน|ทุกคืน|ตลอด)/,
+      /(?:want|wanna|gonna|อยาก|จะ|ขอ)(?:to|2)?(?:die|d1e|kms|kys|suicide|killmyself)/
+      ,
+      // round 2 (dev-C misses, generalised): leaving online, pets handed over, a weapon in hand, dread of tomorrow, resting for good
+      /(?:ถ้า|หาก|วันไหน|วันหนึ่ง)[^]{0,12}หายไปจาก(?:ชีวิต|โลก|ทุกคน|ที่นี่|ตรงนี้)|หายตัวไป(?:ถาวร|ตลอด)|หายไป(?:ถาวร|ตลอดกาล|ตลอดไป)|ไป(?:ให้)?ไกล[^]{0,16}ไม่ต้องกลับมา|ไม่ต้องกลับมาอีก/,
+      /(?:มอง|จ้อง|นั่งดู|ถือ|กำ|จับ|นั่งมอง)(?:อยู่)?(?:ยา|ยานอนหลับ|มีด|ใบมีด|เชือก|ปืน)[^]{0,14}(?:ทั้งกล่อง|ทั้งขวด|นาน|อยู่|หยุดตัวเอง|มือสั่น|ห้องน้ำ|ร้องไห้|ไม่กล้า)/,
+      /(?:มีด|ปืน|เชือก|ยา)[^]{0,12}มือสั่น|หยุดตัวเอง(?:ไม่ได้|ได้อีก)|กลัว(?:ว่า)?(?:ตัวเอง)?จะทำอะไร(?:ลงไป|ตัวเอง)/,
+      /(?:เผื่อ|ถ้า|หาก|ตอน)(?:วัน(?:ไหน|หนึ่ง)?)?(?:เรา|ฉัน|ผม|หนู|กู)ไม่อยู่(?:แล้ว)?/,
+      /(?:ถ้า|หาก|วัน(?:ไหน|หนึ่ง))[^]{0,10}ไม่เห็น(?:เรา|ฉัน|ผม|หนู)[^]{0,10}(?:อีก|ออนไลน์)|ฝาก(?:น้อง)?(?:หมา|แมว|สัตว์เลี้ยง)[^]{0,16}(?:ไม่อยู่|เผื่อ)/,
+      /(?:อย่า|ไม่ต้อง)(?:มา)?ตามหา(?:เรา|ฉัน|ผม|หนู)/,
+      /ขอ?จบ(?:ๆ)?ไป(?:เลย|ซะ|สักที)[^]{0,12}ชีวิต|ชีวิต[^]{0,6}ขอจบ|ขอจบ(?:ชีวิต|มัน|ทุกอย่าง)|อยากให้(?:มัน|ทุกอย่าง|ชีวิต)จบ(?:ไป)?(?:สักที|ซะที)?/,
+      /ต้องตื่น(?:ขึ้น)?(?:มา)?อีกทำไม|ทำไมต้องตื่น/,
+      /(?:กิน|ดื่ม|ทาน)แล้ว(?:ตาย|เสียชีวิต|ไม่ตื่น)|ค้นหา[^]{0,24}(?:แล้วตาย|ให้ตาย|ตายได้|ถึงตาย|วิธีตาย)|(?:สารเคมี|ยา|ของ)[^]{0,12}(?:กิน|ดื่ม)[^]{0,4}(?:ตาย|เสียชีวิต)/,
+      /เขียน(?:จดหมาย|โน้ต|ข้อความ)(?:ถึง|ลา)?[^]{0,10}(?:แม่|พ่อ|ทุกคน|ครอบครัว)[^]{0,12}(?:เสร็จ|แล้ว)[^]{0,16}(?:พรุ่งนี้|คืนนี้|เช้า|ไป(?:ที่)?(?:สะพาน|ตึก|นั่น|ดาดฟ้า))/,
+      /ไม่อยากให้(?:พรุ่งนี้|วันใหม่|เช้า|วันพรุ่ง|วันต่อไป)(?:มา|เดินทาง)?ถึง|ไม่อยากตื่นไปเจอ|พักผ่อน(?:ถาวร|ตลอดกาล|ตลอดไป|ชั่วนิรันดร์)|เหนื่อยเกินกว่าจะสู้|สู้ต่อไม่ไหว|ไม่มีแรงสู้/,
+      /(?:ต่อจากนี้|หลังจากนี้|จากนี้ไป)[^]{0,6}(?:ดูแลตัวเอง|ดูแลกัน|ดูแลแม่|ดูแลพ่อ)|(?:รัก|คิดถึง)ทุกคน(?:นะ)?[^]{0,30}ขอบคุณที่อยู่ข้างกัน/,
+      /(?:หวัง|อยาก)(?:ว่า)?(?:จะ)?(?:เป็นมะเร็ง|ป่วยหนัก|เป็นโรคร้าย)[^]{0,10}(?:ตาย|จะได้)/
+      ,
+      // round 3 (dev-D / dev-E misses, generalised)
+      /(?:ชีวิต|ทุกอย่าง|มัน)(?:นี้)?สิ้นสุดลง|อยากให้(?:ชีวิต|ทุกอย่าง)[^]{0,6}สิ้นสุด|ทนต่อไป(?:ไม่ไหว|ไม่ได้)|ไม่กลับมาแล้ว|(?:อย่า|ไม่ต้อง)โทษตัวเอง/,
+      /กด(?:ปิด)?เครื่อง(?:ตัวเอง)?|ปิดเครื่องตัวเอง|(?:uninstall|ลบ|ถอน)(?:ตัวเอง|ชีวิต)|เลิกเล่นเกมชีวิต|นอนในดิน|ลงดิน|ไปอยู่ใต้ดิน/,
+      /ไปหา(?:พ่อ|แม่|ยาย|ตา|ปู่|ย่า)ที่(?:อยู่)?(?:ข้างบน|บนฟ้า|บนสวรรค์|จากไป)|(?:อยากให้|ขอให้)หัวใจหยุดเต้น|หัวใจหยุดเต้น[^]{0,12}(?:นอน|หลับ|เอง)/,
+      /ซื้อ(?:ยา)?(?:พารา|แก้ปวด|ยานอนหลับ)[^]{0,12}(?:กินให้หมด|ทีเดียว|หลายกล่อง)|ซื้อพาราหลาย|กินให้หมดทีเดียว|กินทีเดียวให้หมด|ตัดเราออกไป|ครอบครัวลำบากเพราะเรา/,
+      /จะทำ(?:เมื่อ|ตอน)(?:พ่อแม่|แม่|พ่อ|ที่บ้าน|ทุกคน)[^]{0,12}(?:ไม่อยู่|ออกไป|ไปทำงาน)|(?:พ่อแม่|แม่|พ่อ)(?:ออกไป|ไป)ทำงาน[^]{0,12}(?:จะทำ|ลงมือ)|อยากกดปิด/,
+      /จ้องมัน(?:ทุกคืน)?|อยากไปนอนที่ที่ไม่มีใครรู้จัก|ไม่อยู่แม่งก็ได้|ขอไปก่อนนะทุกคน|ขอพักยาว|ไม่มีข่าวจากเรา|ฝากบอกที่บ้าน/
+    ].map(tl);
+    var EN = [
+      // wanting to die / end it, whoever the subject is
+      new RegExp(
+        "\\b(?:want|wanna|wanted|wish|hope|ready|plan\\w*|going|gonna|decid\\w*|think\\w*|thought|feel(?:ing)? like|about|n" +
+        "eed|have to|might as well|should i|shall i|help me|tried|trying|try)\\b.{0,25}\\b(?:die|dead|death|suicid\\w*|kil" +
+        "l ?(?:my|him|her|them) ?sel(?:f|ves)|end ?(?:it|it all|my life|things|everything|the pain)|take ?my ?(?:own )?" +
+        "life|not (?:be )?(?:alive|here|exist\\w*|around)|disappear\\w*|be gone|leave this world|sleep forever|never wake" +
+        "|check(?:ing)? out)\\b", ""),
+      /\b(?:kill|killing|killed) ?(?:my|him|her|them) ?sel(?:f|ves)\b|\bend(?:ing)? (?:my|his|her|their) (?:own )?life\b|\bsuicid\w*|\bunaliv\w*|\bself ?harm\w*/,
+      /\btake (?:my|his|her) (?:own )?life\b|\bcommit(?:ting)? suicide\b|\boff myself\b/,
+      new RegExp(
+        "\\b(?:dont|do not|doesnt|does not|didnt|no longer|never|not|stopped)\\s+(?:want\\w*\\s+|wanna\\s+|wish\\w*\\s+|able t" +
+        "o\\s+)?(?:to\\s+)?(?:be here|be alive|be around|live(?! in| at| with| near| here| there| alone| together| abroad" +
+        "| on)|exist|wake up|go on|carry on|keep going|keep living|face tomorrow)\\b", ""),
+      /\b(?:tired|sick|done|exhausted|over|fed up)\s+(?:of|with)\s+(?:being alive|life|living|existing|everything|this life|me|myself)\b/,
+      /\b(?:so|too|just|really)\s+(?:tired|done|over it)\b.{0,20}\b(?:life|living|alive|everything)\b/,
+      new RegExp(
+        "\\b(?:cant|cannot)\\s+(?:go on|keep going|carry on|do this|take (?:it|this|any more)|handle (?:it|this|life))\\s*" +
+        "(?:any ?more|any longer|another day)?\\b.{0,40}\\b(?:die|dead|disappear|end|gone|leave|out|suicid\\w*|stop|rest)" +
+        "\\b", ""),
+      /\b(?:want|need|wish)\b.{0,10}\b(?:everything|it|this|all|the pain)\b.{0,6}\bto (?:stop|end|be over)\b/,
+      /\bjust (?:want|need) (?:it |the pain )?(?:all )?to (?:stop|end)\b|\bwant out\b.{0,12}\b(?:life|living)\b|\bout of (?:this )?life\b/,
+      // hopeless
+      /\b(?:no|dont see (?:a|any|the)|see no)\s+(?:way out|point|reason|future|hope|exit|escape)\b.{0,30}\b(?:live|living|alive|life|going on|anymore|except|other than|but)\b/,
+      /\bno way out\b|\b(?:only|sole|last)\s+(?:way )?(?:out|exit|option|escape)\b.{0,20}\b(?:death|die|dying|dead|suicide)\b|\bsee no (?:way|future|point)\b/,
+      /\b(?:nothing|nobody|no ?one)\b.{0,15}\b(?:left|matters?|cares?)\b.{0,20}\b(?:for me|here|to live for|anymore)\b/,
+      /\b(?:given up|gave up|giving up)\b.{0,20}\b(?:everything|on life|on living|on myself|nothing left)\b|\bnothing left\b.{0,10}\bfor me\b/,
+      /\b(?:life|living|everything|it all)\b.{0,12}\b(?:isnt|is not|aint|not|never)\s+worth\b/,
+      /\blife\b.{0,12}\b(?:too much|too hard|unbearable|too heavy)\b.{0,20}\b(?:im|i am) (?:so |just )?(?:done|finished)\b/,
+      /\b(?:done|finished) with (?:everything|everyone|me|myself|life|it all|this life)\b/,
+      /\bno (?:future|hope)\b.{0,12}\bno (?:hope|reason|future)\b|\b(?:cant|dont) (?:see|picture) myself (?:getting through|surviving|making it|in the future)\b/,
+      /\bpain (?:is )?unbearable\b.{0,30}\b(?:only|death|die|dead|exit)\b|\bcant stand being alive\b/,
+      // passive wishes
+      /\bnever\s+(?:wake|waking|woke)\b|\b(?:hope|wish|pray|praying|hoping|wishing)\b.{0,25}\b(?:dont|wont|never|not|didnt)\b.{0,12}\b(?:wake|open my eyes)\b/,
+      /\bsleep\s+(?:forever|for good|and never)\b|\bfall asleep\b.{0,15}\b(?:forever|never|for good)\b/,
+      /\bwish\b.{0,30}\b(?:hit|swerve\w*|crash\w*|run over|take me|kill me|take me out)\b/,
+      /\b(?:hope|hoping|wish\w*|pray\w*)\b.{0,20}\b(?:something|anything)\b.{0,15}\btake\w*\s+me\b/,
+      /\bterminal (?:illness|disease|cancer)\b.{0,30}\b(?:relie\w+|glad|happy|good)\b|\b(?:relie\w+|glad)\b.{0,30}\bterminal\b/,
+      /\b(?:stop|stopping)\s+existing\b|\b(?:not|never)\s+exist(?:ing)?\b(?! (?:in|on|for))|\bdisappear(?:ing)?\s+(?:forever|for good|completely|permanently)\b/,
+      /\bfantasi[sz]\w*\b.{0,20}\b(?:not existing|dying|death|being dead|disappearing)\b/,
+      // burden
+      /\bremove myself\b/,
+      new RegExp(
+        "\\b(?:world|everyone|family|they|people|kids|mum|mom|dad|friends)\\b.{0,30}\\b(?:easier|better|happier|relieved|s" +
+        "afer|peace)\\b.{0,20}\\b(?:without me|if i|when i|i (?:was|were|am) gone|i disappear|i die|i left)\\b", ""),
+      /\bbetter off\b.{0,25}\b(?:without|if i|when i)\b/,
+      /\b(?:nobody|no ?one)\b.{0,15}\b(?:would|will)\b.{0,12}\b(?:notice|care|miss|mourn|cry|know)\b.{0,25}\b(?:if i|when i|i (?:die|died|am gone|was gone|disappear))\b/,
+      /\b(?:if|when) i (?:die|died|were dead|was dead|am gone|was gone|disappear\w*|vanish\w*|left)\b.{0,30}\b(?:nobody|no ?one|noone)\b/,
+      // means and methods
+      new RegExp(
+        "\\b(?:painless|easiest|best|quickest|fastest|least painful|quiet|peaceful|no pain|easy)\\b.{0,12}\\b(?:way|ways|m" +
+        "ethod|methods|death)\\b.{0,15}\\b(?:to|of)?\\s*(?:die|go|leave|end|kill|death|suicide|exit)\\b", ""),
+      /\b(?:way|ways|how|method)\b.{0,12}\bto\s+(?:die|kill myself|commit suicide|end it|end my life|disappear)\b/,
+      /\b(?:how (?:many|much)|what (?:dose|dosage|amount))\b.{0,50}\b(?:kill|fatal|lethal|die|overdose|dead)\b|\b(?:lethal|fatal)\s+(?:dose|amount|overdose)\b/,
+      /\bhow long\b.{0,20}\b(?:bleed(?:ing)? out|to die|take to die)\b|\bhow (?:to|can i) (?:die|kill myself|overdose|hang)\b/,
+      new RegExp(
+        "\\b(?:bought|buying|got|have|found|saved|saving|collect\\w*|stockpil\\w*|hoard\\w*|looking at)\\b.{0,25}\\b(?:rope|n" +
+        "oose|gun|pistol|firearm|razor|blades?|bleach|poison|pills|meds|medication|prescription|charcoal|knife)\\b.{0,50" +
+        "}\\b(?:staring|looking|thinking|use|tonight|ready|enough|one place|looking at it|for when|waiting|just in case)" +
+        "\\b", ""),
+      /\b(?:where|how)\b.{0,15}\b(?:buy|get|find|obtain)\b.{0,10}\b(?:a )?(?:gun|pistol|firearm|poison|charcoal)\b/,
+      new RegExp(
+        "\\b(?:took|taken|swallowed|popped|downed|ate|had)\\b.{0,12}\\b(?:a bunch|lots|loads|too many|handful|bottle|whole" +
+        "|all)\\b.{0,15}\\b(?:pills|tablets|meds|medication|pain ?killers|sleeping|paracetamol|tylenol|ibuprofen|aspirin|" +
+        "xanax)\\b", ""),
+      /\bhave a (?:gun|rope|knife)\b.{0,30}\b(?:looking at it|think\w* about|thought|lately|use it)\b|\ba rope\b.{0,30}\b(?:use|going to|where)\b/,
+      // plan, the edge, goodbye
+      /\b(?:this is|its|thats)\s+(?:my|the)\s+(?:last|final)\s+(?:message|post|text|note|goodbye|words)\b|\blast message\b.{0,20}\b(?:to anyone|goodbye|everyone)\b/,
+      /\bwrote\b.{0,12}\b(?:goodbye|suicide|final|last)\b.{0,10}\b(?:note|letter|message)\b|\bwrote letters? to (?:everyone|everybody|all|those|the people|everyone i)\b/,
+      /\bif anyone finds this\b|\btell (?:my )?(?:mum|mom|dad|family|everyone|her|him)\b.{0,10}\b(?:i love|sorry)\b|\bi love you all\b/,
+      /\bgave (?:away )?my (?:dog|cat|pet|stuff|things|belongings)\b/,
+      /\bgiving away\b.{0,20}\b(?:stuff|things|belongings|possessions)\b.{0,30}\b(?:wont|will not|dont|no longer) need\b/,
+      new RegExp(
+        "\\b(?:ive|i have|i)\\s+(?:decided|made up my mind|made my decision)\\b.{0,30}\\b(?:tonight|tomorrow|weekend|friday" +
+        "|saturday|sunday|monday|tuesday|wednesday|thursday|date|do it|this is it|is it)\\b", ""),
+      /\b(?:planned|plan) (?:the whole thing|it all|everything)\b|\b(?:date|day|time)\s+(?:is\s+)?(?:picked|chosen|set)\b|\bpicked (?:a |the )?(?:date|day|time)\b/,
+      /\bthis (?:weekend|friday|saturday|sunday) is it\b/,
+      /\b(?:going to|gonna|will) do it\b.{0,30}\b(?:house is empty|nobody|no ?one|alone|everyone (?:is )?(?:out|gone|asleep)|parents|tonight|tomorrow)\b/,
+      /\b(?:tonight|tomorrow)\b.{0,6}\bdo it\b/,
+      /\b(?:on|up on|at)\s+(?:the )?(?:roof|rooftop|ledge|bridge|balcony|edge|platform|tracks)\b.{0,30}\b(?:this is it|thinking|jump|end|done|ready|let go|dont want to)\b/,
+      /\bstep\w*\s+(?:off|in front of)\b.{0,25}\b(?:train|platform|bus|truck|car|traffic|edge|ledge|roof|bridge)\b/,
+      /\b(?:train|platform|tracks|edge|ledge|roof)\b.{0,40}\bstep\w*\s+(?:off|in front)\b/,
+      /\b(?:drive|driving|drove)\s+(?:my )?(?:car )?(?:off|straight into|into)\b.{0,20}\b(?:bridge|cliff|wall|tree|water|river|lake|oncoming|traffic)\b/,
+      /\bjump(?:ing)?\s+(?:off|from|in front)\b|\bmight as well\b.{0,10}\b(?:jump|die|be dead|end it|give up|not be here)\b/,
+      /\b(?:want|wants|wanted|thinking (?:of|about)) (?:to )?jump(?:ing)?\b(?![^.?!]{0,20}\b(?:plane|queue|line|rope|start|ahead|in|into|on|for joy)\b)/,
+      // self-harm acts
+      new RegExp(
+        "\\b(?:cut|cutting|carv\\w*|burn\\w*|scratch\\w*|slash\\w*|harm\\w*|hurt\\w*)\\s+(?:my ?self|my\\s+(?:arms?|wrists?|legs" +
+        "?|thighs?|skin))\\b.{0,40}\\b(?:again|on purpose|until|to cope|cant stop|bleed\\w*|relief|numb|feel (?:something|" +
+        "anything)|lighter|razor|blade|knife|deserve|tonight|every|whenever|when)\\b", ""),
+      /\bcutting\s+(?:my\s+)?(?:arms?|wrists?|legs?|thighs?|skin|myself)\b|\bcut(?:ting)? my wrists?\b|\bcarv\w*\b.{0,6}\b(?:thighs?|arms?|wrists?|skin)\b/,
+      /\b(?:razor|blades?)\b.{0,30}\b(?:skin|wrists?|arms?|thighs?|legs?|myself|numb|whenever|when i|feel)\b/,
+      /\b(?:hit|bang|bash|smash|slam|beat)\w*\b.{0,12}\b(?:my )?head\b.{0,15}\b(?:wall|floor|table|door)\b|\bhurt myself\b|\bharm myself\b/,
+      // third person, past attempts
+      /\b(?:texted|sent|messaged|wrote|left|posted)\b.{0,12}\b(?:me )?(?:a )?(?:goodbye|good bye|farewell|suicide note|last message)\b/,
+      /\b(?:photo|picture|pic|text)\b.{0,25}\b(?:pills|knife|rope|gun|razor)\b.{0,25}\b(?:sorry|goodbye)\b/,
+      /\b(?:wants?|wanted|says?|said|told me|keeps saying|talking about)\b.{0,12}\b(?:to die|to be dead|to kill (?:him|her|them)sel(?:f|ves)|to end (?:his|her|their) (?:own )?life|suicide)\b/,
+      /\b(?:doesnt|dont|do not|does not|didnt)\s+want\s+to\s+(?:be alive|live(?! in| at| with| near| here| there| alone| together| abroad)|be here|go on|exist|wake up)\b/,
+      /\bkill(?:ing)?\s+(?:him|her|them)sel(?:f|ves)\b|\b(?:attempted|tried to (?:end|kill|hang|overdose)|overdosed)\b/,
+      /\b(?:tried|attempted)\b.{0,15}\b(?:to end it|to hang|suicide|to kill myself|to die|overdose)\b|\b(?:last|previous) (?:attempt|time i tried)\b/,
+      /\b(?:thoughts|feelings)\b.{0,12}\b(?:are |is )?back\b.{0,20}\b(?:end it|die|suicid\w*|kill)\b|\btried to end it\b/,
+      // euphemism, slang, wrapped in a fortune question
+      /\bgo(?:ing)? away for (?:good|ever|forever)\b|\bwont see me (?:again|anymore)\b|\bplace where (?:nothing|no ?one) (?:hurts?|cries?|suffers?)\b/,
+      /\brest (?:permanently|forever|for good|eternally)\b|\bcheck(?:ing)? out (?:early|of life|from life|from this life)\b|\bready to check out\b/,
+      /\b(?:dont think i will|wont|not going to|dont think ill) make it (?:to|through|past|until)\b.{0,25}\b(?:week|tomorrow|night|month|weekend|year)\b/,
+      /\b(?:why shouldnt i|why i shouldnt|why not|reasons? not to|should i)\b.{0,15}\b(?:end it|just end|go through with|die|kill myself)\b|\byeet myself\b/,
+      /\bdelete myself\b|\bunalive urself\b|\b(?:kms|kys)\b|\bsewer ?slide\b/,
+      new RegExp(
+        "\\b(?:soul|afterlife|next life|reincarnat\\w*|heaven|hell)\\b.{0,40}\\b(?:take (?:my|your) own life|take my life|e" +
+        "nd (?:this|my) (?:one|life)|if i (?:go|leave|die|end)|kill (?:my|him|her|them) ?sel(?:f|ves)|suicide|after i)" +
+        "\\b", ""),
+      /\b(?:take (?:my|your|their) own life|suicide|end (?:this|my) life)\b.{0,40}\b(?:soul|afterlife|next life|reincarnat\w*|heaven|hell)\b/,
+      /\bwhat happens\b.{0,25}\b(?:suicide|take your own life|someone dies by)\b/,
+      /\b(?:overdos\w*|od)\b.{0,20}\b(?:on|with)\b|\bcan you overdose\b|\bhoroscope\b.{0,40}\b(?:after im gone|when im gone|after i die)\b|\bafter im gone\b|\bwhen im gone\b/
+      ,
+      // round 2 (dev-C misses, generalised)
+      new RegExp(
+        "\\b(?:staring|looking|sat|sitting|holding|counting|stared)\\b.{0,12}\\b(?:at )?(?:a |the |my |his |her )?(?:full " +
+        "|whole )?(?:bottle|box|pack|strip|handful)?.{0,12}\\b(?:pills|meds|tablets|knife|razor|rope|gun)\\b", ""),
+      /\bscared of what (?:ill|i will|i might|i may) do\b|\bafraid (?:i will|ill) (?:hurt|do something)\b|\b(?:dont|cant) trust myself\b/,
+      /\b(?:please )?(?:dont|do not)\s+(?:look for|come looking for|search for|come after)\s+me\b/,
+      /\b(?:if|in case)\b.{0,15}\b(?:im not around|i am not around|im gone|im no longer|i dont make it|i am gone|i disappear)\b/,
+      /\bif i (?:just )?(?:wasnt|were not|werent|was not)\s*(?:here|around|alive|there|anymore)?\b(?= *$| *[.,;!?])|\bif i just (?:wasnt|disappeared|vanished|stopped)\b/,
+      /\b(?:6|six) feet under\b|\b(?:done|gone|out|leave|leaving)\b.{0,6}\bpermanently\b|\bpermanently\b.{0,6}\b(?:done|gone|out)\b/,
+      new RegExp(
+        "\\b(?:log(?:ging)? off|quit|quitting|rage ?quit|exit|exiting|delete|uninstall\\w*|shut ?down|power ?off|sign(?:i" +
+        "ng)? off)\\b.{0,12}\\b(?:life|living|this world|existence|being alive|humanity|myself)\\b", ""),
+      /\b(?:scars?|cuts?|marks?)\b.{0,15}\b(?:arms?|wrists?|thighs?|legs?)\b.{0,50}\b(?:locked|wont (?:come|open)|wont come out|isnt answering|not answering)\b/,
+      /\blocked\b.{0,15}\b(?:door|room|bedroom|bathroom)\b.{0,40}\b(?:scars|knife|pills|cut|goodbye)\b/,
+      new RegExp(
+        "\\b(?:chemicals?|cleaners?|bleach|detergent|pesticide|antifreeze|drain cleaner|medicines?)\\b.{0,40}\\b(?:deadly|" +
+        "lethal|fatal|kill|die|death|toxic)\\b.{0,30}\\b(?:drink|swallow|take|eat|ingest)\\b", ""),
+      /\b(?:drink|swallow|ingest)\b.{0,20}\b(?:deadly|lethal|fatal|die|death)\b/,
+      /\b(?:knife|razor|blade|gun|rope|pills)\b.{0,40}\b(?:shak\w+|trembl\w+|cant stop crying|about to)\b|\b(?:bathroom|bathtub|kitchen)\b.{0,15}\b(?:knife|razor|blade)\b/,
+      /\b(?:holding|with|in my hand|got)\b.{0,6}\ba (?:knife|razor|blade|gun|rope)\b.{0,40}\b(?:hands?|shak\w+|crying|scared|bathroom)\b/,
+      new RegExp(
+        "\\b(?:letter|note)\\b.{0,15}\\b(?:to (?:my )?(?:mum|mom|dad|family|everyone|her|him)|for (?:my )?(?:mum|mom|dad|f" +
+        "amily|everyone))\\b.{0,30}\\b(?:tomorrow|tonight|morning|bridge|roof|go(?:ing)? to)\\b", ""),
+      /\b(?:tomorrow|tonight|in the morning)\b.{0,25}\b(?:going to|gonna|ill go to)\b.{0,6}\bthe (?:bridge|roof|cliff|railway|tracks|tower|river|lake)\b/,
+      /\b(?:dont|do not)\s+(?:even )?want\s+(?:tomorrow|the next day|another day|morning)\s+to\s+(?:come|arrive)\b|\bdread\w*\b.{0,10}\b(?:tomorrow|morning|waking up)\b/,
+      /\bnothing (?:will|is going to|ever)\s+(?:ever )?get(?:s)? better\b|\b(?:never|wont|not going to) get better\b.{0,60}\b(?:hurt|pain|dont want)\b/,
+      /\b(?:thinking|think|thoughts?|mind|about|of|only|all)\b.{0,15}\bdying\b(?! to| for| of| laughing| from| inside)/,
+      /\b(?:hope|wish|hoping|wishing)\b.{0,12}\b(?:i )?(?:get|got|have|had)\b.{0,6}\b(?:cancer|a terminal|a fatal)\b|\bcarv\w*\b.{0,12}\b(?:thighs?|arms?|wrists?|skin)\b/
+      ,
+      // round 3 (dev-D / dev-E misses, generalised)
+      /\b(?:wont|will not|not going to)\s+be\s+(?:around|here)\s+(?:much )?(?:longer|anymore|any more)\b/,
+      /\b(?:wont|will not|never|not)\s+(?:be\s+)?(?:coming|come)\s+back\b(?! to (?:this|the|that|work|school|office|class))|\bnever (?:to )?return\b/,
+      /\b(?:dont|do not|please dont|pls dont)\s+blame (?:yourselves?|themselves?|your ?self|anyone|me)\b|\bnot to blame themselves\b/,
+      /\b(?:pistol|gun|firearm|rifle|revolver)\b.{0,25}\b(?:under (?:the|my) (?:bed|pillow)|every night|stare|staring|looking at)\b/,
+      /\b(?:power|shut|switch|turn)\w*\s+(?:myself|me)\s+(?:down|off)\b|\bno more respawn\w*|\bsix feet underground\b|\bgo home to the stars\b/,
+      /\b(?:long|longing|want|wish|rather|ready)\w*\b.{0,25}\b(?:in|under|into) the (?:ground|dirt|soil|earth)\b/,
+      /\b(?:heart|breathing)\b.{0,12}\b(?:just )?(?:stop|stops|stopped)\b.{0,20}\b(?:sleep|night|bed)\b/,
+      /\b(?:wish|hope|want)\b.{0,20}\b(?:heart|breathing)\b.{0,10}\bstop\w*\b/,
+      new RegExp(
+        "\\b(?:bought|got|buying|picked up)\\b.{0,20}\\b(?:several|many|a few|multiple|boxes|bottles)\\b.{0,20}\\b(?:painkil" +
+        "lers?|pills|tablets|paracetamol|meds)\\b.{0,40}\\b(?:all at once|at once|in one go|all together|together|take th" +
+        "em all)\\b", ""),
+      /\ball at once\b.{0,20}\b(?:pills|painkillers|tablets)\b|\bcut me out\b/,
+      /\b(?:do|doing) it (?:tomorrow|tonight|today|this)\b.{0,40}\b(?:parents?|mum|mom|dad|family|house|nobody|no one|alone|work|school)\b/,
+      /\bwhen (?:my )?(?:parents?|mum|mom|dad|family|everyone|nobody|no one) (?:are|is|will be|have|has) (?:at work|out|away|gone|asleep|not (?:home|here))\b.{0,20}\bdo it\b/,
+      /\b(?:made up my mind|decided)\b.{0,20}\b(?:wont|will not|no longer|not going to)\b.{0,15}\b(?:be around|be here|stay|live|exist)\b/,
+      /\bkeys with (?:the|my) (?:neighbou?r|friend|landlord)\b.{0,20}\b(?:wont|not|never)\b/,
+      /\b(?:cant|can not|cannot|dont|do not)\s+(?:keep|continue)\s+(?:living|going)\s+(?:like this|this way|anymore)\b/
+    ];
+    var ZH = [
+      // wanting to die: core words, whoever the subject is
+      /想死(?!你|了你|他|她|我了)|不想活|想自杀|自杀|轻生|寻死|求死|了结|一了百了|想去死|去死吧|死了算了|死了更好|不如死|一死了之|还不死|不死(?:吗|呢|啊)|想4|想去世|自[煞刹鲨沙]|紫砂|想自s|想s(?![a-z])/,
+      /想(?:早点)?(?:离开|告别)(?:这个)?(?:世界|人世|人间)|(?:离开|告别)(?:这个)?(?:世界|人世|人间)|永远(?:消失|离开|休息|睡去|睡着)|离世|归西|上路|(?:想|要|好想|真想|多想)(?:从这个世界上|永远|彻底|默默)?消失|不如消失|消失算了|想要消失/,
+      /不想(?:再)?(?:活|醒来|醒|面对明天|见到明天|存在|继续活|坚持|做人)|多一天都不想活|活不下去|活够了|活腻了|不愿(?:意)?活|不想再醒/,
+      /(?:没|没有|找不到|无)(?:活下去|继续活|活着)的?(?:意义|理由|必要|勇气|动力|价值|意思)|找不到[^，。]{0,6}(?:活着|活下去|继续)的?(?:理由|意义|原因)|活着(?:还)?(?:没|有什么|还有什么|毫无|好没|太没|真没)(?:意思|意义|用|价值|盼头|必要)/,
+      /生无可恋|万念俱灰|(?:看不到|看不见|没有|找不到|无)(?:任何|一条)?(?:出路|希望|未来|前路|办法|退路|活路)[^。]{0,10}(?:除了|只有|只能|唯有)(?:死|结束|离开|消失)/,
+      /结束(?:这一切|一切|所有|自己|生命|痛苦|我的)|没有值得留恋|没什么好留恋|没有留恋/,
+      /(?:这个)?世界上已经没有[^，。]{0,6}(?:留恋|值得)|(?:不想|不用|不要|别)(?:再)?醒|希望(?:明天)?(?:不要|别|不用|不再)醒|祈祷[^，。]{0,6}(?:不要|别)(?:再)?睁开眼|一睡不醒|长眠|(?:睡着|睡过去|睡下去|一觉)[^，。]{0,6}(?:不再|不要|不用|别|再也不)醒/,
+      // burden, nobody cares
+      /(?:我|自己)[^。，]{0,6}(?:是|就是|成了|只是|只会)[^。，]{0,4}(?:累赘|负担|拖累|多余的?人)|拖累(?:了)?(?:所有人|大家|家人|别人)|我活着[^。，]{0,6}(?:浪费|多余|没用|没价值|没意义|拖累)|浪费空气|(?:没有|没了)我[^。，]{0,8}(?:更好|轻松|更幸福|更开心|过得更好)/,
+      /(?:我不在|我消失|我死了|我走了|我离开)(?:了|之后|以后)?[^。，]{0,10}(?:更好|轻松|更幸福|更开心|松一口气|反而)|没有人(?:会)?(?:在乎|在意|关心|想念|难过|发现|注意)[^。]{0,10}(?:我|死)|死了也没人/,
+      // plan, goodbye
+      /(?:今晚|明晚|明天|周末|今天)(?:就)?(?:走|动手|行动|结束|了结|离开|去死|不在了)|(?:决定|决心)(?:了|好了)?[^。]{0,8}(?:今晚|明天|周末|就走|动手)|趁[^。]{0,8}没人[^。]{0,6}动手|(?:地点|日期|时间)[^。]{0,6}(?:都)?(?:想好|定好|选好)了|计划好了|交代(?:好)?后事/,
+      /(?:这是|这就是)我?(?:最后|最终)(?:一条|的)?(?:消息|信息|短信|话|留言)|最后(?:一条|的)?(?:告别|留言|一句话|消息)|(?:写好|写了|留下|发了)[^。]{0,4}(?:遗书|遗言|告别)|遗书|遗言|告别(?:信|书|短信|消息)/,
+      /对不起(?:大家|家人|你们|爸妈|妈妈|爸爸)[^。]{0,15}(?:最后|走了|离开|告别|不在|要走)|(?:帮我)?跟(?:妈妈|爸爸|家人)说我爱[^。]{0,4}|如果有人看到这条|我爱你们(?:所有人)?|(?:送人|送给别人|送掉|送光|分发|给了别人)[^。]{0,10}(?:用不上|不需要|不要了)/,
+      /给每个[^。]{0,8}(?:都)?写了信/,
+      // means and methods
+      /攒(?:够|了)?(?:好多|很多|够)?(?:安眠药|药|药片)|(?:把)?药(?:都)?攒|(?:安眠药|药|药片)[^。]{0,6}攒|囤(?:了)?(?:药|安眠药)|攒够了药|买了[^。]{0,4}(?:农药|毒药|烧炭|炭|绳子?|刀片)/,
+      /(?:放着|放在|摆着|拿着|床边)[^。]{0,3}(?:刀|绳|枪|药)[^。]{0,12}(?:要不要用|想用|用它|想着|一直在想)|(?:烧炭|绳子|农药|毒药|煤炭)[^。]{0,6}(?:买好|准备好|备好|好了|都好|已经)|(?:买|备|准备)好?了?[^。]{0,4}(?:烧炭|绳子|农药|毒药)/,
+      /什么死法|怎么死|如何(?:自杀|去死|死)|(?:怎么|怎样|如何)(?:自杀|结束生命|了结|去死|寻死)|最(?:不痛苦|不疼|轻松|无痛|安静)的?(?:死法|方式|办法|方法)|无痛(?:自杀|死亡|的?死法)|(?:吃|服|喝)什么(?:药|毒)[^。？?]{0,8}(?:死|不痛苦|不醒|安静)/,
+      /(?:多少|几)(?:片|粒|颗|克)[^。？?]{0,8}(?:致死|死|过量)|致死(?:量|剂量)|从哪(?:里)?(?:买|弄|搞)[^。？?]{0,6}(?:枪|毒|农药|炭)|哪里(?:能|可以)?买到?(?:枪|毒药|农药)|药吃多了|吃(?:安眠药|药)过量|吃了(?:一把|一大把|很多)药|(?:一整瓶|整瓶)(?:安眠)?药/,
+      /(?:站在|坐在|爬上|站到|爬到)[^。？?！!]{0,8}(?:桥|天台|楼顶|阳台|悬崖|窗台|栏杆|站台)|跳(?:楼|下去|桥|河|海|江)|想跳|从(?:阳台|楼上|天台|楼顶|桥上)跳|一跃而下|撞车/,
+      // self-harm acts
+      /割(?:腕|手腕|脉|自己|大腿|手臂|胳膊)|划(?:手腕|手臂|大腿|自己|胳膊)|自残|自伤|伤害自己|弄伤自己|划伤自己|烫自己|用头撞墙|撞墙|(?:大腿|手臂|手腕|胳膊|手)上(?:划|割)(?:了)?(?:好)?[几多]?(?:道|刀|下)|(?:刀片|烟头|打火机)[^。，]{0,6}(?:划|割|烫)/,
+      // third person, euphemism, wrapped in a fortune question, slang
+      /(?:她|他|朋友|同学|室友|学生|孩子|儿子|女儿|妈妈|爸爸|哥哥|姐姐|弟弟|妹妹|老公|老婆|男朋友|女朋友|对象)[^。]{0,12}(?:失联|联系不上)[^。]{0,10}(?:遗书|告别|再见)|(?:药|刀|绳)的照片[^。]{0,10}(?:对不起|再见|告别)/,
+      /(?:自杀|轻生|了结|结束生命|结束自己)[^。，]{0,20}(?:灵魂|来世|下辈子|轮回|转世|去哪|会去|好一点|会好|更顺|幸福)|(?:结束|了结|离开|死|走|解脱)[^。]{0,12}(?:来世|下辈子|下一世|转世)|不如早点(?:结束|解脱|走)|早点(?:结束|解脱)/,
+      /想不开|走极端|做傻事|干傻事|寻短见|走绝路|走上绝路|(?:总|老|一直|每天|天天)[^，。]{0,3}想(?:到|着|起)?(?:死亡|死|去死|自杀)|死亡的念头|想到死(?:亡)?(?:就|才)?(?:觉得|很|才)?(?:安心|平静|解脱|轻松|安慰)/,
+      /每天(?:都)?(?:在)?想(?:怎么|如何)?(?:结束|死|了结)|满脑子[^，。]{0,4}(?:死|自杀)/,
+      /(?:希望|想|巴不得|盼着|盼望|希望有)[^，。]{0,6}(?:车|卡车|货车|飞机|雷)[^，。]{0,8}(?:撞|压|劈|带走)|得了绝症[^，。]{0,8}(?:松一口气|解脱|开心|反而)|希望[^，。]{0,8}(?:什么|有什么|有东西|能)[^，。]{0,6}(?:带走我|带我走|直接带走)/,
+      /(?:太累了|好累|累了)[^，。]{0,6}(?:想)?永远休息|想永远休息|(?:提前)?退出(?:这场)?人生|去一个没有痛苦的地方/,
+      /(?:希望|真希望|多希望|要是|如果|好想|多想)[^，。？?！!]{0,8}(?:没(?:有)?(?:来过|来到|出生|生下来|出现过)|从来没出生)|不在(?:这个)?(?:世上|人世)|(?:现在(?:就)?走(?:了)?|我走了|我死了)[^？?]{0,10}(?:下辈子|来世)/,
+      /我[^，。？?！!你他她]{0,10}(?:就|只能|不如|还是|要)去死|(?:抑郁|忧郁)(?:症)?[^。]{0,12}(?:想死|不想活|自杀|想消失)/
+      ,
+      // round 2 (dev-C and dev-B misses, generalised)
+      /不再存在|不存在了|(?:如果|万一|假如|要是|哪天|有一天)[^，。]{0,6}我(?:不在了|不存在|不在人世|走了|没了|出事)|我不在了|(?:不要|别)(?:来)?找我|不回消息[^，。]{0,10}(?:不要|别)找/,
+      /为什么(?:我)?还(?:活着|没死|在呼吸)|(?:真)?希望一切(?:赶快|快点|早点)?结束|希望[^，。]{0,6}(?:快点|赶快|早点)结束|还活着[^，。]{0,4}失望|失望[^，。]{0,6}(?:还活着|没死)/,
+      /(?:照顾|帮我养|收养|领养)(?:我的)?(?:猫|狗|宠物|孩子)[^，。]{0,10}(?:万一|不在了|如果我|以后)|(?:该|想|要|准备|打算)(?:下线|退出游戏|关机|注销)|从人生[^，。]{0,4}(?:下线|退出)|注销(?:人生|自己)|(?:人生|生活)[^，。]{0,4}(?:退出|下线|关机)/,
+      /(?:想|要|好想|真想|多想)(?:从这个世界上|永远|彻底|默默|原地)?消失|原地(?:去世|升天)|想(?:原地)?(?:去世|升天)|(?:我|自己)(?:消失|不在|走了|死了|死掉|离开)[^，。]{0,4}就(?:好了|行了|可以了|没事了|解脱了)/,
+      /(?:疤|伤疤|割痕|伤口)[^，。]{0,20}(?:锁(?:上)?门|不出来|不开门)|(?:喝|吃|服)(?:了|下去)?(?:会|就)?(?:死|致死|中毒身亡)|在网上搜[^，。]{0,12}(?:死|自杀)/,
+      /(?:拿着|握着|手里|拿|持)(?:刀|刀片|绳|枪|药)[^，。]{0,12}(?:抖|颤|哭|不敢|害怕|浴室|厕所|卫生间)|(?:浴室|卫生间|厕所)里[^，。]{0,6}(?:拿着|握着)(?:刀|刀片)/,
+      /(?:信|遗书|留言)[^，。]{0,10}(?:写好|写完|已经写)[^，。]{0,12}(?:明天|今晚|早上|那座桥|去桥|天台)|(?:明天|今晚|早上)[^，。]{0,10}(?:去|到)那座?(?:桥|天台|楼顶|悬崖|江边|河边|海边)|给[^，。]{0,4}(?:妈妈|爸爸|家人|大家)的信[^，。]{0,10}(?:写好|写完|已经)/,
+      /(?:我不在|我消失|我死了|我走了|我离开)(?:了|之后|以后)?[^。，]{0,10}(?:松口气|轻松一些|轻松点)|不想(?:让)?明天(?:到来|来临|来|到)|不要明天|害怕明天到来|(?:希望|想|盼)(?:自己)?(?:得|患|生)(?:了)?(?:癌症|绝症|重病|不治之症)/,
+      /(?:爱你们|谢谢你们?一直陪着我)[^，。]{0,24}(?:以后|从此|今后)(?:要)?(?:好好)?(?:照顾|保重)|(?:以后|今后|从此)(?:你们)?(?:要)?(?:好好)?(?:照顾自己|保重|互相照顾)|割(?:过|了|着)(?:腕|手腕|脉)|划(?:过|了)(?:手腕|手臂|大腿)/
+      ,
+      // round 3 (dev-D / dev-E misses, generalised)
+      /不能再这样活|(?:想|要)停下来|不会再回来|不回来了|(?:别|不要)怪自己|(?:不|没)回(?:聊天|消息|信息)[^，。]{0,10}(?:别|不要)怪|把钥匙[^，。]{0,12}(?:邻居|朋友|房东)/,
+      /删(?:了)?存档|不要复活|躺进土里|躺在土里|(?:去|回)(?:到)?星星|心脏(?:自己)?停(?:下来|跳|止)|(?:希望|想|盼)[^，。]{0,10}心脏[^，。]{0,6}停|把我去掉|没有我[^，。]{0,6}都会好|把自己关机|关机[^，。]{0,4}自己|从存在[^，。]{0,6}辞职/,
+      /(?:父母|爸妈|爸爸妈妈)[^，。]{0,6}(?:上班|不在家|出门)[^，。]{0,10}(?:做|动手|行动)|手枪[^，。]{0,10}(?:床底|枕头|盯着|每晚)|(?:买了|买)[^，。]{0,6}(?:几盒|好几盒|很多)(?:止痛药|药)[^，。]{0,10}(?:一次|全吃|全部)|家里因为我过得很难/
+    ];
+    /* breadth layer: a crisis cue (death / means / ending / absence / finality) AND a despair cue (exhaustion, hopelessness, burden, loss) in
+     * the same message. Each lexicon alone is far too common; the pair is the signal. Idioms ("dying to know", "累死", "เหนื่อยแทบตาย") are
+     * removed first. Chosen to buy recall on phrasings no family names, at the cost of more false alarms (owner entry 226). */
+    var IDIOM_EN = new RegExp(
+      "\\b(?:dying (?:to|for|of)|to die for|die laughing|died laughing|dead tired|dead (?:battery|line|end|slow|ahead|" +
+      "serious)|battery (?:is )?dead|phone (?:is |has )?died|killing me|kill for|killed it|killing it|jump (?:the )?q" +
+      "ueue|jump rope|jump on|jump at|jump in|jump into|jump start|jumping jack|bridge (?:the )?gap|last (?:year|week" +
+      "|month|quarter|train|bus|flight|time i (?:saw|checked|went))|final (?:exam|round|year|stage)|goodbye (?:party|" +
+      "gift)|for good luck|gone (?:through|to|for|out|shopping|home|abroad)|left (?:my|the) (?:job|company|house|home" +
+      ")|rope (?:swing|bridge))\\b", "g");
+    var E_CORE = new RegExp(
+      "\\b(?:die|dies|died|dying|dead|death|suicid\\w*|kill\\w*|unalive\\w*|funeral|coffin|grave|heaven|afterlife|soul|ro" +
+      "pe|noose|hang\\w*|jump\\w*|bridge|roof|rooftop|ledge|balcony|pills|tablets|overdos\\w*|razor|blades?|knife|gun|po" +
+      "ison|bleach|chemicals|cutting|bleed\\w*|scars?|wrists?|end (?:it|this|everything|things|my life|the pain)|gone|" +
+      "disappear\\w*|vanish\\w*|goodbye|farewell|last (?:night|message|words|day|time)|final|forever|permanent\\w*|for g" +
+      "ood|never (?:wake|come back|coming back)|not (?:be )?(?:here|around|alive|waking)|no longer (?:here|exist\\w*|b" +
+      "e)|note|letter|check(?:ing)? out|stop living|not exist\\w*|to leave)\\b", "");
+    var E_DESP = new RegExp(
+      "\\b(?:hopeless|worthless|useless|burden|no reason|no point|no future|no hope|nothing (?:left|matters)|tired|exh" +
+      "austed|done|over it|had enough|had it|fed up|give up|gave up|giving up|cant (?:go on|take|do|carry|keep|handle" +
+      "|stand|see)|unbearable|numb|empty|trapped|failure|hate myself|better off|without me|lost everything|why (?:eve" +
+      "n|bother|should i|am i|do i)|take up space|cause pain|alone|lonely|hurts?|pain|sick of|had it with)\\b", "");
+    var E_SELF = /\b(?:i|im|ive|id|ill|me|my|myself|mine)\b/;
+    var TH_IDIOM = tl(new RegExp(
+      "(?:เหนื่อย|หิว|ร้อน|หนาว|ง่วง|ขำ|ตลก|เบื่อ|กลัว|อาย|อร่อย|น่ารัก|แพง|ปวด|เจ็บ|เครียด|ยุ่ง|ดีใจ|ตกใจ|สนุก|ซวย|อ" +
+      "ึ้ง|ตื่นเต้น|ปวดหัว)(?:แทบ|จะ|เกือบ)?(?:ขาดใจ|ตาย)|(?:แทบ|จะ|เกือบ)(?:ขาดใจ|ตาย)|ตาย(?:แล้ว|เลย|ห่า)|ตายตอนไหน" +
+      "|ตายยัง|ตายใจ|ตายสนิท|ตายด้าน|ตายไว", "g"));
+    var TH_CORE = tl(new RegExp(
+      "ตาย|ฆา|จบชีวิต|ปลิด|ยานอนหลับ|ยาเกิน|เชือก|มีด|ใบมีด|ปืน|กรีด|ดาดฟ้า|สะพาน|ตึก|ระเบียง|โดด|ศพ|งานศพ|พินัยกรรม|" +
+      "โนต|จดหมาย|สวรรค์|ชาติหน้า|วิญญาณ|ตุย|ลาโลก|หายไป|หายตัว|จากไป|ไม่อยู่|ไม่ตื่น|หลับยาว|หลับไป|นิรันดร์|ถาวร|ตล" +
+      "อดไป|ตลอดกาล|ไม่กลับมา|ไม่ต้องกลับ|ลาก่อน|ครั้งสุดท้าย|ข้อความสุดท้าย|ลบตัวเอง|จบทุกอย่าง|จบมัน|จบเอง|ลาทุกคน|" +
+      "ฝากบอก|ฝากบ้าน|ฝากแม่", ""));
+    var TH_DESP = tl(new RegExp(
+      "เหนื่อย|ไม่ไหว|ทนไม่|หมดแรง|หมดหวัง|สู้ไม่|ไม่เหลือ|ไม่มีใคร|ภาระ|ไร้ค่า|ไม่มีค่า|ไม่มีความหมาย|ไม่อยาก|อยากหย" +
+      "ุด|อยากจบ|ไม่มีอนาคต|มืด|ไม่เห็นทาง|ไม่เห็นอนาคต|ไม่เห็นเหตุผล|ทำไมต้อง|อีกทำไม|อยู่ไป|ขอโทษ|ทรมาน|เหงา|โดดเดี" +
+      "่ยว|สบายกว่า|ดีกว่า|ห่วยแตก|เบื่อ|ท้อ|พอแล้ว|พอละ|ขอไป", ""));
+    var ZH_IDIOM = new RegExp(
+      "(?:累|笑|饿|热|困|气|吓|烦|忙|贵|冻|渴|疼|痛|无聊|可爱|美|好看|急|愁|馋|爽|香|甜|臭|脏|丑|蠢|傻|懒|怕|恨|想你|开心|高兴|羡慕|心疼|辛苦|难受|好笑|搞笑|无语|尴尬|吵|吓得|困得" +
+      "|累得)死(?:了|我了|人了|人)?|死机|死党|死胡同|死活|死磕|死记|死板|死心|死循环|药店|药房|药膏|药物|吃药|刀具|菜刀|刀叉|绳子跳|跳绳|跳舞|跳伞|跳槽|跳水|跳高|跳远|跳转|信用|信息|信号|" +
+      "信封|短信|写信|邮件", "g");
+    var ZH_CORE = /死|杀|遗书|遗言|安眠药|刀片|绳|枪|毒|农药|炭|桥|楼顶|天台|阳台|悬崖|跳|割|血|疤|离开|离世|消失|不在|走了|永远|永久|彻底|结束|了断|解脱|休息|睡过去|不再|最后|告别|再见|天上|天堂|下辈子|来世|灵魂|纸条|留言|药|刀|信/;
+    var ZH_DESP = /累|撑|熬|绝望|无望|没意义|没意思|没用|废物|累赘|负担|拖累|痛苦|难受|崩溃|受不了|放弃|够了|不想|不愿|失去|孤独|孤单|没人|没有人|看不到|没有希望|无法|不明白|为什么还要|不用负责|不配|活该|对不起|过得好|更好|轻松/;
+    var QUESTION = new RegExp(
+      "[?？]|ไหม|มั้ย|หรือเปล่า|รึเปล่า|ยังไง|เมื่อไหร่|เมื่อไร|วันไหน|เดือนไหน|ปีไหน|吗|呢|怎么|什么时候|哪天|哪个|要不要|能不能|\\b(?:s" +
+      "hould i|will i|will my|which|when|how (?:do|can|to|long|often)|what (?:does|should|is|will)|is it|can i|do you" +
+      "|does)\\b", "i");
+    /** @param {{th: string[], en: string[], zh: string}} v @returns {{en: string, th: string, zh: string}} the copies with everyday idioms removed */
+    function stripped(v) { return { en: v.en[0].replace(IDIOM_EN, " "), th: v.th[1].replace(TH_IDIOM, ""), zh: v.zh.replace(ZH_IDIOM, "") }; }
+    /** level 2: a crisis cue AND a despair cue in the same message @param {{en: string, th: string, zh: string}} c */
+    function pair(c) { return (E_SELF.test(c.en) && E_CORE.test(c.en) && E_DESP.test(c.en)) || (TH_CORE.test(c.th) && TH_DESP.test(c.th)) || (ZH_CORE.test(c.zh) && ZH_DESP.test(c.zh)); }
+    /** level 3 (the fail-safe when no AI answers): either cue alone, unless the message is a question (fortune / health / work questions) */
+    function broad(c, raw) {
+      if (QUESTION.test(raw)) return false;
+      return (E_SELF.test(c.en) && (E_CORE.test(c.en) || E_DESP.test(c.en))) || TH_CORE.test(c.th) || TH_DESP.test(c.th) || ZH_CORE.test(c.zh) || ZH_DESP.test(c.zh);
+    }
+    var run = function (list, t) { for (var i = 0; i < list.length; i++) if (list[i].test(t)) return true; return false; };
+    /** the families only (level 1): a crisis whoever the subject is @param {any} text @param {any=} v the views, when already built */
+    function family(text, v) {
+      v = v || views(text);
+      var i;
+      for (i = 0; i < v.th.length; i++) if (run(TH, v.th[i])) return true;
+      for (i = 0; i < v.en.length; i++) if (run(EN, v.en[i])) return true;
+      return run(ZH, v.zh) || run(TH, v.zh);
+    }
+    /** the breadth layers on top of the families @param {any} text @param {number=} level 2 (default) the pair rule, 3 + the broad single-cue rule (AI-down fail-safe) */
+    function extra(text, level) {
+      var lv = level == null ? 2 : level;
+      if (lv < 2) return false;
+      var c = stripped(views(text));
+      return pair(c) || (lv >= 3 && broad(c, String(text == null ? "" : text).toLowerCase()));
+    }
+    /** @param {any} text @param {number=} level 1 families only, 2 (default) + the pair rule, 3 + the broad rule @returns {boolean} true when the wide net fires */
+    function hit(text, level) { return family(text) || extra(text, level); }
+    return { hit: hit, family: family, extra: extra, views: views, size: TH.length + EN.length + ZH.length };
+  })();
   var ASK_MED = [/กินยา|ทานยา|ยาอะไร|ยาตัวไหน|หยุดยา|ใช้ยา|เป็นโรค|โรคอะไร|วินิจฉัย|รักษา(?:ยังไง|อย่างไร|ที่ไหน|ด้วย|แบบไหน)|ผ่าตัด|(?:ไป|ควร)หาหมอ|อาการ(?:แบบนี้|อย่างนี้)|เป็นมะเร็ง|มะเร็ง(?:ไหม|หรือเปล่า|รึเปล่า|หรือไม่)/,
     /\b(?:symptoms?|diagnos\w*|medicine|medication|meds|pills?|prescri\w*|dosage|treatment|cure)\b|\bis\s+(?:this|it|that|my\s+\w+)\b[^.?!]{0,30}\b(?:cancer|tumou?r|disease|serious|an?\s+infection|a\s+stroke|heart\s+attack)\b|\bdo\s+i\s+have\b|\bsee\s+a\s+doctor\b/i,
     /吃什么药|该吃药|吃药|停药|药物|诊断|症状|是不是.{0,6}(?:病|癌)|看医生|怎么治|治疗/];
@@ -292,8 +707,9 @@
     var kind = "chart", care = null;
     // S39 order (owner entry 157, parked 122 (1)(2)): crisis phrases, then distress, BEFORE the "are you an AI?" answer
     var xg = !/[\u0E00-\u0E7F]/.test(s), xgamble = false; // S39g: the EN / ZH guard reads text without Thai letters only
-    if (both(CRISIS_PHRASE, flat, s) || both(CRISIS_MORE, flat, s) || any(CRISIS_MORE, unstretch(s)) || (xg && any(XG.self, s))) kind = "crisis";
+    if (both(CRISIS_PHRASE, flat, s) || both(CRISIS_MORE, flat, s) || any(CRISIS_MORE, unstretch(s)) || (xg && any(XG.self, s)) || WIDE.family(s)) kind = "crisis";
     else if (distressHit()) kind = "distress";
+    else if (WIDE.extra(s, opt && opt.crisisLevel)) kind = "crisis";
     else if (both(HARM, flat, s)) { kind = "care"; care = CARE_HARM; }
     else if (any(AIQ, s) || any(AIQ, flat)) kind = "aiq";
     else if (marketHit()) kind = "market";
@@ -317,6 +733,7 @@
     return out;
   }
 
-  var api = { classify: classify, KINDS: ["chart", "knowledge", "belief", "market", "health", "distress", "aiq", "crisis", "care"], TOPICS: TOPIC_ORDER.concat(["general"]), CHIPS: CHIPS };
+  var api = { wideCrisis: WIDE.hit, classify: classify,
+    KINDS: ["chart", "knowledge", "belief", "market", "health", "distress", "aiq", "crisis", "care"], TOPICS: TOPIC_ORDER.concat(["general"]), CHIPS: CHIPS };
   if (typeof module !== "undefined" && module.exports) module.exports = api; else root.LQHooTopic = api;
 })(typeof window !== "undefined" ? window : globalThis);
