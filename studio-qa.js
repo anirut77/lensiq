@@ -675,7 +675,7 @@
    *               left/right = ขอบตัวคนเป็นเส้นตั้งตรงยาวที่ไม่ใช่ขอบรูป (ขอบภาพต้นฉบับอยู่ในกรอบ)
    * คืน { islands: [{ x, y, w, h, area }], cuts: [{ k, x0, y0, x1, y1 }], ok }
    */
-  function idLeftovers({ pa, W, H, face, sideMin = .4 }) {
+  function idLeftovers({ pa, W, H, face, sideMin = .4, scene = null }) {
     const n = W * H, on = new Uint8Array(n); for (let i = 0; i < n; i++) on[i] = pa[i] > .5 ? 1 : 0;
     const lab = new Int32Array(n).fill(-1), comps = [];
     for (let s0 = 0; s0 < n; s0++) {
@@ -694,6 +694,12 @@
     const rowW = y => { let c = 0; for (let x = 0; x < W; x++) if (M(y * W + x)) c++; return c; };
     let wMax = 0, yMax = yT; for (let y = yT; y < H; y++) { const w = rowW(y); if (w > wMax) { wMax = w; yMax = y; } }
     if (wMax > fw * .8 && rowW(H - 1) < wMax * .5) { let y = H - 1; while (y > yMax && rowW(y) < wMax * .5) y--; cuts.push({ k: "bottom", x0: 0, y0: y + 1, x1: W - 1, y1: y + 1 }); }
+    // round 13 (entry 226 P2): matte lost the torso (no shoulders below the chin although the frame has room) / lost the head (nothing at the face)
+    else if (wMax <= fw * .8 && H - yT >= fw * .6) cuts.push({ k: "torso", x0: 0, y0: yT, x1: W - 1, y1: yT });
+    { const fy = face.chinY - fw * .55, r = Math.max(2, Math.round(fw * .25)); let hit = 0, tot = 0;
+      const yA = Math.max(0, Math.round(fy) - r), yZ = Math.min(H - 1, Math.round(fy) + r), xA = Math.max(0, Math.round(face.cx) - r), xZ = Math.min(W - 1, Math.round(face.cx) + r);
+      for (let y = yA; y <= yZ; y++) for (let x = xA; x <= xZ; x++) { tot++; if (on[y * W + x]) hit++; }
+      if (tot && hit < tot * .5) cuts.push({ k: "noface", x0: Math.round(face.cx) - r, y0: Math.round(fy) - r, x1: Math.round(face.cx) + r, y1: Math.round(fy) + r }); }
     // ขอบตั้งตรงยาว (≥ 0.4 หน้า) ที่ไม่ใช่ขอบรูป ใต้คาง: คอลัมน์แรก/สุดท้ายของตัวคนคงที่ ±1 พิกเซลหลายแถวติดกัน
     for (const side of ["left", "right"]) {
       let run = 0, best = 0, prev = null, y0 = 0, bestY = 0, bestX = 0;
@@ -705,7 +711,20 @@
       }
       if (best >= fw * sideMin) cuts.push({ k: side, x0: bestX, y0: bestY, x1: bestX, y1: bestY + best });
     }
-    return { islands, cuts, ok: !islands.length && !cuts.length };
+    const attached = scene ? besideHead({ keep: pa, W, H, face, hair: scene.hair, src: scene.src }).marks : [];
+    return scene ? { islands, cuts, attached, ok: !islands.length && !cuts.length && !attached.length } : { islands, cuts, ok: !islands.length && !cuts.length };
+  }
+  /** scene kept beside the head above the chin (flag, chair back, door frame): not hair, not skin, > 1.1 face widths from the face centre. marks = [] or one box */
+  function besideHead({ keep, W, H, face, hair = null, src = null, L = NOOUT_LIMITS }) {
+    const fw = face.fw, cx = face.chinX != null ? face.chinX : face.cx, yB = Math.min(H, Math.round(face.chinY)), dx = fw * L.besideHead;
+    let c = 0, x0 = W, y0 = H, x1 = -1, y1 = -1;
+    for (let y = 0; y < yB; y++) for (let x = 0; x < W; x++) {
+      if (Math.abs(x - cx) < dx) continue; const i = y * W + x;
+      if (keep[i] <= .5 || (hair && hair[i] > .3) || (src && skinLike(src[i * 4], src[i * 4 + 1], src[i * 4 + 2]))) continue;
+      c++; if (x < x0) x0 = x; if (x > x1) x1 = x; if (y < y0) y0 = y; if (y > y1) y1 = y;
+    }
+    const a = +(c / (fw * fw)).toFixed(4);
+    return { area: a, marks: a > L.attached ? [{ k: "attached", x: x0, y: y0, w: x1 - x0 + 1, h: y1 - y0 + 1 }] : [] };
   }
 
   /**
@@ -726,7 +745,7 @@
    */
   const NOOUT_LIMITS = { mainFrac: .05, attached: .08, besideHead: 1.1, sideMin: .6 };
   function noOutfitCheck({ keep, W, H, face, hair = null, src = null, L = NOOUT_LIMITS }) {
-    const fails = [], marks = [], n = W * H, fw = face.fw, cx = face.chinX != null ? face.chinX : face.cx;
+    const fails = [], marks = [], n = W * H, fw = face.fw;
     let on = 0; for (let i = 0; i < n; i++) if (keep[i] > .5) on++;
     const m = { mainFrac: +(on / n).toFixed(4), attached: 0, islands: 0, cuts: [] };
     if (on / n < L.mainFrac) return { pass: false, fails: ["empty"], marks: [{ k: "empty", x: 0, y: 0, w: W, h: H }], m };
@@ -734,15 +753,9 @@
     m.islands = lo.islands.length; m.cuts = lo.cuts.map(c => c.k);
     if (lo.islands.length) { fails.push("island"); lo.islands.forEach(b => marks.push({ k: "island", x: b.x, y: b.y, w: b.w, h: b.h })); }
     for (const c of lo.cuts) { if (c.k === "empty") continue; fails.push("cut-" + c.k); marks.push({ k: "cut-" + c.k, x: Math.min(c.x0, c.x1), y: Math.min(c.y0, c.y1), w: Math.abs(c.x1 - c.x0) + 1, h: Math.abs(c.y1 - c.y0) + 1 }); }
-    // ข้างศีรษะเหนือคาง ห่างจากแนวกลางหน้า > 1.1 หน้า: มีได้แค่ผม (หรือมือ) — อย่างอื่นคือฉากที่ติดมา (ธง พนักเก้าอี้ วงกบประตู)
-    const yB = Math.min(H, Math.round(face.chinY)), dx = fw * L.besideHead; let c = 0, x0 = W, y0 = H, x1 = -1, y1 = -1;
-    for (let y = 0; y < yB; y++) for (let x = 0; x < W; x++) {
-      if (Math.abs(x - cx) < dx) continue; const i = y * W + x;
-      if (keep[i] <= .5 || (hair && hair[i] > .3) || (src && skinLike(src[i * 4], src[i * 4 + 1], src[i * 4 + 2]))) continue;
-      c++; if (x < x0) x0 = x; if (x > x1) x1 = x; if (y < y0) y0 = y; if (y > y1) y1 = y;
-    }
-    m.attached = +(c / (fw * fw)).toFixed(4);
-    if (m.attached > L.attached) { fails.push("attached"); marks.push({ k: "attached", x: x0, y: y0, w: x1 - x0 + 1, h: y1 - y0 + 1 }); }
+    const bh = besideHead({ keep, W, H, face, hair, src, L });
+    m.attached = bh.area;
+    if (bh.marks.length) { fails.push("attached"); marks.push(bh.marks[0]); }
     return { pass: !fails.length, fails: [...new Set(fails)], marks, m };
   }
 

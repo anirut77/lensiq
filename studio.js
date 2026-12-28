@@ -793,7 +793,18 @@
   const FIG = () => (window.StudioQA && window.StudioQA.FIGURES) || null;
   const figVars = () => { const F = FIG(); if (!F) return null; const a = F.shownBad.test.p, b = F.shownBad.dev.p; return { test: a, dev: b, lo: Math.min(a, b), hi: Math.max(a, b), nt: F.shownBad.test.n, nd: F.shownBad.dev.n }; };
   /** ข้อความผลตรวจแบบไม่ใส่ชุด (StudioQA.noOutfitCheck) */
-  const NOQ_TXT = k => T("studio.js.noq.f." + k, { empty: "ตัวคนหายจากภาพตัด", island: "เศษที่ไม่ต่อกับตัวคน", attached: "ฉากหลังติดข้างศีรษะ (ธง เก้าอี้ วงกบ)", "cut-bottom": "ลำตัวถูกตัดตรงเหนือขอบล่าง", "cut-left": "ขอบตัวคนถูกตัดเป็นเส้นตรง", "cut-right": "ขอบตัวคนถูกตัดเป็นเส้นตรง", unchecked: "ตัวตรวจโหลดไม่สำเร็จ", "qa-error": "ตรวจไม่ได้" }[k] || k);
+  const NOQ_TXT = k => T("studio.js.noq.f." + k, {
+    empty: "ตัวคนหายจากภาพตัด",
+    island: "เศษที่ไม่ต่อกับตัวคน",
+    attached: "ฉากหลังติดข้างศีรษะ (ธง เก้าอี้ วงกบ)",
+    "cut-bottom": "ลำตัวถูกตัดตรงเหนือขอบล่าง",
+    "cut-left": "ขอบตัวคนถูกตัดเป็นเส้นตรง",
+    "cut-right": "ขอบตัวคนถูกตัดเป็นเส้นตรง",
+    "cut-torso": "ลำตัวหายจากภาพตัด",
+    "cut-noface": "ใบหน้าหายจากภาพตัด",
+    unchecked: "ตัวตรวจโหลดไม่สำเร็จ",
+    "qa-error": "ตรวจไม่ได้"
+  }[k] || k);
   const noqList = () => [...new Set((ST.noq ? ST.noq.fails : []).map(NOQ_TXT))].join(", ");
   function showGate() {
     const el = $("#stQa"), msg = $("#stQaMsg"), btn = $("#stQaDraft"); if (!el) return;

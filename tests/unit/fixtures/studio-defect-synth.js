@@ -23,7 +23,8 @@ function make(kind, seed) {
     const side = r() < .5 ? -1 : 1, bx0 = cx + side * fw * 1.3, bx1 = cx + side * fw * 1.9, lo = Math.min(bx0, bx1), hi = Math.max(bx0, bx1), y0 = cy - fw * .6, y1 = chinY - fw * .15;
     f = (x, y) => person(x, y) || (x >= lo && x < hi && y >= y0 && y < y1) || (x >= Math.min(cx, lo) && x < Math.max(cx, hi) && y >= cy && y < cy + 10);
   } else if (kind === "noFace") f = (x, y) => person(x, y) && Math.hypot((x - cx) / (c.rx * 1.25), (y - cy) / (c.ry * 1.2)) >= 1;
-  else if (kind === "noTorso") f = (x, y) => person(x, y) && y < chinY + fw * .35;
+  else if (kind === "noTorso") f = (x, y) => (person(x, y) && y < chinY + fw * .25) || Math.hypot((x - cx) / (c.rx * 1.3), (y - cy) / (c.ry * 1.3)) < 1;
+  // ^ head (big hair) + neck, no shoulders; at least 5 % of the frame so that it is not "empty"
   return { kind, seed, W, H, face: c.face, keep: fill(f) };
 }
 const cases = (n = 40) => KINDS.flatMap(k => Array.from({ length: n }, (_, i) => make(k, i + 1)));

@@ -2,3 +2,8 @@
 659923f7db43b7a9f2a66c9a131c57fb6ac154f5c3591bddcdc2384776d2d7f0  tests/unit/studio-defects-1228.test.js
 abf80b39c6738501f7bee9ad94767e408f53eb975298de1eb0f6e6d5e744df58  tests/unit/fixtures/studio-defect-synth.js
 3bf45065ca783d76dcadb186d041c2f78d1e3982db9f66bc83be3fc2308fc357  NOTE.txt
+# RE-LOCK relock1 (2026-12-28, lane P2): fixture-only, kind noTorso was below the 5 % empty limit (own error); no assertion changed. Reason: ~/LENSIQ-field/evals/studio-pilot-1228/relock1/REASON.txt
+# locked 2026-12-28T03:57:22Z (tools/eval-guard.mjs lock, 2 files)
+a7116877480cdcb8764bf0764ce35d6c3e92b7abd04b63682fbf006290b32237  relock1/tests/unit/fixtures/studio-defect-synth.js
+2ea608dd0e58c879dfb3b44e385ff82092157548a6ce4ec6757e40fe72a26b03  relock1/REASON.txt
+a7116877480cdcb8764bf0764ce35d6c3e92b7abd04b63682fbf006290b32237  tests/unit/fixtures/studio-defect-synth.js  # repo file (same commit as lock 2026-12-28T03:57:22Z; field: ~/LENSIQ-field/evals/studio-pilot-1228/relock1/tests/unit/fixtures/studio-defect-synth.js)

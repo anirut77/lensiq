@@ -889,16 +889,19 @@ function idReview(photo = idState.last && idState.last.photo) {
   if (!photo || !idState.cap || !window.StudioQA) return null;
   const W = photo.width, H = photo.height, pa = idPersonAlpha(W, H), s = L.ID_SIZES[idState.size];
   const px = photo.getContext("2d", { willReadFrequently: true }).getImageData(0, 0, W, H).data;
-  const lo = pa ? window.StudioQA.idLeftovers({ pa: pa.a, W, H, face: pa.face }) : { islands: [], cuts: [], ok: false, noMatte: true };
+  const lo = pa ? window.StudioQA.idLeftovers({ pa: pa.a, W, H, face: pa.face, scene: { src: px } }) : { islands: [], cuts: [], ok: false, noMatte: true };
   const spec = pa ? window.StudioQA.idSpecCheck({ px, alpha: pa.a, W, H, face: pa.face, size: s, dpi: L.DPI, outfit: outfitShown() }) : null;
-  const findings = [...lo.islands.map(b => ({ k: "island", ...b })), ...lo.cuts.map(c => ({ k: "cut-" + c.k, ...c })), ...(lo.noMatte ? [{ k: "no-matte" }] : [])];
+  const findings = [...lo.islands.map(b => ({ k: "island", ...b })), ...lo.cuts.map(c => ({ k: "cut-" + c.k, ...c })), ...(lo.attached || []), ...(lo.noMatte ? [{ k: "no-matte" }] : [])];
   return { findings, spec, ok: !findings.length && (!spec || spec.pass) };
 }
 /** สำเนารูปพร้อมกรอบ/เส้นสีแดงตรงจุดที่ควรตรวจ */
 function reviewOverlay(photo, r) {
   const c = mk(photo.width, photo.height), x = c.getContext("2d"); x.drawImage(photo, 0, 0);
   x.strokeStyle = "#e11d48"; x.lineWidth = Math.max(3, photo.width / 120); x.setLineDash([x.lineWidth * 3, x.lineWidth * 2]);
-  for (const f of r.findings) { if (f.k === "island") x.strokeRect(f.x - 4, f.y - 4, f.w + 8, f.h + 8); else if (f.k.startsWith("cut-")) { x.beginPath(); x.moveTo(f.x0, f.y0); x.lineTo(f.x1, f.y1); x.stroke(); } }
+  for (const f of r.findings) {
+    if (f.k === "island" || f.k === "attached") x.strokeRect(f.x - 4, f.y - 4, f.w + 8, f.h + 8);
+    else if (f.k.startsWith("cut-")) { x.beginPath(); x.moveTo(f.x0, f.y0); x.lineTo(f.x1, f.y1); x.stroke(); }
+  }
   return c;
 }
 const reviewKey = () => [aiKey(), idState.shownOutfit, idState.draftFor || "", idState.paper, idState.copies].join("#");
@@ -908,6 +911,9 @@ const REVIEW_TXT = () => ({
   "cut-left": tr("photobooth.js.rv.cutSide", "ขอบตัวคนถูกตัดเป็นเส้นตรงด้านข้าง (ขอบภาพต้นฉบับ) ถ่ายใหม่โดยถอยห่างกล้องเล็กน้อย"),
   "cut-right": tr("photobooth.js.rv.cutSide", "ขอบตัวคนถูกตัดเป็นเส้นตรงด้านข้าง (ขอบภาพต้นฉบับ) ถ่ายใหม่โดยถอยห่างกล้องเล็กน้อย"),
   "cut-empty": tr("photobooth.js.rv.empty", "ไม่พบตัวคนในรูป ถ่ายใหม่"),
+  attached: tr("photobooth.js.rv.island", "มีเศษที่ไม่ต่อกับตัวคน (เช่น ธง เก้าอี้ ฉาก) ในกรอบสีแดง ถ่ายใหม่หน้าผนังเรียบ"),
+  "cut-torso": tr("photobooth.js.rv.cutBottom", "ลำตัวจบเหนือขอบล่างของรูปเป็นเส้นตรง (ภาพต้นฉบับสั้นเกินไป) ถ่ายใหม่ให้เห็นถึงกลางอก"),
+  "cut-noface": tr("photobooth.js.rv.empty", "ไม่พบตัวคนในรูป ถ่ายใหม่"),
   "no-matte": tr("photobooth.js.rv.noMatte", "ตัดพื้นหลังไม่ได้ ตรวจขอบตัวคนด้วยตาเอง"),
   none: tr("photobooth.js.rv.none", "ไม่พบเศษฉากหลังหรือรอยตัดตรงโดยอัตโนมัติ (ยังควรตรวจด้วยตาเอง)")
 });
