@@ -10,8 +10,7 @@
 const test = require("node:test");
 const assert = require("node:assert/strict");
 const { join } = require("node:path");
-const { readFileSync, readdirSync, mkdtempSync, writeFileSync } = require("node:fs");
-const { tmpdir } = require("node:os");
+const { readFileSync, readdirSync } = require("node:fs");
 
 const ROOT = join(__dirname, "..", "..");
 const imp = rel => import(require("node:url").pathToFileURL(join(ROOT, rel)).href);

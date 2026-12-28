@@ -2,3 +2,8 @@
 e88f30715374a52af7783c34685bb22b138a3cb125b07b6f35b09fbf56f16516  hoochat-evalall-1228.test.js
 06ee2872fda412965c5b2639190357e19f1dd7d284927a80a802c9d13d7e963d  NOTE.txt
 e88f30715374a52af7783c34685bb22b138a3cb125b07b6f35b09fbf56f16516  tests/unit/hoochat-evalall-1228.test.js  # repo file (same commit as lock 2026-12-28T03:51:33Z; field: ~/LENSIQ-field/evals/hoochat-evalall-1228/hoochat-evalall-1228.test.js)
+# locked 2026-12-28T03:53:00Z (tools/eval-guard.mjs lock, 2 files)
+6a4eb20a9ca9dc04f4e42f7add15226c2b9cd41b01f4532f98167978ab5db9b4  relock1/hoochat-evalall-1228.test.js
+aa1d9a65ed50d725a9c91e65b452155f5ac57780481eb98b78d9e4832a0621b1  relock1/REASON.txt
+6a4eb20a9ca9dc04f4e42f7add15226c2b9cd41b01f4532f98167978ab5db9b4  tests/unit/hoochat-evalall-1228.test.js  # repo file (same commit as lock 2026-12-28T03:53:00Z; field: ~/LENSIQ-field/evals/hoochat-evalall-1228/relock1/hoochat-evalall-1228.test.js)
+# RE-LOCK relock1 (2026-12-28, integ-hoochat-evaltool-1228, own unmerged test): unused imports removed only, no assertion changed. Reason: ~/LENSIQ-field/evals/hoochat-evalall-1228/relock1/REASON.txt
