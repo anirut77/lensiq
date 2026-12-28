@@ -1180,6 +1180,14 @@
    },
    "kind": "synthetic",
    "reason": "one made-up Thai-format mobile number, written twice (spaced and dashed), in the read-aloud test: proves typed numbers are never read aloud; no real number"
-  }
+  },
+    {
+      "path": "tests/unit/owner-ai-admin-1228.test.js",
+      "types": {
+        "ipv6": 1
+      },
+      "kind": "public",
+      "reason": "one public DNS resolver IPv6 address, the 'a public host is allowed' case of the SSRF test; not personal data"
+    }
  ]
 }
