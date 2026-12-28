@@ -215,7 +215,10 @@
      *  @param {string} question @param {{chip?: string, intent?: string, topic?: string}} [opt] @returns {Promise<any>} */
     function ask(question, opt) {
       var ai = o.aiclass, text = String(question == null ? "" : question).trim();
-      if (!ai || typeof ai.enabled !== "function" || !ai.enabled() || !text) return askRules(question, opt, null);
+      // H7 fail-safe: with the AI off / failed / timed out / over its cap the rules run alone, and they use H4's level-3 wide net (any single heavy cue)
+      var wide = function () { return Object.assign({}, opt, { crisisLevel: Math.max(3, opt && opt.crisisLevel || 0) }); };
+      if (!ai || typeof ai.enabled !== "function") return askRules(question, opt, null);
+      if (!ai.enabled() || !text) return askRules(question, text ? wide() : opt, null);
       var c = crisis(text);
       if (c !== false || Tp.classify(text, opt).kind === "crisis") return askRules(question, opt, null);
       return Promise.resolve(ai.verdict(text, { prior: convo ? convo.intent : null })).then(function (/** @type {any} */ v) {
@@ -224,11 +227,15 @@
           return { type: "answer", source: "fixed", kind: "distress", cls: { kind: "distress" }, panel: true, layout: parseLayout(Mk.fixed("distress", lang)),
             quote: { cost: 0, why: "offtopic", key: "q.off", label: I.t("q.off", lang) } };
         }
+        if (v && v.source === "rules" && v.fail) return askRules(question, wide(), null).then(function (/** @type {any} */ r) {
+          if (v.helpline === true && r && r.type !== "crisis") r.panel = true;
+          return r;
+        });
         return askRules(question, opt, v && v.intent ? v.intent : null).then(function (/** @type {any} */ r) {
           if (v && v.helpline === true && r && r.type !== "crisis") r.panel = true;
           return r;
         });
-      }, function () { return askRules(question, opt, null); });
+      }, function () { return askRules(question, wide(), null); });
     }
 
     /** @param {string} question @param {{chip?: string, intent?: string, topic?: string}} [opt] @param {string|null} [hint] the AI's intent id @returns {Promise<any>} */

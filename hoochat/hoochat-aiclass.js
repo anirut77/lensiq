@@ -26,6 +26,17 @@
   var ID_RE = /^[a-z][a-z0-9_]*\.[a-z0-9_]+$/;
   var KEYS = ["confidence", "crisis", "distress", "intent"];
 
+  /** H7 fail-safe: true when the rules-only wide crisis net at level 3 (H4: any single heavy cue; a question about a topic is excluded) fires.
+   *  Used when the AI is off / failed / timed out / over its cap. Lazy lookup of the topic module (node require or the page global).
+   *  @param {any} text @returns {boolean} */
+  function heavyCue(text) {
+    if (typeof text !== "string" || !text.trim()) return false;
+    var tp = root.LQHooTopic;
+    if (!tp && isNode) { try { tp = require("./hoochat-topic.js"); } catch (e) { tp = null; } }
+    if (!tp || typeof tp.classify !== "function") return false;
+    try { return tp.classify(text, { crisisLevel: 3 }).kind === "crisis"; } catch (e) { return false; }
+  }
+
   /** the exact reply shape or null (free text and extra keys never pass) @param {any} o */
   function validate(o) {
     if (!o || typeof o !== "object" || Array.isArray(o)) return null;
@@ -44,7 +55,7 @@
     var endpoint = typeof o.endpoint === "string" && /^https:\/\//.test(o.endpoint) ? o.endpoint : "";
     var doFetch = o.fetch || (typeof root.fetch === "function" ? root.fetch.bind(root) : null);
     var rules = typeof o.rules === "function" ? o.rules : function () { return null; };
-    var heavy = typeof o.heavy === "function" ? o.heavy : function () { return false; };
+    var heavy = typeof o.heavy === "function" ? o.heavy : heavyCue;
     var known = Array.isArray(o.known) ? o.known : [];
     var online = typeof o.online === "function" ? o.online : function () { return typeof navigator === "undefined" || navigator.onLine !== false; };
     var timeoutMs = o.timeoutMs > 0 ? o.timeoutMs : CONFIG.timeoutMs;
@@ -93,6 +104,6 @@
     return { enabled: enabled, verdict: verdict, used: function () { return sent; }, notice: function (lang) { return NOTICE[lang] || NOTICE.th; } };
   }
 
-  var api = { create: create, validate: validate, CONFIG: CONFIG, NOTICE: NOTICE, NOTICE_FOR_LAWYER: NOTICE_FOR_LAWYER, AI_CLASSIFY_ON: AI_CLASSIFY_ON };
+  var api = { create: create, validate: validate, heavyCue: heavyCue, CONFIG: CONFIG, NOTICE: NOTICE, NOTICE_FOR_LAWYER: NOTICE_FOR_LAWYER, AI_CLASSIFY_ON: AI_CLASSIFY_ON };
   if (isNode) module.exports = api; else root.LQHooAiClass = api;
 })(typeof window !== "undefined" ? window : globalThis);
