@@ -1,0 +1,4 @@
+# locked 2026-12-28T03:51:46Z (tools/eval-guard.mjs lock, 2 files)
+ca47b00815ba9564b1a8b1cfd5f4bbf6479bd7cb8fcce2eff0324236d33b380a  member-monthly-1228.test.js
+981b93c692ec9b5eca7425a612a8a4135d77914a4d297dc6eccb2b8ff0ebef7c  NOTE.txt
+ca47b00815ba9564b1a8b1cfd5f4bbf6479bd7cb8fcce2eff0324236d33b380a  tests/unit/member-monthly-1228.test.js  # repo file (same commit as lock 2026-12-28T03:51:46Z; field: ~/LENSIQ-field/evals/member-monthly-1228/member-monthly-1228.test.js)
