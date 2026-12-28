@@ -179,6 +179,11 @@
     w.document.addEventListener("click", (/** @type {any} */ e) => { if (e.isTrusted && e.target && e.target.closest && e.target.closest("#trAgain, #lcAgain")) end(); }, true);
     for (const ev of ["focus", "pageshow"]) w.addEventListener(ev, check);
     arm(); check();
+    // booth language switch (B1): its own small file, only here (booth + pay switch on); the pay page is one folder down
+    if (on()) try {
+      const s = w.document.createElement("script"); s.src = (/\/pay\//.test(String(w.location.pathname)) ? "../" : "") + "booth-lang.js?v=1";
+      w.document.head.appendChild(s);
+    } catch (e) { /* no switcher */ }
     return { check, end };
   }
   const booth = root && root.document && typeof root.addEventListener === "function" ? startBooth(root) : null;
