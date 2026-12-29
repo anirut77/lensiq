@@ -1,3 +1,5 @@
+// RE-LOCK relock91 (2026-12-29, lane SEO integ-seo-1229b on integ-seo-1229 e71e3184, OWNER-APPROVED Tum 29 Dec, PARKED 236): value-only re-pin, no assertion removed, skipped or loosened.
+//   ~/LENSIQ-field/evals/bazi-deep-wire-1226/relock91/REASON.txt
 "use strict";
 // tests/unit/bazi-deep-wire-1226.test.js - lane H (owner inbox 217, 2026-12-26): bazi.html shows the 154 Thai BaZi deep rows behind ?beta=1,
 // on main 5468c256. Locked before the code (~/LENSIQ-field/evals/bazi-deep-wire-1226/, evals-locks/bazi-deep-wire-1226.sha256). No row text.
@@ -64,8 +66,8 @@ test("W1 lifecal-ui.js: main's bytes plus one beta-only line that adds fortune-d
 });
 
 test("W2 the pages are byte-identical to main; no bazi-deep.js", () => {
-  assert.equal(sha("bazi.html"), "108d0d66341ac393f9c367b3e630d39e02ba52845d9dfa14529753d51f795722", "bazi.html as on main");
-  assert.equal((read("bazi.html").match(/<script\b/g) || []).length, 19);
+  assert.equal(sha("bazi.html"), "e86e3b485f4bec655d4109ad3863facf6a3ceb7072873a731f73279ba592f857", "bazi.html as on main");
+  assert.equal((read("bazi.html").match(/<script\b/g) || []).length, 20);
   assert.doesNotMatch(read("bazi.html"), /fortune-deep|bazi-deep/);
   assert.equal(fs.existsSync(path.join(ROOT, "bazi-deep.js")), false);
   for (const f of fs.readdirSync(ROOT).filter(x => x.endsWith(".html"))) assert.doesNotMatch(read(f), /bazi-deep/, f);

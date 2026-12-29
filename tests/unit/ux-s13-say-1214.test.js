@@ -97,6 +97,8 @@
 //   ~/LENSIQ-field/evals/ux-s13-say-1214/relock34/): pins: dream, horoscope, iching, luckycolor, tarot, zodiac .html sha256
 //   only: fortune-period.js ?v=6 -> ?v=7 in the nine pages that load it (preload + script; checked: no other byte of the listed files differs from main 76b2171f).
 //   No assertion changed, no pin removed.
+// RE-LOCK relock91 (2026-12-29, lane SEO integ-seo-1229b on integ-seo-1229 e71e3184, OWNER-APPROVED Tum 29 Dec, PARKED 236): value-only re-pin, no assertion removed, skipped or loosened.
+//   ~/LENSIQ-field/evals/ux-s13-say-1214/relock91/REASON.txt
 "use strict";
 // tests/unit/ux-s13-say-1214.test.js — UX slot S13 (owner inbox entry 131, phase 1): "ฟังหมอฮู้อ่าน", read the fortune result
 // aloud with the browser's own speech (window.speechSynthesis), inside S3's result frame (lensiq-ux-result.js), behind the ONE
@@ -546,14 +548,14 @@ test("A8 switch OFF: zero bytes, zero requests; speech never touched", () => {
     assert.deepEqual(touched, [], "nothing touched with LQUX " + (LQUX ? "off" : "missing"));
   }
   const PIN = {
-    "tarot.html": "8493d61002eda829b6b469db6396cdacbaee27c0eee8b09423b6bfe810e398e4",
-    "zodiac.html": "3a53f35a618a997e836e3b77debcc708d06ddd46c1125861ccf1fc3e626df4dc",
-    "horoscope.html": "24231ade329af83eeb3ad86b31d3e500bb9496d2754a8243f3092c3cf33b13dd",
-    "numbers.html": "07ad33fe1706cbf32d5a1e09c41ace3daa7d2072066b519004ed424b29eb16b1",
-    "iching.html": "fb9336125652e75f11cc22bbe42ada9620bb8423ea799fb8ff10702a7c8ae534",
-    "dream.html": "9bee1582db5862a9de7c7ca65a97b32e3c5e112f7abe06c1d00acd480a9199e2",
-    "luckycolor.html": "35d4bf88b98f4d4279d04a3cdfeb2fb2a0bb000671fa829fdb24cc5255f27f15",
-    "fortune.html": "fdd7295f2541c625eb1822bd611530c5f867da0fd3a3ec5bc7d73123e4a152c7",
+    "tarot.html": "05f5151fa60ad620c3932dec3f094742b89a04621d6fe3291ea22a318123a373",
+    "zodiac.html": "f469e9f46b0be8d91dd219a30056c9bdbf56775d1233c67d4c816f23d611a18e",
+    "horoscope.html": "fe75bb29dd3ca38f5d6d881123a7cad8dc378f1b5ce0c76c666303c1206099ee",
+    "numbers.html": "a66c06c862f297047d19bb15efba5436290dc8e6b06baad5f2839c26bb9cdbe3",
+    "iching.html": "df84690efc138e4ab41458763c3d6d90770a04b6ffdb9b67f66b6cabb2230bc6",
+    "dream.html": "fb266eba56d69639ee341d27c519cce13d6f231e1033466bae6288dada8c1b9c",
+    "luckycolor.html": "f47c9023b4b59eca06258645b38d79ce5a550c841b7484bf5af78681e63e43b2",
+    "fortune.html": "a2a6efffafebc6656c9c13ec2a2cf5d86e07c9209ba265ced6b2b18faa14c238",
     "lensiq-ux.js": "2fbf9039838292d19a40ea743e2e2ba347289742dad283864b027b379881a324", // relock12 (?v=4 only), relock14 (?v=5 only)
     // relock35 (owner-approved 2026-12-24, entry 204): re-pinned only, lensiq-config.js: T1 loader (fortune-paid.js + pay check when LENSIQ_FORTUNE_PAID is true)
     // relock36 (g1c, owner-approved 2026-12-24 (entry 204) T2): re-pinned only, lensiq-config.js loads lensiq-pay-unlock.js, not lensiq-pay.js

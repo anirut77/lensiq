@@ -1,3 +1,5 @@
+// RE-LOCK relock91 (2026-12-29, lane SEO integ-seo-1229b on integ-seo-1229 e71e3184, OWNER-APPROVED Tum 29 Dec, PARKED 236): value-only re-pin, no assertion removed, skipped or loosened.
+//   ~/LENSIQ-field/evals/bazi-enzh-wire-1226/relock91/REASON.txt
 "use strict";
 // tests/unit/bazi-enzh-wire-1226.test.js - lane O (owner inbox 219, 2026-12-26): the BaZi page draws the English / Chinese deep rows behind ?beta=1, like Thai
 // (lane H, bazi-deep-wire-1226). Locked before the code (~/LENSIQ-field/evals/bazi-enzh-wire-1226/, evals-locks/bazi-enzh-wire-1226.sha256). No row text.
@@ -158,7 +160,7 @@ test("E5 an item without a row draws nothing and throws nothing", async () => {
 
 test("E6 the other files stay byte-identical to main (by value)", () => {
   const want = {
-    "lifecal-ui.js": "4e2d335d74eed03c545da1e8856bde15032c0d1f90f69b17cbe177b4d4974f5f", "bazi.html": "108d0d66341ac393f9c367b3e630d39e02ba52845d9dfa14529753d51f795722",
+    "lifecal-ui.js": "4e2d335d74eed03c545da1e8856bde15032c0d1f90f69b17cbe177b4d4974f5f", "bazi.html": "e86e3b485f4bec655d4109ad3863facf6a3ceb7072873a731f73279ba592f857",
     "nav.js": "a845a62e0b65b9957e5bdcfba15b8303a39072ab9e372c1dc0254c347e6fd3f0", "lensiq-config.js": "771ec374a7393da5ce4479d7ee3f6c3d4a0ec423caa9cca2e6278ff1de77b626",
     "sw.js": "595bdcf4e45d8ba894ebccbddbdc23b4374866356bef69400f8786da1efb61b6", "fortune-paid.js": "61f29fabd82a4799d8c6f3c5163c00a7d831f88fef029081b49eec52df22e645",
     "lensiq-pay.js": "1ef602b8058cd66077ca92ccbfb66451e35d6078187fd436bd451ce6af8c9036", "lensiq-pay-config.js": "15fe40ac77f2ffc662c9d8cd209bdc885398398b0413f91ad01744b3f1a84a2e",
