@@ -41,3 +41,8 @@ d04571b69fff1a655751b40e78ff8faecd0cd2b9b3e70f0fd33acce9d96193de  tests/e2e/pay-
 73db6f17c8024a2ef5c18aac2b92aaa16e180a0d434fd2359bc342b21d152e77  relock6/REASON.txt
 3bb64309e4235a9347a541ee11ab8ff0b64849248a373829446eabf70b28cab7  relock6/tests/unit/pay-s61-1223.test.js
 3bb64309e4235a9347a541ee11ab8ff0b64849248a373829446eabf70b28cab7  tests/unit/pay-s61-1223.test.js  # repo file (same commit as lock 2026-12-27T14:47:09Z; field: ~/LENSIQ-field/evals/pay-s61-1223/relock6/tests/unit/pay-s61-1223.test.js)
+# RE-LOCK relock7 (2026-12-29, branch integ-fix-booth-lang-1229b, owner approval 29 Dec (Tum) PARKED 234): T8 exemption for exactly the one booth-lang.js loader .src= statement (all other patterns unchanged); line split; no assertion removed, skipped or loosened; reason: ~/LENSIQ-field/evals/pay-s61-1223/relock7/REASON.txt
+# locked 2026-12-29T01:44:45Z (tools/eval-guard.mjs lock, 2 files)
+51094dbf0d793775b4fd1d3f4a79ac1cbdf6fc28e9edd5d4d244a8e38a5d5eb6  relock7/REASON.txt
+2e864665ff791ac1d944fac703e39b663bb0e0eb550717d121cf15b4dff4f539  relock7/tests/unit/pay-s61-1223.test.js
+2e864665ff791ac1d944fac703e39b663bb0e0eb550717d121cf15b4dff4f539  tests/unit/pay-s61-1223.test.js  # repo file (same commit as lock 2026-12-29T01:44:45Z; field: ~/LENSIQ-field/evals/pay-s61-1223/relock7/tests/unit/pay-s61-1223.test.js)

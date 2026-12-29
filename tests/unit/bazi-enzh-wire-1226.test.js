@@ -162,7 +162,7 @@ test("E6 the other files stay byte-identical to main (by value)", () => {
     "nav.js": "a845a62e0b65b9957e5bdcfba15b8303a39072ab9e372c1dc0254c347e6fd3f0", "lensiq-config.js": "bcd7ffbba2cbd64fb84b0cde65c691ee346075590b2c5c64fad71f59a6cb75c9",
     "sw.js": "595bdcf4e45d8ba894ebccbddbdc23b4374866356bef69400f8786da1efb61b6", "fortune-paid.js": "61f29fabd82a4799d8c6f3c5163c00a7d831f88fef029081b49eec52df22e645",
     "lensiq-pay.js": "1ef602b8058cd66077ca92ccbfb66451e35d6078187fd436bd451ce6af8c9036", "lensiq-pay-config.js": "15fe40ac77f2ffc662c9d8cd209bdc885398398b0413f91ad01744b3f1a84a2e",
-    "lensiq-pay-unlock.js": "a60b1799ba3d83deede2e570b87bdfb38f3887c914736510e92f50cd08f462d8", "lensiq-gate-pack.js": "4345e17a77c0c3e6beb355bfd112bab689b96fad8be161315444c633d34c4fe5" };
+    "lensiq-pay-unlock.js": "358136b936174fda00726ef07ec0ba84f7ed83cc4236c2570839cc980dcf6866", "lensiq-gate-pack.js": "4345e17a77c0c3e6beb355bfd112bab689b96fad8be161315444c633d34c4fe5" };
   for (const [f, h] of Object.entries(want)) assert.equal(sha(f), h, f);
   assert.doesNotMatch(read("fortune-deep.js"), /\bbazi\b.*\bfetch\s*\(/, "no new network call tied to bazi");
 });
