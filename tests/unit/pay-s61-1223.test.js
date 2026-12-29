@@ -1,3 +1,5 @@
+// RE-LOCK relock8 (2026-12-31, lane B integ-train-seo-1231, OWNER ORDER Tum 31 Dec: merge train; PARKED 237 or as given): T8 forbidden pattern /\.src\s*=/ exempts exactly the one booth-lang.js loader assignment in lensiq-pay-unlock.js (PARKED 234, owner approved 29 Dec / order 31 Dec); other patterns unchanged; no assertion removed, skipped or loosened.
+//   ~/LENSIQ-field/evals/pay-s61-1223/relock8/REASON.txt
 "use strict";
 // tests/unit/pay-s61-1223.test.js — FIXED TEST SET, slot S61 (owner entry 200 item 1): "Pay-ready" scaffold behind the OFF
 // switch LENSIQ_PAY_ON. Written and locked (evals-locks/pay-s61-1223.sha256) BEFORE lensiq-pay.js / lensiq-pay-config.js / pay.js /
@@ -200,7 +202,8 @@ test("T8 nothing leaves the device; nothing existing is touched; pay/index.html 
   const files = ["lensiq-pay.js", "lensiq-pay-config.js", "pay.js", "lensiq-pay-unlock.js"]; // relock4: the split-out unlock check too
   for (const f of files) {
     const s = read(f);
-    for (const re of [/\bfetch\s*\(/, /XMLHttpRequest/, /sendBeacon/, /WebSocket/, /EventSource/, /importScripts/, /https?:\/\//, /\bnew Image\b/, /\.src\s*=/])
+    for (const re of [/\bfetch\s*\(/, /XMLHttpRequest/, /sendBeacon/, /WebSocket/, /EventSource/, /importScripts/, /https?:\/\//, /\bnew Image\b/,
+      /\.src\s*=(?!\s*\(\/\\\/pay\\\/\/\.test\(String\(w\.location\.pathname\)\) \? \"\.\.\/\" : \"\"\) \+ \"booth-lang\.js\?v=1\";)/])
       assert.ok(!re.test(s.replace(/\/\*[\s\S]*?\*\//g, "").replace(/^\s*\/\/.*$/gm, "")), f + " must not match " + re);
     assert.ok(!/\b0[689]\d{8}\b/.test(s) && !/\b\d{13}\b/.test(s), f + ": no phone / ID shaped digits");
     assert.ok(!/document\.cookie/.test(s), f + ": no cookies");
