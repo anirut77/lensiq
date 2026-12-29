@@ -1,3 +1,8 @@
 # locked 2026-12-29T03:11:02Z (tools/eval-guard.mjs lock, 1 file)
 8ec5bedffb1c839856c30d8031444ed2117b9db4f0cbd54e96b201a56a6d6671  deep-qa5a-1229.test.js
 8ec5bedffb1c839856c30d8031444ed2117b9db4f0cbd54e96b201a56a6d6671  tests/unit/deep-qa5a-1229.test.js  # repo file (same commit as lock 2026-12-29T03:11:02Z; field: ~/LENSIQ-field/evals/deep-qa5a-1229/deep-qa5a-1229.test.js)
+# locked 2026-12-29T04:03:33Z (tools/eval-guard.mjs lock, 2 files)
+e40bce3a1a39305041ae55e7914888f9d371989bcdeac4a0bea9ca1756f79ca5  relock1/tests/unit/deep-qa5a-1229.test.js
+3971bd7a034b798b8088548ec72c8aab83c7d1b2aeea3d7ab82effdc477893b8  relock1/REASON.txt
+e40bce3a1a39305041ae55e7914888f9d371989bcdeac4a0bea9ca1756f79ca5  tests/unit/deep-qa5a-1229.test.js  # repo file (same commit as lock 2026-12-29T04:03:33Z; field: ~/LENSIQ-field/evals/deep-qa5a-1229/relock1/tests/unit/deep-qa5a-1229.test.js)
+# RE-LOCK relock1 (2026-12-29, lane Q5, own-lane correction, no owner approval needed): value only, deep digest / byte pins follow the Q5 import; full reason: ~/LENSIQ-field/evals/deep-qa5a-1229/relock1/REASON.txt

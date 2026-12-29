@@ -101,10 +101,10 @@
   },
   "birthday": {
    "th": {
-    "overview": "birthday/th/overview.json?v=982267962375",
+    "overview": "birthday/th/overview.json?v=ed9af50fdec2",
     "love": "birthday/th/love.json?v=98fc5983f4b0",
     "work": "birthday/th/work.json?v=69e87d1751ff",
-    "money": "birthday/th/money.json?v=0dcadaeb1f0d",
+    "money": "birthday/th/money.json?v=a0d2d7bde613",
     "wellbeing": "birthday/th/wellbeing.json?v=31bed1589a74",
     "family": "birthday/th/family.json?v=50ff721c78fa",
     "study": "birthday/th/study.json?v=abada4c2d0b4"
@@ -188,13 +188,13 @@
   },
   "face": {
    "th": {
-    "overview": "face/th/overview.json?v=9ee7084e4705",
-    "love": "face/th/love.json?v=a4765e95df02",
+    "overview": "face/th/overview.json?v=059b7c100149",
+    "love": "face/th/love.json?v=634fc36bd1ae",
     "work": "face/th/work.json?v=1cb46d66dc6e",
-    "money": "face/th/money.json?v=14d86a2ecc00",
-    "wellbeing": "face/th/wellbeing.json?v=ea7ebbdf55a2",
+    "money": "face/th/money.json?v=3891a02b146c",
+    "wellbeing": "face/th/wellbeing.json?v=15faf1639e67",
     "family": "face/th/family.json?v=ee24c92687d8",
-    "study": "face/th/study.json?v=1bba9dd88298"
+    "study": "face/th/study.json?v=760cd1282be6"
    },
    "en": {
     "overview": "face/en/overview.json?v=828171910a45",
@@ -365,7 +365,7 @@
     "overview": "lek7/th/overview.json?v=b9b48d3b8355",
     "love": "lek7/th/love.json?v=dbd2dfab1f0a",
     "work": "lek7/th/work.json?v=c881a74d18e3",
-    "money": "lek7/th/money.json?v=57396aa1b92b",
+    "money": "lek7/th/money.json?v=8f943e4f1711",
     "wellbeing": "lek7/th/wellbeing.json?v=e9061035c822",
     "family": "lek7/th/family.json?v=4724e98deb93"
    },

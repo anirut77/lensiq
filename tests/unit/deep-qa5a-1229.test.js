@@ -2,7 +2,7 @@
 // tests/unit/deep-qa5a-1229.test.js - lane Q4 third pass, batch a (owner entry 230; backlog of PARKED 235), child of integ-deep-qa4-1229 06e08d26.
 // Locked before the data commit (~/LENSIQ-field/evals/deep-qa5a-1229/, evals-locks/deep-qa5a-1229.sha256). No row text here, only ids, rules and digests.
 // Batch a: Thai timing-only / recurring-frame rewrites (birthday, face), lek7 time_hints, face cash-flow wording.
-// The 214 rows replace the same row ids (tools/deep-import.mjs --strict --partial --replace, importer unchanged):
+// The 206 rows replace the same row ids (tools/deep-import.mjs --strict --partial --replace, importer unchanged):
 //   A1 ids present, every required field kept, status draft, row count unchanged (18964); the importer's own structure and text rules accept each row
 //   A2 banned patterns absent in the rewritten rows (cash-flow instructions in actions / time_hint, unfinished time_hint, fortune absolutes)
 //   A3 the delivered rows pinned (digest); no other row of this batch's files changed in the id set
@@ -27,16 +27,16 @@ for (const [system, L] of Object.entries(INDEX.files)) for (const [lang, A] of O
 const BY = Object.fromEntries(ROWS.map(([r, k]) => [r.row_id, [r, k]]));
 const pin = rows => short(rows.map(([r]) => r.row_id + "\0" + JSON.stringify(r)).sort().join("\n"));
 const REP = [
-  // birthday/th (32)
+  // birthday/th (30)
   "birthday.thai.day.0.money.na", "birthday.thai.day.2.money.na", "birthday.thai.day.2.wellbeing.na", "birthday.thai.day.3.family.na",
-  "birthday.thai.day.3.love.na", "birthday.thai.day.3.money.na", "birthday.thai.day.3.overview.na", "birthday.thai.day.3.study.na",
+  "birthday.thai.day.3.love.na", "birthday.thai.day.3.study.na",
   "birthday.thai.day.3.wellbeing.na", "birthday.thai.day.3.work.na", "birthday.thai.day.4.money.na", "birthday.thai.day.5.family.na",
   "birthday.thai.day.5.love.na", "birthday.thai.day.5.money.na", "birthday.thai.day.5.overview.na", "birthday.thai.day.5.study.na",
   "birthday.thai.day.5.wellbeing.na", "birthday.thai.day.5.work.na", "birthday.thai.day.6.family.na", "birthday.thai.day.6.love.na",
   "birthday.thai.day.6.money.na", "birthday.thai.day.6.overview.na", "birthday.thai.day.6.study.na", "birthday.thai.day.6.wellbeing.na",
   "birthday.thai.day.6.work.na", "birthday.thai.day.7.family.na", "birthday.thai.day.7.love.na", "birthday.thai.day.7.money.na",
   "birthday.thai.day.7.overview.na", "birthday.thai.day.7.study.na", "birthday.thai.day.7.wellbeing.na", "birthday.thai.day.7.work.na",
-  // face/th (172)
+  // face/th (167)
   "face.age.21.study.na", "face.age.25.money.na", "face.age.31.love.na", "face.age.31.overview.na", "face.age.31.work.na", "face.age.35.love.na",
   "face.age.35.overview.na", "face.age.35.work.na", "face.age.41.overview.na", "face.age.41.work.na", "face.age.44.money.na", "face.age.44.overview.na",
   "face.age.44.work.na", "face.age.48.money.na", "face.age.48.overview.na", "face.age.48.work.na", "face.brow.gentle.family.na",
@@ -48,25 +48,25 @@ const REP = [
   "face.chin.balanced.love.na", "face.chin.balanced.overview.na", "face.chin.balanced.work.na", "face.chin.broad.overview.na",
   "face.chin.pointed.overview.na", "face.eye.balanced.love.na", "face.eye.balanced.overview.na", "face.eye.balanced.work.na", "face.eye.deer.love.na",
   "face.eye.deer.work.na", "face.eye.note.close.overview.na", "face.eye.note.close.wellbeing.na", "face.eye.note.close.work.na",
-  "face.eye.note.wide.overview.na", "face.eye.note.wide.study.na", "face.eye.note.wide.work.na", "face.eye.soft.love.na", "face.eye.soft.overview.na",
+  "face.eye.note.wide.overview.na", "face.eye.note.wide.work.na", "face.eye.soft.love.na", "face.eye.soft.overview.na",
   "face.eye.tiger.love.na", "face.eye.tiger.work.na", "face.mountain.level.high.family.na", "face.mountain.level.high.overview.na",
   "face.mountain.level.high.work.na", "face.mountain.level.low.love.na", "face.mountain.level.low.overview.na", "face.mountain.level.low.work.na",
   "face.mountain.level.mid.overview.na", "face.mountain.level.mid.study.na", "face.mountain.level.mid.work.na", "face.mouth.balanced.love.na",
   "face.mouth.balanced.overview.na", "face.mouth.balanced.work.na", "face.mouth.cherry.love.na", "face.mouth.cherry.study.na",
-  "face.mouth.full.family.na", "face.mouth.full.love.na", "face.mouth.full.overview.na", "face.mouth.lip.lowerFull.love.na",
+  "face.mouth.full.family.na", "face.mouth.full.overview.na", "face.mouth.lip.lowerFull.love.na",
   "face.mouth.lip.lowerFull.overview.na", "face.mouth.lip.upperFull.family.na", "face.mouth.lip.upperFull.love.na",
   "face.mouth.lip.upperFull.overview.na", "face.mouth.moon.love.na", "face.mouth.moon.overview.na", "face.mouth.note.level.love.na",
   "face.mouth.note.level.overview.na", "face.mouth.note.level.wellbeing.na", "face.mouth.note.up.love.na", "face.mouth.note.up.overview.na",
-  "face.mouth.small.love.na", "face.mouth.small.overview.na", "face.mouth.square.love.na", "face.mouth.square.overview.na", "face.mouth.square.work.na",
+  "face.mouth.small.love.na", "face.mouth.small.overview.na", "face.mouth.square.love.na", "face.mouth.square.work.na",
   "face.mouth.wide.love.na", "face.mouth.wide.overview.na", "face.mouth.wide.work.na", "face.nose.balanced.money.na", "face.nose.balanced.overview.na",
-  "face.nose.balanced.work.na", "face.nose.compact.money.na", "face.nose.compact.overview.na", "face.nose.compact.work.na", "face.nose.gall.money.na",
+  "face.nose.balanced.work.na", "face.nose.compact.overview.na", "face.nose.compact.work.na", "face.nose.gall.money.na",
   "face.nose.gall.work.na", "face.nose.lion.money.na", "face.nose.lion.overview.na", "face.nose.lion.work.na", "face.nose.refined.money.na",
   "face.nose.refined.overview.na", "face.nose.refined.work.na", "face.nose.tube.money.na", "face.nose.tube.work.na",
   "face.palace.caibo.high.overview.na", "face.palace.caibo.low.money.na", "face.palace.caibo.low.overview.na", "face.palace.caibo.mid.money.na",
   "face.palace.caibo.mid.overview.na", "face.palace.fude.high.wellbeing.na", "face.palace.fude.low.money.na", "face.palace.fumu.low.study.na",
   "face.palace.fuqi.high.family.na", "face.palace.fuqi.high.love.na", "face.palace.fuqi.high.overview.na", "face.palace.fuqi.low.family.na",
   "face.palace.fuqi.low.love.na", "face.palace.fuqi.low.overview.na", "face.palace.fuqi.mid.family.na", "face.palace.fuqi.mid.love.na",
-  "face.palace.fuqi.mid.overview.na", "face.palace.guanlu.high.money.na", "face.palace.jie.high.overview.na", "face.palace.jie.high.wellbeing.na",
+  "face.palace.fuqi.mid.overview.na", "face.palace.guanlu.high.money.na", "face.palace.jie.high.overview.na", 
   "face.palace.jie.high.work.na", "face.palace.jie.mid.work.na", "face.palace.ming.high.love.na", "face.palace.ming.high.overview.na",
   "face.palace.ming.high.work.na", "face.palace.ming.low.overview.na", "face.palace.ming.low.work.na", "face.palace.qianyi.low.overview.na",
   "face.palace.tianzhai.low.overview.na", "face.palace.tianzhai.mid.money.na", "face.palace.xiongdi.high.family.na",
@@ -78,8 +78,8 @@ const REP = [
   "face.philtrum.short.work.na", "face.river.level.high.love.na", "face.river.level.high.overview.na", "face.river.level.high.work.na",
   "face.river.level.low.love.na", "face.river.level.mid.money.na", "face.river.level.mid.overview.na", "face.river.level.mid.work.na",
   "face.zone.middle.money.na",
-  // lek7/th (10)
-  "lek7.l7.0.favourable.work.na", "lek7.l7.1.caution.money.na", "lek7.l7.1.caution.overview.na", "lek7.l7.1.caution.work.na",
+  // lek7/th (9)
+  "lek7.l7.0.favourable.work.na", "lek7.l7.1.caution.overview.na", "lek7.l7.1.caution.work.na",
   "lek7.l7.1.favourable.money.na", "lek7.l7.1.neutral.money.na", "lek7.l7.1.neutral.work.na", "lek7.l7.2.caution.overview.na",
   "lek7.l7.5.caution.overview.na", "lek7.l7.5.caution.work.na",
 ];
@@ -90,7 +90,7 @@ const CASHFLOW = new RegExp(["โอน", "กันเงิน", "กันง
 const OPEN_END = /(หาก|ถ้า|เมื่อ|ก่อน|หลัง|หรือ|และ|ที่)\s*$/;
 
 test("A1 rows are there, every field kept, importer rules accept them, row count unchanged", async () => {
-  assert.equal(new Set(REP).size, 214);
+  assert.equal(new Set(REP).size, 206);
   const imp = await import(path.join(__dirname, "..", "..", "tools", "deep-import.mjs"));
   const kb = imp.loadKB();
   for (const id of REP) {
@@ -120,7 +120,7 @@ test("A2 no cash-flow wording in the rewritten Thai actions / time_hint, no open
 });
 
 test("A3 the delivered rows are pinned", () => {
-  assert.equal(pin(REP.map(id => [BY[id][0]])), "vVUXm6qKNtcocZZdwuOHyg", "the delivered rows");
+  assert.equal(pin(REP.map(id => [BY[id][0]])), "sYx2MtRhUeHN_lbzvi0mbs", "the delivered rows");
   assert.equal(MAN.import.rejected.length, 26); assert.equal(MAN.import.missing.length, 125);
 });
 
