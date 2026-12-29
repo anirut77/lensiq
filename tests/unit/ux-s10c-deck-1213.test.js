@@ -146,6 +146,8 @@
 //   ~/LENSIQ-field/evals/ux-s10c-deck-1213/relock38/): K9 pin: tarot.html sha256
 //   only: fortune-period.js ?v=6 -> ?v=7 in the nine pages that load it (preload + script; checked: no other byte of the listed files differs from main 76b2171f).
 //   No assertion changed, no pin removed.
+// RE-LOCK relock91 (2026-12-29, lane SEO integ-seo-1229b on integ-seo-1229 e71e3184, OWNER-APPROVED Tum 29 Dec, PARKED 236): value-only re-pin, no assertion removed, skipped or loosened.
+//   ~/LENSIQ-field/evals/ux-s10c-deck-1213/relock91/REASON.txt
 "use strict";
 const test = require("node:test");
 const assert = require("node:assert/strict");
@@ -357,12 +359,12 @@ test("K8 inert when off; nothing on the hub without the preview flag", () => {
 test("K9 readings byte-identical: tarot / share / brand / switch files unchanged; TAROT_KB untouched when on", () => {
   const sha = f => crypto.createHash("sha256").update(fs.readFileSync(path.join(ROOT, f))).digest("hex");
   const PIN = {
-    "tarot.html": "8493d61002eda829b6b469db6396cdacbaee27c0eee8b09423b6bfe810e398e4", // relock12 (S23c: ?v of zh-fortune-tarot.js / zh-kb-siamsee.js only)
+    "tarot.html": "05f5151fa60ad620c3932dec3f094742b89a04621d6fe3291ea22a318123a373", // relock12 (S23c: ?v of zh-fortune-tarot.js / zh-kb-siamsee.js only)
     "tarot.js": "d1f0cbb6185cc98c5b4a840142c929b09247163e223733716acce4b4cc90bb4c",
     "tarot-kb.js": "2925fc289569f90a2673bc57c606ddbbee58bba890b610fd3832bab121a3d308",
     "tarot.css": "2a0a30f59a41f53f38adfcd6c3cf18cc9d6f504b4bae50fb4422291b654dcf20",
     "tarot-depth.js": "55124be46e015d42ac6ca6bd78872ebb433aaf72c80d544ba0dba6576735025e",
-    "i18n/zh-fortune-tarot.js": "deadb2a818d90779aa18f92e734eb76ee3c43cfe160835e8ca2da44a6ca3083d",
+    "i18n/zh-fortune-tarot.js": "18292014bad8e399ecff693b272cd2f991d4ca28a8d133c247c515e454e58124",
     "i18n/zh-kb-tarot.js": "b529e21d70c2b33d5f2f5ee8e6b273b3d68dfc0c08766d2ddb4b255ce46dd86e",
     "i18n/en-kb-tarot.js": "208ecf78493f0f99c7d66a6a2d84a21aeced6a49cbe317899d32999e67c492a1",
     // relock29 (S43d, owner entry 185): pin only: fortune-share.js without its dark-theme .lq-sp-box colours (-89 B)

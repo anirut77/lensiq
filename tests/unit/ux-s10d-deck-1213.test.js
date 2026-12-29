@@ -118,6 +118,8 @@
 //   ~/LENSIQ-field/evals/ux-s10d-deck-1213/relock30/): pins: tarot.html and lek7.html sha256
 //   only: fortune-period.js ?v=6 -> ?v=7 in the nine pages that load it (preload + script; checked: no other byte of the listed files differs from main 76b2171f).
 //   No assertion changed, no pin removed.
+// RE-LOCK relock91 (2026-12-29, lane SEO integ-seo-1229b on integ-seo-1229 e71e3184, OWNER-APPROVED Tum 29 Dec, PARKED 236): value-only re-pin, no assertion removed, skipped or loosened.
+//   ~/LENSIQ-field/evals/ux-s10d-deck-1213/relock91/REASON.txt
 "use strict";
 const test = require("node:test");
 const assert = require("node:assert/strict");
@@ -205,12 +207,12 @@ test("D3 G05-G11 encoded (540 / 1080, AVIF + WebP + JPEG), wired as the cat-page
 
 test("D4 switch OFF: budget pages and cat-* pages keep their bytes; MODULES as on main (?v=1 pinned); nav.js / build-site untouched", () => {
   const PIN = {
-    "help.html": "c1ceb56f940774580a9b65d9d2fbbfe8df37a799c3f6d8cb2a43f954d4a96eb4",
-    "fortune.html": "fdd7295f2541c625eb1822bd611530c5f867da0fd3a3ec5bc7d73123e4a152c7", // relock7 (S23c: ?v of zh-fortune-hub.js only)
-    "tarot.html": "8493d61002eda829b6b469db6396cdacbaee27c0eee8b09423b6bfe810e398e4", // relock7 (S23c: ?v of zh-fortune-tarot.js / zh-kb-siamsee.js only)
-    "lek7.html": "1409670031b625436d381806e7ea6ab36f7873df6daf0aad319eee802f6daa93", // relock7 (S23c), relock34 (S72: ?v of lifecal.js only)
+    "help.html": "75c9c9e7227206170a7483c31f7fa51c2e392d5673491ddc1832f48fbbc9eafd",
+    "fortune.html": "a2a6efffafebc6656c9c13ec2a2cf5d86e07c9209ba265ced6b2b18faa14c238", // relock7 (S23c: ?v of zh-fortune-hub.js only)
+    "tarot.html": "05f5151fa60ad620c3932dec3f094742b89a04621d6fe3291ea22a318123a373", // relock7 (S23c: ?v of zh-fortune-tarot.js / zh-kb-siamsee.js only)
+    "lek7.html": "6aff5d2b407bd9a4d7b574699e3848264dc060adc701789148c7d88287fa7c33", // relock7 (S23c), relock34 (S72: ?v of lifecal.js only)
     "cat-education.html": "593857c1d16ba67529286995dd3610f5c3b2f7158c1d06c0f495b840349a4dfc",
-    "cat-fortune.html": "4b9108b0cda5bbdabf111d9686a3bd612ce53efa393dfc4fe5d1f11e55ca06d8",
+    "cat-fortune.html": "0b1756c569f28e5d7c729eb620a4a542584e2f73f44d992d5353712588c9d9fb",
     "cat-health.html": "9864d1e41a33c6db3fb270126b15b0a05a8a3eb3e4b058f0e2889ab95ac80588",
     "cat-hr.html": "4c16828c44949b95140bde1fe61d1d8604dff99f9cb0fabb305a950c01085d92",
     "cat-marketing.html": "cf453cec612f101bf2466e90027428d5206688cd748dfd1df81fd8112364bb32",

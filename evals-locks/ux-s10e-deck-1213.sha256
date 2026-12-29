@@ -206,3 +206,8 @@ ea44cd5297645f05afe890235bc2d2bcbd177de4e66b8f68bb1c42467e47edba  tests/unit/ux-
 9c1a42f48fb22c6c69647bd8a3a8a9e937cca1f81bf4a7951cf9a7ef8b37efae  relock179/tests/unit/ux-s10e-deck-1213.test.js
 9c1a42f48fb22c6c69647bd8a3a8a9e937cca1f81bf4a7951cf9a7ef8b37efae  tests/unit/ux-s10e-deck-1213.test.js  # repo file (same commit as lock 2027-01-02T11:15:00Z; field: ~/LENSIQ-field/evals/ux-s10e-deck-1213/relock179/tests/unit/ux-s10e-deck-1213.test.js)
 # RE-LOCK relock179 (2027-01-02, lane fix2 integ-golive-stack2-0102, owner approval 2 Jan 2027 PARKED 257/255): value-only re-pin (E5): help.html sha256 ef668626... -> new value after legal.js ?v=7 -> ?v=8 (owner PARKED 255).; full reason: ~/LENSIQ-field/evals/ux-s10e-deck-1213/relock179/REASON.txt
+# locked 2026-12-29T01:47:46Z (tools/eval-guard.mjs lock, 2 files)
+40c7e3defc863da093443222b2e9ed2534eb3f238f2ec57d004e4e27b2e6084d  relock91/tests/unit/ux-s10e-deck-1213.test.js
+1997e3554783a137394f3c62dd3df3f4739be24318711b0494dd67d3b73e0298  relock91/REASON.txt
+40c7e3defc863da093443222b2e9ed2534eb3f238f2ec57d004e4e27b2e6084d  tests/unit/ux-s10e-deck-1213.test.js  # repo file (same commit as lock 2026-12-29T01:47:46Z; field: ~/LENSIQ-field/evals/ux-s10e-deck-1213/relock91/tests/unit/ux-s10e-deck-1213.test.js)
+# RE-LOCK relock91 (2026-12-29, lane SEO integ-seo-1229b, OWNER-APPROVED Tum 29 Dec PARKED 236): value-only re-pin for the SEO-1229 page edits; no assertion changed; full reason: ~/LENSIQ-field/evals/ux-s10e-deck-1213/relock91/REASON.txt
