@@ -299,9 +299,9 @@ export const PAGES = {
     title: "เปิดไพ่ทาโรต์ประจำวันและเสี่ยงเซียมซี | LENSIQ",
     meta: "ตั้งคำถามในใจแล้วเปิดไพ่จากสำรับ 78 ใบ หรือเลือกเซียมซี 28 ใบกับหมอฮู้ เก็บข้อคิดไว้ทบทวนวันนี้",
     faq: [
-      ["ใช้ไพ่สำรับไหน?", "ใช้สำรับ Rider–Waite–Smith",
-       "Which deck is used?", "The Rider–Waite–Smith deck.",
-       "使用哪一副牌？", "使用莱德-韦特-史密斯（Rider–Waite–Smith）牌组。"],
+      ["ใช้ไพ่สำรับไหน?", "ใช้ไพ่ทาโรต์มาตรฐาน 78 ใบ",
+       "Which deck is used?", "A standard 78-card tarot deck.",
+       "使用哪一副牌？", "使用标准的 78 张塔罗牌。"],
       ["ถามเรื่องความรักอย่างไรดี?", "ลองถามว่าวันนี้เราอยากสื่อสารอะไรให้ชัดขึ้น",
        "How should I ask about love?", "Try asking what you would like to communicate more clearly today.",
        "问感情问题该怎么问？", "可以问今天想把什么沟通得更清楚。"],
