@@ -92,3 +92,8 @@ e62c818638166f8521837d9b2fd23801712ea89dbc49c8eaa235877ad06ec5c0  tests/unit/dee
 56d554edd39cb3e17a2794c67933285ad557b953ad2b6a47b31fdf8b14b4f3ec  relock15/REASON.txt
 319d21823ec288a1a33be2989d9fd6ac33633fe03cc99f2088c19ac97a8aeec3  tests/unit/deep-s44b-1220.test.js  # repo file (same commit as lock 2026-12-26T15:17:50Z; field: ~/LENSIQ-field/evals/deep-s44b-1220/relock15/tests/unit/deep-s44b-1220.test.js)
 # RE-LOCK relock15 (2026-12-26, lane O, owner inbox 219): value only, bazi (en, zh) added to the LANGS_OF expectation; full reason: ~/LENSIQ-field/evals/deep-s44b-1220/relock15/REASON.txt
+# locked 2026-12-29T02:37:12Z (tools/eval-guard.mjs lock, 2 files)
+40b37f880ddd8a8077e176fe9050ae2a517987a44786ed26d52e9d8c27a66eba  relock17/tests/unit/deep-s44b-1220.test.js
+0c06b309f246709681430e09a1282b5fb8b08b9f9887a1f81e4e80007cd964ab  relock17/REASON.txt
+40b37f880ddd8a8077e176fe9050ae2a517987a44786ed26d52e9d8c27a66eba  tests/unit/deep-s44b-1220.test.js  # repo file (same commit as lock 2026-12-29T02:37:12Z; field: ~/LENSIQ-field/evals/deep-s44b-1220/relock17/tests/unit/deep-s44b-1220.test.js)
+# RE-LOCK relock17 (2026-12-29, lane Q4, owner approval 29 Dec Tum PARKED 235): value only, deep digest / byte pins follow the Q4 import; full reason: ~/LENSIQ-field/evals/deep-s44b-1220/relock17/REASON.txt

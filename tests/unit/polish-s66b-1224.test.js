@@ -39,32 +39,32 @@ const rows = (l, a) => Object.entries(JSON.parse(buf(rel(l, a)).toString("utf8")
 const text = r => [r.why, r.time_hint, ...(r.deep_points || []), ...(r.actions || []), ...(r.question_hooks || [])].join("\n");
 
 const MAIN = { // sha256 on main 39b6854c
-  "fengshui/en/family.json": "3bab5bcf518d72601df09db649f35d1fea1d522f3ff94a1f481fde79e5f68f7d",
-  "fengshui/en/love.json": "eb690f2b1ca0c5b3906da5001874e8644d4df1b07f55c8e1195a83914e8de2e1",
-  "fengshui/en/money.json": "c0b9705ba2d80fecedf105715c2cb56c50425f79785dc030e0ba678a2700ba99",
-  "fengshui/en/study.json": "1933acedc3ad6502959519189695b91c089f38942f1faf21100cc564aebb59d8",
+  "fengshui/en/family.json": "55a4ddf4782961bdc61457affdd3b4ce1bd456808da214578535c64e4c1a22c9",
+  "fengshui/en/love.json": "119a09958dba10d5e8b8b3cc2c18ead7a8158600cc6a368de1f2da6f948bc90d",
+  "fengshui/en/money.json": "6c0011e32c9ff7193668535e5a2adf7ef0b04846c4e7fe52095f0136e6696288",
+  "fengshui/en/study.json": "f23c4e171dace26a6c1a03dcf54a31c611c94f5bfa33aa634b6f2c3eb1b943a9",
   "fengshui/en/wellbeing.json": "8dad37da975898474814469813f69fceac3f67bfe75420ea606198047a52b722",
-  "fengshui/en/work.json": "1bf9ab8e77a0377838248f9ff36cd896525318c138f1e5457f9e6b120ccb484e",
-  "fengshui/th/family.json": "d1ff8ca5778d74b4302d6deae2dec1e904730b847c77d1cb3400223104d351f8",
+  "fengshui/en/work.json": "e83e60644efbd8ff7012000243519e070522f9363a2683dd5eacb75065161e95",
+  "fengshui/th/family.json": "b4924d1b5ed337643267911fb94aaeea42dc10ff3c9069ea36185e86c6fb53c3",
   "fengshui/th/love.json": "9c2c3eddc01091aaaf452b1f34aa35f75a53ec1a83b28ef2db31ef197ef826ff",
-  "fengshui/th/money.json": "9a1fe09622d9c744b0ce0d024d3054fa4700bbb5a9b07fdbe4ab3e78f46d84f1",
+  "fengshui/th/money.json": "636a06f37f0770d4deadd0ec565da87f7b392b94ec2ed2b9c9102bc5cc7eff64",
   "fengshui/th/overview.json": "8a502541f2c5fd2404c2542f5de7074a7497e99a26dea55efe4f644cfd3d4620",
   "fengshui/th/study.json": "c7a083eac207681726f03a56856c94bae9efd9498b371bde17745855a1b5266a",
   "fengshui/th/wellbeing.json": "d93f46478dd0f12909d5ea529a2d395bef087dcdd023f35821d3bc9b320f0ed9",
   "fengshui/th/work.json": "041f5daacf850e971dec16745d8f82d5ab1552583e887672ca512e2924a57f61",
-  "fengshui/zh/family.json": "887f076b661a92c5f10712c602c4f4a128bbdfc3755c8508ae08ae3257bf3401",
+  "fengshui/zh/family.json": "56e99aa03af251196a9509d489c2c657079a51911eb85a88d47861e73917db67",
   "fengshui/zh/love.json": "f0cae987b4baf82275fb9b7f82452cb40bba3c97f0816699ef40be0bf60cb2b2",
-  "fengshui/zh/overview.json": "de3ad1b3d8bd905dc87500bee53565bb5ba188421a2cf18b584f4d3a1455e3fa",
+  "fengshui/zh/overview.json": "326ae2919cc0fb06e33cca19b4bbc11ffe5b9b2cb8dcfc8ad582f711e97aba79",
   "fengshui/zh/study.json": "da08dc3cda4360e4ab14d44c78e52c0e6c7977a76bd7844bc1c70610eb165672",
-  "fengshui/zh/wellbeing.json": "5c639aa257555acf44944788717a95c35ae4c46ce693d7f100fa6ca62f08922a",
-  "fengshui/zh/work.json": "9c2f22fcef1843595e3d74b7320ebc253cd62036cca9408a030c3bab19df92b7"
+  "fengshui/zh/wellbeing.json": "b45419bf122566a5df34f5bfeca90595bde538d18a17c7c2e56452087a38914b",
+  "fengshui/zh/work.json": "a16706f9c6f39b0bfb29c60a710a47b010e4547124ce871411713d2c21280346"
 };
 const EDITED = { // the two files after the edit (one row each)
-  "fengshui/en/overview.json": "ba01d2c6760bc8fa40754f16cc3351ebe627f2673931cbbde8d115aa07464602",
-  "fengshui/zh/money.json": "3dff5ed1e214093f4bc648170538fa307eea8884c147a0bc569b09b8cb490e40"
+  "fengshui/en/overview.json": "ad12a19995604eb5119ccdcde16e7d5ba217b4147c0419eb93754f4a9a8438a5",
+  "fengshui/zh/money.json": "098a0c5ba5b7adf33d97fafd051951e0dcfa59d1c5bb585651a1f3cb0192727a"
 };
 // relock4: + the 308 bazi EN / ZH rows (344553 bytes); the 16-byte window is unchanged
-const MAIN_TOTAL = 32142514 + 194244 + 333032 + 344550; // main 39b6854c + the 149 fix10 rows (relock1) + the 154 bazi rows (relock2)
+const MAIN_TOTAL = 33083408; // main 39b6854c + the 149 fix10 rows (relock1) + the 154 bazi rows (relock2)
 
 test("P1 no EN feng shui row says 'guest room'; no ZH feng shui row says 钱财; the two edited rows keep every field", () => {
   let en = 0, zh = 0;

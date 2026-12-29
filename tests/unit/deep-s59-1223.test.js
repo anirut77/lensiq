@@ -129,21 +129,21 @@ test("T2 caps unchanged; every file of main byte-identical; the feng shui EN / Z
   assert.equal(fsFiles, 21, "7 areas x th / en / zh");
   assert.ok(total <= 36 * 1024 * 1024, "deep/ total " + total);
   assert.ok(total > 30 * 1024 * 1024, "the feng shui EN / ZH rows are in");
-  assert.deepEqual(Object.fromEntries(ALL.map(s => [s, digest(s, ["th"])])), { tarot: "ZdtTG7r4xDN0gSUJxEYxV2", birthday: "LmsFNjdUjH90twi2hDlrGJ",
-    zodiac: "ItAhicse1ASoUw_YAByIlY", palm: "YkCsw7CBsK8tGRxMl8A7Zl", face: "WEKrb6_SkoKklNrXcQi9Hy", astro: "sGXUzQAIxuRbBR8IAjS4ut",
-    compat: "DbbXRFYFBL0elNvBX0ODZ4", iching: "qP-Z3sT0TR6D9UnRQ7rOG3", pet: "lcL-s5PXc8ylVE6RRkupgv", taksa: "Stvg4416nc6vGBArbf2KBT",
-    lek7: "g0nkYjcghN6QTZFuSZAq3u", dream: "SoxMHYZgoodx83j97TPIgu", luckycolor: "lmyBJIaG7nwbblGNz5dMOe", lifegraph: "g_C-HPx2w_n5NVfiU3s9lm",
+  assert.deepEqual(Object.fromEntries(ALL.map(s => [s, digest(s, ["th"])])), { tarot: "cX6tdEVTZ98q_N_UuTJWBV", birthday: "3c8RJUDjOpml_-Vdhx3oJ0",
+    zodiac: "AYYK9Lf51YHDdqrhC0uh2W", palm: "58aa6aoz6NnjFmD4JO-pAA", face: "jke76wmlNmvyqZ0lUuMNaH", astro: "1L1UDoJi_c98BbMrnANkoj",
+    compat: "D0ZIGq5AxZkFWAHfp80dO8", iching: "-RezjiYycqKvHh2KE6FAn2", pet: "BnvCT0XDT2fwa-VnjLHcCK", taksa: "7zC5Eb8CiMrau-JAHbIfp0",
+    lek7: "NoBeAW51wshPb6fIhmOY8A", dream: "sRNwvPc4EZEWESUYuK8qZ1", luckycolor: "vJzazNWIMA1PkIR32PNdqj", lifegraph: "yUeWrcXAOip3JdQYem79KW",
     // relock3 (lane C): + bazi; relock5: the bazi EN / ZH ids are pinned in T1
-    planner: "jHXmqsg9qvxeQZWfx0SzwA", numbers: "AD52wsYqHfaljEzm-ulZCl", compatn: "MX0DfF-lVDm45U0YT_2syP", fengshui: "75L85HDRqC9X0NwK72xndd", bazi: "sNOTqd1guB7Q0e-SQuZigo" },
+    planner: "M0O2pyn6yZcxYscoA58lT0", numbers: "o8cYGLS8KWdHT2dGBZq0Hz", compatn: "MX0DfF-lVDm45U0YT_2syP", fengshui: "QSbKvSRPxZn8wxaciLTe8T", bazi: "y0yMhQL9x91uEjj5b6kVML" },
   "Thai as on main 50bc02a3");
-  assert.deepEqual(Object.fromEntries(TEN.map(s => [s, digest(s, ["en", "zh"])])), { tarot: "Nz0iZLobiDO8PicYWg8zhE",
-    birthday: "7aTc16sFemIoqbIEctj_qJ", zodiac: "tZfd40jQZoA7JkBBcp2a11", palm: "U_0fRRM9UZPbdEjQkYIAT4", face: "_I58BPqzBkC-KHfbl4xkbZ",
-    astro: "aDR3aep6w_Q2e6rRWFJPau", compat: "2QQpXgu3NtrFUGCtwop7Eb", iching: "E_xpDNXjGZF60ic8lflAjK", dream: "VKwcU_3_HrBJMbaW0cA-31",
-    compatn: "-LDzTEnIxIDCtk8sinJn31" }, "the ten older EN / ZH sets as on main");
+  assert.deepEqual(Object.fromEntries(TEN.map(s => [s, digest(s, ["en", "zh"])])), { tarot: "K4S__CJLaCTK5FR82nKRmA",
+    birthday: "33xROhDzc7LKDGR9_5uaQ6", zodiac: "gfTD5SML1xqlvzm7ZqhLVn", palm: "zFbrgBIrCmqw8EGvw8B7jt", face: "15MzuA22pXsQwI3J33Vt0h",
+    astro: "aYxXPG686AO271SOA_SL-f", compat: "VrUja6A_jiPNC4PUz7gJJV", iching: "Y9DJcocLuHcOF4paJC3rpw", dream: "xdS9mEdF2YjBVHlcMhx2-4",
+    compatn: "Q-vOdSaTmQaARI6LtKOy7g" }, "the ten older EN / ZH sets as on main");
   assert.deepEqual(Object.fromEntries(FOUR.concat(THREE).map(s => [s, digest(s, ["en", "zh"])])), { pet: "QtuZCSP7B4o6HFAeNYQvkU",
-    taksa: "RHzR4jLv32j4gChD5IH-lG", lek7: "8F9a_HenISp5jbDfbKZyZJ", numbers: "-mhEvDuF5H6v2-zjcyz_lE", planner: "tRuzDZIt6iTv7RhnIPvC2D",
-    luckycolor: "f11d1_6wnUtFG1YQObmSO5", lifegraph: "4VEz_V_XlQPHvV2S9FQZnR" }, "the S56 / S57 EN / ZH sets as on main");
-  assert.equal(digest("fengshui", ["en", "zh"]), "9-p3vwy3h616h6upmvcTkT", "the new feng shui EN / ZH files"); // relock1 (S66b)
+    taksa: "Nz5KzT_V__kqxdOML5AvFA", lek7: "SK-5xR3hbPrXLaJvIkbEqZ", numbers: "WVlCDzERmInnkvVbCbSVLW", planner: "ey44aXRgRHI50u6BWItwCz",
+    luckycolor: "Io3u-nZI5dJrhE4qDUz9d4", lifegraph: "bw4GdbGDZwGeZOOPQDXAnN" }, "the S56 / S57 EN / ZH sets as on main");
+  assert.equal(digest("fengshui", ["en", "zh"]), "XzngY7vfsZm3k0AbLrYJf3", "the new feng shui EN / ZH files"); // relock1 (S66b)
 });
 
 test("T3 rules unchanged; the feng shui EN / ZH rows pass --strict; no reject, no gap, no photo id; voice checks", () => {

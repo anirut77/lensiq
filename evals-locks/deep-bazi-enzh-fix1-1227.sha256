@@ -3,3 +3,8 @@ f0510b9956ace7cfdb5ec0087a3b3416a48db5c30e87a49b3c2a10f839157ba1  deep-bazi-enzh
 c2c3dde2572d62b1c57ecb7e902c3da0a3ae80a3ad3338afe576d66d7401916d  NOTE.txt
 f0510b9956ace7cfdb5ec0087a3b3416a48db5c30e87a49b3c2a10f839157ba1  tests/unit/deep-bazi-enzh-fix1-1227.test.js  # repo file (same commit as lock 2026-12-27T01:53:28Z; field: ~/LENSIQ-field/evals/deep-bazi-enzh-fix1-1227/deep-bazi-enzh-fix1-1227.test.js)
 # field only NOTE.txt (lock 2026-12-27T01:53:28Z: no repo file uses it)
+# locked 2026-12-29T02:37:11Z (tools/eval-guard.mjs lock, 2 files)
+e760797c9ad2c0a520b72c7f0f84ebd248cc5170a0c03aa171c3dccaaa7fbd3b  relock1/tests/unit/deep-bazi-enzh-fix1-1227.test.js
+f50cfd476aa0979a34f0ae1c00801946581b28242d00b6b87aef5ba7241cc68d  relock1/REASON.txt
+e760797c9ad2c0a520b72c7f0f84ebd248cc5170a0c03aa171c3dccaaa7fbd3b  tests/unit/deep-bazi-enzh-fix1-1227.test.js  # repo file (same commit as lock 2026-12-29T02:37:11Z; field: ~/LENSIQ-field/evals/deep-bazi-enzh-fix1-1227/relock1/tests/unit/deep-bazi-enzh-fix1-1227.test.js)
+# RE-LOCK relock1 (2026-12-29, lane Q4, owner approval 29 Dec Tum PARKED 235): value only, deep digest / byte pins follow the Q4 import; full reason: ~/LENSIQ-field/evals/deep-bazi-enzh-fix1-1227/relock1/REASON.txt
