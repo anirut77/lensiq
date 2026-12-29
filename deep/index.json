@@ -95,7 +95,7 @@
     "work": "tarot/zh/work.json?v=8dd60e578c55",
     "money": "tarot/zh/money.json?v=efcd038f4d74",
     "wellbeing": "tarot/zh/wellbeing.json?v=e64ab8048edb",
-    "family": "tarot/zh/family.json?v=2105283f7ddc",
+    "family": "tarot/zh/family.json?v=d75569221670",
     "study": "tarot/zh/study.json?v=fb490aa9a29c"
    }
   },
@@ -484,13 +484,13 @@
     "study": "planner/th/study.json?v=0496cad36754"
    },
    "en": {
-    "overview": "planner/en/overview.json?v=54ce0bc1469f",
-    "love": "planner/en/love.json?v=001563c4f3e0",
-    "work": "planner/en/work.json?v=7104edd96517",
+    "overview": "planner/en/overview.json?v=9e0801d4078f",
+    "love": "planner/en/love.json?v=7470e28603da",
+    "work": "planner/en/work.json?v=6c89b6d39ef4",
     "money": "planner/en/money.json?v=057efa390cdb",
     "wellbeing": "planner/en/wellbeing.json?v=55b6cefc37a6",
-    "family": "planner/en/family.json?v=824394f71bc9",
-    "study": "planner/en/study.json?v=9c6b82aef88b"
+    "family": "planner/en/family.json?v=815200a1dbee",
+    "study": "planner/en/study.json?v=254af2ddc8f4"
    },
    "zh": {
     "overview": "planner/zh/overview.json?v=fbe260a5cb7f",

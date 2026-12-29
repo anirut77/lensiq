@@ -181,7 +181,7 @@
        "rows": 156,
        "items": 78,
        "bytes": 215539,
-       "sha256": "2105283f7ddc4a1755a64223275fcf62519183ddf174e69ea2a6c001ef40514b"
+       "sha256": "d75569221670261ef18032e9b155f7229a472a65e2fa42c8e779dc75bf249d45"
       },
       "study": {
        "path": "tarot/zh/study.json",
@@ -2600,22 +2600,22 @@
        "path": "planner/en/overview.json",
        "rows": 84,
        "items": 84,
-       "bytes": 116676,
-       "sha256": "54ce0bc1469fbbce87baf0c0ecaf49f25e9db4e669ae4c1f26ce456d4334ab6b"
+       "bytes": 116672,
+       "sha256": "9e0801d4078f1a27d301f2426d38184e64b4b6d118ca944e64e381ded70b7689"
       },
       "love": {
        "path": "planner/en/love.json",
        "rows": 11,
        "items": 11,
        "bytes": 15991,
-       "sha256": "001563c4f3e040ed4cb075b0de3bc9f74b8eb2d4df2a1a2c95926f916908035b"
+       "sha256": "7470e28603dab63cdbc5bddbcd3ec0030475d031650de6ad8d75bd83f3c87b7c"
       },
       "work": {
        "path": "planner/en/work.json",
        "rows": 50,
        "items": 50,
-       "bytes": 69775,
-       "sha256": "7104edd96517cc85b2085e14afbd91c466d54ff36a8c6c0992d4a00618a37e72"
+       "bytes": 69770,
+       "sha256": "6c89b6d39ef4c0df5a2ecbd41f323dc3e92edecc6f8b40f18985c2712d50c5f9"
       },
       "money": {
        "path": "planner/en/money.json",
@@ -2635,15 +2635,15 @@
        "path": "planner/en/family.json",
        "rows": 43,
        "items": 43,
-       "bytes": 61969,
-       "sha256": "824394f71bc9db7384d30bf3c595003e8b7dd6c56b580edfe230882acf3b47c5"
+       "bytes": 61967,
+       "sha256": "815200a1dbeeea2ae36be13e46e61a2e6cee59937ad9d944af940c8133610be8"
       },
       "study": {
        "path": "planner/en/study.json",
        "rows": 11,
        "items": 11,
-       "bytes": 15322,
-       "sha256": "9c6b82aef88b0490701f967dc27a03ca7f95a5f9fd868095d731054b4a7fb799"
+       "bytes": 15329,
+       "sha256": "254af2ddc8f495fbc30109c541613a14d402b8aaf4873a9377a5291fcd8274af"
       }
      }
     },
@@ -3434,7 +3434,7 @@
  },
  "totals": {
   "rows": 18964,
-  "bytes": 33311171,
+  "bytes": 33311167,
   "status": {
    "draft": 18964
   }
