@@ -475,13 +475,13 @@
   },
   "planner": {
    "th": {
-    "overview": "planner/th/overview.json?v=ea66995f65f5",
-    "love": "planner/th/love.json?v=90e61f222282",
-    "work": "planner/th/work.json?v=ad1c432e54ef",
-    "money": "planner/th/money.json?v=5b7acb04f368",
-    "wellbeing": "planner/th/wellbeing.json?v=d60923a811ab",
-    "family": "planner/th/family.json?v=7feac5eb1b7a",
-    "study": "planner/th/study.json?v=aafed2b0d503"
+    "overview": "planner/th/overview.json?v=ad14f96f8801",
+    "love": "planner/th/love.json?v=cae020634159",
+    "work": "planner/th/work.json?v=56d2cf550b74",
+    "money": "planner/th/money.json?v=74e00e8b71b1",
+    "wellbeing": "planner/th/wellbeing.json?v=96d05726d339",
+    "family": "planner/th/family.json?v=46015468bd58",
+    "study": "planner/th/study.json?v=0496cad36754"
    },
    "en": {
     "overview": "planner/en/overview.json?v=5d7f30014df1",
