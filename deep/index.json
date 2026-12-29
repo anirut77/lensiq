@@ -562,13 +562,13 @@
   },
   "fengshui": {
    "th": {
-    "overview": "fengshui/th/overview.json?v=8a502541f2c5",
-    "love": "fengshui/th/love.json?v=9c2c3eddc010",
-    "work": "fengshui/th/work.json?v=041f5daacf85",
-    "money": "fengshui/th/money.json?v=374b550912ce",
-    "wellbeing": "fengshui/th/wellbeing.json?v=d93f46478dd0",
-    "family": "fengshui/th/family.json?v=6f5737f4e8b9",
-    "study": "fengshui/th/study.json?v=c7a083eac207"
+    "overview": "fengshui/th/overview.json?v=4c981a3982ce",
+    "love": "fengshui/th/love.json?v=b644b297472d",
+    "work": "fengshui/th/work.json?v=972f0bc5c6f9",
+    "money": "fengshui/th/money.json?v=9199103fe52c",
+    "wellbeing": "fengshui/th/wellbeing.json?v=c99b37c9b56e",
+    "family": "fengshui/th/family.json?v=8ab46a5b3fbf",
+    "study": "fengshui/th/study.json?v=50296943f564"
    },
    "en": {
     "overview": "fengshui/en/overview.json?v=ad12a1999560",
