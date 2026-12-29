@@ -101,13 +101,13 @@
   },
   "birthday": {
    "th": {
-    "overview": "birthday/th/overview.json?v=d5252d985ffb",
-    "love": "birthday/th/love.json?v=fe641c06952a",
-    "work": "birthday/th/work.json?v=febb9c64820f",
-    "money": "birthday/th/money.json?v=32ab6545ac8d",
-    "wellbeing": "birthday/th/wellbeing.json?v=fb378c6d99ab",
-    "family": "birthday/th/family.json?v=5d3498466f86",
-    "study": "birthday/th/study.json?v=d3b6c5dba3fc"
+    "overview": "birthday/th/overview.json?v=982267962375",
+    "love": "birthday/th/love.json?v=98fc5983f4b0",
+    "work": "birthday/th/work.json?v=69e87d1751ff",
+    "money": "birthday/th/money.json?v=0dcadaeb1f0d",
+    "wellbeing": "birthday/th/wellbeing.json?v=31bed1589a74",
+    "family": "birthday/th/family.json?v=50ff721c78fa",
+    "study": "birthday/th/study.json?v=abada4c2d0b4"
    },
    "en": {
     "overview": "birthday/en/overview.json?v=50f85bf9ddb1",
@@ -188,13 +188,13 @@
   },
   "face": {
    "th": {
-    "overview": "face/th/overview.json?v=3a1425b174f6",
-    "love": "face/th/love.json?v=531a1e27856d",
-    "work": "face/th/work.json?v=9142d795cc69",
-    "money": "face/th/money.json?v=160ff11c8cfd",
-    "wellbeing": "face/th/wellbeing.json?v=61083a3bc7af",
-    "family": "face/th/family.json?v=40b00b501694",
-    "study": "face/th/study.json?v=d7a1612fbf25"
+    "overview": "face/th/overview.json?v=9ee7084e4705",
+    "love": "face/th/love.json?v=a4765e95df02",
+    "work": "face/th/work.json?v=1cb46d66dc6e",
+    "money": "face/th/money.json?v=14d86a2ecc00",
+    "wellbeing": "face/th/wellbeing.json?v=ea7ebbdf55a2",
+    "family": "face/th/family.json?v=ee24c92687d8",
+    "study": "face/th/study.json?v=1bba9dd88298"
    },
    "en": {
     "overview": "face/en/overview.json?v=828171910a45",
@@ -362,10 +362,10 @@
   },
   "lek7": {
    "th": {
-    "overview": "lek7/th/overview.json?v=4df05769f2cb",
+    "overview": "lek7/th/overview.json?v=b9b48d3b8355",
     "love": "lek7/th/love.json?v=dbd2dfab1f0a",
-    "work": "lek7/th/work.json?v=f2a7f3328595",
-    "money": "lek7/th/money.json?v=f4519dd1a2f1",
+    "work": "lek7/th/work.json?v=c881a74d18e3",
+    "money": "lek7/th/money.json?v=57396aa1b92b",
     "wellbeing": "lek7/th/wellbeing.json?v=e9061035c822",
     "family": "lek7/th/family.json?v=4724e98deb93"
    },
