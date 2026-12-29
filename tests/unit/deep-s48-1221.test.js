@@ -206,12 +206,12 @@ test("T5 size within 17 MiB and the per-file caps; per-system digests, Thai file
     }
     return h.digest("base64url").slice(0, 22);
   };
-  assert.deepEqual(Object.fromEntries(FIVE.map(s => [s, digest(s, ["th"])])), { tarot: "1aE-MSu22mWLCjrwtQ9hrF", birthday: "AdxLnvmpWiWZS_zEvm-hTF",
-    zodiac: "mzjI4LpkIa6L-XXbhka1JN", palm: "SOa0xrl5xgDdYD-pKcIpO_", face: "3vUjwZcK7-FOAPW4-BN23M" }, "Thai unchanged");
-  assert.deepEqual(Object.fromEntries(ALL.map(s => [s, digest(s)])), { tarot: "GNyEo0haJHbFuXjXQnVlKN", birthday: "4z2Z6i6aXTRqGL3JDe9Dgw",
-    zodiac: "ZPhyWU6sJTADCAoVaXawD2", palm: "JifqZ-k_E9rV1l9Cm2HmUo", face: "1tNw5D0IjpeZVOqBvCMC-a", astro: "EUiVqk6n1kG97aLTEbA8le",
-    compat: "7EgKcekyx4iV_zRYlzIPFW", iching: "kbzt3Hpr21VWwvMEYeqTDW", pet: "xBHBCiXpp2DOACk-Nv1HCQ", taksa: "cjT1HcPIPSN2wddM1Usx1B",
-    lek7: "tA3Vh7xio3PlRn54LQg9b_", dream: "XhPqJ9e3_E8TdZFmdJKKIR", luckycolor: "Xfa5uEAV7zTOt15YYd6_Me", lifegraph: "U7nG2ENl-8QRSOTQDJidIm",
-    planner: "s4CNjNETXC0uUgRE2uKhVn", numbers: "QkYI-LJpRNzjm90uNClwi5", compatn: "C3IdYEgTJBkwopY95M3MSz",
-    fengshui: "qFhhl7HnALI8Wawv_VdgrD", bazi: "JmBOe7ZCDKq5QPiTOS5Iyc" }); // relock11: bazi EN / ZH; relock9 (lane C): + bazi; relock3
+  assert.deepEqual(Object.fromEntries(FIVE.map(s => [s, digest(s, ["th"])])), { tarot: "vHYNXfNXt9B5Q8ZlpVzra5", birthday: "AdxLnvmpWiWZS_zEvm-hTF",
+    zodiac: "6SalRcJIWVGban_ssEyidQ", palm: "K8Fi8q4kL6oe4qEmKO0GYO", face: "YgxvAiRnze4csB4kjpJNMz" }, "Thai unchanged");
+  assert.deepEqual(Object.fromEntries(ALL.map(s => [s, digest(s)])), { tarot: "j9L7us5HD55QsOEGYanOTU", birthday: "kX7Dw1ZD7QQYvRLlIBI_VE",
+    zodiac: "zfJRGeEqFV3jsIY6VcECKr", palm: "ScQDLEfRrRA8y0UgXR2rqG", face: "vgKerDcfw1E6YrlSadRawa", astro: "C-1qWDKWvpGFkBQHRa9wvn",
+    compat: "bDkeeFrc5GYQuaTF8Hos8L", iching: "OTWMKAY6-Ng4epMRCu0X6T", pet: "vhvH7WnNv3IAALAqdbkNsH", taksa: "0kskZ7UQ5QFadZSH217ccO",
+    lek7: "-DsS2Gye5SpKkYcEUAcd-W", dream: "d7zz_BZqzJqkqnKsHnmyAe", luckycolor: "b2a0-HkFtOg0edsm7vuYd2", lifegraph: "aDe7ibl0O6XeWypX2mSFQL",
+    planner: "5hEqADC8iy10THX-2m4ZKZ", numbers: "uDqSeJLN_RhQebf72ymihN", compatn: "rJct9K2V0bAbCVLu72n6HJ",
+    fengshui: "9Gut42Q9qQs86Z9CR2WK67", bazi: "l3N1MzznSHj315ydNs4K89" }); // relock11: bazi EN / ZH; relock9 (lane C): + bazi; relock3
 });

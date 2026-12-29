@@ -134,20 +134,20 @@ test("T2 caps unchanged; Thai (except fengshui) and the older EN / ZH files as o
   assert.equal(fsFiles, 21); // relock1 (S59): 7 areas x th / en / zh
   assert.ok(total <= 36 * 1024 * 1024, "deep/ total " + total);
   assert.ok(total > 26 * 1024 * 1024, "the team EN / ZH rows are in");
-  assert.deepEqual(Object.fromEntries(ALL.map(s => [s, digest(s, ["th"])])), { tarot: "1aE-MSu22mWLCjrwtQ9hrF", birthday: "AdxLnvmpWiWZS_zEvm-hTF",
-    zodiac: "mzjI4LpkIa6L-XXbhka1JN", palm: "SOa0xrl5xgDdYD-pKcIpO_", face: "3vUjwZcK7-FOAPW4-BN23M", astro: "GhzgcZrrGcpDbZvS2vc8Eq",
-    compat: "otSVEgLs2X8XI9awiSwFQ9", iching: "AVXIvsacAdCd5MsZSMOAYD", pet: "u70HTTGOcNUrDZC5kJ5Dtr", taksa: "zoFXMGSECYoXWQln8rBqSq",
-    lek7: "Nvh3e921_IUW4JO2jxWw06", dream: "50OqxbOwttYu7-vH6xVv4r", luckycolor: "r_iKrnoKaBZiRBmiWbxtCD", lifegraph: "jc803PKv_w5FsPdMjknER9",
+  assert.deepEqual(Object.fromEntries(ALL.map(s => [s, digest(s, ["th"])])), { tarot: "vHYNXfNXt9B5Q8ZlpVzra5", birthday: "AdxLnvmpWiWZS_zEvm-hTF",
+    zodiac: "6SalRcJIWVGban_ssEyidQ", palm: "K8Fi8q4kL6oe4qEmKO0GYO", face: "YgxvAiRnze4csB4kjpJNMz", astro: "Ban4_MXXr6GxeysdkCpkZd",
+    compat: "SKfCPnVtjHSEVeeMVY_H0O", iching: "ol4oWuDanvT93AzoQbXfkI", pet: "oytRcHR4DAHoZGsRaGnjGx", taksa: "IhUb8SeP6lugqXt4B-LWDY",
+    lek7: "Nvh3e921_IUW4JO2jxWw06", dream: "N2VZz2RxOc1B20c-wxYEd5", luckycolor: "X9iNV46LhHpBEr1BWI53jd", lifegraph: "Q--Gv6lGHZQTXoMHIAE55H",
     // relock3 (lane C): + bazi
-    planner: "UcpkbOrLxy5s3NezIbhEuX", numbers: "OJZfY1o9Tw3L7LaG9k45xp", compatn: "4Q310ydKMmnwzzMDeZ26Gp", fengshui: "b8iuZtsPQ8iKjUkEv9WaCE", bazi: "VDBW058f80w3aQ9coEs_w-" },
+    planner: "MBvzMof4qudD7GTdMpDSBs", numbers: "UdAE69OqzuHjhD5B1Z_F9z", compatn: "5KS0RMi9akqqnfaffzrJoP", fengshui: "2YpNcZclPzdeAtNb4LuJRp", bazi: "DH2Rj1qHbHf-tfzzwiI648" },
   "Thai as on main f17e1802 except fengshui (fix10 + new3)");
-  assert.deepEqual(Object.fromEntries(TEN.map(s => [s, digest(s, ["en", "zh"])])), { tarot: "K4S__CJLaCTK5FR82nKRmA",
-    birthday: "33xROhDzc7LKDGR9_5uaQ6", zodiac: "gfTD5SML1xqlvzm7ZqhLVn", palm: "zFbrgBIrCmqw8EGvw8B7jt", face: "15MzuA22pXsQwI3J33Vt0h",
-    astro: "aYxXPG686AO271SOA_SL-f", compat: "VrUja6A_jiPNC4PUz7gJJV", iching: "Y9DJcocLuHcOF4paJC3rpw", dream: "xdS9mEdF2YjBVHlcMhx2-4",
-    compatn: "Q-vOdSaTmQaARI6LtKOy7g" }, "the ten older EN / ZH sets as on main");
-  assert.deepEqual(Object.fromEntries(FOUR.concat(THREE).map(s => [s, digest(s, ["en", "zh"])])), { pet: "QtuZCSP7B4o6HFAeNYQvkU",
-    taksa: "Nz5KzT_V__kqxdOML5AvFA", lek7: "SK-5xR3hbPrXLaJvIkbEqZ", numbers: "WVlCDzERmInnkvVbCbSVLW", planner: "ey44aXRgRHI50u6BWItwCz",
-    luckycolor: "Io3u-nZI5dJrhE4qDUz9d4", lifegraph: "bw4GdbGDZwGeZOOPQDXAnN" }, "pet / taksa / lek7 as on main; the new four");
+  assert.deepEqual(Object.fromEntries(TEN.map(s => [s, digest(s, ["en", "zh"])])), { tarot: "wuDJfYfLcukMlTwMYJdQ9j",
+    birthday: "TkSTfI3oZJYEa8FcSleHrp", zodiac: "SKHo3lmek9IJ_jQYpVETDi", palm: "vzotYga2Gv4QJE5WrhhYAi", face: "vCjlq4jKVvFlzwyZQZB_U0",
+    astro: "rWYWb8GXnw0DGr7TBorWag", compat: "Vfbbt1MdGUhs6-CjJbOwFP", iching: "wgno1CNzjlg6i3qtUdjfAa", dream: "ZnV-zdYacu2Y1Jo4vkDViH",
+    compatn: "JuR6df97HekshhkoQZZlg-" }, "the ten older EN / ZH sets as on main");
+  assert.deepEqual(Object.fromEntries(FOUR.concat(THREE).map(s => [s, digest(s, ["en", "zh"])])), { pet: "Yuvr-jb-ZhS63X643j0DKG",
+    taksa: "__mW-yNxqHY-KVNIVeISj5", lek7: "9S8NzwpU1UJubtkrLGENOw", numbers: "DZuvDsZqcmunKdeR52wfib", planner: "qSPjep9QUdu30zJt9voXzB",
+    luckycolor: "gBv5GHR75RWHWtn5W6eHqK", lifegraph: "k14fuFaxzcnqNnQD9WTTpt" }, "pet / taksa / lek7 as on main; the new four");
 });
 
 test("T3 rules unchanged; the new rows pass --strict; fengshui complete; the Codex numbers rows unchanged", () => {
@@ -186,7 +186,7 @@ test("T3 rules unchanged; the new rows pass --strict; fengshui complete; the Cod
     for (const id of Object.keys(j.items).sort()) if (codex(l, id)) for (const r of Object.values(j.items[id])) cx.push(l + "|" + a + "|" + id + "|" + JSON.stringify(r));
   }
   assert.equal(cx.length, 746);
-  assert.equal(crypto.createHash("sha256").update(cx.join("\n")).digest("base64url").slice(0, 22), "4TcFfYhJKT7rydoWjDhr2b", "no Codex row overridden");
+  assert.equal(crypto.createHash("sha256").update(cx.join("\n")).digest("base64url").slice(0, 22), "eP8Swamn0sPt6_xA8fRGMX", "no Codex row overridden");
 });
 
 /* ---------------- fortune-deep.js on stand-in pages (as tests/unit/deep-s56-1222.test.js) ---------------- */

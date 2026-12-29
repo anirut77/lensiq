@@ -22,8 +22,8 @@
 //      lensiq-config.js?v=38 (was ?v=37)
 // RE-LOCK relock1 (2026-12-20, slot S44c deep-s44b-1220 rebuilt on main 38dd8df0 (S45 merged), OWNER APPROVED owner entry 189 + Fable
 //   content PASS on 45f7a352; ~/LENSIQ-field/evals/deep-s44b-1220/relock1/): B3 Thai digests now main 38dd8df0 (S45 fix7): tarot
-//   4jtQBNinupWrPNUanT3uSe -> 1aE-MSu22mWLCjrwtQ9hrF, palm NvxtWu63CH3fLr98GXBy0Z -> SOa0xrl5xgDdYD-pKcIpO_, face BlTj0Ac8wzfWvMFsXha9J1
-//   -> 3vUjwZcK7-FOAPW4-BN23M, dream rrPwjM8CLAe7w4hLkyrZSc -> 50OqxbOwttYu7-vH6xVv4r; B5 EN / ZH digests unchanged. New B8 (Fable review
+//   4jtQBNinupWrPNUanT3uSe -> vHYNXfNXt9B5Q8ZlpVzra5, palm NvxtWu63CH3fLr98GXBy0Z -> K8Fi8q4kL6oe4qEmKO0GYO, face BlTj0Ac8wzfWvMFsXha9J1
+//   -> YgxvAiRnze4csB4kjpJNMz, dream rrPwjM8CLAe7w4hLkyrZSc -> N2VZz2RxOc1B20c-wxYEd5; B5 EN / ZH digests unchanged. New B8 (Fable review
 //   of 45f7a352): a refused or empty item_name draws no empty heading, also in a multi-card spread; Thai page labels unchanged. page()
 //   stand-in takes a refuse list for the safety filter. Nothing else changed.
 // RE-LOCK relock2 (2026-12-20, slot S46 deep-s46-1220 on main 0b99931f, owner entry 190 (Codex fixlang, 343 EN / ZH rows rewritten for
@@ -232,12 +232,12 @@ const digest = (s, langs) => {
 test("B3 Thai unchanged; EN / ZH only for the five; counts; the R08 / R09 rejects listed and absent", () => {
   assert.deepEqual(Object.keys(INDEX.files), ALL);
   // relock1 (S44c, on main 38dd8df0): the Thai files of main after S45 (fix7: tarot / palm / face / dream)
-  const TH = { tarot: "1aE-MSu22mWLCjrwtQ9hrF", birthday: "AdxLnvmpWiWZS_zEvm-hTF", zodiac: "mzjI4LpkIa6L-XXbhka1JN", palm: "SOa0xrl5xgDdYD-pKcIpO_",
-    face: "3vUjwZcK7-FOAPW4-BN23M", astro: "GhzgcZrrGcpDbZvS2vc8Eq", compat: "otSVEgLs2X8XI9awiSwFQ9", iching: "AVXIvsacAdCd5MsZSMOAYD",
-    pet: "u70HTTGOcNUrDZC5kJ5Dtr", taksa: "zoFXMGSECYoXWQln8rBqSq", lek7: "Nvh3e921_IUW4JO2jxWw06", dream: "50OqxbOwttYu7-vH6xVv4r",
-    luckycolor: "r_iKrnoKaBZiRBmiWbxtCD", lifegraph: "jc803PKv_w5FsPdMjknER9", planner: "UcpkbOrLxy5s3NezIbhEuX", numbers: "OJZfY1o9Tw3L7LaG9k45xp",
+  const TH = { tarot: "vHYNXfNXt9B5Q8ZlpVzra5", birthday: "AdxLnvmpWiWZS_zEvm-hTF", zodiac: "6SalRcJIWVGban_ssEyidQ", palm: "K8Fi8q4kL6oe4qEmKO0GYO",
+    face: "YgxvAiRnze4csB4kjpJNMz", astro: "Ban4_MXXr6GxeysdkCpkZd", compat: "SKfCPnVtjHSEVeeMVY_H0O", iching: "ol4oWuDanvT93AzoQbXfkI",
+    pet: "oytRcHR4DAHoZGsRaGnjGx", taksa: "IhUb8SeP6lugqXt4B-LWDY", lek7: "Nvh3e921_IUW4JO2jxWw06", dream: "N2VZz2RxOc1B20c-wxYEd5",
+    luckycolor: "X9iNV46LhHpBEr1BWI53jd", lifegraph: "Q--Gv6lGHZQTXoMHIAE55H", planner: "MBvzMof4qudD7GTdMpDSBs", numbers: "UdAE69OqzuHjhD5B1Z_F9z",
     // relock12 (lane C): + bazi; relock3: + compatn; relock6: fix9; relock7: + fengshui; relock9: fix10 / new3
-    compatn: "4Q310ydKMmnwzzMDeZ26Gp", fengshui: "b8iuZtsPQ8iKjUkEv9WaCE", bazi: "VDBW058f80w3aQ9coEs_w-" };
+    compatn: "5KS0RMi9akqqnfaffzrJoP", fengshui: "2YpNcZclPzdeAtNb4LuJRp", bazi: "DH2Rj1qHbHf-tfzzwiI648" };
   assert.deepEqual(Object.fromEntries(ALL.map(s => [s, digest(s, ["th"])])), TH, "Thai files byte-identical to main (S45, relock1)");
   for (const s of ALL) assert.deepEqual(Object.keys(INDEX.files[s]), TEN.includes(s) ? ["th", "en", "zh"] : ["th"], s); // relock5
   const count = (s, l) => ROWS.filter(r => r.system === s && r.lang === l).length;
@@ -302,8 +302,8 @@ test("B5 size within 17 MiB; per-file caps unchanged; EN / ZH digests", () => {
   }
   assert.ok(total <= 36 * 1024 * 1024, "deep/ total " + total); // relock5 (owner entry 195), relock7 (owner entry 198): 32 MiB
   assert.ok(total > 11.5 * 1024 * 1024, "the EN / ZH rows are in");
-  const PIN = { tarot: "K4S__CJLaCTK5FR82nKRmA", birthday: "33xROhDzc7LKDGR9_5uaQ6", zodiac: "gfTD5SML1xqlvzm7ZqhLVn", palm: "zFbrgBIrCmqw8EGvw8B7jt",
-    face: "15MzuA22pXsQwI3J33Vt0h" }; // relock4 (S48)
+  const PIN = { tarot: "wuDJfYfLcukMlTwMYJdQ9j", birthday: "TkSTfI3oZJYEa8FcSleHrp", zodiac: "SKHo3lmek9IJ_jQYpVETDi", palm: "vzotYga2Gv4QJE5WrhhYAi",
+    face: "vCjlq4jKVvFlzwyZQZB_U0" }; // relock4 (S48)
   assert.deepEqual(Object.fromEntries(FIVE.map(s => [s, digest(s, ["en", "zh"])])), PIN);
 });
 

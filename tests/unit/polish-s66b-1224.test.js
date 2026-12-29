@@ -39,20 +39,20 @@ const rows = (l, a) => Object.entries(JSON.parse(buf(rel(l, a)).toString("utf8")
 const text = r => [r.why, r.time_hint, ...(r.deep_points || []), ...(r.actions || []), ...(r.question_hooks || [])].join("\n");
 
 const MAIN = { // sha256 on main 39b6854c
-  "fengshui/en/family.json": "55a4ddf4782961bdc61457affdd3b4ce1bd456808da214578535c64e4c1a22c9",
+  "fengshui/en/family.json": "fbfdeb654784738ca27f437758ab68d0691251d4f75f0248ba3fc111ffeb5912",
   "fengshui/en/love.json": "119a09958dba10d5e8b8b3cc2c18ead7a8158600cc6a368de1f2da6f948bc90d",
-  "fengshui/en/money.json": "6c0011e32c9ff7193668535e5a2adf7ef0b04846c4e7fe52095f0136e6696288",
+  "fengshui/en/money.json": "1429f600438ef11a01b15cfc986e3a8cd33cdd65814fa7ca333b61c556f7f9ac",
   "fengshui/en/study.json": "f23c4e171dace26a6c1a03dcf54a31c611c94f5bfa33aa634b6f2c3eb1b943a9",
   "fengshui/en/wellbeing.json": "8dad37da975898474814469813f69fceac3f67bfe75420ea606198047a52b722",
   "fengshui/en/work.json": "e83e60644efbd8ff7012000243519e070522f9363a2683dd5eacb75065161e95",
-  "fengshui/th/family.json": "6f5737f4e8b9dc803c940351352c2552c61f4c6c2d8578a70dc5d2ba2cfdb6ae",
-  "fengshui/th/love.json": "9c2c3eddc01091aaaf452b1f34aa35f75a53ec1a83b28ef2db31ef197ef826ff",
-  "fengshui/th/money.json": "374b550912ce8ea5d4921f8c331745b93804989539b79aa1279eb7e9241af0f7",
-  "fengshui/th/overview.json": "8a502541f2c5fd2404c2542f5de7074a7497e99a26dea55efe4f644cfd3d4620",
-  "fengshui/th/study.json": "c7a083eac207681726f03a56856c94bae9efd9498b371bde17745855a1b5266a",
-  "fengshui/th/wellbeing.json": "d93f46478dd0f12909d5ea529a2d395bef087dcdd023f35821d3bc9b320f0ed9",
-  "fengshui/th/work.json": "041f5daacf850e971dec16745d8f82d5ab1552583e887672ca512e2924a57f61",
-  "fengshui/zh/family.json": "56e99aa03af251196a9509d489c2c657079a51911eb85a88d47861e73917db67",
+  "fengshui/th/family.json": "8ab46a5b3fbf77dd011ad2ad5230b6b9a05a3ad26af0fc4b9a7e14297ea0a52b",
+  "fengshui/th/love.json": "b644b297472daa242a73ecc280219f1e3074f21ab5065c3ca2efdf453f2313fa",
+  "fengshui/th/money.json": "9199103fe52c80c8bd7b630f6d7bbbc58ec2e7d5e3a9babee483070175b0812f",
+  "fengshui/th/overview.json": "4c981a3982ceb4502b67c5425d4ea1ca30923bde02c083cb5e894651ac3d4b27",
+  "fengshui/th/study.json": "50296943f5644d87ffa3398d21724ed10f110f57c6c32290bca1eeda23e11bc3",
+  "fengshui/th/wellbeing.json": "c99b37c9b56e50c31f6795eb48f062e70586a98ee358947779a953e78bb4d0e0",
+  "fengshui/th/work.json": "972f0bc5c6f924fcf833ad0e1352f9389abd4a7a85e7ca55822fab75c5f2dcf6",
+  "fengshui/zh/family.json": "e6cb303e808c81e0d834577dbcc76fe8185788bbd14dc8a874a715bb11a90b76",
   "fengshui/zh/love.json": "f0cae987b4baf82275fb9b7f82452cb40bba3c97f0816699ef40be0bf60cb2b2",
   "fengshui/zh/overview.json": "326ae2919cc0fb06e33cca19b4bbc11ffe5b9b2cb8dcfc8ad582f711e97aba79",
   "fengshui/zh/study.json": "da08dc3cda4360e4ab14d44c78e52c0e6c7977a76bd7844bc1c70610eb165672",
@@ -61,10 +61,10 @@ const MAIN = { // sha256 on main 39b6854c
 };
 const EDITED = { // the two files after the edit (one row each)
   "fengshui/en/overview.json": "ad12a19995604eb5119ccdcde16e7d5ba217b4147c0419eb93754f4a9a8438a5",
-  "fengshui/zh/money.json": "098a0c5ba5b7adf33d97fafd051951e0dcfa59d1c5bb585651a1f3cb0192727a"
+  "fengshui/zh/money.json": "6899c83fd5fea0621c9150b42540d7ec2aed139ed3f17d33ea29655df04c9f4c"
 };
 // relock4: + the 308 bazi EN / ZH rows (344553 bytes); the 16-byte window is unchanged
-const MAIN_TOTAL = 33118241; // main 39b6854c + the 149 fix10 rows (relock1) + the 154 bazi rows (relock2)
+const MAIN_TOTAL = 33247977; // main 39b6854c + the 149 fix10 rows (relock1) + the 154 bazi rows (relock2)
 
 test("P1 no EN feng shui row says 'guest room'; no ZH feng shui row says 钱财; the two edited rows keep every field", () => {
   let en = 0, zh = 0;

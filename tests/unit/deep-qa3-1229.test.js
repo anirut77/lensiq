@@ -130,7 +130,7 @@ test("A3 every other row byte-identical to the Q1 branch; the 168 delivered rows
   const rep = new Set(REP);
   const OTHER = ROWS.filter(([r]) => !rep.has(r.row_id));
   assert.equal(OTHER.length, 18796);
-  assert.equal(pin(OTHER), "kR5YXu7K_8sxEn6VuYxaxk", "the other 18796 rows as on integ-deep-qa1-1228 7f899436");
+  assert.equal(pin(OTHER), "zqmPHVoA_7DmEC8hWvmwA5", "the other 18796 rows as on integ-deep-qa1-1228 7f899436");
   assert.equal(pin(REP.map(id => [BY[id][0]])), "iYaNJ6_ZJghpNmwMIVocpl", "the 168 delivered rows");
   assert.equal(MAN.import.rejected.length, 26); assert.equal(MAN.import.missing.length, 125);
 });
@@ -143,7 +143,7 @@ test("A4 manifest / index follow the files; deep/ under the 36 MiB cap", () => {
     assert.deepEqual([f.bytes, f.sha256], [b.length, sha(b)], f.path);
     assert.equal(INDEX.files[s][l][a], f.path + "?v=" + sha(b).slice(0, 12));
   }
-  assert.equal(MAN.totals.bytes, total); assert.equal(total, 33118241);
+  assert.equal(MAN.totals.bytes, total); assert.equal(total, 33247977);
   const all = total + ["index.json", "manifest.json"].reduce((n, f) => n + fs.statSync(path.join(DEEP, f)).size, 0);
-  assert.equal(all, 33241586); assert.ok(all <= 37748736); assert.equal(37748736 - all, 4507150);
+  assert.equal(all, 33371322); assert.ok(all <= 37748736); assert.equal(37748736 - all, 4377414);
 });

@@ -162,8 +162,8 @@ test("T3 size within 24 MiB (relock3) and the per-file caps; per-system digests,
     }
     return h.digest("base64url").slice(0, 22);
   };
-  assert.deepEqual(Object.fromEntries(FIVE.map(s => [s, digest(s, ["th"])])), { tarot: "1aE-MSu22mWLCjrwtQ9hrF", birthday: "AdxLnvmpWiWZS_zEvm-hTF",
-    zodiac: "mzjI4LpkIa6L-XXbhka1JN", palm: "SOa0xrl5xgDdYD-pKcIpO_", face: "3vUjwZcK7-FOAPW4-BN23M" }, "Thai unchanged");
-  assert.deepEqual(Object.fromEntries(FIVE.map(s => [s, digest(s, ["th", "en", "zh"])])), { tarot: "GNyEo0haJHbFuXjXQnVlKN", birthday: "4z2Z6i6aXTRqGL3JDe9Dgw",
-    zodiac: "ZPhyWU6sJTADCAoVaXawD2", palm: "JifqZ-k_E9rV1l9Cm2HmUo", face: "1tNw5D0IjpeZVOqBvCMC-a" });
+  assert.deepEqual(Object.fromEntries(FIVE.map(s => [s, digest(s, ["th"])])), { tarot: "vHYNXfNXt9B5Q8ZlpVzra5", birthday: "AdxLnvmpWiWZS_zEvm-hTF",
+    zodiac: "6SalRcJIWVGban_ssEyidQ", palm: "K8Fi8q4kL6oe4qEmKO0GYO", face: "YgxvAiRnze4csB4kjpJNMz" }, "Thai unchanged");
+  assert.deepEqual(Object.fromEntries(FIVE.map(s => [s, digest(s, ["th", "en", "zh"])])), { tarot: "j9L7us5HD55QsOEGYanOTU", birthday: "kX7Dw1ZD7QQYvRLlIBI_VE",
+    zodiac: "zfJRGeEqFV3jsIY6VcECKr", palm: "ScQDLEfRrRA8y0UgXR2rqG", face: "vgKerDcfw1E6YrlSadRawa" });
 });
