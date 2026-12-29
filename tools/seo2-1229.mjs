@@ -31,7 +31,7 @@ export function articles() {
   const out = [];
   for (const f of readdirSync(join(repo, BLOG_DIR)).filter(n => n.endsWith(".md")).sort()) {
     for (const part of read(`${BLOG_DIR}/${f}`).split(/^SEO title:/m).slice(1)) {
-      const s = "SEO title:" + part, g = k => (new RegExp(`^${k}:\\s*(.+)$`, "m").exec(s) || [, ""])[1].trim();
+      const s = "SEO title:" + part, g = k => (new RegExp(`^${k}:\\s*(.+)$`, "m").exec(s) || ["", ""])[1].trim();
       const lines = s.split("\n").slice(3);
       const ci = lines.findIndex(l => /^โดย /.test(l));
       if (ci < 0) throw new Error(`${f}: article ${g("Slug")} has no credit line`);
