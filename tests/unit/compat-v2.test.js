@@ -1,3 +1,5 @@
+// RE-LOCK relock91 (2026-12-29, lane SEO integ-seo-1229b on integ-seo-1229 e71e3184, OWNER-APPROVED Tum 29 Dec, PARKED 236): value-only re-pin, no assertion removed, skipped or loosened.
+//   ~/LENSIQ-field/evals/compat-v2/relock91/REASON.txt
 "use strict";
 // tests/unit/compat-v2.test.js — FIXED TEST SET, Compatibility v2 (ดวงสมพงษ์ v2), owner night order A6 2026-11-20 ("Compatibility
 // v2, behind its switch"), spec = the owner's eight points of 2026-11-17 (~/Desktop/LENSIQ-review/compat-v2/PLAN-TH.md §1).
@@ -123,8 +125,8 @@ test("W0 switch off by default, lazy and v1 files unchanged", () => {
     "compat.js": "4562ab59e4ba8b5bc1d11ef11edf8b90ba9f42f83b65778419345db9eb737c9d",
     "compat-kb.js": "1bf95cb66881e52172854978ceaaf5fc0996c01568e3da7527298fbe4c5fff1c",
     "compat.css": "61d3a37169afbed4e4f02b91960d4c08e12d133fcfe4a5154aac720c18daea11",
-    "i18n/en-compat.js": "9f6f5aa77e9eb755b3e1caf2688c91f74fa26044b4d0a4ae0959765ff7a0b85c",
-    "i18n/zh-compat.js": "092770342461192fd093ca31f76954bd169ca22fe67b3c755481be2dddc8390b",
+    "i18n/en-compat.js": "ceb18e256da66ac7517157831c57b5cf97d73df5eb3f09a0b454a2d5a380a774",
+    "i18n/zh-compat.js": "652295797f866b4d6bbeb56a433a7698e1fd7f3a400ea33d0c238d410e44e882",
   };
   for (const [f, h] of Object.entries(MAIN)) assert.equal(sha(f), h, f + " is byte-identical to origin/main 653029d3");
 });
