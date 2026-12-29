@@ -295,7 +295,7 @@
     "en": {
       "seo.faq.h": "Frequently asked questions",
       "seo.tarot.q1": "Which deck is used?",
-      "seo.tarot.a1": "The Rider–Waite–Smith deck.",
+      "seo.tarot.a1": "A standard 78-card tarot deck.",
       "seo.tarot.q2": "How should I ask about love?",
       "seo.tarot.a2": "Try asking what you would like to communicate more clearly today.",
       "seo.tarot.q3": "If I do not like the answer, should I draw again?",
