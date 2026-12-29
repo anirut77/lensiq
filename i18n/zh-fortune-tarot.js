@@ -298,7 +298,7 @@
     "zh": {
       "seo.faq.h": "常见问题",
       "seo.tarot.q1": "使用哪一副牌？",
-      "seo.tarot.a1": "使用莱德-韦特-史密斯（Rider–Waite–Smith）牌组。",
+      "seo.tarot.a1": "使用标准的 78 张塔罗牌。",
       "seo.tarot.q2": "问感情问题该怎么问？",
       "seo.tarot.a2": "可以问今天想把什么沟通得更清楚。",
       "seo.tarot.q3": "不喜欢结果需要重新抽吗？",
