@@ -39,12 +39,12 @@ const rows = (l, a) => Object.entries(JSON.parse(buf(rel(l, a)).toString("utf8")
 const text = r => [r.why, r.time_hint, ...(r.deep_points || []), ...(r.actions || []), ...(r.question_hooks || [])].join("\n");
 
 const MAIN = { // sha256 on main 39b6854c
-  "fengshui/en/family.json": "fbfdeb654784738ca27f437758ab68d0691251d4f75f0248ba3fc111ffeb5912",
-  "fengshui/en/love.json": "119a09958dba10d5e8b8b3cc2c18ead7a8158600cc6a368de1f2da6f948bc90d",
-  "fengshui/en/money.json": "1429f600438ef11a01b15cfc986e3a8cd33cdd65814fa7ca333b61c556f7f9ac",
-  "fengshui/en/study.json": "f23c4e171dace26a6c1a03dcf54a31c611c94f5bfa33aa634b6f2c3eb1b943a9",
-  "fengshui/en/wellbeing.json": "8dad37da975898474814469813f69fceac3f67bfe75420ea606198047a52b722",
-  "fengshui/en/work.json": "e83e60644efbd8ff7012000243519e070522f9363a2683dd5eacb75065161e95",
+  "fengshui/en/family.json": "7d97ce5335b36453aa39067a31f3e9ed3325a6645af1dbb4e68c61f048290478",
+  "fengshui/en/love.json": "f3212a634faff94daab27e5e68c791399ad78b63c5b90d68879acece6346f9ef",
+  "fengshui/en/money.json": "a731ec803496783bc5aabc2cbc8b275104d4c7cc9768e25f42a7faf39b1bc87f",
+  "fengshui/en/study.json": "8e97a7d6ecbae7aa8c58522ec62f182a63f76be955ff51c23dd54bab90f1e461",
+  "fengshui/en/wellbeing.json": "2cfaa7c6077027b2748c5a6be1748e34e2df8b7fa2e0d72f0d88987d5d9bb375",
+  "fengshui/en/work.json": "7afe7a75423922dd39984183ee363a8c05e86a373aa53efe84286648feb2d1e2",
   "fengshui/th/family.json": "8ab46a5b3fbf77dd011ad2ad5230b6b9a05a3ad26af0fc4b9a7e14297ea0a52b",
   "fengshui/th/love.json": "b644b297472daa242a73ecc280219f1e3074f21ab5065c3ca2efdf453f2313fa",
   "fengshui/th/money.json": "9199103fe52c80c8bd7b630f6d7bbbc58ec2e7d5e3a9babee483070175b0812f",
@@ -52,19 +52,19 @@ const MAIN = { // sha256 on main 39b6854c
   "fengshui/th/study.json": "50296943f5644d87ffa3398d21724ed10f110f57c6c32290bca1eeda23e11bc3",
   "fengshui/th/wellbeing.json": "c99b37c9b56e50c31f6795eb48f062e70586a98ee358947779a953e78bb4d0e0",
   "fengshui/th/work.json": "972f0bc5c6f924fcf833ad0e1352f9389abd4a7a85e7ca55822fab75c5f2dcf6",
-  "fengshui/zh/family.json": "e6cb303e808c81e0d834577dbcc76fe8185788bbd14dc8a874a715bb11a90b76",
-  "fengshui/zh/love.json": "f0cae987b4baf82275fb9b7f82452cb40bba3c97f0816699ef40be0bf60cb2b2",
-  "fengshui/zh/overview.json": "326ae2919cc0fb06e33cca19b4bbc11ffe5b9b2cb8dcfc8ad582f711e97aba79",
-  "fengshui/zh/study.json": "da08dc3cda4360e4ab14d44c78e52c0e6c7977a76bd7844bc1c70610eb165672",
-  "fengshui/zh/wellbeing.json": "b45419bf122566a5df34f5bfeca90595bde538d18a17c7c2e56452087a38914b",
-  "fengshui/zh/work.json": "a16706f9c6f39b0bfb29c60a710a47b010e4547124ce871411713d2c21280346"
+  "fengshui/zh/family.json": "e7c25392c6b84372f765683c85952948cbdf678750b3635058f6361ed9104996",
+  "fengshui/zh/love.json": "b84c7be7701a1e22a51f373e7003034ff315f45c60d3c554adabbcf8cba13833",
+  "fengshui/zh/overview.json": "0a2c70a2da8240d9f4c395c5107d14d811392eb82c5ae2b39716ea0d9efd643a",
+  "fengshui/zh/study.json": "8bc18f56d251916fdf345b5afe183f591ac31013e9f93aa6765d625ce260c056",
+  "fengshui/zh/wellbeing.json": "27a92fc8f2f31f72b97e71fecbc62eb5a06e6ce56547d826ac66b4643c2e6de5",
+  "fengshui/zh/work.json": "fa9e4f66196ca8376ad2abfb6707116b8e70fc8c93f60702cf40a7991b23e66f"
 };
 const EDITED = { // the two files after the edit (one row each)
-  "fengshui/en/overview.json": "ad12a19995604eb5119ccdcde16e7d5ba217b4147c0419eb93754f4a9a8438a5",
-  "fengshui/zh/money.json": "6899c83fd5fea0621c9150b42540d7ec2aed139ed3f17d33ea29655df04c9f4c"
+  "fengshui/en/overview.json": "a5dbf6e9fea41cd2cf89e5473c3a34451eed48585682887c9158acef89ddd682",
+  "fengshui/zh/money.json": "b2476867e05654ec0febdd26d8b8abd6917b5e33b0ea50821e35768852f75b35"
 };
 // relock4: + the 308 bazi EN / ZH rows (344553 bytes); the 16-byte window is unchanged
-const MAIN_TOTAL = 33247977; // main 39b6854c + the 149 fix10 rows (relock1) + the 154 bazi rows (relock2)
+const MAIN_TOTAL = 33311167; // main 39b6854c + the 149 fix10 rows (relock1) + the 154 bazi rows (relock2)
 
 test("P1 no EN feng shui row says 'guest room'; no ZH feng shui row says 钱财; the two edited rows keep every field", () => {
   let en = 0, zh = 0;

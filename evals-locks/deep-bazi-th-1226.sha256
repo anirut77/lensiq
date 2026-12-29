@@ -36,3 +36,8 @@ b7bd74ca0f0f38d781be9086fafdf418fac0351f4553f13fc1d3febc7a34e0f9  relock6/tests/
 6840f61a4df448d204326784849d463d008fe0220c2475ef43680d7536acf207  relock6/REASON.txt
 b7bd74ca0f0f38d781be9086fafdf418fac0351f4553f13fc1d3febc7a34e0f9  tests/unit/deep-bazi-th-1226.test.js  # repo file (same commit as lock 2026-12-29T05:44:36Z; field: ~/LENSIQ-field/evals/deep-bazi-th-1226/relock6/tests/unit/deep-bazi-th-1226.test.js)
 # RE-LOCK relock6 (2026-12-29, lane Q6, owner approval 29 Dec Tum PARKED 235): value only, deep digest / byte / headroom / file-hash pins follow the Q6 import; full reason: ~/LENSIQ-field/evals/deep-bazi-th-1226/relock6/REASON.txt
+# locked 2026-12-29T07:15:41Z (tools/eval-guard.mjs lock, 2 files)
+10e6a1c9e9a33b76ba1111761a63e4bf395be8c970dbc744f0e23f851834dca8  relock7/tests/unit/deep-bazi-th-1226.test.js
+13761aea08b8d5b05d93d7131afe262f683da400fa5e65c7c7b0dcb27324fba1  relock7/REASON.txt
+10e6a1c9e9a33b76ba1111761a63e4bf395be8c970dbc744f0e23f851834dca8  tests/unit/deep-bazi-th-1226.test.js  # repo file (same commit as lock 2026-12-29T07:15:41Z; field: ~/LENSIQ-field/evals/deep-bazi-th-1226/relock7/tests/unit/deep-bazi-th-1226.test.js)
+# RE-LOCK relock7 (2026-12-29, lane Q7, owner approval 29 Dec Tum PARKED 235): value only, deep digest / byte / headroom / file-hash pins follow the Q7 import; full reason: ~/LENSIQ-field/evals/deep-bazi-th-1226/relock7/REASON.txt

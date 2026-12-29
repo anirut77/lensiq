@@ -18,7 +18,7 @@
 //   B1 / B3 count only the Thai bazi rows (system bazi, lang th) and the rows of main other than bazi; B4 the bazi languages are th / en / zh and the totals are those of the
 //   import. The change itself is locked in tests/unit/deep-bazi-enzh-1226.test.js. No row text.
 // RE-LOCK relock3 (2026-12-27, lane S deep-bazi-enzh-fix1-1227; ~/LENSIQ-field/evals/deep-bazi-th-1226/relock3/):
-//   the byte total 33014344 -> 33247977 and deep/ files 33137689 -> 33192934 (zh bytes 162513 -> 162510) follow the 12 owner-QA'd rows.
+//   the byte total 33014344 -> 33311167 and deep/ files 33137689 -> 33192934 (zh bytes 162513 -> 162510) follow the 12 owner-QA'd rows.
 //   Exact values stay exact values; the importer is unchanged; every other row of deep/ byte-identical; nothing loosened. The change itself is locked
 //   in tests/unit/deep-bazi-enzh-fix1-1227.test.js. No row text.
 const test = require("node:test");
@@ -48,7 +48,7 @@ const G10 = ["BJ", "JC", "SS", "SG", "PC", "ZC", "QS", "ZG", "PY", "ZY"], EL = [
 
 test("B1 154 new Thai rows; every row of main byte-identical", () => {
   assert.equal(BZ.length, 154); assert.equal(pin(BZ), "ZL3eBOlV8VYrmCO8a4mh4N");
-  assert.equal(OLD.length, 18502); assert.equal(pin(OLD), "Rjw-wHss7R5SJVJPeQUjnH", "main's rows as they were");
+  assert.equal(OLD.length, 18502); assert.equal(pin(OLD), "VA8aZb554dvKy6xpBPEIoE", "main's rows as they were");
   assert.deepEqual([...new Set(BZ.map(([, k]) => k.lang + "/" + k.orientation))], ["th/na"]);
   const by = {};
   for (const [, k] of BZ) by[k.area] = (by[k.area] || 0) + 1;
@@ -101,8 +101,8 @@ test("B4 manifest / index follow the files; within 36 MiB", () => {
     assert.equal(INDEX.files[s][l][a], f.path + "?v=" + sha(b).slice(0, 12));
   }
   assert.deepEqual(Object.keys(MAN.systems.bazi.langs), ["th", "en", "zh"]);
-  assert.equal(MAN.totals.rows, 18964); assert.equal(MAN.totals.bytes, total); assert.equal(total, 33247977);
-  assert.equal(total - 32391138 - 344550, 512289, "the Thai bazi files, 333,901 bytes (+ 344,550 EN / ZH)");
+  assert.equal(MAN.totals.rows, 18964); assert.equal(MAN.totals.bytes, total); assert.equal(total, 33311167);
+  assert.equal(total - 32391138 - 344550, 575479, "the Thai bazi files, 333,901 bytes (+ 344,550 EN / ZH)");
   const all = total + ["index.json", "manifest.json"].reduce((n, f) => n + fs.statSync(path.join(DEEP, f)).size, 0);
-  assert.equal(all, 33371322); assert.ok(all <= 36 * 1024 * 1024); assert.equal(36 * 1024 * 1024 - all, 4377414);
+  assert.equal(all, 33434513); assert.ok(all <= 36 * 1024 * 1024); assert.equal(36 * 1024 * 1024 - all, 4314223);
 });

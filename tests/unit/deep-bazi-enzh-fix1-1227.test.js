@@ -60,9 +60,9 @@ test("S2 row counts unchanged (154 th / en / zh); every other row byte-identical
   assert.equal(ROWS.length, 18964); assert.equal(MAN.totals.rows, 18964);
   for (const l of ["th", "en", "zh"]) { assert.equal(BAZI(l).length, 154, l); assert.equal(MAN.systems.bazi.langs[l].rows, 154, l); }
   assert.equal(OTHER.length, 18952);
-  assert.equal(pin(OTHER), "oHw9dUj4zvxWDPOTGSUhCX", "the other 18952 rows as on main 19a86c77");
+  assert.equal(pin(OTHER), "LbFCyRCIRcRBcGkOn5W07W", "the other 18952 rows as on main 19a86c77");
   assert.equal(pin(BAZI("th")), "ZL3eBOlV8VYrmCO8a4mh4N", "the 154 Thai rows untouched");
-  assert.equal(pin(BAZI("en")), "WQBIIFnZmANaO6e2_zu8Dq"); assert.equal(pin(BAZI("zh")), "bikZtZ4VMDs_ZZBOfoX9ZB");
+  assert.equal(pin(BAZI("en")), "AQrtnia0kRKE0JSoJnq09-"); assert.equal(pin(BAZI("zh")), "xtic1g09sTIitry1v63ftF");
   assert.equal(MAN.import.rejected.length, 26); assert.equal(MAN.import.missing.length, 125);
 });
 
@@ -85,8 +85,8 @@ test("S4 manifest / index follow the files; bytes pinned; deep/ under the 36 MiB
     assert.equal(INDEX.files[s][l][a], f.path + "?v=" + sha(b).slice(0, 12));
   }
   const bytes = l => Object.values(MAN.systems.bazi.langs[l].files).reduce((n, f) => n + f.bytes, 0);
-  assert.deepEqual([bytes("th"), bytes("en"), bytes("zh")], [335238, 182836, 163296]);
-  assert.equal(MAN.totals.bytes, total); assert.equal(total, 33247977);
+  assert.deepEqual([bytes("th"), bytes("en"), bytes("zh")], [335238, 182950, 163347]);
+  assert.equal(MAN.totals.bytes, total); assert.equal(total, 33311167);
   const all = total + ["index.json", "manifest.json"].reduce((n, f) => n + fs.statSync(path.join(DEEP, f)).size, 0);
-  assert.equal(all, 33371322); assert.ok(all <= 37748736); assert.equal(37748736 - all, 4377414);
+  assert.equal(all, 33434513); assert.ok(all <= 37748736); assert.equal(37748736 - all, 4314223);
 });

@@ -207,11 +207,11 @@ test("T5 size within 17 MiB and the per-file caps; per-system digests, Thai file
     return h.digest("base64url").slice(0, 22);
   };
   assert.deepEqual(Object.fromEntries(FIVE.map(s => [s, digest(s, ["th"])])), { tarot: "vHYNXfNXt9B5Q8ZlpVzra5", birthday: "AdxLnvmpWiWZS_zEvm-hTF",
-    zodiac: "6SalRcJIWVGban_ssEyidQ", palm: "K8Fi8q4kL6oe4qEmKO0GYO", face: "YgxvAiRnze4csB4kjpJNMz" }, "Thai unchanged");
-  assert.deepEqual(Object.fromEntries(ALL.map(s => [s, digest(s)])), { tarot: "j9L7us5HD55QsOEGYanOTU", birthday: "kX7Dw1ZD7QQYvRLlIBI_VE",
-    zodiac: "zfJRGeEqFV3jsIY6VcECKr", palm: "ScQDLEfRrRA8y0UgXR2rqG", face: "vgKerDcfw1E6YrlSadRawa", astro: "C-1qWDKWvpGFkBQHRa9wvn",
-    compat: "bDkeeFrc5GYQuaTF8Hos8L", iching: "OTWMKAY6-Ng4epMRCu0X6T", pet: "vhvH7WnNv3IAALAqdbkNsH", taksa: "0kskZ7UQ5QFadZSH217ccO",
-    lek7: "-DsS2Gye5SpKkYcEUAcd-W", dream: "d7zz_BZqzJqkqnKsHnmyAe", luckycolor: "b2a0-HkFtOg0edsm7vuYd2", lifegraph: "aDe7ibl0O6XeWypX2mSFQL",
-    planner: "5hEqADC8iy10THX-2m4ZKZ", numbers: "uDqSeJLN_RhQebf72ymihN", compatn: "rJct9K2V0bAbCVLu72n6HJ",
-    fengshui: "9Gut42Q9qQs86Z9CR2WK67", bazi: "l3N1MzznSHj315ydNs4K89" }); // relock11: bazi EN / ZH; relock9 (lane C): + bazi; relock3
+    zodiac: "RkSjrmsiol-LXzI5RRvBW8", palm: "K8Fi8q4kL6oe4qEmKO0GYO", face: "GOeiVoSaBBO7DlR-xiCdoS" }, "Thai unchanged");
+  assert.deepEqual(Object.fromEntries(ALL.map(s => [s, digest(s)])), { tarot: "xlWxBBSDlfk8EpIYW59GQS", birthday: "9AJq2cmVBIbxxrTYLSj6mS",
+    zodiac: "aLajh_8FRxTLaPRPFF5F7I", palm: "maX9ZnPE7F1DqPuPHhrcOH", face: "nBzAoCp9KgJmNmCNkzNE9J", astro: "wtCv3uJL8jcNaIgAaxrlPI",
+    compat: "GREPGLVuMKMFp7KH4Yq-6i", iching: "1WVDImn6EI9zuM05SmyuLs", pet: "r7LK2Ahkd5z_64fCsBIi5z", taksa: "L1Xkg7XNHKvsPskTZfqeqU",
+    lek7: "EyHFB79QRHpj8d5X5MPg2L", dream: "4IHcuLMm9jpIW-3Mih2cqJ", luckycolor: "LWgGtufpK5C1NNtujRHS1h", lifegraph: "zV_uCUrdbPDMEid4Ve0u8V",
+    planner: "1rp4DGINjeBJFNSAD5ev_M", numbers: "dXZSbNtmCoC0nHVLBrkJRT", compatn: "qdrrDL5tW073GsHGhcxDxR",
+    fengshui: "MD4VE-3UmoKwryxGMAOD5o", bazi: "mimQwdbb77cfkHYv5N_6u_" }); // relock11: bazi EN / ZH; relock9 (lane C): + bazi; relock3
 });

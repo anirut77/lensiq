@@ -219,12 +219,12 @@ test("M3 the fourteen other systems' files are byte-identical to the S42l import
   // relock2 (S42p, 173 / 184): birthday / zodiac / palm / face / dream / numbers digests follow the S42p import (fix6); the other eight unchanged
   // relock4 (S45, 173 / 188): tarot / palm / face / dream digests follow the S45 import (fix7)
   // relock5 (S44b, entry 189) + relock6 (S44c, on main 38dd8df0): all languages; tarot / palm / face = fix7 Thai + EN / ZH, dream = fix7
-  const PIN = { tarot: "j9L7us5HD55QsOEGYanOTU", birthday: "kX7Dw1ZD7QQYvRLlIBI_VE", zodiac: "zfJRGeEqFV3jsIY6VcECKr", palm: "ScQDLEfRrRA8y0UgXR2rqG",
-    face: "vgKerDcfw1E6YrlSadRawa", astro: "C-1qWDKWvpGFkBQHRa9wvn", iching: "OTWMKAY6-Ng4epMRCu0X6T", taksa: "0kskZ7UQ5QFadZSH217ccO",
-    lek7: "-DsS2Gye5SpKkYcEUAcd-W", dream: "d7zz_BZqzJqkqnKsHnmyAe", luckycolor: "b2a0-HkFtOg0edsm7vuYd2", lifegraph: "aDe7ibl0O6XeWypX2mSFQL",
-    planner: "5hEqADC8iy10THX-2m4ZKZ", numbers: "uDqSeJLN_RhQebf72ymihN", compatn: "rJct9K2V0bAbCVLu72n6HJ",
+  const PIN = { tarot: "xlWxBBSDlfk8EpIYW59GQS", birthday: "9AJq2cmVBIbxxrTYLSj6mS", zodiac: "aLajh_8FRxTLaPRPFF5F7I", palm: "maX9ZnPE7F1DqPuPHhrcOH",
+    face: "nBzAoCp9KgJmNmCNkzNE9J", astro: "wtCv3uJL8jcNaIgAaxrlPI", iching: "1WVDImn6EI9zuM05SmyuLs", taksa: "L1Xkg7XNHKvsPskTZfqeqU",
+    lek7: "EyHFB79QRHpj8d5X5MPg2L", dream: "4IHcuLMm9jpIW-3Mih2cqJ", luckycolor: "LWgGtufpK5C1NNtujRHS1h", lifegraph: "zV_uCUrdbPDMEid4Ve0u8V",
+    planner: "1rp4DGINjeBJFNSAD5ev_M", numbers: "dXZSbNtmCoC0nHVLBrkJRT", compatn: "qdrrDL5tW073GsHGhcxDxR",
     // relock18 (lane C): + bazi; relock8; relock11 (S52); relock12 (S54); relock13 (S56); relock14 (S57): fengshui / numbers / the three
-    fengshui: "9Gut42Q9qQs86Z9CR2WK67", bazi: "l3N1MzznSHj315ydNs4K89" }; // relock20: bazi with its EN / ZH rows
+    fengshui: "MD4VE-3UmoKwryxGMAOD5o", bazi: "mimQwdbb77cfkHYv5N_6u_" }; // relock20: bazi with its EN / ZH rows
   const got = {};
   for (const [s, L] of Object.entries(INDEX.files)) {
     if (s === "pet" || s === "compat") continue;

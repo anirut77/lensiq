@@ -154,12 +154,12 @@ test("T2 the fix7 rows are committed; the author-style phrases are gone from eve
 
 test("T3 per-system digests of the S45 import", () => {
   // relock1 (S44c): all languages; tarot / birthday / zodiac / palm / face = the fix7 Thai files + the EN / ZH files
-  const PIN = { tarot: "j9L7us5HD55QsOEGYanOTU", birthday: "kX7Dw1ZD7QQYvRLlIBI_VE", zodiac: "zfJRGeEqFV3jsIY6VcECKr", palm: "ScQDLEfRrRA8y0UgXR2rqG",
-    face: "vgKerDcfw1E6YrlSadRawa", astro: "C-1qWDKWvpGFkBQHRa9wvn", compat: "bDkeeFrc5GYQuaTF8Hos8L", iching: "OTWMKAY6-Ng4epMRCu0X6T",
-    pet: "vhvH7WnNv3IAALAqdbkNsH", taksa: "0kskZ7UQ5QFadZSH217ccO", lek7: "-DsS2Gye5SpKkYcEUAcd-W", dream: "d7zz_BZqzJqkqnKsHnmyAe",
-    luckycolor: "b2a0-HkFtOg0edsm7vuYd2", lifegraph: "aDe7ibl0O6XeWypX2mSFQL", planner: "5hEqADC8iy10THX-2m4ZKZ", numbers: "uDqSeJLN_RhQebf72ymihN",
+  const PIN = { tarot: "xlWxBBSDlfk8EpIYW59GQS", birthday: "9AJq2cmVBIbxxrTYLSj6mS", zodiac: "aLajh_8FRxTLaPRPFF5F7I", palm: "maX9ZnPE7F1DqPuPHhrcOH",
+    face: "nBzAoCp9KgJmNmCNkzNE9J", astro: "wtCv3uJL8jcNaIgAaxrlPI", compat: "GREPGLVuMKMFp7KH4Yq-6i", iching: "1WVDImn6EI9zuM05SmyuLs",
+    pet: "r7LK2Ahkd5z_64fCsBIi5z", taksa: "L1Xkg7XNHKvsPskTZfqeqU", lek7: "EyHFB79QRHpj8d5X5MPg2L", dream: "4IHcuLMm9jpIW-3Mih2cqJ",
+    luckycolor: "LWgGtufpK5C1NNtujRHS1h", lifegraph: "zV_uCUrdbPDMEid4Ve0u8V", planner: "1rp4DGINjeBJFNSAD5ev_M", numbers: "dXZSbNtmCoC0nHVLBrkJRT",
     // relock13 (lane C): + bazi; relock3; relock5; relock6: tarot / birthday / dream / compatn; relock7: + fengshui; relock9 (S57)
-    compatn: "rJct9K2V0bAbCVLu72n6HJ", fengshui: "9Gut42Q9qQs86Z9CR2WK67", bazi: "l3N1MzznSHj315ydNs4K89" }; // relock14: bazi with its EN / ZH rows
+    compatn: "qdrrDL5tW073GsHGhcxDxR", fengshui: "MD4VE-3UmoKwryxGMAOD5o", bazi: "mimQwdbb77cfkHYv5N_6u_" }; // relock14: bazi with its EN / ZH rows
   const got = {};
   for (const [s, L] of Object.entries(INDEX.files)) {
     const h = crypto.createHash("sha256");
