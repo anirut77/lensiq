@@ -141,6 +141,8 @@
 //   ~/LENSIQ-field/evals/ux-s10e-deck-1213/relock36/): pins: tarot.html and lek7.html sha256
 //   only: fortune-period.js ?v=6 -> ?v=7 in the nine pages that load it (preload + script; checked: no other byte of the listed files differs from main 76b2171f).
 //   No assertion changed, no pin removed.
+// RE-LOCK relock91 (2026-12-29, lane SEO integ-seo-1229b on integ-seo-1229 e71e3184, OWNER-APPROVED Tum 29 Dec, PARKED 236): value-only re-pin, no assertion removed, skipped or loosened.
+//   ~/LENSIQ-field/evals/ux-s10e-deck-1213/relock91/REASON.txt
 "use strict";
 const test = require("node:test");
 const assert = require("node:assert/strict");
@@ -250,9 +252,9 @@ test("E4 image set 4 (AP LK FS EB SM DY BD) never touches the deck (relock 1: wi
 test("E5 switch OFF: zero new requests and zero byte change on the pages; readings untouched", () => {
   const PIN = {
     "help.html": "75c9c9e7227206170a7483c31f7fa51c2e392d5673491ddc1832f48fbbc9eafd",
-    "fortune.html": "fdd7295f2541c625eb1822bd611530c5f867da0fd3a3ec5bc7d73123e4a152c7", // relock8 (S23c: ?v of zh-fortune-hub.js only)
-    "tarot.html": "8493d61002eda829b6b469db6396cdacbaee27c0eee8b09423b6bfe810e398e4", // relock8 (S23c: ?v of zh-fortune-tarot.js / zh-kb-siamsee.js only)
-    "lek7.html": "1409670031b625436d381806e7ea6ab36f7873df6daf0aad319eee802f6daa93", // relock8 (S23c), relock41 (S72: ?v of lifecal.js only)
+    "fortune.html": "a2a6efffafebc6656c9c13ec2a2cf5d86e07c9209ba265ced6b2b18faa14c238", // relock8 (S23c: ?v of zh-fortune-hub.js only)
+    "tarot.html": "05f5151fa60ad620c3932dec3f094742b89a04621d6fe3291ea22a318123a373", // relock8 (S23c: ?v of zh-fortune-tarot.js / zh-kb-siamsee.js only)
+    "lek7.html": "6aff5d2b407bd9a4d7b574699e3848264dc060adc701789148c7d88287fa7c33", // relock8 (S23c), relock41 (S72: ?v of lifecal.js only)
     "nav.js": "a845a62e0b65b9957e5bdcfba15b8303a39072ab9e372c1dc0254c347e6fd3f0",
     // relock24 (S42h, owner entry 176, parked 151): build-site re-pinned: deep/ system segment [a-z][a-z0-9]* (lek7), nothing else
     // relock37 (owner-approved 2026-12-24, entry 204): re-pinned only, build-site.mjs: one ALLOW line pay/index.html (O9)

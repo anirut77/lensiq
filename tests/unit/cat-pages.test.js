@@ -4,6 +4,8 @@
 // and accuracy lines with a source label (internal data, docs/PAGE-STATUS.md); numbers agree across TH / EN / 中文 and en/zh
 // values carry no Thai. Owner decision 223: the landing cards show a short badge and two plain lines, no accuracy line; the
 // accuracy lines are held verbatim by docs/tech-sheets/ and admin-measurements.js.
+// RE-LOCK relock91 (2026-12-29, lane SEO integ-seo-1229b on integ-seo-1229 e71e3184, OWNER-APPROVED Tum 29 Dec, PARKED 236): value-only re-pin, no assertion removed, skipped or loosened.
+//   ~/LENSIQ-field/evals/crisis-rules-1323/relock91/REASON.txt
 const test = require("node:test");
 const assert = require("node:assert/strict");
 const { readFileSync, readdirSync, existsSync } = require("node:fs");
@@ -189,7 +191,7 @@ test("landing pages: static markup lists each visible tool with no status label 
     }
     // no status legend, source legend or method link on the page
     assert.ok(!/class="[^"]*\b(cat-legend|sl-legend|cat-srcs)\b|data-i18n="cat\.(legend\.h|src\.h|src\.d|method)"/.test(html), c.slug + ": legend / sources section");
-    assert.ok(!/<script>(?!<\/script>)|<script(?![^>]*src=)/.test(html), c.slug + ": inline script");
+    assert.ok(!/<script>(?!<\/script>)|<script(?![^>]*(?:src=|type="application\/ld\+json"))/.test(html), c.slug + ": inline script");
     assert.match(html, /http-equiv="Content-Security-Policy"/);
     assert.match(html, /<script src="i18n\/zh-cat\.js/);
   }

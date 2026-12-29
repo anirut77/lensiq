@@ -211,3 +211,8 @@ a49b2c1adfeb5f8fdcf1caa384a3c11203923bdb64f9502b42962e20d5e525eb  relock43/REASO
 fcbca82a66e7fcaed6b284dda45dbd5c0124063081c130a5aea42cdca999b852  relock72/REASON.txt
 612ef84d011389f93911eb2df3ef961e87a2527e612f84a0e75159e50e2bdc12  relock72/tests/unit/ux-s10f-art4-1213.test.js
 612ef84d011389f93911eb2df3ef961e87a2527e612f84a0e75159e50e2bdc12  tests/unit/ux-s10f-art4-1213.test.js  # repo file (same commit as lock 2026-12-25T05:14:13Z; field: ~/LENSIQ-field/evals/ux-s10f-art4-1213/relock72/tests/unit/ux-s10f-art4-1213.test.js)
+# locked 2026-12-29T01:47:46Z (tools/eval-guard.mjs lock, 2 files)
+b7e9c65859e5729bce048a60bae07cb0f329bc8fe46ef7fb7656c6702ddda9db  relock91/tests/unit/ux-s10f-art4-1213.test.js
+3bfac8dcd02d0daa608764f22be7c6b8fc3fadb9e8a7b31c579d9b708820d0ac  relock91/REASON.txt
+b7e9c65859e5729bce048a60bae07cb0f329bc8fe46ef7fb7656c6702ddda9db  tests/unit/ux-s10f-art4-1213.test.js  # repo file (same commit as lock 2026-12-29T01:47:46Z; field: ~/LENSIQ-field/evals/ux-s10f-art4-1213/relock91/tests/unit/ux-s10f-art4-1213.test.js)
+# RE-LOCK relock91 (2026-12-29, lane SEO integ-seo-1229b, OWNER-APPROVED Tum 29 Dec PARKED 236): value-only re-pin for the SEO-1229 page edits; no assertion changed; full reason: ~/LENSIQ-field/evals/ux-s10f-art4-1213/relock91/REASON.txt

@@ -30,6 +30,8 @@
 //   maps for the lifegraph badges and the bazi earth + metal letters, darkened the minimum for WCAG AA; the pz() line wrapped; no
 //   Thai source text and no logic changed). No assertion changed, no pin removed. (relock3 / relock4 belong to the unmerged branch
 //   integ-ux-s43e-1220 and are not used here.)
+// RE-LOCK relock91 (2026-12-29, lane SEO integ-seo-1229b on integ-seo-1229 e71e3184, OWNER-APPROVED Tum 29 Dec, PARKED 236): value-only re-pin, no assertion removed, skipped or loosened.
+//   ~/LENSIQ-field/evals/lang-s23c-1214/relock91/REASON.txt
 "use strict";
 const test = require("node:test");
 const assert = require("node:assert/strict");
@@ -156,8 +158,8 @@ test("S11 face-reading dictionaries keep main's bytes (the faceread-s2b* e2e rea
   const FACE = {
     "i18n/en-kb-face.js": "38247f8a95245efbb841ed82a4238c15e2f341ea8fb7cf99a125b0ce42c80a69",
     "i18n/zh-kb-face.js": "55c1cdfd28947362902acb08ed44dd11a64cf186c552aa563bcb1e5b79530008",
-    "i18n/en-fortune-faceread.js": "6e8f30a14a172f3b3b00a82316ec8232fa683fdd9dad64e81affa9bcd0ce8a17",
-    "i18n/zh-fortune-faceread.js": "281cbdf22f5f72c64a0ef0b737b27c4a6c2d5a95a360827da084f2a7dd76d3c9",
+    "i18n/en-fortune-faceread.js": "9bfa613b1ca107fbd4118addcd41f396258a6155942e862172a7f62dcc782f4e",
+    "i18n/zh-fortune-faceread.js": "fc240e5fd8a96ff26e9a55a09aece8e838704f6298ef708748631af772e2bff5",
   };
   for (const [f, h] of Object.entries(FACE)) assert.equal(sha(read(f)), h, f + " as on main 45277179");
 });
@@ -179,19 +181,19 @@ test("S12 Thai sources and page text unchanged; owner wording kept; no accuracy 
   for (const [f, h] of Object.entries(SRC)) assert.equal(sha(read(f)), h, f + " as on main 45277179 (Thai source / logic)");
   // the pages: bytes as on main once every ?v literal is set aside (only ?v may move; also keeps S25b lensiq-busy.js ?v=5 apart)
   const PG = {
-    "tarot.html": "99fcc585c990c02b5bccef519bcd5b554be2dd4fb1641f5db27d4880362c83f7",
-    "horoscope.html": "4118a31b50eec26aa3dc24dbcff9db14ab0748377f459c4ba707b1eeb66dff5f",
-    "fortune.html": "a041ee219f3e1430d8c75f1f4e3e2c501f6bd61d0e81fc9e44c5f7f6e9ceea39",
-    "bazi.html": "fbdac020bb36ad37b30a3dc4f737c757dfa29b6d7d83f098560a7c4c37378dcb",
-    "lek7.html": "3a51ce0b03bdfa190ec2dd415464f666fb42fe1a68e804e9931b3ad0004e546c",
-    "lifegraph.html": "a562159b15a763dccfffe79f4a93c6cdd1b0df6c12ed0bd968f07ce4e82e1050",
-    "taksa.html": "191fad754c8cf355e0a3718491f5987bbf16ce7415f2a59b2a1e5bccb1e78ed9",
-    "report.html": "b569c34ddf5479d14e998f5ca2f21137f73462a5a300723de2f57a8ff3425b13",
-    "faceread.html": "4413bc966ac3cfcd390105f21abb41fd6e836b90bab3d2ddc2091d5712720eb1",
+    "tarot.html": "314d3bd9ee58034a7f74c5b198714a1634b2baf8c072892202d385f3d5cd8fe7",
+    "horoscope.html": "1f33b878b2de6d7e699f2adde6bab84bf002bcf5420307f23f30d5e4b06b3fee",
+    "fortune.html": "7a7f74758dc9050ded7cabe0384c5fabd5ed6fed761fe80c210add6a3641c59b",
+    "bazi.html": "77b4c40a8495bfda18a585f21d3200d8fe15f840cf5f8536e3500124d4c85176",
+    "lek7.html": "2e85134e2e5d19c212e1960f552f542a7fa02796ce23003337b6e8088ae67cfa",
+    "lifegraph.html": "585a3bb6d1be883122796423607bd1b5afee8c9eb8e2eab4af2189f1a8bbc441",
+    "taksa.html": "25cc783e8bdee8c73ddeca241a6aaf83bbfd7676d44a78e976bb0eb05582b9c0",
+    "report.html": "f221eef970ec78ad4fcb15e7131e2209c360e747842a3db4c271f92dd341d80e",
+    "faceread.html": "7723b473b93d6e9443a56903ebd7a6e8046ec89385b2401462676b0d09e48677",
     "teamface.html": "28391900dcfa9d01c02b67e3ac6d43a0f6f31b08990e9c7940cb89b38a10409b",
-    "booth.html": "293105d43e4d5601d7ee6e396121039e0e19b8da5a9f053e2a2b8e49fbe24292",
-    "numbers.html": "87d82bb7c7f2856f416ef0673e831de58d645f184d428e2ed6c7b2c6226adc98",
-    "fengshui.html": "77215bc6ff7dd56e7dbd2416bba875474d32aa649fb8429b3d20dbe289b90610",
+    "booth.html": "edddefec4ed1b28ca8e751bb2b40eae049cc4ebf202b36416a01aec0ac61f87e",
+    "numbers.html": "4c94d2141092b0a22bfa0855175d64a45e0c442a1eb0b5c2b2b282baeb342627",
+    "fengshui.html": "d9a8fa4b5debba6b5410fe8c2cee9ad6351a0f66d0a3fffab79dd0c14cc0b96e",
   };
   for (const [f, h] of Object.entries(PG)) assert.equal(sha(read(f).replace(/\?v=\d+/g, "")), h, f + " differs from main only in ?v literals");
   // booth run-time dictionaries: only the seven S7 lines are added; every existing entry (notice / consent / PDPA lines included) as on main
