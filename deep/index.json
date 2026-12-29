@@ -72,13 +72,13 @@
  "files": {
   "tarot": {
    "th": {
-    "overview": "tarot/th/overview.json?v=1b98f456773b",
-    "love": "tarot/th/love.json?v=65368db2f3dd",
-    "work": "tarot/th/work.json?v=88b15176e1f4",
-    "money": "tarot/th/money.json?v=7f4247f79bf5",
-    "wellbeing": "tarot/th/wellbeing.json?v=5811e91f731f",
-    "family": "tarot/th/family.json?v=716bb40241e4",
-    "study": "tarot/th/study.json?v=c7e172f82d72"
+    "overview": "tarot/th/overview.json?v=109c6a7c6612",
+    "love": "tarot/th/love.json?v=524e20fb4a18",
+    "work": "tarot/th/work.json?v=11467d2493fd",
+    "money": "tarot/th/money.json?v=e003b46a19c6",
+    "wellbeing": "tarot/th/wellbeing.json?v=dddd5a78ac6d",
+    "family": "tarot/th/family.json?v=90e99121974f",
+    "study": "tarot/th/study.json?v=7e488f27de90"
    },
    "en": {
     "overview": "tarot/en/overview.json?v=c66123e8692e",
