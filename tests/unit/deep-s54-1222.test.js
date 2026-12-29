@@ -146,12 +146,12 @@ test("T2 caps: deep/ within 36 MiB; feng shui files 1.5 MB / 250 KiB gzip, every
   assert.ok(total > 22 * 1024 * 1024, "the feng shui rows are in");
   const big = deepFile(INDEX.files.fengshui.th.overview);
   assert.ok(Object.keys(big.items).length > 500, "the overview file holds every feng shui item");
-  assert.deepEqual(Object.fromEntries(ALL.map(s => [s, digest(s)])), { tarot: "i_hCikJK5_DgENxw61LARF", birthday: "EmhOGxtn2LuSXODj0MI6Pp",
-    zodiac: "ILmGKobdPCMU1LPt683sVr", palm: "j7-u0pmeA4abe5gI2YooVh", face: "zuyy60EJtXJhYq3LEvtmjC", astro: "mXJFcz5uuPesOQirkou7Iw",
-    compat: "cB-TXUuMfCv_ynkJ36mTsS", iching: "a-O3QktaSeps74TnQWZgE9", pet: "nrXE0H3197US6ARnCXtL_D", taksa: "Tjwn3Oi1pKqm-LY8qawkhn",
-    lek7: "KQkJbUiFbIGxkXq8xKplX2", dream: "t5A-L44Rm8KzMxVxZW-KTQ", luckycolor: "7LIgHrKRDyAgrU14hp_g3_", lifegraph: "Ov2MhQtQSSmZHrVwgVqEyS",
+  assert.deepEqual(Object.fromEntries(ALL.map(s => [s, digest(s)])), { tarot: "GNyEo0haJHbFuXjXQnVlKN", birthday: "4z2Z6i6aXTRqGL3JDe9Dgw",
+    zodiac: "ZPhyWU6sJTADCAoVaXawD2", palm: "JifqZ-k_E9rV1l9Cm2HmUo", face: "1tNw5D0IjpeZVOqBvCMC-a", astro: "EUiVqk6n1kG97aLTEbA8le",
+    compat: "7EgKcekyx4iV_zRYlzIPFW", iching: "kbzt3Hpr21VWwvMEYeqTDW", pet: "xBHBCiXpp2DOACk-Nv1HCQ", taksa: "cjT1HcPIPSN2wddM1Usx1B",
+    lek7: "tA3Vh7xio3PlRn54LQg9b_", dream: "XhPqJ9e3_E8TdZFmdJKKIR", luckycolor: "Xfa5uEAV7zTOt15YYd6_Me", lifegraph: "U7nG2ENl-8QRSOTQDJidIm",
     // relock7 (lane C): + bazi; relock2; relock3; relock5 (S66b); relock9: the bazi digest covers its EN / ZH files
-    planner: "tTgJGrAeJKpmb3KF_18-VW", numbers: "MQz0goLH61mlox2z0LzhYU", compatn: "BEV15DtKNB73ICiRyZJ6ht", fengshui: "QCeBkhmIgjLM3Hr5GV3JWk", bazi: "XYhqwJz4cuBKl_3YYUDIpi" },
+    planner: "s4CNjNETXC0uUgRE2uKhVn", numbers: "QkYI-LJpRNzjm90uNClwi5", compatn: "C3IdYEgTJBkwopY95M3MSz", fengshui: "qFhhl7HnALI8Wawv_VdgrD", bazi: "JmBOe7ZCDKq5QPiTOS5Iyc" },
   "the 17 others as on main c7a87d05");
 });
 

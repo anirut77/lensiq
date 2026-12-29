@@ -146,12 +146,12 @@ test("T2 size within 24 MiB and the per-file caps; Thai files as on main except 
     if (String(p).includes(path.sep)) assert.ok(b.length <= (fs1 ? 1500 * 1000 : 600 * 1024) && zlib.gzipSync(b, { level: 9 }).length <= (fs1 ? 250 : 150) * 1024, p);
   }
   assert.ok(total <= 36 * 1024 * 1024, "deep/ total " + total); // relock1 (owner entry 198): 32 MiB
-  assert.deepEqual(Object.fromEntries(ALL.map(s => [s, digest(s, ["th"])])), { tarot: "cX6tdEVTZ98q_N_UuTJWBV", birthday: "3c8RJUDjOpml_-Vdhx3oJ0",
-    zodiac: "AYYK9Lf51YHDdqrhC0uh2W", palm: "58aa6aoz6NnjFmD4JO-pAA", face: "jke76wmlNmvyqZ0lUuMNaH", astro: "1L1UDoJi_c98BbMrnANkoj",
-    compat: "D0ZIGq5AxZkFWAHfp80dO8", iching: "-RezjiYycqKvHh2KE6FAn2", pet: "BnvCT0XDT2fwa-VnjLHcCK", taksa: "7zC5Eb8CiMrau-JAHbIfp0",
-    lek7: "NoBeAW51wshPb6fIhmOY8A", dream: "sRNwvPc4EZEWESUYuK8qZ1", luckycolor: "vJzazNWIMA1PkIR32PNdqj", lifegraph: "yUeWrcXAOip3JdQYem79KW",
-    planner: "M0O2pyn6yZcxYscoA58lT0", numbers: "o8cYGLS8KWdHT2dGBZq0Hz", compatn: "MX0DfF-lVDm45U0YT_2syP",
-    fengshui: "QSbKvSRPxZn8wxaciLTe8T", bazi: "y0yMhQL9x91uEjj5b6kVML" }, "relock7 (lane C): + bazi; Thai as on main 599d4729 but compatn; relock1: + fengshui; relock3: fix10 / new3");
+  assert.deepEqual(Object.fromEntries(ALL.map(s => [s, digest(s, ["th"])])), { tarot: "1aE-MSu22mWLCjrwtQ9hrF", birthday: "AdxLnvmpWiWZS_zEvm-hTF",
+    zodiac: "mzjI4LpkIa6L-XXbhka1JN", palm: "SOa0xrl5xgDdYD-pKcIpO_", face: "3vUjwZcK7-FOAPW4-BN23M", astro: "GhzgcZrrGcpDbZvS2vc8Eq",
+    compat: "otSVEgLs2X8XI9awiSwFQ9", iching: "AVXIvsacAdCd5MsZSMOAYD", pet: "u70HTTGOcNUrDZC5kJ5Dtr", taksa: "zoFXMGSECYoXWQln8rBqSq",
+    lek7: "Nvh3e921_IUW4JO2jxWw06", dream: "50OqxbOwttYu7-vH6xVv4r", luckycolor: "r_iKrnoKaBZiRBmiWbxtCD", lifegraph: "jc803PKv_w5FsPdMjknER9",
+    planner: "UcpkbOrLxy5s3NezIbhEuX", numbers: "OJZfY1o9Tw3L7LaG9k45xp", compatn: "4Q310ydKMmnwzzMDeZ26Gp",
+    fengshui: "b8iuZtsPQ8iKjUkEv9WaCE", bazi: "VDBW058f80w3aQ9coEs_w-" }, "relock7 (lane C): + bazi; Thai as on main 599d4729 but compatn; relock1: + fengshui; relock3: fix10 / new3");
   assert.deepEqual(Object.fromEntries(TEN.map(s => [s, digest(s, ["en", "zh"])])), { tarot: "K4S__CJLaCTK5FR82nKRmA",
     birthday: "33xROhDzc7LKDGR9_5uaQ6", zodiac: "gfTD5SML1xqlvzm7ZqhLVn", palm: "zFbrgBIrCmqw8EGvw8B7jt", face: "15MzuA22pXsQwI3J33Vt0h",
     astro: "aYxXPG686AO271SOA_SL-f", compat: "VrUja6A_jiPNC4PUz7gJJV", iching: "Y9DJcocLuHcOF4paJC3rpw", dream: "xdS9mEdF2YjBVHlcMhx2-4",

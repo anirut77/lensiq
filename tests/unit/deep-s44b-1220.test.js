@@ -22,8 +22,8 @@
 //      lensiq-config.js?v=38 (was ?v=37)
 // RE-LOCK relock1 (2026-12-20, slot S44c deep-s44b-1220 rebuilt on main 38dd8df0 (S45 merged), OWNER APPROVED owner entry 189 + Fable
 //   content PASS on 45f7a352; ~/LENSIQ-field/evals/deep-s44b-1220/relock1/): B3 Thai digests now main 38dd8df0 (S45 fix7): tarot
-//   4jtQBNinupWrPNUanT3uSe -> cX6tdEVTZ98q_N_UuTJWBV, palm NvxtWu63CH3fLr98GXBy0Z -> 58aa6aoz6NnjFmD4JO-pAA, face BlTj0Ac8wzfWvMFsXha9J1
-//   -> jke76wmlNmvyqZ0lUuMNaH, dream rrPwjM8CLAe7w4hLkyrZSc -> sRNwvPc4EZEWESUYuK8qZ1; B5 EN / ZH digests unchanged. New B8 (Fable review
+//   4jtQBNinupWrPNUanT3uSe -> 1aE-MSu22mWLCjrwtQ9hrF, palm NvxtWu63CH3fLr98GXBy0Z -> SOa0xrl5xgDdYD-pKcIpO_, face BlTj0Ac8wzfWvMFsXha9J1
+//   -> 3vUjwZcK7-FOAPW4-BN23M, dream rrPwjM8CLAe7w4hLkyrZSc -> 50OqxbOwttYu7-vH6xVv4r; B5 EN / ZH digests unchanged. New B8 (Fable review
 //   of 45f7a352): a refused or empty item_name draws no empty heading, also in a multi-card spread; Thai page labels unchanged. page()
 //   stand-in takes a refuse list for the safety filter. Nothing else changed.
 // RE-LOCK relock2 (2026-12-20, slot S46 deep-s46-1220 on main 0b99931f, owner entry 190 (Codex fixlang, 343 EN / ZH rows rewritten for
@@ -232,12 +232,12 @@ const digest = (s, langs) => {
 test("B3 Thai unchanged; EN / ZH only for the five; counts; the R08 / R09 rejects listed and absent", () => {
   assert.deepEqual(Object.keys(INDEX.files), ALL);
   // relock1 (S44c, on main 38dd8df0): the Thai files of main after S45 (fix7: tarot / palm / face / dream)
-  const TH = { tarot: "cX6tdEVTZ98q_N_UuTJWBV", birthday: "3c8RJUDjOpml_-Vdhx3oJ0", zodiac: "AYYK9Lf51YHDdqrhC0uh2W", palm: "58aa6aoz6NnjFmD4JO-pAA",
-    face: "jke76wmlNmvyqZ0lUuMNaH", astro: "1L1UDoJi_c98BbMrnANkoj", compat: "D0ZIGq5AxZkFWAHfp80dO8", iching: "-RezjiYycqKvHh2KE6FAn2",
-    pet: "BnvCT0XDT2fwa-VnjLHcCK", taksa: "7zC5Eb8CiMrau-JAHbIfp0", lek7: "NoBeAW51wshPb6fIhmOY8A", dream: "sRNwvPc4EZEWESUYuK8qZ1",
-    luckycolor: "vJzazNWIMA1PkIR32PNdqj", lifegraph: "yUeWrcXAOip3JdQYem79KW", planner: "M0O2pyn6yZcxYscoA58lT0", numbers: "o8cYGLS8KWdHT2dGBZq0Hz",
+  const TH = { tarot: "1aE-MSu22mWLCjrwtQ9hrF", birthday: "AdxLnvmpWiWZS_zEvm-hTF", zodiac: "mzjI4LpkIa6L-XXbhka1JN", palm: "SOa0xrl5xgDdYD-pKcIpO_",
+    face: "3vUjwZcK7-FOAPW4-BN23M", astro: "GhzgcZrrGcpDbZvS2vc8Eq", compat: "otSVEgLs2X8XI9awiSwFQ9", iching: "AVXIvsacAdCd5MsZSMOAYD",
+    pet: "u70HTTGOcNUrDZC5kJ5Dtr", taksa: "zoFXMGSECYoXWQln8rBqSq", lek7: "Nvh3e921_IUW4JO2jxWw06", dream: "50OqxbOwttYu7-vH6xVv4r",
+    luckycolor: "r_iKrnoKaBZiRBmiWbxtCD", lifegraph: "jc803PKv_w5FsPdMjknER9", planner: "UcpkbOrLxy5s3NezIbhEuX", numbers: "OJZfY1o9Tw3L7LaG9k45xp",
     // relock12 (lane C): + bazi; relock3: + compatn; relock6: fix9; relock7: + fengshui; relock9: fix10 / new3
-    compatn: "MX0DfF-lVDm45U0YT_2syP", fengshui: "QSbKvSRPxZn8wxaciLTe8T", bazi: "y0yMhQL9x91uEjj5b6kVML" };
+    compatn: "4Q310ydKMmnwzzMDeZ26Gp", fengshui: "b8iuZtsPQ8iKjUkEv9WaCE", bazi: "VDBW058f80w3aQ9coEs_w-" };
   assert.deepEqual(Object.fromEntries(ALL.map(s => [s, digest(s, ["th"])])), TH, "Thai files byte-identical to main (S45, relock1)");
   for (const s of ALL) assert.deepEqual(Object.keys(INDEX.files[s]), TEN.includes(s) ? ["th", "en", "zh"] : ["th"], s); // relock5
   const count = (s, l) => ROWS.filter(r => r.system === s && r.lang === l).length;

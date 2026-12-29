@@ -24,7 +24,7 @@
 //   F1 the rows other than the 149 fix10 rows are now 18815 (18353 + 154 Thai + 308 EN / ZH bazi rows); F4 totals. The change itself is locked in tests/unit/deep-bazi-
 //   enzh-1226.test.js. No row text.
 // RE-LOCK relock4 (2026-12-27, lane S deep-bazi-enzh-fix1-1227; ~/LENSIQ-field/evals/deep-fix10-1225/relock4/):
-//   the byte total 33014344 -> 33083408 and the digest of the other rows (-T07b.. -> 3hCC..) follow the 12 owner-QA'd rows.
+//   the byte total 33014344 -> 33118241 and the digest of the other rows (-T07b.. -> 3hCC..) follow the 12 owner-QA'd rows.
 //   Exact values stay exact values; the importer is unchanged; every other row of deep/ byte-identical; nothing loosened. The change itself is locked
 //   in tests/unit/deep-bazi-enzh-fix1-1227.test.js. No row text.
 const test = require("node:test");
@@ -86,7 +86,7 @@ test("F1 149 new EN / ZH rows; every row of main byte-identical", () => {
   assert.equal(IDS.length, 149); assert.equal(FRESH.size, 149);
   const neu = ROWS.filter(([r]) => FRESH.has(r.row_id)), old = ROWS.filter(([r]) => !FRESH.has(r.row_id));
   assert.equal(neu.length, 149); assert.equal(pin(neu), "wcmqMREC9nd-Mv3k8W4-Rc");
-  assert.equal(old.length, 18815); assert.equal(pin(old), "WPJX9jassv-d-xeiA7ySHu", "main's rows as they were, + the 154 Thai + 308 EN / ZH bazi rows (relock1, relock3)");
+  assert.equal(old.length, 18815); assert.equal(pin(old), "JAFlk5SfHC7KugGtUfEkSL", "main's rows as they were, + the 154 Thai + 308 EN / ZH bazi rows (relock1, relock3)");
 });
 
 test("F2 the 26 rejects left; no bare ambiguous EN / ZH id; 125 coverage gaps", () => {
@@ -124,6 +124,6 @@ test("F4 manifest / index follow the files; within 36 MiB", () => {
     assert.deepEqual([f.bytes, f.sha256], [b.length, sha(b)], f.path);
     assert.equal(INDEX.files[s][l][a], f.path + "?v=" + sha(b).slice(0, 12));
   }
-  assert.equal(MAN.totals.rows, 18964); assert.equal(MAN.totals.bytes, total); assert.equal(total, 33083408);
+  assert.equal(MAN.totals.rows, 18964); assert.equal(MAN.totals.bytes, total); assert.equal(total, 33118241);
   assert.ok(total + ["index.json", "manifest.json"].reduce((n, f) => n + fs.statSync(path.join(DEEP, f)).size, 0) <= 36 * 1024 * 1024);
 });

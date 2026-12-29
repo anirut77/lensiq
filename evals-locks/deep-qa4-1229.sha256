@@ -1,3 +1,8 @@
 # locked 2026-12-29T01:52:58Z (tools/eval-guard.mjs lock, 1 file)
 47d712a5484c8fa63506e4b56142eb7e83208c0463f7d292449647a377eb7452  deep-qa4-1229.test.js
 47d712a5484c8fa63506e4b56142eb7e83208c0463f7d292449647a377eb7452  tests/unit/deep-qa4-1229.test.js  # repo file (same commit as lock 2026-12-29T01:52:58Z; field: ~/LENSIQ-field/evals/deep-qa4-1229/deep-qa4-1229.test.js)
+# locked 2026-12-29T04:03:33Z (tools/eval-guard.mjs lock, 2 files)
+e588419144662dc48ed6d639bc29add69056796406244f39f2e97ea359c44f1d  relock1/tests/unit/deep-qa4-1229.test.js
+cd2b4b4f7db2512bb04c9dd7db068ba68424cd18d13c7e9b85e7908b8e50823e  relock1/REASON.txt
+e588419144662dc48ed6d639bc29add69056796406244f39f2e97ea359c44f1d  tests/unit/deep-qa4-1229.test.js  # repo file (same commit as lock 2026-12-29T04:03:33Z; field: ~/LENSIQ-field/evals/deep-qa4-1229/relock1/tests/unit/deep-qa4-1229.test.js)
+# RE-LOCK relock1 (2026-12-29, lane Q5, owner approval 29 Dec Tum PARKED 235): value only, deep digest / byte pins follow the Q5 import; full reason: ~/LENSIQ-field/evals/deep-qa4-1229/relock1/REASON.txt
