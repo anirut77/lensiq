@@ -36,3 +36,8 @@ ef6419624c60ca1c2de56ab6594ae5ce83fcc10ad18c2f66a80ba85267b45a35  relock5/REASON
 d04571b69fff1a655751b40e78ff8faecd0cd2b9b3e70f0fd33acce9d96193de  relock5/tests/e2e/pay-s61-1223.e2e.mjs
 8ea24853481a7340f1727194eb55c274ec300d503bb28883c34d57abc2b8cd49  tests/unit/pay-s61-1223.test.js  # repo file (same commit as lock 2026-12-25T20:20:34Z; field: ~/LENSIQ-field/evals/pay-s61-1223/relock5/tests/unit/pay-s61-1223.test.js)
 d04571b69fff1a655751b40e78ff8faecd0cd2b9b3e70f0fd33acce9d96193de  tests/e2e/pay-s61-1223.e2e.mjs  # repo file (same commit as lock 2026-12-25T20:20:34Z; field: ~/LENSIQ-field/evals/pay-s61-1223/relock5/tests/e2e/pay-s61-1223.e2e.mjs)
+# locked 2026-12-31T03:06:42Z (tools/eval-guard.mjs lock, 2 files)
+a8f5468f4adbf58fdc83a9afcb0de61f4d3b252a71b4d1acec6341caa8dc5a28  relock8/tests/unit/pay-s61-1223.test.js
+dd86d15a08a31f0142a3770d169e4769d1a2b0d8ccab9d96fe1435a59c5f21dd  relock8/REASON.txt
+a8f5468f4adbf58fdc83a9afcb0de61f4d3b252a71b4d1acec6341caa8dc5a28  tests/unit/pay-s61-1223.test.js  # repo file (same commit as lock 2026-12-31T03:06:42Z; field: ~/LENSIQ-field/evals/pay-s61-1223/relock8/tests/unit/pay-s61-1223.test.js)
+# RE-LOCK relock8 (2026-12-31, lane B integ-train-seo-1231, OWNER ORDER Tum 31 Dec, PARKED 237 or as given): T8 forbidden pattern /\.src\s*=/ exempts exactly the one booth-lang.js loader assignment in lensiq-pay-unlock.js (PARKED 234, owner approved 29 Dec / order 31 Dec); other patterns unchanged; full reason: ~/LENSIQ-field/evals/pay-s61-1223/relock8/REASON.txt
