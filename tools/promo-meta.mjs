@@ -52,7 +52,7 @@ const isNoindex = html => /<meta\b[^>]*name="robots"[^>]*content="[^"]*noindex/i
 const BLOCK_RE = /<!--promo-->[\s\S]*?<!--\/promo-->\n?/;
 const decode = s => String(s).replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&quot;/g, '"').replace(/&amp;/g, "&");
 
-const CAT_FORTUNE_JSON_LD = false;
+const CAT_FORTUNE_JSON_LD = true;
 /** FAQPage JSON-LD <script> from the page's visible FAQ section, or "" when the page has none */
 export function faqJsonLd(html, page = "") {
   // PARKED 236: tests/unit/cat-pages.test.js (pinned) flags every <script> without src= on a category page as an "inline script", so
