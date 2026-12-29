@@ -104,6 +104,8 @@
 //   files (cat-education.html / cat-fortune.html / cat-health.html / cat-hr.html ...) re-pinned to their new bytes: the pages' lensiq-config.js?v=44
 //   -> ?v=45, lensiq-config.js fortune-deep.js?v=11 -> ?v=12; each changed page / tool / script differs from main only in those ?v pins (checked);
 //   normal visitors get the same scripts as on main. No assertion changed, no pin removed.
+// RE-LOCK relock91 (2026-12-29, lane SEO integ-seo-1229b on integ-seo-1229 e71e3184, OWNER-APPROVED Tum 29 Dec, PARKED 236): value-only re-pin, no assertion removed, skipped or loosened.
+//   ~/LENSIQ-field/evals/ux-s15-site-1214/relock91/REASON.txt
 "use strict";
 const test = require("node:test");
 const assert = require("node:assert/strict");
@@ -353,7 +355,7 @@ test("H8 tools/ux-pages-codes.mjs: G05-G11 on their cat-*.html rows, none unplac
 test("H9 no new page hook: cat pages, fakjai.html, nav.js keep their main bytes", () => {
   const PIN = {
     "cat-education.html": "593857c1d16ba67529286995dd3610f5c3b2f7158c1d06c0f495b840349a4dfc",
-    "cat-fortune.html": "4b9108b0cda5bbdabf111d9686a3bd612ce53efa393dfc4fe5d1f11e55ca06d8",
+    "cat-fortune.html": "0b1756c569f28e5d7c729eb620a4a542584e2f73f44d992d5353712588c9d9fb",
     "cat-health.html": "9864d1e41a33c6db3fb270126b15b0a05a8a3eb3e4b058f0e2889ab95ac80588",
     "cat-hr.html": "4c16828c44949b95140bde1fe61d1d8604dff99f9cb0fabb305a950c01085d92",
     "cat-marketing.html": "cf453cec612f101bf2466e90027428d5206688cd748dfd1df81fd8112364bb32",
