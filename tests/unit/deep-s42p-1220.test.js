@@ -223,8 +223,8 @@ test("P4 size within 17 MiB and the per-file caps; the six changed systems' dige
   assert.ok(total <= 36 * 1024 * 1024, "deep/ total " + total); // relock9 (owner entry 198): 32 MiB; relock2 (OWNER APPROVED entry 189): 17 MiB exactly
   // relock1 (S45, 173 / 188): palm / face / dream digests follow the S45 import (fix7)
   // relock2 (S44b, entry 189) + relock3 (S44c, on main 38dd8df0): all languages; palm / face = fix7 Thai + EN / ZH, dream = fix7
-  const PIN = { birthday: "r1vnwY7c99wI2nzK1n0smb", zodiac: "AZInie1WydESVZ1ZeRGb7z", palm: "qdeJkRlKiWfwy66Z2WPoUu", face: "NPaPuOJ4YQ7jzGp2J3hcDi",
-    dream: "ZQL1bMZqMQVokBNFKo0kHq", numbers: "rwf3BPYGlyNPyRvIYQoFHR" }; // relock11 (S57): + team EN / ZH
+  const PIN = { birthday: "6bC-Xqrz6k3u2A7Wgt3BQo", zodiac: "I8sYAgYQW5Yx1OHR9G9cLX", palm: "8wFtUJD1hGTs7SRxftXdjO", face: "6JqXzfcmdozpxYAexPtN_D",
+    dream: "PMCET9dUE-qqxHOW80ublg", numbers: "reMPuGY9KYuYIcdq6Q4FbS" }; // relock11 (S57): + team EN / ZH
   const got = {};
   for (const s of Object.keys(PIN)) {
     const L = INDEX.files[s], h = crypto.createHash("sha256");

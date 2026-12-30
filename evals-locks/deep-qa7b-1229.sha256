@@ -5,3 +5,8 @@ b7bd1bc59548f41734dd3ce5d8674bba5a503e5574936ee377c6b0d32c5d6ec2  tests/unit/dee
 3a0a891847a1d5a70b4caf240ae80139d7d1c989e7e7082ac30dca0e912afe2c  relock1/REASON.txt
 53421ab0b3f2dd5d7f1c529839e5bf73d5ffe516e4ff6fb81609c4350c909170  tests/unit/deep-qa7b-1229.test.js  # repo file (same commit as lock 2026-12-30T02:19:04Z; field: ~/LENSIQ-field/evals/deep-qa7b-1229/relock1/tests/unit/deep-qa7b-1229.test.js)
 # RE-LOCK relock1 (2026-12-30, lane Q8, owner approval 29 Dec Tum PARKED 235): value only, deep digest / byte / headroom / file-hash pins follow the Q8 import; full reason: ~/LENSIQ-field/evals/deep-qa7b-1229/relock1/REASON.txt
+# locked 2026-12-30T05:11:21Z (tools/eval-guard.mjs lock, 2 files)
+becab057e7bace452fb47609b663d51d3b138630ab6c16c6b94bfe1526619352  relock2/tests/unit/deep-qa7b-1229.test.js
+791096a6330a3d6702fc4174f0e73df5ca13395f1a4b10dd456b9ad30e690b27  relock2/REASON.txt
+becab057e7bace452fb47609b663d51d3b138630ab6c16c6b94bfe1526619352  tests/unit/deep-qa7b-1229.test.js  # repo file (same commit as lock 2026-12-30T05:11:21Z; field: ~/LENSIQ-field/evals/deep-qa7b-1229/relock2/tests/unit/deep-qa7b-1229.test.js)
+# RE-LOCK relock2 (2026-12-30, lane Q8r3, owner approval 29 Dec Tum PARKED 235): value only, deep digest / byte / headroom / file-hash pins follow the Q8r3 import; full reason: ~/LENSIQ-field/evals/deep-qa7b-1229/relock2/REASON.txt

@@ -58,3 +58,8 @@ d7eacab3fd695c1d7a4b824bcc20cd5bb1e4f9761be1daeff82d1f5792fdc35d  tests/unit/pol
 90c736e320ce4f33b85449e37e9a44a242f98e214c9dbcced1de9547a9320d86  relock10/REASON.txt
 1c6d9d2bcd8296060c96e4ecace14d7199c84b5f05d705348d7d6ccfc73d6c42  tests/unit/polish-s66b-1224.test.js  # repo file (same commit as lock 2026-12-30T02:19:06Z; field: ~/LENSIQ-field/evals/polish-s66b-1224/relock10/tests/unit/polish-s66b-1224.test.js)
 # RE-LOCK relock10 (2026-12-30, lane Q8, owner approval 29 Dec Tum PARKED 235): value only, deep digest / byte / headroom / file-hash pins follow the Q8 import; full reason: ~/LENSIQ-field/evals/polish-s66b-1224/relock10/REASON.txt
+# locked 2026-12-30T05:11:22Z (tools/eval-guard.mjs lock, 2 files)
+a2201f29989781449d6c54e474265ef1f2b16fcd9404bb5028b036f11b2ce13b  relock11/tests/unit/polish-s66b-1224.test.js
+f2b93740848291aa8b4bb1fe7ab1907d09d31724d395b233494cb9cad77cefbd  relock11/REASON.txt
+a2201f29989781449d6c54e474265ef1f2b16fcd9404bb5028b036f11b2ce13b  tests/unit/polish-s66b-1224.test.js  # repo file (same commit as lock 2026-12-30T05:11:22Z; field: ~/LENSIQ-field/evals/polish-s66b-1224/relock11/tests/unit/polish-s66b-1224.test.js)
+# RE-LOCK relock11 (2026-12-30, lane Q8r3, owner approval 29 Dec Tum PARKED 235): value only, deep digest / byte / headroom / file-hash pins follow the Q8r3 import; full reason: ~/LENSIQ-field/evals/polish-s66b-1224/relock11/REASON.txt

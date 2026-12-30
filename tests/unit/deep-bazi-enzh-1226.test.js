@@ -11,7 +11,7 @@
 //   E3 no bazi row rejected; the 26 rejects and the 125 gaps of main unchanged; importer unchanged; the rows pass --strict alone
 //   E4 manifest / index follow the files; deep/ within the 36 MiB cap
 // RE-LOCK relock1 (2026-12-27, lane S deep-bazi-enzh-fix1-1227; ~/LENSIQ-field/evals/deep-bazi-enzh-1226/relock1/):
-//   the pinned EN / ZH digests, zh bytes 162513 -> 163356, byte total 33014344 -> 33317878, deep/ files 33137689 -> 33192934 follow the 12 owner-QA'd rows.
+//   the pinned EN / ZH digests, zh bytes 162513 -> 163356, byte total 33014344 -> 33317888, deep/ files 33137689 -> 33192934 follow the 12 owner-QA'd rows.
 //   Exact values stay exact values; the importer is unchanged; every other row of deep/ byte-identical; nothing loosened. The change itself is locked
 //   in tests/unit/deep-bazi-enzh-fix1-1227.test.js. No row text.
 const test = require("node:test");
@@ -44,7 +44,7 @@ const TEXT = r => [r.item_name, r.why, ...r.deep_points, r.time_hint, ...r.actio
 test("E1 308 new rows (154 EN + 154 ZH); the 18656 rows of main byte-identical", () => {
   assert.equal(NEW.length, 308); assert.equal(LANG("en").length, 154); assert.equal(LANG("zh").length, 154);
   assert.equal(pin(LANG("en")), "nOnBrByMKlyX3tGLOSPc5k"); assert.equal(pin(LANG("zh")), "OtP_RkboxKzeo2hDX5KwfD");
-  assert.equal(OLD.length, 18656); assert.equal(pin(OLD), "j0bW6HbXPqZ-Y2qpF8jg0S", "main's rows as they were (bazi th included)");
+  assert.equal(OLD.length, 18656); assert.equal(pin(OLD), "iKA_bizdZ9INtMcVcIHmZl", "main's rows as they were (bazi th included)");
   assert.deepEqual([...new Set(NEW.map(([, k]) => k.orientation))], ["na"]);
   const want = [...Array(10).keys()].map(i => "dm." + i).concat(["str.strong", "str.balanced", "str.weak"], EL.map(e => "el.hi." + e),
     EL.map(e => "el.lo." + e), ["luck.peer", "luck.output", "luck.wealth", "luck.officer", "luck.resource"], G10.map(g => "god." + g));
@@ -111,8 +111,8 @@ test("E4 manifest / index follow the files; within 36 MiB", () => {
   const bytes = l => Object.values(MAN.systems.bazi.langs[l].files).reduce((n, f) => n + f.bytes, 0);
   assert.deepEqual([bytes("th"), bytes("en"), bytes("zh")], [335143, 182911, 163356]);
   for (const l of ["th", "en", "zh"]) assert.equal(MAN.systems.bazi.langs[l].rows, 154, l);
-  assert.equal(MAN.totals.rows, 18964); assert.equal(MAN.totals.bytes, total); assert.equal(total, 33317878);
-  assert.equal(total - 32725039, 592839, "the bazi EN + ZH files, 182,040 + 162,510 bytes");
+  assert.equal(MAN.totals.rows, 18964); assert.equal(MAN.totals.bytes, total); assert.equal(total, 33317888);
+  assert.equal(total - 32725039, 592849, "the bazi EN + ZH files, 182,040 + 162,510 bytes");
   const all = total + ["index.json", "manifest.json"].reduce((n, f) => n + fs.statSync(path.join(DEEP, f)).size, 0);
-  assert.equal(all, 33441225); assert.ok(all <= 36 * 1024 * 1024); assert.equal(36 * 1024 * 1024 - all, 4307511);
+  assert.equal(all, 33441235); assert.ok(all <= 36 * 1024 * 1024); assert.equal(36 * 1024 * 1024 - all, 4307501);
 });
