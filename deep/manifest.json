@@ -29,8 +29,8 @@
        "path": "tarot/th/overview.json",
        "rows": 156,
        "items": 78,
-       "bytes": 438280,
-       "sha256": "cae04cf2f000a0a77c21418859120b082c5e33dc747e4aac434b767b1441c17f"
+       "bytes": 438307,
+       "sha256": "ba2e3f477d4f3adb317bba1e0fbc90f5b0291f99dfee735b2064e206691c3977"
       },
       "love": {
        "path": "tarot/th/love.json",
@@ -43,15 +43,15 @@
        "path": "tarot/th/work.json",
        "rows": 156,
        "items": 78,
-       "bytes": 433071,
-       "sha256": "702a7ae7932de6c73bde6440ec4d8529c1341e14c896496ddc701837f9e452d1"
+       "bytes": 433131,
+       "sha256": "3f974249606e90bd3ccb1dcd90668094d9e8b3b747a2a1d9e405f8a2b358abca"
       },
       "money": {
        "path": "tarot/th/money.json",
        "rows": 156,
        "items": 78,
-       "bytes": 432044,
-       "sha256": "d64e71db0ed0bd33eeb1b30abff388d9c36b24ae27b2ec53a80b87da56ab429a"
+       "bytes": 432035,
+       "sha256": "8b60dcc84fe1ff60200b84fa92d121c23683a4a39b56ad7a90c771c88b7db676"
       },
       "wellbeing": {
        "path": "tarot/th/wellbeing.json",
@@ -64,15 +64,15 @@
        "path": "tarot/th/family.json",
        "rows": 156,
        "items": 78,
-       "bytes": 435645,
-       "sha256": "85568c9a8548fa8029c876354f85fec134cfc2f7d8a990e205ca77b972a57c89"
+       "bytes": 435660,
+       "sha256": "9ca29f92f40fdf90f4b695c286168b66fc65eeb029159b06b6613e79231021bf"
       },
       "study": {
        "path": "tarot/th/study.json",
        "rows": 156,
        "items": 78,
-       "bytes": 435248,
-       "sha256": "c9a158bc9ba2032f0abe781fdf0b96f3b8582a29f2f672deb769455f28691144"
+       "bytes": 435299,
+       "sha256": "3dc99d80c4cae6a4106cba61d1cb43fa35edcbc3852dbddd45f835169fd0a6ca"
       }
      }
     },
@@ -108,8 +108,8 @@
        "path": "tarot/en/money.json",
        "rows": 156,
        "items": 78,
-       "bytes": 218192,
-       "sha256": "11e0572792bec60b31a97c7b233c7657fd296bb07b85d6a502b262b1f0a6f0cf"
+       "bytes": 218173,
+       "sha256": "22a174e2f76ead0eb4ed12e06dd1c7094f8886d1d4ccb627efd797ae04b02ce8"
       },
       "wellbeing": {
        "path": "tarot/en/wellbeing.json",
@@ -166,8 +166,8 @@
        "path": "tarot/zh/money.json",
        "rows": 156,
        "items": 78,
-       "bytes": 208584,
-       "sha256": "eb9846a375b01a507ade14a848a5c41ff8835b0552520192761328bf61f74ffb"
+       "bytes": 208542,
+       "sha256": "523192c2fec9bb9368a9c56c592fa50610d4b580fde041a1554db05974716502"
       },
       "wellbeing": {
        "path": "tarot/zh/wellbeing.json",
@@ -210,50 +210,50 @@
        "path": "birthday/th/overview.json",
        "rows": 8,
        "items": 8,
-       "bytes": 23727,
-       "sha256": "c4f3849646d17b45fcb9e9878bf4a52bbf572428197f77bf73cb4dcdb658cacb"
+       "bytes": 23749,
+       "sha256": "f504aefeae3b05e30ec8e33506cf3ffbabd8f8ec907572bb452ea499bef5b073"
       },
       "love": {
        "path": "birthday/th/love.json",
        "rows": 8,
        "items": 8,
-       "bytes": 23118,
-       "sha256": "37c060eaa80073bfabdf6fb12fcec8f14e5f6a92926b66e4fa70a5ea20c5f5ee"
+       "bytes": 23144,
+       "sha256": "3915d520cb041bbcfccf0f510316137873d89bee39158abc960640cfb85f7323"
       },
       "work": {
        "path": "birthday/th/work.json",
        "rows": 8,
        "items": 8,
-       "bytes": 22970,
-       "sha256": "de53e7abae5e9f41fcfedbe1ea233b8c3ee058beef1d09291fa442336c6bd8f0"
+       "bytes": 22953,
+       "sha256": "e7d527207cff28c62e550d917013b527425de968e47b1c7881de50f7ad449c59"
       },
       "money": {
        "path": "birthday/th/money.json",
        "rows": 8,
        "items": 8,
-       "bytes": 23696,
-       "sha256": "c799b9f260ec91feeb458b7d1f1d3b59505a60eb404da90498dd57e1960a9c91"
+       "bytes": 23881,
+       "sha256": "ad311a90ede49d954a229f15d8eb86963e64c277c1a04d3787890046be90a63b"
       },
       "wellbeing": {
        "path": "birthday/th/wellbeing.json",
        "rows": 8,
        "items": 8,
-       "bytes": 23150,
-       "sha256": "a1f7a0b68e00fe7a5f969664331b3e228fbc0365e6a10e73ec8d4e1042f8d1e9"
+       "bytes": 23186,
+       "sha256": "1ac190a410e35e2761f85499243dbcd9aa4b20b2132b2f036878de327b05e26a"
       },
       "family": {
        "path": "birthday/th/family.json",
        "rows": 8,
        "items": 8,
-       "bytes": 22950,
-       "sha256": "5e0fca4a054305d4496b84fdb2b9f2a6561e184ce064188ba25989d79ccb87e1"
+       "bytes": 23002,
+       "sha256": "7a95c1c61e12d29993e3c07ecf3a44a5bca8f3555b56826a72c8f24cc958cc55"
       },
       "study": {
        "path": "birthday/th/study.json",
        "rows": 8,
        "items": 8,
-       "bytes": 23085,
-       "sha256": "db0071460c10acdd8b5e088916e0912ff63d2c7e644a7f8c1c48336d3d1b4990"
+       "bytes": 23093,
+       "sha256": "6c69d963d698a28c7dab2eae7808fca44058cbf154ab460e1c4697fad3ec624f"
       }
      }
     },
@@ -289,8 +289,8 @@
        "path": "birthday/en/money.json",
        "rows": 8,
        "items": 8,
-       "bytes": 12230,
-       "sha256": "95262314b3f13348581f79de8a316276aaac9674d9ce86da778478f1a6147a1c"
+       "bytes": 12260,
+       "sha256": "13a68baaea1c0000e0a3debc698e94cbaee4ab536fe40b3d405c8ef423dedb93"
       },
       "wellbeing": {
        "path": "birthday/en/wellbeing.json",
@@ -347,8 +347,8 @@
        "path": "birthday/zh/money.json",
        "rows": 8,
        "items": 8,
-       "bytes": 11483,
-       "sha256": "ca4160e879925262bcfa93d0768f0359ce0e2e069052e150ec8d05168269e5bb"
+       "bytes": 11522,
+       "sha256": "12cd591f31a786b2d126107117146671642124bee9fa218813e0d5eccdc1edf8"
       },
       "wellbeing": {
        "path": "birthday/zh/wellbeing.json",
@@ -398,22 +398,22 @@
        "path": "zodiac/th/love.json",
        "rows": 12,
        "items": 12,
-       "bytes": 34086,
-       "sha256": "af1e0ca6dfa29d5761b532cebd067159a8cb296d61d148eeab0fed3bee15024b"
+       "bytes": 34098,
+       "sha256": "e20944101b73c9c62d8dd3e0f85ab7bf8a186646ba56782f08c66af8d5b4316c"
       },
       "work": {
        "path": "zodiac/th/work.json",
        "rows": 12,
        "items": 12,
-       "bytes": 32906,
-       "sha256": "3781e48c9c7885a54ef184d938a169cb4754457c69ab2559be1f08ad37fa5294"
+       "bytes": 32933,
+       "sha256": "18271b4632a57de9f3d399749940ed4ebf7b2eab0a4d62cb27e7b3f81ed9c812"
       },
       "money": {
        "path": "zodiac/th/money.json",
        "rows": 12,
        "items": 12,
-       "bytes": 33348,
-       "sha256": "5d8c34f2a1ca15a36bb26f57f71170ae30b8e690e44de65222a1939e11475701"
+       "bytes": 33485,
+       "sha256": "dc110839d51ac0f5fb67474757dd02eda9181795259865b2ed3b9aa92936df26"
       },
       "wellbeing": {
        "path": "zodiac/th/wellbeing.json",
@@ -433,8 +433,8 @@
        "path": "zodiac/th/study.json",
        "rows": 12,
        "items": 12,
-       "bytes": 33361,
-       "sha256": "3943e43347f55363fa370d626a9c310e39032de59ce52d6af0f433472256ae2d"
+       "bytes": 33379,
+       "sha256": "93b1a8ffc6d39dc7858d76740da0f1c8e669a441e742a08917cea01a619cb05b"
       }
      }
     },
@@ -470,8 +470,8 @@
        "path": "zodiac/en/money.json",
        "rows": 12,
        "items": 12,
-       "bytes": 17063,
-       "sha256": "a6e6e1634855122897fa1d1bb2250563b6c27054f82f01c990364fb560a91cfa"
+       "bytes": 17086,
+       "sha256": "9a7d2e3b8e19678d9435b6627a7f66703ddc6a55a74249a87e4f36f68987c2a8"
       },
       "wellbeing": {
        "path": "zodiac/en/wellbeing.json",
@@ -528,8 +528,8 @@
        "path": "zodiac/zh/money.json",
        "rows": 12,
        "items": 12,
-       "bytes": 16247,
-       "sha256": "b0396c7c6ef74e9223b04dd5b99d5b76767d79899f44f24ef42bcd65c14ceb15"
+       "bytes": 16253,
+       "sha256": "3972ec8c43921736837ef91e7be7bc4578d443efc1a0c461d807976845b34c76"
       },
       "wellbeing": {
        "path": "zodiac/zh/wellbeing.json",
@@ -593,8 +593,8 @@
        "path": "palm/th/money.json",
        "rows": 23,
        "items": 23,
-       "bytes": 66884,
-       "sha256": "fb72bbd61e0bf2b56e696d13c38a8610e9b9829c9bf667a59f0053dc2473180e"
+       "bytes": 66754,
+       "sha256": "1b61ed2da8d05abd124d864f85c7bfde0e01735050ba617a8cd6af4d9af19e27"
       },
       "wellbeing": {
        "path": "palm/th/wellbeing.json",
@@ -630,8 +630,8 @@
        "path": "palm/en/overview.json",
        "rows": 87,
        "items": 87,
-       "bytes": 129745,
-       "sha256": "eaa2b7b44d656bba37fb99bd6aa4bff66daddeb3a3021dc712f8b10430e81391"
+       "bytes": 129739,
+       "sha256": "ae0a50afa10bc7798bbeef47c6ad6412dd42ad813c0ef07421d5e7a2c0aa4039"
       },
       "love": {
        "path": "palm/en/love.json",
@@ -651,8 +651,8 @@
        "path": "palm/en/money.json",
        "rows": 23,
        "items": 23,
-       "bytes": 33634,
-       "sha256": "4d361e4e105d44dd5d8accdcfb2a3a63f81c7efe84757a24b25f32ef9cf40b83"
+       "bytes": 33517,
+       "sha256": "2b834fa0aff3aae2a326af7292af6b2054da2fa22c886d2d88401cb6b7bd7d34"
       },
       "wellbeing": {
        "path": "palm/en/wellbeing.json",
@@ -709,8 +709,8 @@
        "path": "palm/zh/money.json",
        "rows": 23,
        "items": 23,
-       "bytes": 33317,
-       "sha256": "275855556f3c6fe96de1e582816851cbbfa1d6326dd6843f739eb615536db529"
+       "bytes": 33266,
+       "sha256": "0d875638497be1314da287023a1fa46919aada8ff17df7ae28a3811fb844dcfc"
       },
       "wellbeing": {
        "path": "palm/zh/wellbeing.json",
@@ -753,15 +753,15 @@
        "path": "face/th/overview.json",
        "rows": 114,
        "items": 114,
-       "bytes": 328733,
-       "sha256": "07a6441a1dc71ac70f4d00c098b47c51a1a98dbe34775a37074eede0fda95fa4"
+       "bytes": 328736,
+       "sha256": "539d2eae364db309ecb71fa2d70f12ffc660d8694f7b8647d92e39c9b2a1c4cb"
       },
       "love": {
        "path": "face/th/love.json",
        "rows": 54,
        "items": 54,
-       "bytes": 155020,
-       "sha256": "1b73cea7e7eebe2903c180327929bf41b7d9c4aa5e4378b4465f965fca51da41"
+       "bytes": 155023,
+       "sha256": "02a2f83f75cfb08a8e2e549630a3d82fe0b248932f5fcc0171b15a9247798960"
       },
       "work": {
        "path": "face/th/work.json",
@@ -774,8 +774,8 @@
        "path": "face/th/money.json",
        "rows": 23,
        "items": 23,
-       "bytes": 69118,
-       "sha256": "9238c39d2aa27c68f650085de776321b7d6d212560ebfcfebda9bb70aaebb6b0"
+       "bytes": 69094,
+       "sha256": "8a7724fc603ea0f83b41adf5ac3a705f3901f3cc22c3c310309850ca06b1bd0d"
       },
       "wellbeing": {
        "path": "face/th/wellbeing.json",
@@ -955,8 +955,8 @@
        "path": "astro/th/money.json",
        "rows": 12,
        "items": 12,
-       "bytes": 29462,
-       "sha256": "6db9904a6728a2cb7c64065dabec8db0f3d4ac97af36720cf302d1a6e5991add"
+       "bytes": 29894,
+       "sha256": "7c3606d6f36ae3c8a3c804a57ac48f00c8142d33436830defddf2605993b0434"
       },
       "wellbeing": {
        "path": "astro/th/wellbeing.json",
@@ -1013,8 +1013,8 @@
        "path": "astro/en/money.json",
        "rows": 12,
        "items": 12,
-       "bytes": 15862,
-       "sha256": "d856406ca65dbf2a682ba6fda9e6a173f4610dc6c74527b3f448dc58f522775c"
+       "bytes": 15994,
+       "sha256": "bc948c162ece4ebf4f03a1b18d4b6cd5e53f0879195902bc60d72beb719a7c62"
       },
       "wellbeing": {
        "path": "astro/en/wellbeing.json",
@@ -1071,8 +1071,8 @@
        "path": "astro/zh/money.json",
        "rows": 12,
        "items": 12,
-       "bytes": 14515,
-       "sha256": "10fc2264ad607d1c6253700c77ec65abda215dcc7e8a9d6b6d98d454db6f6174"
+       "bytes": 14623,
+       "sha256": "84b5233b90cbd1c066cc83e8b2e93796d29820a065d67f0896fa6bdec0fca6ac"
       },
       "wellbeing": {
        "path": "astro/zh/wellbeing.json",
@@ -1136,8 +1136,8 @@
        "path": "compat/th/money.json",
        "rows": 13,
        "items": 13,
-       "bytes": 35741,
-       "sha256": "e5992436023ef85520b853f5ad40b6f42fb371fc43c18788b90a6bc5a56e1c85"
+       "bytes": 35980,
+       "sha256": "36c2a5e4da4c350e22829c1dd6254985ecaa44af8143aa9bca24a23135d3addd"
       },
       "wellbeing": {
        "path": "compat/th/wellbeing.json",
@@ -1194,8 +1194,8 @@
        "path": "compat/en/money.json",
        "rows": 13,
        "items": 13,
-       "bytes": 19307,
-       "sha256": "5414da6aa127a92992d22e2206ee68a69c44c7acb564ed736282f243c62c037a"
+       "bytes": 19342,
+       "sha256": "d15fd475aa5c03d91d4a943881fd73a0c8fcfb7e52d7d44d0207191d25188149"
       },
       "wellbeing": {
        "path": "compat/en/wellbeing.json",
@@ -1252,8 +1252,8 @@
        "path": "compat/zh/money.json",
        "rows": 13,
        "items": 13,
-       "bytes": 17573,
-       "sha256": "ce7538b14a7b1cda32b5431a387c60bce9b4d6944d71d8b9b28fb370196239b7"
+       "bytes": 17585,
+       "sha256": "42add9f8b826dcd9da123edb0c3d361f618e1da61ceee6f83a3e7c3b35d69471"
       },
       "wellbeing": {
        "path": "compat/zh/wellbeing.json",
@@ -1498,8 +1498,8 @@
        "path": "pet/th/money.json",
        "rows": 7,
        "items": 7,
-       "bytes": 17539,
-       "sha256": "a29105c599dd644fefe545ddab3a2d94a05dea19079d5c1704edcff0461a3528"
+       "bytes": 17533,
+       "sha256": "5a99405498b019b581319ba495531373d0ffa61d0aa32a9ccc09da860dcf336c"
       },
       "wellbeing": {
        "path": "pet/th/wellbeing.json",
@@ -1679,8 +1679,8 @@
        "path": "taksa/th/money.json",
        "rows": 69,
        "items": 69,
-       "bytes": 167278,
-       "sha256": "43fbebd836aabb683b06dd5d53695634a33f13f811b1759eb8782e458a31411e"
+       "bytes": 167572,
+       "sha256": "759545b72234df2db632778d15d8002fa35e2c4aebcf281a352db19dbd345fe4"
       },
       "wellbeing": {
        "path": "taksa/th/wellbeing.json",
@@ -1716,50 +1716,50 @@
        "path": "taksa/en/overview.json",
        "rows": 128,
        "items": 128,
-       "bytes": 166743,
-       "sha256": "cccbb497b81f002e39fb451f6be1cca4186115edad98df5adb637782eba35a91"
+       "bytes": 166777,
+       "sha256": "2b1a1faa9b6792aef6604ca5dce2c461cc2018b66ec4a5cf118877e01acb80cb"
       },
       "love": {
        "path": "taksa/en/love.json",
        "rows": 46,
        "items": 46,
-       "bytes": 62257,
-       "sha256": "caf083460c5ac0da5d355c28833732aafda741b4ba9e8cef4f31b23263bca21a"
+       "bytes": 62292,
+       "sha256": "baa9210eb6e3f200b94284f0f8c9b0a7f74a99ba51e4ca057f28f8c03d6562ba"
       },
       "work": {
        "path": "taksa/en/work.json",
        "rows": 99,
        "items": 99,
-       "bytes": 135338,
-       "sha256": "6428fa4d8733491ad2e87e7c1be7ce2afea01f4851ca06a145cedb80d08ee438"
+       "bytes": 135388,
+       "sha256": "651fb80453972601e86e86cf4b20277dc454210713079802c46583b8a4ba4708"
       },
       "money": {
        "path": "taksa/en/money.json",
        "rows": 69,
        "items": 69,
-       "bytes": 94168,
-       "sha256": "b0424a69b53ed63527024b0c53cb2098bbea9a66122702d8f6c98b15c4c5ede2"
+       "bytes": 94226,
+       "sha256": "b4a42976b12128152626111de920347dc95f5c4aa33b0b2bf0e5b5b2f1b10ba8"
       },
       "wellbeing": {
        "path": "taksa/en/wellbeing.json",
        "rows": 21,
        "items": 21,
-       "bytes": 27454,
-       "sha256": "fc000b881a853e37674702408be440f8459bce754d25dad11000f00a225319c8"
+       "bytes": 27471,
+       "sha256": "d1e1d5f0ef8c2fa2692ca8313ebaa77792b643a7066f9c5fd571e19bf1857d80"
       },
       "family": {
        "path": "taksa/en/family.json",
        "rows": 14,
        "items": 14,
-       "bytes": 19414,
-       "sha256": "250ef938c2e008a7b11a75970a73c90158ed1950ecbbbdeae9e6882ef09ce44e"
+       "bytes": 19448,
+       "sha256": "84ac7cf3e645334276006041c8cd6cbf14812a285afc397f39d52d3eb96e32e8"
       },
       "study": {
        "path": "taksa/en/study.json",
        "rows": 4,
        "items": 4,
-       "bytes": 5641,
-       "sha256": "3b9baa0e9de37db037c4629a6da313cf33e40892eda32424fe2ed5a39da47c09"
+       "bytes": 5692,
+       "sha256": "5e6701b4deec736f5e5854cf8b33b6d2d208916ed3499f46143f508770509c5a"
       }
      }
     },
@@ -1795,8 +1795,8 @@
        "path": "taksa/zh/money.json",
        "rows": 69,
        "items": 69,
-       "bytes": 84925,
-       "sha256": "f97c7f2318aebfaa220bd41e9f0316c2d01d4a4783997b6bb7486dfec8cb541a"
+       "bytes": 85021,
+       "sha256": "0cc20d973bf0ba677347a1f3f35cc262b03606bb1b21bcf896561aab4150a217"
       },
       "wellbeing": {
        "path": "taksa/zh/wellbeing.json",
@@ -1999,8 +1999,8 @@
        "path": "dream/th/overview.json",
        "rows": 108,
        "items": 108,
-       "bytes": 274508,
-       "sha256": "acc85200cbab67dd6a6e6df90d2626e6b74565390a6c2192504c1eee257a7e87"
+       "bytes": 274529,
+       "sha256": "d218435f08c4c0773001f924f3d1fc3984ccd3c0ab20bec3365704c25a642051"
       },
       "love": {
        "path": "dream/th/love.json",
@@ -2013,15 +2013,15 @@
        "path": "dream/th/work.json",
        "rows": 84,
        "items": 84,
-       "bytes": 216634,
-       "sha256": "5ae0b772b0eaa8990366a99d2f7162eb01f55cf40344866031b9d1e025cdcd26"
+       "bytes": 216661,
+       "sha256": "39c64aca169ee885780781ff1aaec99e47fd21339aa8bb12587776ccd8a6be2f"
       },
       "money": {
        "path": "dream/th/money.json",
        "rows": 42,
        "items": 42,
-       "bytes": 110196,
-       "sha256": "d80fccd5a660e62b6ede1556add27ed08a3cd1686c6aad3e1918ce07543c1148"
+       "bytes": 110145,
+       "sha256": "ffe233ea098b0e39da8a77f409344c07b11e01a9de9998c2290637152c0a17e7"
       },
       "wellbeing": {
        "path": "dream/th/wellbeing.json",
@@ -2078,8 +2078,8 @@
        "path": "dream/en/money.json",
        "rows": 41,
        "items": 41,
-       "bytes": 56582,
-       "sha256": "dca0d2513ff97b74da62ba047be659199ecfe7fabc9cc6ce5149589139d2b81f"
+       "bytes": 56510,
+       "sha256": "4068392d11613304647cc72974ebcb80ac07b8ba6c358fde15335381234d56f0"
       },
       "wellbeing": {
        "path": "dream/en/wellbeing.json",
@@ -2136,8 +2136,8 @@
        "path": "dream/zh/money.json",
        "rows": 41,
        "items": 41,
-       "bytes": 51911,
-       "sha256": "22f1f81390a0a6a0f2d544f5c86fde361cbdd9888d4f8d717b6021574cec9856"
+       "bytes": 51893,
+       "sha256": "7b8ad55f404790ac5fc67573220f6ff610fe3de269d9c39300bb5bf58abd7905"
       },
       "wellbeing": {
        "path": "dream/zh/wellbeing.json",
@@ -2238,8 +2238,8 @@
        "path": "luckycolor/en/overview.json",
        "rows": 33,
        "items": 33,
-       "bytes": 41819,
-       "sha256": "9eaf6cc592132324bbbba7e38041da3b95271dccd7ac48ef19716f43471d89a6"
+       "bytes": 41856,
+       "sha256": "bb7accb31947faf0d5d30470b4ef33ff044c63f79f469ee47e950869a79885c7"
       },
       "love": {
        "path": "luckycolor/en/love.json",
@@ -2382,8 +2382,8 @@
        "path": "lifegraph/th/money.json",
        "rows": 12,
        "items": 12,
-       "bytes": 30130,
-       "sha256": "035487e9b9bd57e0cb434e2a07c7065c615950ba794742f60e4dcb51d5b7aa14"
+       "bytes": 30214,
+       "sha256": "044736cfa3997bad4451412394f67f695d34f3cf0bb834b9354f674dfc1d10b5"
       },
       "wellbeing": {
        "path": "lifegraph/th/wellbeing.json",
@@ -2419,29 +2419,29 @@
        "path": "lifegraph/en/overview.json",
        "rows": 32,
        "items": 32,
-       "bytes": 41391,
-       "sha256": "a01a90d59a876d4406d86c3d184b8b49896f748f2ab81ea6c3395df7e574d620"
+       "bytes": 41409,
+       "sha256": "c213a77a69c4756100a024d6f42700b7d29a26fe81275d839b611fde2a6f77a1"
       },
       "love": {
        "path": "lifegraph/en/love.json",
        "rows": 8,
        "items": 8,
-       "bytes": 10312,
-       "sha256": "bc1ee1b742a4ca6f999a2a0400a641593afefc8fd65831f2b2863ea2cc4d92f4"
+       "bytes": 10346,
+       "sha256": "ab9fd0e189c57b97f2e8750740e83d39da696e0900b2cf2697b79c0bd589a18e"
       },
       "work": {
        "path": "lifegraph/en/work.json",
        "rows": 24,
        "items": 24,
-       "bytes": 32134,
-       "sha256": "58b97d8dc8d41739b85e2cfca243e547b32f8b1fdb949ea1a0353df5b36d3243"
+       "bytes": 32152,
+       "sha256": "49f5e1f27689c28ad7a5fa4f5c46828f5ff1e2fa926b84f42c87ff4ad9feaba1"
       },
       "money": {
        "path": "lifegraph/en/money.json",
        "rows": 12,
        "items": 12,
-       "bytes": 16446,
-       "sha256": "308615c4b4c6d6017daaed6f46d460b05076505856cfcc2bc25ebc0a7859cd1d"
+       "bytes": 16490,
+       "sha256": "d516cbabd330ca0b8fc39484d60ae19b8557784f01785a8de6a553554ddfc09d"
       },
       "wellbeing": {
        "path": "lifegraph/en/wellbeing.json",
@@ -2454,15 +2454,15 @@
        "path": "lifegraph/en/family.json",
        "rows": 6,
        "items": 6,
-       "bytes": 7812,
-       "sha256": "da9c8a33f3b235523570792fa5f2ed6aff4905ccdd88c558a5ebf0b922864473"
+       "bytes": 7829,
+       "sha256": "3692c761a8b938fd65cece807a65b68e515070cef231c01a43f57739e9a7b0b5"
       },
       "study": {
        "path": "lifegraph/en/study.json",
        "rows": 3,
        "items": 3,
-       "bytes": 3860,
-       "sha256": "200938085e60523c5cdafe8fba22d55c63144a1ed06514d49ff07bdc8a0c1f03"
+       "bytes": 3877,
+       "sha256": "1def95176e6fb4b01f54a29f6534138110da27b3aa31dee2428894ef27dd3b45"
       }
      }
     },
@@ -2498,8 +2498,8 @@
        "path": "lifegraph/zh/money.json",
        "rows": 12,
        "items": 12,
-       "bytes": 14246,
-       "sha256": "cffa9fe4946f81871950c6787970cff0a3b56f204e668da12200dc80e7b1e0de"
+       "bytes": 14282,
+       "sha256": "39450c09810a96a0dd48ed03860aaef1de6a490808b4a22185f197257458879d"
       },
       "wellbeing": {
        "path": "lifegraph/zh/wellbeing.json",
@@ -2556,15 +2556,15 @@
        "path": "planner/th/work.json",
        "rows": 50,
        "items": 50,
-       "bytes": 124408,
-       "sha256": "12dc58760cd65266b8c26cffb80a908934f8e03607379e5762708e542ac5a543"
+       "bytes": 124447,
+       "sha256": "d106559ec62f7b2849889ec804682d99bdd87db59081c33fd8ea08104ee5f428"
       },
       "money": {
        "path": "planner/th/money.json",
        "rows": 31,
        "items": 31,
-       "bytes": 79425,
-       "sha256": "c93a41b7e7408bf5f64d0d4cce53a4a26022da4207e4898428ad1c8cd7e58ee8"
+       "bytes": 79444,
+       "sha256": "106e1ae70b3a48a07ff5055d808b305f6649ee1e62c63afadbf1fd556476ea7f"
       },
       "wellbeing": {
        "path": "planner/th/wellbeing.json",
@@ -2622,7 +2622,7 @@
        "rows": 31,
        "items": 31,
        "bytes": 43720,
-       "sha256": "5c48c07236883cde1614c020d36338f632fa050d6152a97ef3eeaa686ba90c5c"
+       "sha256": "a1210282dce229faf7a0769f376656db8c3fccc573034f70f3a54523b8d38370"
       },
       "wellbeing": {
        "path": "planner/en/wellbeing.json",
@@ -2679,8 +2679,8 @@
        "path": "planner/zh/money.json",
        "rows": 31,
        "items": 31,
-       "bytes": 37364,
-       "sha256": "7a759fb5a52023c62c352ec37d85a97be1f687c838cd908b535b4804fb6f6f15"
+       "bytes": 37358,
+       "sha256": "e3053253e4f41aa44ed8b33915da01265991b0c7256cbdaa7c3ef267f5f33587"
       },
       "wellbeing": {
        "path": "planner/zh/wellbeing.json",
@@ -2744,8 +2744,8 @@
        "path": "numbers/th/money.json",
        "rows": 81,
        "items": 81,
-       "bytes": 201797,
-       "sha256": "c85d0fd1cf2af9d751c0cada7f70269fffc8d2aa46673625f68157b7644472d3"
+       "bytes": 202010,
+       "sha256": "1071173010f88694d722f09b5787a44ab16d10b3105cdeaf1e6b6fbe4451fb1a"
       },
       "wellbeing": {
        "path": "numbers/th/wellbeing.json",
@@ -2802,8 +2802,8 @@
        "path": "numbers/en/money.json",
        "rows": 80,
        "items": 80,
-       "bytes": 110380,
-       "sha256": "f28f24930dcad201f098b6eec0a64ab1960c1b7335d224c6e7fe25d5272f496b"
+       "bytes": 110351,
+       "sha256": "6b2cacf0f547d7d0ef26cfb254ee1b2be0eb5fbe105474375dc2948c0fe47752"
       },
       "wellbeing": {
        "path": "numbers/en/wellbeing.json",
@@ -2860,8 +2860,8 @@
        "path": "numbers/zh/money.json",
        "rows": 81,
        "items": 81,
-       "bytes": 98222,
-       "sha256": "92f23ff2553176ff04541e4d15276589a000b6d0f6fad0e79cc1fa35e236ca34"
+       "bytes": 98231,
+       "sha256": "a3d286755135535ee2b6e36e96c4cc72b2e47ea1371177bca0d44cd104405c51"
       },
       "wellbeing": {
        "path": "numbers/zh/wellbeing.json",
@@ -3106,8 +3106,8 @@
        "path": "fengshui/th/money.json",
        "rows": 164,
        "items": 164,
-       "bytes": 427545,
-       "sha256": "1a1e3838233b13ee247f510be3580a806f23f8e8d85000b18c44372b430e11fc"
+       "bytes": 427682,
+       "sha256": "a77d1e7d70d8ae13b08cc7e7c7b0efd5b80c7c2eae626f23b327d5e3518ad1bc"
       },
       "wellbeing": {
        "path": "fengshui/th/wellbeing.json",
@@ -3120,8 +3120,8 @@
        "path": "fengshui/th/family.json",
        "rows": 273,
        "items": 273,
-       "bytes": 712978,
-       "sha256": "82d22fd361c7fd71dfbdd2bf910503651bcd23ac5e9c11b74b12fd828ebae5bc"
+       "bytes": 712993,
+       "sha256": "cf014d6dc4c13d8203a31cb62ddc375c01ae1102bae94e917b79a82c2137c4c8"
       },
       "study": {
        "path": "fengshui/th/study.json",
@@ -3164,8 +3164,8 @@
        "path": "fengshui/en/money.json",
        "rows": 164,
        "items": 164,
-       "bytes": 243009,
-       "sha256": "058f736ada8e7ad04ece5fbcfa850cc06b0da27447735808d24abe6ec1e0d8ff"
+       "bytes": 243039,
+       "sha256": "2292165e1efdd6ad90c83cbddac93b079cf35d914df253519a3c561420a8fd5d"
       },
       "wellbeing": {
        "path": "fengshui/en/wellbeing.json",
@@ -3222,8 +3222,8 @@
        "path": "fengshui/zh/money.json",
        "rows": 164,
        "items": 164,
-       "bytes": 211293,
-       "sha256": "8f7c85d7d32d9e15614f0fad0b8b5bfdfd33e7a40291ba51ad1ae04cb0b005a0"
+       "bytes": 211326,
+       "sha256": "c349fd714bcb09aa19326fb5a9cec9181f6b6fc8a67e6039db01d8b16cd8cc92"
       },
       "wellbeing": {
        "path": "fengshui/zh/wellbeing.json",
@@ -3287,8 +3287,8 @@
        "path": "bazi/th/money.json",
        "rows": 17,
        "items": 17,
-       "bytes": 38496,
-       "sha256": "c2a2d94d9369d8a7b1c0abc2c83cd8a52daba3be5c55e6bbb5121d1b5cadd860"
+       "bytes": 38614,
+       "sha256": "58b3659e52d77e2b146d6d4ae5d234ca736c6a532b94fb09eef5a69af415b7a5"
       },
       "wellbeing": {
        "path": "bazi/th/wellbeing.json",
@@ -3345,8 +3345,8 @@
        "path": "bazi/en/money.json",
        "rows": 17,
        "items": 17,
-       "bytes": 20877,
-       "sha256": "97f2422b41277fd4acb66e38fdb383d5961b5208fa5af11f6bb9523c348f218c"
+       "bytes": 20938,
+       "sha256": "0cf5db7b753de4bd6f22afa5d603bf8f9f46ec8e289ff922d8afe4da4ab4b28c"
       },
       "wellbeing": {
        "path": "bazi/en/wellbeing.json",
@@ -3403,8 +3403,8 @@
        "path": "bazi/zh/money.json",
        "rows": 17,
        "items": 17,
-       "bytes": 18706,
-       "sha256": "7210858adaa97faab51d29d6d6031de5823e1e4f5f77dd0c326ecc543eb1a4d9"
+       "bytes": 18757,
+       "sha256": "534401901d632c1b78b66ce29fae233e6c6a4ae80e5584fe587c4b81a62b8f61"
       },
       "wellbeing": {
        "path": "bazi/zh/wellbeing.json",
@@ -3434,7 +3434,7 @@
  },
  "totals": {
   "rows": 18964,
-  "bytes": 33314990,
+  "bytes": 33317878,
   "status": {
    "draft": 18964
   }
