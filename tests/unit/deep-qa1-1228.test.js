@@ -35,7 +35,7 @@ const AREAS = ["overview", "love", "work", "money", "wellbeing", "family", "stud
 const TOP = { // rank order: row_id: digest of the text fields of the delivered row
   "face.nose.compact.money.na": "OQKuqQO7fGGgMCZwqj1ECE",
   "bazi.dm.8.money.na": "UW1C4bhQtVqg4uCcZteXex",
-  "lek7.l7.1.caution.money.na": "kOUGuQmr0S1CPxo7xui0Gh",
+  "lek7.l7.1.caution.money.na": "6NWBtCSULk7PA9stNJfzyh",
   "luckycolor.montri.family.na": "3o4z8xT9ikFKqKc521FBxD",
   "palm.fate.fromWrist.money.na": "mWuoxqye4aVOE8EHDBk3dV",
   "face.palace.jie.high.wellbeing.na": "d1xH2OpFf048k3YZkqHe46",
@@ -170,8 +170,8 @@ test("A5 every other row byte-identical to main; replaced rows pinned; manifest 
   const rep = new Set(REP);
   const OTHER = ROWS.filter(([r, k]) => !(k.lang === "th" && rep.has(r.row_id)));
   assert.equal(OTHER.length, 18742);
-  assert.equal(pin(OTHER), "idcsAOrPOMWOjlGvlOKu1j", "the other 18742 rows as on main 13ea5715");
-  assert.equal(pin(REPROWS.map(r => [r])), "mjaaPhO-84IG5wtlRQpgqt", "the 222 delivered rows");
+  assert.equal(pin(OTHER), "tvbeIFnh5qqDWUO670I6Kg", "the other 18742 rows as on main 13ea5715");
+  assert.equal(pin(REPROWS.map(r => [r])), "PBgykSKhZkb0pMVeHDvDxg", "the 222 delivered rows");
   assert.equal(MAN.import.rejected.length, 26); assert.equal(MAN.import.missing.length, 125);
   let total = 0;
   for (const [s, S] of Object.entries(MAN.systems)) for (const [l, L] of Object.entries(S.langs)) for (const [a, f] of Object.entries(L.files)) {
@@ -180,7 +180,7 @@ test("A5 every other row byte-identical to main; replaced rows pinned; manifest 
     assert.deepEqual([f.bytes, f.sha256], [b.length, sha(b)], f.path);
     assert.equal(INDEX.files[s][l][a], f.path + "?v=" + sha(b).slice(0, 12));
   }
-  assert.equal(MAN.totals.bytes, total); assert.equal(total, 33069589);
+  assert.equal(MAN.totals.bytes, total); assert.equal(total, 33079958);
   const all = total + ["index.json", "manifest.json"].reduce((n, f) => n + fs.statSync(path.join(DEEP, f)).size, 0);
-  assert.equal(all, 33192934); assert.ok(all <= 37748736); assert.equal(37748736 - all, 4555802);
+  assert.equal(all, 33203303); assert.ok(all <= 37748736); assert.equal(37748736 - all, 4545433);
 });
