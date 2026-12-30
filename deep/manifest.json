@@ -934,43 +934,43 @@
        "path": "astro/th/overview.json",
        "rows": 69,
        "items": 69,
-       "bytes": 156560,
-       "sha256": "982eed76efe4786ff9b7204d5a56f63624c095124e9a23ad9d191f380ee95755"
+       "bytes": 159176,
+       "sha256": "fe493f6d97607c346bbebae4a435081e2a08b9576207bd41cc53cbf6a05327d2"
       },
       "love": {
        "path": "astro/th/love.json",
        "rows": 46,
        "items": 46,
-       "bytes": 107400,
-       "sha256": "bceb7608c12acea3a8ce95e674fedc9d0d7edc04d7499243c49a8a0d14163384"
+       "bytes": 108189,
+       "sha256": "27b2b73de1dc4e17319a96532e5b0ce167baf497dadd911a71f96a087fc999dd"
       },
       "work": {
        "path": "astro/th/work.json",
        "rows": 49,
        "items": 49,
-       "bytes": 115012,
-       "sha256": "1f4ffe7dd7a2419b1b61352826f053d69a33725907dc7f750bda4146ddd180f9"
+       "bytes": 116162,
+       "sha256": "f33272765e16c27dbf8556d095f071d075f3183cc0fda069f3965a5e02071c26"
       },
       "money": {
        "path": "astro/th/money.json",
        "rows": 12,
        "items": 12,
-       "bytes": 29411,
-       "sha256": "a7d21d9dd7c3db8b15d9f9a472863c814b49ce552910aac00bd4f6e4afac5bbf"
+       "bytes": 29462,
+       "sha256": "6db9904a6728a2cb7c64065dabec8db0f3d4ac97af36720cf302d1a6e5991add"
       },
       "wellbeing": {
        "path": "astro/th/wellbeing.json",
        "rows": 19,
        "items": 19,
-       "bytes": 44909,
-       "sha256": "586d714dabb7f64b020c865837a931da9eefaf37e45605f0710e084596cb26c2"
+       "bytes": 45147,
+       "sha256": "755cd88d3c314ccf28e31ec50e337c3625ee04211f38910187c5057281965192"
       },
       "family": {
        "path": "astro/th/family.json",
        "rows": 6,
        "items": 6,
-       "bytes": 14465,
-       "sha256": "423bb3adb7509b07c66ed13f1ff9d5a4f2301a8e3b4395e721f5cea71353ff7a"
+       "bytes": 14770,
+       "sha256": "230df0e112d82f6280f4a69e45063d621251660014fcafbd8b86bc5a5a66d0cb"
       },
       "study": {
        "path": "astro/th/study.json",
@@ -992,43 +992,43 @@
        "path": "astro/en/overview.json",
        "rows": 69,
        "items": 69,
-       "bytes": 85339,
-       "sha256": "812c24fce6d3d2e92089bef25e26b143fc97eb8b2f22b3fb8c1898aeeb2dd12c"
+       "bytes": 86489,
+       "sha256": "9701b4156ec5896e1565b14993e0def90ad9ee1a8225cd6ffcdafaa11a217889"
       },
       "love": {
        "path": "astro/en/love.json",
        "rows": 46,
        "items": 46,
-       "bytes": 57670,
-       "sha256": "95bc63bf08eda0210cb62b38d2b5231c204aa24d183db04e9149531605bb53ce"
+       "bytes": 58117,
+       "sha256": "45038d951a5fd2cc0b3be296876cec533a477179ca13fb4518799a33450a656e"
       },
       "work": {
        "path": "astro/en/work.json",
        "rows": 49,
        "items": 49,
-       "bytes": 63071,
-       "sha256": "d1c47eac8a2b4f81ecf1aa27c82f09f603a656d198595ff23ec3f90d3b1359c8"
+       "bytes": 63565,
+       "sha256": "a71b6c56b83d98ab41bb26390861953eb16afe4d518d9a2a0e1a065109bb505c"
       },
       "money": {
        "path": "astro/en/money.json",
        "rows": 12,
        "items": 12,
-       "bytes": 15849,
-       "sha256": "50d08b08b88770a223f4ba12d4492fdec518f4bcbc6814c0a0637fe19cb04bcc"
+       "bytes": 15862,
+       "sha256": "d856406ca65dbf2a682ba6fda9e6a173f4610dc6c74527b3f448dc58f522775c"
       },
       "wellbeing": {
        "path": "astro/en/wellbeing.json",
        "rows": 19,
        "items": 19,
-       "bytes": 24681,
-       "sha256": "c091ddf9d132b6b4d71f8d650ebb372d3d50ca2d8abeef8a5a4e3ae9aafe5aff"
+       "bytes": 24785,
+       "sha256": "9b726ea874f6cbce9fdfe0e6233eb5fd70d52af839a56b711bf5b1ac5d7eedc5"
       },
       "family": {
        "path": "astro/en/family.json",
        "rows": 6,
        "items": 6,
-       "bytes": 7722,
-       "sha256": "f4bf2372899d19f0b64521b97258a9d8a616f907902d1b0b66b452bc036b24b7"
+       "bytes": 7878,
+       "sha256": "8a98547230805c1843b5a7185f2847088c638ed564ccb52b5d5f5f82ca0e905b"
       },
       "study": {
        "path": "astro/en/study.json",
@@ -1050,43 +1050,43 @@
        "path": "astro/zh/overview.json",
        "rows": 69,
        "items": 69,
-       "bytes": 79896,
-       "sha256": "aa0217729f7c544103caf8be3c37012bb794d397a418756792dcca8785beff9f"
+       "bytes": 80963,
+       "sha256": "cca6db49e7b67d1b3f2ebc9926db47098cf145529fd32a669743af4f1b836642"
       },
       "love": {
        "path": "astro/zh/love.json",
        "rows": 46,
        "items": 46,
-       "bytes": 55423,
-       "sha256": "a18c81f1f166b17761483dc1eaa753a76ca0a1d07d0702d285ee37577adb9e8d"
+       "bytes": 55819,
+       "sha256": "bbca4758dfe8ea5f5ac77a235132e7b03e21c2a11f844df42d0ced184ad4b125"
       },
       "work": {
        "path": "astro/zh/work.json",
        "rows": 49,
        "items": 49,
-       "bytes": 58074,
-       "sha256": "f96f4ade763c77c20181f75b6ad3addeb37bef5bc469b1fa27b3864dda3dc959"
+       "bytes": 58578,
+       "sha256": "30a80cbef6efbd1096e4a4b661133b5e88f2cfaabd520c6c4297407e0952742e"
       },
       "money": {
        "path": "astro/zh/money.json",
        "rows": 12,
        "items": 12,
-       "bytes": 14497,
-       "sha256": "2cd7761d602714acab6fe33e3bef9d0bd3abcb0e86b3997ff7e640da3452749b"
+       "bytes": 14515,
+       "sha256": "10fc2264ad607d1c6253700c77ec65abda215dcc7e8a9d6b6d98d454db6f6174"
       },
       "wellbeing": {
        "path": "astro/zh/wellbeing.json",
        "rows": 19,
        "items": 19,
-       "bytes": 23149,
-       "sha256": "3500ab3ae8a6d00a046a1288160b4b03dfb50cf43e92a6ab8749f38ba1592761"
+       "bytes": 23275,
+       "sha256": "c6515beee9b7b38b2c2f713cb7c295278bec92d91e44c8612e00e1de33f981ea"
       },
       "family": {
        "path": "astro/zh/family.json",
        "rows": 6,
        "items": 6,
-       "bytes": 7117,
-       "sha256": "31d1c9be417ec73ba41000890296681f8dd54231410e8f5a325a620cdec8a9ab"
+       "bytes": 7260,
+       "sha256": "8b1a06b408b25057e4c56c3de4f9aab6a5aa60bc47a4b4b59507fc0bb4fa5a00"
       },
       "study": {
        "path": "astro/zh/study.json",
@@ -1310,15 +1310,15 @@
        "path": "iching/th/work.json",
        "rows": 62,
        "items": 62,
-       "bytes": 152589,
-       "sha256": "d10ee2481cafe717b70992a89becacd2f3ad01c49e56fb8df78a6ec347cc1ef1"
+       "bytes": 152778,
+       "sha256": "cc22eb2df5eb951000831724d59832b9686d01970463f1afefb498b9d401e0e2"
       },
       "money": {
        "path": "iching/th/money.json",
        "rows": 22,
        "items": 22,
-       "bytes": 55235,
-       "sha256": "f32e64e81bcbf7ade0890fafb07f62fd188ac409e5e8c291b0a3a77dc90bac34"
+       "bytes": 55382,
+       "sha256": "19169bf692e88dc2e7b69ef86e2ae84d0f8bee86822bf447cf2f891dab166743"
       },
       "wellbeing": {
        "path": "iching/th/wellbeing.json",
@@ -1368,15 +1368,15 @@
        "path": "iching/en/work.json",
        "rows": 62,
        "items": 62,
-       "bytes": 85424,
-       "sha256": "ae0cea498ffc1d28b508b6714e9db20a58cbfe258fe821dfca733936c78b9212"
+       "bytes": 85494,
+       "sha256": "bb60938ed07671d21eb22e107d40117914bedbee43dddd4ee1404053648247d0"
       },
       "money": {
        "path": "iching/en/money.json",
        "rows": 22,
        "items": 22,
-       "bytes": 29822,
-       "sha256": "19bf4760f1dba87cada186587b324ebd5b794169b94abcb6a725284d6742f079"
+       "bytes": 30035,
+       "sha256": "d9f7766480ca472254a7fb5a70385c623e882fd143c33e491319fd6ee530866e"
       },
       "wellbeing": {
        "path": "iching/en/wellbeing.json",
@@ -1426,15 +1426,15 @@
        "path": "iching/zh/work.json",
        "rows": 62,
        "items": 62,
-       "bytes": 77536,
-       "sha256": "69569976c18380636e6d06317f65b02dcc8ad02e91535d40cb9c07c0e23faefc"
+       "bytes": 77607,
+       "sha256": "8afa926d4f02fdb8af33ed8db0e16d4e3daa3b44648b0adcf898f99c0aeadfd9"
       },
       "money": {
        "path": "iching/zh/money.json",
        "rows": 22,
        "items": 22,
-       "bytes": 27070,
-       "sha256": "bf57af0902eec9e6d709be87c5da86ba9b82e19f27a480eeb8f174cb13f49f46"
+       "bytes": 27158,
+       "sha256": "5bbf41c058afa223f1ea639266781260d729d3df78c836628102b50eaa062e1a"
       },
       "wellbeing": {
        "path": "iching/zh/wellbeing.json",
@@ -1477,15 +1477,15 @@
        "path": "pet/th/overview.json",
        "rows": 51,
        "items": 51,
-       "bytes": 115127,
-       "sha256": "bcde8268ae489156c43e8eec5921dc3c12b21afe4c843666c3904d3719978d85"
+       "bytes": 116037,
+       "sha256": "1db10ace6adf51e6ba9583d0ec084ed24ebaa2b15360fa35db4891514b3dd0d5"
       },
       "love": {
        "path": "pet/th/love.json",
        "rows": 23,
        "items": 23,
-       "bytes": 52125,
-       "sha256": "21a6ce85a7875fcb8729016600e1e3d88941a5b580d8d244d3c2fa5d2ed39ccb"
+       "bytes": 52515,
+       "sha256": "2b422976b4b686b2a7af84fabc08bf8cc9bae602ef35391e3cdd3688ee0e817c"
       },
       "work": {
        "path": "pet/th/work.json",
@@ -1498,22 +1498,22 @@
        "path": "pet/th/money.json",
        "rows": 7,
        "items": 7,
-       "bytes": 17265,
-       "sha256": "a8dd4fb65f73548cf63c5db52e7e55764d6125a5babf5edc19ca51e6b1cae099"
+       "bytes": 17533,
+       "sha256": "5a99405498b019b581319ba495531373d0ffa61d0aa32a9ccc09da860dcf336c"
       },
       "wellbeing": {
        "path": "pet/th/wellbeing.json",
        "rows": 22,
        "items": 22,
-       "bytes": 50775,
-       "sha256": "ea05dd2575f5d4ef50c0cf6c10b1ca9739865afada302e48e87163bc0f2c6bba"
+       "bytes": 51005,
+       "sha256": "b3d3d89866fcaa3ba1d328844cdd227f7e2c9456737a1e360d374acfc20d3175"
       },
       "family": {
        "path": "pet/th/family.json",
        "rows": 28,
        "items": 28,
-       "bytes": 66684,
-       "sha256": "5afaf6ff89c19107671aad0f087ed0e1633f964ddd9f5e6b3f30026cd41f7d99"
+       "bytes": 67211,
+       "sha256": "3c4f6170b26a3bcdb4525cc1305d1f48ea5e0d6c838f0a5fd7795e7b7762226f"
       },
       "study": {
        "path": "pet/th/study.json",
@@ -1535,15 +1535,15 @@
        "path": "pet/en/overview.json",
        "rows": 48,
        "items": 48,
-       "bytes": 59974,
-       "sha256": "1c14f169e4d2f15c07ec69e6497828cc8dce2460d9bc9d79a86546a4736f4c01"
+       "bytes": 60322,
+       "sha256": "3b7551d6e379e411fe87c4d2c72c37a1ef5bb78613658610a1d1d4c03802b6a9"
       },
       "love": {
        "path": "pet/en/love.json",
        "rows": 22,
        "items": 22,
-       "bytes": 27411,
-       "sha256": "a0720caed8d73e83d9ad40a132d1a1c440fc89752b1de06becea0113a10eaea0"
+       "bytes": 27600,
+       "sha256": "18056afde5ec8ba36108faccad3256fa754c7564261834c31527e1b777a5fff7"
       },
       "work": {
        "path": "pet/en/work.json",
@@ -1556,22 +1556,22 @@
        "path": "pet/en/money.json",
        "rows": 6,
        "items": 6,
-       "bytes": 8123,
-       "sha256": "adc496c722bc960450e3de4bb8ba4e1664b4fc3690db8056e5cfe6d45ca12169"
+       "bytes": 8252,
+       "sha256": "46b1a6e2a45fc7315cc42f80d274c318bd999f60f2fbafafb84b4537eab58e10"
       },
       "wellbeing": {
        "path": "pet/en/wellbeing.json",
        "rows": 22,
        "items": 22,
-       "bytes": 28598,
-       "sha256": "e40a58771871b7f2c5f2d31933b399722c3702a4dd3c39d92155cfc8dea01491"
+       "bytes": 28718,
+       "sha256": "09f91b4e077c26fb25b97fd294892d7708c68e1203ca08bfc5f0642be52431d5"
       },
       "family": {
        "path": "pet/en/family.json",
        "rows": 26,
        "items": 26,
-       "bytes": 34380,
-       "sha256": "c177e2b2b378dea24655416ba6c760c0126ba8145ba3719da8c248fd27a153be"
+       "bytes": 34502,
+       "sha256": "4e3f465a04261e2bdcfba9757313b1b63c30b1eb802a4ce133e1ca214857a61b"
       },
       "study": {
        "path": "pet/en/study.json",
@@ -1593,15 +1593,15 @@
        "path": "pet/zh/overview.json",
        "rows": 48,
        "items": 48,
-       "bytes": 55876,
-       "sha256": "156d6e3572c1a91a5098cb6e942e8dfc261af308302f4249089ea394e61e5084"
+       "bytes": 56173,
+       "sha256": "b8c7d47961c386547c4b40c133efe68b009ddaad9a1659078904dd24603850f0"
       },
       "love": {
        "path": "pet/zh/love.json",
        "rows": 22,
        "items": 22,
-       "bytes": 25299,
-       "sha256": "b34982147d8701875c0f46143e8968cb387b163ae25803c8ec90fc3dfa4ef964"
+       "bytes": 25470,
+       "sha256": "e96aa6dce3529ac1bd4a880c25c4a1373029b87486d01bd9ebd4860c923ab017"
       },
       "work": {
        "path": "pet/zh/work.json",
@@ -1614,22 +1614,22 @@
        "path": "pet/zh/money.json",
        "rows": 7,
        "items": 7,
-       "bytes": 8771,
-       "sha256": "503ab375763cdeaecc661f3bf367bed53be934c13b4c528c2f5b6173186a10fa"
+       "bytes": 8867,
+       "sha256": "133cb17ffe59609a4ff18149a1794e221dd3e7c9ca41a47d77bf4973e32f03c1"
       },
       "wellbeing": {
        "path": "pet/zh/wellbeing.json",
        "rows": 22,
        "items": 22,
-       "bytes": 26338,
-       "sha256": "4a1c57181a0ec4c2bf208003b37e7a64b41fb5bb1671b347559f80bc4a0902c7"
+       "bytes": 26431,
+       "sha256": "986f34da834a0f3e5bdcf9114e6fe20cda6bc9534df1c838defb1ee0738c9617"
       },
       "family": {
        "path": "pet/zh/family.json",
        "rows": 26,
        "items": 26,
-       "bytes": 31310,
-       "sha256": "ea94d2c36c2e116dfc8ef1dc16af7372dc227f2c1a1c9bdeb9ba1646c46448a3"
+       "bytes": 31436,
+       "sha256": "1beff0e15b02aba98e99baf64c89e51109dd567ff5793ef3c75d0fb44c688546"
       },
       "study": {
        "path": "pet/zh/study.json",
@@ -1839,8 +1839,8 @@
        "path": "lek7/th/overview.json",
        "rows": 21,
        "items": 21,
-       "bytes": 43036,
-       "sha256": "4df05769f2cb06717e6fea9244b76dac948c090e53987c0addb83fd73ee6035e"
+       "bytes": 43477,
+       "sha256": "f19eaabbf711ab39d43e1e6dbfcf06340c02241157b9992494f18ca0b92361c9"
       },
       "love": {
        "path": "lek7/th/love.json",
@@ -1853,15 +1853,15 @@
        "path": "lek7/th/work.json",
        "rows": 18,
        "items": 18,
-       "bytes": 36649,
-       "sha256": "f2a7f332859538726313fece2970df5e33fc9f86c99e9a15bfb2856079651677"
+       "bytes": 37243,
+       "sha256": "2625c3fa5d0ad38459a0b00029863a4aec2feea02a5269959fc23ea73c9a1b78"
       },
       "money": {
        "path": "lek7/th/money.json",
        "rows": 3,
        "items": 3,
-       "bytes": 6323,
-       "sha256": "f4519dd1a2f12d6f1fa90448c42cfd4a217c7bf71f7be14cc3c495bcdcba9ae5"
+       "bytes": 6725,
+       "sha256": "f638535b0664fb5449302c2d5f4513b288bd929a4b5ded75083cef2da903c0b6"
       },
       "wellbeing": {
        "path": "lek7/th/wellbeing.json",
@@ -1890,8 +1890,8 @@
        "path": "lek7/en/overview.json",
        "rows": 21,
        "items": 21,
-       "bytes": 24823,
-       "sha256": "ada42b5f230ba68c744dff2263101e76387a605e308967136f2f06b2b9691dde"
+       "bytes": 24970,
+       "sha256": "8b7b1baf33bbc0d2cb446af5fc661722c64804d74f0a939336948765d941724a"
       },
       "love": {
        "path": "lek7/en/love.json",
@@ -1904,15 +1904,15 @@
        "path": "lek7/en/work.json",
        "rows": 18,
        "items": 18,
-       "bytes": 21427,
-       "sha256": "8d5e7ac795e4838ba2b2f6170d28cc27620df2f3a4a256683ebc921024956b3a"
+       "bytes": 21617,
+       "sha256": "58d7128ff590ea66364309e4ff72b46570b32f5ce61d31e5778fdc6b43c4e828"
       },
       "money": {
        "path": "lek7/en/money.json",
        "rows": 3,
        "items": 3,
-       "bytes": 3637,
-       "sha256": "df41a9cdc61b9771d970b79a1ecf912e549c749c7a72c2bd9f344ec344da48f1"
+       "bytes": 3812,
+       "sha256": "179bf0561d96dc06e8b53ba52e3228a503d4276bfac3aab05a9db8e5324df6d0"
       },
       "wellbeing": {
        "path": "lek7/en/wellbeing.json",
@@ -1941,43 +1941,43 @@
        "path": "lek7/zh/overview.json",
        "rows": 21,
        "items": 21,
-       "bytes": 22444,
-       "sha256": "797ead4cb536d2a771608e652025552fa7203e9b0ca365261c8055ff334f2c8d"
+       "bytes": 22566,
+       "sha256": "6529a3055b24a9cb6acf205ead409e55be58f8e99fab8c176482bf457b5753b1"
       },
       "love": {
        "path": "lek7/zh/love.json",
        "rows": 6,
        "items": 6,
-       "bytes": 6706,
-       "sha256": "d475804e6c511be19ce0e74d752b67cfe10cc49423ae60a5db27dc71a4764569"
+       "bytes": 6703,
+       "sha256": "ea791e7dd3cf26bff1e80cda685b7aa42e8ea27da1c20d329e25dd0128ca935c"
       },
       "work": {
        "path": "lek7/zh/work.json",
        "rows": 18,
        "items": 18,
-       "bytes": 19011,
-       "sha256": "9742973d54e360fa0a16ebcd909f71633201411235854a9bdf5d47baffa6a1c0"
+       "bytes": 19209,
+       "sha256": "417d8f5bf526c5e34ea742ccc068d75090e4e3b2efecf6ec961228a148344d0a"
       },
       "money": {
        "path": "lek7/zh/money.json",
        "rows": 3,
        "items": 3,
-       "bytes": 3314,
-       "sha256": "fedce9b0ea3879d34249d21edb2ffa3e984bc83639b426ad21f5eaeaa674cf11"
+       "bytes": 3410,
+       "sha256": "0b4a162a7b78e209568b275eee3bb7842a5d6943d0599180fc00877b6b929e4d"
       },
       "wellbeing": {
        "path": "lek7/zh/wellbeing.json",
        "rows": 9,
        "items": 9,
-       "bytes": 9477,
-       "sha256": "e0f88048747568b48fe189117d3ba31b91b6c1f7ef7ff359c6b406d2994bb03b"
+       "bytes": 9474,
+       "sha256": "8640de8265d6aa15a257840b41676b5bfdc7cd7a49732837a90aa86964a37d3a"
       },
       "family": {
        "path": "lek7/zh/family.json",
        "rows": 6,
        "items": 6,
-       "bytes": 6438,
-       "sha256": "c27c16115e365ce51c4e7f53ccab0401a183c00e1f5989539c910dec71f3d2ce"
+       "bytes": 6447,
+       "sha256": "68a25e7629b521d9e75a7cd94c92a1c91db2db3fadf15e03524183c98cefeba2"
       }
      }
     }
@@ -2361,29 +2361,29 @@
        "path": "lifegraph/th/overview.json",
        "rows": 32,
        "items": 32,
-       "bytes": 76257,
-       "sha256": "2658fa2df0d33c9429f7a5df74e6e56e269fd4bd82e7f0fc6845a412e9a79659"
+       "bytes": 76624,
+       "sha256": "0d584e57df92beb6cb024b146a9f0ebca6c262c8f0d8b323e5ba9e8547c99b88"
       },
       "love": {
        "path": "lifegraph/th/love.json",
        "rows": 8,
        "items": 8,
-       "bytes": 18895,
-       "sha256": "67440addbdb27b4782ac18796d3679a669d0082e68fc9ac7f9b3dd2723d5d8f1"
+       "bytes": 19017,
+       "sha256": "443bb11993bf1a5336840ea5a0284344472d3113245d20139b70b11321c09542"
       },
       "work": {
        "path": "lifegraph/th/work.json",
        "rows": 24,
        "items": 24,
-       "bytes": 57887,
-       "sha256": "11b1f1d2f7f49ccad9f829eb29fa77117e3f6625290eaa06061d0432a8afc020"
+       "bytes": 58035,
+       "sha256": "781e82ef949d9dbc53cea9c1b28539df757e9c76c2fc66477738bff73f148d5d"
       },
       "money": {
        "path": "lifegraph/th/money.json",
        "rows": 12,
        "items": 12,
-       "bytes": 29907,
-       "sha256": "b920510736763cd62ec401da99149693ba4f25f1a74bbdbf5177f160273c93bd"
+       "bytes": 30130,
+       "sha256": "035487e9b9bd57e0cb434e2a07c7065c615950ba794742f60e4dcb51d5b7aa14"
       },
       "wellbeing": {
        "path": "lifegraph/th/wellbeing.json",
@@ -2396,8 +2396,8 @@
        "path": "lifegraph/th/family.json",
        "rows": 6,
        "items": 6,
-       "bytes": 14107,
-       "sha256": "a68c1ec8cf5425f891c19b904794a381a800e6b6156c3521f10f402ff3523a75"
+       "bytes": 14321,
+       "sha256": "d2d1e2c27aa545ff9db008068ed5c5548fc268678676600e075c2a8f00675d76"
       },
       "study": {
        "path": "lifegraph/th/study.json",
@@ -2419,29 +2419,29 @@
        "path": "lifegraph/en/overview.json",
        "rows": 32,
        "items": 32,
-       "bytes": 41208,
-       "sha256": "7a7b1b71d32bf65c298fe15c7f3eee1737f29012fc72211726452b9816cb333c"
+       "bytes": 41392,
+       "sha256": "1137108446e507017ff098c67faebf9e37a3c1aeb0beb89235f5d0be4d68c342"
       },
       "love": {
        "path": "lifegraph/en/love.json",
        "rows": 8,
        "items": 8,
-       "bytes": 10224,
-       "sha256": "3097ca4151607360a0ddbb0ab113f98f2d2cb5d004a1bba0f417c99acea4a0d2"
+       "bytes": 10291,
+       "sha256": "73db4ce0e901482dc5d272bd3dc1219a9ea9135ff5b5edc936ce8258892045d4"
       },
       "work": {
        "path": "lifegraph/en/work.json",
        "rows": 24,
        "items": 24,
-       "bytes": 32047,
-       "sha256": "0ec1a01215d190b18fa1b1ca78c9ae9514be1ac567424aea36ce2757ac5cab3f"
+       "bytes": 32118,
+       "sha256": "3ccd2c5294628de87a160b93c54322bfe77f58ceacae7961cc124915b6610d2f"
       },
       "money": {
        "path": "lifegraph/en/money.json",
        "rows": 12,
        "items": 12,
-       "bytes": 16302,
-       "sha256": "a2a4ef9953d442d47620cbee6332a7867cde05a8567898182789d7e535f36d57"
+       "bytes": 16446,
+       "sha256": "308615c4b4c6d6017daaed6f46d460b05076505856cfcc2bc25ebc0a7859cd1d"
       },
       "wellbeing": {
        "path": "lifegraph/en/wellbeing.json",
@@ -2454,8 +2454,8 @@
        "path": "lifegraph/en/family.json",
        "rows": 6,
        "items": 6,
-       "bytes": 7717,
-       "sha256": "d9d305439c39cb1db7eeeb2e8f4761eedc945af86db82707489df6214f131572"
+       "bytes": 7812,
+       "sha256": "da9c8a33f3b235523570792fa5f2ed6aff4905ccdd88c558a5ebf0b922864473"
       },
       "study": {
        "path": "lifegraph/en/study.json",
@@ -2477,43 +2477,43 @@
        "path": "lifegraph/zh/overview.json",
        "rows": 32,
        "items": 32,
-       "bytes": 35979,
-       "sha256": "d8d72488523244c37572145123af6e75d781c81e5198f244130429078220347e"
+       "bytes": 36165,
+       "sha256": "40a5cf4e22428fb50f2857496bb678ca4b521f8ba955ef52a4494d9d1c9befa0"
       },
       "love": {
        "path": "lifegraph/zh/love.json",
        "rows": 8,
        "items": 8,
-       "bytes": 8770,
-       "sha256": "d255d6a207757cf5bcae7f345d4cea8f5e3e08ea42134fbf417a334af4e7045e"
+       "bytes": 8835,
+       "sha256": "65067423303be5b1d8026a94892453870ff105f6ff06ecab30ea8ae5f07032c4"
       },
       "work": {
        "path": "lifegraph/zh/work.json",
        "rows": 24,
        "items": 24,
-       "bytes": 27614,
-       "sha256": "af42f89005601450ef7873f4ac89aaa632ba876598936109855dcd1f28457594"
+       "bytes": 27690,
+       "sha256": "499fccbc3c4e73de9ec8c89a115198eaf43f1d1764d5e5548123da9bb96aa2ef"
       },
       "money": {
        "path": "lifegraph/zh/money.json",
        "rows": 12,
        "items": 12,
-       "bytes": 14123,
-       "sha256": "172bfd529584243c607c9f20c2f56f1eefa22ab9c99e676ff9fd621fbbc2004c"
+       "bytes": 14258,
+       "sha256": "ba8373d79183e46d215258d86795ef8021a26ef57842b2059b2f09e6d1fda5ba"
       },
       "wellbeing": {
        "path": "lifegraph/zh/wellbeing.json",
        "rows": 11,
        "items": 11,
-       "bytes": 12578,
-       "sha256": "3fe0d1d434ac8dc4e38b41671197c9814c7e1311994df280731526383cb9db5d"
+       "bytes": 12581,
+       "sha256": "28b601f3d81d31ff802e37657dbd0d4a791527ebd5f786d5c0def4e649c49b45"
       },
       "family": {
        "path": "lifegraph/zh/family.json",
        "rows": 6,
        "items": 6,
-       "bytes": 6736,
-       "sha256": "8cffb7b039cea36b0ef647ac26cf7dece4011487b73f4d96d22b84c01b9189f8"
+       "bytes": 6823,
+       "sha256": "49fdf944b9724f9a2a5a2f82931d4d8e90bf4a312bd1d1f8b011ee4f2c8f4f35"
       },
       "study": {
        "path": "lifegraph/zh/study.json",
@@ -2904,15 +2904,15 @@
        "path": "compatn/th/overview.json",
        "rows": 49,
        "items": 49,
-       "bytes": 109170,
-       "sha256": "75cbb32a0fa75a3196e084290bca5119ffa4dd9e08e6cbd231e24abf74c72a52"
+       "bytes": 109366,
+       "sha256": "e9591862860750102d728b70695be8dff757409b4bcbad8b4ef731b2a96c19ca"
       },
       "love": {
        "path": "compatn/th/love.json",
        "rows": 30,
        "items": 30,
-       "bytes": 66757,
-       "sha256": "d36eaea56a429fc63c261f889eee7f861e3db8badd8f22a44b00477745d2f31a"
+       "bytes": 67321,
+       "sha256": "15911e228577de046dc8dee14a50935ef439944e75f19a323220f62df6a6f1b4"
       },
       "work": {
        "path": "compatn/th/work.json",
@@ -2925,8 +2925,8 @@
        "path": "compatn/th/money.json",
        "rows": 13,
        "items": 13,
-       "bytes": 31048,
-       "sha256": "3c3a7c4ba6d5c0c40dd8bfc0dfb7834e7eb9a0c03b203bddcdda37ef512ddd7e"
+       "bytes": 31163,
+       "sha256": "a65ec0a8a1c1c8cef3df45415c4d93d8d7c6f3f732f5611af6e7b87337e2cc72"
       },
       "wellbeing": {
        "path": "compatn/th/wellbeing.json",
@@ -2939,8 +2939,8 @@
        "path": "compatn/th/family.json",
        "rows": 29,
        "items": 29,
-       "bytes": 65811,
-       "sha256": "147f93742a5a6818a2cc6d5276c76bdb4979a56310e8065036f2ab9787a3bbde"
+       "bytes": 66701,
+       "sha256": "34b4dff63485606863ae9ad66b1904052696faa7f3990b74d7fc27f24273024a"
       },
       "study": {
        "path": "compatn/th/study.json",
@@ -2962,15 +2962,15 @@
        "path": "compatn/en/overview.json",
        "rows": 49,
        "items": 49,
-       "bytes": 60508,
-       "sha256": "f0c166fb54d20e65ba3dcc61ec76e187f5a55ad690ff30f6534e1699f727da12"
+       "bytes": 60590,
+       "sha256": "3437e9940a13f3e7f794fbbaa7c4c404f5888cb3a73329646233bb64bda6e359"
       },
       "love": {
        "path": "compatn/en/love.json",
        "rows": 30,
        "items": 30,
-       "bytes": 36094,
-       "sha256": "c37eef2306a20bb579f084ad8e8faf9f5c52316749ca7508fcf006a4ab656d8f"
+       "bytes": 36328,
+       "sha256": "de17c9242c15ba981924ca9503e4addff7c0097ec548b3b5411edcb07a9eb3a5"
       },
       "work": {
        "path": "compatn/en/work.json",
@@ -2983,8 +2983,8 @@
        "path": "compatn/en/money.json",
        "rows": 13,
        "items": 13,
-       "bytes": 17228,
-       "sha256": "e94e8b8823446f08cfcd25120a9bb64795f8f584329d3f0c6ba04459364c8e74"
+       "bytes": 17244,
+       "sha256": "bf5954b1c6212bc438196982dbde6c03b7e2e83028f68f7c4c2f10cbaad44038"
       },
       "wellbeing": {
        "path": "compatn/en/wellbeing.json",
@@ -2997,8 +2997,8 @@
        "path": "compatn/en/family.json",
        "rows": 29,
        "items": 29,
-       "bytes": 36144,
-       "sha256": "3b5388b6735468be5ea030d7a7acad92fa277d3713adbb08e80c70bd643544a2"
+       "bytes": 36549,
+       "sha256": "89fd44bf13c196ce1087b4134f301b9d8ae4caf5c6252e07bb4e0ae241ba378d"
       },
       "study": {
        "path": "compatn/en/study.json",
@@ -3020,29 +3020,29 @@
        "path": "compatn/zh/overview.json",
        "rows": 49,
        "items": 49,
-       "bytes": 55770,
-       "sha256": "0eb13fae434aa9e46606fd4f8930e31956a8ac9a8bcafc29385fbf5bc70e73ad"
+       "bytes": 55875,
+       "sha256": "ed8c3e671eb9e2446f94eca1f70ce85314edb5c5e7f250a8ffeeddae430c54db"
       },
       "love": {
        "path": "compatn/zh/love.json",
        "rows": 30,
        "items": 30,
-       "bytes": 34136,
-       "sha256": "4e7219de23aea313f9b297d544ee57157636f5929f6b917d14fbe9af6c074105"
+       "bytes": 34382,
+       "sha256": "590bd2500a9d83e9063793ca3695df0196a916e0096785301e7b07d73190ffa9"
       },
       "work": {
        "path": "compatn/zh/work.json",
        "rows": 18,
        "items": 18,
-       "bytes": 20603,
-       "sha256": "ca098419334e3812367a2b0776eac00a7d2721d6b9776e247c6b000e8f0d67b4"
+       "bytes": 20615,
+       "sha256": "7f9c63c6c348e85ba1365b1f1e3936ea63f4c45a71a31c18c9f969bae4ca0b0d"
       },
       "money": {
        "path": "compatn/zh/money.json",
        "rows": 13,
        "items": 13,
-       "bytes": 15547,
-       "sha256": "a0033578b3bf78e6794d60c378d68d3faf8063ceacbfc02023ae5455d761f523"
+       "bytes": 15628,
+       "sha256": "edbac6e0ccd425d85235e91e900012351de22c6af2b2b441c53d347e125dc7d6"
       },
       "wellbeing": {
        "path": "compatn/zh/wellbeing.json",
@@ -3055,15 +3055,15 @@
        "path": "compatn/zh/family.json",
        "rows": 29,
        "items": 29,
-       "bytes": 33064,
-       "sha256": "c576423a86db3c9481d6a2269a7c70d354672c3e2314daf76d64d2357e1983c2"
+       "bytes": 33328,
+       "sha256": "5b6c7f8c20f12d7cbca9806076702becf62e5ca665343f943dd77c423c87ec87"
       },
       "study": {
        "path": "compatn/zh/study.json",
        "rows": 3,
        "items": 3,
-       "bytes": 3382,
-       "sha256": "23ef641e3f6dcd332f4dc94618916786174df197984cb74bd74f7bbd56f9aad7"
+       "bytes": 3388,
+       "sha256": "c05a82c9349ed2264a62fcefc5b6970969a0aca7ffa41a152b9865cd8a635314"
       }
      }
     }
@@ -3434,7 +3434,7 @@
  },
  "totals": {
   "rows": 18964,
-  "bytes": 33079958,
+  "bytes": 33102290,
   "status": {
    "draft": 18964
   }
