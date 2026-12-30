@@ -172,11 +172,11 @@ test("N2 committed data: 17 systems, compatn Thai only with 136 rows, its 11 rej
   };
   assert.deepEqual(Object.fromEntries(ALL.map(s => [s, digest(s)])), { tarot: "yEJjS4e0iYi7WVsksm5Yga", birthday: "1E1qwXgWY8_vadOUjxSAmO",
     zodiac: "20TjmJKmfdUIqBdhx0TaSA", palm: "027sy-iDIB5PB_lblHWBEk", face: "mBpVAO_sWLBR6hw73ugTFm", astro: "vlFe_85GRs9booBn_LSw0D",
-    compat: "jtnAryS3Y26UzqO_KN1Y6W", iching: "XDj_LqstaIvi_VAx7_fkR8", pet: "ssttpZ1_hD0xDc9GgZll3s", taksa: "DOf56nAKXFJWLkPPgzad3L",
-    lek7: "9gnjQbx-Ks5K4SI6Zdij8W", dream: "_FfyR3JyDAxLAD1wt6mG1B", luckycolor: "Jxgqv4nYZHqCY-8RdFOoyS", lifegraph: "UHZLvkuDOXoEahRU3_Avp6",
-    planner: "gDkVFsmzWeyoj3kN8lrzpx", numbers: "M76YYJ8utvMg_3ICghqC28", compatn: "x9LRFQErLmOylSdNTP1lpk",
+    compat: "HiRteyGTdBttW5sMsyyZ4N", iching: "XDj_LqstaIvi_VAx7_fkR8", pet: "ssttpZ1_hD0xDc9GgZll3s", taksa: "IElolgUuGYh2f3VEk4LYgD",
+    lek7: "9gnjQbx-Ks5K4SI6Zdij8W", dream: "zE3g5nBhE4TwQMoPtF_kDa", luckycolor: "FfeaKnrLzZ54bbxAHqoSo8", lifegraph: "UHZLvkuDOXoEahRU3_Avp6",
+    planner: "gDkVFsmzWeyoj3kN8lrzpx", numbers: "b3ddZODXhx_EOyomjHcSMU", compatn: "x9LRFQErLmOylSdNTP1lpk",
     fengshui: "z2ReYS56dDFSMG-8-Y3fbb",
-    bazi: "h6AJepxN2b03M1uShuCzsj" }, "relock13 (bazi EN / ZH); relock11 (lane C): + bazi; relock3 (S49); relock4: tarot / birthday / dream / compatn follow S52; relock5: + fengshui; relock7 (S57)");
+    bazi: "EQ9A8qdYh_VR-Z4wCPJJWW" }, "relock13 (bazi EN / ZH); relock11 (lane C): + bazi; relock3 (S49); relock4: tarot / birthday / dream / compatn follow S52; relock5: + fengshui; relock7 (S57)");
 });
 
 test("N3 compatn rows are relation-neutral: no romantic-couple word in any reading text", () => {

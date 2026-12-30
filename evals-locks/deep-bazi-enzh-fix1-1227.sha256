@@ -13,3 +13,8 @@ df4c0954f7b17f6a79f4f6ba54a4b7f5d0c087596f1f9a3a4acb4d977b26722c  relock7/REASON
 481913c0b895ed56fd7c88ba50779a75678f061fb46964aadf1045e822a73bb7  relock8/REASON.txt
 0357aeee337b973d9c7849a81181d0884ee1a0cee9b30f627e205151598a2046  tests/unit/deep-bazi-enzh-fix1-1227.test.js  # repo file (same commit as lock 2026-12-30T06:20:47Z; field: ~/LENSIQ-field/evals/deep-bazi-enzh-fix1-1227/relock8/tests/unit/deep-bazi-enzh-fix1-1227.test.js)
 # RE-LOCK relock8 (2026-12-30, lane accept-1230, owner approval 29 Dec Tum PARKED 235): value only; full reason: ~/LENSIQ-field/evals/deep-bazi-enzh-fix1-1227/relock8/REASON.txt
+# locked 2026-12-30T07:02:10Z (tools/eval-guard.mjs lock, 2 files)
+f67681427a9fb859d275197b5dabdd51edf7a34fe2ba1dd71ca8fca431f11cdc  relock9/tests/unit/deep-bazi-enzh-fix1-1227.test.js
+cf5f30397bd7ad8677541ecad3ef4f534315644254490c99d3a0eae6ea30dfd4  relock9/REASON.txt
+f67681427a9fb859d275197b5dabdd51edf7a34fe2ba1dd71ca8fca431f11cdc  tests/unit/deep-bazi-enzh-fix1-1227.test.js  # repo file (same commit as lock 2026-12-30T07:02:10Z; field: ~/LENSIQ-field/evals/deep-bazi-enzh-fix1-1227/relock9/tests/unit/deep-bazi-enzh-fix1-1227.test.js)
+# RE-LOCK relock9 (2026-12-30, lane accept2-1230, owner approval 29 Dec Tum PARKED 235): value only; full reason: ~/LENSIQ-field/evals/deep-bazi-enzh-fix1-1227/relock9/REASON.txt

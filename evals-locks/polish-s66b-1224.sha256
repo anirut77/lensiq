@@ -43,3 +43,8 @@ ab32d32cdfcc5f6932c576fa0ab273ad9ad6932e3517027d5b759777db186697  relock13/tests
 b2a5b56f4d37740674df76878e138e623b5b0ecdab0694e475a7659a7058d3f5  relock13/REASON.txt
 ab32d32cdfcc5f6932c576fa0ab273ad9ad6932e3517027d5b759777db186697  tests/unit/polish-s66b-1224.test.js  # repo file (same commit as lock 2026-12-30T06:20:49Z; field: ~/LENSIQ-field/evals/polish-s66b-1224/relock13/tests/unit/polish-s66b-1224.test.js)
 # RE-LOCK relock13 (2026-12-30, lane accept-1230, owner approval 29 Dec Tum PARKED 235): value only; full reason: ~/LENSIQ-field/evals/polish-s66b-1224/relock13/REASON.txt
+# locked 2026-12-30T07:02:12Z (tools/eval-guard.mjs lock, 2 files)
+201542c779f8d1752c741192e609e24167d66ee5dd993eddd4bdab9e7b921e93  relock14/tests/unit/polish-s66b-1224.test.js
+f6a1531f721a1a35386a43861ec4cd41809d5bf38be36a787bcd965949943672  relock14/REASON.txt
+201542c779f8d1752c741192e609e24167d66ee5dd993eddd4bdab9e7b921e93  tests/unit/polish-s66b-1224.test.js  # repo file (same commit as lock 2026-12-30T07:02:12Z; field: ~/LENSIQ-field/evals/polish-s66b-1224/relock14/tests/unit/polish-s66b-1224.test.js)
+# RE-LOCK relock14 (2026-12-30, lane accept2-1230, owner approval 29 Dec Tum PARKED 235): value only; full reason: ~/LENSIQ-field/evals/polish-s66b-1224/relock14/REASON.txt

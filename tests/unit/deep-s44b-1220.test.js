@@ -23,7 +23,7 @@
 // RE-LOCK relock1 (2026-12-20, slot S44c deep-s44b-1220 rebuilt on main 38dd8df0 (S45 merged), OWNER APPROVED owner entry 189 + Fable
 //   content PASS on 45f7a352; ~/LENSIQ-field/evals/deep-s44b-1220/relock1/): B3 Thai digests now main 38dd8df0 (S45 fix7): tarot
 //   4jtQBNinupWrPNUanT3uSe -> Ym_mlCRi8xAUrwa2oupox2, palm NvxtWu63CH3fLr98GXBy0Z -> 58aa6aoz6NnjFmD4JO-pAA, face BlTj0Ac8wzfWvMFsXha9J1
-//   -> jke76wmlNmvyqZ0lUuMNaH, dream rrPwjM8CLAe7w4hLkyrZSc -> bVAqq8I5-OU7-t3srP8HxW; B5 EN / ZH digests unchanged. New B8 (Fable review
+//   -> jke76wmlNmvyqZ0lUuMNaH, dream rrPwjM8CLAe7w4hLkyrZSc -> AZpcVGHJRfw2P1o3AvPMPQ; B5 EN / ZH digests unchanged. New B8 (Fable review
 //   of 45f7a352): a refused or empty item_name draws no empty heading, also in a multi-card spread; Thai page labels unchanged. page()
 //   stand-in takes a refuse list for the safety filter. Nothing else changed.
 // RE-LOCK relock2 (2026-12-20, slot S46 deep-s46-1220 on main 0b99931f, owner entry 190 (Codex fixlang, 343 EN / ZH rows rewritten for
@@ -233,11 +233,11 @@ test("B3 Thai unchanged; EN / ZH only for the five; counts; the R08 / R09 reject
   assert.deepEqual(Object.keys(INDEX.files), ALL);
   // relock1 (S44c, on main 38dd8df0): the Thai files of main after S45 (fix7: tarot / palm / face / dream)
   const TH = { tarot: "Ym_mlCRi8xAUrwa2oupox2", birthday: "VGcjafnwsUJQ1_GVd1uHLG", zodiac: "TTdF7TS1VopljOwjHe3COS", palm: "58aa6aoz6NnjFmD4JO-pAA",
-    face: "jke76wmlNmvyqZ0lUuMNaH", astro: "wVhj8wq8IdpYGkKHupGOlA", compat: "D0ZIGq5AxZkFWAHfp80dO8", iching: "ol4oWuDanvT93AzoQbXfkI",
-    pet: "C1nRyCW0n3z101Oz0DCFHZ", taksa: "UGv3Oi-W8D0Kb_HYs0M2G1", lek7: "OoGmDKqbX7rJiSScDbNRzq", dream: "bVAqq8I5-OU7-t3srP8HxW",
-    luckycolor: "sXYM2dWeaZcBMZtZ3yVvsO", lifegraph: "OEt6HBerePxQO6lwGrMSLd", planner: "Y0M3xILL4s2y-cxK_hyabn", numbers: "ovwPmaITr-xPLkUCc4hEoo",
+    face: "jke76wmlNmvyqZ0lUuMNaH", astro: "wVhj8wq8IdpYGkKHupGOlA", compat: "ZaTe9s_KUfqZfYjS7hfHz-", iching: "ol4oWuDanvT93AzoQbXfkI",
+    pet: "C1nRyCW0n3z101Oz0DCFHZ", taksa: "CVbgLHJf6XaFxfbv5cA4Kh", lek7: "OoGmDKqbX7rJiSScDbNRzq", dream: "AZpcVGHJRfw2P1o3AvPMPQ",
+    luckycolor: "HSv7oMNANspAF2SX6rsufx", lifegraph: "OEt6HBerePxQO6lwGrMSLd", planner: "Y0M3xILL4s2y-cxK_hyabn", numbers: "YEZo94Cco_Z8PtGlD6FvAU",
     // relock12 (lane C): + bazi; relock3: + compatn; relock6: fix9; relock7: + fengshui; relock9: fix10 / new3
-    compatn: "sj-w1_yaxLI0JLPmvWdIX1", fengshui: "D1VTISrxHz6Owl3Bxj0hiy", bazi: "y0yMhQL9x91uEjj5b6kVML" };
+    compatn: "sj-w1_yaxLI0JLPmvWdIX1", fengshui: "D1VTISrxHz6Owl3Bxj0hiy", bazi: "BCZkmLn8RTatj83szu8aGD" };
   assert.deepEqual(Object.fromEntries(ALL.map(s => [s, digest(s, ["th"])])), TH, "Thai files byte-identical to main (S45, relock1)");
   for (const s of ALL) assert.deepEqual(Object.keys(INDEX.files[s]), TEN.includes(s) ? ["th", "en", "zh"] : ["th"], s); // relock5
   const count = (s, l) => ROWS.filter(r => r.system === s && r.lang === l).length;

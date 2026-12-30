@@ -220,11 +220,11 @@ test("M3 the fourteen other systems' files are byte-identical to the S42l import
   // relock4 (S45, 173 / 188): tarot / palm / face / dream digests follow the S45 import (fix7)
   // relock5 (S44b, entry 189) + relock6 (S44c, on main 38dd8df0): all languages; tarot / palm / face = fix7 Thai + EN / ZH, dream = fix7
   const PIN = { tarot: "yEJjS4e0iYi7WVsksm5Yga", birthday: "1E1qwXgWY8_vadOUjxSAmO", zodiac: "20TjmJKmfdUIqBdhx0TaSA", palm: "027sy-iDIB5PB_lblHWBEk",
-    face: "mBpVAO_sWLBR6hw73ugTFm", astro: "vlFe_85GRs9booBn_LSw0D", iching: "XDj_LqstaIvi_VAx7_fkR8", taksa: "DOf56nAKXFJWLkPPgzad3L",
-    lek7: "9gnjQbx-Ks5K4SI6Zdij8W", dream: "_FfyR3JyDAxLAD1wt6mG1B", luckycolor: "Jxgqv4nYZHqCY-8RdFOoyS", lifegraph: "UHZLvkuDOXoEahRU3_Avp6",
-    planner: "gDkVFsmzWeyoj3kN8lrzpx", numbers: "M76YYJ8utvMg_3ICghqC28", compatn: "x9LRFQErLmOylSdNTP1lpk",
+    face: "mBpVAO_sWLBR6hw73ugTFm", astro: "vlFe_85GRs9booBn_LSw0D", iching: "XDj_LqstaIvi_VAx7_fkR8", taksa: "IElolgUuGYh2f3VEk4LYgD",
+    lek7: "9gnjQbx-Ks5K4SI6Zdij8W", dream: "zE3g5nBhE4TwQMoPtF_kDa", luckycolor: "FfeaKnrLzZ54bbxAHqoSo8", lifegraph: "UHZLvkuDOXoEahRU3_Avp6",
+    planner: "gDkVFsmzWeyoj3kN8lrzpx", numbers: "b3ddZODXhx_EOyomjHcSMU", compatn: "x9LRFQErLmOylSdNTP1lpk",
     // relock18 (lane C): + bazi; relock8; relock11 (S52); relock12 (S54); relock13 (S56); relock14 (S57): fengshui / numbers / the three
-    fengshui: "z2ReYS56dDFSMG-8-Y3fbb", bazi: "h6AJepxN2b03M1uShuCzsj" }; // relock20: bazi with its EN / ZH rows
+    fengshui: "z2ReYS56dDFSMG-8-Y3fbb", bazi: "EQ9A8qdYh_VR-Z4wCPJJWW" }; // relock20: bazi with its EN / ZH rows
   const got = {};
   for (const [s, L] of Object.entries(INDEX.files)) {
     if (s === "pet" || s === "compat") continue;

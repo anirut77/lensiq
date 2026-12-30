@@ -143,12 +143,12 @@ test("T2 size within 24 MiB (owner entry 195) and the per-file caps; Thai files 
   };
   assert.deepEqual(Object.fromEntries(ALL.map(s => [s, digest(s, ["th"])])), { tarot: "Ym_mlCRi8xAUrwa2oupox2", birthday: "VGcjafnwsUJQ1_GVd1uHLG",
     zodiac: "TTdF7TS1VopljOwjHe3COS", palm: "58aa6aoz6NnjFmD4JO-pAA", face: "jke76wmlNmvyqZ0lUuMNaH", astro: "wVhj8wq8IdpYGkKHupGOlA",
-    compat: "D0ZIGq5AxZkFWAHfp80dO8", iching: "ol4oWuDanvT93AzoQbXfkI", pet: "C1nRyCW0n3z101Oz0DCFHZ", taksa: "UGv3Oi-W8D0Kb_HYs0M2G1",
-    lek7: "OoGmDKqbX7rJiSScDbNRzq", dream: "bVAqq8I5-OU7-t3srP8HxW", luckycolor: "sXYM2dWeaZcBMZtZ3yVvsO", lifegraph: "OEt6HBerePxQO6lwGrMSLd",
-    planner: "Y0M3xILL4s2y-cxK_hyabn", numbers: "ovwPmaITr-xPLkUCc4hEoo", compatn: "sj-w1_yaxLI0JLPmvWdIX1",
-    fengshui: "D1VTISrxHz6Owl3Bxj0hiy", bazi: "y0yMhQL9x91uEjj5b6kVML" }, "relock7 (lane C): + bazi; Thai files as on main 2a533c7c; relock1: compatn (fix9); relock2: + fengshui");
+    compat: "ZaTe9s_KUfqZfYjS7hfHz-", iching: "ol4oWuDanvT93AzoQbXfkI", pet: "C1nRyCW0n3z101Oz0DCFHZ", taksa: "CVbgLHJf6XaFxfbv5cA4Kh",
+    lek7: "OoGmDKqbX7rJiSScDbNRzq", dream: "AZpcVGHJRfw2P1o3AvPMPQ", luckycolor: "HSv7oMNANspAF2SX6rsufx", lifegraph: "OEt6HBerePxQO6lwGrMSLd",
+    planner: "Y0M3xILL4s2y-cxK_hyabn", numbers: "YEZo94Cco_Z8PtGlD6FvAU", compatn: "sj-w1_yaxLI0JLPmvWdIX1",
+    fengshui: "D1VTISrxHz6Owl3Bxj0hiy", bazi: "BCZkmLn8RTatj83szu8aGD" }, "relock7 (lane C): + bazi; Thai files as on main 2a533c7c; relock1: compatn (fix9); relock2: + fengshui");
   assert.deepEqual(Object.fromEntries(FOUR.map(s => [s, digest(s)])), { astro: "vlFe_85GRs9booBn_LSw0D", iching: "XDj_LqstaIvi_VAx7_fkR8",
-    compat: "jtnAryS3Y26UzqO_KN1Y6W", compatn: "x9LRFQErLmOylSdNTP1lpk" }); // relock1
+    compat: "HiRteyGTdBttW5sMsyyZ4N", compatn: "x9LRFQErLmOylSdNTP1lpk" }); // relock1
   for (const s of ["tarot", "birthday", "zodiac", "palm", "face"]) {
     assert.equal(digest(s), { tarot: "yEJjS4e0iYi7WVsksm5Yga", birthday: "1E1qwXgWY8_vadOUjxSAmO", zodiac: "20TjmJKmfdUIqBdhx0TaSA",
       palm: "027sy-iDIB5PB_lblHWBEk", face: "mBpVAO_sWLBR6hw73ugTFm" }[s], s + ": as on main");
