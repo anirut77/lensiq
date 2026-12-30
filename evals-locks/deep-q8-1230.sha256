@@ -1,0 +1,3 @@
+# locked 2026-12-30T01:52:16Z (tools/eval-guard.mjs lock, 2 files)
+bbda1d0658fc3d4a3a97e56b2a50b5173309fa832b8a85e8932caed2c9f9b4d7  tests/unit/deep-q8-1230.test.js
+bd161dc64980bd135458dd7e374e25100dbcaa396c4f103f2e12f834b9875a27  tests/unit/deep-q8-1230.data.json
