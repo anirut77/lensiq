@@ -1,3 +1,10 @@
 # locked 2026-12-30T01:52:16Z (tools/eval-guard.mjs lock, 2 files)
 bbda1d0658fc3d4a3a97e56b2a50b5173309fa832b8a85e8932caed2c9f9b4d7  tests/unit/deep-q8-1230.test.js
 bd161dc64980bd135458dd7e374e25100dbcaa396c4f103f2e12f834b9875a27  tests/unit/deep-q8-1230.data.json
+# locked 2026-12-30T02:19:06Z (tools/eval-guard.mjs lock, 3 files)
+bbda1d0658fc3d4a3a97e56b2a50b5173309fa832b8a85e8932caed2c9f9b4d7  relock1/tests/unit/deep-q8-1230.test.js
+6b24fe26c9ca9efe31e9226eeb8ee6deb4d775273195256834d9ddb6219db873  relock1/tests/unit/deep-q8-1230.data.json
+9e9aa1f2bafe87865c50be06f67db974d4278922d6f6000e0319a55b4cd92b8f  relock1/REASON.txt
+bbda1d0658fc3d4a3a97e56b2a50b5173309fa832b8a85e8932caed2c9f9b4d7  tests/unit/deep-q8-1230.test.js  # repo file (same commit as lock 2026-12-30T02:19:06Z; field: ~/LENSIQ-field/evals/deep-q8-1230/relock1/tests/unit/deep-q8-1230.test.js)
+6b24fe26c9ca9efe31e9226eeb8ee6deb4d775273195256834d9ddb6219db873  tests/unit/deep-q8-1230.data.json  # repo file (same commit as lock 2026-12-30T02:19:06Z; field: ~/LENSIQ-field/evals/deep-q8-1230/relock1/tests/unit/deep-q8-1230.data.json)
+# RE-LOCK relock1 (2026-12-30, lane Q8, own-lane correction before first push, no owner approval needed): data file follows the final import; full reason: ~/LENSIQ-field/evals/deep-q8-1230/relock1/REASON.txt

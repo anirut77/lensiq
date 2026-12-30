@@ -736,7 +736,7 @@
 "face.nose.tube.work.na": "time_hint",
 "face.nose.tube.work.na.en": "time_hint",
 "face.nose.tube.work.na.zh": "time_hint",
-"face.palace.caibo.high.money.na": "actions",
+"face.palace.caibo.high.money.na": "actions,time_hint",
 "face.palace.caibo.high.money.na.en": "actions",
 "face.palace.caibo.high.money.na.zh": "actions",
 "face.palace.caibo.high.overview.na": "actions",
@@ -1114,6 +1114,7 @@
 "fengshui.room.living.S.s6.family.na.en": "time_hint",
 "fengshui.room.living.SE.s8.money.na": "actions",
 "fengshui.room.living.SE.s8.money.na.en": "actions",
+"fengshui.room.living.SE.s8.money.na.zh": "actions",
 "fengshui.room.living.W.s9.work.na": "time_hint",
 "fengshui.room.living.W.s9.work.na.en": "time_hint",
 "fengshui.room.living.W.s9.work.na.zh": "time_hint",
@@ -2529,21 +2530,6 @@
 },
 "restore": [
 [
-"astro.asc.9.money.na",
-"actions",
-"cq06rlKj4LdsvPEJ9Jo5Gi"
-],
-[
-"astro.asc.9.money.na.en",
-"actions",
-"O2xqO1tbuBCs2Jnoq7475U"
-],
-[
-"astro.asc.9.money.na.zh",
-"actions",
-"rVjQ0FTRH5_foaNfOL3ejj"
-],
-[
 "astro.day.house.1.money.na.en",
 "actions",
 "uAFm6Pyei14d94D_lldX9g"
@@ -2564,21 +2550,6 @@
 "sDCklgpxBaUYuKC37jyQmX"
 ],
 [
-"astro.day.sun.11.money.na",
-"actions",
-"-xQU8Xak_fIjELn6Iy6Nvc"
-],
-[
-"astro.day.sun.11.money.na.en",
-"actions",
-"ajfQnMES3ikikuUKwDo2oH"
-],
-[
-"astro.day.sun.11.money.na.zh",
-"actions",
-"09eWzpFoefVF_8vBlebtfs"
-],
-[
 "astro.day.sun.5.money.na.en",
 "actions",
 "GY3E_237Mx--tAOFtp9nQo"
@@ -2592,21 +2563,6 @@
 "astro.day.sun.9.money.na",
 "actions",
 "rguCSutc-p--rculjgivIr"
-],
-[
-"astro.day.sun.9.money.na",
-"time_hint",
-"nY6HcFnwZTGbi6qgUlRtqA"
-],
-[
-"astro.day.sun.9.money.na.en",
-"time_hint",
-"0_ORaC6t3z69VC1t-kXDVh"
-],
-[
-"astro.day.sun.9.money.na.zh",
-"time_hint",
-"J7TFduUFwPH8xlfaA_nUrk"
 ],
 [
 "astro.el.earth.money.na.en",
@@ -2649,21 +2605,6 @@
 "aY4gv7852q_VexUBYAkRcw"
 ],
 [
-"bazi.luck.peer.money.na",
-"actions",
-"5pa5tEfF805nZjoiXeJZN8"
-],
-[
-"bazi.luck.peer.money.na.en",
-"actions",
-"pbRrZUnyr_I-BGex8C5k54"
-],
-[
-"bazi.luck.peer.money.na.zh",
-"actions",
-"UmrF2fFGd_aCwnBZrPIkQe"
-],
-[
 "birthday.thai.day.2.money.na",
 "actions",
 "ivesh7Z2uoxVZjJyGDcpzr"
@@ -2672,26 +2613,6 @@
 "birthday.thai.day.4.money.na.zh",
 "actions",
 "-2VNrAcmO5gW6zenQ1_mBE"
-],
-[
-"birthday.thai.day.5.money.na",
-"actions",
-"shIPQ2W1Y8kE2hIRIX3_hQ"
-],
-[
-"birthday.thai.day.5.money.na.en",
-"actions",
-"JIOwhESMt-j6w0Lv1qqkyE"
-],
-[
-"birthday.thai.day.5.money.na.zh",
-"actions",
-"CrVSUcKTomAputH6XGVQl7"
-],
-[
-"birthday.thai.day.6.money.na",
-"actions",
-"DjbesLMJ6y4J-sdBPXUQz8"
 ],
 [
 "birthday.thai.day.6.money.na",
@@ -2705,11 +2626,6 @@
 ],
 [
 "birthday.thai.day.6.money.na.en",
-"actions",
-"DFk4iKLnSeKIGD0JwYlIo_"
-],
-[
-"birthday.thai.day.6.money.na.en",
 "deep_points",
 "I-6xR6yjr5jUHMkB1_LYuA"
 ],
@@ -2720,103 +2636,13 @@
 ],
 [
 "birthday.thai.day.6.money.na.zh",
-"actions",
-"bUikHAc7oNFW4LpfUy4eXx"
-],
-[
-"birthday.thai.day.6.money.na.zh",
 "deep_points",
 "wt9HDcnCipa9_bPqlZ35UM"
-],
-[
-"compat.CAT.money.money.na",
-"actions",
-"JdEezQfqSpF9pMTRc8pTyf"
-],
-[
-"compat.CAT.money.money.na.en",
-"actions",
-"Y68bwiSML1VeJg1MNwiyQd"
-],
-[
-"compat.CAT.money.money.na.zh",
-"actions",
-"mOPPt9VPTIhywgToVQ_RLU"
-],
-[
-"compat.bazi.dm.ctrl.money.na",
-"actions",
-"qt9bBlrGDWAZPjgLKYxo1c"
-],
-[
-"compat.bazi.dm.ctrl.money.na.en",
-"actions",
-"aZeODqFQIEY-eWvFibaMa7"
-],
-[
-"compat.bazi.dm.ctrl.money.na.zh",
-"actions",
-"zxPbp0inmIzeg5IrD8p6iB"
-],
-[
-"compat.decisions.money.na",
-"actions",
-"abbhe0hgu3QvQqL6QBiB6u"
-],
-[
-"compat.decisions.money.na.en",
-"actions",
-"QQyo9MEGWRpxgXdAOY4_Le"
-],
-[
-"compat.decisions.money.na.zh",
-"actions",
-"2QA7ynU29bDeoYySaoefl6"
-],
-[
-"compat.longterm.money.na.en",
-"actions",
-"b1gG1zSPKbAVAk61Qtu8gy"
-],
-[
-"compat.longterm.money.na.zh",
-"actions",
-"mjtYmrVP-O9RgwvQPwq9xs"
-],
-[
-"compat.thai.money.na",
-"actions",
-"bLUq_2yZE1SuK8o6LBBs2M"
-],
-[
-"compat.thai.money.na.en",
-"actions",
-"8UgSFFHb24IV2SAx5mu7fk"
-],
-[
-"compat.thai.money.na.zh",
-"actions",
-"SA02M7nECnTGIVLmx_7f5r"
 ],
 [
 "compat.values.overview.na",
 "deep_points",
 "9fwdexrCqB5JJOF-TLm7_V"
-],
-[
-"compat.west.growth.money.na",
-"actions",
-"JS382ynx1juxOCPQN7C0uL"
-],
-[
-"compat.west.growth.money.na.en",
-"actions",
-"heZSVnmNAu_ODjZcPzwXGN"
-],
-[
-"compat.west.growth.money.na.zh",
-"actions",
-"BsCYwskk4p22vK7-gl98eA"
 ],
 [
 "compatn.CAT.money.money.na",
@@ -2964,11 +2790,6 @@
 "BX1JTdk1FPEbkMrmx52YHI"
 ],
 [
-"dream.teeth.overview.na",
-"time_hint",
-"Z9j2NeaDPKfOb_WF0DRECx"
-],
-[
 "dream.teeth.overview.na.en",
 "time_hint",
 "6dccJijiqC7a2qcG4zD4yW"
@@ -2982,36 +2803,6 @@
 "dream.turtle.money.na.en",
 "actions",
 "_kCu3aJcPvR5llJlo8dRGg"
-],
-[
-"dream.win.money.na",
-"actions",
-"-7U8XZ9_wrcGEEhMKu_Be5"
-],
-[
-"dream.win.money.na",
-"time_hint",
-"ymlLvzcWwRIHR0Ug_unLYH"
-],
-[
-"dream.win.money.na.en",
-"actions",
-"09COQl9rWvlVETkWyT33pj"
-],
-[
-"dream.win.money.na.en",
-"time_hint",
-"R7PpYDNj3gxoJHjcg63o7L"
-],
-[
-"dream.win.money.na.zh",
-"actions",
-"Wo_TgdjkC8DWP4S8C47L1Q"
-],
-[
-"dream.win.money.na.zh",
-"time_hint",
-"6UMI-7KEoA08MXmc2shO0S"
 ],
 [
 "dream.wind.money.na.en",
@@ -3097,21 +2888,6 @@
 "fengshui.room.bed.C.s8.money.na.zh",
 "actions",
 "sskrDfb2JbP1I7rwvPYHP5"
-],
-[
-"fengshui.room.bed.N.s8.money.na",
-"actions",
-"2gahVemOuYQyfnZIQX5bao"
-],
-[
-"fengshui.room.bed.N.s8.money.na.en",
-"actions",
-"pmcorxM9JJLRcGi03u2ui_"
-],
-[
-"fengshui.room.bed.N.s8.money.na.zh",
-"actions",
-"dJVkW07IzhCPkEyH8LtCr-"
 ],
 [
 "fengshui.room.bed.NE.s8.money.na.en",
@@ -3214,16 +2990,6 @@
 "qFEVh57LERimWv4CPxmhCJ"
 ],
 [
-"fengshui.room.living.SE.s8.money.na",
-"actions",
-"LcZegxAUWvxxLj3_ukY5pg"
-],
-[
-"fengshui.room.living.SE.s8.money.na.en",
-"actions",
-"N6eRrOA8xJM3-0ZAI_v_xJ"
-],
-[
 "fengshui.room.work.C.s8.money.na.en",
 "actions",
 "ZvEQs6IP1U0ICNh0ICq12P"
@@ -3247,56 +3013,6 @@
 "lek7.l7.1.favourable.money.na",
 "actions",
 "Zex_HzmldtrJVLqr4vbG09"
-],
-[
-"lifegraph.lg.maha.1.family.na.en",
-"item_name",
-"Gcf26A6e79pwNHVLzGoHXQ"
-],
-[
-"lifegraph.lg.maha.2.love.na.en",
-"item_name",
-"jxHB0ZR_wb1_WpYYVyGHDD"
-],
-[
-"lifegraph.lg.maha.2.work.na.en",
-"item_name",
-"jxHB0ZR_wb1_WpYYVyGHDD"
-],
-[
-"lifegraph.lg.maha.3.study.na.en",
-"item_name",
-"TTlvWVuaN5sMp0nHO46Qza"
-],
-[
-"lifegraph.lg.maha.4.money.na.en",
-"item_name",
-"iGUsvF2iRuMbYKIBXofmiG"
-],
-[
-"lifegraph.lg.maha.6.love.na.en",
-"item_name",
-"4RbujXCs6XGnrfi3xoxvvf"
-],
-[
-"lifegraph.lg.maha.7.overview.na.en",
-"item_name",
-"bwzLECBgQPloW5_bykC77i"
-],
-[
-"lifegraph.lg.now.money.neutral.money.na",
-"actions",
-"YOLiygqahKa_RCSZu1AV9Z"
-],
-[
-"lifegraph.lg.now.money.neutral.money.na.en",
-"actions",
-"rLnjl8L7xVtuny9DsiFOP3"
-],
-[
-"lifegraph.lg.now.money.neutral.money.na.zh",
-"actions",
-"62rpaXJiWUfg6JuxnqoQAv"
 ],
 [
 "luckycolor.black.money.na.en",
@@ -3349,29 +3065,9 @@
 "dx7aOwv7SkcB4QPKkn-7Ol"
 ],
 [
-"luckycolor.white.overview.na.en",
-"why",
-"z6tPFaVip9qKCui7xFIqwt"
-],
-[
 "luckycolor.yellow.love.na.en",
 "why",
 "OUceso0u0F0e--3dOXr-1C"
-],
-[
-"numbers.pair.16.money.na",
-"actions",
-"oEA43nmwVoStQzY34bj6ML"
-],
-[
-"numbers.pair.16.money.na.en",
-"actions",
-"osKsmjVV64p7g7-b6SEP1y"
-],
-[
-"numbers.pair.16.money.na.zh",
-"actions",
-"d_-QrU29efhRbqgSxpFXet"
 ],
 [
 "numbers.pair.68.money.na",
@@ -3402,26 +3098,6 @@
 "numbers.pair.68.money.na.zh",
 "deep_points",
 "ssSTX9jGTI5tSKdudTygV9"
-],
-[
-"numbers.pair.87.money.na",
-"actions",
-"B4coU8dHvIpdo5-__k3Qkt"
-],
-[
-"numbers.pair.87.money.na.en",
-"actions",
-"kaDr36NZA38gVNRdhr8xtn"
-],
-[
-"numbers.pair.87.money.na.zh",
-"actions",
-"Dy8vKK4QMWtW3wN8GQuqHt"
-],
-[
-"numbers.sum.56.money.na",
-"actions",
-"Ea53lKU4InOhRLNsVu1mUp"
 ],
 [
 "numbers.sum.85.money.na",
@@ -3474,21 +3150,6 @@
 "t_E67ex5hLCeKq0hql6AY8"
 ],
 [
-"planner.car.money.na",
-"actions",
-"2FWnfvLGHoCvNPonco4fko"
-],
-[
-"planner.car.money.na.en",
-"actions",
-"JrhSSYEAHdQmCCy6m9qdvQ"
-],
-[
-"planner.car.money.na.zh",
-"actions",
-"WYnfrQ_UnvulFZk2D7Bc-G"
-],
-[
 "planner.contract.overview.na.en",
 "actions",
 "MImm3JAL-bGbhLKhyJvVAC"
@@ -3507,146 +3168,6 @@
 "planner.wd.work.4.study.na.zh",
 "why",
 "bDpugDH80Li0-lctNW_NL0"
-],
-[
-"taksa.maha.1.boriwan.overview.na.en",
-"item_name",
-"zRXlH4u0e_WlPKaD_7aR4_"
-],
-[
-"taksa.maha.2.montri.work.na.en",
-"item_name",
-"DfKGn_vCtGBslWFqm_g9H2"
-],
-[
-"taksa.maha.2.mula.family.na.en",
-"item_name",
-"TdoZWy5_T67cQLlpmp2Baj"
-],
-[
-"taksa.maha.2.sri.love.na.en",
-"item_name",
-"jwBXMVSyV8ZdgWwKe9I3zI"
-],
-[
-"taksa.maha.4.boriwan.love.na.en",
-"item_name",
-"9RZXrfXJ5MbQuy4r32mqGS"
-],
-[
-"taksa.maha.4.mula.money.na",
-"actions",
-"hJ2zDzywHCVM3ziTKoZ6Tb"
-],
-[
-"taksa.maha.4.mula.money.na.en",
-"actions",
-"hA8C08PfRhkxmmd_OkfRRi"
-],
-[
-"taksa.maha.4.mula.money.na.zh",
-"actions",
-"qoEC1vHuLDpRz53UrBrkt-"
-],
-[
-"taksa.maha.5.kalakini.study.na.en",
-"item_name",
-"mKLsO-jL65iASIBezAYeYC"
-],
-[
-"taksa.maha.5.montri.study.na.en",
-"item_name",
-"s7xNJP_Gxav4G8kGlDh0eS"
-],
-[
-"taksa.maha.5.mula.family.na.en",
-"item_name",
-"DKfR05rjexJR3w8WTyEZsD"
-],
-[
-"taksa.maha.5.utsaha.study.na.en",
-"item_name",
-"H0Le0qwkwxFTyc4CBWeImX"
-],
-[
-"taksa.maha.6.ayu.wellbeing.na.en",
-"item_name",
-"1yLSqFQCIHapaVUs5M_WVo"
-],
-[
-"taksa.maha.6.mula.money.na",
-"actions",
-"8VafHM128rmYotWKm3uHUs"
-],
-[
-"taksa.maha.6.mula.money.na.en",
-"actions",
-"RcEpbEfLX-G2sVuKevEbZC"
-],
-[
-"taksa.maha.6.mula.money.na.zh",
-"actions",
-"dAeTUE58Bo1AA6sJAMqpNt"
-],
-[
-"taksa.maha.6.utsaha.work.na.en",
-"item_name",
-"REtbTegq48c9yC2QjqrNbG"
-],
-[
-"taksa.maha.7.ayu.overview.na.en",
-"item_name",
-"u4FpYpfUXoHv9wv_9jjDHF"
-],
-[
-"taksa.maha.7.det.money.na.en",
-"item_name",
-"SEfBflfPVT7OkZyHjc_jX9"
-],
-[
-"taksa.tk.det.1.money.na",
-"actions",
-"LPKs0Y-nyDdo1HoyNO1BgW"
-],
-[
-"taksa.tk.det.1.money.na.en",
-"actions",
-"mv_ahz-TWq1GLSPKn2Rzms"
-],
-[
-"taksa.tk.det.1.money.na.zh",
-"actions",
-"dyBcR3LCaqi6KZr25hf9jH"
-],
-[
-"taksa.tk.kalakini.2.money.na",
-"actions",
-"fR7wvioMT7H6_l3MOBb--3"
-],
-[
-"taksa.tk.kalakini.2.money.na.en",
-"actions",
-"QkrE6V-Al6P_X2gj8QtBKv"
-],
-[
-"taksa.tk.kalakini.2.money.na.zh",
-"actions",
-"HutH_uKzgW4oFUDbe0PjpS"
-],
-[
-"taksa.tk.kalakini.6.money.na",
-"actions",
-"DcQmYXNF-QRtqb0iMwiMcx"
-],
-[
-"taksa.tk.kalakini.6.money.na.en",
-"actions",
-"liV-Jr2dYXvPdACN_0HhB0"
-],
-[
-"taksa.tk.kalakini.6.money.na.zh",
-"actions",
-"q86O6GNBTMNn6DLllOdhWF"
 ],
 [
 "taksa.tk.mula.7.money.na",
@@ -3719,36 +3240,6 @@
 "T8iK6lBHU38-aRGvb3pbGs"
 ],
 [
-"tarot.pentacles09.money.upright",
-"actions",
-"k6OV9mxRubuTLOG52EHRgz"
-],
-[
-"tarot.pentacles09.money.upright.en",
-"actions",
-"s0M2iqXBZEr8brBzzZPMD4"
-],
-[
-"tarot.pentacles09.money.upright.zh",
-"actions",
-"hwjfNrXZro5pmtJ8byDZP7"
-],
-[
-"tarot.pentacles12.money.reversed",
-"actions",
-"TPptJQW3Dyif2lQtwoADLW"
-],
-[
-"tarot.pentacles12.money.reversed.en",
-"actions",
-"cwaAwLaXJLtOMsZJDyPpvf"
-],
-[
-"tarot.pentacles12.money.reversed.zh",
-"actions",
-"t1CbO0VDIboyU1tSsm2FV3"
-],
-[
 "tarot.pentacles13.family.reversed",
 "time_hint",
 "qR19baO8hUs8kGj6oX1WTD"
@@ -3789,21 +3280,6 @@
 "q4nsTieXOqQ--bi2KyCteV"
 ],
 [
-"tarot.wands06.money.upright",
-"actions",
-"eQDhso9o0AtK4x1dvaLr6d"
-],
-[
-"tarot.wands06.money.upright.en",
-"actions",
-"Sc8s3eKcT4K9HZf_UO_GVA"
-],
-[
-"tarot.wands06.money.upright.zh",
-"actions",
-"TTUuSF696YoCfncUYj7RPP"
-],
-[
 "tarot.wands08.wellbeing.upright",
 "time_hint",
 "tmrUm1p-xB3vImABs_bbSn"
@@ -3812,36 +3288,6 @@
 "tarot.wands08.wellbeing.upright.en",
 "time_hint",
 "D559ZdsJoRnJvLCeszpSBB"
-],
-[
-"zodiac.animal.4.money.na",
-"actions",
-"63oMiigiLKZZBZqQsdRFvV"
-],
-[
-"zodiac.animal.4.money.na.en",
-"actions",
-"RWQVfxjGZB_IWjP_g-PPns"
-],
-[
-"zodiac.animal.4.money.na.zh",
-"actions",
-"HH5_6skEme0izeeT66PSuN"
-],
-[
-"zodiac.animal.9.money.na",
-"actions",
-"DMBjccV-jNNfphnRFhAtsD"
-],
-[
-"zodiac.animal.9.money.na.en",
-"actions",
-"Y-8nU09sxXy8pLn7yBIlKe"
-],
-[
-"zodiac.animal.9.money.na.zh",
-"actions",
-"rRCgmxljhSyNAYDGNP3N70"
 ]
 ],
 "owner8": {
@@ -3875,7 +3321,9 @@
 "astro.asc.7.love.na": "actions:1",
 "astro.asc.7.love.na.en": "actions:1",
 "astro.asc.7.love.na.zh": "actions:1",
-"astro.asc.9.money.na": "time_hint",
+"astro.asc.9.money.na": "time_hint,actions:0.2",
+"astro.asc.9.money.na.en": "actions:0.2",
+"astro.asc.9.money.na.zh": "actions:0.2",
 "astro.day.house.1.overview.na": "time_hint",
 "astro.day.house.1.overview.na.en": "time_hint",
 "astro.day.house.1.overview.na.zh": "time_hint",
@@ -3925,6 +3373,9 @@
 "astro.day.sun.10.love.na": "time_hint",
 "astro.day.sun.10.love.na.en": "time_hint",
 "astro.day.sun.10.love.na.zh": "time_hint",
+"astro.day.sun.11.money.na": "actions:1",
+"astro.day.sun.11.money.na.en": "actions:1",
+"astro.day.sun.11.money.na.zh": "actions:1",
 "astro.day.sun.2.work.na": "time_hint",
 "astro.day.sun.2.work.na.en": "time_hint",
 "astro.day.sun.2.work.na.zh": "time_hint",
@@ -3950,8 +3401,9 @@
 "astro.day.sun.8.work.na": "time_hint",
 "astro.day.sun.8.work.na.en": "time_hint",
 "astro.day.sun.8.work.na.zh": "time_hint",
-"astro.day.sun.9.money.na.en": "actions:1",
-"astro.day.sun.9.money.na.zh": "actions:1",
+"astro.day.sun.9.money.na": "time_hint",
+"astro.day.sun.9.money.na.en": "time_hint,actions:1",
+"astro.day.sun.9.money.na.zh": "time_hint,actions:1",
 "astro.day.sun.9.overview.na": "time_hint",
 "astro.day.sun.9.overview.na.en": "time_hint",
 "astro.day.sun.9.overview.na.zh": "time_hint",
@@ -3994,6 +3446,9 @@
 "bazi.luck.officer.wellbeing.na.en": "time_hint",
 "bazi.luck.officer.wellbeing.na.zh": "time_hint",
 "bazi.luck.output.overview.na.zh": "why",
+"bazi.luck.peer.money.na": "actions:0",
+"bazi.luck.peer.money.na.en": "actions:0",
+"bazi.luck.peer.money.na.zh": "actions:0",
 "birthday.thai.day.0.family.na.en": "time_hint",
 "birthday.thai.day.0.family.na.zh": "time_hint",
 "birthday.thai.day.0.love.na.en": "time_hint",
@@ -4095,9 +3550,9 @@
 "birthday.thai.day.5.love.na": "time_hint",
 "birthday.thai.day.5.love.na.en": "time_hint",
 "birthday.thai.day.5.love.na.zh": "time_hint",
-"birthday.thai.day.5.money.na": "why,deep_points:0.2,time_hint",
-"birthday.thai.day.5.money.na.en": "why,deep_points:0.3,time_hint",
-"birthday.thai.day.5.money.na.zh": "time_hint",
+"birthday.thai.day.5.money.na": "why,deep_points:0.2,time_hint,actions:1",
+"birthday.thai.day.5.money.na.en": "why,deep_points:0.3,time_hint,actions:1",
+"birthday.thai.day.5.money.na.zh": "time_hint,actions:1",
 "birthday.thai.day.5.overview.na": "time_hint",
 "birthday.thai.day.5.overview.na.en": "time_hint",
 "birthday.thai.day.5.overview.na.zh": "time_hint",
@@ -4116,9 +3571,9 @@
 "birthday.thai.day.6.love.na": "time_hint",
 "birthday.thai.day.6.love.na.en": "deep_points:3,time_hint",
 "birthday.thai.day.6.love.na.zh": "time_hint",
-"birthday.thai.day.6.money.na": "time_hint",
-"birthday.thai.day.6.money.na.en": "time_hint",
-"birthday.thai.day.6.money.na.zh": "time_hint",
+"birthday.thai.day.6.money.na": "time_hint,actions:2",
+"birthday.thai.day.6.money.na.en": "time_hint,actions:2",
+"birthday.thai.day.6.money.na.zh": "time_hint,actions:2",
 "birthday.thai.day.6.overview.na": "time_hint,actions:0",
 "birthday.thai.day.6.overview.na.en": "deep_points:3,time_hint",
 "birthday.thai.day.6.overview.na.zh": "time_hint",
@@ -4152,9 +3607,15 @@
 "birthday.thai.day.7.work.na": "time_hint",
 "birthday.thai.day.7.work.na.en": "time_hint",
 "birthday.thai.day.7.work.na.zh": "time_hint",
+"compat.CAT.money.money.na": "actions:1.2",
+"compat.CAT.money.money.na.en": "actions:1.2",
+"compat.CAT.money.money.na.zh": "actions:1.2",
 "compat.bazi.br.care.family.na": "time_hint",
 "compat.bazi.br.care.family.na.en": "time_hint",
 "compat.bazi.br.care.family.na.zh": "time_hint",
+"compat.bazi.dm.ctrl.money.na": "actions:1",
+"compat.bazi.dm.ctrl.money.na.en": "actions:1",
+"compat.bazi.dm.ctrl.money.na.zh": "actions:1",
 "compat.bazi.dm.ctrl.overview.na.en": "why",
 "compat.bazi.money.na": "actions:2",
 "compat.bazi.money.na.en": "actions:2",
@@ -4162,10 +3623,18 @@
 "compat.daily.family.na": "time_hint",
 "compat.daily.family.na.en": "time_hint",
 "compat.daily.family.na.zh": "time_hint",
-"compat.longterm.money.na": "actions:0",
+"compat.decisions.money.na": "actions:2",
+"compat.decisions.money.na.en": "actions:2",
+"compat.decisions.money.na.zh": "actions:2",
+"compat.longterm.money.na": "actions:1",
+"compat.longterm.money.na.en": "actions:1",
+"compat.longterm.money.na.zh": "actions:1",
 "compat.thai.day.satru.family.na.zh": "time_hint",
 "compat.thai.day.somphon.family.na.zh": "actions:0",
 "compat.thai.day.somphon.love.na.zh": "time_hint",
+"compat.thai.money.na": "actions:0",
+"compat.thai.money.na.en": "actions:0",
+"compat.thai.money.na.zh": "actions:0",
 "compat.thai.year.same.family.na": "time_hint",
 "compat.thai.year.same.family.na.en": "time_hint",
 "compat.thai.year.same.family.na.zh": "time_hint",
@@ -4177,6 +3646,9 @@
 "compat.vedic.varna.work.na.en": "time_hint",
 "compat.vedic.varna.work.na.zh": "time_hint",
 "compat.vedic.vashya.work.na": "deep_points:1",
+"compat.west.growth.money.na": "actions:1",
+"compat.west.growth.money.na.en": "actions:1",
+"compat.west.growth.money.na.zh": "actions:1",
 "compat.west.structure.work.na": "time_hint",
 "compat.west.structure.work.na.en": "time_hint",
 "compat.west.structure.work.na.zh": "time_hint",
@@ -4305,10 +3777,14 @@
 "dream.swim.work.na.en": "time_hint",
 "dream.swim.work.na.zh": "time_hint",
 "dream.sym.money.money.na": "actions:1",
+"dream.teeth.overview.na": "time_hint",
 "dream.travel.overview.na": "time_hint",
 "dream.travel.overview.na.en": "time_hint",
 "dream.travel.overview.na.zh": "time_hint",
 "dream.turtle.money.na.zh": "actions:1",
+"dream.win.money.na": "time_hint,actions:1",
+"dream.win.money.na.en": "time_hint,actions:1",
+"dream.win.money.na.zh": "time_hint,actions:1",
 "face.age.21.study.na": "actions:2",
 "face.age.21.study.na.en": "actions:2",
 "face.age.21.study.na.zh": "actions:2",
@@ -4689,7 +4165,7 @@
 "face.nose.tube.work.na": "time_hint",
 "face.nose.tube.work.na.en": "time_hint",
 "face.nose.tube.work.na.zh": "time_hint",
-"face.palace.caibo.high.money.na": "actions:1.2",
+"face.palace.caibo.high.money.na": "time_hint,actions:1.2",
 "face.palace.caibo.high.money.na.en": "actions:1.2",
 "face.palace.caibo.high.money.na.zh": "actions:1.2",
 "face.palace.caibo.high.overview.na.en": "actions:2",
@@ -4972,6 +4448,9 @@
 "fengshui.room.bed.N.s6.work.na": "time_hint",
 "fengshui.room.bed.N.s6.work.na.en": "time_hint",
 "fengshui.room.bed.N.s6.work.na.zh": "time_hint",
+"fengshui.room.bed.N.s8.money.na": "actions:2",
+"fengshui.room.bed.N.s8.money.na.en": "actions:2",
+"fengshui.room.bed.N.s8.money.na.zh": "actions:2",
 "fengshui.room.bed.NE.s5.family.na": "actions:2",
 "fengshui.room.bed.NE.s5.family.na.en": "actions:2",
 "fengshui.room.bed.NE.s5.family.na.zh": "actions:2",
@@ -5085,6 +4564,8 @@
 "fengshui.room.living.SE.s3.money.na": "actions:1",
 "fengshui.room.living.SE.s3.money.na.en": "actions:1",
 "fengshui.room.living.SE.s3.money.na.zh": "actions:1",
+"fengshui.room.living.SE.s8.money.na": "actions:2",
+"fengshui.room.living.SE.s8.money.na.en": "actions:2",
 "fengshui.room.living.SE.s9.money.na": "actions:1",
 "fengshui.room.living.SE.s9.money.na.en": "actions:1",
 "fengshui.room.living.SE.s9.money.na.zh": "actions:1",
@@ -5197,11 +4678,16 @@
 "lifegraph.lg.luck.peer.money.na.zh": "actions:2",
 "lifegraph.lg.luck.wealth.money.na.en": "actions:0.1",
 "lifegraph.lg.luck.wealth.money.na.zh": "actions:1",
+"lifegraph.lg.maha.1.family.na.en": "item_name",
+"lifegraph.lg.maha.2.love.na.en": "item_name",
+"lifegraph.lg.maha.2.work.na.en": "item_name",
+"lifegraph.lg.maha.3.study.na.en": "item_name",
+"lifegraph.lg.maha.4.money.na.en": "item_name",
 "lifegraph.lg.maha.5.money.na.zh": "why",
-"lifegraph.lg.maha.6.love.na.en": "why",
+"lifegraph.lg.maha.6.love.na.en": "item_name,why",
 "lifegraph.lg.maha.7.money.na.en": "actions:2",
 "lifegraph.lg.maha.7.money.na.zh": "actions:2",
-"lifegraph.lg.maha.8.overview.na.en": "item_name",
+"lifegraph.lg.maha.7.overview.na.en": "item_name",
 "lifegraph.lg.maha.8.work.na.en": "item_name",
 "lifegraph.lg.now.care.favourable.work.na": "time_hint",
 "lifegraph.lg.now.care.favourable.work.na.en": "time_hint",
@@ -5226,6 +4712,9 @@
 "lifegraph.lg.now.money.neutral.family.na": "actions:2",
 "lifegraph.lg.now.money.neutral.family.na.en": "actions:2",
 "lifegraph.lg.now.money.neutral.family.na.zh": "actions:2",
+"lifegraph.lg.now.money.neutral.money.na": "actions:1",
+"lifegraph.lg.now.money.neutral.money.na.en": "actions:1",
+"lifegraph.lg.now.money.neutral.money.na.zh": "actions:1",
 "lifegraph.lg.now.money.neutral.overview.na": "time_hint",
 "lifegraph.lg.now.money.neutral.overview.na.en": "time_hint",
 "lifegraph.lg.now.money.neutral.overview.na.zh": "time_hint",
@@ -5276,8 +4765,12 @@
 "luckycolor.wed.overview.na.en": "time_hint",
 "luckycolor.wed.overview.na.zh": "time_hint",
 "luckycolor.white.love.na.zh": "why",
+"luckycolor.white.overview.na.en": "why",
 "numbers.pair.08.overview.na.en": "actions:0",
 "numbers.pair.08.overview.na.zh": "actions:0",
+"numbers.pair.16.money.na": "actions:1",
+"numbers.pair.16.money.na.en": "actions:1",
+"numbers.pair.16.money.na.zh": "actions:1",
 "numbers.pair.36.money.na": "actions:2",
 "numbers.pair.36.money.na.en": "actions:2",
 "numbers.pair.36.money.na.zh": "actions:2",
@@ -5301,13 +4794,17 @@
 "numbers.pair.86.money.na": "actions:1",
 "numbers.pair.86.money.na.en": "actions:1",
 "numbers.pair.86.money.na.zh": "actions:1",
+"numbers.pair.87.money.na": "actions:1",
+"numbers.pair.87.money.na.en": "actions:1",
+"numbers.pair.87.money.na.zh": "actions:1",
 "numbers.sum.27.family.na.en": "actions:2",
 "numbers.sum.27.money.na.zh": "actions:0.2",
 "numbers.sum.36.money.na": "actions:1",
 "numbers.sum.36.money.na.en": "actions:1",
 "numbers.sum.36.money.na.zh": "actions:1",
-"numbers.sum.56.money.na.en": "actions:0.1.2",
-"numbers.sum.56.money.na.zh": "actions:0.1.2",
+"numbers.sum.56.money.na": "actions:1",
+"numbers.sum.56.money.na.en": "actions:1",
+"numbers.sum.56.money.na.zh": "actions:1",
 "numbers.sum.56.overview.na": "actions:0",
 "numbers.sum.56.overview.na.en": "actions:0",
 "numbers.sum.56.overview.na.zh": "actions:0",
@@ -5545,8 +5042,8 @@
 "palm.spread.close.love.na": "time_hint",
 "palm.spread.close.love.na.en": "time_hint",
 "palm.spread.close.love.na.zh": "time_hint",
-"palm.spread.close.money.na": "time_hint,actions:1",
-"palm.spread.close.money.na.en": "time_hint,actions:0.1.2",
+"palm.spread.close.money.na": "time_hint",
+"palm.spread.close.money.na.en": "time_hint,actions:0.1",
 "palm.spread.close.money.na.zh": "time_hint,actions:0.1",
 "palm.spread.close.overview.na": "time_hint",
 "palm.spread.close.overview.na.en": "time_hint",
@@ -5650,6 +5147,9 @@
 "planner.branch.money.na.en": "time_hint",
 "planner.branch.money.na.zh": "why,time_hint",
 "planner.car.family.na.zh": "why",
+"planner.car.money.na": "actions:2",
+"planner.car.money.na.en": "actions:2",
+"planner.car.money.na.zh": "actions:2",
 "planner.contract.money.na": "time_hint",
 "planner.contract.money.na.en": "time_hint",
 "planner.contract.money.na.zh": "time_hint",
@@ -5831,24 +5331,52 @@
 "planner.zTrine.work.na": "time_hint",
 "planner.zTrine.work.na.en": "time_hint",
 "planner.zTrine.work.na.zh": "time_hint",
+"taksa.maha.1.boriwan.overview.na.en": "item_name",
 "taksa.maha.1.kalakini.money.na": "actions:1",
 "taksa.maha.1.kalakini.money.na.en": "actions:1",
 "taksa.maha.1.kalakini.money.na.zh": "actions:1",
 "taksa.maha.2.kalakini.money.na": "time_hint",
 "taksa.maha.2.kalakini.money.na.en": "time_hint",
 "taksa.maha.2.kalakini.money.na.zh": "time_hint",
+"taksa.maha.2.montri.work.na.en": "item_name",
+"taksa.maha.2.mula.family.na.en": "item_name",
+"taksa.maha.2.sri.love.na.en": "item_name",
+"taksa.maha.4.boriwan.love.na.en": "item_name",
 "taksa.maha.4.kalakini.work.na": "time_hint",
 "taksa.maha.4.kalakini.work.na.en": "time_hint",
 "taksa.maha.4.kalakini.work.na.zh": "time_hint",
+"taksa.maha.4.mula.money.na": "actions:1.2",
+"taksa.maha.4.mula.money.na.en": "actions:1.2",
+"taksa.maha.4.mula.money.na.zh": "actions:1.2",
 "taksa.maha.5.boriwan.work.na.en": "item_name",
+"taksa.maha.5.kalakini.study.na.en": "item_name",
+"taksa.maha.5.montri.study.na.en": "item_name",
+"taksa.maha.5.mula.family.na.en": "item_name",
+"taksa.maha.5.utsaha.study.na.en": "item_name",
+"taksa.maha.6.ayu.wellbeing.na.en": "item_name",
 "taksa.maha.6.kalakini.money.na": "actions:1",
 "taksa.maha.6.kalakini.money.na.en": "actions:1",
 "taksa.maha.6.kalakini.money.na.zh": "actions:1",
+"taksa.maha.6.mula.money.na": "actions:2",
+"taksa.maha.6.mula.money.na.en": "actions:2",
+"taksa.maha.6.mula.money.na.zh": "actions:2",
+"taksa.maha.6.utsaha.work.na.en": "item_name",
+"taksa.maha.7.ayu.overview.na.en": "item_name",
+"taksa.maha.7.det.money.na.en": "item_name",
 "taksa.maha.7.mula.money.na": "actions:2",
 "taksa.maha.7.mula.money.na.en": "actions:2",
 "taksa.maha.7.mula.money.na.zh": "actions:2",
 "taksa.maha.8.boriwan.love.na.en": "item_name",
 "taksa.tk.boriwan.8.overview.na.en": "why",
+"taksa.tk.det.1.money.na": "actions:1",
+"taksa.tk.det.1.money.na.en": "actions:1",
+"taksa.tk.det.1.money.na.zh": "actions:1",
+"taksa.tk.kalakini.2.money.na": "actions:1",
+"taksa.tk.kalakini.2.money.na.en": "actions:1",
+"taksa.tk.kalakini.2.money.na.zh": "actions:1",
+"taksa.tk.kalakini.6.money.na": "actions:0",
+"taksa.tk.kalakini.6.money.na.en": "actions:0",
+"taksa.tk.kalakini.6.money.na.zh": "actions:0",
 "taksa.tk.montri.3.work.na": "time_hint",
 "taksa.tk.mula.2.money.na": "actions:2",
 "taksa.tk.mula.2.money.na.en": "actions:2",
@@ -6349,6 +5877,9 @@
 "tarot.pentacles08.work.upright.zh": "time_hint",
 "tarot.pentacles09.money.reversed.en": "actions:1",
 "tarot.pentacles09.money.reversed.zh": "actions:1",
+"tarot.pentacles09.money.upright": "actions:2",
+"tarot.pentacles09.money.upright.en": "actions:2",
+"tarot.pentacles09.money.upright.zh": "actions:2",
 "tarot.pentacles09.overview.upright": "time_hint",
 "tarot.pentacles09.overview.upright.en": "time_hint",
 "tarot.pentacles09.overview.upright.zh": "time_hint",
@@ -6372,6 +5903,9 @@
 "tarot.pentacles11.money.upright": "actions:1",
 "tarot.pentacles11.money.upright.en": "actions:1",
 "tarot.pentacles11.money.upright.zh": "actions:1",
+"tarot.pentacles12.money.reversed": "actions:2",
+"tarot.pentacles12.money.reversed.en": "actions:2",
+"tarot.pentacles12.money.reversed.zh": "actions:2",
 "tarot.pentacles12.money.upright": "time_hint",
 "tarot.pentacles12.money.upright.en": "time_hint",
 "tarot.pentacles12.money.upright.zh": "time_hint",
@@ -6609,6 +6143,9 @@
 "tarot.wands06.money.reversed": "time_hint",
 "tarot.wands06.money.reversed.en": "time_hint",
 "tarot.wands06.money.reversed.zh": "time_hint",
+"tarot.wands06.money.upright": "actions:1.2",
+"tarot.wands06.money.upright.en": "actions:1.2",
+"tarot.wands06.money.upright.zh": "actions:1.2",
 "tarot.wands06.overview.upright": "time_hint",
 "tarot.wands06.overview.upright.en": "time_hint",
 "tarot.wands06.overview.upright.zh": "time_hint",
@@ -6795,9 +6332,9 @@
 "zodiac.animal.4.family.na": "time_hint",
 "zodiac.animal.4.family.na.en": "time_hint",
 "zodiac.animal.4.family.na.zh": "time_hint",
-"zodiac.animal.4.money.na": "deep_points:2.3",
-"zodiac.animal.4.money.na.en": "deep_points:2.3",
-"zodiac.animal.4.money.na.zh": "deep_points:2.3",
+"zodiac.animal.4.money.na": "deep_points:2.3,actions:1",
+"zodiac.animal.4.money.na.en": "deep_points:2.3,actions:1",
+"zodiac.animal.4.money.na.zh": "deep_points:2.3,actions:1",
 "zodiac.animal.4.study.na": "time_hint",
 "zodiac.animal.4.study.na.en": "time_hint",
 "zodiac.animal.4.study.na.zh": "time_hint",
@@ -6869,14 +6406,19 @@
 "zodiac.animal.9.love.na": "time_hint",
 "zodiac.animal.9.love.na.en": "time_hint",
 "zodiac.animal.9.love.na.zh": "time_hint",
+"zodiac.animal.9.money.na": "actions:1",
+"zodiac.animal.9.money.na.en": "actions:1",
+"zodiac.animal.9.money.na.zh": "actions:1",
 "zodiac.animal.9.study.na": "time_hint",
 "zodiac.animal.9.study.na.en": "time_hint",
 "zodiac.animal.9.study.na.zh": "time_hint"
 },
-"delivered": "tQlsPa4aG0k_Qt9MAtOGES",
+"delivered": "KZViYgGpuF17d3IesOuXuM",
 "over": {
 "palm|en|over the next – months,": 26,
 "palm|zh|接下来到个": 26,
-"face|zh|未来到个月": 7
+"face|zh|未来到个月": 7,
+"taksa|en|maha taksa life-stage cycle ·": 15,
+"lifegraph|en|maha taksa life-stage cycle ·": 8
 }
 }

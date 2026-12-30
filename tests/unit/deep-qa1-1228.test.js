@@ -170,8 +170,8 @@ test("A5 every other row byte-identical to main; replaced rows pinned; manifest 
   const rep = new Set(REP);
   const OTHER = ROWS.filter(([r, k]) => !(k.lang === "th" && rep.has(r.row_id)));
   assert.equal(OTHER.length, 18742);
-  assert.equal(pin(OTHER), "vWteIdm2MOObm7iP6d7qfO", "the other 18742 rows as on main 13ea5715");
-  assert.equal(pin(REPROWS.map(r => [r])), "02PEVPrg2YEFgXDSNCBA-n", "the 222 delivered rows");
+  assert.equal(pin(OTHER), "ythfB4BFSTKTDugCx1hUoa", "the other 18742 rows as on main 13ea5715");
+  assert.equal(pin(REPROWS.map(r => [r])), "2kZnkliNwuPMPzC6wJzsfG", "the 222 delivered rows");
   assert.equal(MAN.import.rejected.length, 26); assert.equal(MAN.import.missing.length, 125);
   let total = 0;
   for (const [s, S] of Object.entries(MAN.systems)) for (const [l, L] of Object.entries(S.langs)) for (const [a, f] of Object.entries(L.files)) {
@@ -180,7 +180,7 @@ test("A5 every other row byte-identical to main; replaced rows pinned; manifest 
     assert.deepEqual([f.bytes, f.sha256], [b.length, sha(b)], f.path);
     assert.equal(INDEX.files[s][l][a], f.path + "?v=" + sha(b).slice(0, 12));
   }
-  assert.equal(MAN.totals.bytes, total); assert.equal(total, 33311167);
+  assert.equal(MAN.totals.bytes, total); assert.equal(total, 33317878);
   const all = total + ["index.json", "manifest.json"].reduce((n, f) => n + fs.statSync(path.join(DEEP, f)).size, 0);
-  assert.equal(all, 33434513); assert.ok(all <= 37748736); assert.equal(37748736 - all, 4314223);
+  assert.equal(all, 33441225); assert.ok(all <= 37748736); assert.equal(37748736 - all, 4307511);
 });

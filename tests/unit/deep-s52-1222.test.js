@@ -146,19 +146,19 @@ test("T2 size within 24 MiB and the per-file caps; Thai files as on main except 
     if (String(p).includes(path.sep)) assert.ok(b.length <= (fs1 ? 1500 * 1000 : 600 * 1024) && zlib.gzipSync(b, { level: 9 }).length <= (fs1 ? 250 : 150) * 1024, p);
   }
   assert.ok(total <= 36 * 1024 * 1024, "deep/ total " + total); // relock1 (owner entry 198): 32 MiB
-  assert.deepEqual(Object.fromEntries(ALL.map(s => [s, digest(s, ["th"])])), { tarot: "vHYNXfNXt9B5Q8ZlpVzra5", birthday: "AdxLnvmpWiWZS_zEvm-hTF",
-    zodiac: "RkSjrmsiol-LXzI5RRvBW8", palm: "K8Fi8q4kL6oe4qEmKO0GYO", face: "GOeiVoSaBBO7DlR-xiCdoS", astro: "Ban4_MXXr6GxeysdkCpkZd",
-    compat: "SKfCPnVtjHSEVeeMVY_H0O", iching: "ol4oWuDanvT93AzoQbXfkI", pet: "oytRcHR4DAHoZGsRaGnjGx", taksa: "IhUb8SeP6lugqXt4B-LWDY",
-    lek7: "Nvh3e921_IUW4JO2jxWw06", dream: "N2VZz2RxOc1B20c-wxYEd5", luckycolor: "X9iNV46LhHpBEr1BWI53jd", lifegraph: "Q--Gv6lGHZQTXoMHIAE55H",
-    planner: "MBvzMof4qudD7GTdMpDSBs", numbers: "UdAE69OqzuHjhD5B1Z_F9z", compatn: "5KS0RMi9akqqnfaffzrJoP",
-    fengshui: "2YpNcZclPzdeAtNb4LuJRp", bazi: "DH2Rj1qHbHf-tfzzwiI648" }, "relock7 (lane C): + bazi; Thai as on main 599d4729 but compatn; relock1: + fengshui; relock3: fix10 / new3");
-  assert.deepEqual(Object.fromEntries(TEN.map(s => [s, digest(s, ["en", "zh"])])), { tarot: "7NBL5g0IRYv9fajRhwpNHP",
-    birthday: "_-Y6Tgg3gtu96CGULHI6tD", zodiac: "8PeZngg2Plu6UeTUvTd3fU", palm: "bDuB1ByXTBo6y5fo9j7Qjr", face: "lXpzpdBT_gIHETIwRWbM6l",
-    astro: "T98CABYt0rAxNwTxzkEnKy", compat: "W0nhfE0k7VuM0MxOLQ8Ovm", iching: "7p7_y0nf2-U8HEhBvJFCpV", dream: "3SEw-UpB-zQh1w8uOAegam",
-    compatn: "Fe1yKSX4h8e4ZassBJeuT9", pet: "M9CziS5EzyVtXjGj8jFzFm", taksa: "VDXDLbCSXLkq7YMc1rnhW_", lek7: "EZ2KOWdKzHGhma-0dGoqq-",
-    numbers: "NfmJyy5pe6PnjXWTKJGQQn", planner: "PVRdhI8Azc90z6dOJ_sraB", luckycolor: "eaRCJybzRLxT5XzcYszSG8",
-    lifegraph: "Ovxb4j5FprLgC89hyntRa2", fengshui: "trh2h6768Aloex6Viy6f_B" }, /* relock2, relock3, relock4, relock5 */ "EN / ZH: zodiac / palm / face / astro / compat / iching as on main");
-  assert.equal(digest("bazi", ["en", "zh"]), "lOoN3yKXwkdCfwqqjElHf3", "relock9: the 308 bazi EN / ZH rows");
+  assert.deepEqual(Object.fromEntries(ALL.map(s => [s, digest(s, ["th"])])), { tarot: "wdlVxH0ubtuoWveUY-7XsT", birthday: "unC88VeM3E-OOJtksBr6kJ",
+    zodiac: "6jJfL7z8OJjKPeUY1Pd00z", palm: "grSLy1_68n35quD_UssYxF", face: "GsTkeD3ASQTG65pZX0wUsc", astro: "Eti9OBk95I-q_raWd-bZLr",
+    compat: "ajQHVq8GcQdH_97unsx7DB", iching: "ol4oWuDanvT93AzoQbXfkI", pet: "C1nRyCW0n3z101Oz0DCFHZ", taksa: "CVbgLHJf6XaFxfbv5cA4Kh",
+    lek7: "OoGmDKqbX7rJiSScDbNRzq", dream: "qYI8N4ZUxXeOrZHUnlJKd2", luckycolor: "DrCXoXrpDU1tfwND-o_TRe", lifegraph: "7PR5CpH81OHFL4jG7Uh4bH",
+    planner: "eRsE2A2Y8IicabrgDUq31e", numbers: "db1WdPxfCy1dDDW10Jm6wj", compatn: "sj-w1_yaxLI0JLPmvWdIX1",
+    fengshui: "vxzy2KaDJ-tIMMh1nc0htc", bazi: "LRcN9w8grqH19H9QxTZau-" }, "relock7 (lane C): + bazi; Thai as on main 599d4729 but compatn; relock1: + fengshui; relock3: fix10 / new3");
+  assert.deepEqual(Object.fromEntries(TEN.map(s => [s, digest(s, ["en", "zh"])])), { tarot: "FCkgYXQlULX9nKU_q2Ysre",
+    birthday: "Cg-PrsXkEMOwKCteNOkl_M", zodiac: "AvATEzl9QktnI539dzoFIG", palm: "1t_rvEGFSAQaVZKN9GJ4-6", face: "7eAKWZPNt5SGrI0nwU2CPc",
+    astro: "esvhxeP6OujMtf877_0fvO", compat: "LkjpmpHCE5jhoLUifoggRC", iching: "hdlISdO0Le9jGbN1GPJYhp", dream: "SjXyvWUDBaGhwrF8MBAJ73",
+    compatn: "g-qa_6BG3O7KIQEiQbNzUH", pet: "7xHkG7Iepp7fC1NKBYybhm", taksa: "k__TGa_mcFXK-K2MP2ydFs", lek7: "VEA2z72XS-p75cSEfenYEE",
+    numbers: "utZKgMQKh8jFXqMU-_ejS_", planner: "ujAoYQfFQh8ZMqxvKRueKC", luckycolor: "v-P9_CHH2Q-aQUcyl98CJk",
+    lifegraph: "YYVUjGQEOwWcHMR1BsJ6C7", fengshui: "GfH6OSv4SK1wUl9Ihl7HC1" }, /* relock2, relock3, relock4, relock5 */ "EN / ZH: zodiac / palm / face / astro / compat / iching as on main");
+  assert.equal(digest("bazi", ["en", "zh"]), "7x77Mw3LthXQxIYQhqmNaj", "relock9: the 308 bazi EN / ZH rows");
 });
 
 test("T3 fix9: its 30 ids committed and none rejected; the 5 Thai compatn rows added; the ZH Death card heading passes the filters", async () => {

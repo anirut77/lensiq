@@ -84,7 +84,7 @@ test("A2 no cash-flow wording in the rewritten Thai actions / time_hint, no open
 });
 
 test("A3 the delivered rows are pinned", () => {
-  assert.equal(pin(REP.map(id => [BY[id][0]])), "6rKuDWoK-wYs95pn4kaHh7", "the delivered rows");
+  assert.equal(pin(REP.map(id => [BY[id][0]])), "eNjb1v1_v6Ia0wOE7kpK0b", "the delivered rows");
   assert.equal(MAN.import.rejected.length, 26); assert.equal(MAN.import.missing.length, 125);
 });
 
