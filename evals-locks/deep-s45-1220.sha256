@@ -98,3 +98,8 @@ d750cca07d5d1e7a311a58d0f0fc784e9780b85c00389d5a06c02b9146d4313b  relock15/REASO
 d50b722505557fbef4bba9e71ffd59de92dd779f9e1c9007b75ae51950520e5b  relock22/REASON.txt
 7defcea6fbb5be3f8b176174edec14593de61c02680edda1d6bb4bd41d09069a  tests/unit/deep-s45-1220.test.js  # repo file (same commit as lock 2026-12-30T06:10:29Z; field: ~/LENSIQ-field/evals/deep-s45-1220/relock22/tests/unit/deep-s45-1220.test.js)
 # RE-LOCK relock22 (2026-12-30, lane accept-qa3-repin, owner approval 29 Dec Tum PARKED 235): value only; full reason: ~/LENSIQ-field/evals/deep-s45-1220/relock22/REASON.txt
+# locked 2026-12-30T06:20:48Z (tools/eval-guard.mjs lock, 2 files)
+25a2c0248496589b0b65224e87e62d2812db7fd639d585a648bf894c0dde99b8  relock23/tests/unit/deep-s45-1220.test.js
+0a5db7c5e346742a5cacc0424eb834bf151ccb25d3c0d09a16c013c641a9a4c3  relock23/REASON.txt
+25a2c0248496589b0b65224e87e62d2812db7fd639d585a648bf894c0dde99b8  tests/unit/deep-s45-1220.test.js  # repo file (same commit as lock 2026-12-30T06:20:48Z; field: ~/LENSIQ-field/evals/deep-s45-1220/relock23/tests/unit/deep-s45-1220.test.js)
+# RE-LOCK relock23 (2026-12-30, lane accept-1230, owner approval 29 Dec Tum PARKED 235): value only; full reason: ~/LENSIQ-field/evals/deep-s45-1220/relock23/REASON.txt

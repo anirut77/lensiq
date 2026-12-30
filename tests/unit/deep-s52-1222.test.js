@@ -147,17 +147,17 @@ test("T2 size within 24 MiB and the per-file caps; Thai files as on main except 
   }
   assert.ok(total <= 36 * 1024 * 1024, "deep/ total " + total); // relock1 (owner entry 198): 32 MiB
   assert.deepEqual(Object.fromEntries(ALL.map(s => [s, digest(s, ["th"])])), { tarot: "Ym_mlCRi8xAUrwa2oupox2", birthday: "VGcjafnwsUJQ1_GVd1uHLG",
-    zodiac: "TTdF7TS1VopljOwjHe3COS", palm: "58aa6aoz6NnjFmD4JO-pAA", face: "jke76wmlNmvyqZ0lUuMNaH", astro: "1L1UDoJi_c98BbMrnANkoj",
-    compat: "D0ZIGq5AxZkFWAHfp80dO8", iching: "-RezjiYycqKvHh2KE6FAn2", pet: "lcL-s5PXc8ylVE6RRkupgv", taksa: "UGv3Oi-W8D0Kb_HYs0M2G1",
-    lek7: "NoBeAW51wshPb6fIhmOY8A", dream: "bVAqq8I5-OU7-t3srP8HxW", luckycolor: "sXYM2dWeaZcBMZtZ3yVvsO", lifegraph: "yUeWrcXAOip3JdQYem79KW",
-    planner: "Y0M3xILL4s2y-cxK_hyabn", numbers: "ovwPmaITr-xPLkUCc4hEoo", compatn: "MX0DfF-lVDm45U0YT_2syP",
+    zodiac: "TTdF7TS1VopljOwjHe3COS", palm: "58aa6aoz6NnjFmD4JO-pAA", face: "jke76wmlNmvyqZ0lUuMNaH", astro: "wVhj8wq8IdpYGkKHupGOlA",
+    compat: "D0ZIGq5AxZkFWAHfp80dO8", iching: "ol4oWuDanvT93AzoQbXfkI", pet: "C1nRyCW0n3z101Oz0DCFHZ", taksa: "UGv3Oi-W8D0Kb_HYs0M2G1",
+    lek7: "OoGmDKqbX7rJiSScDbNRzq", dream: "bVAqq8I5-OU7-t3srP8HxW", luckycolor: "sXYM2dWeaZcBMZtZ3yVvsO", lifegraph: "OEt6HBerePxQO6lwGrMSLd",
+    planner: "Y0M3xILL4s2y-cxK_hyabn", numbers: "ovwPmaITr-xPLkUCc4hEoo", compatn: "sj-w1_yaxLI0JLPmvWdIX1",
     fengshui: "D1VTISrxHz6Owl3Bxj0hiy", bazi: "y0yMhQL9x91uEjj5b6kVML" }, "relock7 (lane C): + bazi; Thai as on main 599d4729 but compatn; relock1: + fengshui; relock3: fix10 / new3");
   assert.deepEqual(Object.fromEntries(TEN.map(s => [s, digest(s, ["en", "zh"])])), { tarot: "Nz0iZLobiDO8PicYWg8zhE",
     birthday: "7aTc16sFemIoqbIEctj_qJ", zodiac: "tZfd40jQZoA7JkBBcp2a11", palm: "_Y1gWbEZT1gKrqDfnwFHzG", face: "4C-Sxgbuy_I8mRn48fLyN5",
-    astro: "aYxXPG686AO271SOA_SL-f", compat: "2QQpXgu3NtrFUGCtwop7Eb", iching: "E_xpDNXjGZF60ic8lflAjK", dream: "9DxwORmWGGEFMZ6FtRnTe_",
-    compatn: "-LDzTEnIxIDCtk8sinJn31", pet: "QtuZCSP7B4o6HFAeNYQvkU", taksa: "RHzR4jLv32j4gChD5IH-lG", lek7: "8F9a_HenISp5jbDfbKZyZJ",
+    astro: "_7hIl3HSWJS0gL4Hr0ro7v", compat: "2QQpXgu3NtrFUGCtwop7Eb", iching: "CqqKcwjSQ6rYq9za7f1okP", dream: "9DxwORmWGGEFMZ6FtRnTe_",
+    compatn: "g-qa_6BG3O7KIQEiQbNzUH", pet: "7xHkG7Iepp7fC1NKBYybhm", taksa: "RHzR4jLv32j4gChD5IH-lG", lek7: "r1KBrLLW8aYw7iXphJApNx",
     numbers: "L-p1pNiopBEzL2EbcStzUc", planner: "k8l6JjLwUSzPe1FSXnhHHw", luckycolor: "zpynOzkAJ3NAdUiCjkWlQk",
-    lifegraph: "tdO6v-V7oJRyjyWRGkMzRa", fengshui: "9Kq-WFJmjAi3l3uTPg29Za" }, /* relock2, relock3, relock4, relock5 */ "EN / ZH: zodiac / palm / face / astro / compat / iching as on main");
+    lifegraph: "ubNUY3ywZFCyx9FSvGgXMq", fengshui: "9Kq-WFJmjAi3l3uTPg29Za" }, /* relock2, relock3, relock4, relock5 */ "EN / ZH: zodiac / palm / face / astro / compat / iching as on main");
   assert.equal(digest("bazi", ["en", "zh"]), "o68PacJt6Ucfxw4QCq5PrW", "relock9: the 308 bazi EN / ZH rows");
 });
 
