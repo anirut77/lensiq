@@ -1,3 +1,6 @@
+// RE-LOCK relock101 (2026-12-31, lane C integ-train-crowdv-1231 on main 989ae4d2, OWNER APPROVAL Tum 31 Dec, PARKED 247): F6 digest
+//   value-only re-pin 61848bec... -> 221da4e4...; only crowd.html changed (crowd.js ?v=10 -> 11, i18n/zh-crowd.js ?v=8 -> 9); nothing else.
+//   ~/LENSIQ-field/evals/ux-s10f-art4-1213/relock101/REASON.txt
 // tests/unit/ux-s10f-art4-1213.test.js — UX round slot S10f (owner entries 126-127): image set 4 (ux/image-jobs-4.tsv, 86
 // codes) encoded by tools/ux-images.py into art/ux/ + art/ux/manifest.json and wired by lensiq-ux-art.js, behind the SAME OFF UX
 // switch (window.LQUX.on()): AP01-AP36 app icons of the system pages (page title + the cards of cat-*.html), LK01-LK28
@@ -339,7 +342,8 @@ test("F6 switch OFF: zero byte change; inert when off on a system page", () => {
     "cat-health.html", "cat-hr.html", "cat-marketing.html", "cat-security.html", "cat-studio.html"].concat(PAGES.map(p => p + ".html"));
   const d = crypto.createHash("sha256");
   for (const f of FILES) d.update(f + "\0" + sha(f) + "\n");
-  assert.equal(d.digest("hex"), "61848bec3256e50a67ac0778daee9ba9434153e886043777157c76d621fe0aee", "pages + scripts as on main " +
+  assert.equal(d.digest("hex"), "221da4e4b64abd10c43f1de9dd8958ba5ec8370731fbdd61584b611de6d11664", "pages + scripts as on main " +
+    "PARKED 247 relock101: crowd.html crowd.js?v=10 -> ?v=11 and i18n/zh-crowd.js?v=8 -> ?v=9 (value-only); " +
     "(train5 relock62: train4 + exam hall S2 relock42 + exam fix relock43, the ?v= / preload literals of exam.html, exam-hall.html, exam-lab.html; " +
     "(g1e relock40: tools/build-site.mjs --list change of relock38 taken back (main + the pay/index.html ALLOW line); " +
     "g1d relock38, CI fix: lensiq-config.js loader merged into the beta block (fewer bytes, same behaviour); " +
