@@ -1,3 +1,5 @@
+// RE-LOCK relock93 (2026-12-31, lane S integ-train-seo2-1231, OWNER-APPROVED Tum 31 Dec, PARKED 246): value-only re-pin: nav.js sha256 a845a62e... -> 2cc756db... (22 blog pages added to nav.js VISIBILITY, owner-approved 31 Dec, PARKED 246 P1); no assertion changed.
+//   ~/LENSIQ-field/evals/ux-s10c-deck-1213/relock93/REASON.txt
 // tests/unit/ux-s10c-deck-1213.test.js — UX round slot S10c (owner entry 123, 2026-12-13 16:30 "tarot art swap APPROVED"):
 // our own หมอฮู้ / Master Hoo tarot deck (ux/images-in/T00-T21, card back B04) on tarot.html, the daily card, the share card and
 // print, behind the SAME OFF UX switch (window.LQUX.on(); dev mode only). Written and locked BEFORE the code
@@ -378,7 +380,7 @@ test("K9 readings byte-identical: tarot / share / brand / switch files unchanged
     // relock40 (g1c, owner-approved 2026-12-24 (entry 204) T2): re-pinned only, lensiq-config.js loads lensiq-pay-unlock.js, not lensiq-pay.js
     // relock41 (g1d CI fix, 2026-12-24): re-pinned only, lensiq-config.js: the T1/T2 loader merged into the beta block, 974 bytes fewer, same behaviour
     "lensiq-config.js": "771ec374a7393da5ce4479d7ee3f6c3d4a0ec423caa9cca2e6278ff1de77b626",
-    "nav.js": "a845a62e0b65b9957e5bdcfba15b8303a39072ab9e372c1dc0254c347e6fd3f0",
+    "nav.js": "2cc756dbfd3d60d4d63833266a9fc64a869214710a0e48f9dabcfe195b1b1d5e",
     // RE-LOCK 5: build-site.mjs re-pinned to its owner-approved bytes (inbox 132 item 4: fakjai/ + art/ on the test site only)
     // relock25 (S42h, owner entry 176, parked 151): build-site re-pinned: deep/ system segment [a-z][a-z0-9]* (lek7), nothing else
     // relock39 (owner-approved 2026-12-24, entry 204): re-pinned only, build-site.mjs: one ALLOW line pay/index.html (O9)

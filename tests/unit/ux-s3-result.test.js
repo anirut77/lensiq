@@ -1,3 +1,5 @@
+// RE-LOCK relock93 (2026-12-31, lane S integ-train-seo2-1231, OWNER-APPROVED Tum 31 Dec, PARKED 246): value-only re-pin: nav.js sha256 a845a62e... -> 2cc756db... (22 blog pages added to nav.js VISIBILITY, owner-approved 31 Dec, PARKED 246 P1); no assertion changed.
+//   ~/LENSIQ-field/evals/ux-s3-1213/relock93/REASON.txt
 // RE-LOCK relock1 (2026-12-20, slot S43d integ-ux-s43d-1220 on main 43589540, OWNER-ORDERED: owner inbox entry 185, text readable
 //   at rest; ~/LENSIQ-field/evals/ux-s3-1213/relock1/): pin only: the sha256 of fortune-share.js re-pinned to its new bytes
 //   (its dark-theme .lq-sp-box colours removed at the source: the box stays white with its own dark text; -89 B). No assertion
@@ -163,6 +165,6 @@ test("R7 no customer request, share-card bytes and nav.js unchanged", () => {
   // relock1 (S43d, owner entry 185): pin only: fortune-share.js without its dark-theme .lq-sp-box colours (-89 B)
   assert.equal(sha("fortune-share.js"), "d6cd91053f7438e2b85c6b115f14581308b6b8ab7eca343b0e978cdc2bddf6c7", "fortune-share.js bytes as on main");
   assert.equal(sha("fortune-share-card.js"), "e5aaeadd3122ebd0593303c88c4d4f6ae47d9c3f3b7b7f369dd09447fdb00e1a", "fortune-share-card.js bytes as on main");
-  assert.equal(sha("nav.js"), "a845a62e0b65b9957e5bdcfba15b8303a39072ab9e372c1dc0254c347e6fd3f0", "nav.js bytes as on main");
+  assert.equal(sha("nav.js"), "2cc756dbfd3d60d4d63833266a9fc64a869214710a0e48f9dabcfe195b1b1d5e", "nav.js bytes as on main");
   assert.ok(fs.existsSync(FILE), "lensiq-ux-result.js exists");
 });

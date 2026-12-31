@@ -1,2 +1,7 @@
 # locked 2026-12-28T18:12:10Z (tools/eval-guard.mjs lock, 1 file)
 0693cc4057d45c7b86ee92356430fb9d5895fb30dce8b2cec84af3d38de4f592  tests/unit/booth-lang-1229.test.js
+# locked 2026-12-31T08:55:51Z (tools/eval-guard.mjs lock, 2 files)
+8751969db53167360514a701bd21085141471cd68bdcc6250c7dee16e8ceb221  relock93/tests/unit/booth-lang-1229.test.js
+3dc48870a83ae89e98cbb9b407b84883f7e553fe1d80d1e38f78c5e9c90042ab  relock93/REASON.txt
+8751969db53167360514a701bd21085141471cd68bdcc6250c7dee16e8ceb221  tests/unit/booth-lang-1229.test.js  # repo file (same commit as lock 2026-12-31T08:55:51Z; field: ~/LENSIQ-field/evals/booth-lang-1229/relock93/tests/unit/booth-lang-1229.test.js)
+# RE-LOCK relock93 (2026-12-31, lane S integ-train-seo2-1231, OWNER-APPROVED Tum 31 Dec PARKED 246): value-only re-pin: nav.js sha256 a845a62e... -> 2cc756db... (22 blog pages added to nav.js VISIBILITY, owner-approved 31 Dec, PARKED 246 P1); no assertion changed. Full reason: ~/LENSIQ-field/evals/booth-lang-1229/relock93/REASON.txt

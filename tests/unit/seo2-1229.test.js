@@ -1,3 +1,5 @@
+// RE-LOCK relock93 (2026-12-31, lane S integ-train-seo2-1231, OWNER-APPROVED Tum 31 Dec, PARKED 246): value-only re-pin: nav.js sha prefix a845a62e -> 2cc756db (22 blog pages added to nav.js VISIBILITY, owner-approved 31 Dec, PARKED 246 P1); no assertion changed.
+//   ~/LENSIQ-field/evals/seo2-1229/relock93/REASON.txt
 // RE-LOCK relock1 (2026-12-31, lane B integ-train-seo-1231, OWNER ORDER Tum 31 Dec: merge train; PARKED 237): extend source list to blog batches 2-4 (5 -> 20 articles, owner order 31 Dec: 15 more articles), FAQ answer link markup read as its text; no assertion removed, skipped or loosened.
 //   ~/LENSIQ-field/evals/seo2-1229/relock1/REASON.txt
 "use strict";
@@ -217,7 +219,7 @@ test("speed: article pages stay light (no image, no extra script beyond the shar
 });
 
 test("untouched: nav.js hash prefix, shared scripts not grown, no new customer switch, other pages' share images unchanged", () => {
-  assert.equal(crypto.createHash("sha256").update(readFileSync(join(ROOT, "nav.js"))).digest("hex").slice(0, 8), "a845a62e");
+  assert.equal(crypto.createHash("sha256").update(readFileSync(join(ROOT, "nav.js"))).digest("hex").slice(0, 8), "2cc756db");
   for (const [f, max] of [["lensiq-config.js", 11546], ["lensiq-i18n.js", 17049], ["lensiq-busy.js", 6112], ["styles.css", 33775]]) {
     assert.ok(statSync(join(ROOT, f)).size <= max, `${f} grew`);
   }

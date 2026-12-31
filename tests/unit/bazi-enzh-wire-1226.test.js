@@ -1,6 +1,8 @@
 // RE-LOCK relock111 (2027-01-01, lane copyfix integ-golive-copyfix-0101, OWNER ORDER entry 240: customer-copy bug fixes): value-only re-pin: sha256 of
 //   fortune-paid.js 61f29fab... -> 8320169d..., lensiq-pay.js 1ef602b8... -> e431a8b1..., lensiq-gate-pack.js 4345e17a... -> 1cd50ba8...; no assertion removed, skipped or loosened.
 //   ~/LENSIQ-field/evals/bazi-enzh-wire-1226/relock111/REASON.txt
+// RE-LOCK relock93 (2026-12-31, lane S integ-train-seo2-1231, OWNER-APPROVED Tum 31 Dec, PARKED 246): value-only re-pin: nav.js sha (PARKED 246 P1) and bazi.html sha (SEO-1229, relock91 value) on top of main's relock92 test; no assertion changed.
+//   ~/LENSIQ-field/evals/bazi-enzh-wire-1226/relock93/REASON.txt
 // RE-LOCK relock92 (2026-12-31, lane B integ-train-seo-1231, OWNER ORDER Tum 31 Dec: merge train; PARKED 237 or as given): value-only re-pin: sha256 of lensiq-pay-unlock.js a60b1799... -> 358136b9... (one booth-lang.js loader line added); lane B integ-train-booth-1231, PARKED 234 approved; no assertion removed, skipped or loosened.
 //   ~/LENSIQ-field/evals/bazi-enzh-wire-1226/relock92/REASON.txt
 "use strict";
@@ -163,11 +165,11 @@ test("E5 an item without a row draws nothing and throws nothing", async () => {
 
 test("E6 the other files stay byte-identical to main (by value)", () => {
   const want = {
-    "lifecal-ui.js": "4e2d335d74eed03c545da1e8856bde15032c0d1f90f69b17cbe177b4d4974f5f", "bazi.html": "108d0d66341ac393f9c367b3e630d39e02ba52845d9dfa14529753d51f795722",
-    "nav.js": "a845a62e0b65b9957e5bdcfba15b8303a39072ab9e372c1dc0254c347e6fd3f0", "lensiq-config.js": "771ec374a7393da5ce4479d7ee3f6c3d4a0ec423caa9cca2e6278ff1de77b626",
-    "sw.js": "595bdcf4e45d8ba894ebccbddbdc23b4374866356bef69400f8786da1efb61b6", "fortune-paid.js": "8320169d16b19e8f3842eedc2ef4152500541b90e9341db59bf019c74f8fa56b",
-    "lensiq-pay.js": "e431a8b1c285e1f5d448a3bfb6f894249c6e56d2aab08c02c1e82962dc6030f5", "lensiq-pay-config.js": "15fe40ac77f2ffc662c9d8cd209bdc885398398b0413f91ad01744b3f1a84a2e",
-    "lensiq-pay-unlock.js": "358136b936174fda00726ef07ec0ba84f7ed83cc4236c2570839cc980dcf6866", "lensiq-gate-pack.js": "1cd50ba8fb43eb9b9bc2f846c9898682a5c4bbe7dabf93f6f0fe0588866db44f" };
+    "lifecal-ui.js": "4e2d335d74eed03c545da1e8856bde15032c0d1f90f69b17cbe177b4d4974f5f", "bazi.html": "e86e3b485f4bec655d4109ad3863facf6a3ceb7072873a731f73279ba592f857",
+    "nav.js": "2cc756dbfd3d60d4d63833266a9fc64a869214710a0e48f9dabcfe195b1b1d5e", "lensiq-config.js": "771ec374a7393da5ce4479d7ee3f6c3d4a0ec423caa9cca2e6278ff1de77b626",
+    "sw.js": "595bdcf4e45d8ba894ebccbddbdc23b4374866356bef69400f8786da1efb61b6", "fortune-paid.js": "61f29fabd82a4799d8c6f3c5163c00a7d831f88fef029081b49eec52df22e645",
+    "lensiq-pay.js": "1ef602b8058cd66077ca92ccbfb66451e35d6078187fd436bd451ce6af8c9036", "lensiq-pay-config.js": "15fe40ac77f2ffc662c9d8cd209bdc885398398b0413f91ad01744b3f1a84a2e",
+    "lensiq-pay-unlock.js": "358136b936174fda00726ef07ec0ba84f7ed83cc4236c2570839cc980dcf6866", "lensiq-gate-pack.js": "4345e17a77c0c3e6beb355bfd112bab689b96fad8be161315444c633d34c4fe5" };
   for (const [f, h] of Object.entries(want)) assert.equal(sha(f), h, f);
   assert.doesNotMatch(read("fortune-deep.js"), /\bbazi\b.*\bfetch\s*\(/, "no new network call tied to bazi");
 });

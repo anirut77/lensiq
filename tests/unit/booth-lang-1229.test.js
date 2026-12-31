@@ -1,3 +1,5 @@
+// RE-LOCK relock93 (2026-12-31, lane S integ-train-seo2-1231, OWNER-APPROVED Tum 31 Dec, PARKED 246): value-only re-pin: nav.js sha256 a845a62e... -> 2cc756db... (22 blog pages added to nav.js VISIBILITY, owner-approved 31 Dec, PARKED 246 P1); no assertion changed.
+//   ~/LENSIQ-field/evals/booth-lang-1229/relock93/REASON.txt
 "use strict";
 // tests/unit/booth-lang-1229.test.js — FIXED TEST SET, phase booth-lang-1229 (bug B1 of golive/30, PARKED 229 option a). Written and locked
 // BEFORE booth-lang.js. In kiosk / booth mode the nav (and its TH / EN / ZH switch) is hidden and the pay page has none; the only way to a
@@ -173,7 +175,7 @@ test("L6 files: caps, no network / clearing code, nav.js bytes, shared scripts n
   for (const f of ["booth-lang.js", "lensiq-pay-unlock.js"]) for (const [i, ln] of read(f).split("\n").entries()) assert.ok(ln.length <= 200, f + ":" + (i + 1) + " " + ln.length);
   for (const re of [/clearSharedTick/, /endCustomer/, /lq-pay-unlock/, /lq-pay-used/, /removeItem/, /\bfetch\s*\(/, /XMLHttpRequest/, /sendBeacon/, /WebSocket/, /\beval\s*\(/, /new Function/, /innerHTML/, /\.reload\s*\(/, /location\.(assign|replace|href\s*=)/, /\.clear\s*\(/])
     assert.doesNotMatch(code, re, "booth-lang.js must not match " + re);
-  assert.equal(crypto.createHash("sha256").update(fs.readFileSync(path.join(ROOT, "nav.js"))).digest("hex"), "a845a62e0b65b9957e5bdcfba15b8303a39072ab9e372c1dc0254c347e6fd3f0");
+  assert.equal(crypto.createHash("sha256").update(fs.readFileSync(path.join(ROOT, "nav.js"))).digest("hex"), "2cc756dbfd3d60d4d63833266a9fc64a869214710a0e48f9dabcfe195b1b1d5e");
   assert.ok(fs.statSync(path.join(ROOT, "lensiq-config.js")).size <= 11546, "lensiq-config.js must not grow");
   assert.ok(fs.statSync(path.join(ROOT, "fortune-kit.js")).size <= 28073, "fortune-kit.js must not grow");
   assert.ok(fs.statSync(path.join(ROOT, "lensiq-pay-unlock.js")).size <= 13824 + 420, "the loader line in lensiq-pay-unlock.js stays small");
