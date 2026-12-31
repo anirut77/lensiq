@@ -40,7 +40,15 @@
       "crowd", "customers", "dream", "driver", "exam", "exam-dashboard", "exam-hall", "exam-lab", "faceread", "fengshui", "fortune", "gate",
       "gate-notice", "help", "horoscope", "hr", "iching", "index", "insights", "interview", "lek7", "lifegraph", "luckycolor", "medicine", "neuro", "nutrition", "tryon",
       "numbers", "omr", "palm", "parking", "petread", "photobooth", "planner", "pricing", "privacy", "qc", "queue", "report", "retail", "signage", "solutions",
-      "store", "studio", "tables", "taksa", "tarot", "teamface", "terms", "village", "zodiac", "other"
+      "store", "studio", "tables", "taksa", "tarot", "teamface", "terms", "village", "zodiac",
+      "blog", "blog-bazi-four-pillars-five-elements", "blog-birthday-horoscope-new-year-goals-2027", "blog-calendar",
+      "blog-chinese-new-year-annual-flying-stars", "blog-chinese-zodiac-clash-2027", "blog-choosing-a-shop-opening-day-after-new-year",
+      "blog-dreaming-about-an-ex-again", "blog-five-love-tarot-questions-for-singles", "blog-i-ching-three-coins-chinese-new-year",
+      "blog-life-graph-new-year-career-review", "blog-lucky-numbers-red-envelopes", "blog-rising-sign-vs-sun-sign-2027",
+      "blog-small-room-desk-direction-new-year", "blog-songkran-family-fortune-guide", "blog-songkran-palm-reading-photo-tips",
+      "blog-songkran-taksa-eight-houses", "blog-songkran-team-face-reading-icebreaker", "blog-thai-seven-numbers-lunar-birth-month",
+      "blog-valentine-at-home-pet-bond-card", "blog-valentine-birthday-compatibility-2027", "blog-valentine-date-outfit-lucky-colors",
+      "other"
     ],
     feature: ["fortune.reading", "fortune.ai", "fortune.local",
       "fortune.paid.overview", "fortune.paid.open", "fortune.paid.tap", "fortune.paid.paid",
