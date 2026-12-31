@@ -216,3 +216,8 @@ fcbca82a66e7fcaed6b284dda45dbd5c0124063081c130a5aea42cdca999b852  relock72/REASO
 309ce58f8ed8d05aba2abe547c34ddb4c26e2cce9549c0b50aae1aae08cda95c  relock101/tests/unit/ux-s10f-art4-1213.test.js
 309ce58f8ed8d05aba2abe547c34ddb4c26e2cce9549c0b50aae1aae08cda95c  tests/unit/ux-s10f-art4-1213.test.js  # repo file (same commit as lock 2026-12-31T08:47:32Z; field: ~/LENSIQ-field/evals/ux-s10f-art4-1213/relock101/tests/unit/ux-s10f-art4-1213.test.js)
 # RE-LOCK relock101 (2026-12-31, lane C integ-train-crowdv-1231, OWNER APPROVAL Tum 31 Dec, PARKED 247): F6 digest value-only re-pin for crowd.html crowd.js ?v=11 / zh-crowd.js ?v=9; full reason: ~/LENSIQ-field/evals/ux-s10f-art4-1213/relock101/REASON.txt
+# locked 2026-12-31T10:39:23Z (tools/eval-guard.mjs lock, 2 files)
+6b0cec159dc452703a8e4a21a8e2f0e34dd702b6a310d5d6f3e7cf79112d74c1  relock102/REASON.txt
+73e38086bc902a2c81e35e6081a49b2dea87c0f65a4914bdd409789a4e6aba7e  relock102/tests/unit/ux-s10f-art4-1213.test.js
+73e38086bc902a2c81e35e6081a49b2dea87c0f65a4914bdd409789a4e6aba7e  tests/unit/ux-s10f-art4-1213.test.js  # repo file (same commit as lock 2026-12-31T10:39:23Z; field: ~/LENSIQ-field/evals/ux-s10f-art4-1213/relock102/tests/unit/ux-s10f-art4-1213.test.js)
+# RE-LOCK relock102 (2026-12-31, lane S2 integ-train-seo3-1231, OWNER-APPROVED Tum 31 Dec, PARKED 246): value-only re-pin; full reason: ~/LENSIQ-field/evals/ux-s10f-art4-1213/relock102/REASON.txt
