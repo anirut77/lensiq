@@ -1,3 +1,5 @@
+// RE-LOCK relock93 (2026-12-31, lane S integ-train-seo2-1231, OWNER-APPROVED Tum 31 Dec, PARKED 246): value-only re-pin: nav.js sha256 a845a62e... -> 2cc756db... (22 blog pages added to nav.js VISIBILITY, owner-approved 31 Dec, PARKED 246 P1); no assertion changed.
+//   ~/LENSIQ-field/evals/golive-214d-1225/relock93/REASON.txt
 // RE-LOCK relock11 (2026-12-31, lane B integ-train-seo-1231, OWNER ORDER Tum 31 Dec: merge train; PARKED 237 or as given): value-only re-pin: sha256 of lensiq-pay-unlock.js a60b1799... -> 358136b9... (one booth-lang.js loader line added); lane B integ-train-booth-1231, PARKED 234 approved; no assertion removed, skipped or loosened.
 //   ~/LENSIQ-field/evals/golive-214d-1225/relock11/REASON.txt
 "use strict";
@@ -143,7 +145,7 @@ test("G6 texts: three languages, same keys, no digits", () => {
 });
 
 test("G7 isolation", () => {
-  assert.equal(sha("nav.js"), "a845a62e0b65b9957e5bdcfba15b8303a39072ab9e372c1dc0254c347e6fd3f0", "nav.js bytes");
+  assert.equal(sha("nav.js"), "2cc756dbfd3d60d4d63833266a9fc64a869214710a0e48f9dabcfe195b1b1d5e", "nav.js bytes");
   assert.equal(sha("lensiq-config.js"), "771ec374a7393da5ce4479d7ee3f6c3d4a0ec423caa9cca2e6278ff1de77b626", "lensiq-config.js bytes (must not grow)");
   assert.equal(sha("compat.js"), "4562ab59e4ba8b5bc1d11ef11edf8b90ba9f42f83b65778419345db9eb737c9d");
   assert.equal(sha("compat-ui.js"), "a9718aac6309b4f7bb9fa4684b4cbfef15ab5b5643e5f50fe56a526f9e87cb5b");

@@ -1,3 +1,5 @@
+// RE-LOCK relock93 (2026-12-31, lane S integ-train-seo2-1231, OWNER-APPROVED Tum 31 Dec, PARKED 246): value-only re-pin: nav.js sha256 a845a62e... -> 2cc756db... (22 blog pages added to nav.js VISIBILITY, owner-approved 31 Dec, PARKED 246 P1); no assertion changed.
+//   ~/LENSIQ-field/evals/deep-s59-1223/relock93/REASON.txt
 // RE-LOCK relock17 (2026-12-31, lane B integ-train-seo-1231, OWNER ORDER Tum 31 Dec: merge train; PARKED 237): value-only re-pin: page count of lensiq-config.js?v=45 101 -> 123 (22 blog pages added); no assertion removed, skipped or loosened.
 //   ~/LENSIQ-field/evals/deep-s59-1223/relock17/REASON.txt
 "use strict";
@@ -279,7 +281,7 @@ test("T5 shipping: fortune-deep.js?v=12 under ?beta=1; lensiq-config.js?v=45 on 
   for (const f of ["nav.js", "sw.js"]) assert.doesNotMatch(read(f), /fortune-deep|deep\//, f + ": no precache");
   const files = ["nav.js", "sw.js", "compat-ui.js", "fengshui.js", "petread.js", "numbers.js", "luckycolor.js", "planner.js"];
   assert.deepEqual(Object.fromEntries(files.map(f => [f, sha(f)])), {
-    "nav.js": "a845a62e0b65b9957e5bdcfba15b8303a39072ab9e372c1dc0254c347e6fd3f0", "sw.js": "595bdcf4e45d8ba894ebccbddbdc23b4374866356bef69400f8786da1efb61b6",
+    "nav.js": "2cc756dbfd3d60d4d63833266a9fc64a869214710a0e48f9dabcfe195b1b1d5e", "sw.js": "595bdcf4e45d8ba894ebccbddbdc23b4374866356bef69400f8786da1efb61b6",
     "compat-ui.js": "a9718aac6309b4f7bb9fa4684b4cbfef15ab5b5643e5f50fe56a526f9e87cb5b",
     "fengshui.js": "ac66ff09fbe447789586960c532bc3c9d8013e0f362d47e3c2ca464fbbaa345a",
     "petread.js": "8fbf3f12e74645399e684876e130e2690249648b0de9a0b2f9c5dccf9d8cbf8e",

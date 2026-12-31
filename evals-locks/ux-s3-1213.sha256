@@ -10,3 +10,8 @@ d7057c1c8e52b5e08cf273bc047a7befff413c388d4c7dc3cc8fa1c972e4864c  tests/e2e/ux-s
 9611808ff9f2a660d168d43de7e85291d6a1bd94fc2671c6fd93d72302e5e4a1  relock1/tests/unit/ux-s3-result.test.js
 68a582371b0da931b8a9b3bd7ba0efe4033e655035e75481a9325278b6ef2e36  relock1/REASON.txt
 9611808ff9f2a660d168d43de7e85291d6a1bd94fc2671c6fd93d72302e5e4a1  tests/unit/ux-s3-result.test.js  # repo file (same commit as lock 2026-12-19T22:57:29Z; field: ~/LENSIQ-field/evals/ux-s3-1213/relock1/tests/unit/ux-s3-result.test.js)
+# locked 2026-12-31T08:55:57Z (tools/eval-guard.mjs lock, 2 files)
+0b34b83c3597fe692ff432ff49c4b89b904ea080186555958aef495592c56d98  relock93/tests/unit/ux-s3-result.test.js
+3dc48870a83ae89e98cbb9b407b84883f7e553fe1d80d1e38f78c5e9c90042ab  relock93/REASON.txt
+0b34b83c3597fe692ff432ff49c4b89b904ea080186555958aef495592c56d98  tests/unit/ux-s3-result.test.js  # repo file (same commit as lock 2026-12-31T08:55:57Z; field: ~/LENSIQ-field/evals/ux-s3-1213/relock93/tests/unit/ux-s3-result.test.js)
+# RE-LOCK relock93 (2026-12-31, lane S integ-train-seo2-1231, OWNER-APPROVED Tum 31 Dec PARKED 246): value-only re-pin: nav.js sha256 a845a62e... -> 2cc756db... (22 blog pages added to nav.js VISIBILITY, owner-approved 31 Dec, PARKED 246 P1); no assertion changed. Full reason: ~/LENSIQ-field/evals/ux-s3-1213/relock93/REASON.txt

@@ -13,3 +13,8 @@
 ff2eb15b7ad31a84477ab2714580fc30e8bc590bdf0cb836a388ef33787af4fe  relock92/REASON.txt
 16046ce28453890207c507ebb307292476cc69e0ae75167f31a1fad7404c1395  tests/unit/bazi-enzh-wire-1226.test.js  # repo file (same commit as lock 2026-12-31T03:06:42Z; field: ~/LENSIQ-field/evals/bazi-enzh-wire-1226/relock92/tests/unit/bazi-enzh-wire-1226.test.js)
 # RE-LOCK relock92 (2026-12-31, lane B integ-train-seo-1231, OWNER ORDER Tum 31 Dec, PARKED 237 or as given): value-only re-pin: sha256 of lensiq-pay-unlock.js a60b1799... -> 358136b9... (one booth-lang.js loader line added); lane B integ-train-booth-1231, PARKED 234 approved; full reason: ~/LENSIQ-field/evals/bazi-enzh-wire-1226/relock92/REASON.txt
+# locked 2026-12-31T08:55:50Z (tools/eval-guard.mjs lock, 2 files)
+c887bb2ad1d23e95266a938a22fd4d1c041bef8578d0192d253cfe215ec50d54  relock93/tests/unit/bazi-enzh-wire-1226.test.js
+1b41aa23d0317cd76fb4d8e7ae7166d460133d042663b81fc196277cf7aa4f62  relock93/REASON.txt
+c887bb2ad1d23e95266a938a22fd4d1c041bef8578d0192d253cfe215ec50d54  tests/unit/bazi-enzh-wire-1226.test.js  # repo file (same commit as lock 2026-12-31T08:55:50Z; field: ~/LENSIQ-field/evals/bazi-enzh-wire-1226/relock93/tests/unit/bazi-enzh-wire-1226.test.js)
+# RE-LOCK relock93 (2026-12-31, lane S integ-train-seo2-1231, OWNER-APPROVED Tum 31 Dec PARKED 246): value-only re-pin: nav.js sha (PARKED 246 P1) and bazi.html sha (SEO-1229, relock91 value) on top of main's relock92 test; no assertion changed. Full reason: ~/LENSIQ-field/evals/bazi-enzh-wire-1226/relock93/REASON.txt

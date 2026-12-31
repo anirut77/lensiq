@@ -1,3 +1,5 @@
+// RE-LOCK relock93 (2026-12-31, lane S integ-train-seo2-1231, OWNER-APPROVED Tum 31 Dec, PARKED 246): value-only re-pin: nav.js sha256 a845a62e... -> 2cc756db... (22 blog pages added to nav.js VISIBILITY, owner-approved 31 Dec, PARKED 246 P1); no assertion changed.
+//   ~/LENSIQ-field/evals/ux-s15-site-1214/relock93/REASON.txt
 // tests/unit/ux-s15-site-1214.test.js — UX round slot S15 (owner inbox entry 132, 2026-12-14 08:45, items 4, 5 and 7):
 //   item 4  ฝากใจ (fakjai/) and the new art (art/ux/, art/brand/) are published to the public TEST site only; the customer
 //           bundle (tools/build-site.mjs --customer, the production input) stays exactly as before
@@ -176,7 +178,7 @@ test("H2 the customer file list is exactly what main's rules give", async () => 
 
 test("H3 a real customer build: same files, byte copies (config lock / dev-hook strip only); nav.js pinned", async () => {
   const b = await B();
-  assert.equal(sha("nav.js"), "a845a62e0b65b9957e5bdcfba15b8303a39072ab9e372c1dc0254c347e6fd3f0", "nav.js untouched (K3P pin)");
+  assert.equal(sha("nav.js"), "2cc756dbfd3d60d4d63833266a9fc64a869214710a0e48f9dabcfe195b1b1d5e", "nav.js untouched (K3P pin)");
   const d = fs.mkdtempSync(path.join(os.tmpdir(), "lq-s15-cust-"));
   try {
     const out = path.join(d, "site");
@@ -361,7 +363,7 @@ test("H9 no new page hook: cat pages, fakjai.html, nav.js keep their main bytes"
     "cat-marketing.html": "cf453cec612f101bf2466e90027428d5206688cd748dfd1df81fd8112364bb32",
     "cat-security.html": "4c3567b9d622e41a93532dfb6a447680dbf367540a9cc1a1c2075bba1be1149d",
     "cat-studio.html": "71c0ad7a4131c30f4d6e563d844f5a9a4eb59fec4ccc9c1a2270c15ef7a868c4",
-    "nav.js": "a845a62e0b65b9957e5bdcfba15b8303a39072ab9e372c1dc0254c347e6fd3f0"
+    "nav.js": "2cc756dbfd3d60d4d63833266a9fc64a869214710a0e48f9dabcfe195b1b1d5e"
   };
   for (const [f, h] of Object.entries(PIN)) assert.equal(sha(f), h, f);
   assert.equal(sha("fakjai/fakjai.html"), shaB(execFileSync("git", ["show", "HEAD:fakjai/fakjai.html"], { cwd: ROOT })), "fakjai.html as committed");

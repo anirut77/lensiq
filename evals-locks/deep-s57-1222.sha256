@@ -43,3 +43,8 @@ ad6ed4ebe2d871c238fde197fb3f7282a2dc00021f204068ab8dd6e10fc073db  tests/unit/dee
 b955cbed74bbd80d5fd3310638d54b46a84ee94ae641002d53c16e9ba92ce728  relock17/REASON.txt
 8ea2c5da3b834e2c2a007bad6c04fb610d25e61381a3d71b41ac5d8935bf3068  tests/unit/deep-s57-1222.test.js  # repo file (same commit as lock 2026-12-31T02:45:26Z; field: ~/LENSIQ-field/evals/deep-s57-1222/relock17/tests/unit/deep-s57-1222.test.js)
 # RE-LOCK relock17 (2026-12-31, lane B integ-train-seo-1231, OWNER ORDER Tum 31 Dec, PARKED 237): value-only re-pin: page count of lensiq-config.js?v=45 101 -> 123 (22 blog pages added); full reason: ~/LENSIQ-field/evals/deep-s57-1222/relock17/REASON.txt
+# locked 2026-12-31T08:55:53Z (tools/eval-guard.mjs lock, 2 files)
+1a5a991301426c934b2e97987f156a44a2b48b7820f02cffd5a224f6b8b1a9a8  relock93/tests/unit/deep-s57-1222.test.js
+3dc48870a83ae89e98cbb9b407b84883f7e553fe1d80d1e38f78c5e9c90042ab  relock93/REASON.txt
+1a5a991301426c934b2e97987f156a44a2b48b7820f02cffd5a224f6b8b1a9a8  tests/unit/deep-s57-1222.test.js  # repo file (same commit as lock 2026-12-31T08:55:53Z; field: ~/LENSIQ-field/evals/deep-s57-1222/relock93/tests/unit/deep-s57-1222.test.js)
+# RE-LOCK relock93 (2026-12-31, lane S integ-train-seo2-1231, OWNER-APPROVED Tum 31 Dec PARKED 246): value-only re-pin: nav.js sha256 a845a62e... -> 2cc756db... (22 blog pages added to nav.js VISIBILITY, owner-approved 31 Dec, PARKED 246 P1); no assertion changed. Full reason: ~/LENSIQ-field/evals/deep-s57-1222/relock93/REASON.txt
