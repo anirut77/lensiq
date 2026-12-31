@@ -342,6 +342,8 @@ group differ.
 | 7 | `photo` | `cat-studio.html` | สตูดิโอและสื่อ (bar: สตูดิโอ) | `cat-studio.html`, `studio.html`, `photobooth.html`, `converter.html`, `booth.html` |
 | - | `about` | — | เกี่ยวกับ (bar: เกี่ยวกับ) | `about.html`, `solutions.html`, `pricing.html`, `help.html`, `privacy.html`, `terms.html`, `camera-notice.html`, `account.html` |
 
+Blog pages outside the menu (reached from `fortune.html` / `index.html` links and the sitemap, not the bar; seo2-1229): `blog.html`, `blog-bazi-four-pillars-five-elements.html`, `blog-birthday-horoscope-new-year-goals-2027.html`, `blog-calendar.html`, `blog-chinese-new-year-annual-flying-stars.html`, `blog-chinese-zodiac-clash-2027.html`, `blog-choosing-a-shop-opening-day-after-new-year.html`, `blog-dreaming-about-an-ex-again.html`, `blog-five-love-tarot-questions-for-singles.html`, `blog-i-ching-three-coins-chinese-new-year.html`, `blog-life-graph-new-year-career-review.html`, `blog-lucky-numbers-red-envelopes.html`, `blog-rising-sign-vs-sun-sign-2027.html`, `blog-small-room-desk-direction-new-year.html`, `blog-songkran-family-fortune-guide.html`, `blog-songkran-palm-reading-photo-tips.html`, `blog-songkran-taksa-eight-houses.html`, `blog-songkran-team-face-reading-icebreaker.html`, `blog-thai-seven-numbers-lunar-birth-month.html`, `blog-valentine-at-home-pet-bond-card.html`, `blog-valentine-birthday-compatibility-2027.html`, `blog-valentine-date-outfit-lucky-colors.html`.
+
 Notes:
 - The attendance link opens `attendance.html?mode=employee` (the PIN / QR time clock; `ENTRY` in `nav.js`); the bare page
   keeps training mode.
