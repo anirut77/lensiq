@@ -26,6 +26,8 @@
 // RE-LOCK relock16 (2026-12-31, lane A integ-train-deep-1231, owner order Tum 31 Dec, PARKED 235; ~/LENSIQ-field/evals/polish-s66b-1224/relock16/):
 //   value only: the pinned deep digests / byte totals follow the 168 rows of deep-qa3-1229 (cumulative re-pin patch NEEDS-REPIN-deep-qa3-1229).
 //   Exact values stay exact values; no assertion removed, skipped or loosened; no row text.
+// RE-LOCK relock18 (2026-12-31, lane D integ-train-deep2-1231, owner order Tum 31 Dec, PARKED 248; ~/LENSIQ-field/evals/polish-s66b-1224/relock18/):
+//   value only: MAIN_TOTAL 33069589 -> 33079958 (real deep/ rows bytes of deep-qa1 + deep-qa3); the 16-byte window and the 36 MiB cap are unchanged.
 const test = require("node:test");
 const assert = require("node:assert/strict");
 const fs = require("node:fs");
@@ -67,7 +69,7 @@ const EDITED = { // the two files after the edit (one row each)
   "fengshui/zh/money.json": "098a0c5ba5b7adf33d97fafd051951e0dcfa59d1c5bb585651a1f3cb0192727a"
 };
 // relock4: + the 308 bazi EN / ZH rows (344553 bytes); the 16-byte window is unchanged
-const MAIN_TOTAL = 33069589; // main 39b6854c + the 149 fix10 rows (relock1) + the 154 bazi rows (relock2)
+const MAIN_TOTAL = 33079958; // main 39b6854c + the 149 fix10 rows (relock1) + the 154 bazi rows (relock2)
 
 test("P1 no EN feng shui row says 'guest room'; no ZH feng shui row says 钱财; the two edited rows keep every field", () => {
   let en = 0, zh = 0;
