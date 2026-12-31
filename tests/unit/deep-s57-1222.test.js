@@ -1,3 +1,5 @@
+// RE-LOCK relock17 (2026-12-31, lane B integ-train-seo-1231, OWNER ORDER Tum 31 Dec: merge train; PARKED 237): value-only re-pin: page count of lensiq-config.js?v=45 101 -> 123 (22 blog pages added); no assertion removed, skipped or loosened.
+//   ~/LENSIQ-field/evals/deep-s57-1222/relock17/REASON.txt
 "use strict";
 // tests/unit/deep-s57-1222.test.js - slot S57, coordinator brief S57 (2026-12-22; Fable content PASS on content/deep/lang-team/): the
 // team-written EN / ZH rows for planner, luckycolor, lifegraph and the numbers gaps, plus the Thai fengshui fix10 (--replace) and new3
@@ -296,7 +298,7 @@ test("T5 shipping: fortune-deep.js?v=12 under ?beta=1; lensiq-config.js?v=45 on 
     assert.doesNotMatch(t, /lensiq-config\.js\?v=(?!45\b)\d+/, f);
     n += (t.match(/lensiq-config\.js\?v=45\b/g) || []).length;
   }
-  assert.equal(n, 101);
+  assert.equal(n, 123);
   for (const f of ["nav.js", "sw.js"]) assert.doesNotMatch(read(f), /fortune-deep|deep\//, f + ": no precache");
   const files = ["nav.js", "sw.js", "compat-ui.js", "fengshui.js", "petread.js", "numbers.js", "luckycolor.js", "planner.js"];
   assert.deepEqual(Object.fromEntries(files.map(f => [f, sha(f)])), {
