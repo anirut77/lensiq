@@ -1,3 +1,5 @@
+// RE-LOCK relock27 (2026-12-31, lane B integ-train-seo-1231, OWNER ORDER Tum 31 Dec: merge train; PARKED 237): value-only re-pin: page count of lensiq-config.js?v=45 101 -> 123 (22 blog pages added); no assertion removed, skipped or loosened.
+//   ~/LENSIQ-field/evals/deep-s44b-1220/relock27/REASON.txt
 "use strict";
 // tests/unit/deep-s44b-1220.test.js — slot S44b, owner entry 189 (OWNER APPROVED 2026-12-20): EN / ZH rows of the deep library for
 // tarot / birthday / zodiac / palm / face. Written and locked BEFORE the code and the import (~/LENSIQ-field/evals/deep-s44b-1220/,
@@ -419,7 +421,7 @@ test("B7 fortune-deep.js?v=12 in the beta block only; pages name lensiq-config.j
       !t.includes("lensiq-config.js?v=44"), f); // relock7, relock8, relock9, relock10
     n39 += t.split("lensiq-config.js?v=45").length - 1; // relock9, relock10
   }
-  assert.equal(n39, 101);
+  assert.equal(n39, 123);
 });
 
 /* ---------------- B8 (relock1, S44c, Fable review of 45f7a352): no empty item heading ---------------- */
