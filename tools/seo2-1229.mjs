@@ -238,7 +238,7 @@ export function build() {
       mainEntityOfPage: base + file, image: base + IMAGE, datePublished: PUBLISHED, author: { "@type": "Person", name: authorName(a.credit) },
       publisher: { "@type": "Organization", name: "LENSIQ" } };
     const lds = [ld(articleLd)];
-    const qa = ([q, ans]) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: ans } });
+    const qa = ([q, ans]) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: ans.replace(/\[([^\]]+)\]\([^)]*\)/g, "$1") } });
     if (r.faq.length) lds.push(ld({ "@context": "https://schema.org", "@type": "FAQPage", mainEntity: r.faq.map(qa) }));
     out[file] = csp(page({ file, title, desc: a.desc, canonical: file, extraLd: lds, main: articleMain(a, r, arts), credit: a.credit, base, icon }));
   });
