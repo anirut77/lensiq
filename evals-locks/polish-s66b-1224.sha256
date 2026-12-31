@@ -33,3 +33,13 @@ e31c92a8776a7c4ce838797b0601a41d3bc6395693cdcc4240d823303b2d9bdf  tests/unit/pol
 afcb6f98ac13d56cdfff12f5941fa330060ed6336a099a4f7ad15e577cb03d12  relock5/REASON.txt
 7d29ec4123e61d064c1f82ffd6b7addc660aeb3a3265a271f93e7695178d925b  tests/unit/polish-s66b-1224.test.js  # repo file (same commit as lock 2026-12-27T02:43:59Z; field: ~/LENSIQ-field/evals/polish-s66b-1224/relock5/tests/unit/polish-s66b-1224.test.js)
 # field only relock5/REASON.txt (lock 2026-12-27T02:43:59Z: no repo file uses it)
+# locked 2026-12-31T03:51:36Z (tools/eval-guard.mjs lock, 2 files)
+bee9171bf23f75b8c17ac16480e2db614f1167e5df7ae2d5d49c1d0305795a29  relock15/tests/unit/polish-s66b-1224.test.js
+1bb0c7219b63973db49889697b6d347351eb8031bb9d577b72dcba5d83f4f3ae  relock15/REASON.txt
+bee9171bf23f75b8c17ac16480e2db614f1167e5df7ae2d5d49c1d0305795a29  tests/unit/polish-s66b-1224.test.js  # repo file (same commit as lock 2026-12-31T03:51:36Z; field: ~/LENSIQ-field/evals/polish-s66b-1224/relock15/tests/unit/polish-s66b-1224.test.js)
+# RE-LOCK relock15 (2026-12-31, lane A integ-train-deep-1231, OWNER ORDER Tum 31 Dec, PARKED 235): value only: the pinned deep digests / byte totals follow the 168 rows rewritten by deep-qa3-1229 (cumulative re-pin patch NEEDS-REPIN-deep-qa3-1229, owner-approved PARKED 235); full reason: ~/LENSIQ-field/evals/polish-s66b-1224/relock15/REASON.txt
+# locked 2026-12-31T03:52:26Z (tools/eval-guard.mjs lock, 2 files)
+218d13602186f9590e9396a46371620cfc63bf605d5abf7639187eb74573ddb1  relock16/tests/unit/polish-s66b-1224.test.js
+97c39166a31e8a4e8db0ec48240daa902407e2109c351f30a9f07f4a10a169a1  relock16/REASON.txt
+218d13602186f9590e9396a46371620cfc63bf605d5abf7639187eb74573ddb1  tests/unit/polish-s66b-1224.test.js  # repo file (same commit as lock 2026-12-31T03:52:26Z; field: ~/LENSIQ-field/evals/polish-s66b-1224/relock16/tests/unit/polish-s66b-1224.test.js)
+# RE-LOCK relock16 (2026-12-31, lane A integ-train-deep-1231, PARKED 235): value only, deep digests / bytes follow deep-qa3-1229; full reason: ~/LENSIQ-field/evals/polish-s66b-1224/relock16/REASON.txt

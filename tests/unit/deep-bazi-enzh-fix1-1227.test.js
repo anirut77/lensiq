@@ -7,6 +7,9 @@
 //   S2 row counts unchanged (154 th / en / zh, 18964 rows); every other row of deep/ byte-identical to main (digest)
 //   S3 no Thai letter in the text of any EN or ZH row; the held-back word 意外 is gone from the ZH god.ZC overview row
 //   S4 manifest / index follow the files; deep/ under the 36 MiB cap
+// RE-LOCK relock11 (2026-12-31, lane A integ-train-deep-1231, owner order Tum 31 Dec, PARKED 235; ~/LENSIQ-field/evals/deep-bazi-enzh-fix1-1227/relock11/):
+//   value only: the pinned deep digests / byte totals follow the 168 rows of deep-qa3-1229 (cumulative re-pin patch NEEDS-REPIN-deep-qa3-1229).
+//   Exact values stay exact values; no assertion removed, skipped or loosened; no row text.
 const test = require("node:test");
 const assert = require("node:assert/strict");
 const fs = require("node:fs");

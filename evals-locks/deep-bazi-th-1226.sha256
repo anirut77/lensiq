@@ -21,3 +21,13 @@ febf8a72185889f1d3e4c1fdde883d19405acb08edebb3c2aceebb811c8ad5ab  tests/unit/dee
 dfbeaf79e403c411ac9d5b9dea15012a2051ef580621c4f3f0cfb1f0e222bc23  relock3/REASON.txt
 10ad8546f55656d4731b5eb3df658d2476762f7ab942ddf79de774e84e74fdc9  tests/unit/deep-bazi-th-1226.test.js  # repo file (same commit as lock 2026-12-27T02:33:16Z; field: ~/LENSIQ-field/evals/deep-bazi-th-1226/relock3/tests/unit/deep-bazi-th-1226.test.js)
 # field only relock3/REASON.txt (lock 2026-12-27T02:33:16Z: no repo file uses it)
+# locked 2026-12-31T03:51:27Z (tools/eval-guard.mjs lock, 2 files)
+c65e29debc5b7e4e4a670715182878fa4289fc1030580739c28b23f1066df13b  relock13/tests/unit/deep-bazi-th-1226.test.js
+9f72f502a561a6660e4642e3dcb796ea68e6aea3de3ef3e729cacd0524b6413f  relock13/REASON.txt
+c65e29debc5b7e4e4a670715182878fa4289fc1030580739c28b23f1066df13b  tests/unit/deep-bazi-th-1226.test.js  # repo file (same commit as lock 2026-12-31T03:51:27Z; field: ~/LENSIQ-field/evals/deep-bazi-th-1226/relock13/tests/unit/deep-bazi-th-1226.test.js)
+# RE-LOCK relock13 (2026-12-31, lane A integ-train-deep-1231, OWNER ORDER Tum 31 Dec, PARKED 235): value only: the pinned deep digests / byte totals follow the 168 rows rewritten by deep-qa3-1229 (cumulative re-pin patch NEEDS-REPIN-deep-qa3-1229, owner-approved PARKED 235); full reason: ~/LENSIQ-field/evals/deep-bazi-th-1226/relock13/REASON.txt
+# locked 2026-12-31T03:52:17Z (tools/eval-guard.mjs lock, 2 files)
+b0068755cb38c744e03ec4fbf642412f1af7b1a3e1c39ad8fde7e3e542b81e66  relock14/tests/unit/deep-bazi-th-1226.test.js
+d64660d5d7e6fb82e2083a62f83088b2d7bd05ee7e72468d2501e88b56b9913e  relock14/REASON.txt
+b0068755cb38c744e03ec4fbf642412f1af7b1a3e1c39ad8fde7e3e542b81e66  tests/unit/deep-bazi-th-1226.test.js  # repo file (same commit as lock 2026-12-31T03:52:17Z; field: ~/LENSIQ-field/evals/deep-bazi-th-1226/relock14/tests/unit/deep-bazi-th-1226.test.js)
+# RE-LOCK relock14 (2026-12-31, lane A integ-train-deep-1231, PARKED 235): value only, deep digests / bytes follow deep-qa3-1229; full reason: ~/LENSIQ-field/evals/deep-bazi-th-1226/relock14/REASON.txt

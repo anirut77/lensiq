@@ -50,3 +50,13 @@ cc7ad964b13552f2f9ec681697fd6c67c5e92f0a86a085f717b57661b477035b  relock5/REASON
 a5c17bef49b73d885464497d63be9f7ef96a2607684cb547671c5da8b4d3b0dc  relock8/REASON.txt
 6e65e8dc26811fa074b4077e6325cf4f8febec2c6c5c51e9d554a4f548d1f813  tests/unit/deep-s56-1222.test.js  # repo file (same commit as lock 2026-12-27T02:43:51Z; field: ~/LENSIQ-field/evals/deep-s56-1222/relock8/tests/unit/deep-s56-1222.test.js)
 # field only relock8/REASON.txt (lock 2026-12-27T02:43:51Z: no repo file uses it)
+# locked 2026-12-31T03:51:34Z (tools/eval-guard.mjs lock, 2 files)
+e5d72cf1964f517baef14c7a0bf5c8327bca3f5ce445f0ba66cf51c4e471d3b8  relock20/tests/unit/deep-s56-1222.test.js
+1b0a4a4b3cbdddc85cc905738026d2e872dbbc725e44c9363f7223bf42023f69  relock20/REASON.txt
+e5d72cf1964f517baef14c7a0bf5c8327bca3f5ce445f0ba66cf51c4e471d3b8  tests/unit/deep-s56-1222.test.js  # repo file (same commit as lock 2026-12-31T03:51:34Z; field: ~/LENSIQ-field/evals/deep-s56-1222/relock20/tests/unit/deep-s56-1222.test.js)
+# RE-LOCK relock20 (2026-12-31, lane A integ-train-deep-1231, OWNER ORDER Tum 31 Dec, PARKED 235): value only: the pinned deep digests / byte totals follow the 168 rows rewritten by deep-qa3-1229 (cumulative re-pin patch NEEDS-REPIN-deep-qa3-1229, owner-approved PARKED 235); full reason: ~/LENSIQ-field/evals/deep-s56-1222/relock20/REASON.txt
+# locked 2026-12-31T03:52:24Z (tools/eval-guard.mjs lock, 2 files)
+8bcc326282eb98ba18e1763be3d350d5c4cf7b5e1daa1b8fdc366b517737a338  relock21/tests/unit/deep-s56-1222.test.js
+17d7a2975c1503ee806a1a4306c4dc06dd7c4cb0e11a2b860671de1b79afbe50  relock21/REASON.txt
+8bcc326282eb98ba18e1763be3d350d5c4cf7b5e1daa1b8fdc366b517737a338  tests/unit/deep-s56-1222.test.js  # repo file (same commit as lock 2026-12-31T03:52:24Z; field: ~/LENSIQ-field/evals/deep-s56-1222/relock21/tests/unit/deep-s56-1222.test.js)
+# RE-LOCK relock21 (2026-12-31, lane A integ-train-deep-1231, PARKED 235): value only, deep digests / bytes follow deep-qa3-1229; full reason: ~/LENSIQ-field/evals/deep-s56-1222/relock21/REASON.txt

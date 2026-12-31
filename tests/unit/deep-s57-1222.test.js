@@ -41,6 +41,9 @@
 //   the importer is unchanged (sha bd217845). Exact values stay exact values; no regex, cap or rule changed; nothing loosened.
 //   T1 the index has th / en / zh for bazi too (data only), bazi has 154 + 154 rows, rows 18964. The change itself is locked in tests/unit/deep-bazi-enzh-1226.test.js. No row
 //   text.
+// RE-LOCK relock19 (2026-12-31, lane A integ-train-deep-1231, owner order Tum 31 Dec, PARKED 235; ~/LENSIQ-field/evals/deep-s57-1222/relock19/):
+//   value only: the pinned deep digests / byte totals follow the 168 rows of deep-qa3-1229 (cumulative re-pin patch NEEDS-REPIN-deep-qa3-1229).
+//   Exact values stay exact values; no assertion removed, skipped or loosened; no row text.
 const test = require("node:test");
 const assert = require("node:assert/strict");
 const fs = require("node:fs");

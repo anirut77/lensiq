@@ -21,6 +21,9 @@
 //   the byte total 33014344 -> 33079958 and deep/ files 33137689 -> 33192934 (zh bytes 162513 -> 162510) follow the 12 owner-QA'd rows.
 //   Exact values stay exact values; the importer is unchanged; every other row of deep/ byte-identical; nothing loosened. The change itself is locked
 //   in tests/unit/deep-bazi-enzh-fix1-1227.test.js. No row text.
+// RE-LOCK relock14 (2026-12-31, lane A integ-train-deep-1231, owner order Tum 31 Dec, PARKED 235; ~/LENSIQ-field/evals/deep-bazi-th-1226/relock14/):
+//   value only: the pinned deep digests / byte totals follow the 168 rows of deep-qa3-1229 (cumulative re-pin patch NEEDS-REPIN-deep-qa3-1229).
+//   Exact values stay exact values; no assertion removed, skipped or loosened; no row text.
 const test = require("node:test");
 const assert = require("node:assert/strict");
 const fs = require("node:fs");

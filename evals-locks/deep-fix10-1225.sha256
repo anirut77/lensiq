@@ -27,3 +27,13 @@ db6d2d263d3609beae53f0de5da667ea223124134ef4a319dd69a4c1e0ee8fe8  relock4/tests/
 2ec9d88320b2c249aa8952563e75cb1eb8df1c28fedebd3d573cddbde743aaa2  relock4/REASON.txt
 db6d2d263d3609beae53f0de5da667ea223124134ef4a319dd69a4c1e0ee8fe8  tests/unit/deep-fix10-1225.test.js  # repo file (same commit as lock 2026-12-27T02:33:18Z; field: ~/LENSIQ-field/evals/deep-fix10-1225/relock4/tests/unit/deep-fix10-1225.test.js)
 # field only relock4/REASON.txt (lock 2026-12-27T02:33:18Z: no repo file uses it)
+# locked 2026-12-31T03:51:27Z (tools/eval-guard.mjs lock, 2 files)
+0f4960db3163f19a71dcb19b9ddf6e553433f927f730a4ea0600d4cd500eb6f5  relock14/tests/unit/deep-fix10-1225.test.js
+498272474bb62c162fbe57d8a6588dea99b5c1c90246d4cde9a8f94313038d02  relock14/REASON.txt
+0f4960db3163f19a71dcb19b9ddf6e553433f927f730a4ea0600d4cd500eb6f5  tests/unit/deep-fix10-1225.test.js  # repo file (same commit as lock 2026-12-31T03:51:27Z; field: ~/LENSIQ-field/evals/deep-fix10-1225/relock14/tests/unit/deep-fix10-1225.test.js)
+# RE-LOCK relock14 (2026-12-31, lane A integ-train-deep-1231, OWNER ORDER Tum 31 Dec, PARKED 235): value only: the pinned deep digests / byte totals follow the 168 rows rewritten by deep-qa3-1229 (cumulative re-pin patch NEEDS-REPIN-deep-qa3-1229, owner-approved PARKED 235); full reason: ~/LENSIQ-field/evals/deep-fix10-1225/relock14/REASON.txt
+# locked 2026-12-31T03:52:18Z (tools/eval-guard.mjs lock, 2 files)
+d582381ab179c86b83f1a45e70b86c8ca545c3a9f93f9c0e97e54b6dfa310e7c  relock15/tests/unit/deep-fix10-1225.test.js
+167acb5756317796c63539c12e22de1bbf234db511efb8f8aa0f6802a97e1d2b  relock15/REASON.txt
+d582381ab179c86b83f1a45e70b86c8ca545c3a9f93f9c0e97e54b6dfa310e7c  tests/unit/deep-fix10-1225.test.js  # repo file (same commit as lock 2026-12-31T03:52:18Z; field: ~/LENSIQ-field/evals/deep-fix10-1225/relock15/tests/unit/deep-fix10-1225.test.js)
+# RE-LOCK relock15 (2026-12-31, lane A integ-train-deep-1231, PARKED 235): value only, deep digests / bytes follow deep-qa3-1229; full reason: ~/LENSIQ-field/evals/deep-fix10-1225/relock15/REASON.txt

@@ -3,3 +3,13 @@ e0051b6945c8d1c6dd4141f5dcc7ecf8af938540bce5eb8961b3c88a777b19b1  deep-qa1-1228.
 0f75506b723075bedfa85c4730c6a5b7661cd9a6af93145bd53612bb3bff5d23  NOTE.txt
 e0051b6945c8d1c6dd4141f5dcc7ecf8af938540bce5eb8961b3c88a777b19b1  tests/unit/deep-qa1-1228.test.js  # repo file (same commit as lock 2026-12-28T15:57:02Z; field: ~/LENSIQ-field/evals/deep-qa1-1228/deep-qa1-1228.test.js)
 # field only NOTE.txt (lock 2026-12-28T15:57:02Z: no repo file uses it)
+# locked 2026-12-31T03:51:27Z (tools/eval-guard.mjs lock, 2 files)
+20c62a8ec569f8fb8e261a21483522adac9b3168991e29c3d871a57d29d5c3c0  relock10/tests/unit/deep-qa1-1228.test.js
+0def827e67ba574dd138493b9fb54b0e3fedf2c8b25d4124cbdff49c0520086b  relock10/REASON.txt
+20c62a8ec569f8fb8e261a21483522adac9b3168991e29c3d871a57d29d5c3c0  tests/unit/deep-qa1-1228.test.js  # repo file (same commit as lock 2026-12-31T03:51:27Z; field: ~/LENSIQ-field/evals/deep-qa1-1228/relock10/tests/unit/deep-qa1-1228.test.js)
+# RE-LOCK relock10 (2026-12-31, lane A integ-train-deep-1231, OWNER ORDER Tum 31 Dec, PARKED 235): value only: the pinned deep digests / byte totals follow the 168 rows rewritten by deep-qa3-1229 (cumulative re-pin patch NEEDS-REPIN-deep-qa3-1229, owner-approved PARKED 235); full reason: ~/LENSIQ-field/evals/deep-qa1-1228/relock10/REASON.txt
+# locked 2026-12-31T03:52:18Z (tools/eval-guard.mjs lock, 2 files)
+4dc8934961e477b1334bb5257e4dd81311daf024ce61380c25235203e8e3bc1d  relock11/tests/unit/deep-qa1-1228.test.js
+73795caa8eab52a982e23e50c057e2a45450db370c312db929b8b81fa7c9c4e3  relock11/REASON.txt
+4dc8934961e477b1334bb5257e4dd81311daf024ce61380c25235203e8e3bc1d  tests/unit/deep-qa1-1228.test.js  # repo file (same commit as lock 2026-12-31T03:52:18Z; field: ~/LENSIQ-field/evals/deep-qa1-1228/relock11/tests/unit/deep-qa1-1228.test.js)
+# RE-LOCK relock11 (2026-12-31, lane A integ-train-deep-1231, PARKED 235): value only, deep digests / bytes follow deep-qa3-1229; full reason: ~/LENSIQ-field/evals/deep-qa1-1228/relock11/REASON.txt

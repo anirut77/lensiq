@@ -101,6 +101,9 @@
 //   154 ZH, system bazi; rows 18656 -> 18964, rows bytes 32669791 -> 33014344, deep/ files 33137689 bytes under the 36 MiB cap); every row of main byte-identical;
 //   the importer is unchanged (sha bd217845). Exact values stay exact values; no regex, cap or rule changed; nothing loosened.
 //   B3 the EN / ZH system list gains bazi ([154, 154]); B4 EN / ZH rows 12326 -> 12634. The change itself is locked in tests/unit/deep-bazi-enzh-1226.test.js. No row text.
+// RE-LOCK relock28 (2026-12-31, lane A integ-train-deep-1231, owner order Tum 31 Dec, PARKED 235; ~/LENSIQ-field/evals/deep-s44b-1220/relock28/):
+//   value only: the pinned deep digests / byte totals follow the 168 rows of deep-qa3-1229 (cumulative re-pin patch NEEDS-REPIN-deep-qa3-1229).
+//   Exact values stay exact values; no assertion removed, skipped or loosened; no row text.
 const test = require("node:test");
 const assert = require("node:assert/strict");
 const fs = require("node:fs");

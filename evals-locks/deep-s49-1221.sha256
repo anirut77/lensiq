@@ -62,3 +62,13 @@ a6e056d1c422e132171abc7e3fb7176a02bebb79f966a4765b08e7eb128c139f  tests/unit/dee
 8e8faa2494dd41cb4e6044d9144f1d994c5b8d878bd7e88e1b67eb4884bbf86a  relock10/REASON.txt
 6ff835868aa8e93a59b68de5abb6ecb24042f715f9314934acd045b328c36889  tests/unit/deep-s49-1221.test.js  # repo file (same commit as lock 2026-12-26T15:17:50Z; field: ~/LENSIQ-field/evals/deep-s49-1221/relock10/tests/unit/deep-s49-1221.test.js)
 # RE-LOCK relock10 (2026-12-26, lane O, owner inbox 219): value only, bazi (en, zh) added to the LANGS_OF expectation; full reason: ~/LENSIQ-field/evals/deep-s49-1221/relock10/REASON.txt
+# locked 2026-12-31T03:51:32Z (tools/eval-guard.mjs lock, 2 files)
+0ae76341062cd9f9d823297354ec1419c38dd8fa6be899bef304c44a031676bb  relock22/tests/unit/deep-s49-1221.test.js
+4c6ef8423f4decb8557e6eb6293425d893865e86104d478b0973fa1ef9e85432  relock22/REASON.txt
+0ae76341062cd9f9d823297354ec1419c38dd8fa6be899bef304c44a031676bb  tests/unit/deep-s49-1221.test.js  # repo file (same commit as lock 2026-12-31T03:51:32Z; field: ~/LENSIQ-field/evals/deep-s49-1221/relock22/tests/unit/deep-s49-1221.test.js)
+# RE-LOCK relock22 (2026-12-31, lane A integ-train-deep-1231, OWNER ORDER Tum 31 Dec, PARKED 235): value only: the pinned deep digests / byte totals follow the 168 rows rewritten by deep-qa3-1229 (cumulative re-pin patch NEEDS-REPIN-deep-qa3-1229, owner-approved PARKED 235); full reason: ~/LENSIQ-field/evals/deep-s49-1221/relock22/REASON.txt
+# locked 2026-12-31T03:52:23Z (tools/eval-guard.mjs lock, 2 files)
+9aab40a6f3e0471f73bd30f93dfd001513e700cf8464950b0fb26202e29a2c10  relock23/tests/unit/deep-s49-1221.test.js
+b812564fe2d7e792626ec4481fc6eeb12e86197a0bc38e91237fac20f146cbfc  relock23/REASON.txt
+9aab40a6f3e0471f73bd30f93dfd001513e700cf8464950b0fb26202e29a2c10  tests/unit/deep-s49-1221.test.js  # repo file (same commit as lock 2026-12-31T03:52:23Z; field: ~/LENSIQ-field/evals/deep-s49-1221/relock23/tests/unit/deep-s49-1221.test.js)
+# RE-LOCK relock23 (2026-12-31, lane A integ-train-deep-1231, PARKED 235): value only, deep digests / bytes follow deep-qa3-1229; full reason: ~/LENSIQ-field/evals/deep-s49-1221/relock23/REASON.txt
