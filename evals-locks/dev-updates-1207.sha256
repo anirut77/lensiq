@@ -21,3 +21,8 @@ c01adc193aa520b558da37104a59e303278f7325ad53e840c5a0dd7e0caa2b53  tests/unit/dev
 6c07fc85ca31342fd74c18efe591586659d0cd2b67a0278f83709f97ddb466bc  relock3/dev-updates-customer-pin.test.js
 9624394cf05207cdf484fac9f4193237a8a6687157fed69ee025cd75a8315e8c  relock3/NOTE.txt
 6c07fc85ca31342fd74c18efe591586659d0cd2b67a0278f83709f97ddb466bc  tests/unit/dev-updates-customer-pin.test.js  # repo file (same commit as lock 2026-12-07T14:41:29Z; field: ~/LENSIQ-field/evals/dev-updates-1207/relock3/dev-updates-customer-pin.test.js)
+# locked 2026-12-31T08:55:53Z (tools/eval-guard.mjs lock, 2 files)
+2fad49edc08dca6960599669a5105fc12f99a4e48c737b56c9cc649b1d3b5ef7  relock93/tests/unit/dev-updates-customer-pin.test.js
+d7ac4c7780ce7a16ee3b93909261af77833d9294cd28a8facae3f944a814b962  relock93/REASON.txt
+2fad49edc08dca6960599669a5105fc12f99a4e48c737b56c9cc649b1d3b5ef7  tests/unit/dev-updates-customer-pin.test.js  # repo file (same commit as lock 2026-12-31T08:55:53Z; field: ~/LENSIQ-field/evals/dev-updates-1207/relock93/tests/unit/dev-updates-customer-pin.test.js)
+# RE-LOCK relock93 (2026-12-31, lane S integ-train-seo2-1231, OWNER-APPROVED Tum 31 Dec PARKED 246): value-only: a second PINS entry [new repo nav.js sha, customer sha] is ADDED (the old entry stays, K3H unchanged); owner-approved 31 Dec, PARKED 246 P1. Full reason: ~/LENSIQ-field/evals/dev-updates-1207/relock93/REASON.txt

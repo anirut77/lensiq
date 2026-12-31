@@ -2,3 +2,8 @@
 d29e639c52a4359aebac08d758b8fd61a5126f792cff51c8e56326990e49a330  speed-s65-1223.test.js
 5070d2bc33eb9d11087ecaa50ae38537bfc12d38d2a47e7f1d14d9c719d8ae3c  NOTE.txt
 d29e639c52a4359aebac08d758b8fd61a5126f792cff51c8e56326990e49a330  tests/unit/speed-s65-1223.test.js  # repo file (same commit as lock 2026-12-23T15:29:11Z; field: ~/LENSIQ-field/evals/speed-s65-1223/speed-s65-1223.test.js)
+# locked 2026-12-31T08:55:55Z (tools/eval-guard.mjs lock, 2 files)
+eee8913ce6daffeda0dcbdf0b9574925a4455018f814bcc1ca0bbd0744b3913a  relock93/tests/unit/speed-s65-1223.test.js
+3dc48870a83ae89e98cbb9b407b84883f7e553fe1d80d1e38f78c5e9c90042ab  relock93/REASON.txt
+eee8913ce6daffeda0dcbdf0b9574925a4455018f814bcc1ca0bbd0744b3913a  tests/unit/speed-s65-1223.test.js  # repo file (same commit as lock 2026-12-31T08:55:55Z; field: ~/LENSIQ-field/evals/speed-s65-1223/relock93/tests/unit/speed-s65-1223.test.js)
+# RE-LOCK relock93 (2026-12-31, lane S integ-train-seo2-1231, OWNER-APPROVED Tum 31 Dec PARKED 246): value-only re-pin: nav.js sha256 a845a62e... -> 2cc756db... (22 blog pages added to nav.js VISIBILITY, owner-approved 31 Dec, PARKED 246 P1); no assertion changed. Full reason: ~/LENSIQ-field/evals/speed-s65-1223/relock93/REASON.txt

@@ -1,3 +1,5 @@
+// RE-LOCK relock93 (2026-12-31, lane S integ-train-seo2-1231, OWNER-APPROVED Tum 31 Dec, PARKED 246): NOT value-only: the pinned support-page list gains the blog pages (index, calendar, 20 articles); no assertion removed, skipped or loosened. Owner-approved 31 Dec, PARKED 246 P3.
+//   ~/LENSIQ-field/evals/crisis-rules-1323/relock93/REASON.txt
 // tests/unit/cat-pages.test.js — round 16 item 1 (S1): the 7 work categories (tools/cat-data.cjs) against CLAUDE.md, the
 // nav.js menu and the repo's pages; the generated landing pages, dictionaries, index/solutions regions and the table in
 // docs/PAGE-STATUS.md are up to date (same check as `node tools/cat-pages.mjs --check`); every page has a status, a reason
@@ -286,7 +288,9 @@ test("support pages: directory / notice / info / legal / account pages carry no 
   const support = Object.entries(D.PAGES).filter(([, v]) => v.st === "support").map(([p]) => p).sort();
   // counselling: added 2026-11-16 (owner decision 2026-11-16 crisis one-number rules): a support page outside the menus (UNLINKED)
   // 404: added 2026-11-18 (owner order 2026-11-18 C, promotion basics): the not-found page, outside the menus (UNLINKED)
-  assert.deepEqual(support, [...D.PLATFORM, "index", "admin", "cameras", "gate-notice", "counselling", "404"].sort());
+  // blog pages: added 2026-12-31 (owner approval PARKED 246 P3): the blog index, the noindex calendar and the articles are support pages (UNLINKED)
+  const blogPages = readdirSync(ROOT).filter(f => /^blog(-.+)?\.html$/.test(f)).map(f => f.replace(/\.html$/, ""));
+  assert.deepEqual(support, [...D.PLATFORM, "index", "admin", "cameras", "gate-notice", "counselling", "404", ...blogPages].sort());
   for (const p of support) assert.ok(D.PAGES[p].claims.every(id => D.CLAIMS[id].src === "na"), p + ": support page with a measured claim");
   const md = readFileSync(join(ROOT, "docs", "PAGE-STATUS.md"), "utf8");
   assert.match(md, new RegExp(`\\*\\*${Object.keys(D.PAGES).length - support.length} product pages\\*\\*`));

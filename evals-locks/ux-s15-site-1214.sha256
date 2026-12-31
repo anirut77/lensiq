@@ -126,3 +126,8 @@ ec2e5bac972d282e388da7532b6e85c5a47e0c608522975c77ed63f680b13b9c  relock72/REASO
 c6b8dc86596c548e5e108636e519dbe495aab057d2ea9ac548e2160dc8298c24  relock91/REASON.txt
 66269a86f0f47caa00c57db13bc05256a447d101b01e1e379839e01444918116  tests/unit/ux-s15-site-1214.test.js  # repo file (same commit as lock 2026-12-29T01:47:47Z; field: ~/LENSIQ-field/evals/ux-s15-site-1214/relock91/tests/unit/ux-s15-site-1214.test.js)
 # RE-LOCK relock91 (2026-12-29, lane SEO integ-seo-1229b, OWNER-APPROVED Tum 29 Dec PARKED 236): value-only re-pin for the SEO-1229 page edits; no assertion changed; full reason: ~/LENSIQ-field/evals/ux-s15-site-1214/relock91/REASON.txt
+# locked 2026-12-31T08:55:56Z (tools/eval-guard.mjs lock, 2 files)
+0ec7077fce3e9b59f97936714fb4ec7cb658ffbc4139359942b8f05fb090ab38  relock93/tests/unit/ux-s15-site-1214.test.js
+3dc48870a83ae89e98cbb9b407b84883f7e553fe1d80d1e38f78c5e9c90042ab  relock93/REASON.txt
+0ec7077fce3e9b59f97936714fb4ec7cb658ffbc4139359942b8f05fb090ab38  tests/unit/ux-s15-site-1214.test.js  # repo file (same commit as lock 2026-12-31T08:55:56Z; field: ~/LENSIQ-field/evals/ux-s15-site-1214/relock93/tests/unit/ux-s15-site-1214.test.js)
+# RE-LOCK relock93 (2026-12-31, lane S integ-train-seo2-1231, OWNER-APPROVED Tum 31 Dec PARKED 246): value-only re-pin: nav.js sha256 a845a62e... -> 2cc756db... (22 blog pages added to nav.js VISIBILITY, owner-approved 31 Dec, PARKED 246 P1); no assertion changed. Full reason: ~/LENSIQ-field/evals/ux-s15-site-1214/relock93/REASON.txt

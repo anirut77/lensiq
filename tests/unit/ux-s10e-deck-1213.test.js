@@ -1,3 +1,5 @@
+// RE-LOCK relock93 (2026-12-31, lane S integ-train-seo2-1231, OWNER-APPROVED Tum 31 Dec, PARKED 246): value-only re-pin: nav.js sha256 a845a62e... -> 2cc756db... (22 blog pages added to nav.js VISIBILITY, owner-approved 31 Dec, PARKED 246 P1); no assertion changed.
+//   ~/LENSIQ-field/evals/ux-s10e-deck-1213/relock93/REASON.txt
 // tests/unit/ux-s10e-deck-1213.test.js — UX round slot S10e (owner entry 125): the owner redid TC07 TS02 TW06 TW13 (full
 // portrait, no bars); the minor deck is 56/56 files and G05-G11 are final. Card originals come in two 3:5 sizes (750x1250 and
 // 971x1619 / 972x1619): the encoder NORMALIZES every card to ONE 3:5 master, 750x1250 (the ordered size of image-jobs-3.tsv and
@@ -255,7 +257,7 @@ test("E5 switch OFF: zero new requests and zero byte change on the pages; readin
     "fortune.html": "a2a6efffafebc6656c9c13ec2a2cf5d86e07c9209ba265ced6b2b18faa14c238", // relock8 (S23c: ?v of zh-fortune-hub.js only)
     "tarot.html": "05f5151fa60ad620c3932dec3f094742b89a04621d6fe3291ea22a318123a373", // relock8 (S23c: ?v of zh-fortune-tarot.js / zh-kb-siamsee.js only)
     "lek7.html": "6aff5d2b407bd9a4d7b574699e3848264dc060adc701789148c7d88287fa7c33", // relock8 (S23c), relock41 (S72: ?v of lifecal.js only)
-    "nav.js": "a845a62e0b65b9957e5bdcfba15b8303a39072ab9e372c1dc0254c347e6fd3f0",
+    "nav.js": "2cc756dbfd3d60d4d63833266a9fc64a869214710a0e48f9dabcfe195b1b1d5e",
     // relock24 (S42h, owner entry 176, parked 151): build-site re-pinned: deep/ system segment [a-z][a-z0-9]* (lek7), nothing else
     // relock37 (owner-approved 2026-12-24, entry 204): re-pinned only, build-site.mjs: one ALLOW line pay/index.html (O9)
     // relock39 (g1d CI fix, 2026-12-24): re-pinned only, build-site.mjs: --list waits for the pipe before exit (same text)

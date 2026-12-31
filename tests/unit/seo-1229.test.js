@@ -1,3 +1,5 @@
+// RE-LOCK relock93 (2026-12-31, lane S integ-train-seo2-1231, OWNER-APPROVED Tum 31 Dec, PARKED 246): value-only re-pin: nav.js sha prefix a845a62e -> 2cc756db (22 blog pages added to nav.js VISIBILITY, owner-approved 31 Dec, PARKED 246 P1); no assertion changed.
+//   ~/LENSIQ-field/evals/seo-1229/relock93/REASON.txt
 "use strict";
 // tests/unit/seo-1229.test.js — entry 229 (SEO lane, branch integ-seo-1229), spec: seo/fakduang-seo-plan-TH.md.
 // Pages in scope: the home page, cat-fortune.html and the 20 category-6 (fortune) pages. teamface.html is switched off in
@@ -201,7 +203,7 @@ test("honesty (golive/22): copy names no chat, AI, booth or readiness of a block
 
 test("untouched: nav.js bytes, the footer credit and shared scripts / stylesheets (no growth); no new script on the 22 pages", () => {
   const sha = f => crypto.createHash("sha256").update(readFileSync(join(ROOT, f))).digest("hex");
-  assert.ok(sha("nav.js").startsWith("a845a62e"), "nav.js sha");
+  assert.ok(sha("nav.js").startsWith("2cc756db"), "nav.js sha");
   const MAX = { "lensiq-config.js": 11546, "lensiq-i18n.js": 17049, "lensiq-busy.js": 6112, "i18n/zh-common.js": 25697, "i18n/en-common.js": 28174,
     "i18n/zh-fortune.js": 16549, "i18n/en-fortune.js": 22155, "styles.css": 33775, "fortune-kit.css": 7738, "fortune-theme.css": 13495,
     "fortune-kit.js": 28073, "privacy.html": 117897 };
