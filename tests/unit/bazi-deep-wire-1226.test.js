@@ -1,3 +1,5 @@
+// RE-LOCK relock93 (2026-12-31, lane S integ-train-seo2-1231, OWNER-APPROVED Tum 31 Dec, PARKED 246): value-only re-pin: nav.js sha256 a845a62e... -> 2cc756db... (22 blog pages added to nav.js VISIBILITY, owner-approved 31 Dec, PARKED 246 P1); no assertion changed.
+//   ~/LENSIQ-field/evals/bazi-deep-wire-1226/relock93/REASON.txt
 // RE-LOCK relock91 (2026-12-29, lane SEO integ-seo-1229b on integ-seo-1229 e71e3184, OWNER-APPROVED Tum 29 Dec, PARKED 236): value-only re-pin, no assertion removed, skipped or loosened.
 //   ~/LENSIQ-field/evals/bazi-deep-wire-1226/relock91/REASON.txt
 "use strict";
@@ -166,7 +168,7 @@ test("W3 real BaZi facts find their Thai rows; Thai draws only bazi/th; EN / ZH 
 test("W4 untouched files; no precache; bazi stays a beta page; deep rows unchanged", () => {
   const want = {
     "lensiq-config.js": "771ec374a7393da5ce4479d7ee3f6c3d4a0ec423caa9cca2e6278ff1de77b626", "fortune-deep.js": "beab4ae290213beb282caa5d37dd6420a1ac1d5b77cbaec24d06fe52dcb8992f",
-    "lifecal-ui.js": "4e2d335d74eed03c545da1e8856bde15032c0d1f90f69b17cbe177b4d4974f5f", "nav.js": "a845a62e0b65b9957e5bdcfba15b8303a39072ab9e372c1dc0254c347e6fd3f0",
+    "lifecal-ui.js": "4e2d335d74eed03c545da1e8856bde15032c0d1f90f69b17cbe177b4d4974f5f", "nav.js": "2cc756dbfd3d60d4d63833266a9fc64a869214710a0e48f9dabcfe195b1b1d5e",
     "sw.js": "595bdcf4e45d8ba894ebccbddbdc23b4374866356bef69400f8786da1efb61b6" };
   for (const [f, h] of Object.entries(want)) assert.equal(sha(f), h, f);
   for (const f of ["nav.js", "sw.js"]) assert.doesNotMatch(read(f), /fortune-deep|deep\/|bazi-deep/, f + ": no precache");

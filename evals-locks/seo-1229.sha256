@@ -2,3 +2,8 @@
 adbb772ad208e1dac459e090c024e664b6117c8c98a43105349f813a3494a41c  seo-1229.test.js
 58f3426de51a446ef335dfbb9d9f3116580f702528e5caa5a1f30cad62ac74ef  NOTE.txt
 adbb772ad208e1dac459e090c024e664b6117c8c98a43105349f813a3494a41c  tests/unit/seo-1229.test.js  # repo file (same commit as lock 2026-12-28T18:55:58Z; field: ~/LENSIQ-field/evals/seo-1229/seo-1229.test.js)
+# locked 2026-12-31T08:55:54Z (tools/eval-guard.mjs lock, 2 files)
+d34d042817e6130748d469e5664ca9512f1da301faa5a3fbb66a087034438966  relock93/tests/unit/seo-1229.test.js
+af5398b315565c714b6d2edae03d284bfb22e3784cb621b2c103eca2e67a878b  relock93/REASON.txt
+d34d042817e6130748d469e5664ca9512f1da301faa5a3fbb66a087034438966  tests/unit/seo-1229.test.js  # repo file (same commit as lock 2026-12-31T08:55:54Z; field: ~/LENSIQ-field/evals/seo-1229/relock93/tests/unit/seo-1229.test.js)
+# RE-LOCK relock93 (2026-12-31, lane S integ-train-seo2-1231, OWNER-APPROVED Tum 31 Dec PARKED 246): value-only re-pin: nav.js sha prefix a845a62e -> 2cc756db (22 blog pages added to nav.js VISIBILITY, owner-approved 31 Dec, PARKED 246 P1); no assertion changed. Full reason: ~/LENSIQ-field/evals/seo-1229/relock93/REASON.txt

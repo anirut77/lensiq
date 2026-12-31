@@ -3,3 +3,8 @@
 38714baeb8059d85999df86ff06da6434b45be7a5f22609cf35828da119e4074  NOTE.txt
 37d77bd72c33d55e7c95f24e2853e5e10c6eed036ff15bac9b91bcc52f872dda  tests/unit/ux-switch-1213.test.js  # repo file (same commit as lock 2026-12-13T01:02:00Z; field: ~/LENSIQ-field/evals/ux-switch-1213/ux-switch-1213.test.js)
 # field only NOTE.txt (lock 2026-12-13T01:02:00Z: no repo file uses it)
+# locked 2026-12-31T08:55:57Z (tools/eval-guard.mjs lock, 2 files)
+4040b96d5accdb0199c5a059ecfb2b202e749425e16dc1d5b5fcababbd1123e5  relock93/tests/unit/ux-switch-1213.test.js
+3dc48870a83ae89e98cbb9b407b84883f7e553fe1d80d1e38f78c5e9c90042ab  relock93/REASON.txt
+4040b96d5accdb0199c5a059ecfb2b202e749425e16dc1d5b5fcababbd1123e5  tests/unit/ux-switch-1213.test.js  # repo file (same commit as lock 2026-12-31T08:55:57Z; field: ~/LENSIQ-field/evals/ux-switch-1213/relock93/tests/unit/ux-switch-1213.test.js)
+# RE-LOCK relock93 (2026-12-31, lane S integ-train-seo2-1231, OWNER-APPROVED Tum 31 Dec PARKED 246): value-only re-pin: nav.js sha256 a845a62e... -> 2cc756db... (22 blog pages added to nav.js VISIBILITY, owner-approved 31 Dec, PARKED 246 P1); no assertion changed. Full reason: ~/LENSIQ-field/evals/ux-switch-1213/relock93/REASON.txt

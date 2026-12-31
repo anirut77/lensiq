@@ -2,6 +2,8 @@
 // RE-LOCK relock138 (2027-01-01, lane legal integ-golive-legal-0101, OWNER ORDER entry 240 addendum, legal-draft text swap):
 //   value-only re-pin: sha256 of help.html 75c9c9e7... -> ef668626...; no assertion removed, skipped or loosened.
 //   ~/LENSIQ-field/evals/ux-s10d-deck-1213/relock138/REASON.txt
+// RE-LOCK relock93 (2026-12-31, lane S integ-train-seo2-1231, OWNER-APPROVED Tum 31 Dec, PARKED 246): value-only re-pin: nav.js sha256 a845a62e... -> 2cc756db... (22 blog pages added to nav.js VISIBILITY, owner-approved 31 Dec, PARKED 246 P1); no assertion changed.
+//   ~/LENSIQ-field/evals/ux-s10d-deck-1213/relock93/REASON.txt
 // tests/unit/ux-s10d-deck-1213.test.js — UX round slot S10d (owner entries 122-124): the owner's own minor arcana TW / TC / TS / TP
 // 01-14 (01 Ace … 10, 11 Page, 12 Knight, 13 Queen, 14 King) that landed in ux/images-in/ join our Master Hoo deck (LQArt.DECK of
 // lensiq-ux-art.js, shown by lensiq-ux-deck.js) behind the SAME OFF UX switch; cards that fail the checks (a card shape other
@@ -218,7 +220,7 @@ test("D4 switch OFF: budget pages and cat-* pages keep their bytes; MODULES as o
     "cat-marketing.html": "cf453cec612f101bf2466e90027428d5206688cd748dfd1df81fd8112364bb32",
     "cat-security.html": "4c3567b9d622e41a93532dfb6a447680dbf367540a9cc1a1c2075bba1be1149d",
     "cat-studio.html": "71c0ad7a4131c30f4d6e563d844f5a9a4eb59fec4ccc9c1a2270c15ef7a868c4",
-    "nav.js": "a845a62e0b65b9957e5bdcfba15b8303a39072ab9e372c1dc0254c347e6fd3f0",
+    "nav.js": "2cc756dbfd3d60d4d63833266a9fc64a869214710a0e48f9dabcfe195b1b1d5e",
     // relock18 (S42h, owner entry 176, parked 151): build-site re-pinned: deep/ system segment [a-z][a-z0-9]* (lek7), nothing else
     // relock31 (owner-approved 2026-12-24, entry 204): re-pinned only, build-site.mjs: one ALLOW line pay/index.html (O9)
     // relock32 (g1d CI fix, 2026-12-24): re-pinned only, build-site.mjs: --list waits for the pipe before exit (same text)

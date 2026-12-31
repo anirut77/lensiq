@@ -30,3 +30,8 @@ feeec684e6b7f6b3e5daaefa8bfa8c6eea184c31bb6071148e19ec43fa73931e  relock4/tests/
 9ce135187bdbd335f3e4e1340f56a430041892b262a24c969438066f8ad068f2  relock4/tests/e2e/golive-g1-1224.e2e.mjs
 feeec684e6b7f6b3e5daaefa8bfa8c6eea184c31bb6071148e19ec43fa73931e  tests/unit/golive-g1-1224.test.js  # repo file (same commit as lock 2026-12-25T20:20:33Z; field: ~/LENSIQ-field/evals/golive-g1-1224/relock4/tests/unit/golive-g1-1224.test.js)
 9ce135187bdbd335f3e4e1340f56a430041892b262a24c969438066f8ad068f2  tests/e2e/golive-g1-1224.e2e.mjs  # repo file (same commit as lock 2026-12-25T20:20:33Z; field: ~/LENSIQ-field/evals/golive-g1-1224/relock4/tests/e2e/golive-g1-1224.e2e.mjs)
+# locked 2026-12-31T08:55:54Z (tools/eval-guard.mjs lock, 2 files)
+b56c755ff2375a4beb02473422a7bd7a4bf64b47a1b47bca607f484dd57bf260  relock93/tests/unit/golive-g1-1224.test.js
+3dc48870a83ae89e98cbb9b407b84883f7e553fe1d80d1e38f78c5e9c90042ab  relock93/REASON.txt
+b56c755ff2375a4beb02473422a7bd7a4bf64b47a1b47bca607f484dd57bf260  tests/unit/golive-g1-1224.test.js  # repo file (same commit as lock 2026-12-31T08:55:54Z; field: ~/LENSIQ-field/evals/golive-g1-1224/relock93/tests/unit/golive-g1-1224.test.js)
+# RE-LOCK relock93 (2026-12-31, lane S integ-train-seo2-1231, OWNER-APPROVED Tum 31 Dec PARKED 246): value-only re-pin: nav.js sha256 a845a62e... -> 2cc756db... (22 blog pages added to nav.js VISIBILITY, owner-approved 31 Dec, PARKED 246 P1); no assertion changed. Full reason: ~/LENSIQ-field/evals/golive-g1-1224/relock93/REASON.txt

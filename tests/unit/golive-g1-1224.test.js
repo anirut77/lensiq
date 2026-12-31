@@ -1,3 +1,5 @@
+// RE-LOCK relock93 (2026-12-31, lane S integ-train-seo2-1231, OWNER-APPROVED Tum 31 Dec, PARKED 246): value-only re-pin: nav.js sha256 a845a62e... -> 2cc756db... (22 blog pages added to nav.js VISIBILITY, owner-approved 31 Dec, PARKED 246 P1); no assertion changed.
+//   ~/LENSIQ-field/evals/golive-g1-1224/relock93/REASON.txt
 "use strict";
 // tests/unit/golive-g1-1224.test.js — FIXED TEST SET, go-live team items T1 + T2 + O9 (owner entries 204 / 205 / 206, PARKED 185,
 // golive/07 + 08). Written and locked (evals-locks/golive-g1-1224.sha256) BEFORE the product change, on main 39b6854c.
@@ -134,7 +136,7 @@ test("G1 T1 + T2 loader: switch exactly true -> pay check + fortune-paid.js, onc
 });
 
 test("G2 nav.js bytes untouched (K3P pin)", () => {
-  assert.equal(sha("nav.js"), "a845a62e0b65b9957e5bdcfba15b8303a39072ab9e372c1dc0254c347e6fd3f0");
+  assert.equal(sha("nav.js"), "2cc756dbfd3d60d4d63833266a9fc64a869214710a0e48f9dabcfe195b1b1d5e");
 });
 
 /* ---------------- fortune-paid.js with a stand-in LQPay ---------------- */

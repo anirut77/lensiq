@@ -1,3 +1,5 @@
+// RE-LOCK relock93 (2026-12-31, lane S integ-train-seo2-1231, OWNER-APPROVED Tum 31 Dec, PARKED 246): value-only re-pin: nav.js sha256 a845a62e... -> 2cc756db... (22 blog pages added to nav.js VISIBILITY, owner-approved 31 Dec, PARKED 246 P1); no assertion changed.
+//   ~/LENSIQ-field/evals/ux-switch-1213/relock93/REASON.txt
 // tests/unit/ux-switch-1213.test.js — owner entry 113 (UX round), slot S1, branch ux-s1-1213. Written and locked BEFORE the code
 // (~/LENSIQ-field/evals/ux-switch-1213/). ONE new customer switch for the whole UX round:
 //   U1 lensiq-config.js declares window.LENSIQ_UX_ON, default false (a deploy may pre-set true; anything else is false)
@@ -133,7 +135,7 @@ test("U5 lensiq-ux.js keeps the contract window.LQUX.on() and adds no DOM when o
 
 test("U6 nav.js bytes untouched (K3P pin); no page has a static lensiq-ux.js tag", () => {
   assert.equal(crypto.createHash("sha256").update(fs.readFileSync(path.join(ROOT, "nav.js"))).digest("hex"),
-    "a845a62e0b65b9957e5bdcfba15b8303a39072ab9e372c1dc0254c347e6fd3f0", "nav.js sha256 as on main");
+    "2cc756dbfd3d60d4d63833266a9fc64a869214710a0e48f9dabcfe195b1b1d5e", "nav.js sha256 as on main");
   assert.doesNotMatch(read("nav.js"), /LQUX|LENSIQ_UX_ON|lensiq-ux/, "the switch is not in nav.js");
   for (const p of PAGES) assert.doesNotMatch(read(p), /<script[^>]+lensiq-ux\.js/, p + ": lensiq-ux.js is loaded lazily by lensiq-config.js only");
   assert.ok(fs.existsSync(path.join(ROOT, "lensiq-ux.js")), "lensiq-ux.js exists");
