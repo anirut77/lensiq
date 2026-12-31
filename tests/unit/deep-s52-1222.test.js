@@ -1,7 +1,5 @@
-// RE-LOCK relock93 (2026-12-31, lane S integ-train-seo2-1231, OWNER-APPROVED Tum 31 Dec, PARKED 246): value-only re-pin: nav.js sha256 a845a62e... -> 2cc756db... (22 blog pages added to nav.js VISIBILITY, owner-approved 31 Dec, PARKED 246 P1); no assertion changed.
-//   ~/LENSIQ-field/evals/deep-s52-1222/relock93/REASON.txt
-// RE-LOCK relock22 (2026-12-31, lane B integ-train-seo-1231, OWNER ORDER Tum 31 Dec: merge train; PARKED 237): value-only re-pin: page count of lensiq-config.js?v=45 101 -> 123 (22 blog pages added); no assertion removed, skipped or loosened.
-//   ~/LENSIQ-field/evals/deep-s52-1222/relock22/REASON.txt
+// RE-LOCK relock102 (2026-12-31, lane S2 integ-train-seo3-1231, OWNER-APPROVED Tum 31 Dec, PARKED 237 + PARKED 246 P1): value-only re-pin: page count of lensiq-config.js?v=45 101 -> 123 (22 blog pages); nav.js sha256 a845a62e... -> 2cc756db... (22 blog pages added to nav.js VISIBILITY); no assertion removed, skipped or loosened.
+//   ~/LENSIQ-field/evals/deep-s52-1222/relock102/REASON.txt
 "use strict";
 // tests/unit/deep-s52-1222.test.js — slot S52, owner entry 196 (READY): Codex dream EN / ZH rows (content/deep/lang/dream-*) and fix9
 // (content/deep/fix9/fix9.jsonl: parked 167 items 1, 2, 4, 5, 6; item 3 skipped), on main 599d4729 (S49 merged, deep/ cap 24 MiB).
