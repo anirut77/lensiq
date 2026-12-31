@@ -68,6 +68,9 @@
 // RE-LOCK relock21 (2026-12-31, lane A integ-train-deep-1231, owner order Tum 31 Dec, PARKED 235; ~/LENSIQ-field/evals/deep-s46-1220/relock21/):
 //   value only: the pinned deep digests / byte totals follow the 168 rows of deep-qa3-1229 (cumulative re-pin patch NEEDS-REPIN-deep-qa3-1229).
 //   Exact values stay exact values; no assertion removed, skipped or loosened; no row text.
+// RE-LOCK relock22 (2026-12-31, lane A integ-train-deep-b1-1231, owner order Tum 31 Dec; ~/LENSIQ-field/evals/deep-s46-1220/relock22/):
+//   value only: the pinned deep digests / byte totals follow the 10 PASS Thai rows of deep-jan/batch1 (imported --strict --partial --replace).
+//   Exact values stay exact values; the 16-byte window, 36 MiB cap and every assertion text unchanged; nothing loosened; no row text.
 const test = require("node:test");
 const assert = require("node:assert/strict");
 const fs = require("node:fs");
@@ -166,7 +169,7 @@ test("T3 size within 24 MiB (relock3) and the per-file caps; per-system digests,
     return h.digest("base64url").slice(0, 22);
   };
   assert.deepEqual(Object.fromEntries(FIVE.map(s => [s, digest(s, ["th"])])), { tarot: "Ym_mlCRi8xAUrwa2oupox2", birthday: "VGcjafnwsUJQ1_GVd1uHLG",
-    zodiac: "TTdF7TS1VopljOwjHe3COS", palm: "58aa6aoz6NnjFmD4JO-pAA", face: "jke76wmlNmvyqZ0lUuMNaH" }, "Thai unchanged");
+    zodiac: "TTdF7TS1VopljOwjHe3COS", palm: "TntvjzMg6OrVPFozCubc3K", face: "guqP6KcS6sLlcB2nXxUHBo" }, "Thai unchanged");
   assert.deepEqual(Object.fromEntries(FIVE.map(s => [s, digest(s, ["th", "en", "zh"])])), { tarot: "yEJjS4e0iYi7WVsksm5Yga", birthday: "1E1qwXgWY8_vadOUjxSAmO",
-    zodiac: "20TjmJKmfdUIqBdhx0TaSA", palm: "027sy-iDIB5PB_lblHWBEk", face: "mBpVAO_sWLBR6hw73ugTFm" });
+    zodiac: "20TjmJKmfdUIqBdhx0TaSA", palm: "OFWgvzjdAGvX0z-AWPwpTr", face: "pn0B27juDbrmOhLIi6yzOx" });
 });

@@ -24,6 +24,9 @@
 // RE-LOCK relock14 (2026-12-31, lane A integ-train-deep-1231, owner order Tum 31 Dec, PARKED 235; ~/LENSIQ-field/evals/deep-bazi-th-1226/relock14/):
 //   value only: the pinned deep digests / byte totals follow the 168 rows of deep-qa3-1229 (cumulative re-pin patch NEEDS-REPIN-deep-qa3-1229).
 //   Exact values stay exact values; no assertion removed, skipped or loosened; no row text.
+// RE-LOCK relock15 (2026-12-31, lane A integ-train-deep-b1-1231, owner order Tum 31 Dec; ~/LENSIQ-field/evals/deep-bazi-th-1226/relock15/):
+//   value only: the pinned deep digests / byte totals follow the 10 PASS Thai rows of deep-jan/batch1 (imported --strict --partial --replace).
+//   Exact values stay exact values; the 16-byte window, 36 MiB cap and every assertion text unchanged; nothing loosened; no row text.
 const test = require("node:test");
 const assert = require("node:assert/strict");
 const fs = require("node:fs");
@@ -50,8 +53,8 @@ const BZ = ROWS.filter(([, k]) => k.system === "bazi" && k.lang === "th"), OLD =
 const G10 = ["BJ", "JC", "SS", "SG", "PC", "ZC", "QS", "ZG", "PY", "ZY"], EL = ["wood", "fire", "earth", "metal", "water"];
 
 test("B1 154 new Thai rows; every row of main byte-identical", () => {
-  assert.equal(BZ.length, 154); assert.equal(pin(BZ), "yisqeZAaHP3LU2Byu4W9xX");
-  assert.equal(OLD.length, 18502); assert.equal(pin(OLD), "UA4T4OGzo7BywQycJJ0pIq", "main's rows as they were");
+  assert.equal(BZ.length, 154); assert.equal(pin(BZ), "3rWVhp0klyUqJOlJB61l56");
+  assert.equal(OLD.length, 18502); assert.equal(pin(OLD), "fIY-nUSK6cMoEVsD9McEgy", "main's rows as they were");
   assert.deepEqual([...new Set(BZ.map(([, k]) => k.lang + "/" + k.orientation))], ["th/na"]);
   const by = {};
   for (const [, k] of BZ) by[k.area] = (by[k.area] || 0) + 1;
@@ -104,8 +107,8 @@ test("B4 manifest / index follow the files; within 36 MiB", () => {
     assert.equal(INDEX.files[s][l][a], f.path + "?v=" + sha(b).slice(0, 12));
   }
   assert.deepEqual(Object.keys(MAN.systems.bazi.langs), ["th", "en", "zh"]);
-  assert.equal(MAN.totals.rows, 18964); assert.equal(MAN.totals.bytes, total); assert.equal(total, 33079958);
-  assert.equal(total - 32391138 - 344550, 344270, "the Thai bazi files, 333,901 bytes (+ 344,550 EN / ZH)");
+  assert.equal(MAN.totals.rows, 18964); assert.equal(MAN.totals.bytes, total); assert.equal(total, 33077409);
+  assert.equal(total - 32391138 - 344550, 341721, "the Thai bazi files, 333,901 bytes (+ 344,550 EN / ZH)");
   const all = total + ["index.json", "manifest.json"].reduce((n, f) => n + fs.statSync(path.join(DEEP, f)).size, 0);
-  assert.equal(all, 33203303); assert.ok(all <= 36 * 1024 * 1024); assert.equal(36 * 1024 * 1024 - all, 4545433);
+  assert.equal(all, 33200754); assert.ok(all <= 36 * 1024 * 1024); assert.equal(36 * 1024 * 1024 - all, 4547982);
 });

@@ -98,6 +98,9 @@
 // RE-LOCK relock26 (2026-12-31, lane A integ-train-deep-1231, owner order Tum 31 Dec, PARKED 235; ~/LENSIQ-field/evals/deep-s42p-1220/relock26/):
 //   value only: the pinned deep digests / byte totals follow the 168 rows of deep-qa3-1229 (cumulative re-pin patch NEEDS-REPIN-deep-qa3-1229).
 //   Exact values stay exact values; no assertion removed, skipped or loosened; no row text.
+// RE-LOCK relock27 (2026-12-31, lane A integ-train-deep-b1-1231, owner order Tum 31 Dec; ~/LENSIQ-field/evals/deep-s42p-1220/relock27/):
+//   value only: the pinned deep digests / byte totals follow the 10 PASS Thai rows of deep-jan/batch1 (imported --strict --partial --replace).
+//   Exact values stay exact values; the 16-byte window, 36 MiB cap and every assertion text unchanged; nothing loosened; no row text.
 const test = require("node:test");
 const assert = require("node:assert/strict");
 const fs = require("node:fs");
@@ -226,8 +229,8 @@ test("P4 size within 17 MiB and the per-file caps; the six changed systems' dige
   assert.ok(total <= 36 * 1024 * 1024, "deep/ total " + total); // relock9 (owner entry 198): 32 MiB; relock2 (OWNER APPROVED entry 189): 17 MiB exactly
   // relock1 (S45, 173 / 188): palm / face / dream digests follow the S45 import (fix7)
   // relock2 (S44b, entry 189) + relock3 (S44c, on main 38dd8df0): all languages; palm / face = fix7 Thai + EN / ZH, dream = fix7
-  const PIN = { birthday: "1E1qwXgWY8_vadOUjxSAmO", zodiac: "20TjmJKmfdUIqBdhx0TaSA", palm: "027sy-iDIB5PB_lblHWBEk", face: "mBpVAO_sWLBR6hw73ugTFm",
-    dream: "_FfyR3JyDAxLAD1wt6mG1B", numbers: "M76YYJ8utvMg_3ICghqC28" }; // relock11 (S57): + team EN / ZH
+  const PIN = { birthday: "1E1qwXgWY8_vadOUjxSAmO", zodiac: "20TjmJKmfdUIqBdhx0TaSA", palm: "OFWgvzjdAGvX0z-AWPwpTr", face: "pn0B27juDbrmOhLIi6yzOx",
+    dream: "pwuxaskZIDYHf1AZdSKdCA", numbers: "jHUZa2xJXTn7GsAaMRbCzO" }; // relock11 (S57): + team EN / ZH
   const got = {};
   for (const s of Object.keys(PIN)) {
     const L = INDEX.files[s], h = crypto.createHash("sha256");
