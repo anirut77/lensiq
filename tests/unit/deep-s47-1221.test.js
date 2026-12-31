@@ -1,5 +1,6 @@
-// RE-LOCK relock102 (2026-12-31, lane S2 integ-train-seo3-1231, OWNER-APPROVED Tum 31 Dec, PARKED 237 + PARKED 246 P1): value-only re-pin: page count of lensiq-config.js?v=45 101 -> 123 (22 blog pages); no assertion removed, skipped or loosened.
-//   ~/LENSIQ-field/evals/deep-s47-1221/relock102/REASON.txt
+// RE-LOCK relock102 + relock103 (2026-12-31, lane S2 integ-train-seo3-1231, OWNER-APPROVED Tum 31 Dec, PARKED 237 + 246 P1):
+//   value-only re-pin: page count of lensiq-config.js?v=45 101 -> 123 (22 blog pages).
+//   ~/LENSIQ-field/evals/deep-s47-1221/relock103/REASON.txt
 "use strict";
 // tests/unit/deep-s47-1221.test.js — slot S47, owner entry 191 (OWNER APPROVED 2026-12-21: parked 163), on main ec17c422.
 // Written and locked BEFORE the code (~/LENSIQ-field/evals/deep-s47-1221/, evals-locks/deep-s47-1221.sha256). No row text in this file.
