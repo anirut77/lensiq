@@ -2,3 +2,8 @@
 b7085640813c9e5ca18cacec254934ed94280f59960c6db1df249983b6eb4cb6  seo2-1229.test.js
 05ffc53b07dc1f3bdab17d131d24d3b4c5aa7e27dff15fc5084ee0f6d8998a9f  NOTE.txt
 b7085640813c9e5ca18cacec254934ed94280f59960c6db1df249983b6eb4cb6  tests/unit/seo2-1229.test.js  # repo file (same commit as lock 2026-12-29T01:53:35Z; field: ~/LENSIQ-field/evals/seo2-1229/seo2-1229.test.js)
+# locked 2026-12-31T02:45:26Z (tools/eval-guard.mjs lock, 2 files)
+16260c6fa7e0f0ea6cb8e11cfd28e824140eabe38d90393c2ea91b7d047f9f45  relock1/tests/unit/seo2-1229.test.js
+5229495e612f3763519725958c58c2a43cabb5a164feb1ba205537d2e2e370ad  relock1/REASON.txt
+16260c6fa7e0f0ea6cb8e11cfd28e824140eabe38d90393c2ea91b7d047f9f45  tests/unit/seo2-1229.test.js  # repo file (same commit as lock 2026-12-31T02:45:26Z; field: ~/LENSIQ-field/evals/seo2-1229/relock1/tests/unit/seo2-1229.test.js)
+# RE-LOCK relock1 (2026-12-31, lane B integ-train-seo-1231, OWNER ORDER Tum 31 Dec, PARKED 237): extend source list to blog batches 2-4 (5 -> 20 articles, owner order 31 Dec: 15 more articles), FAQ answer link markup read as its text; full reason: ~/LENSIQ-field/evals/seo2-1229/relock1/REASON.txt

@@ -1,3 +1,5 @@
+// RE-LOCK relock19 (2026-12-31, lane B integ-train-seo-1231, OWNER ORDER Tum 31 Dec: merge train; PARKED 237): value-only re-pin: page count of lensiq-config.js?v=45 101 -> 123 (22 blog pages added); no assertion removed, skipped or loosened.
+//   ~/LENSIQ-field/evals/deep-s56-1222/relock19/REASON.txt
 "use strict";
 // tests/unit/deep-s56-1222.test.js — slot S56, owner entry 199 (2026-12-22; Codex out of credits: import what exists now): EN / ZH deep rows
 // for pet, taksa, lek7 and numbers (numbers partial: 25 EN + 25 ZH Codex files of 44 each), on main dc0414d8. Written and locked BEFORE
@@ -280,7 +282,7 @@ test("T5 shipping: fortune-deep.js?v=12 under ?beta=1; lensiq-config.js?v=45 on 
     assert.doesNotMatch(t, /lensiq-config\.js\?v=(?!45\b)\d+/, f);
     n += (t.match(/lensiq-config\.js\?v=45\b/g) || []).length;
   }
-  assert.equal(n, 101);
+  assert.equal(n, 123);
   for (const f of ["nav.js", "sw.js"]) assert.doesNotMatch(read(f), /fortune-deep|deep\//, f + ": no precache");
   assert.deepEqual(Object.fromEntries(["nav.js", "sw.js", "compat-ui.js", "fengshui.js", "petread.js", "numbers.js"].map(f => [f, sha(f)])), {
     "nav.js": "a845a62e0b65b9957e5bdcfba15b8303a39072ab9e372c1dc0254c347e6fd3f0", "sw.js": "595bdcf4e45d8ba894ebccbddbdc23b4374866356bef69400f8786da1efb61b6",

@@ -1,3 +1,5 @@
+// RE-LOCK relock22 (2026-12-31, lane B integ-train-seo-1231, OWNER ORDER Tum 31 Dec: merge train; PARKED 237): value-only re-pin: page count of lensiq-config.js?v=45 101 -> 123 (22 blog pages added); no assertion removed, skipped or loosened.
+//   ~/LENSIQ-field/evals/deep-s52-1222/relock22/REASON.txt
 "use strict";
 // tests/unit/deep-s52-1222.test.js — slot S52, owner entry 196 (READY): Codex dream EN / ZH rows (content/deep/lang/dream-*) and fix9
 // (content/deep/fix9/fix9.jsonl: parked 167 items 1, 2, 4, 5, 6; item 3 skipped), on main 599d4729 (S49 merged, deep/ cap 24 MiB).
@@ -295,7 +297,7 @@ test("T6 shipping: fortune-deep.js?v=12 in the beta block; lensiq-config.js?v=45
     assert.doesNotMatch(t, /lensiq-config\.js\?v=(?!45\b)\d+/, f);
     n += (t.match(/lensiq-config\.js\?v=45\b/g) || []).length;
   }
-  assert.equal(n, 101);
+  assert.equal(n, 123);
   for (const f of ["nav.js", "sw.js"]) assert.doesNotMatch(read(f), /fortune-deep|deep\//, f + ": no precache");
   const sha = f => crypto.createHash("sha256").update(fs.readFileSync(path.join(ROOT, f))).digest("hex");
   assert.deepEqual(Object.fromEntries(["nav.js", "sw.js", "compat-ui.js"].map(f => [f, sha(f)])), {
