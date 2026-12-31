@@ -93,3 +93,13 @@ b328b61fd0b591572d67ff84393c7c53559cd65f41cf8bdd9cacb8dcc9898b78  tests/unit/dee
 d750cca07d5d1e7a311a58d0f0fc784e9780b85c00389d5a06c02b9146d4313b  relock15/REASON.txt
 8b7dcec9735acb089d8c63729c8da4a5070d14417b1be24ee18a3fe8952b142c  tests/unit/deep-s45-1220.test.js  # repo file (same commit as lock 2026-12-27T02:43:51Z; field: ~/LENSIQ-field/evals/deep-s45-1220/relock15/tests/unit/deep-s45-1220.test.js)
 # field only relock15/REASON.txt (lock 2026-12-27T02:43:51Z: no repo file uses it)
+# locked 2026-12-31T03:51:30Z (tools/eval-guard.mjs lock, 2 files)
+ba04f2d65a59397911389cb00cc60e136c7ebc22c0a7d2cbb5277bc61d0f6590  relock25/tests/unit/deep-s45-1220.test.js
+bea978f45363c8741fb4f79752be8ce00d921cef88bf49d26a03808348ee1cae  relock25/REASON.txt
+ba04f2d65a59397911389cb00cc60e136c7ebc22c0a7d2cbb5277bc61d0f6590  tests/unit/deep-s45-1220.test.js  # repo file (same commit as lock 2026-12-31T03:51:30Z; field: ~/LENSIQ-field/evals/deep-s45-1220/relock25/tests/unit/deep-s45-1220.test.js)
+# RE-LOCK relock25 (2026-12-31, lane A integ-train-deep-1231, OWNER ORDER Tum 31 Dec, PARKED 235): value only: the pinned deep digests / byte totals follow the 168 rows rewritten by deep-qa3-1229 (cumulative re-pin patch NEEDS-REPIN-deep-qa3-1229, owner-approved PARKED 235); full reason: ~/LENSIQ-field/evals/deep-s45-1220/relock25/REASON.txt
+# locked 2026-12-31T03:52:20Z (tools/eval-guard.mjs lock, 2 files)
+68ab3f94f13aab7ed0e22e41e3b936985ca481781c083577ada045d1cf9f1aec  relock26/tests/unit/deep-s45-1220.test.js
+073d2cd5b7f486345186352a1673e7e052717ab018a42dbe8c584eb6c3211b6d  relock26/REASON.txt
+68ab3f94f13aab7ed0e22e41e3b936985ca481781c083577ada045d1cf9f1aec  tests/unit/deep-s45-1220.test.js  # repo file (same commit as lock 2026-12-31T03:52:20Z; field: ~/LENSIQ-field/evals/deep-s45-1220/relock26/tests/unit/deep-s45-1220.test.js)
+# RE-LOCK relock26 (2026-12-31, lane A integ-train-deep-1231, PARKED 235): value only, deep digests / bytes follow deep-qa3-1229; full reason: ~/LENSIQ-field/evals/deep-s45-1220/relock26/REASON.txt

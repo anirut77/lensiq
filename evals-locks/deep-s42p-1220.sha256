@@ -99,3 +99,13 @@ ba6eb332b7e8509942a09bb122ba339a79f25ef094d6751f24e3f511b11a6a79  relock16/tests
 2445323a808d4ba9afc4a7bccb6639c4a8fa0b2b9c4ac3f922e6be5881c5fa9f  relock16/REASON.txt
 ba6eb332b7e8509942a09bb122ba339a79f25ef094d6751f24e3f511b11a6a79  tests/unit/deep-s42p-1220.test.js  # repo file (same commit as lock 2026-12-26T10:59:02Z; field: ~/LENSIQ-field/evals/deep-s42p-1220/relock16/tests/unit/deep-s42p-1220.test.js)
 # field only relock16/REASON.txt (lock 2026-12-26T10:59:02Z: no repo file uses it)
+# locked 2026-12-31T03:51:29Z (tools/eval-guard.mjs lock, 2 files)
+5febc859cb65fe3bf342b3c97911186fefe4f29da487c16f3126a57014a37a3e  relock25/tests/unit/deep-s42p-1220.test.js
+d48c60837e12a7e8b306f4c37c034104cc0d4c471fb7a39c5c85b369320486cd  relock25/REASON.txt
+5febc859cb65fe3bf342b3c97911186fefe4f29da487c16f3126a57014a37a3e  tests/unit/deep-s42p-1220.test.js  # repo file (same commit as lock 2026-12-31T03:51:29Z; field: ~/LENSIQ-field/evals/deep-s42p-1220/relock25/tests/unit/deep-s42p-1220.test.js)
+# RE-LOCK relock25 (2026-12-31, lane A integ-train-deep-1231, OWNER ORDER Tum 31 Dec, PARKED 235): value only: the pinned deep digests / byte totals follow the 168 rows rewritten by deep-qa3-1229 (cumulative re-pin patch NEEDS-REPIN-deep-qa3-1229, owner-approved PARKED 235); full reason: ~/LENSIQ-field/evals/deep-s42p-1220/relock25/REASON.txt
+# locked 2026-12-31T03:52:19Z (tools/eval-guard.mjs lock, 2 files)
+69d09f8333dddfc9b926114b73275ce7ca28d3483e23dc0c4649fc14e23ba523  relock26/tests/unit/deep-s42p-1220.test.js
+073d2cd5b7f486345186352a1673e7e052717ab018a42dbe8c584eb6c3211b6d  relock26/REASON.txt
+69d09f8333dddfc9b926114b73275ce7ca28d3483e23dc0c4649fc14e23ba523  tests/unit/deep-s42p-1220.test.js  # repo file (same commit as lock 2026-12-31T03:52:19Z; field: ~/LENSIQ-field/evals/deep-s42p-1220/relock26/tests/unit/deep-s42p-1220.test.js)
+# RE-LOCK relock26 (2026-12-31, lane A integ-train-deep-1231, PARKED 235): value only, deep digests / bytes follow deep-qa3-1229; full reason: ~/LENSIQ-field/evals/deep-s42p-1220/relock26/REASON.txt

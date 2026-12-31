@@ -127,3 +127,13 @@ fe5e247bd1b25fddc117bee0e452e7656b4a61a2ac2cf5d827c98f8fb9ad2268  relock21/tests
 a2a6b6ca4878a8edcd39518ec0329e853e019ab7d8e8a3057d4724cc71963498  relock21/REASON.txt
 fe5e247bd1b25fddc117bee0e452e7656b4a61a2ac2cf5d827c98f8fb9ad2268  tests/unit/deep-s42m-1219.test.js  # repo file (same commit as lock 2026-12-27T02:43:50Z; field: ~/LENSIQ-field/evals/deep-s42m-1219/relock21/tests/unit/deep-s42m-1219.test.js)
 # field only relock21/REASON.txt (lock 2026-12-27T02:43:50Z: no repo file uses it)
+# locked 2026-12-31T03:51:28Z (tools/eval-guard.mjs lock, 2 files)
+81105134aad06c6895fedd74be88a987638bf9276a966e00576cce51dae328a2  relock31/tests/unit/deep-s42m-1219.test.js
+2556eeadb07486bf855e3127bf4ba3f0b377dd4df6571308902528d821544cd0  relock31/REASON.txt
+81105134aad06c6895fedd74be88a987638bf9276a966e00576cce51dae328a2  tests/unit/deep-s42m-1219.test.js  # repo file (same commit as lock 2026-12-31T03:51:28Z; field: ~/LENSIQ-field/evals/deep-s42m-1219/relock31/tests/unit/deep-s42m-1219.test.js)
+# RE-LOCK relock31 (2026-12-31, lane A integ-train-deep-1231, OWNER ORDER Tum 31 Dec, PARKED 235): value only: the pinned deep digests / byte totals follow the 168 rows rewritten by deep-qa3-1229 (cumulative re-pin patch NEEDS-REPIN-deep-qa3-1229, owner-approved PARKED 235); full reason: ~/LENSIQ-field/evals/deep-s42m-1219/relock31/REASON.txt
+# locked 2026-12-31T03:52:19Z (tools/eval-guard.mjs lock, 2 files)
+1c587d16c485a19c2420623dbeb2b62d9d4b530c06487ca42c125b2495f89094  relock32/tests/unit/deep-s42m-1219.test.js
+02d3ec02d10d89bef5a94e814430bfe09fdf6a2ab859f828f6a0f37934b67869  relock32/REASON.txt
+1c587d16c485a19c2420623dbeb2b62d9d4b530c06487ca42c125b2495f89094  tests/unit/deep-s42m-1219.test.js  # repo file (same commit as lock 2026-12-31T03:52:19Z; field: ~/LENSIQ-field/evals/deep-s42m-1219/relock32/tests/unit/deep-s42m-1219.test.js)
+# RE-LOCK relock32 (2026-12-31, lane A integ-train-deep-1231, PARKED 235): value only, deep digests / bytes follow deep-qa3-1229; full reason: ~/LENSIQ-field/evals/deep-s42m-1219/relock32/REASON.txt

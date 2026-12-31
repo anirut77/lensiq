@@ -68,3 +68,13 @@ d785fae646314266778015ae4415b4f567510a3045b3fb2e18051498b3faf060  relock11/tests
 552e2efaa444f3f6c871f798a9ff636f52c632ec23ab2660c85dab39ab79056f  relock11/REASON.txt
 d785fae646314266778015ae4415b4f567510a3045b3fb2e18051498b3faf060  tests/unit/deep-s54-1222.test.js  # repo file (same commit as lock 2026-12-27T02:43:51Z; field: ~/LENSIQ-field/evals/deep-s54-1222/relock11/tests/unit/deep-s54-1222.test.js)
 # field only relock11/REASON.txt (lock 2026-12-27T02:43:51Z: no repo file uses it)
+# locked 2026-12-31T03:51:33Z (tools/eval-guard.mjs lock, 2 files)
+0b87b01d27695b198cf59303c81eb859bcecd1a5132ee5077add84db856e3476  relock23/tests/unit/deep-s54-1222.test.js
+dc4aef0498aa2e77d92c190210bb5265c44af7c0bb0cff680405106ffaae1dda  relock23/REASON.txt
+0b87b01d27695b198cf59303c81eb859bcecd1a5132ee5077add84db856e3476  tests/unit/deep-s54-1222.test.js  # repo file (same commit as lock 2026-12-31T03:51:33Z; field: ~/LENSIQ-field/evals/deep-s54-1222/relock23/tests/unit/deep-s54-1222.test.js)
+# RE-LOCK relock23 (2026-12-31, lane A integ-train-deep-1231, OWNER ORDER Tum 31 Dec, PARKED 235): value only: the pinned deep digests / byte totals follow the 168 rows rewritten by deep-qa3-1229 (cumulative re-pin patch NEEDS-REPIN-deep-qa3-1229, owner-approved PARKED 235); full reason: ~/LENSIQ-field/evals/deep-s54-1222/relock23/REASON.txt
+# locked 2026-12-31T03:52:24Z (tools/eval-guard.mjs lock, 2 files)
+4a4eea838cb994fde6c9af6ac12d84287748fdce50566a1ae8a736c5ba310b6b  relock24/tests/unit/deep-s54-1222.test.js
+ea1cb2c9bb80256e06e9d62cdca524a841675e03f235985c96dbf166b62bd4ac  relock24/REASON.txt
+4a4eea838cb994fde6c9af6ac12d84287748fdce50566a1ae8a736c5ba310b6b  tests/unit/deep-s54-1222.test.js  # repo file (same commit as lock 2026-12-31T03:52:24Z; field: ~/LENSIQ-field/evals/deep-s54-1222/relock24/tests/unit/deep-s54-1222.test.js)
+# RE-LOCK relock24 (2026-12-31, lane A integ-train-deep-1231, PARKED 235): value only, deep digests / bytes follow deep-qa3-1229; full reason: ~/LENSIQ-field/evals/deep-s54-1222/relock24/REASON.txt

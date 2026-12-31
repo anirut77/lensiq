@@ -10,6 +10,9 @@
 //      distinct, no opener carries more than 15 percent of a set; no th time_hint left unfinished (conditional with no main clause)
 //   A4 the first 20: exact delivered text (digest) and the audit's per-rank facts
 //   A5 every other row byte-identical to main (digest); replaced rows pinned; manifest / index follow the files; deep/ under the cap
+// RE-LOCK relock11 (2026-12-31, lane A integ-train-deep-1231, owner order Tum 31 Dec, PARKED 235; ~/LENSIQ-field/evals/deep-qa1-1228/relock11/):
+//   value only: the pinned deep digests / byte totals follow the 168 rows of deep-qa3-1229 (cumulative re-pin patch NEEDS-REPIN-deep-qa3-1229).
+//   Exact values stay exact values; no assertion removed, skipped or loosened; no row text.
 const test = require("node:test");
 const assert = require("node:assert/strict");
 const fs = require("node:fs");
