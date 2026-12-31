@@ -68,3 +68,8 @@ e7ba11b499d26b01611bb171f15a5b39e20dd2c168f29d0a1b9419784abfb094  relock11/tests
 5a7e124ff1e1fcba13d9c647721f142d41b56d6eaf88776c6b38787aca83860c  relock11/REASON.txt
 e7ba11b499d26b01611bb171f15a5b39e20dd2c168f29d0a1b9419784abfb094  tests/unit/deep-s52-1222.test.js  # repo file (same commit as lock 2026-12-27T02:43:51Z; field: ~/LENSIQ-field/evals/deep-s52-1222/relock11/tests/unit/deep-s52-1222.test.js)
 # field only relock11/REASON.txt (lock 2026-12-27T02:43:51Z: no repo file uses it)
+# locked 2026-12-31T02:45:26Z (tools/eval-guard.mjs lock, 2 files)
+f0dadabbb12bdc716bf74628e73c4daa4563567b920937270e79e66b1da75524  relock22/tests/unit/deep-s52-1222.test.js
+7542f42a80a1441bf0746548efa6b794fa19c8aa38adc18076a3cc393afa26a0  relock22/REASON.txt
+f0dadabbb12bdc716bf74628e73c4daa4563567b920937270e79e66b1da75524  tests/unit/deep-s52-1222.test.js  # repo file (same commit as lock 2026-12-31T02:45:26Z; field: ~/LENSIQ-field/evals/deep-s52-1222/relock22/tests/unit/deep-s52-1222.test.js)
+# RE-LOCK relock22 (2026-12-31, lane B integ-train-seo-1231, OWNER ORDER Tum 31 Dec, PARKED 237): value-only re-pin: page count of lensiq-config.js?v=45 101 -> 123 (22 blog pages added); full reason: ~/LENSIQ-field/evals/deep-s52-1222/relock22/REASON.txt

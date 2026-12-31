@@ -1,3 +1,5 @@
+// RE-LOCK relock1 (2026-12-31, lane B integ-train-seo-1231, OWNER ORDER Tum 31 Dec: merge train; PARKED 237): extend source list to blog batches 2-4 (5 -> 20 articles, owner order 31 Dec: 15 more articles), FAQ answer link markup read as its text; no assertion removed, skipped or loosened.
+//   ~/LENSIQ-field/evals/seo2-1229/relock1/REASON.txt
 "use strict";
 // tests/unit/seo2-1229.test.js — entry 230 (SEO2 lane, branch integ-seo2-1229), written BEFORE tools/seo2-1229.mjs existed.
 // Scope: static blog pages built from content/blog/blog-batch1-TH.md (Codex text), a blog index (blog.html), an article
@@ -32,15 +34,16 @@ const attrOf = (tag, a) => (new RegExp(`\\b${a}="([^"]*)"`).exec(tag) || [])[1];
 const ldOf = h => [...h.matchAll(/<script\b[^>]*type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/gi)].map(m => JSON.parse(m[1]));
 
 /** the source file, parsed by the test itself (so a generator bug cannot hide a source change) */
+const BATCHES = ["blog-batch1-TH.md", "blog-batch2-TH.md", "blog-batch3-TH.md", "blog-batch4-TH.md"]; // relock92: batches 2-4 (15 more articles, owner order 31 Dec)
 function sourceArticles() {
-  const md = read("content/blog/blog-batch1-TH.md");
+  const md = BATCHES.map(f => read("content/blog/" + f)).join("\n");
   const parts = md.split(/^SEO title:/m).slice(1);
   return parts.map(p => {
     const s = "SEO title:" + p;
     const g = k => (new RegExp(`^${k}:\\s*(.+)$`, "m").exec(s) || [])[1].trim();
     const faq = [];
     const sec = /^## คำถามที่พบบ่อย\s*$([\s\S]*?)(?=^โดย )/m.exec(s);
-    if (sec) for (const m of sec[1].matchAll(/^### (.+)\n\n([^\n]+)/gm)) faq.push([norm(m[1]), norm(m[2])]);
+    if (sec) for (const m of sec[1].matchAll(/^### (.+)\n\n([^\n]+)/gm)) faq.push([norm(m[1]), norm(m[2]).replace(/\[([^\]]+)\]\([^)]*\)/g, "$1")]); // relock92: link markup is shown as its text
     const lk = [...s.matchAll(/\]\(\.\.\/([a-z0-9-]+\.html)\)/g)].map(m => m[1]);
     return { links: lk, title: g("SEO title"), desc: g("Meta description"), slug: g("Slug"), h1: (/^# (.+)$/m.exec(s) || [])[1].trim(), faq };
   });
@@ -49,10 +52,10 @@ const ARTICLES = sourceArticles();
 const FILE = a => `blog-${a.slug}.html`;
 const url = f => (f === "index.html" ? BASE : BASE + f);
 
-test("source: the Codex batch is in the repo with 5 articles, each with title, description, slug, h1, FAQ and the owner credit line", () => {
-  assert.equal(ARTICLES.length, 5);
-  const md = read("content/blog/blog-batch1-TH.md");
-  assert.equal(md.split("\n").filter(l => l === CREDIT).length, 5, "credit line once per article");
+test("source: the Codex batch is in the repo with 20 articles, each with title, description, slug, h1, FAQ and the owner credit line", () => {
+  assert.equal(ARTICLES.length, 20);
+  const md = BATCHES.map(f => read("content/blog/" + f)).join("\n");
+  assert.equal(md.split("\n").filter(l => l === CREDIT).length, 20, "credit line once per article");
   const slugs = new Set();
   for (const a of ARTICLES) {
     assert.match(a.slug, /^[a-z0-9]+(-[a-z0-9]+)*$/, a.slug);
@@ -180,7 +183,7 @@ test("blog-calendar.html: noindex skeleton, a table by month with slots; publish
   assert.ok(/\d{4}/.test(text(h)) && /ม\.ค\.|มกราคม/.test(text(h)), "months shown");
 });
 
-test("sitemap.xml: blog.html and the 5 articles listed once, the noindex calendar not listed", () => {
+test("sitemap.xml: blog.html and the 20 articles listed once, the noindex calendar not listed", () => {
   const locs = [...read("sitemap.xml").matchAll(/<loc>([^<]+)<\/loc>/g)].map(m => m[1]);
   assert.equal(new Set(locs).size, locs.length);
   for (const f of ["blog.html", ...ARTICLES.map(FILE)]) assert.equal(locs.filter(l => l === url(f)).length, 1, f);

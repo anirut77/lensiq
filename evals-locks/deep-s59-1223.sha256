@@ -38,3 +38,8 @@ cc7f5c2dc911ae367ecce5f9567da72e637b9fe30b7abc0306ab1feab5570c31  relock6/tests/
 c80104066c518d6b60307fc87a86634f952ff75f1045c7f273ca32e01ec0dbac  relock6/REASON.txt
 cc7f5c2dc911ae367ecce5f9567da72e637b9fe30b7abc0306ab1feab5570c31  tests/unit/deep-s59-1223.test.js  # repo file (same commit as lock 2026-12-26T15:17:51Z; field: ~/LENSIQ-field/evals/deep-s59-1223/relock6/tests/unit/deep-s59-1223.test.js)
 # RE-LOCK relock6 (2026-12-26, lane O, owner inbox 219): value only, bazi (en, zh) added to the LANGS_OF expectation; full reason: ~/LENSIQ-field/evals/deep-s59-1223/relock6/REASON.txt
+# locked 2026-12-31T02:45:26Z (tools/eval-guard.mjs lock, 2 files)
+1083bc5b53a1847b1f81cefae896e0c4b2c11f128cf3121cbf09d13a5267d506  relock17/tests/unit/deep-s59-1223.test.js
+20e0f035f7f6df89245d26af3508c0c7caa838ebcf67643a0cedc7c6e4452d1b  relock17/REASON.txt
+1083bc5b53a1847b1f81cefae896e0c4b2c11f128cf3121cbf09d13a5267d506  tests/unit/deep-s59-1223.test.js  # repo file (same commit as lock 2026-12-31T02:45:26Z; field: ~/LENSIQ-field/evals/deep-s59-1223/relock17/tests/unit/deep-s59-1223.test.js)
+# RE-LOCK relock17 (2026-12-31, lane B integ-train-seo-1231, OWNER ORDER Tum 31 Dec, PARKED 237): value-only re-pin: page count of lensiq-config.js?v=45 101 -> 123 (22 blog pages added); full reason: ~/LENSIQ-field/evals/deep-s59-1223/relock17/REASON.txt
