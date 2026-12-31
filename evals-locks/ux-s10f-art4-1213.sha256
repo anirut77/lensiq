@@ -216,3 +216,8 @@ b7e9c65859e5729bce048a60bae07cb0f329bc8fe46ef7fb7656c6702ddda9db  relock91/tests
 3bfac8dcd02d0daa608764f22be7c6b8fc3fadb9e8a7b31c579d9b708820d0ac  relock91/REASON.txt
 b7e9c65859e5729bce048a60bae07cb0f329bc8fe46ef7fb7656c6702ddda9db  tests/unit/ux-s10f-art4-1213.test.js  # repo file (same commit as lock 2026-12-29T01:47:46Z; field: ~/LENSIQ-field/evals/ux-s10f-art4-1213/relock91/tests/unit/ux-s10f-art4-1213.test.js)
 # RE-LOCK relock91 (2026-12-29, lane SEO integ-seo-1229b, OWNER-APPROVED Tum 29 Dec PARKED 236): value-only re-pin for the SEO-1229 page edits; no assertion changed; full reason: ~/LENSIQ-field/evals/ux-s10f-art4-1213/relock91/REASON.txt
+# locked 2026-12-31T10:05:29Z (tools/eval-guard.mjs lock, 2 files)
+fdda68934a0e1e51b31b6be28b8cd1eba51705304b2aca48f97a91e11b20de7c  relock94/tests/unit/ux-s10f-art4-1213.test.js
+5fdcf67108d11eef66d49966b1de8c27863d07c404b59cb61f83b8c8bf704db9  relock94/REASON.txt
+fdda68934a0e1e51b31b6be28b8cd1eba51705304b2aca48f97a91e11b20de7c  tests/unit/ux-s10f-art4-1213.test.js  # repo file (same commit as lock 2026-12-31T10:05:29Z; field: ~/LENSIQ-field/evals/ux-s10f-art4-1213/relock94/tests/unit/ux-s10f-art4-1213.test.js)
+# RE-LOCK relock94 (2026-12-31, lane S integ-train-seo2-1231, OWNER-APPROVED Tum 31 Dec PARKED 246): value-only re-pin: F6 digest 6d24aab4... -> 0fb12e35... (only nav.js bytes changed, PARKED 246 P1; checked: the old digest returns with the old nav.js). Full reason: ~/LENSIQ-field/evals/ux-s10f-art4-1213/relock94/REASON.txt

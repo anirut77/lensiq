@@ -1,3 +1,5 @@
+// RE-LOCK relock94 (2026-12-31, lane S integ-train-seo2-1231, OWNER-APPROVED Tum 31 Dec, PARKED 246): value-only re-pin: F6 digest 6d24aab4... -> 0fb12e35... (only nav.js bytes changed, PARKED 246 P1; checked: the old digest returns with the old nav.js).
+//   ~/LENSIQ-field/evals/ux-s10f-art4-1213/relock94/REASON.txt
 // tests/unit/ux-s10f-art4-1213.test.js — UX round slot S10f (owner entries 126-127): image set 4 (ux/image-jobs-4.tsv, 86
 // codes) encoded by tools/ux-images.py into art/ux/ + art/ux/manifest.json and wired by lensiq-ux-art.js, behind the SAME OFF UX
 // switch (window.LQUX.on()): AP01-AP36 app icons of the system pages (page title + the cards of cat-*.html), LK01-LK28
@@ -341,7 +343,7 @@ test("F6 switch OFF: zero byte change; inert when off on a system page", () => {
     "cat-health.html", "cat-hr.html", "cat-marketing.html", "cat-security.html", "cat-studio.html"].concat(PAGES.map(p => p + ".html"));
   const d = crypto.createHash("sha256");
   for (const f of FILES) d.update(f + "\0" + sha(f) + "\n");
-  assert.equal(d.digest("hex"), "6d24aab492285725df0fc97585ed79362a247bbede60d2f9e4aa3409a16298b1", "pages + scripts as on main " +
+  assert.equal(d.digest("hex"), "0fb12e35204905c2b3d223adc4d31f99ae5c4e6807f43804d306bd93f8762a95", "pages + scripts as on main " +
     "(train5 relock62: train4 + exam hall S2 relock42 + exam fix relock43, the ?v= / preload literals of exam.html, exam-hall.html, exam-lab.html; " +
     "(g1e relock40: tools/build-site.mjs --list change of relock38 taken back (main + the pay/index.html ALLOW line); " +
     "g1d relock38, CI fix: lensiq-config.js loader merged into the beta block (fewer bytes, same behaviour); " +
