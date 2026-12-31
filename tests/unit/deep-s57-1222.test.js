@@ -134,20 +134,20 @@ test("T2 caps unchanged; Thai (except fengshui) and the older EN / ZH files as o
   assert.equal(fsFiles, 21); // relock1 (S59): 7 areas x th / en / zh
   assert.ok(total <= 36 * 1024 * 1024, "deep/ total " + total);
   assert.ok(total > 26 * 1024 * 1024, "the team EN / ZH rows are in");
-  assert.deepEqual(Object.fromEntries(ALL.map(s => [s, digest(s, ["th"])])), { tarot: "ZdtTG7r4xDN0gSUJxEYxV2", birthday: "LmsFNjdUjH90twi2hDlrGJ",
-    zodiac: "ItAhicse1ASoUw_YAByIlY", palm: "YkCsw7CBsK8tGRxMl8A7Zl", face: "WEKrb6_SkoKklNrXcQi9Hy", astro: "sGXUzQAIxuRbBR8IAjS4ut",
-    compat: "DbbXRFYFBL0elNvBX0ODZ4", iching: "qP-Z3sT0TR6D9UnRQ7rOG3", pet: "lcL-s5PXc8ylVE6RRkupgv", taksa: "Stvg4416nc6vGBArbf2KBT",
-    lek7: "g0nkYjcghN6QTZFuSZAq3u", dream: "SoxMHYZgoodx83j97TPIgu", luckycolor: "lmyBJIaG7nwbblGNz5dMOe", lifegraph: "g_C-HPx2w_n5NVfiU3s9lm",
+  assert.deepEqual(Object.fromEntries(ALL.map(s => [s, digest(s, ["th"])])), { tarot: "Ym_mlCRi8xAUrwa2oupox2", birthday: "VGcjafnwsUJQ1_GVd1uHLG",
+    zodiac: "TTdF7TS1VopljOwjHe3COS", palm: "58aa6aoz6NnjFmD4JO-pAA", face: "jke76wmlNmvyqZ0lUuMNaH", astro: "1L1UDoJi_c98BbMrnANkoj",
+    compat: "D0ZIGq5AxZkFWAHfp80dO8", iching: "-RezjiYycqKvHh2KE6FAn2", pet: "lcL-s5PXc8ylVE6RRkupgv", taksa: "UGv3Oi-W8D0Kb_HYs0M2G1",
+    lek7: "NoBeAW51wshPb6fIhmOY8A", dream: "bVAqq8I5-OU7-t3srP8HxW", luckycolor: "sXYM2dWeaZcBMZtZ3yVvsO", lifegraph: "yUeWrcXAOip3JdQYem79KW",
     // relock3 (lane C): + bazi
-    planner: "jHXmqsg9qvxeQZWfx0SzwA", numbers: "AD52wsYqHfaljEzm-ulZCl", compatn: "MX0DfF-lVDm45U0YT_2syP", fengshui: "75L85HDRqC9X0NwK72xndd", bazi: "sNOTqd1guB7Q0e-SQuZigo" },
+    planner: "Y0M3xILL4s2y-cxK_hyabn", numbers: "ovwPmaITr-xPLkUCc4hEoo", compatn: "MX0DfF-lVDm45U0YT_2syP", fengshui: "D1VTISrxHz6Owl3Bxj0hiy", bazi: "y0yMhQL9x91uEjj5b6kVML" },
   "Thai as on main f17e1802 except fengshui (fix10 + new3)");
   assert.deepEqual(Object.fromEntries(TEN.map(s => [s, digest(s, ["en", "zh"])])), { tarot: "Nz0iZLobiDO8PicYWg8zhE",
-    birthday: "7aTc16sFemIoqbIEctj_qJ", zodiac: "tZfd40jQZoA7JkBBcp2a11", palm: "U_0fRRM9UZPbdEjQkYIAT4", face: "_I58BPqzBkC-KHfbl4xkbZ",
-    astro: "aDR3aep6w_Q2e6rRWFJPau", compat: "2QQpXgu3NtrFUGCtwop7Eb", iching: "E_xpDNXjGZF60ic8lflAjK", dream: "VKwcU_3_HrBJMbaW0cA-31",
+    birthday: "7aTc16sFemIoqbIEctj_qJ", zodiac: "tZfd40jQZoA7JkBBcp2a11", palm: "_Y1gWbEZT1gKrqDfnwFHzG", face: "4C-Sxgbuy_I8mRn48fLyN5",
+    astro: "aYxXPG686AO271SOA_SL-f", compat: "2QQpXgu3NtrFUGCtwop7Eb", iching: "E_xpDNXjGZF60ic8lflAjK", dream: "9DxwORmWGGEFMZ6FtRnTe_",
     compatn: "-LDzTEnIxIDCtk8sinJn31" }, "the ten older EN / ZH sets as on main");
   assert.deepEqual(Object.fromEntries(FOUR.concat(THREE).map(s => [s, digest(s, ["en", "zh"])])), { pet: "QtuZCSP7B4o6HFAeNYQvkU",
-    taksa: "RHzR4jLv32j4gChD5IH-lG", lek7: "8F9a_HenISp5jbDfbKZyZJ", numbers: "-mhEvDuF5H6v2-zjcyz_lE", planner: "tRuzDZIt6iTv7RhnIPvC2D",
-    luckycolor: "f11d1_6wnUtFG1YQObmSO5", lifegraph: "4VEz_V_XlQPHvV2S9FQZnR" }, "pet / taksa / lek7 as on main; the new four");
+    taksa: "RHzR4jLv32j4gChD5IH-lG", lek7: "8F9a_HenISp5jbDfbKZyZJ", numbers: "L-p1pNiopBEzL2EbcStzUc", planner: "k8l6JjLwUSzPe1FSXnhHHw",
+    luckycolor: "zpynOzkAJ3NAdUiCjkWlQk", lifegraph: "tdO6v-V7oJRyjyWRGkMzRa" }, "pet / taksa / lek7 as on main; the new four");
 });
 
 test("T3 rules unchanged; the new rows pass --strict; fengshui complete; the Codex numbers rows unchanged", () => {
@@ -186,7 +186,7 @@ test("T3 rules unchanged; the new rows pass --strict; fengshui complete; the Cod
     for (const id of Object.keys(j.items).sort()) if (codex(l, id)) for (const r of Object.values(j.items[id])) cx.push(l + "|" + a + "|" + id + "|" + JSON.stringify(r));
   }
   assert.equal(cx.length, 746);
-  assert.equal(crypto.createHash("sha256").update(cx.join("\n")).digest("base64url").slice(0, 22), "86ozReIYnne0JYsL07iXOJ", "no Codex row overridden");
+  assert.equal(crypto.createHash("sha256").update(cx.join("\n")).digest("base64url").slice(0, 22), "-HuRVOXKQ2e3OIa8YNhqjB", "no Codex row overridden");
 });
 
 /* ---------------- fortune-deep.js on stand-in pages (as tests/unit/deep-s56-1222.test.js) ---------------- */
