@@ -631,7 +631,30 @@ const PAGES = {
   terms: { st: "support", why: "legal", claims: ["info"] },
   pricing: { st: "support", why: "scaffold", claims: ["info"] },
   account: { st: "support", why: "scaffold", claims: ["info"] },
-  admin: { st: "support", why: "scaffold", claims: ["info"] }
+  admin: { st: "support", why: "scaffold", claims: ["info"] },
+  // Blog (SEO train 31 Dec, owner-approved PARKED 246 P3): the blog index, the noindex calendar and the articles are content pages
+  "blog": { st: "support", why: "content", claims: ["info"] },
+  "blog-bazi-four-pillars-five-elements": { st: "support", why: "content", claims: ["info"] },
+  "blog-birthday-horoscope-new-year-goals-2027": { st: "support", why: "content", claims: ["info"] },
+  "blog-calendar": { st: "support", why: "content", claims: ["info"] },
+  "blog-chinese-new-year-annual-flying-stars": { st: "support", why: "content", claims: ["info"] },
+  "blog-chinese-zodiac-clash-2027": { st: "support", why: "content", claims: ["info"] },
+  "blog-choosing-a-shop-opening-day-after-new-year": { st: "support", why: "content", claims: ["info"] },
+  "blog-dreaming-about-an-ex-again": { st: "support", why: "content", claims: ["info"] },
+  "blog-five-love-tarot-questions-for-singles": { st: "support", why: "content", claims: ["info"] },
+  "blog-i-ching-three-coins-chinese-new-year": { st: "support", why: "content", claims: ["info"] },
+  "blog-life-graph-new-year-career-review": { st: "support", why: "content", claims: ["info"] },
+  "blog-lucky-numbers-red-envelopes": { st: "support", why: "content", claims: ["info"] },
+  "blog-rising-sign-vs-sun-sign-2027": { st: "support", why: "content", claims: ["info"] },
+  "blog-small-room-desk-direction-new-year": { st: "support", why: "content", claims: ["info"] },
+  "blog-songkran-family-fortune-guide": { st: "support", why: "content", claims: ["info"] },
+  "blog-songkran-palm-reading-photo-tips": { st: "support", why: "content", claims: ["info"] },
+  "blog-songkran-taksa-eight-houses": { st: "support", why: "content", claims: ["info"] },
+  "blog-songkran-team-face-reading-icebreaker": { st: "support", why: "content", claims: ["info"] },
+  "blog-thai-seven-numbers-lunar-birth-month": { st: "support", why: "content", claims: ["info"] },
+  "blog-valentine-at-home-pet-bond-card": { st: "support", why: "content", claims: ["info"] },
+  "blog-valentine-birthday-compatibility-2027": { st: "support", why: "content", claims: ["info"] },
+  "blog-valentine-date-outfit-lucky-colors": { st: "support", why: "content", claims: ["info"] }
 };
 
 /** The 7 categories (CLAUDE.md). `id` = nav.js menu group id (kept from the round-14 menu where the meaning matches, so
@@ -716,6 +739,29 @@ const PLATFORM = ["about", "solutions", "pricing", "help", "privacy", "terms", "
 const UNLINKED = { admin: "Owner back office (noindex), deliberately not linked from any page since round 9",
   tryon: "Try-On MVP customer page, opened from a shop link; not in the menus until the owner picks its category",
   "404": "Not-found page (owner order 2026-11-18 C, promotion basics): GitHub Pages shows it for any missing address; noindex, not in the menus or the sitemap",
-  counselling: "Counselling services (owner decision 2026-11-16, crisis one-number rules): linked only from the fortune crisis card and help line, help and privacy; not in the menus" };
+  counselling: "Counselling services (owner decision 2026-11-16, crisis one-number rules): linked only from the fortune crisis card and help line, help and privacy; not in the menus",
+  // Blog pages (PARKED 246 P3): reached from the blog index and sitemap, not from the menus
+  "blog": "Blog page (SEO train 31 Dec): linked from the blog index and the sitemap, not in the menus",
+  "blog-bazi-four-pillars-five-elements": "Blog page (SEO train 31 Dec): linked from the blog index and the sitemap, not in the menus",
+  "blog-birthday-horoscope-new-year-goals-2027": "Blog page (SEO train 31 Dec): linked from the blog index and the sitemap, not in the menus",
+  "blog-calendar": "Blog page (SEO train 31 Dec): linked from the blog index and the sitemap, not in the menus",
+  "blog-chinese-new-year-annual-flying-stars": "Blog page (SEO train 31 Dec): linked from the blog index and the sitemap, not in the menus",
+  "blog-chinese-zodiac-clash-2027": "Blog page (SEO train 31 Dec): linked from the blog index and the sitemap, not in the menus",
+  "blog-choosing-a-shop-opening-day-after-new-year": "Blog page (SEO train 31 Dec): linked from the blog index and the sitemap, not in the menus",
+  "blog-dreaming-about-an-ex-again": "Blog page (SEO train 31 Dec): linked from the blog index and the sitemap, not in the menus",
+  "blog-five-love-tarot-questions-for-singles": "Blog page (SEO train 31 Dec): linked from the blog index and the sitemap, not in the menus",
+  "blog-i-ching-three-coins-chinese-new-year": "Blog page (SEO train 31 Dec): linked from the blog index and the sitemap, not in the menus",
+  "blog-life-graph-new-year-career-review": "Blog page (SEO train 31 Dec): linked from the blog index and the sitemap, not in the menus",
+  "blog-lucky-numbers-red-envelopes": "Blog page (SEO train 31 Dec): linked from the blog index and the sitemap, not in the menus",
+  "blog-rising-sign-vs-sun-sign-2027": "Blog page (SEO train 31 Dec): linked from the blog index and the sitemap, not in the menus",
+  "blog-small-room-desk-direction-new-year": "Blog page (SEO train 31 Dec): linked from the blog index and the sitemap, not in the menus",
+  "blog-songkran-family-fortune-guide": "Blog page (SEO train 31 Dec): linked from the blog index and the sitemap, not in the menus",
+  "blog-songkran-palm-reading-photo-tips": "Blog page (SEO train 31 Dec): linked from the blog index and the sitemap, not in the menus",
+  "blog-songkran-taksa-eight-houses": "Blog page (SEO train 31 Dec): linked from the blog index and the sitemap, not in the menus",
+  "blog-songkran-team-face-reading-icebreaker": "Blog page (SEO train 31 Dec): linked from the blog index and the sitemap, not in the menus",
+  "blog-thai-seven-numbers-lunar-birth-month": "Blog page (SEO train 31 Dec): linked from the blog index and the sitemap, not in the menus",
+  "blog-valentine-at-home-pet-bond-card": "Blog page (SEO train 31 Dec): linked from the blog index and the sitemap, not in the menus",
+  "blog-valentine-birthday-compatibility-2027": "Blog page (SEO train 31 Dec): linked from the blog index and the sitemap, not in the menus",
+  "blog-valentine-date-outfit-lucky-colors": "Blog page (SEO train 31 Dec): linked from the blog index and the sitemap, not in the menus" };
 
 module.exports = { STATUS, STATUS_DEF, STATUS_DEF_CAT, SOURCE, CLAIMS, REASONS, BADGE, DEMO_ONLY, NO_BADGE, badgeOf, LINES, SOON_ROADMAP, PAGES, CATEGORIES, PLATFORM, UNLINKED };
