@@ -86,6 +86,9 @@
 // RE-LOCK relock26 (2026-12-31, lane A integ-train-deep-1231, owner order Tum 31 Dec, PARKED 235; ~/LENSIQ-field/evals/deep-s45-1220/relock26/):
 //   value only: the pinned deep digests / byte totals follow the 168 rows of deep-qa3-1229 (cumulative re-pin patch NEEDS-REPIN-deep-qa3-1229).
 //   Exact values stay exact values; no assertion removed, skipped or loosened; no row text.
+// RE-LOCK relock27 (2026-12-31, lane A integ-train-deep-b1-1231, owner order Tum 31 Dec; ~/LENSIQ-field/evals/deep-s45-1220/relock27/):
+//   value only: the pinned deep digests / byte totals follow the 10 PASS Thai rows of deep-jan/batch1 (imported --strict --partial --replace).
+//   Exact values stay exact values; the 16-byte window, 36 MiB cap and every assertion text unchanged; nothing loosened; no row text.
 const test = require("node:test");
 const assert = require("node:assert/strict");
 const fs = require("node:fs");
@@ -157,12 +160,12 @@ test("T2 the fix7 rows are committed; the author-style phrases are gone from eve
 
 test("T3 per-system digests of the S45 import", () => {
   // relock1 (S44c): all languages; tarot / birthday / zodiac / palm / face = the fix7 Thai files + the EN / ZH files
-  const PIN = { tarot: "yEJjS4e0iYi7WVsksm5Yga", birthday: "1E1qwXgWY8_vadOUjxSAmO", zodiac: "20TjmJKmfdUIqBdhx0TaSA", palm: "027sy-iDIB5PB_lblHWBEk",
-    face: "mBpVAO_sWLBR6hw73ugTFm", astro: "mXJFcz5uuPesOQirkou7Iw", compat: "jtnAryS3Y26UzqO_KN1Y6W", iching: "qW2AQ4-hboSSD1bN3MyNgO",
-    pet: "X3yWgtzVlAq_8jgMLvnRHb", taksa: "DOf56nAKXFJWLkPPgzad3L", lek7: "tDHHlWcwVGz24jiIX1LvYl", dream: "_FfyR3JyDAxLAD1wt6mG1B",
-    luckycolor: "Jxgqv4nYZHqCY-8RdFOoyS", lifegraph: "puquNCuRTEDFZZG77S2TwA", planner: "gDkVFsmzWeyoj3kN8lrzpx", numbers: "M76YYJ8utvMg_3ICghqC28",
+  const PIN = { tarot: "yEJjS4e0iYi7WVsksm5Yga", birthday: "1E1qwXgWY8_vadOUjxSAmO", zodiac: "20TjmJKmfdUIqBdhx0TaSA", palm: "OFWgvzjdAGvX0z-AWPwpTr",
+    face: "pn0B27juDbrmOhLIi6yzOx", astro: "WMf1N-LUAPWXG871UprSOc", compat: "jYIdt7rQu582yklvko-CRL", iching: "qW2AQ4-hboSSD1bN3MyNgO",
+    pet: "X3yWgtzVlAq_8jgMLvnRHb", taksa: "DOf56nAKXFJWLkPPgzad3L", lek7: "tDHHlWcwVGz24jiIX1LvYl", dream: "pwuxaskZIDYHf1AZdSKdCA",
+    luckycolor: "Jxgqv4nYZHqCY-8RdFOoyS", lifegraph: "puquNCuRTEDFZZG77S2TwA", planner: "gDkVFsmzWeyoj3kN8lrzpx", numbers: "jHUZa2xJXTn7GsAaMRbCzO",
     // relock13 (lane C): + bazi; relock3; relock5; relock6: tarot / birthday / dream / compatn; relock7: + fengshui; relock9 (S57)
-    compatn: "NEHxP5y9_6uGEXEfFLzdsB", fengshui: "z2ReYS56dDFSMG-8-Y3fbb", bazi: "h6AJepxN2b03M1uShuCzsj" }; // relock14: bazi with its EN / ZH rows
+    compatn: "NEHxP5y9_6uGEXEfFLzdsB", fengshui: "AymgiBjYwvwk9xeozsFlMe", bazi: "NukECtlXrlPGPOddknPMtC" }; // relock14: bazi with its EN / ZH rows
   const got = {};
   for (const [s, L] of Object.entries(INDEX.files)) {
     const h = crypto.createHash("sha256");

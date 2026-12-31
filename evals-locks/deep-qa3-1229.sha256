@@ -4,3 +4,8 @@ d0710ac266cf1c04dc0d2f5352f9e67c55fb63b19817c2a5ea593eeb94ba5069  tests/unit/dee
 # locked 2026-12-28T18:41:05Z (tools/eval-guard.mjs lock, 1 file)
 fbd62af70893561e2e58fa24d4c8436035fb0f649918c5271dc402b19a3b9b48  relock1/deep-qa3-1229.test.js
 fbd62af70893561e2e58fa24d4c8436035fb0f649918c5271dc402b19a3b9b48  tests/unit/deep-qa3-1229.test.js  # repo file (same commit as lock 2026-12-28T18:41:05Z; field: ~/LENSIQ-field/evals/deep-qa3-1229/relock1/deep-qa3-1229.test.js)
+# locked 2026-12-31T04:12:41Z (tools/eval-guard.mjs lock, 2 files)
+06b10223031454069580a8d7888d2d980a8ad47ecf0236319371167107202d95  relock10/tests/unit/deep-qa3-1229.test.js
+ae98831c7df6dbf5f84514d39d157ad0c9d51148a4db4987b5a1954f8f56309b  relock10/REASON.txt
+06b10223031454069580a8d7888d2d980a8ad47ecf0236319371167107202d95  tests/unit/deep-qa3-1229.test.js  # repo file (same commit as lock 2026-12-31T04:12:41Z; field: ~/LENSIQ-field/evals/deep-qa3-1229/relock10/tests/unit/deep-qa3-1229.test.js)
+# RE-LOCK relock10 (2026-12-31, lane A integ-train-deep-b1-1231): value only; full reason: ~/LENSIQ-field/evals/deep-qa3-1229/relock10/REASON.txt

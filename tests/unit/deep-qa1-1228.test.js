@@ -13,6 +13,9 @@
 // RE-LOCK relock11 (2026-12-31, lane A integ-train-deep-1231, owner order Tum 31 Dec, PARKED 235; ~/LENSIQ-field/evals/deep-qa1-1228/relock11/):
 //   value only: the pinned deep digests / byte totals follow the 168 rows of deep-qa3-1229 (cumulative re-pin patch NEEDS-REPIN-deep-qa3-1229).
 //   Exact values stay exact values; no assertion removed, skipped or loosened; no row text.
+// RE-LOCK relock12 (2026-12-31, lane A integ-train-deep-b1-1231, owner order Tum 31 Dec; ~/LENSIQ-field/evals/deep-qa1-1228/relock12/):
+//   value only: the pinned deep digests / byte totals follow the 10 PASS Thai rows of deep-jan/batch1 (imported --strict --partial --replace).
+//   Exact values stay exact values; the 16-byte window, 36 MiB cap and every assertion text unchanged; nothing loosened; no row text.
 const test = require("node:test");
 const assert = require("node:assert/strict");
 const fs = require("node:fs");
@@ -37,7 +40,7 @@ const TEXT = r => [r.why, ...r.deep_points, r.time_hint, ...r.actions, ...r.ques
 const AREAS = ["overview", "love", "work", "money", "wellbeing", "family", "study"];
 const TOP = { // rank order: row_id: digest of the text fields of the delivered row
   "face.nose.compact.money.na": "OQKuqQO7fGGgMCZwqj1ECE",
-  "bazi.dm.8.money.na": "UW1C4bhQtVqg4uCcZteXex",
+  "bazi.dm.8.money.na": "zbC68JFM-2xLXR81rFfLKg",
   "lek7.l7.1.caution.money.na": "6NWBtCSULk7PA9stNJfzyh",
   "luckycolor.montri.family.na": "3o4z8xT9ikFKqKc521FBxD",
   "palm.fate.fromWrist.money.na": "mWuoxqye4aVOE8EHDBk3dV",
@@ -173,8 +176,8 @@ test("A5 every other row byte-identical to main; replaced rows pinned; manifest 
   const rep = new Set(REP);
   const OTHER = ROWS.filter(([r, k]) => !(k.lang === "th" && rep.has(r.row_id)));
   assert.equal(OTHER.length, 18742);
-  assert.equal(pin(OTHER), "tvbeIFnh5qqDWUO670I6Kg", "the other 18742 rows as on main 13ea5715");
-  assert.equal(pin(REPROWS.map(r => [r])), "PBgykSKhZkb0pMVeHDvDxg", "the 222 delivered rows");
+  assert.equal(pin(OTHER), "0AhJ00LuXqY8lCsEDtVoZw", "the other 18742 rows as on main 13ea5715");
+  assert.equal(pin(REPROWS.map(r => [r])), "wU77Yp4fq7NPq5G1h7vPLT", "the 222 delivered rows");
   assert.equal(MAN.import.rejected.length, 26); assert.equal(MAN.import.missing.length, 125);
   let total = 0;
   for (const [s, S] of Object.entries(MAN.systems)) for (const [l, L] of Object.entries(S.langs)) for (const [a, f] of Object.entries(L.files)) {
@@ -183,7 +186,7 @@ test("A5 every other row byte-identical to main; replaced rows pinned; manifest 
     assert.deepEqual([f.bytes, f.sha256], [b.length, sha(b)], f.path);
     assert.equal(INDEX.files[s][l][a], f.path + "?v=" + sha(b).slice(0, 12));
   }
-  assert.equal(MAN.totals.bytes, total); assert.equal(total, 33079958);
+  assert.equal(MAN.totals.bytes, total); assert.equal(total, 33077409);
   const all = total + ["index.json", "manifest.json"].reduce((n, f) => n + fs.statSync(path.join(DEEP, f)).size, 0);
-  assert.equal(all, 33203303); assert.ok(all <= 37748736); assert.equal(37748736 - all, 4545433);
+  assert.equal(all, 33200754); assert.ok(all <= 37748736); assert.equal(37748736 - all, 4547982);
 });

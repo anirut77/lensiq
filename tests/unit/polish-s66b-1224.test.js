@@ -28,6 +28,9 @@
 //   Exact values stay exact values; no assertion removed, skipped or loosened; no row text.
 // RE-LOCK relock18 (2026-12-31, lane D integ-train-deep2-1231, owner order Tum 31 Dec, PARKED 248; ~/LENSIQ-field/evals/polish-s66b-1224/relock18/):
 //   value only: MAIN_TOTAL 33069589 -> 33079958 (real deep/ rows bytes of deep-qa1 + deep-qa3); the 16-byte window and the 36 MiB cap are unchanged.
+// RE-LOCK relock20 (2026-12-31, lane D integ-train-deep2-b1-1231, owner order Tum 31 Dec, PARKED 248; ~/LENSIQ-field/evals/polish-s66b-1224/relock20/):
+//   value only: the pinned deep digests / byte totals follow the 10 PASS Thai rows of deep-jan/batch1; MAIN_TOTAL 33079958 -> 33077409 (real deep/ rows bytes).
+//   Exact values stay exact values; the 16-byte window, 36 MiB cap and every assertion text unchanged; nothing loosened; no row text.
 const test = require("node:test");
 const assert = require("node:assert/strict");
 const fs = require("node:fs");
@@ -52,7 +55,7 @@ const MAIN = { // sha256 on main 39b6854c
   "fengshui/en/work.json": "e83e60644efbd8ff7012000243519e070522f9363a2683dd5eacb75065161e95",
   "fengshui/th/family.json": "d1ff8ca5778d74b4302d6deae2dec1e904730b847c77d1cb3400223104d351f8",
   "fengshui/th/love.json": "9c2c3eddc01091aaaf452b1f34aa35f75a53ec1a83b28ef2db31ef197ef826ff",
-  "fengshui/th/money.json": "636a06f37f0770d4deadd0ec565da87f7b392b94ec2ed2b9c9102bc5cc7eff64",
+  "fengshui/th/money.json": "8d217310fd2057c02e1baba2fcc274da71388dd0252ccc29713afb4aafb83cd5",
   "fengshui/th/overview.json": "8a502541f2c5fd2404c2542f5de7074a7497e99a26dea55efe4f644cfd3d4620",
   "fengshui/th/study.json": "c7a083eac207681726f03a56856c94bae9efd9498b371bde17745855a1b5266a",
   "fengshui/th/wellbeing.json": "d93f46478dd0f12909d5ea529a2d395bef087dcdd023f35821d3bc9b320f0ed9",
@@ -69,7 +72,7 @@ const EDITED = { // the two files after the edit (one row each)
   "fengshui/zh/money.json": "098a0c5ba5b7adf33d97fafd051951e0dcfa59d1c5bb585651a1f3cb0192727a"
 };
 // relock4: + the 308 bazi EN / ZH rows (344553 bytes); the 16-byte window is unchanged
-const MAIN_TOTAL = 33079958; // main 39b6854c + the 149 fix10 rows (relock1) + the 154 bazi rows (relock2)
+const MAIN_TOTAL = 33077409; // main 39b6854c + the 149 fix10 rows (relock1) + the 154 bazi rows (relock2)
 
 test("P1 no EN feng shui row says 'guest room'; no ZH feng shui row says 钱财; the two edited rows keep every field", () => {
   let en = 0, zh = 0;

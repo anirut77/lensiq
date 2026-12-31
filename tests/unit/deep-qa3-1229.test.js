@@ -8,6 +8,9 @@
 //      unfinished conditionals), English rows carry no unexplained "Maha Taksa" bare label in the rows that audit named
 //   A3 every other row byte-identical to the Q1 branch (digest); the 168 delivered rows pinned
 //   A4 manifest / index follow the files; deep/ under the 36 MiB cap
+// RE-LOCK relock10 (2026-12-31, lane A integ-train-deep-b1-1231, owner order Tum 31 Dec; ~/LENSIQ-field/evals/deep-qa3-1229/relock10/):
+//   value only: the pinned deep digests / byte totals follow the 10 PASS Thai rows of deep-jan/batch1 (imported --strict --partial --replace).
+//   Exact values stay exact values; the 16-byte window, 36 MiB cap and every assertion text unchanged; nothing loosened; no row text.
 const test = require("node:test");
 const assert = require("node:assert/strict");
 const fs = require("node:fs");
@@ -130,8 +133,8 @@ test("A3 every other row byte-identical to the Q1 branch; the 168 delivered rows
   const rep = new Set(REP);
   const OTHER = ROWS.filter(([r]) => !rep.has(r.row_id));
   assert.equal(OTHER.length, 18796);
-  assert.equal(pin(OTHER), "NW_V3PBtkOPryUpJhG-BTO", "the other 18796 rows as on integ-deep-qa1-1228 7f899436");
-  assert.equal(pin(REP.map(id => [BY[id][0]])), "UXh1rD8pgcHxaFRGmpj1l7", "the 168 delivered rows");
+  assert.equal(pin(OTHER), "4PpLnyzdQ9LR6GvzFESVWj", "the other 18796 rows as on integ-deep-qa1-1228 7f899436");
+  assert.equal(pin(REP.map(id => [BY[id][0]])), "qTQHK8rNO97W6J3yMDoRnG", "the 168 delivered rows");
   assert.equal(MAN.import.rejected.length, 26); assert.equal(MAN.import.missing.length, 125);
 });
 
@@ -143,7 +146,7 @@ test("A4 manifest / index follow the files; deep/ under the 36 MiB cap", () => {
     assert.deepEqual([f.bytes, f.sha256], [b.length, sha(b)], f.path);
     assert.equal(INDEX.files[s][l][a], f.path + "?v=" + sha(b).slice(0, 12));
   }
-  assert.equal(MAN.totals.bytes, total); assert.equal(total, 33079958);
+  assert.equal(MAN.totals.bytes, total); assert.equal(total, 33077409);
   const all = total + ["index.json", "manifest.json"].reduce((n, f) => n + fs.statSync(path.join(DEEP, f)).size, 0);
-  assert.equal(all, 33203303); assert.ok(all <= 37748736); assert.equal(37748736 - all, 4545433);
+  assert.equal(all, 33200754); assert.ok(all <= 37748736); assert.equal(37748736 - all, 4547982);
 });

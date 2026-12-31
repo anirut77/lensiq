@@ -19,3 +19,8 @@ e8034d817495d56114cd83dd184258c83ec9fbf25e4215a3b08291155abe11b8  tests/unit/dee
 1eb4ffdb04d3bdb0be3d7bcbfd4e9f17726b14f9811c550b18e6b0918030ba39  relock12/REASON.txt
 6b0162726edd958a27f795c43d4549c897420c4ac697dded85d0247878242c2e  tests/unit/deep-bazi-enzh-1226.test.js  # repo file (same commit as lock 2026-12-31T03:52:16Z; field: ~/LENSIQ-field/evals/deep-bazi-enzh-1226/relock12/tests/unit/deep-bazi-enzh-1226.test.js)
 # RE-LOCK relock12 (2026-12-31, lane A integ-train-deep-1231, PARKED 235): value only, deep digests / bytes follow deep-qa3-1229; full reason: ~/LENSIQ-field/evals/deep-bazi-enzh-1226/relock12/REASON.txt
+# locked 2026-12-31T04:12:40Z (tools/eval-guard.mjs lock, 2 files)
+0711ee55c0b591d0293d3ebb20b09044c409c0d14bc346fcd1af5fb2e3975444  relock13/tests/unit/deep-bazi-enzh-1226.test.js
+f35e436793319c3c711cddfc2c3c7af4e5ef7a2da96a5c245060ba49828d6966  relock13/REASON.txt
+0711ee55c0b591d0293d3ebb20b09044c409c0d14bc346fcd1af5fb2e3975444  tests/unit/deep-bazi-enzh-1226.test.js  # repo file (same commit as lock 2026-12-31T04:12:40Z; field: ~/LENSIQ-field/evals/deep-bazi-enzh-1226/relock13/tests/unit/deep-bazi-enzh-1226.test.js)
+# RE-LOCK relock13 (2026-12-31, lane A integ-train-deep-b1-1231): value only; full reason: ~/LENSIQ-field/evals/deep-bazi-enzh-1226/relock13/REASON.txt
