@@ -1,3 +1,8 @@
 # locked 2026-12-25T02:31:59Z (tools/eval-guard.mjs lock, 1 file)
 07deaddfa7f40fb968d2c724aaecc0bcc00257c8a642b87d6e2af94a0b741c86  golive-214ab-1225.test.js
 07deaddfa7f40fb968d2c724aaecc0bcc00257c8a642b87d6e2af94a0b741c86  tests/unit/golive-214ab-1225.test.js  # repo file (same commit as lock 2026-12-25T02:31:59Z; field: ~/LENSIQ-field/evals/golive-214ab-1225/golive-214ab-1225.test.js)
+# locked 2026-12-31T10:05:29Z (tools/eval-guard.mjs lock, 2 files)
+7bcfc4a3e6fbe77cd40ebdeab4c46718d7b076ffda0bb1bdb14220b8addf9d3c  relock94/tests/unit/golive-214ab-1225.test.js
+7e642be37cd396cb2d049fea2dd934bcc9e67a6151d06da0e0b3fa9ccbec56d3  relock94/REASON.txt
+7bcfc4a3e6fbe77cd40ebdeab4c46718d7b076ffda0bb1bdb14220b8addf9d3c  tests/unit/golive-214ab-1225.test.js  # repo file (same commit as lock 2026-12-31T10:05:29Z; field: ~/LENSIQ-field/evals/golive-214ab-1225/relock94/tests/unit/golive-214ab-1225.test.js)
+# RE-LOCK relock94 (2026-12-31, lane S integ-train-seo2-1231, OWNER-APPROVED Tum 31 Dec PARKED 246): value-only re-pin: nav.js sha256 a845a62e... -> 2cc756db... (22 blog pages added to nav.js VISIBILITY, owner-approved 31 Dec, PARKED 246 P1); no assertion changed. Full reason: ~/LENSIQ-field/evals/golive-214ab-1225/relock94/REASON.txt

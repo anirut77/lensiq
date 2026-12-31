@@ -1,3 +1,5 @@
+// RE-LOCK relock94 (2026-12-31, lane S integ-train-seo2-1231, OWNER-APPROVED Tum 31 Dec, PARKED 246): value-only re-pin: nav.js sha256 a845a62e... -> 2cc756db... (22 blog pages added to nav.js VISIBILITY, owner-approved 31 Dec, PARKED 246 P1); no assertion changed.
+//   ~/LENSIQ-field/evals/golive-214ab-1225/relock94/REASON.txt
 "use strict";
 // tests/unit/golive-214ab-1225.test.js — FIXED TEST SET, owner order inbox 214 (a) + (b), approved in writing 2026-12-25.
 //   A1 the Pages workflow has ONE owner-values step: reads the repository secret OWNER_VALUES_JSON only through env, inside
@@ -136,5 +138,5 @@ test("B4 customer switches stay off; nav.js bytes untouched", () => {
     if (k !== "LENSIQ_PAY_ON") assert.ok(m, k + " is the default-off line (only an explicit true turns it on)");
     assert.ok(!new RegExp("window\\." + k + "\\s*=\\s*true\\b").test(cfg), k + " never set to true in the committed config");
   }
-  assert.equal(crypto.createHash("sha256").update(fs.readFileSync(path.join(ROOT, "nav.js"))).digest("hex").slice(0, 8), "a845a62e");
+  assert.equal(crypto.createHash("sha256").update(fs.readFileSync(path.join(ROOT, "nav.js"))).digest("hex").slice(0, 8), "2cc756db");
 });
