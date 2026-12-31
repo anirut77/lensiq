@@ -56,6 +56,10 @@ function wrap(s, ind = "") {
   return lines.map(l => ind + l).join("\n");
 }
 
+/** pages switched off in the nav.js list (read from the file, so the generator follows the owner's switches) */
+const NAV_LIST = readFileSync(new URL("../nav.js", import.meta.url), "utf8").match(/var VISIBILITY = \{[\s\S]*?\};/)[0];
+const OFF_PAGES = new Set([...NAV_LIST.matchAll(/(?:"([^"]+)"|\b([a-z0-9]+)):\s*false/g)].map(m => m[1] || m[2]));
+
 /** { h1, bodyHtml, faq: [[q, a]] } from the markdown of one article */
 export function render(a) {
   const blocks = a.md.split(/\n{2,}/).map(b => b.trim()).filter(Boolean);
@@ -76,7 +80,9 @@ export function render(a) {
     if (b.split("\n").every(l => /^- /.test(l))) {
       html.push("<ul>\n" + b.split("\n").map(l => "  <li>" + wrap(inline(norm(l.slice(2))), "").replace(/\n/g, "\n    ") + "</li>").join("\n") + "\n</ul>"); continue;
     }
-    html.push("<p>\n" + wrap(inline(norm(b)), "  ") + "\n</p>");
+    // a paragraph that links a switched-off product page (nav.js VISIBILITY false) carries data-lq-off: shown to nobody while it is off
+    const ph = wrap(inline(norm(b)), "  "), offLink = [...ph.matchAll(/href="([a-z0-9-]+)\.html/g)].some(x => OFF_PAGES.has(x[1]));
+    html.push((offLink ? "<p data-lq-off>\n" : "<p>\n") + ph + "\n</p>");
   }
   if (!h1) throw new Error(`${a.slug}: no h1`);
   return { h1, bodyHtml: html.join("\n"), faq };
@@ -156,25 +162,26 @@ const MONTHS = { 1: "ม.ค.", 2: "ก.พ.", 3: "มี.ค.", 4: "เม.ย.
 /** the planned months of the calendar: published articles go to the first month, the rest are empty slots */
 const PLAN = [
   { m: 1, theme: "ปีใหม่ 2570 (บทความชุดแรกที่เผยแพร่แล้ว)", state: "published" },
-  { m: 2, theme: "ตรุษจีน 2570 (รอเนื้อหาจากทีม)", state: "planned" },
-  { m: 2, theme: "วาเลนไทน์ 2570 (รอเนื้อหาจากทีม)", state: "planned" },
+  { m: 2, theme: "ตรุษจีน 2570 (วางแผนเผยแพร่)", state: "planned", cell: "วางแผนไว้ ยังไม่กำหนดวันเผยแพร่" },
+  { m: 2, theme: "วาเลนไทน์ 2570 (วางแผนเผยแพร่)", state: "planned", cell: "วางแผนไว้ ยังไม่กำหนดวันเผยแพร่" },
   { m: 3, theme: "หัวข้อว่าง", state: "planned" },
   { m: 3, theme: "หัวข้อว่าง", state: "planned" },
-  { m: 4, theme: "สงกรานต์ 2570 (รอเนื้อหาจากทีม)", state: "planned" }
+  { m: 4, theme: "สงกรานต์ 2570 (วางแผนเผยแพร่)", state: "planned", cell: "วางแผนไว้ ยังไม่กำหนดวันเผยแพร่" }
 ];
 
-function calendarMain(arts) {
+function calendarMain(arts, rendered) {
   const rows = [];
   for (const a of arts) {
-    rows.push(`    <tr data-state="published"><td>${MONTHS[1]} 2570</td><td>${PLAN[0].theme.replace(/\s*\(.*$/, "")}</td>\n      <td><a href="${fileOf(a.slug)}">${esc(a.h1)}</a></td></tr>`);
+    const h1 = rendered[arts.indexOf(a)].h1;
+    rows.push(`    <tr data-state="published"><td>${MONTHS[1]} 2570</td><td>${PLAN[0].theme.replace(/\s*\(.*$/, "")}</td>\n      <td><a href="${fileOf(a.slug)}">${esc(h1)}</a></td></tr>`);
   }
   for (const p of PLAN.filter(x => x.state === "planned")) {
-    rows.push(`    <tr data-state="planned"><td>${MONTHS[p.m]} 2570</td><td>${esc(p.theme)}</td><td>ยังไม่มีบทความ</td></tr>`);
+    rows.push(`    <tr data-state="planned"><td>${MONTHS[p.m]} 2570</td><td>${esc(p.theme)}</td><td>${p.cell || "ยังไม่มีบทความ"}</td></tr>`);
   }
   return `<p class="kicker"><a href="blog.html">บทความ</a> · ปฏิทินบทความ</p>
 <h1>ปฏิทินบทความฝากดวง</h1>
 <p>
-  โครงหน้าสำหรับวางแผนบทความรายเดือน แถวที่มีลิงก์คือบทความที่เผยแพร่แล้ว ส่วนแถวที่ยังไม่มีลิงก์คือช่องว่างที่รอเนื้อหา
+  โครงหน้าสำหรับวางแผนบทความรายเดือน แถวที่มีลิงก์คือบทความที่เผยแพร่แล้ว ส่วนแถวที่ยังไม่มีลิงก์คือช่องที่วางแผนไว้หรือยังว่างอยู่
   ยังไม่มีการกำหนดวันเผยแพร่จริง
 </p>
 <table>
@@ -247,7 +254,7 @@ export function build() {
     main: indexMain(arts, rendered), credit: arts[0] ? arts[0].credit : "" }));
   out["blog-calendar.html"] = csp(page({ file: "blog-calendar.html", title: "ปฏิทินบทความฝากดวง | LENSIQ", canonical: "blog-calendar.html", noindex: true, base, icon,
     desc: "โครงปฏิทินบทความฝากดวงรายเดือน แสดงบทความที่เผยแพร่แล้วและช่องที่ยังรอเนื้อหา ยังไม่มีการกำหนดวันเผยแพร่จริง",
-    main: calendarMain(arts), credit: arts[0] ? arts[0].credit : "" }));
+    main: calendarMain(arts, rendered), credit: arts[0] ? arts[0].credit : "" }));
   return out;
 }
 
