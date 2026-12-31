@@ -1,3 +1,5 @@
+// RE-LOCK relock94 (2026-12-31, lane S integ-train-seo2-1231, OWNER-APPROVED Tum 31 Dec, PARKED 246): the expected status map of the non-fortune pages gains the blog pages as support (read from the repo); no assertion removed, skipped or loosened. Owner-approved 31 Dec, PARKED 246 P3.
+//   ~/LENSIQ-field/evals/fortune-no-demo/relock94/REASON.txt
 "use strict";
 // tests/unit/fortune-no-demo.test.js — owner order 2026-11-17: "remove the 'สาธิต' tag from the fortune category page and
 // every fortune item now". FIXED TEST: written and locked (~/LENSIQ-field/evals/fortune-no-demo/, sha256 in
@@ -23,7 +25,7 @@
 // Static, synthetic; no network. Browser check (rendered TH / EN / ZH): tests/e2e/fortune-no-demo.e2e.mjs.
 const test = require("node:test");
 const assert = require("node:assert/strict");
-const { readFileSync, existsSync } = require("node:fs");
+const { readFileSync, existsSync, readdirSync } = require("node:fs");
 const { join } = require("node:path");
 
 const ROOT = join(__dirname, "..", "..");
@@ -169,7 +171,10 @@ test("5. other categories unchanged: statuses; teamface / signage / neuro switch
   const fort = new Set(FORT.pages);
   const now = {};
   for (const [p, v] of Object.entries(D.PAGES)) if (!fort.has(p)) now[p] = v.st;
-  assert.deepEqual(now, BASE_ST);
+  // re-lock 2026-12-31 (PARKED 246 P3): the blog index, the noindex calendar and the 20 articles are "support" pages
+  const blogSt = {};
+  for (const f of readdirSync(ROOT).filter(f => /^blog(-.+)?\.html$/.test(f))) blogSt[f.replace(/\.html$/, "")] = "support";
+  assert.deepEqual(now, { ...BASE_ST, ...blogSt });
   // re-lock 2026-11-22 (decision 223): the three former demo chips became the "เร็ว ๆ นี้" badge on demo-only cards; re-lock
   // 226: the three products are switched off, so their category page has no card for them (and no badge, no "สาธิต" chip, no
   // cat.st.demo key, no legend line); the label "เร็ว ๆ นี้" / "Coming soon" / "即将推出" is held by the back office only
