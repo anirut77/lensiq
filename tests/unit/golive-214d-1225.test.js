@@ -1,3 +1,6 @@
+// RE-LOCK relock137 (2027-01-01, lane legal integ-golive-legal-0101, OWNER ORDER entry 240 addendum, legal-draft text swap):
+//   value-only re-pin: sha256 of privacy.html ea960132... -> f4f1354b...; no assertion removed, skipped or loosened.
+//   ~/LENSIQ-field/evals/golive-214d-1225/relock137/REASON.txt
 // RE-LOCK relock112 (2027-01-01, lane copyfix integ-golive-copyfix-0101, OWNER ORDER entry 240: customer-copy bug fixes): value-only re-pin: sha256 of
 //   fortune-paid.js 61f29fab... -> 8320169d...; no assertion removed, skipped or loosened.
 //   ~/LENSIQ-field/evals/golive-214d-1225/relock112/REASON.txt
@@ -152,7 +155,7 @@ test("G7 isolation", () => {
   assert.equal(sha("compat-ui.js"), "a9718aac6309b4f7bb9fa4684b4cbfef15ab5b5643e5f50fe56a526f9e87cb5b");
   assert.equal(sha("lensiq-pay-unlock.js"), "358136b936174fda00726ef07ec0ba84f7ed83cc4236c2570839cc980dcf6866");
   assert.equal(sha("fortune-paid.js"), "8320169d16b19e8f3842eedc2ef4152500541b90e9341db59bf019c74f8fa56b");
-  assert.equal(sha("privacy.html"), "ea960132a7f24515f941ef91c3dbc8858779daae916a5ad33300d9516093bca1", "privacy.html must not grow");
+  assert.equal(sha("privacy.html"), "f4f1354b6e4cf0eb13e84119614cdd2c6c703b1fd2ffbc6d97a773ecce5f2fb9", "privacy.html must not grow");
   assert.equal(sha("pay/index.html"), "bd1b8e4ef17baac77614230311828d9ada5c57693fd56bf0dc089a3aa87c8d29", "pay page untouched by this slot");
   const R = require(path.join(ROOT, "lensiq-rates.js"));
   for (const k of R.KEYS) assert.equal(R.TABLE.prices[k], null, k + " price stays null");

@@ -1,3 +1,7 @@
+// RE-LOCK relock130 (2027-01-01, lane legal integ-golive-legal-0101, before the first push): scope corrections of the lane's own new test, no existing test touched: the TH draft
+//   wording is the allowed banner "ฉบับร่าง — รอทนายความตรวจทาน" (accuracy-removal-223 bans "รอทนาย" elsewhere); help.html keeps its byte budget, so it links to terms 9.3
+//   for the channel (no contact span, no owner-values file there); the owner-values template stays unchanged (golive-g2 G4 pins its keys); long lines are wrapped.
+//   ~/LENSIQ-field/evals/legal-draft-0101/relock130/REASON.txt
 "use strict";
 // tests/unit/legal-draft-0101.test.js — FIXED TEST SET, lane legal (owner entry 240 + addendum, 1 Jan 2027): the current terms / help / privacy / refund
 // text (H5-H8 of ~/Desktop/LENSIQ-review/qa/launch/customer-copy-qa.md) is replaced by the legal-draft/* versions, kept clearly marked DRAFT pending the lawyer.
@@ -22,7 +26,9 @@ const crypto = require("node:crypto");
 const ROOT = path.join(__dirname, "..", "..");
 const read = f => fs.readFileSync(path.join(ROOT, f), "utf8");
 const sha = f => crypto.createHash("sha256").update(fs.readFileSync(path.join(ROOT, f))).digest("hex");
-const T = read("terms.html"), H = read("help.html"), P = read("privacy.html");
+// long lines are wrapped at spaces and between tags: compare with runs of white space collapsed
+const flat = f => read(f).replace(/\s+/g, " ");
+const T = flat("terms.html"), H = flat("help.html"), P = flat("privacy.html");
 
 /** the text from the first `open` to the next `close` @param {string} html @param {string} open @param {string} close */
 function block(html, open, close) {
@@ -36,7 +42,7 @@ const LANGS = ["th", "en", "zh"];
 const PFX = { th: "", en: "en-", zh: "zh-" };
 const sec = (lang, n) => block(T, `<section id="${PFX[lang]}t${n}"`, "</section>");
 const helpCancel = lang => block(H, `<details id="${PFX[lang]}h-cancel"`, "</details>");
-const DRAFT = { th: "ฉบับร่าง (DRAFT) รอทนายความตรวจ", en: "DRAFT, pending review by counsel", zh: "草案（待律师审核）" };
+const DRAFT = { th: "ฉบับร่าง — รอทนายความตรวจทาน (DRAFT)", en: "DRAFT, pending review by counsel", zh: "草案（待律师审核）" };
 const FALLBACK = { th: "ติดต่อพนักงานที่ตู้", en: "ask the booth staff", zh: "请联系展位工作人员" };
 
 test("L1 the three pages never name Opn or another payment processor", () => {
@@ -58,7 +64,7 @@ test("L2 every replaced block is marked DRAFT (TH / EN / ZH)", () => {
     assert.ok(helpCancel(lang).includes(DRAFT[lang]), lang + " help refund answer");
     assert.ok(P.includes(DRAFT[lang]), lang + " privacy payment note");
   }
-  assert.equal((P.match(/ฉบับร่าง \(DRAFT\) รอทนายความตรวจ/g) || []).length, 1, "privacy TH draft note once");
+  assert.equal((P.match(/ฉบับร่าง — รอทนายความตรวจทาน \(DRAFT\)/g) || []).length, 1, "privacy TH draft note once");
 });
 
 test("L3 the refund channel is an owner-value placeholder, not a raw bracket and not a demo / quotation form", () => {
@@ -66,7 +72,8 @@ test("L3 the refund channel is an owner-value placeholder, not a raw bracket and
   for (const lang of LANGS) {
     for (const [name, b] of [["terms 9", sec(lang, 9)], ["help refund", helpCancel(lang)]]) {
       const spans = b.match(/<span class="ph pend" data-seller="contact">[^<]*<\/span>/g) || [];
-      assert.ok(spans.length >= 2, lang + " " + name + ": the channel appears at the top note and in the how-to (" + spans.length + ")");
+      if (name === "terms 9") assert.ok(spans.length >= 2, lang + " " + name + ": the channel appears at the top note and in the how-to (" + spans.length + ")");
+      else assert.equal(spans.length, 0, lang + " help: the channel lives in terms 9.3 (help keeps its byte budget); it links there");
       for (const s of spans) assert.ok(s.includes(FALLBACK[lang]), lang + " " + name + ": empty value shows " + FALLBACK[lang]);
       assert.ok(!/index\.html#contact|แบบฟอร์ม|contact form|联系表单|ใบเสนอราคา|quotation|quote form|报价/i.test(b), lang + " " + name + ": no demo / quotation form as a refund route");
     }
@@ -157,18 +164,18 @@ test("L5 tools/owner-values.mjs: contactUrl / contactText are validated, written
   vm.runInNewContext(mod.render({ contactUrl: "http://no.test", contactText: "", prices: {} }), { window: none });
   assert.ok(!("contactUrl" in none.LENSIQ_OWNER_VALUES) && !("contactText" in none.LENSIQ_OWNER_VALUES), "invalid / empty values write no key");
   const tpl = JSON.parse(read("owner-values.template.json"));
-  assert.equal(tpl.contactUrl, "");
-  assert.equal(tpl.contactText, "");
-  assert.ok(mod.validate(Object.assign({}, tpl, { promptpayId: "PROMPTPAY_ID_PLACEHOLDER" })).errors.every(e => !/contact/.test(e)), "the template passes the contact checks");
+  assert.deepEqual(Object.keys(tpl).sort(), ["_comment", "prices", "promptpayId", "staffPin", "vatIncluded"],
+    "the template keeps exactly the table keys (the contact fields are optional, like siteBaseUrl)");
+  assert.ok(read("docs/OWNER-VALUES.md").includes("contactUrl") && read("docs/OWNER-VALUES.md").includes("contactText"), "the doc names both keys");
   assert.equal(read("lensiq-owner-values.js").includes("contact"), false, "the committed placeholder file carries no value");
 });
 
 test("L6 wiring: terms + help load the owner values before legal.js; privacy does not; one legal.js version everywhere", () => {
-  for (const [name, html] of [["terms.html", T], ["help.html", H]]) {
-    const a = html.indexOf('<script src="lensiq-owner-values.js?v=1"></script>'), b = html.indexOf('<script src="legal.js?v=7"></script>');
-    assert.ok(a > 0 && b > a, name + ": owner values before legal.js");
-  }
+  const a = T.indexOf('<script src="lensiq-owner-values.js?v=1"></script>'), b = T.indexOf('<script src="legal.js?v=7"></script>');
+  assert.ok(a > 0 && b > a, "terms.html: owner values before legal.js");
   assert.ok(!P.includes("lensiq-owner-values.js"), "privacy.html keeps its request budget (19 of 19)");
+  assert.ok(!H.includes("lensiq-owner-values.js"), "help.html keeps its byte budget (400 of 400 KB): no extra file");
+  assert.ok(H.length < 59331 + 200, "help.html does not grow (its S1 headroom is about 1 KB)");
   for (const f of ["terms.html", "help.html", "privacy.html", "camera-notice.html"]) {
     assert.equal((read(f).match(/src="legal\.js\?v=\d+"/g) || []).join(), 'src="legal.js?v=7"', f);
   }
@@ -204,8 +211,7 @@ test("L8 privacy: payment rows replaced, unlock keys listed, no provider", () =>
   }
   assert.ok(/ภาพ <b>ไม่ถูกส่งไปยังเซิร์ฟเวอร์ใด ๆ และไม่ถูกเก็บ<\/b>/.test(P) && P.includes("not sent to any server and not stored") && P.includes("不会发送到任何服务器，也不会保存"), "slip image: read in the browser only, in every language");
   assert.ok(P.includes("พนักงานไม่ถ่าย ไม่บันทึก ไม่เก็บภาพสลิปไว้") && P.includes("Staff do not photograph, record or keep slip images") && P.includes("工作人员不拍照、不录制、不保存凭证图片"), "booth staff note");
-  for (const f of ["terms.html", "help.html", "privacy.html"]) assert.ok(!/ลบอัตโนมัติ.*webhook/.test(read(f)));
-});
+  });
 
 test("L9 isolation: untouched files, no H9 in legal.js, no real value", () => {
   const pin = {

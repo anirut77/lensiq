@@ -162,3 +162,8 @@ ba231f0a594d82600d4a5bebd46b86c4c63a7cb38abd8b5c233d51e98f0ae595  tests/unit/ux-
 f41bb449055c8038f3e8ea62b04b22f0b6b008668ff83eb42bc587c51c06945c  relock72/REASON.txt
 56aa73794d72fbc723c0b86f6031e4875e58a0b2df1e918b3f257952ac0bf7dc  relock72/tests/unit/ux-s10d-deck-1213.test.js
 56aa73794d72fbc723c0b86f6031e4875e58a0b2df1e918b3f257952ac0bf7dc  tests/unit/ux-s10d-deck-1213.test.js  # repo file (same commit as lock 2026-12-25T05:14:13Z; field: ~/LENSIQ-field/evals/ux-s10d-deck-1213/relock72/tests/unit/ux-s10d-deck-1213.test.js)
+# locked 2027-01-01T09:27:11Z (tools/eval-guard.mjs lock, 2 files)
+201c689df2a1c81e5c8699e16176bef9464e2d00f30ec7b186f67a38a0dcfe20  relock138/REASON.txt
+35da43c8546534217f6aa24bb0090a108de26006f42b54dec10e83405df5ec25  relock138/tests/unit/ux-s10d-deck-1213.test.js
+35da43c8546534217f6aa24bb0090a108de26006f42b54dec10e83405df5ec25  tests/unit/ux-s10d-deck-1213.test.js  # repo file (same commit as lock 2027-01-01T09:27:11Z; field: ~/LENSIQ-field/evals/ux-s10d-deck-1213/relock138/tests/unit/ux-s10d-deck-1213.test.js)
+# RE-LOCK relock138 (2027-01-01, lane legal integ-golive-legal-0101, OWNER ORDER entry 240 addendum): value-only re-pin: sha256 of help.html; supersedes the uncommitted field-only relock with the same values; full reason: ~/LENSIQ-field/evals/ux-s10d-deck-1213/relock138/REASON.txt

@@ -56,3 +56,8 @@ b5b1d77b9062ce8d5b95568878d15d3a0df0fb28f29bfa91399f658a403007d2  tests/unit/gol
 22461efd3d722bf6a9c4a3a7246709facbf334bf2d62d7ffeac0c14bb8b59a6c  relock112/tests/unit/golive-214d-1225.test.js
 22461efd3d722bf6a9c4a3a7246709facbf334bf2d62d7ffeac0c14bb8b59a6c  tests/unit/golive-214d-1225.test.js  # repo file (same commit as lock 2027-01-01T08:19:26Z; field: ~/LENSIQ-field/evals/golive-214d-1225/relock112/tests/unit/golive-214d-1225.test.js)
 # RE-LOCK relock112 (2027-01-01, lane copyfix integ-golive-copyfix-0101, OWNER ORDER entry 240): value-only re-pin of file sha256 pins; full reason: ~/LENSIQ-field/evals/golive-214d-1225/relock112/REASON.txt
+# locked 2027-01-01T09:27:10Z (tools/eval-guard.mjs lock, 2 files)
+2698ecd6a23c8eb9c053b1cef6a4e3f76a998e2d04d8cbb0a893f1026ecaf6c3  relock137/REASON.txt
+580b6c6cc9e1b693b320d573dd7141f6bfe78fc6e83867a1cae6b96e4fc84a8d  relock137/tests/unit/golive-214d-1225.test.js
+580b6c6cc9e1b693b320d573dd7141f6bfe78fc6e83867a1cae6b96e4fc84a8d  tests/unit/golive-214d-1225.test.js  # repo file (same commit as lock 2027-01-01T09:27:10Z; field: ~/LENSIQ-field/evals/golive-214d-1225/relock137/tests/unit/golive-214d-1225.test.js)
+# RE-LOCK relock137 (2027-01-01, lane legal integ-golive-legal-0101, OWNER ORDER entry 240 addendum): value-only re-pin: sha256 of privacy.html; supersedes the uncommitted field-only relock with the same values; full reason: ~/LENSIQ-field/evals/golive-214d-1225/relock137/REASON.txt

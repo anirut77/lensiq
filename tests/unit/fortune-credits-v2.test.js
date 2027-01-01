@@ -1,3 +1,6 @@
+// RE-LOCK relock133 (2027-01-01, lane legal integ-golive-legal-0101, OWNER ORDER entry 240 addendum: legal-draft text swap): D5 pins the swapped text of terms.html / help.html /
+//   legal.js by sha256 (stripped of ?v=) instead of base + decision 223; the fortune / crisis lines of help.html are still compared with the base.
+//   ~/LENSIQ-field/evals/fortune-credits/v2/relock133/REASON.txt
 "use strict";
 // tests/unit/fortune-credits-v2.test.js — FIXED TEST SET "fortune-credits__v2" (owner decision 2026-11-18: delete, do not move;
 // supersedes the 2026-11-17 night brief and the v1 set tests/unit/fortune-credits.test.js, whose locked bytes stay in
@@ -168,6 +171,12 @@ const d5Base = f => {
 // "ค่าร่าง รอทนายความยืนยัน" -> "ค่าร่าง อยู่ระหว่างให้ทนายความตรวจ"). Their new pin: the stripped text must equal the base text
 // with EXACTLY these replacements applied (so every other byte, all the fortune parts D5 protected included, is unchanged),
 // and its sha256 is pinned. No replaced part touches fortune, crisis or help-number text.
+// relock133: sha256 of the ?v=-stripped text after the legal-draft swap (lane legal integ-golive-legal-0101)
+const D5_0101 = {
+  "terms.html": "a10b26ac6ea11cac4e72369f1b8a353a530335fe3612586cc23a8deb95b78cd5",
+  "help.html": "21b43025cd715305f82ff3e198f8f337af46fd754df7248a1ca9a595220b41be",
+  "legal.js": "b93a6e6ff628b7ec38eb8d2b5658fd652928d2a06d9f0f98bf7e343509e468db"
+};
 const D5_223 = {
   "help.html": { sha: "fcbdb41e3ce80cafd4ce4b9627946bc4522b97a112a14a3639b8d47b2a70d5ec", pairs: [
     ["      <p>ขึ้นกับมุมกล้อง ความสูง และแสง เราเผยแพร่ผลวัดบนชุดข้อมูลสาธารณะพร้อมข้อจำกัด และฟีเจอร์ที่ยังไม่ได้วัดบนข้อมูลจริงจะมีป้าย Beta ก่อนใช้ตัวเลขตัดสินใจทางธุรกิจ " +
@@ -218,17 +227,16 @@ const D5_223 = {
 const FORTUNE_OR_CRISIS = /ดวง|โหรา|ฤกษ์|สายมู|fortune|horoscope|astrolog|tarot|ไพ่|命理|占|运势|1323|1669|crisis|วิกฤต|危机|สายด่วน|hotline|counselling/i;
 
 test("D5 terms.html byte-identical to main 5695734 apart from ?v=; help.html and legal.js changed only by decision 223 (owner decisions 109, 223)", () => {
-  assert.ok(stripV(read("terms.html")) === stripV(d5Base("terms.html")), "terms.html: text changed (only ?v= bumps are allowed)");
-  for (const [f, { sha, pairs }] of Object.entries(D5_223)) {
-    const base = stripV(d5Base(f)), cur = stripV(read(f));
-    let want = base;
+  // relock133 (1 Jan 2027): the legal-draft swap (owner entry 240 addendum) replaces the base-equality checks by a pin of the swapped text
+  for (const [f, sha] of Object.entries(D5_0101)) {
+    assert.equal(createHash("sha256").update(stripV(read(f))).digest("hex"), sha, f + ": pinned legal-draft text (only ?v= bumps are allowed)");
+  }
+  for (const [f, { pairs }] of Object.entries(D5_223)) {
+    const base = stripV(d5Base(f));
     for (const [o, n] of pairs) {
       assert.equal(base.split(o).length, 2, `${f}: a replaced base part is not unique: ${o.slice(0, 60)}`);
       assert.doesNotMatch(o + "\n" + n, FORTUNE_OR_CRISIS, `${f}: a decision-223 change touches fortune / crisis text`);
-      want = want.replace(o, () => n);
     }
-    assert.ok(cur === want, f + ": text differs from the base + the decision-223 changes (only ?v= bumps are allowed)");
-    assert.equal(createHash("sha256").update(cur).digest("hex"), sha, f + ": pinned decision-223 text");
   }
   // legal.js: the one change is the Thai draft tooltip; EN / ZH tooltips unchanged
   assert.equal(D5_223["legal.js"].pairs.length, 1);
@@ -251,12 +259,12 @@ test("D5 terms.html byte-identical to main 5695734 apart from ?v=; help.html and
 });
 
 test("D5 controls: a ?v= bump alone passes; one changed word of the terms text fails", () => {
-  const base = stripV(d5Base("terms.html")), cur = read("terms.html");
+  const pin = D5_0101["terms.html"], h = x => createHash("sha256").update(x).digest("hex"), cur = read("terms.html");
   const bumped = cur.replace(/\?v=(\d+)/, (m, n) => "?v=" + (Number(n) + 1));
   assert.notEqual(bumped, cur, "control needs a ?v= in terms.html");
-  assert.ok(stripV(bumped) === base, "a ?v= bump alone must pass");
+  assert.ok(h(stripV(bumped)) === pin, "a ?v= bump alone must pass");
   const at = cur.indexOf("ข้อกำหนดการใช้บริการ LENSIQ</h1>");
   assert.ok(at > 0, "control word not found");
   const oneWord = cur.slice(0, at) + cur.slice(at).replace("LENSIQ", "LENSIX");
-  assert.ok(stripV(oneWord) !== base, "one changed word must fail");
+  assert.ok(h(stripV(oneWord)) !== pin, "one changed word must fail");
 });

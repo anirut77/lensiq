@@ -238,13 +238,15 @@ test("legal.js fills data-seller spans from window.LENSIQ_SELLER and hides the d
   assert.match(read("lensiq-config.js"), /window\.LENSIQ_SELLER = window\.LENSIQ_SELLER \|\| \{/);
 });
 
-test("tier naming: Plus / reports / Creator / Business in help and terms (3 languages); refunds cover one-time reports; §8 in-account reminder", () => {
+test("tier naming: Plus / reports / Creator / Business in help and terms (3 languages); terms 8 and 9 follow the legal draft (owner entry 240 addendum, 1 Jan 2027)", () => {
   const help = read("help.html"), terms = read("terms.html"), sup = read("docs/SUPPORT.md");
   for (const s of ["พลัส (Plus)", "ครีเอเตอร์ (Creator)", "<b>Plus:</b>", "<b>Creator / Business:</b>", "Plus 加强会员", "Creator 创作者"]) assert.ok(help.includes(s), "help: " + s);
   for (const s of ["<b>พลัส (Plus)</b>", "<b>Creator</b>", "Plus 加强会员"]) assert.ok(terms.includes(s), "terms: " + s);
   assert.ok(!/<b>Pro<\/b> \/ <b>Business<\/b>/.test(terms) && !/<li><b>Pro \/ Business:<\/b>/.test(help), "old Pro / Business tier lines replaced");
-  for (const s of ["รายงานดวงแบบซื้อครั้งเดียว:</b>", "One-time reports:</b>", "一次性报告：</b>"]) assert.ok(terms.includes(s), "refund clause " + s);
-  for (const s of ["account.html#plan", "ยังไม่มีการแจ้งเตือนทางอีเมล", "there are no e-mail reminders yet", "目前暂无邮件提醒"]) assert.ok(terms.includes(s), "§8 " + s);
+  // 1 Jan 2027 (owner entry 240 addendum): terms 8 / 9 are the legal-draft text (PromptPay transfer in the own bank app, honour-based slip unlock,
+  // manual bank-transfer refunds); the report-credit refund rule and the in-account renewal reminder are gone with the Plus / report plans' payment text
+  for (const s of ["ชำระซ้ำ</b>", "Duplicate payment:</b>", "重复付款：</b>",
+    "ไม่มีการตัดเงินอัตโนมัติหรือต่ออายุอัตโนมัติ", "no automatic charging or renewal", "没有自动续费"]) assert.ok(terms.includes(s), "terms 8 / 9 " + s);
   assert.ok(!terms.includes("เราจะแจ้งเตือนพร้อม QR ใหม่") && !terms.includes("we send a reminder with a new QR code"), "no promise of a reminder the code does not send");
   assert.match(sup, /Plus/);
   assert.match(sup, /Creator/);
