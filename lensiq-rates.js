@@ -42,14 +42,25 @@
   const TABLE = { currency: "THB", vatIncluded: null, prices: KEYS.reduce((/** @type {any} */ o, k) => { o[k] = null; return o; }, {}) };
   /** older key -> table key */
   const LEGACY = { full: "full-system", year: "full-year", plus: "membership", plan: "goal-plan" };
+  /** the ONE localized name of each package (pay.js, lensiq-pay.js and fortune-paid.js read it); what a package covers is its own line, SCOPE */
   const NAMES = {
     th: { "single-topic": "ดูเชิงลึก 1 หัวข้อ", "full-system": "ดูครบทั้งศาสตร์", "bundle-3": "ชุด 3 ศาสตร์", "couple": "ดูคู่",
-      "tourist": "Tourist reading", "membership": "สมาชิกรายเดือน (ยังไม่เปิด)", "full-year": "ฉบับเต็ม พร้อมรายเดือนทั้งปี", "goal-plan": "แผนตามเป้าหมาย" },
-    en: { "single-topic": "One topic in depth", "full-system": "Full reading", "bundle-3": "Three-reading bundle", "couple": "Couple reading",
+      "tourist": "Tourist reading (EN / 中文)", "membership": "สมาชิกรายเดือน (ยังไม่เปิด)", "full-year": "ฉบับเต็ม พร้อมรายเดือนทั้งปี", "goal-plan": "แผนตามเป้าหมาย" },
+    en: { "single-topic": "One topic in depth", "full-system": "Full reading, all topics", "bundle-3": "Three-reading bundle", "couple": "Couple reading",
       "tourist": "Visitor reading", "membership": "Monthly membership (not open)", "full-year": "Full reading with the year month by month",
       "goal-plan": "Goal-based plan" },
-    zh: { "single-topic": "单一主题深入解读", "full-system": "完整解读", "bundle-3": "三项解读套餐", "couple": "双人合盘",
+    zh: { "single-topic": "单一主题深入解读", "full-system": "完整解读，所有主题", "bundle-3": "三项解读套餐", "couple": "双人合盘",
       "tourist": "游客解读", "membership": "月度会员（尚未开放）", "full-year": "完整解读＋全年逐月", "goal-plan": "按目标的安排" }
+  };
+  /** one line of scope per launch package, shown apart from the name */
+  const SCOPE = {
+    th: { "single-topic": "เลือก 1 หัวข้อ เปิดได้ 1 หน้าดูดวง", "full-system": "เปิดเชิงลึกทุกหัวข้อของหน้าดูดวงที่รองรับ", "bundle-3": "เลือกได้ 3 ศาสตร์ หรือใช้กับรายงานพื้นฐาน",
+      "couple": "ดูความเข้ากันของ 2 คน หรือกลุ่ม 3-8 คน", "tourist": "อ่านเป็นภาษาอังกฤษหรือจีน เลือกได้ 3 หน้า เฉพาะที่ตู้" },
+    en: { "single-topic": "Pick 1 topic; it opens 1 reading page", "full-system": "Opens the in-depth text of every topic on supported reading pages",
+      "bundle-3": "Pick 3 readings, or use it for the basic report", "couple": "Compatibility for 2 people, or a group of 3 to 8",
+      "tourist": "Read in English or Chinese; 3 pages; at the booth only" },
+    zh: { "single-topic": "选择 1 个主题，可开 1 个解读页面", "full-system": "打开支持页面上所有主题的深入内容", "bundle-3": "可选 3 项解读，或用于基础报告",
+      "couple": "2 人合盘，或 3-8 人的小组", "tourist": "英文或中文阅读，可选 3 页，仅限摊位" }
   };
   const NOT_SET = { th: "ราคายังไม่กำหนด", en: "Price not set yet", zh: "价格尚未设定" };
   const CUR = { th: "บาท", en: "THB", zh: "泰铢" };
@@ -123,7 +134,7 @@
     return w;
   }
 
-  const api = { TABLE, PACKAGES, KEYS, LEGACY, NAMES, NOT_SET, MAX, amount, price, vatIncluded, sellable, label, vatNote, forFortune, forPay, applyToPay, langOf };
+  const api = { TABLE, PACKAGES, KEYS, LEGACY, NAMES, SCOPE, NOT_SET, MAX, amount, price, vatIncluded, sellable, label, vatNote, forFortune, forPay, applyToPay, langOf };
   if (isNode) module.exports = api;
   else {
     W.LQPrices = api;

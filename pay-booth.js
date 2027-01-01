@@ -22,7 +22,7 @@
       n_pay: "ลูกค้าจ่ายแล้ว ให้ดูยอดเข้าในแอปธนาคารของร้านก่อน แล้วแตะพนักงานยืนยัน",
       n_pin: "ใส่รหัสเมื่อเห็นยอดเข้าในแอปธนาคารแล้วเท่านั้น",
       n_check: "เปิดแอปธนาคารของร้าน ดูว่ายอดและเวลาตรงกัน ระบบยังไม่ได้ตรวจให้", n_done: "ให้ลูกค้ากลับไปหน้าคำทำนายเพื่ออ่านต่อ",
-      b_qr: "ไปที่ QR", b_staff: "พนักงานยืนยัน", b_list: "ไปที่รายการ", h_cap: "สแกนเพื่อดูต่อที่บ้าน",
+      b_qr: "ไปที่ QR", b_staff: "พนักงานยืนยัน", b_list: "ไปที่รายการ", h_cap: "สแกนเพื่อเปิดหน้าแรกของ LENSIQ ที่บ้าน", h_keep: "สิทธิ์ที่ซื้อยังอยู่ที่เครื่องของตู้นี้ ไม่ติดไปกับ QR นี้",
       t_choose: "เลือก", t_pay: "จ่าย", t_pin: "ยืนยัน", t_done: "อ่าน"
     },
     en: {
@@ -33,7 +33,8 @@
       n_pin: "Staff: enter the PIN only after you see the amount in the bank app.",
       n_check: "Staff: open the shop's bank app and compare the amount and time. Nothing has been checked yet.",
       n_done: "Go back to the reading page to read on.",
-      b_qr: "Show the QR", b_staff: "Staff confirm", b_list: "Show the list", h_cap: "Scan to see more at home",
+      b_qr: "Show the QR", b_staff: "Staff confirm", b_list: "Show the list",
+      h_cap: "Scan to open the LENSIQ home page at home", h_keep: "Paid access stays on this booth device. This QR does not carry it.",
       t_choose: "Choose", t_pay: "Pay", t_pin: "Confirm", t_done: "Read"
     },
     zh: {
@@ -44,7 +45,7 @@
       n_pin: "工作人员：在银行 App 中看到款项后才输入密码。",
       n_check: "工作人员：请打开店铺的银行 App，核对金额和时间。系统尚未核对。",
       n_done: "请返回解读页面继续阅读。",
-      b_qr: "查看二维码", b_staff: "工作人员确认", b_list: "查看项目", h_cap: "扫码，回家继续查看",
+      b_qr: "查看二维码", b_staff: "工作人员确认", b_list: "查看项目", h_cap: "扫码，在家打开 LENSIQ 首页", h_keep: "已购买的权限仅保留在本摊位设备上，此二维码不会带走。",
       t_choose: "选择", t_pay: "付款", t_pin: "确认", t_done: "阅读"
     }
   };
@@ -137,7 +138,7 @@
         try { w.LQPromptPay.draw(c, home, { scale: 4, margin: 2 }); } catch (e) { fig.className = ""; }
         if (fig.className) {
           c.className = "pb-homeqr"; c.setAttribute("data-pb", "home-qr"); c.setAttribute("data-url", home); c.setAttribute("role", "img"); c.setAttribute("aria-label", T.h_cap);
-          fig.appendChild(c); fig.appendChild(el("p", "pb-homecap", T.h_cap, "home-cap")); box.appendChild(fig);
+          fig.appendChild(c); fig.appendChild(el("p", "pb-homecap", T.h_cap, "home-cap")); fig.appendChild(el("p", "pb-homecap", T.h_keep, "home-keep")); box.appendChild(fig);
         }
       }
       // the phone panel is sticky: whatever is scrolled to stops below it

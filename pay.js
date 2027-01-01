@@ -14,13 +14,17 @@
   const Pay = W.LQPay, root = document.getElementById("payRoot");
   if (!Pay || !root) return;
   const HTML_LANG = { th: "th", en: "en", zh: "zh-Hans" };
-  const NAME = { full: "planFull", "single-topic": "planSingle", "bundle-3": "planBundle3", couple: "planCouple", tourist: "planTourist", year: "planYear", plus: "planPlus" };
+  /** copy-fix 0101 (owner entry 240, H11): a customer sent from the compatibility page or a report is offered only the package that page checks */
+  const GATE_FROM = /** @type {Record<string, string[]>} */ ({ compat: ["couple"], report: ["couple", "bundle-3"] });
   /** the 5-try staff PIN lock is kept over a reload (sessionStorage: two numbers, no PIN); no / throwing storage = memory only */
   const guard = Pay.makePinGuard({ store: (() => { try { return W.sessionStorage || undefined; } catch (e) { return undefined; } })() });
   const Q = new URLSearchParams(W.location.search), booth = !!W.LQPayUnlock && W.LQPayUnlock.atBooth(W);
   const from = /^[a-z0-9]{1,20}$/.test(Q.get("from") || "") ? Q.get("from") : "";
+  /** what the address asked for; a gate page (compat / report) keeps only a matching package @type {string|null} */
+  const want = Pay.PLANS.includes(Q.get("plan")) && (!GATE_FROM[from] || GATE_FROM[from].includes(Q.get("plan"))) ? Q.get("plan") : null;
+  const only = GATE_FROM[from] ? (want ? [want] : GATE_FROM[from]) : null;
   /** @type {string|null} */
-  let plan = Pay.PLANS.includes(Q.get("plan")) ? Q.get("plan") : null;
+  let plan = want;
   let staffOpen = false, pinMsg = "";
   let qrLibs = 0; // 0 = not asked, 1 = loading, 2 = ready, -1 = failed
 
@@ -46,6 +50,9 @@
   const sold = k => { const t = W.LQPrices, p = t && t.PACKAGES[t.LEGACY[k] || k]; return p ? p.enabled === true : true; };
   /** listed on this page: the launch set only (owner entry 214), and the visitor reading only at a booth @param {string} k */
   const listed = k => Pay.LAUNCH.includes(k) && sold(k) && (k !== "tourist" || booth) && Pay.priceState(k, W.LENSIQ_PRICES || {}).set; // no price = not listed (entry 214)
+  const shown = (/** @type {string} */ k) => listed(k) && (!only || only.includes(k));
+  /** a launch package that was asked for but cannot be sold here (no price, not on sale): said by name, the page keeps the item (H10) */
+  const missing = want && Pay.LAUNCH.includes(want) && !listed(want) ? want : null;
   if (plan && !listed(plan)) plan = null; // an old plan=group link (or a plan not on sale here): the choose screen
   /** the way back: this tab was opened by the reading, which is still open next to it, so close it; opened in the same tab = one step
    *  back; otherwise (the booth started again, or a bookmark) the link itself opens the page @param {any} T */
@@ -75,8 +82,10 @@
     const prices = W.LENSIQ_PRICES || {}, idS = Pay.idState(W.LENSIQ_PROMPTPAY_ID);
     const sample = idS !== "ok";
 
+    // H1: which ways to unlock are on comes first; the intro, the amount and the QR only speak of those
+    const staffOk = Pay.pinUsable(W.LENSIQ_STAFF_PIN), anyWay = slipOn || staffOk;
     root.appendChild(el("h1", "", T.title));
-    root.appendChild(el("p", "pay-mut", T.intro));
+    const intro = el("p", "pay-mut", !anyWay ? T.introNone : slipOn && staffOk ? T.introBoth : slipOn ? T.introSlip : T.introStaff); intro.setAttribute("data-pay", "intro"); root.appendChild(intro);
     if (sample) { const n = el("p", "pay-note", T.placeholderNote); n.setAttribute("data-pay", "placeholder-note"); root.appendChild(n); }
 
     const box = el("div", "pay-box"); box.setAttribute("data-pay", "id");
@@ -86,13 +95,14 @@
     root.appendChild(box);
 
     root.appendChild(el("h2", "", T.choose));
-    if (!Pay.LAUNCH.some(listed)) { const n0 = el("p", "pay-mut", T.noneListed); n0.setAttribute("data-pay", "none-listed"); root.appendChild(n0); }
+    if (missing) { const mu = el("p", "pay-msg", T.planUnavailable.replace("{name}", Pay.planName(missing, lang, W))); mu.setAttribute("data-pay", "plan-unavailable"); root.appendChild(mu); }
+    if (!Pay.LAUNCH.some(shown)) { const n0 = el("p", "pay-mut", T.noneListed); n0.setAttribute("data-pay", "none-listed"); root.appendChild(n0); }
     const ul = el("ul", "pay-plans");
-    for (const k of Pay.LAUNCH.filter(listed)) {
+    for (const k of Pay.LAUNCH.filter(shown)) {
       const li = el("li"), b = el("button", "pay-plan");
       const un = store.isUnlocked(k);
       b.type = "button"; b.setAttribute("data-pay-plan", k); b.setAttribute("data-unlocked", un ? "1" : "0"); b.setAttribute("aria-pressed", String(plan === k));
-      b.appendChild(el("span", "pay-name", T[NAME[k]]));
+      b.appendChild(el("span", "pay-name", Pay.planName(k, lang, W)));
       b.appendChild(el("span", "pay-price", Pay.priceLabel(k, prices, lang)));
       b.appendChild(el("span", "pay-state", un ? T.unlocked : T.locked));
       b.addEventListener("click", () => { plan = k; staffOpen = false; pinMsg = ""; render(); });
@@ -103,19 +113,35 @@
     const step = el("div"); step.setAttribute("data-pay", "step");
     if (plan) {
       const ps = Pay.priceState(plan, prices);
+      // the scope of the chosen package is its own line (the name stays the same everywhere)
+      const sc = W.LQPrices && W.LQPrices.SCOPE && W.LQPrices.SCOPE[lang], sk = W.LQPrices && ((W.LQPrices.LEGACY && W.LQPrices.LEGACY[plan]) || plan);
+      if (sc && sc[sk]) { const sl = el("p", "pay-mut", sc[sk]); sl.setAttribute("data-pay", "scope"); step.appendChild(sl); }
+      // H2: the real length of the unlock for this device: a booth ends it with the customer, a personal device after the configured hours
+      const secs = String(Math.round(W.LQPayUnlock.boothIdleMs(W) / 1000));
+      const durText = booth ? T.durBooth.replace("{s}", secs) : T.durPersonal.replace("{h}", String(Pay.unlockHours(W)));
+      const dur = () => { const d = el("p", "pay-mut", durText); d.setAttribute("data-pay", "duration"); return d; };
       if (store.isUnlocked(plan)) {
-        const m = el("p", "pay-good", T.unlockedMsg.replace("{t}", fmtTime(store.expiresAt(plan), lang))); m.setAttribute("data-pay", "unlocked"); step.appendChild(m);
-        // owner entry 214: single-topic opens the one reading it was bought on; bundle-3 / tourist open up to three, chosen on the reading pages
+        const until = booth ? T.unlockedBooth.replace("{s}", secs) : T.unlockedMsg.replace("{t}", fmtTime(store.expiresAt(plan), lang));
+        const m = el("p", "pay-good", until); m.setAttribute("data-pay", "unlocked"); step.appendChild(m);
+        step.appendChild(dur());
+        // H11: from the compatibility page or a report the package is checked there directly: say where to go back, assign nothing
         const lim = Pay.PICK_LIMIT && Pay.PICK_LIMIT[plan];
-        if (lim) {
+        if (GATE_FROM[from]) { const rn = el("p", "pay-mut", from === "compat" ? T.backCompat : T.backReport); rn.setAttribute("data-pay", "return-note"); step.appendChild(rn); }
+        else if (lim) {
+          // owner entry 214: single-topic opens the one reading it was bought on; bundle-3 / tourist open up to three, chosen on the reading pages
           if (plan === "single-topic" && from) store.pick(plan, from);
-          const h = el("p", "pay-mut", plan === "single-topic" ? T.pickOne : T.pickHint.replace("{n}", String(lim))); h.setAttribute("data-pay", "pick-hint"); step.appendChild(h);
+          const one = plan === "single-topic" && !!from && store.picksOf(plan).includes(from), left = store.picksLeft(plan); // said only when it is really assigned
+          const h = el("p", "pay-mut", one ? T.pickOne : plan === "single-topic" ? T.pickDirect.replace("{n}", String(left)) : T.pickHint.replace("{n}", String(left)));
+          h.setAttribute("data-pay", "pick-hint"); step.appendChild(h);
         }
         if (store.methodOf(plan) === "slip") { const n = el("p", "pay-mut", T.slipDone); n.setAttribute("data-pay", "slip-done"); step.appendChild(n); }
       } else if (!ps.set || idS !== "ok") {
         const m = el("p", "pay-msg", !ps.set ? T.notReadyPrice : T.notReadyId); m.setAttribute("data-pay", "not-ready"); step.appendChild(m);
+      } else if (!anyWay) {
+        const n = el("p", "pay-msg", T.noPath); n.setAttribute("data-pay", "no-path"); step.appendChild(n);
       } else {
         step.appendChild(el("h2", "", T.payTitle));
+        step.appendChild(dur());
         const a = el("p", "pay-amount", T.amountLabel + " " + Pay.priceLabel(plan, prices, lang)); a.setAttribute("data-pay", "amount"); step.appendChild(a);
         needQr();
         if (qrLibs === 2) {
@@ -125,6 +151,7 @@
             c.id = "payQr"; c.setAttribute("data-payload", payload); c.setAttribute("role", "img"); c.setAttribute("aria-label", T.payTitle);
             W.LQPromptPay.draw(c, payload, { scale: 6, margin: 2 });
             wrap.appendChild(c); step.appendChild(wrap);
+            const cap = el("p", "pay-mut", T.qrCap); cap.setAttribute("data-pay", "qr-cap"); step.appendChild(cap);
           }
         }
         step.appendChild(el("p", "pay-mut", T.scanHint));
@@ -146,10 +173,8 @@
           });
           step.appendChild(f); step.appendChild(slipMsg);
           step.appendChild(el("p", "pay-mut", T.localOnly));
-        } else if (!Pay.pinUsable(W.LENSIQ_STAFF_PIN)) {
-          const n = el("p", "pay-msg", T.noPath); n.setAttribute("data-pay", "no-path"); step.appendChild(n);
         }
-        if (Pay.pinUsable(W.LENSIQ_STAFF_PIN)) {
+        if (staffOk) {
           const sb = el("button", "pay-btn", T.staffBtn); sb.type = "button"; sb.setAttribute("data-pay", "staff-open");
           sb.addEventListener("click", () => { staffOpen = true; render(); const i = document.getElementById("payPin"); if (i) i.focus(); });
           step.appendChild(sb);

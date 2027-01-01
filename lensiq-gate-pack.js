@@ -67,10 +67,10 @@
     let booth = false; try { booth = !!(U && U.atBooth && U.atBooth(w)); } catch (e) { booth = false; }
     return "pay/index.html" + (booth ? "?booth&" : "?") + "plan=" + plan + (m ? "&from=" + m[1] : "");
   }
-  /** on sale at all? (lensiq-rates.js table) @param {any} w @param {string} plan */
+  /** on sale AND priced, the same check as the pay page (lensiq-rates.js table) @param {any} w @param {string} plan */
   function sellable(w, plan) {
     const P = w && w.LQPrices, e = P && P.PACKAGES && P.PACKAGES[plan];
-    return e ? e.enabled === true : plan !== "full-year";
+    return e ? e.enabled === true && (typeof P.sellable !== "function" || P.sellable(plan, w) === true) : plan !== "full-year";
   }
   /** @param {any} w @param {string} plan @param {string} lang */
   function priceText(w, plan, lang) {
@@ -87,9 +87,9 @@
     const price = priceText(w, plan, l);
     box.appendChild(el("h3", "", T[/** @type {"lead"} */ ("name_" + plan)] || plan));
     box.appendChild(el("p", "lq-paid-price", price));
-    box.appendChild(el("p", "lq-paid-lead", T.lead));
     const note = el("p", "lq-paid-note", ""); note.setAttribute("data-lq-gate-note", ""); note.setAttribute("role", "status");
     if (!sellable(w, plan)) { note.textContent = T.notForSale; box.appendChild(note); return box; }
+    box.appendChild(el("p", "lq-paid-lead", T.lead));
     const b = el("button", "chip lq-paid-buy", T.buy + " · " + price); b.setAttribute("type", "button"); b.setAttribute("data-lq-buy", plan);
     note.hidden = true;
     b.addEventListener("click", () => {

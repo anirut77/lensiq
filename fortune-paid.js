@@ -31,15 +31,17 @@
   /** @type {Record<string, number|null>} */
   const PRICES = {};
   for (const k of ["single-topic", "full", "year", "plus", "plan"]) Object.defineProperty(PRICES, k, { enumerable: true, get: () => { const t = PT(); return t ? t.forFortune(W)[k] : null; } });
+  /** the package name: the shared table (lensiq-rates.js, read at call time), else this file's own text; the same name on every screen @param {string} key @param {string} l @param {string} fb */
+  const nm = (key, l, fb) => { const t = /** @type {any} */ (PT()), n = t && t.NAMES && t.NAMES[l] && t.NAMES[l][(t.LEGACY && t.LEGACY[key]) || key]; return typeof n === "string" && n ? n : fb; };
   const GOALS = ["work", "money", "love", "health", "protection", "barami"];
   const TEXT = {
     th: {
-      groupLabel: "อ่านเชิงลึกหมวด {g}", fullLabel: "คำทำนายฉบับเต็ม ทุกหมวด", yearLabel: "ฉบับเต็ม พร้อมรายเดือนทั้งปี", plusLabel: "Plus: อ่านเชิงลึกทุกหน้าดูดวง",
+      groupLabel: "ดูเชิงลึก 1 หัวข้อ: {g}", fullLabel: "ดูครบทั้งศาสตร์", yearLabel: "ฉบับเต็ม พร้อมรายเดือนทั้งปี", plusLabel: "Plus: อ่านเชิงลึกทุกหน้าดูดวง",
       panelTitle: "อ่านเชิงลึกเพิ่มเติม", lead: "สิ่งที่จะได้อ่าน", currency: "บาท", perMonth: "ต่อเดือน", buy: "เลือก",
       freeNote: "ภาพรวม ข้อควรระวัง และคำแนะนำตามความเชื่อทุกข้ออ่านได้ฟรีเสมอ ส่วนเชิงลึกเป็นรายละเอียดเพิ่ม ไม่ใช่ทางแก้",
       notOnSale: "ยังไม่เปิดขาย ระบบสั่งซื้อยังไม่เชื่อมต่อ และไม่มีการเก็บเงิน", pickLead: "แพ็กเกจของคุณบนเครื่องนี้เปิดได้อีก {n} หน้า", pickBtn: "ใช้แพ็กเกจเปิดหน้านี้",
         monthly: "รายเดือน 12 เดือน", plusAll: "อ่านเชิงลึกทุกหมวด บนหน้าดูดวงทุกหน้า",
-      ladderTitle: "ราคาทั้งหมด", "ladder_single-topic": "อ่านเชิงลึก 1 หัวข้อ", ladder_full: "ทุกหมวด", ladder_year: "ทุกหมวด พร้อมรายเดือนทั้งปี", ladder_plus: "Plus ทุกหน้าดูดวง",
+      ladderTitle: "ราคาทั้งหมด", "ladder_single-topic": "ดูเชิงลึก 1 หัวข้อ", ladder_full: "ดูครบทั้งศาสตร์", ladder_year: "ทุกหัวข้อ พร้อมรายเดือนทั้งปี", ladder_plus: "Plus ทุกหน้าดูดวง",
       beforePay: "ก่อนชำระเงิน: สิ่งที่จะได้อ่าน", madeFor: "ทำสำหรับ", madeForAnon: "คำทำนายนี้ทำจากข้อมูลที่คุณกรอกในหน้านี้",
       payNote: "ชำระด้วย PromptPay ได้โดยไม่ต้องสมัครสมาชิก เมื่อเปิดขาย (ตอนนี้ยังไม่เปิด)",
       planTitle: "แผนมูตามเป้าหมาย (ตามความเชื่อ)", planLead: "เลือกเป้าหมายของคุณเอง แล้วเราจัดลำดับและตารางเวลาให้",
@@ -54,13 +56,13 @@
       srcTitle: "แหล่งที่แนะนำ (ร้านภายนอก)", srcNote: "ลิงก์ไปร้านภายนอก เราไม่ได้ขายสินค้าเองและไม่ได้สัญญาผลใด ๆ ตามความเชื่อ โปรดใช้วิจารณญาณ",
     },
     en: {
-      groupLabel: "In-depth reading: {g}", fullLabel: "Full reading, every group", yearLabel: "Full reading with the year month by month",
+      groupLabel: "One topic in depth: {g}", fullLabel: "Full reading, all topics", yearLabel: "Full reading with the year month by month",
       plusLabel: "Plus: in-depth text on every fortune page", panelTitle: "Read in more depth", lead: "You will get", currency: "THB", perMonth: "per month",
       buy: "Choose", freeNote: "The overview, every caution and every piece of belief guidance are always free. The in-depth text adds detail; it is not a remedy.",
       notOnSale: "Not on sale yet. Ordering is not connected and nothing is charged.", pickLead: "Your package on this device can open {n} more page(s)",
         pickBtn: "Use it to open this page", monthly: "Month by month, 12 months",
-      plusAll: "In-depth text for every group on every fortune page",
-      ladderTitle: "All prices", "ladder_single-topic": "One topic in depth", ladder_full: "Every group", ladder_year: "Every group with the year month by month",
+      plusAll: "In-depth text for every topic on every fortune page",
+      ladderTitle: "All prices", "ladder_single-topic": "One topic in depth", ladder_full: "Full reading, all topics", ladder_year: "All topics with the year month by month",
       ladder_plus: "Plus, every fortune page", beforePay: "Before you pay: what you will get", madeFor: "Made for",
       madeForAnon: "This reading was made from what you entered on this page", payNote: "PromptPay without signing up, once sales open (not open yet)",
       planTitle: "Goal-based plan (by belief)", planLead: "Choose your own goal, and we arrange the order and the timing for you",
@@ -77,10 +79,10 @@
       srcTitle: "Recommended sources (outside shops)", srcNote: "Links go to outside shops. We do not sell these items and promise no result. According to belief, please use your own judgement.",
     },
     zh: {
-      groupLabel: "深入解读：{g}", fullLabel: "完整解读（全部类别）", yearLabel: "完整解读＋全年逐月", plusLabel: "Plus：所有占卜页面的深入解读", panelTitle: "深入阅读",
+      groupLabel: "单一主题深入解读：{g}", fullLabel: "完整解读，所有主题", yearLabel: "完整解读＋全年逐月", plusLabel: "Plus：所有占卜页面的深入解读", panelTitle: "深入阅读",
       lead: "您将获得", currency: "泰铢", perMonth: "每月", buy: "选择", freeNote: "总览、每一条注意事项和每一条依传统说法的建议始终免费。深入内容只是更多细节，不是化解方法。",
       notOnSale: "尚未开售。下单功能未接通，不会收取任何费用。", pickLead: "您在本设备上的套餐还可打开 {n} 页", pickBtn: "用套餐打开本页", monthly: "逐月解读（12 个月）", plusAll: "所有占卜页面全部类别的深入解读",
-      ladderTitle: "全部价格", "ladder_single-topic": "单一主题的深入解读", ladder_full: "全部类别", ladder_year: "全部类别＋全年逐月", ladder_plus: "Plus（所有占卜页面）",
+      ladderTitle: "全部价格", "ladder_single-topic": "单一主题深入解读", ladder_full: "完整解读，所有主题", ladder_year: "所有主题＋全年逐月", ladder_plus: "Plus（所有占卜页面）",
       beforePay: "付款前：您将获得的内容", madeFor: "为您制作", madeForAnon: "本解读根据您在本页填写的资料制作", payNote: "开售后可用 PromptPay 付款，无需注册（目前尚未开放）",
       planTitle: "按目标的参拜安排（依传统说法）", planLead: "请先选择您自己的目标，我们为您安排顺序和时间",
       planFree: "安排中的地点、颜色和方位在您的解读和按习俗可以做的事中全部免费提供。付费部分是为您安排顺序和时间，不承诺任何结果。",
@@ -281,8 +283,11 @@
     /** @type {any[]} */
     const out = [];
     // owner entry 214 (c)+(f): no "1 group" plan; a reading with only one paid group offers single-topic and not Full (same content)
-    if (paid.length === 1) out.push(offer("single-topic", T.groupLabel.replace("{g}", paid[0].title), [paid[0].title], { group: paid[0].id, note: T.notRemedy }));
-    else out.push(offer("full", T.fullLabel, titles.slice()));
+    if (paid.length === 1) {
+      const nameOne = nm("single-topic", l, T.groupLabel.replace(/[:：]\s*\{g\}$/, "")) + (l === "zh" ? "：" : ": ") + paid[0].title;
+      out.push(offer("single-topic", nameOne, [paid[0].title], { group: paid[0].id, note: T.notRemedy }));
+    }
+    else out.push(offer("full", nm("full", l, T.fullLabel), titles.slice()));
     // owner entry 214: "year" is not on sale and a package with no price is not offered
     if (plusOn()) out.push(offer("plus", T.plusLabel, [T.plusAll].concat(titles)));
     return out.filter(o => o.price !== null && o.price !== undefined);
@@ -307,7 +312,7 @@
     // the year row only when the page can deliver month-by-month content (round-3 review)
     return [o && o.single ? "single-topic" : "full", "plus"].filter(plan => (plan !== "plus" || plusOn()) && (/** @type {any} */ (PRICES))[plan] !== null)
       .map(plan => ({ plan, price: /** @type {any} */ (PRICES)[plan], priceText: priceText(/** @type {any} */ (PRICES)[plan], l, plan === "plus"),
-      label: T["ladder_" + plan] }));
+      label: plan === "plus" ? T.ladder_plus : nm(plan, l, T["ladder_" + plan]) }));
   }
   /** @param {string} t @param {"th"|"en"|"zh"} l */
   const line = (t, l) => { const max = l === "zh" ? 40 : 90; t = String(t || "").trim(); return t.length > max ? t.slice(0, max).trim() + "…" : t; };
