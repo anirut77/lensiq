@@ -51,3 +51,8 @@ b5b1d77b9062ce8d5b95568878d15d3a0df0fb28f29bfa91399f658a403007d2  relock11/tests
 67c3b2ff13bb770b1d82099de00ddba9b119dd1f6114da3bbf1bced88fd92e6f  relock11/REASON.txt
 b5b1d77b9062ce8d5b95568878d15d3a0df0fb28f29bfa91399f658a403007d2  tests/unit/golive-214d-1225.test.js  # repo file (same commit as lock 2026-12-31T03:06:42Z; field: ~/LENSIQ-field/evals/golive-214d-1225/relock11/tests/unit/golive-214d-1225.test.js)
 # RE-LOCK relock11 (2026-12-31, lane B integ-train-seo-1231, OWNER ORDER Tum 31 Dec, PARKED 237 or as given): value-only re-pin: sha256 of lensiq-pay-unlock.js a60b1799... -> 358136b9... (one booth-lang.js loader line added); lane B integ-train-booth-1231, PARKED 234 approved; full reason: ~/LENSIQ-field/evals/golive-214d-1225/relock11/REASON.txt
+# locked 2027-01-01T08:19:26Z (tools/eval-guard.mjs lock, 2 files)
+7ab1e274a5fc6fbaefe4441d14961cc91a8841b50af37004336451ad66091f85  relock112/REASON.txt
+22461efd3d722bf6a9c4a3a7246709facbf334bf2d62d7ffeac0c14bb8b59a6c  relock112/tests/unit/golive-214d-1225.test.js
+22461efd3d722bf6a9c4a3a7246709facbf334bf2d62d7ffeac0c14bb8b59a6c  tests/unit/golive-214d-1225.test.js  # repo file (same commit as lock 2027-01-01T08:19:26Z; field: ~/LENSIQ-field/evals/golive-214d-1225/relock112/tests/unit/golive-214d-1225.test.js)
+# RE-LOCK relock112 (2027-01-01, lane copyfix integ-golive-copyfix-0101, OWNER ORDER entry 240): value-only re-pin of file sha256 pins; full reason: ~/LENSIQ-field/evals/golive-214d-1225/relock112/REASON.txt

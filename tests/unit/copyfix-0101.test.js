@@ -1,3 +1,7 @@
+// RE-LOCK relock110 (2027-01-01, lane copyfix integ-golive-copyfix-0101, before the first push): the H9 test moved out to the parked patch
+//   (train/H9-legal-js.patch + train/H9-copyfix-h9.test.js.txt): H9 changes legal.js, which tests/unit/fortune-credits-v2.test.js (D5)
+//   pins as base text + decision 223 only, and legal text is owner-only. Nothing else changed.
+//   ~/LENSIQ-field/evals/copyfix-0101/relock110/REASON.txt
 "use strict";
 // tests/unit/copyfix-0101.test.js — FIXED TEST SET, lane copyfix (owner entry 240, 1 Jan 2027: the customer copy findings H1-H4, H9-H11 and the
 // five-package names of ~/Desktop/LENSIQ-review/qa/launch/customer-copy-qa.md). Written and locked (evals-locks/copyfix-0101.sha256) BEFORE the
@@ -7,7 +11,7 @@
 //   H2  the real unlock length for the context (booth: until handoff / idle reset; personal: the configured hours), before payment and after
 //   H3  the booth home QR: labelled as the home page, says the paid access stays on the booth device; the payment QR has its own caption
 //   H4  ZH says "选择付款凭证图片" / "已在本机读取", never "上传" as an action
-//   H9  help.html / terms.html "all free / free full readings" sentences follow the launch state (legal.js), off = the shipped text
+//   H9  PARKED (relock110): the legal-text change is owner-only and the D5 pins forbid touching legal.js / help.html / terms.html
 //   H10 compat / report buy button: the same price + availability check as the pay page; unpriced = no active button, the item is kept
 //   H11 from compat / report only the matching package (couple / bundle-3); the right return text; a direct single-topic purchase does not
 //       promise a page it does not have
@@ -168,38 +172,6 @@ test("H4 ZH: choose the receipt image / read on this device, no 上传 as an act
   assert.match(p.text(), /选择付款凭证图片/);
   const done = page({ search: search("zh", "plan=full"), store: { "lq-pay-unlock": unlockedEntry("full", 24, "slip") } });
   assert.match(done.$("slip-done").textContent, /已在本机读取/);
-});
-
-/* ---------------- H9 ---------------- */
-const OLD = [
-  "ดูดวงและเครื่องมือทั่วไปใช้ฟรี และอ่านคำทำนายฉบับเต็มได้โดยไม่ต้องเข้าสู่ระบบ",
-  "Fortune and the general tools are free, and you can read the full fortune reading without signing in.",
-  "算命和通用工具免费，无需登录即可阅读完整的算命解读。",
-  "บริการทั้งหมดใช้ได้ฟรี ยังไม่มีการขายแพ็กเกจ ราคาและโควตาใด ๆ ที่ปรากฏเป็นฉบับร่างเพื่อการวางแผน ไม่ใช่คำเสนอขาย",
-  "everything is free to use and no plan is on sale. Any price or quota shown is a draft for planning, not an offer.",
-  "所有功能均可免费使用，尚未销售任何套餐。显示的价格或配额均为规划草案，并非要约。"];
-function legal(flags, texts) {
-  const nodes = texts.map(t => ({ tagName: "P", childNodes: [{ nodeType: 3, nodeValue: "  " + t + " tail" }], get textContent() { return this.childNodes.map(c => c.nodeValue).join(""); } }));
-  const doc = { readyState: "complete", documentElement: { lang: "th" }, getElementById: () => null, addEventListener() {},
-    querySelectorAll: s => (/(^|[ ,])p\b|note/.test(s) ? nodes : []) };
-  const ctx = Object.assign({ document: doc, location: { hash: "" }, addEventListener() {} }, flags); ctx.window = ctx; vm.createContext(ctx);
-  vm.runInContext(read("legal.js"), ctx, { filename: "legal.js" });
-  return nodes.map(n => n.childNodes[0].nodeValue);
-}
-test("H9 the free-claim sentences follow the launch state", () => {
-  const pages = read("help.html") + read("terms.html");
-  for (const s of OLD) assert.ok(pages.includes(s), "still in the shipped pages: " + s.slice(0, 30));
-  for (const s of OLD.slice(0, 3)) assert.equal(read("help.html").split(s).length - 1, 1, "help once: " + s.slice(0, 20));
-  const off = legal({}, OLD); OLD.forEach((s, i) => assert.equal(off[i], "  " + s + " tail", "switch off: untouched " + i));
-  for (const f of [{ LENSIQ_FORTUNE_PAID: false }, { LENSIQ_FORTUNE_PAID: "true" }, { LENSIQ_FORTUNE_PAID: true, LENSIQ_BETA: true }]) {
-    const x = legal(f, OLD); OLD.forEach((s, i) => assert.equal(x[i], "  " + s + " tail", JSON.stringify(f) + " " + i));
-  }
-  const on = legal({ LENSIQ_FORTUNE_PAID: true }, OLD);
-  OLD.forEach((s, i) => { assert.ok(!on[i].includes(s), "replaced " + i); assert.ok(on[i].endsWith(" tail") && on[i].startsWith("  "), "the rest of the node kept " + i); });
-  const WORDS = [/แพ็กเกจ/, /paid/i, /付费/, /แพ็กเกจ/, /paid/i, /付费/];
-  on.forEach((t, i) => { assert.match(t, WORDS[i], "says the depth is paid " + i); assert.ok(!/ฟรีทั้งหมด|everything is free|所有功能均可免费/.test(t), "no all-free claim " + i); });
-  on.slice(0, 3).forEach((t, i) => assert.match(t, [/ภาพรวม/, /overview/i, /总览/][i], "the free part is the overview"));
-  const again = legal({ LENSIQ_FORTUNE_PAID: true }, on.map(t => t.slice(2, -5))); again.forEach((t, i) => assert.equal(t, on[i], "idempotent " + i));
 });
 
 /* ---------------- H10 ---------------- */

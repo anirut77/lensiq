@@ -1,2 +1,7 @@
 # locked 2027-01-01T07:56:29Z (tools/eval-guard.mjs lock, 1 file)
 8deba09df424604b9c219190fd874805bd040aac018ae59382641437f5aace8d  tests/unit/copyfix-0101.test.js
+# locked 2027-01-01T08:17:54Z (tools/eval-guard.mjs lock, 2 files)
+a0715037e38547e1acc22f508eb786b39aed50a07b7f628af8ef3882fe52e75d  relock110/REASON.txt
+e190b97e1e379d4b4cbbbda41afb7c31ce7189757a0bf8e8813ed704bd57db5e  relock110/tests/unit/copyfix-0101.test.js
+e190b97e1e379d4b4cbbbda41afb7c31ce7189757a0bf8e8813ed704bd57db5e  tests/unit/copyfix-0101.test.js  # repo file (same commit as lock 2027-01-01T08:17:54Z; field: ~/LENSIQ-field/evals/copyfix-0101/relock110/tests/unit/copyfix-0101.test.js)
+# RE-LOCK relock110 (2027-01-01, lane copyfix integ-golive-copyfix-0101): H9 test parked with its legal.js change (legal text owner-only, D5 pins); full reason: ~/LENSIQ-field/evals/copyfix-0101/relock110/REASON.txt
