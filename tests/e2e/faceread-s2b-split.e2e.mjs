@@ -31,6 +31,11 @@ import { assert } from "./cdp.mjs";
 import { DET, PHOTO, SHOWN } from "./faceread-s2b.e2e.mjs";
 
 const S = JSON.stringify;
+// owner-approved 1 Jan 2027 date-pin (test only): the reading follows today's date (faceread.js / zodiac.js), so the page clock starts at
+// 2026-12-31 12:00 Bangkok (the day the pinned values were recorded) and keeps ticking; no product code is changed.
+const PIN_DATE = `(() => { const R = Date, off = ${Date.parse("2026-12-31T12:00:00+07:00")} - R.now();
+  class F extends R { constructor(...a) { if (a.length === 0) super(R.now() + off); else super(...a); } static now() { return R.now() + off; } }
+  window.Date = F; })();`;
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 // sha256 / 16 of the folded visible text on main 97cfec66, nothing held: the photo route, the camera route (read button), the automatic capture
 export const MAIN = {
@@ -67,7 +72,7 @@ const HIDDEN = `document.querySelector("#frResult").hidden`;
 /** faceread.html?fakedet with the fake camera; requests matching `pats` are held until page.release() */
 export async function open(browser, base, lang, pats, auto = false) {
   const cam = auto ? [FC_MODEL, FC_CAM] : [CAMS, `window.__LQ_FAKE_CAMS = { n: 1, mode: "ok" };`, DET];
-  const page = await browser.newPage(null, { isolated: true, initScripts: [`try { localStorage.setItem("lq-lang", ${S(lang)}); } catch (e) {}`, ...cam, SPY] });
+  const page = await browser.newPage(null, { isolated: true, initScripts: [PIN_DATE, `try { localStorage.setItem("lq-lang", ${S(lang)}); } catch (e) {}`, ...cam, SPY] });
   const held = [];
   page.holding = !!pats.length;
   const off = browser.on(m => {
@@ -111,7 +116,7 @@ const WRAP = `(() => { const F = window.FRCore; if (!F.__lqWrapped) { const o = 
 const ENG = `document.querySelector("#frEngine").textContent.trim()`;
 /** like open(), but the phase-2 requests follow page.net: "fail" (Fetch.failRequest, every try), "hold" (paused) or "pass" */
 async function openNet(browser, base, lang, net) {
-  const page = await browser.newPage(null, { isolated: true, initScripts: [`try { localStorage.setItem("lq-lang", ${S(lang)}); } catch (e) {}`,
+  const page = await browser.newPage(null, { isolated: true, initScripts: [PIN_DATE, `try { localStorage.setItem("lq-lang", ${S(lang)}); } catch (e) {}`,
     CAMS, `window.__LQ_FAKE_CAMS = { n: 1, mode: "ok" };`, DET, SPY, ENGLOG] });
   const held = [];
   page.net = net;

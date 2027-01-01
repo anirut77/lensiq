@@ -328,7 +328,7 @@ test("O10: licence orders: back office with re-auth, plans only for the four pro
   for (const p of plans.j.plans) assert.ok(!Object.keys(p).some(k => /price|satang|amount/.test(k)), "no price in the plan rows: " + JSON.stringify(p));
   const cols = (await t.env.DB.prepare("PRAGMA table_info(licence_plans)").all()).results.map(c => c.name);
   assert.ok(!cols.some(c => /price|satang|amount/.test(c)), "no price column: " + cols.join(","));
-  const order = { plan_id: "gate_lane", quantity: 2, starts_on: "2026-12-01", ends_on: "2027-01-01", order_ref: "QT-2026-001 / transfer 2026-11-30", amount_satang: 158000, note: "2 lanes, quotation QT-2026-001" };
+  const order = { plan_id: "gate_lane", quantity: 2, starts_on: "2026-12-01", ends_on: "2029-12-01", order_ref: "QT-2026-001 / transfer 2026-11-30", amount_satang: 158000, note: "2 lanes, quotation QT-2026-001" };
   const noReauth = await t.admin(`/orgs/${org.id}/licences`, { method: "POST", body: order });
   assert.equal(noReauth.status, 403); assert.equal(noReauth.j.code, "reauth_required");
   const badPlan = await t.admin(`/orgs/${org.id}/licences`, { method: "POST", body: { ...order, plan_id: "plus", password: ADMIN_PW } });

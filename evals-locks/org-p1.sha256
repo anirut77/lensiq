@@ -11,3 +11,8 @@ e7327d22e7c51cac247c537423496c5012111e77a1509d454c41c151b43a52ce  tests/e2e/admi
 # Harness fix before locking (not measured): I1 / I2 / E3 sign-in subs renamed so they cannot collide with the org fixture owner subs.
 # 2026-11-14T12:51:26Z amendment A-P1b-1 (see evals-locks/org-p1b.sha256): E2 expects a closed organisation listed export-only for its admins. New hash:
 3709326faf758a6315828bdd065c34786e8c02bdcc8dd16784d53743af7f0d18  tests/unit/backend-org-p1.test.js
+# locked 2027-01-01T08:46:59Z (tools/eval-guard.mjs lock, 2 files)
+87cb1d2c3e519b534c5a876357755980e3a8aee6033448cf8589246addc28506  relock113/REASON.txt
+40a9f247c7a5db77e9bdd357a491b27e2266afee67bbdb175e8188e1fffa43d2  relock113/tests/unit/backend-orgs.test.js
+40a9f247c7a5db77e9bdd357a491b27e2266afee67bbdb175e8188e1fffa43d2  tests/unit/backend-orgs.test.js  # repo file (same commit as lock 2027-01-01T08:46:59Z; field: ~/LENSIQ-field/evals/org-p1/relock113/tests/unit/backend-orgs.test.js)
+# RE-LOCK relock113 (2027-01-01, lane integ-fix-datepin-0101, OWNER-APPROVED Tum 1 Jan 2027, PARKED 250): owner-approved 1 Jan 2027 date-pin, test only: O10 fixture ends_on 2027-01-01 -> 2029-12-01; full reason: ~/LENSIQ-field/evals/org-p1/relock113/REASON.txt

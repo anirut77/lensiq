@@ -5,6 +5,11 @@
 import { assert } from "./cdp.mjs";
 
 const S = JSON.stringify;
+// owner-approved 1 Jan 2027 date-pin (test only): the reading follows today's date (faceread.js / zodiac.js), so the page clock starts at
+// 2026-12-31 12:00 Bangkok (the day the pinned values were recorded) and keeps ticking; no product code is changed.
+const PIN_DATE = `(() => { const R = Date, off = ${Date.parse("2026-12-31T12:00:00+07:00")} - R.now();
+  class F extends R { constructor(...a) { if (a.length === 0) super(R.now() + off); else super(...a); } static now() { return R.now() + off; } }
+  window.Date = F; })();`;
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 const PRICES = { "single-topic": 10, "full-system": 20, "bundle-3": 40, couple: 50 };
 const SYNTH = `(function(){var b="12345"+"67890"+"12",s=0;for(var i=0;i<12;i++)s+=+b[i]*(13-i);return b+((11-(s%11))%10);})()`;
@@ -19,7 +24,7 @@ const READ = {
 };
 
 async function reading(b, base, page, scripts, pre) {
-  const p = await b.newPage(null, { isolated: true, initScripts: ["try{localStorage.setItem('lq-lang','th');}catch(e){}", ...scripts] });
+  const p = await b.newPage(null, { isolated: true, initScripts: [PIN_DATE, "try{localStorage.setItem('lq-lang','th');}catch(e){}", ...scripts] });
   await p.send("Emulation.setDeviceMetricsOverride", { width: 390, height: 844, deviceScaleFactor: 1, mobile: true });
   await p.goto(`${base}/${page}.html?nosw`);
   await p.waitFor(`document.readyState === "complete" && !!window.LQPaid && !!window.LQPay`, 20000);

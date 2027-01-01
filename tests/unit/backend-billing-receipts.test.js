@@ -141,7 +141,13 @@ async function setup(vars = {}) {
 
 // ------------------------------------------------------------------------------------------------ P0 1
 
-test("P0-1: with billing on, checkout needs a member; a paid checkout REALLY raises the member's AI quota", async () => {
+test("P0-1: with billing on, checkout needs a member; a paid checkout REALLY raises the member's AI quota", async t => {
+  // owner-approved 1 Jan 2027 date-pin (test only): on the 1st of a month the Bangkok day key and the month key are equal
+  // ('YYYY-MM-01'), so the 3 free daily uses would count toward the paid monthly quota. The frozen clock of totp-clock.js
+  // stands on a mid-month day for this test and is put back afterwards; product code is unchanged.
+  const realNow = Date.now();
+  test.mock.timers.setTime(Date.parse("2026-12-15T05:10:00Z"));
+  t.after(() => test.mock.timers.setTime(realNow));
   const { co, ai, signIn, pay, call } = await setup(BILLING);
   const guest = await co({ plan_id: "plus" });
   assert.equal(guest.status, 401);

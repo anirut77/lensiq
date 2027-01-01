@@ -7,3 +7,8 @@ f4524f6000d394179bec2f540883611e7470390bb24d7ab981703fdbd65b2fa1  tools/faceread
 # field only NOTE.txt (lock 2026-12-08T17:12:55Z: no repo file uses it)
 341cc38ff06b8a4467bd83529323701874283ed4ea3aaef928982840c42b53f8  tools/faceread-s2c-check.mjs  # repo file (re-locked in evals-locks/faceread-s2b-1207__relock2.sha256 at 2026-12-12T00:34:57Z, replaces f4524f6000d394179bec2f540883611e7470390bb24d7ab981703fdbd65b2fa1 of line 6; field: ~/LENSIQ-field/evals/faceread-s2b-1207/relock2/faceread-s2c-check.mjs)
 057e5c3958ae779262eedc5515389ec1c40eea658571f527e3857a824bc220ae  tests/e2e/faceread-s2b-split.e2e.mjs  # repo file (re-locked in evals-locks/faceread-s2b-1207__relock3.sha256 at 2026-12-12T15:58:44Z, replaces fa270bb694179fe51e3082d6c4d88545396741341703d940ef04890a29c430c9 of line 5; field: ~/LENSIQ-field/evals/faceread-s2b-1207/relock3/faceread-s2b-split.e2e.mjs)
+# locked 2027-01-01T09:08:05Z (tools/eval-guard.mjs lock, 2 files)
+265d4a670d3b5935320a6876c51693a1a80005ed29601b5af0e1df44f4c823c2  relock115/REASON.txt
+1cd43f802bee2e0448a278a7b3e5e74e94fab448ba267d5e3e7437aa4daf9eb6  relock115/faceread-s2b-split.e2e.mjs
+1cd43f802bee2e0448a278a7b3e5e74e94fab448ba267d5e3e7437aa4daf9eb6  tests/e2e/faceread-s2b-split.e2e.mjs  # repo file (same commit as lock 2027-01-01T09:08:05Z; field: ~/LENSIQ-field/evals/faceread-s2b-1207/split1/relock115/faceread-s2b-split.e2e.mjs)
+# RE-LOCK relock115 (2027-01-01, lane integ-fix-datepin-0101, OWNER-APPROVED Tum 1 Jan 2027, PARKED 250 addendum): owner-approved 1 Jan 2027 date-pin, test only: page clock pinned to 2026-12-31 in faceread-s2b-split.e2e.mjs (confirmed date dependent); full reason: ~/LENSIQ-field/evals/faceread-s2b-1207/split1/relock115/REASON.txt
