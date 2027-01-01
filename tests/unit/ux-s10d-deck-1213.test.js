@@ -1,3 +1,6 @@
+// RE-LOCK relock138 (2027-01-01, lane legal integ-golive-legal-0101, OWNER ORDER entry 240 addendum, legal-draft text swap):
+//   value-only re-pin: sha256 of help.html 75c9c9e7... -> ef668626...; no assertion removed, skipped or loosened.
+//   ~/LENSIQ-field/evals/ux-s10d-deck-1213/relock138/REASON.txt
 // tests/unit/ux-s10d-deck-1213.test.js — UX round slot S10d (owner entries 122-124): the owner's own minor arcana TW / TC / TS / TP
 // 01-14 (01 Ace … 10, 11 Page, 12 Knight, 13 Queen, 14 King) that landed in ux/images-in/ join our Master Hoo deck (LQArt.DECK of
 // lensiq-ux-art.js, shown by lensiq-ux-deck.js) behind the SAME OFF UX switch; cards that fail the checks (a card shape other
@@ -201,7 +204,7 @@ test("D3 G05-G11 encoded (540 / 1080, AVIF + WebP + JPEG), wired as the cat-page
 
 test("D4 switch OFF: budget pages and cat-* pages keep their bytes; MODULES as on main (?v=1 pinned); nav.js / build-site untouched", () => {
   const PIN = {
-    "help.html": "75c9c9e7227206170a7483c31f7fa51c2e392d5673491ddc1832f48fbbc9eafd",
+    "help.html": "ef66862604835b26344927c874ea722e85ff84aeb0589ce827a8d46a0351113a",
     "fortune.html": "fdd7295f2541c625eb1822bd611530c5f867da0fd3a3ec5bc7d73123e4a152c7", // relock7 (S23c: ?v of zh-fortune-hub.js only)
     "tarot.html": "8493d61002eda829b6b469db6396cdacbaee27c0eee8b09423b6bfe810e398e4", // relock7 (S23c: ?v of zh-fortune-tarot.js / zh-kb-siamsee.js only)
     "lek7.html": "1409670031b625436d381806e7ea6ab36f7873df6daf0aad319eee802f6daa93", // relock7 (S23c), relock34 (S72: ?v of lifecal.js only)

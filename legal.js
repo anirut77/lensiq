@@ -95,6 +95,14 @@
         if (el.parentNode) el.parentNode.replaceChild(ql, el);
         return;
       }
+      // refund / contact channel from the owner values (deploy-time file); empty keeps the wording in the markup
+      if (k === "contact") {
+        var ov = /** @type {any} */ (window).LENSIQ_OWNER_VALUES || {}, ct = String(ov.contactText || "").trim(), cu = String(ov.contactUrl || "").trim(), cok = /^https:\/\/[^\s<>"]+$/.test(cu);
+        if (!ct && !cok) return;
+        el.classList.remove("pend"); el.setAttribute("data-filled", ""); el.textContent = ct;
+        if (cok) { var ca = doc.createElement("a"); ca.href = cu; ca.rel = "noopener"; ca.textContent = ct || cu; el.textContent = ""; el.appendChild(ca); }
+        return;
+      }
       if (!has(v)) return;
       var t = String(v).trim();
       el.textContent = "";

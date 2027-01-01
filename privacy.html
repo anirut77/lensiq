@@ -146,7 +146,10 @@ html[lang=en] .lg-en,html[lang^=zh] .lg-zh{display:block}
     <div class="draft demo" role="note" data-seller-demo><b>ประกาศสำหรับเดโม — ยังไม่มีบริการแบบชำระเงินเปิดให้ใช้</b>ทุกอย่างบนเว็บไซต์นี้ใช้ได้ฟรี รายละเอียดผู้ให้บริการและช่องทางติดต่อจะประกาศก่อนเปิดขาย ระหว่างนี้ติดต่อได้ทาง<a href="index.html#contact">แบบฟอร์มติดต่อ</a></div>
     <div class="draft" role="note"><b>ฉบับร่าง — รอทนายความตรวจทาน</b>รายละเอียดที่แสดงว่า “ประกาศก่อนเปิดขาย” ต้องกรอกโดยผู้ควบคุมข้อมูล และต้องให้ทนายความไทยตรวจทานก่อนประกาศใช้ ฟีเจอร์ออนไลน์ที่กล่าวถึง (บัญชีสมาชิก ผู้ช่วยเขียน สถิติ การชำระเงิน) มีผลเฉพาะเมื่อเปิดให้บริการแล้ว</div>
   </header>
-  <div class="note"><b>สรุปสั้น:</b> ภาพจากกล้องถูกประมวลผลในเบราว์เซอร์ของคุณและ<b>ไม่ถูกส่งหรือเก็บไว้ที่เรา</b> เราไม่ใช้คุกกี้โฆษณาหรือตัวติดตาม ข้อมูลที่ออกจากเครื่องมีเฉพาะเมื่อคุณเลือกใช้ฟีเจอร์ออนไลน์ เช่น ลงชื่อเข้าใช้ ผู้ช่วยเขียนคำทำนาย หรือการชำระเงิน</div>
+  <div class="note"><b>สรุปสั้น:</b> ภาพจากกล้องถูกประมวลผลในเบราว์เซอร์ของคุณและ<b>ไม่ถูกส่งหรือเก็บไว้ที่เรา</b> เราไม่ใช้คุกกี้โฆษณาหรือตัวติดตาม
+      ข้อมูลที่ออกจากเครื่องมีเฉพาะเมื่อคุณเลือกใช้ฟีเจอร์ออนไลน์ เช่น ลงชื่อเข้าใช้ หรือผู้ช่วยเขียนคำทำนาย การชำระเงินทำโดยโอนพร้อมเพย์ผ่านแอปธนาคารของคุณเอง
+      <b>เว็บไซต์ไม่ประมวลผลการชำระเงินและไม่เก็บข้อมูลบัตร</b></div>
+  <div class="note"><b>ฉบับร่าง — รอทนายความตรวจทาน (DRAFT):</b> ข้อความเรื่องการชำระเงินและการปลดล็อกเนื้อหา (ข้อ 2, 3, 5, 7) เป็นฉบับร่างที่ยังไม่มีผลผูกพัน</div>
   <nav class="toc" aria-label="สารบัญ"><h2>สารบัญ</h2><ol>
     <li><a href="#p1">ผู้ควบคุมข้อมูล</a></li><li><a href="#p2">การประมวลผลในเครื่อง</a></li><li><a href="#p3">ข้อมูลที่เราเก็บและเหตุผล</a></li>
     <li><a href="#p4">ข้อมูลชีวมิติและข้อมูลอ่อนไหว</a></li><li><a href="#p5">ผู้รับข้อมูลและผู้ประมวลผล</a></li><li><a href="#p6">การส่งข้อมูลไปต่างประเทศ</a></li>
@@ -168,6 +171,11 @@ html[lang=en] .lg-en,html[lang^=zh] .lg-zh{display:block}
       <li>ถ้าข้อความที่พิมพ์ในหน้าดูดวงฟังดูหนักใจ หน้าเว็บจะหยุดคำทำนายและแสดงปุ่มโทรสายด่วนสุขภาพจิตกับลิงก์
         <a href="counselling.html">ช่องทางให้คำปรึกษา</a> การตรวจทำในเครื่อง ข้อความนั้นไม่ถูกบันทึกหรือส่งออก</li>
       <li>ฟอนต์ โมเดล และไลบรารีทั้งหมดโหลดจากเว็บไซต์เดียวกัน หน้าเว็บไม่เรียกโดเมนของบุคคลที่สาม เว้นแต่ฟีเจอร์ออนไลน์ที่ระบุในข้อ 5</li>
+      <li><b>บันทึกการปลดล็อกเนื้อหา</b> (ชุดที่ซื้อ เวลาหมดอายุ วิธี: สลิป/พนักงาน) เก็บใน localStorage (<code>lq-pay-unlock</code>, <code>lq-pay-picks</code>, <code>lq-pay-seen</code>)
+      เพื่อแสดงเนื้อหาฉบับเต็มที่คุณชำระแล้ว <span class="ph num" data-seller="draft">24</span> ชั่วโมงหรือหมดตามที่ตู้กำหนด</li>
+      <li><b>ค่าตรวจจับสลิปซ้ำ</b> (ลายนิ้วมือข้อมูลสั้น 16 ตัวอักษรจากภาพสลิป ไม่ใช่ภาพ) เก็บใน localStorage (<code>lq-pay-used</code>) เพื่อกันการใช้สลิปเดียวซ้ำในเครื่องนั้น เก็บสูงสุดประมาณ
+      200 รายการล่าสุด จนกว่าจะล้างข้อมูลไซต์</li>
+      <li><b>ภาพสลิป:</b> เมื่อคุณเลือกภาพสลิปบนหน้าชำระเงิน ภาพถูกอ่านในเบราว์เซอร์เพื่อสร้างค่าตรวจจับซ้ำเท่านั้น ภาพ <b>ไม่ถูกส่งไปยังเซิร์ฟเวอร์ใด ๆ และไม่ถูกเก็บ</b></li>
     </ul>
   </section>
 
@@ -176,13 +184,18 @@ html[lang=en] .lg-en,html[lang^=zh] .lg-zh{display:block}
       <thead><tr><th>ข้อมูล</th><th>วัตถุประสงค์</th><th>ฐานทางกฎหมาย (PDPA)</th></tr></thead>
       <tbody>
         <tr><td><b>บัญชีสมาชิก (ลงชื่อเข้าใช้ด้วย Google):</b> อีเมล ชื่อที่แสดง รหัสบัญชี Google (sub) วันที่สมัคร ระดับสมาชิก ตัวนับโควตา (ไม่เก็บรูปโปรไฟล์)</td><td>สร้างและดูแลบัญชี ให้สิทธิ์ตามระดับ ป้องกันการใช้โควตาซ้ำ</td><td>มาตรา 24(3) สัญญา</td></tr>
-        <tr><td><b>การชำระเงินและภาษี:</b> ชื่อหรือชื่อบริษัท อีเมล เลขประจำตัวผู้เสียภาษี ที่อยู่/สาขา (เมื่อขอใบกำกับภาษี) แพ็กเกจ ยอดเงิน VAT สถานะ และรหัสรายการของ Opn (ไม่มีข้อมูลบัตรหรือบัญชีธนาคาร)</td><td>ขายแพ็กเกจ ออกใบเสร็จ/ใบกำกับภาษี คืนเงิน</td><td>มาตรา 24(3) สัญญา และ 24(6) หน้าที่ตามกฎหมาย (ประมวลรัษฎากร พ.ร.บ.การบัญชี)</td></tr>
+        <tr><td><b>ข้อมูลการโอนเงินเข้าบัญชีผู้ให้บริการ:</b> ชื่อผู้โอน/เลขบัญชีบางส่วน ยอด เวลา ตามที่ธนาคารแสดงในรายการเดินบัญชี (ได้รับจากธนาคารเมื่อคุณโอนเงิน ไม่ผ่านเว็บไซต์)</td>
+      <td>รับเงิน ตรวจสอบยอด บัญชีและภาษี</td><td>มาตรา 24(3) สัญญา และ 24(6) หน้าที่ตามกฎหมาย</td></tr>
+        <tr><td><b>สลิปและข้อมูลที่คุณส่งให้เราเมื่อขอคืนเงินหรือขอใบเสร็จ:</b> ภาพสลิป ชื่อ อีเมล/LINE ชื่อบัญชีรับเงินคืน เลขบัญชี (และเลขผู้เสียภาษีถ้าขอใบกำกับ) เมื่อคุณติดต่อเอง</td>
+      <td>ตรวจสอบและคืนเงิน ออกเอกสารภาษี</td><td>มาตรา 24(3) สัญญา และ 24(6) หน้าที่ตามกฎหมาย</td></tr>
         <tr><td><b>ผู้ช่วยเขียนคำทำนาย (Claude โดย Anthropic):</b> เฉพาะข้อเท็จจริงที่สกัดแล้ว เช่น ชื่อศาสตร์ หัวข้อ สัญลักษณ์ ความหมายตามตำรา และชื่อเล่น (ถ้าใส่) ไม่ส่งภาพ วันเกิด หรือข้อมูลติดต่อ</td><td>เรียบเรียงคำทำนายเป็นภาษาที่อ่านง่าย</td><td>มาตรา 19 ความยินยอม (ติ๊กเอง ปิดเป็นค่าเริ่มต้น) และมาตรา 28 สำหรับการส่งไปสหรัฐอเมริกา</td></tr>
         <tr><td><b>สถิติการใช้งาน (เลือกเปิดเอง):</b> ชื่อเหตุการณ์ หน้า ฟีเจอร์ ภาษา ชนิดอุปกรณ์ รหัสสุ่มต่อแท็บ และค่าแฮชที่เปลี่ยนทุกวัน (ไม่เก็บ IP ภาพ ใบหน้า หรือข้อความ)</td><td>ปรับปรุงบริการ วัดการใช้งาน</td><td>มาตรา 19 ความยินยอม (เคารพ Do-Not-Track / GPC)</td></tr>
         <tr><td><b>การติดต่อและแจ้งปัญหา:</b> อีเมล ข้อความ และไฟล์แนบที่คุณส่งมา รวมถึงรายงานปัญหาคำทำนายที่คุณเลือกส่ง</td><td>ตอบคำถาม แก้ปัญหา ปรับปรุงคุณภาพเนื้อหา</td><td>มาตรา 24(5) ประโยชน์โดยชอบด้วยกฎหมาย หรือ 24(3) เมื่อเกี่ยวกับบริการที่ชำระเงิน</td></tr>
         <tr><td><b>ข้อมูลทางเทคนิคและความปลอดภัย:</b> ที่อยู่ IP และข้อมูลคำขอที่ผู้ให้บริการโฮสต์/เครือข่ายประมวลผลเพื่อส่งหน้าเว็บและป้องกันการโจมตี ค่าแฮช IP แบบเปลี่ยนรายวันสำหรับจำกัดอัตราคำขอ</td><td>ให้บริการเว็บไซต์ ป้องกันบอทและการใช้งานผิดปกติ</td><td>มาตรา 24(5) ประโยชน์โดยชอบด้วยกฎหมาย</td></tr>
       </tbody>
     </table></div>
+    <p><b>ที่ตู้บริการ:</b> พนักงานอาจเห็นภาพสลิปของคุณบนหน้าจอเพื่อตรวจยอดเข้าบัญชี พนักงานไม่ถ่าย ไม่บันทึก ไม่เก็บภาพสลิปไว้</p>
+    <p>ไม่มีผู้ให้บริการชำระเงินที่ประมวลผลข้อมูลของคุณ เงินโอนผ่านธนาคารของคุณไปยังบัญชีของเราโดยตรง เราไม่เก็บข้อมูลบัตรหรือรหัสผ่านใด ๆ</p>
     <p>ข้อมูลบัญชีและการชำระเงินจำเป็นต่อการทำสัญญา หากไม่ให้ เราไม่สามารถเปิดบัญชีหรือขายแพ็กเกจได้ แต่คุณยังใช้เครื่องมือในเครื่องได้ในฐานะผู้เยี่ยมชม การไม่ให้ความยินยอมสำหรับผู้ช่วยเขียนหรือสถิติไม่มีผลต่อการใช้บริการอื่น และคำทำนายจะเรียบเรียงในเครื่องแทน</p>
     <p>เราไม่ขายข้อมูลส่วนบุคคล ไม่ใช้ข้อมูลเพื่อโฆษณาแบบเจาะกลุ่ม และไม่เชื่อมสถิติการใช้งานกับบัญชีสมาชิกหรือการชำระเงิน</p>
   </section>
@@ -199,14 +212,15 @@ html[lang=en] .lg-en,html[lang^=zh] .lg-zh{display:block}
       <thead><tr><th>ผู้รับ</th><th>บทบาทและข้อมูลที่ได้รับ</th><th>ที่ตั้ง</th></tr></thead>
       <tbody>
         <tr><td>GitHub, Inc. (GitHub Pages)</td><td>โฮสต์หน้าเว็บแบบคงที่ ประมวลผล IP และข้อมูลคำขอในบันทึกของเซิร์ฟเวอร์</td><td>สหรัฐอเมริกา</td></tr>
-        <tr><td>Cloudflare, Inc.</td><td>ผู้ประมวลผล: โฮสต์ API ฐานข้อมูลบัญชี/การชำระเงิน/สถิติ และระบบป้องกันบอท (Turnstile) เมื่อเปิดใช้</td><td>สหรัฐอเมริกาและศูนย์ข้อมูลทั่วโลก</td></tr>
+        <tr><td>Cloudflare, Inc.</td><td>ผู้ประมวลผล: โฮสต์ API ฐานข้อมูลบัญชี/สถิติ และระบบป้องกันบอท (Turnstile) เมื่อเปิดใช้</td><td>สหรัฐอเมริกาและศูนย์ข้อมูลทั่วโลก</td></tr>
         <tr><td>Google LLC</td><td>ยืนยันตัวตนเมื่อคุณลงชื่อเข้าใช้ด้วย Google (Google ประมวลผลข้อมูลตามนโยบายของ Google)</td><td>สหรัฐอเมริกา</td></tr>
         <tr><td>Anthropic PBC</td><td>ผู้ประมวลผล: เรียบเรียงคำทำนายจากข้อเท็จจริงที่สกัดแล้ว <b>เฉพาะเมื่อคุณยินยอม</b> ไม่ส่งภาพหรือวันเกิด</td><td>สหรัฐอเมริกา</td></tr>
-        <tr><td>Opn Payments (Thailand)</td><td>ประมวลผลการชำระเงินพร้อมเพย์ Opn เป็นผู้ควบคุมข้อมูลของตนเองสำหรับการตรวจสอบตามกฎหมายฟอกเงิน</td><td>ประเทศไทย</td></tr>
+        <tr><td>ธนาคารของผู้ให้บริการและของคุณ</td><td>ผู้ควบคุมข้อมูลของตนเอง: ข้อมูลการโอนพร้อมเพย์</td><td>ประเทศไทย</td></tr>
         <tr><td>ผู้ให้บริการอีเมล <span class="ph pend" data-seller="email_provider">ยังไม่ได้เลือก</span> และผู้ทำบัญชี/ผู้สอบบัญชี</td><td>รับส่งอีเมลฝ่ายสนับสนุน จัดทำบัญชีและภาษี</td><td><span class="ph pend" data-seller="email_provider_location">ยังไม่ได้เลือก</span></td></tr>
         <tr><td>หน่วยงานรัฐ</td><td>เมื่อกฎหมายกำหนด เช่น กรมสรรพากร หรือคำสั่งศาล</td><td>ประเทศไทย</td></tr>
       </tbody>
     </table></div>
+    <p><b>ผู้ให้บริการชำระเงิน: ไม่มี</b></p>
     <p class="pc-ai-test"><b>การตรวจด้วย AI ของ Product Check (การทดสอบแบบปิด, ฉบับร่าง):</b> เปิดให้เฉพาะกลุ่มผู้ทดสอบที่ได้รับรหัส
       เฉพาะเมื่อคุณยินยอม ข้อความบนฉลาก และภาพถ่ายสินค้าที่เบลอใบหน้าบนเครื่องของคุณแล้วถ้าคุณเลือกโหมดภาพ จะถูกส่งผ่าน Cloudflare
       (ผู้ให้บริการเซิร์ฟเวอร์ API ของเรา) และ OpenRouter ไปยัง Google Cloud Vertex AI หรือ Microsoft Azure ซึ่งอยู่นอกประเทศไทย
@@ -226,9 +240,8 @@ html[lang=en] .lg-en,html[lang^=zh] .lg-zh{display:block}
       <thead><tr><th>ข้อมูล</th><th>ระยะเวลาเก็บ</th></tr></thead>
       <tbody>
         <tr><td>บัญชีสมาชิก</td><td>ตลอดเวลาที่บัญชียังใช้งาน ลบภายใน <span class="ph num" data-seller="draft">30</span> วันหลังคุณขอลบ หรือหลังไม่มีการใช้งาน <span class="ph num" data-seller="draft">24</span> เดือน</td></tr>
-        <tr><td>เอกสารการชำระเงิน ใบเสร็จ ใบกำกับภาษี</td><td>อย่างน้อย 5 ปีตามกฎหมายบัญชีและภาษี (ไม่ลบอัตโนมัติ)</td></tr>
-        <tr><td>ข้อมูลแจ้งเตือนจากระบบชำระเงิน (webhook)</td><td>90 วัน</td></tr>
-        <tr><td>ตัวนับโควตาการใช้งาน</td><td>35 วัน</td></tr>
+        <tr><td>ข้อมูลการโอนเงินเข้าบัญชีตามรายการเดินบัญชี เอกสารการรับเงินและภาษี</td><td>อย่างน้อย 5 ปีตามกฎหมายบัญชีและภาษี (ไม่ลบอัตโนมัติ)</td></tr>
+        <tr><td>สลิปและข้อมูลที่ส่งมาเมื่อขอคืนเงินหรือขอใบเสร็จ</td><td><span class="ph num" data-seller="draft">24</span> เดือนหลังปิดเรื่อง (เอกสารภาษีตามกำหนด 5 ปีข้างต้น)</td></tr>
         <tr><td>เนื้อหาที่ส่งให้ผู้ช่วยเขียนคำทำนาย</td><td>ไม่เก็บและไม่บันทึกเนื้อหาไว้ในระบบของเรา (Anthropic เก็บตามเงื่อนไขเชิงพาณิชย์ของ Anthropic <span class="ph pend" data-seller="anthropic_retention">ประกาศก่อนเปิดขาย</span>)</td></tr>
         <tr><td>สถิติการใช้งานแบบรายเหตุการณ์</td><td>90 วัน (ลบอัตโนมัติ) ยอดรวมรายวันที่ไม่ระบุตัวตนเก็บต่อได้</td></tr>
         <tr><td>อีเมลและรายงานปัญหา</td><td><span class="ph num" data-seller="draft">24</span> เดือนหลังปิดเรื่อง</td></tr>
@@ -323,7 +336,10 @@ html[lang=en] .lg-en,html[lang^=zh] .lg-zh{display:block}
     <div class="draft demo" role="note" data-seller-demo><b>Demo notice — no paid service is active yet</b>Everything on this site is free to use. The provider's details and support contacts will be announced before sales open; until then, use the <a href="index.html#contact">contact form</a>.</div>
     <div class="draft" role="note"><b>Draft, pending review by a Thai lawyer</b>Items shown as “announced before sales open” must be completed by the data controller and the notice reviewed by Thai counsel before it is published. Online features mentioned here (member accounts, writing assistant, statistics, payments) apply only once they are launched. The Thai version prevails.</div>
   </header>
-  <div class="note"><b>In short:</b> camera images are processed in your browser and are <b>never sent to or stored by us</b>. We use no advertising cookies or trackers. Data leaves your device only when you choose an online feature such as signing in, the writing assistant or a payment.</div>
+  <div class="note"><b>In short:</b> camera images are processed in your browser and are <b>never sent to or stored by us</b>. We use no advertising cookies or trackers. Data leaves your device
+      only when you choose an online feature such as signing in or the writing assistant. Payment is a PromptPay transfer made in your own banking app; <b>the website does not process payments
+      and does not collect card data.</b></div>
+  <div class="note"><b>DRAFT, pending review by counsel:</b> the payment and unlock text (sections 2, 3, 5, 7) is a draft and not binding yet.</div>
   <nav class="toc" aria-label="Contents"><h2>Contents</h2><ol>
     <li><a href="#en-p1">Data controller</a></li><li><a href="#en-p2">On-device processing</a></li><li><a href="#en-p3">What we collect and why</a></li>
     <li><a href="#en-p4">Biometric and sensitive data</a></li><li><a href="#en-p5">Recipients and processors</a></li><li><a href="#en-p6">Transfers abroad</a></li>
@@ -345,6 +361,12 @@ html[lang=en] .lg-en,html[lang^=zh] .lg-zh{display:block}
       <li>If what you type on a fortune page sounds heavy, the page stops the reading and shows the mental-health hotline call button
         and a link to <a href="counselling.html">Counselling services</a>. The check runs on your device; that text is not saved or sent.</li>
       <li>Fonts, models and libraries are all served from the same site; pages contact no third-party domain except for the online features in section 5.</li>
+      <li><b>Content-unlock record</b> (package, expiry, method: slip / staff) is kept in localStorage (<code>lq-pay-unlock</code>, <code>lq-pay-picks</code>, <code>lq-pay-seen</code>) to show
+      the full content you paid for, for <span class="ph num" data-seller="draft">24</span> hours or as the booth sets.</li>
+      <li><b>Duplicate-slip flag</b> (a 16-character short fingerprint made from the slip image, not the image) is kept in localStorage (<code>lq-pay-used</code>) so the same slip cannot be used
+      twice on that device: the latest ~200 entries, until site data is cleared.</li>
+      <li><b>Slip image:</b> when you select a slip image on the pay page it is read in your browser only to make the duplicate-check fingerprint. The image is <b>not sent to any server and not
+      stored.</b></li>
     </ul>
   </section>
 
@@ -353,13 +375,18 @@ html[lang=en] .lg-en,html[lang^=zh] .lg-zh{display:block}
       <thead><tr><th>Data</th><th>Purpose</th><th>Legal basis (PDPA)</th></tr></thead>
       <tbody>
         <tr><td><b>Member account (Google sign-in):</b> e-mail address, display name, Google account ID (sub), sign-up date, membership level, quota counters (no profile picture is stored)</td><td>Create and run the account, grant level entitlements, prevent quota abuse</td><td>s.24(3) contract</td></tr>
-        <tr><td><b>Payments and tax:</b> name or company name, e-mail, tax ID, address/branch (when a tax invoice is requested), plan, amount, VAT, status and Opn transaction ID (no card or bank-account data)</td><td>Sell plans, issue receipts / tax invoices, refunds</td><td>s.24(3) contract and s.24(6) legal obligation (Revenue Code, Accounting Act)</td></tr>
+        <tr><td><b>Incoming-transfer details in the provider's bank account:</b> payer name / partial account number, amount, time, as shown on the bank statement (received from the bank when
+      you transfer money, not via the website)</td><td>Receive payment, reconcile, accounting and tax</td><td>s.24(3) contract and s.24(6) legal obligation</td></tr>
+        <tr><td><b>Slip and details you send us when asking for a refund or receipt:</b> slip image, name, e-mail / LINE, refund account name and number (and tax ID if a tax invoice is
+      requested), when you contact us</td><td>Check and refund; issue tax documents</td><td>s.24(3) contract and s.24(6) legal obligation</td></tr>
         <tr><td><b>Writing assistant (Claude by Anthropic):</b> extracted facts only, e.g. reading type, topic, symbols, traditional meanings and a nickname (if entered). No images, birth dates or contact details</td><td>Phrase the reading in readable language</td><td>s.19 consent (your own tick, off by default) and s.28 for the transfer to the USA</td></tr>
         <tr><td><b>Usage statistics (opt-in):</b> event name, page, feature, language, device type, a random per-tab ID and a hash that changes daily (no IP address, images, faces or text)</td><td>Improve the service and measure use</td><td>s.19 consent (Do-Not-Track / GPC respected)</td></tr>
         <tr><td><b>Contact and problem reports:</b> e-mail, message and attachments you send, including reading problem reports you choose to send</td><td>Answer questions, fix problems, improve content quality</td><td>s.24(5) legitimate interest, or s.24(3) for paid services</td></tr>
         <tr><td><b>Technical and security data:</b> IP address and request data processed by the hosting/network providers to deliver pages and stop attacks; a daily-changing IP hash for rate limits</td><td>Run the website, stop bots and abuse</td><td>s.24(5) legitimate interest</td></tr>
       </tbody>
     </table></div>
+    <p><b>At a booth:</b> staff may see your slip image on screen to check the money arrived. Staff do not photograph, record or keep slip images.</p>
+    <p>No payment provider processes your data. Money goes from your bank to our account directly. We do not collect card data or passwords.</p>
     <p>Account and payment data are needed for the contract: without them we cannot open an account or sell a plan, but you can still use the on-device tools as a guest. Declining consent for the writing assistant or statistics does not affect anything else; readings are then composed on your device.</p>
     <p>We do not sell personal data, do not use it for targeted advertising, and do not link usage statistics to member accounts or payments.</p>
   </section>
@@ -376,14 +403,15 @@ html[lang=en] .lg-en,html[lang^=zh] .lg-zh{display:block}
       <thead><tr><th>Recipient</th><th>Role and data received</th><th>Location</th></tr></thead>
       <tbody>
         <tr><td>GitHub, Inc. (GitHub Pages)</td><td>Hosts the static pages; processes IP addresses and request data in server logs</td><td>USA</td></tr>
-        <tr><td>Cloudflare, Inc.</td><td>Processor: hosts the API and the account, payment and statistics database, and bot protection (Turnstile) when enabled</td><td>USA and data centres worldwide</td></tr>
+        <tr><td>Cloudflare, Inc.</td><td>Processor: hosts the API and the account and statistics database, and bot protection (Turnstile) when enabled</td><td>USA and data centres worldwide</td></tr>
         <tr><td>Google LLC</td><td>Authenticates you when you sign in with Google (Google processes data under its own policies)</td><td>USA</td></tr>
         <tr><td>Anthropic PBC</td><td>Processor: phrases readings from extracted facts, <b>only with your consent</b>; no images or birth dates</td><td>USA</td></tr>
-        <tr><td>Opn Payments (Thailand)</td><td>Processes PromptPay payments; Opn is a controller in its own right for anti-money-laundering checks</td><td>Thailand</td></tr>
+        <tr><td>The provider's bank and your bank</td><td>Independent controllers: PromptPay transfer data</td><td>Thailand</td></tr>
         <tr><td>E-mail provider <span class="ph pend" data-seller="email_provider">not chosen yet</span> and accountant / auditor</td><td>Support e-mail; bookkeeping and tax</td><td><span class="ph pend" data-seller="email_provider_location">not chosen yet</span></td></tr>
         <tr><td>Public authorities</td><td>Where the law requires, e.g. the Revenue Department or a court order</td><td>Thailand</td></tr>
       </tbody>
     </table></div>
+    <p><b>Payment providers: none.</b></p>
     <p class="pc-ai-test"><b>Product Check AI (closed test, draft):</b> open only to the tester group that holds a code. Only after your consent, the
       label text, and the product photo with faces blurred on your device if you choose photo mode, is sent through Cloudflare (our API host) and
       OpenRouter to Google Cloud Vertex AI or Microsoft Azure, outside Thailand. They keep no content (zero-retention routes). LENSIQ stores no label
@@ -402,9 +430,9 @@ html[lang=en] .lg-en,html[lang^=zh] .lg-zh{display:block}
       <thead><tr><th>Data</th><th>Kept for</th></tr></thead>
       <tbody>
         <tr><td>Member account</td><td>While the account is active; deleted within <span class="ph num" data-seller="draft">30</span> days of your request or after <span class="ph num" data-seller="draft">24</span> months without use</td></tr>
-        <tr><td>Payment records, receipts, tax invoices</td><td>At least 5 years under accounting and tax law (never purged automatically)</td></tr>
-        <tr><td>Payment notifications (webhooks)</td><td>90 days</td></tr>
-        <tr><td>Quota counters</td><td>35 days</td></tr>
+        <tr><td>Incoming-transfer data on the bank statement, receipts and tax documents</td><td>At least 5 years under accounting and tax law (never purged automatically)</td></tr>
+        <tr><td>Slip and details sent when asking for a refund or receipt</td><td><span class="ph num" data-seller="draft">24</span> months after the case closes (tax documents: the 5 years
+      above)</td></tr>
         <tr><td>Content sent to the writing assistant</td><td>Not stored or logged by us (Anthropic retains it under its commercial terms <span class="ph pend" data-seller="anthropic_retention">announced before sales open</span>)</td></tr>
         <tr><td>Event-level usage statistics</td><td>90 days (deleted automatically); anonymous daily totals may be kept</td></tr>
         <tr><td>E-mails and problem reports</td><td><span class="ph num" data-seller="draft">24</span> months after the case is closed</td></tr>
@@ -501,7 +529,8 @@ html[lang=en] .lg-en,html[lang^=zh] .lg-zh{display:block}
     <div class="draft demo" role="note" data-seller-demo><b>演示说明——目前没有任何付费服务</b>本网站的所有功能均可免费使用。服务提供方信息和支持联系方式将在开售前公布；在此之前请使用<a href="index.html#contact">联系表单</a>。</div>
     <div class="draft" role="note"><b>草案，待泰国律师审阅</b>显示为“开售前公布”的内容须由数据控制者填写，并经泰国律师审阅后方可发布。文中提及的在线功能（会员账户、写作助手、统计、付款）仅在上线后适用。如有歧义，以泰文版本为准。</div>
   </header>
-  <div class="note"><b>简要说明：</b>摄像头画面在您的浏览器中处理，<b>绝不会发送给我们或被我们保存</b>。我们不使用广告 Cookie 或跟踪器。只有当您选择使用登录、写作助手或付款等在线功能时，数据才会离开您的设备。</div>
+  <div class="note"><b>简要说明：</b>摄像头画面在您的浏览器中处理，<b>绝不会发送给我们或被我们保存</b>。我们不使用广告 Cookie 或跟踪器。只有当您选择使用登录或写作助手等在线功能时，数据才会离开您的设备。付款是您在自己的银行应用中完成的泰国即时转账；<b>本网站不处理付款，也不收集银行卡数据。</b></div>
+  <div class="note"><b>草案（待律师审核）：</b>关于付款与内容解锁的文字（第 2、3、5、7 条）为草案，尚不具约束力。</div>
   <nav class="toc" aria-label="目录"><h2>目录</h2><ol>
     <li><a href="#zh-p1">数据控制者</a></li><li><a href="#zh-p2">本机处理</a></li><li><a href="#zh-p3">我们收集的数据及原因</a></li>
     <li><a href="#zh-p4">生物特征与敏感数据</a></li><li><a href="#zh-p5">接收方与处理者</a></li><li><a href="#zh-p6">跨境传输</a></li>
@@ -523,6 +552,10 @@ html[lang=en] .lg-en,html[lang^=zh] .lg-zh{display:block}
       <li>如果你在占卜页面输入的内容听起来很沉重，页面会停止解读，显示心理健康热线拨打按钮和<a href="counselling.html">咨询服务渠道</a>链接。
         检查在你的设备上进行，这些文字不会被保存或发送。</li>
       <li>字体、模型和程序库均来自同一网站；除第 5 节所列在线功能外，页面不访问任何第三方域名。</li>
+      <li><b>内容解锁记录</b>（套餐、到期时间、方式：凭证／工作人员）保存在浏览器本地存储（键名 <code>lq-pay-unlock</code>、<code>lq-pay-picks</code>、<code>lq-pay-seen</code>），用于显示您已付费的完整内容，期限 <span class="ph num"
+      data-seller="draft">24</span> 小时，或按展位设置。</li>
+      <li><b>重复凭证标记</b>（由凭证图片生成的 16 位短指纹，不是图片本身）保存在浏览器本地存储（键名 <code>lq-pay-used</code>），防止同一张凭证在该设备上重复使用：最近约 200 条，直到清除网站数据。</li>
+      <li><b>凭证图片：</b>您在付款页面选择凭证图片时，图片只在您的浏览器内读取，用来生成防重复指纹。图片<b>不会发送到任何服务器，也不会保存。</b></li>
     </ul>
   </section>
 
@@ -531,13 +564,16 @@ html[lang=en] .lg-en,html[lang^=zh] .lg-zh{display:block}
       <thead><tr><th>数据</th><th>用途</th><th>法律依据（PDPA）</th></tr></thead>
       <tbody>
         <tr><td><b>会员账户（Google 登录）：</b>电子邮箱、显示名称、Google 账户 ID（sub）、注册日期、会员级别、配额计数（不保存头像）</td><td>创建和维护账户、授予级别权益、防止配额滥用</td><td>第 24(3) 条 合同</td></tr>
-        <tr><td><b>付款与税务：</b>姓名或公司名称、邮箱、税号、地址／分支（申请税务发票时）、套餐、金额、增值税、状态和 Opn 交易编号（无银行卡或银行账户数据）</td><td>销售套餐、开具收据／税务发票、退款</td><td>第 24(3) 条 合同及第 24(6) 条 法定义务（《税收法典》《会计法》）</td></tr>
+        <tr><td><b>提供方银行账户中的入账信息：</b>付款人姓名／部分账号、金额、时间，以银行流水所示为准（您转账时由银行提供，不经过网站）</td><td>收款、对账、会计与税务</td><td>第 24(3) 条 合同及第 24(6) 条 法定义务</td></tr>
+        <tr><td><b>您在申请退款或收据时发给我们的凭证与资料：</b>凭证图片、姓名、邮箱／即时通讯账号、退款账户名与账号（如申请税务发票则含税号），在您主动联系时</td><td>核查并退款；开具税务文件</td><td>第 24(3) 条 合同及第 24(6) 条 法定义务</td></tr>
         <tr><td><b>写作助手（Anthropic 的 Claude）：</b>仅限已提取的事实，如占卜类别、主题、符号、传统释义和昵称（如填写）。不发送图像、生日或联系方式</td><td>将占卜内容组织成易读的文字</td><td>第 19 条 同意（由您勾选，默认关闭）；传输至美国适用第 28 条</td></tr>
         <tr><td><b>使用统计（自愿开启）：</b>事件名称、页面、功能、语言、设备类型、每个标签页的随机 ID 和每日变化的哈希值（不含 IP 地址、图像、人脸或文字）</td><td>改进服务、衡量使用情况</td><td>第 19 条 同意（尊重 Do-Not-Track／GPC）</td></tr>
         <tr><td><b>联系与问题报告：</b>您发送的邮件、消息和附件，包括您选择发送的占卜问题报告</td><td>回答问题、解决问题、提高内容质量</td><td>第 24(5) 条 正当利益；与付费服务相关时为第 24(3) 条</td></tr>
         <tr><td><b>技术与安全数据：</b>托管和网络服务商为提供页面、阻止攻击而处理的 IP 地址和请求数据；用于限速的每日变化的 IP 哈希</td><td>运行网站、阻止机器人和滥用</td><td>第 24(5) 条 正当利益</td></tr>
       </tbody>
     </table></div>
+    <p><b>在展位：</b>工作人员可能在屏幕上看到您的凭证图片，以核对款项是否到账。工作人员不拍照、不录制、不保存凭证图片。</p>
+    <p>没有任何支付服务商处理您的数据。款项由您的银行直接转入我们的账户。我们不收集银行卡数据或任何密码。</p>
     <p>账户和付款数据是履行合同所必需的：没有这些数据，我们无法开设账户或销售套餐，但您仍可作为访客使用本机工具。拒绝写作助手或统计的同意不影响其他功能；占卜内容将改为在您的设备上生成。</p>
     <p>我们不出售个人数据，不将其用于定向广告，也不将使用统计与会员账户或付款关联。</p>
   </section>
@@ -554,14 +590,15 @@ html[lang=en] .lg-en,html[lang^=zh] .lg-zh{display:block}
       <thead><tr><th>接收方</th><th>角色及收到的数据</th><th>所在地</th></tr></thead>
       <tbody>
         <tr><td>GitHub, Inc.（GitHub Pages）</td><td>托管静态页面；在服务器日志中处理 IP 地址和请求数据</td><td>美国</td></tr>
-        <tr><td>Cloudflare, Inc.</td><td>处理者：托管 API 及账户、付款和统计数据库，启用时提供防机器人服务（Turnstile）</td><td>美国及全球数据中心</td></tr>
+        <tr><td>Cloudflare, Inc.</td><td>处理者：托管 API 及账户和统计数据库，启用时提供防机器人服务（Turnstile）</td><td>美国及全球数据中心</td></tr>
         <tr><td>Google LLC</td><td>在您使用 Google 登录时验证身份（Google 按其自身政策处理数据）</td><td>美国</td></tr>
         <tr><td>Anthropic PBC</td><td>处理者：根据已提取的事实组织占卜文字，<b>仅在您同意时</b>；不发送图像或生日</td><td>美国</td></tr>
-        <tr><td>Opn Payments（泰国）</td><td>处理 PromptPay 付款；Opn 在反洗钱核查方面是独立的数据控制者</td><td>泰国</td></tr>
+        <tr><td>提供方的银行与您的银行</td><td>各自独立的控制者：泰国即时转账数据</td><td>泰国</td></tr>
         <tr><td>邮件服务商 <span class="ph pend" data-seller="email_provider">尚未选定</span> 及会计／审计师</td><td>支持邮件；记账与税务</td><td><span class="ph pend" data-seller="email_provider_location">尚未选定</span></td></tr>
         <tr><td>政府机关</td><td>在法律要求时，如税务厅或法院命令</td><td>泰国</td></tr>
       </tbody>
     </table></div>
+    <p><b>支付服务商：无。</b></p>
     <p class="pc-ai-test"><b>Product Check AI（封闭测试，草稿）：</b>仅向持有代码的测试小组开放。仅在您同意后，标签文字（如果您选择照片模式，<!--
       -->还包括已在您的设备上模糊人脸的产品照片）会经由 Cloudflare（我们的 API 托管方）和 OpenRouter 发送至泰国境外的 Google Cloud Vertex AI 或 Microsoft Azure。它们不保留内容（零保留线路）。<!--
       -->LENSIQ 不保存标签文字或图片。Cloudflare Turnstile 用于在发送前确认不是机器人。<!--
@@ -579,9 +616,8 @@ html[lang=en] .lg-en,html[lang^=zh] .lg-zh{display:block}
       <thead><tr><th>数据</th><th>保存期限</th></tr></thead>
       <tbody>
         <tr><td>会员账户</td><td>账户有效期间；在您申请后 <span class="ph num" data-seller="draft">30</span> 天内或连续 <span class="ph num" data-seller="draft">24</span> 个月未使用后删除</td></tr>
-        <tr><td>付款记录、收据、税务发票</td><td>依会计和税务法律至少 5 年（不会自动清除）</td></tr>
-        <tr><td>付款通知（webhook）</td><td>90 天</td></tr>
-        <tr><td>配额计数</td><td>35 天</td></tr>
+        <tr><td>银行流水中的入账数据、收款单据与税务文件</td><td>依会计和税务法律至少 5 年（不会自动清除）</td></tr>
+        <tr><td>申请退款或收据时发送的凭证与资料</td><td>结案后 <span class="ph num" data-seller="draft">24</span> 个月（税务文件按上述 5 年）</td></tr>
         <tr><td>发送给写作助手的内容</td><td>我们不保存也不记录（Anthropic 按其商业条款保存 <span class="ph pend" data-seller="anthropic_retention">开售前公布</span>）</td></tr>
         <tr><td>逐条事件的使用统计</td><td>90 天（自动删除）；可保留匿名的每日汇总</td></tr>
         <tr><td>邮件与问题报告</td><td>结案后 <span class="ph num" data-seller="draft">24</span> 个月</td></tr>
@@ -664,7 +700,7 @@ html[lang=en] .lg-en,html[lang^=zh] .lg-zh{display:block}
 <span id="en-lqDeviceData"></span><span id="zh-lqDeviceData"></span>
 <div id="lqDeviceData" class="doc-device-data" hidden></div>
 </main>
-<script src="legal.js?v=6"></script>
+<script src="legal.js?v=7"></script>
 <script src="lensiq-config.js?v=45"></script>
 <script src="lensiq-device-data.js?v=2"></script>
 </body>

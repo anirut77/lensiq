@@ -21,7 +21,7 @@ const Prices = require("../lensiq-rates.js");
 const Pay = require("../lensiq-pay.js");
 export const OUT_NAME = "lensiq-owner-values.js";
 export const LOCAL_NAME = "owner-values.local.json";
-const TOP = ["promptpayId", "staffPin", "vatIncluded", "prices", "siteBaseUrl", "_comment"];
+const TOP = ["promptpayId", "staffPin", "vatIncluded", "prices", "siteBaseUrl", "contactUrl", "contactText", "_comment"];
 
 /** the public site base for the "ดูต่อที่บ้าน" QR: a plain https address (no user, query or hash), trailing slash stripped; else null
  *  (key siteBaseUrl; owner inbox 219 calls it site_base_url) @param {any} s @returns {string|null} */
@@ -32,6 +32,22 @@ export function siteBaseUrl(s) {
   let u; try { u = new URL(t); } catch { return null; }
   if (u.protocol !== "https:" || u.username || u.password || !u.hostname || u.search || u.hash) return null;
   return u.origin + u.pathname.replace(/\/+$/, "");
+}
+
+/** the refund / contact channel shown on terms.html and help.html (keys contactUrl, contactText; owner entry 240): an https address without
+ *  user, password or spaces / contact text up to 120 characters without markup; else null (pages show "contact the booth staff") @param {any} s */
+export function contactUrl(s) {
+  if (typeof s !== "string") return null;
+  const t = s.trim();
+  if (!t || t.length > 300 || /\s/.test(t)) return null;
+  let u; try { u = new URL(t); } catch { return null; }
+  return u.protocol === "https:" && !u.username && !u.password && u.hostname ? t : null;
+}
+/** @param {any} s @returns {string|null} */
+export function contactText(s) {
+  if (typeof s !== "string") return null;
+  const t = s.trim();
+  return t && t.length <= 120 && !/[<>\u0000-\u001f]/.test(t) ? t : null;
 }
 
 /** base + a plain page name + optional ?lang= (th|en|zh) only: never ?booth / ?kiosk / ?beta, a PIN, a price or personal data; else null
@@ -81,6 +97,12 @@ export function validate(o) {
   const sb = o.siteBaseUrl;
   if (sb !== undefined && sb !== null && sb !== "" && !siteBaseUrl(sb)) errors.push("siteBaseUrl must be a plain https address (no user, ? or #)");
   summary.push("siteBaseUrl: " + (siteBaseUrl(sb) ? "set" : "not set (QR hidden)"));
+  for (const [key, fn] of [["contactUrl", contactUrl], ["contactText", contactText]]) {
+    const v = /** @type {any} */ (o)[key];
+    if (v !== undefined && v !== null && v !== "" && !fn(v)) errors.push(key + (key === "contactUrl" ? " must be an https address (no user, no spaces, 300 characters at most)"
+      : " must be plain text of 120 characters at most (no < > or line breaks)"));
+    summary.push(key + ": " + (fn(v) ? "set" : "not set (pages show the booth-staff wording)"));
+  }
   return { ok: errors.length === 0, errors, summary };
 }
 
@@ -93,6 +115,8 @@ export function render(o) {
   if (typeof o.vatIncluded === "boolean") out.vatIncluded = o.vatIncluded;
   const home = siteBaseUrl(o.siteBaseUrl); // lane R: the booth screen's "ดูต่อที่บ้าน" QR reads it as homeUrl (valid https base only, else no key)
   if (home) out.homeUrl = home;
+  if (contactUrl(o.contactUrl)) out.contactUrl = contactUrl(o.contactUrl);
+  if (contactText(o.contactText)) out.contactText = contactText(o.contactText);
   out.prices = {};
   for (const k of Prices.KEYS) { const v = o.prices && o.prices[k]; out.prices[k] = Prices.PACKAGES[k].enabled ? Prices.amount(v) : null; }
   return "/* lensiq-owner-values.js — written at deploy time by tools/owner-values.mjs from the owner's git-ignored values; never commit this version. */\n" +

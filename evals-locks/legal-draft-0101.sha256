@@ -1,2 +1,7 @@
 # locked 2027-01-01T09:05:59Z (tools/eval-guard.mjs lock, 1 file)
 eaa3fa15cb3e0ac9d274de727a763d149aac6e09f8b3810f313311bb3642b4a7  tests/unit/legal-draft-0101.test.js
+# locked 2027-01-01T09:27:25Z (tools/eval-guard.mjs lock, 2 files)
+75095e818f50081ae5009d52b440ce45f859bdced1d41ae9edd1d7309f4358c8  relock130/REASON.txt
+f0736e1c431f68201cadf0ae890a48f21dacdf7da209fda55207fa35f46b4aee  relock130/tests/unit/legal-draft-0101.test.js
+f0736e1c431f68201cadf0ae890a48f21dacdf7da209fda55207fa35f46b4aee  tests/unit/legal-draft-0101.test.js  # repo file (same commit as lock 2027-01-01T09:27:25Z; field: ~/LENSIQ-field/evals/legal-draft-0101/relock130/tests/unit/legal-draft-0101.test.js)
+# RE-LOCK relock130 (2027-01-01, lane legal integ-golive-legal-0101, OWNER ORDER entry 240 addendum): own test scope corrections before the first push; full reason: ~/LENSIQ-field/evals/legal-draft-0101/relock130/REASON.txt

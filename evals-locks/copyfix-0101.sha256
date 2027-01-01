@@ -5,3 +5,8 @@ a0715037e38547e1acc22f508eb786b39aed50a07b7f628af8ef3882fe52e75d  relock110/REAS
 e190b97e1e379d4b4cbbbda41afb7c31ce7189757a0bf8e8813ed704bd57db5e  relock110/tests/unit/copyfix-0101.test.js
 e190b97e1e379d4b4cbbbda41afb7c31ce7189757a0bf8e8813ed704bd57db5e  tests/unit/copyfix-0101.test.js  # repo file (same commit as lock 2027-01-01T08:17:54Z; field: ~/LENSIQ-field/evals/copyfix-0101/relock110/tests/unit/copyfix-0101.test.js)
 # RE-LOCK relock110 (2027-01-01, lane copyfix integ-golive-copyfix-0101): H9 test parked with its legal.js change (legal text owner-only, D5 pins); full reason: ~/LENSIQ-field/evals/copyfix-0101/relock110/REASON.txt
+# locked 2027-01-01T09:27:10Z (tools/eval-guard.mjs lock, 2 files)
+e705d3e335f4d7a365b970a851fa36c1855af3d76ec172cb32b216b99732282b  relock136/REASON.txt
+0ce47b3c6e8c260e7636d21949b8c9549d7ae4436a61710518c38d82efb63b9a  relock136/tests/unit/copyfix-0101.test.js
+0ce47b3c6e8c260e7636d21949b8c9549d7ae4436a61710518c38d82efb63b9a  tests/unit/copyfix-0101.test.js  # repo file (same commit as lock 2027-01-01T09:27:10Z; field: ~/LENSIQ-field/evals/copyfix-0101/relock136/tests/unit/copyfix-0101.test.js)
+# RE-LOCK relock136 (2027-01-01, lane legal integ-golive-legal-0101, OWNER ORDER entry 240 addendum): value-only re-pin: sha256 of privacy.html; supersedes the uncommitted field-only relock with the same values; full reason: ~/LENSIQ-field/evals/copyfix-0101/relock136/REASON.txt

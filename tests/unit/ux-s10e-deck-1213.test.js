@@ -1,3 +1,6 @@
+// RE-LOCK relock139 (2027-01-01, lane legal integ-golive-legal-0101, OWNER ORDER entry 240 addendum, legal-draft text swap):
+//   value-only re-pin: sha256 of help.html 75c9c9e7... -> ef668626...; no assertion removed, skipped or loosened.
+//   ~/LENSIQ-field/evals/ux-s10e-deck-1213/relock139/REASON.txt
 // tests/unit/ux-s10e-deck-1213.test.js — UX round slot S10e (owner entry 125): the owner redid TC07 TS02 TW06 TW13 (full
 // portrait, no bars); the minor deck is 56/56 files and G05-G11 are final. Card originals come in two 3:5 sizes (750x1250 and
 // 971x1619 / 972x1619): the encoder NORMALIZES every card to ONE 3:5 master, 750x1250 (the ordered size of image-jobs-3.tsv and
@@ -249,7 +252,7 @@ test("E4 image set 4 (AP LK FS EB SM DY BD) never touches the deck (relock 1: wi
 
 test("E5 switch OFF: zero new requests and zero byte change on the pages; readings untouched", () => {
   const PIN = {
-    "help.html": "75c9c9e7227206170a7483c31f7fa51c2e392d5673491ddc1832f48fbbc9eafd",
+    "help.html": "ef66862604835b26344927c874ea722e85ff84aeb0589ce827a8d46a0351113a",
     "fortune.html": "fdd7295f2541c625eb1822bd611530c5f867da0fd3a3ec5bc7d73123e4a152c7", // relock8 (S23c: ?v of zh-fortune-hub.js only)
     "tarot.html": "8493d61002eda829b6b469db6396cdacbaee27c0eee8b09423b6bfe810e398e4", // relock8 (S23c: ?v of zh-fortune-tarot.js / zh-kb-siamsee.js only)
     "lek7.html": "1409670031b625436d381806e7ea6ab36f7873df6daf0aad319eee802f6daa93", // relock8 (S23c), relock41 (S72: ?v of lifecal.js only)

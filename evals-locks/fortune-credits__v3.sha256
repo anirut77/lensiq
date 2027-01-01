@@ -46,3 +46,4 @@ c22c1af9713085fdfed090f01e8562d25102dbe80a64f93e19241b5886f04570  relock-226d/fo
 0514fb8955db83f52234c68f479ae4fa821c0669c959043e61e933a6cc088b3b  relock-226d/NOTE.txt
 c22c1af9713085fdfed090f01e8562d25102dbe80a64f93e19241b5886f04570  tests/unit/fortune-credits-v2.test.js  # repo file (same commit as lock 2026-11-22T10:44:55Z; field: ~/LENSIQ-field/evals/fortune-credits/v3/relock-226d/fortune-credits-v2.test.js)
 # field only relock-226d/NOTE.txt (lock 2026-11-22T10:44:55Z: no repo file uses it)
+d04a129f7e13551471b8cb67f5a9ebf2938f668adf89f631c25023f325f41a72  tests/unit/fortune-credits-v2.test.js  # repo file (re-locked in evals-locks/fortune-credits__v2.sha256 at 2027-01-01T09:27:25Z, replaces c22c1af9713085fdfed090f01e8562d25102dbe80a64f93e19241b5886f04570 of line 47; field: ~/LENSIQ-field/evals/fortune-credits/v2/relock133/tests/unit/fortune-credits-v2.test.js)

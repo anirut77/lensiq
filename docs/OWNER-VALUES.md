@@ -137,3 +137,14 @@ One optional field in the owner values: `siteBaseUrl`. Key spelling: camelCase l
 - `tests/e2e/golive-g2-booth-1224.e2e.mjs` B1-B4 (T6, runs on CI with the other shards): booth pay flow under `?booth`.
   Switches are flipped only by init scripts in throwaway (isolated) browser contexts. Owner values are synthetic.
 - Run: `node --test tests/unit/golive-g2-1224.test.js` · `node tests/e2e/run.mjs golive-g2-booth-1224 pay-s61 booth-idle fortune-paid`.
+
+## 4. Refund and contact channel: owner values `contactUrl` / `contactText` (lane L, owner entry 240 addendum, 1 Jan 2027)
+
+Two optional fields shown on `terms.html` (section 9, refund) and `help.html` (refund answer), next to "refund channel":
+
+- `contactText`: plain text of 120 characters at most (no `<`, `>` or line breaks), for example a LINE ID or a phone line. `contactUrl`: a plain https
+  address (no user / password, no spaces). Either one, both, or neither. Both = the text is the link label.
+- Empty or absent = the pages keep the wording in their markup: "ติดต่อพนักงานที่ตู้" / "ask the booth staff" / "请联系展位工作人员".
+- `check` prints only `contactUrl: set` / `contactText: set` (or `not set`); `inject` writes the valid values into the BUILT
+  `lensiq-owner-values.js` as `contactUrl` / `contactText`. `terms.html` and `help.html` load that file; `legal.js` fills the channel.
+- Like `siteBaseUrl` the fields are optional and absent by default: `owner-values.template.json` is unchanged (it keeps exactly the table keys). No real value sits in git. The legal text is a DRAFT pending counsel.
