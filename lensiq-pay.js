@@ -48,7 +48,19 @@
     th: {
       title: "ชำระเงินด้วยพร้อมเพย์", offNote: "หน้านี้ยังไม่เปิดให้บริการ", back: "กลับหน้าแรก", backReading: "กลับไปอ่านคำทำนาย",
       intro: "เลือกรายการที่ต้องการ สแกน QR จ่ายผ่านแอปธนาคาร แล้วแนบสลิปหรือให้พนักงานยืนยัน เพื่อปลดล็อกบนเครื่องนี้",
-      choose: "เลือกรายการ", planFull: "คำทำนายฉบับเต็ม ทุกหมวด", planSingle: "อ่านเชิงลึก 1 หัวข้อ", planBundle3: "ชุด 3 ศาสตร์", planCouple: "ดูคู่",
+      introBoth: "เลือกรายการที่ต้องการ สแกน QR จ่ายผ่านแอปธนาคาร แล้วแนบสลิปหรือให้พนักงานยืนยัน เพื่อปลดล็อกบนเครื่องนี้",
+      introSlip: "เลือกรายการที่ต้องการ สแกน QR จ่ายผ่านแอปธนาคาร แล้วเลือกรูปสลิปเพื่อปลดล็อกบนเครื่องนี้",
+      introStaff: "เลือกรายการที่ต้องการ สแกน QR จ่ายผ่านแอปธนาคาร แล้วให้พนักงานยืนยันเพื่อปลดล็อกบนเครื่องนี้",
+      introNone: "เลือกรายการเพื่อดูรายละเอียด",
+      durPersonal: "ปลดล็อกแล้วใช้ได้ {h} ชั่วโมงบนเครื่องนี้เท่านั้น",
+      durBooth: "ที่ตู้นี้ สิทธิ์ใช้ได้จนกว่าจะส่งต่อให้คนถัดไป หรือไม่มีการใช้งานเกิน {s} วินาที แล้วจะถูกล้างทั้งหมด รวมถึงหน้าที่เลือกไว้แต่ยังไม่ได้ใช้",
+      unlockedBooth: "ปลดล็อกบนตู้นี้แล้ว ใช้ได้จนกว่าจะส่งต่อให้คนถัดไป หรือไม่มีการใช้งานเกิน {s} วินาที",
+      qrCap: "QR นี้ใช้ชำระเงินเท่านั้น (ไม่ใช่หน้าแรกของ LENSIQ)",
+      backCompat: "ปลดล็อกแล้ว กลับไปหน้าดูความเข้ากัน ฉบับเต็มจะเปิดให้เองบนเครื่องนี้",
+      backReport: "ปลดล็อกแล้ว กลับไปหน้ารายงาน ฉบับเต็มจะเปิดให้เองบนเครื่องนี้",
+      pickDirect: "ใช้เปิดหน้าดูดวงได้อีก {n} หน้า: เปิดหน้าดูดวงที่ต้องการ แล้วกดใช้แพ็กเกจกับหน้านั้น",
+      planUnavailable: "{name} ยังไม่เปิดขายหรือยังไม่ได้กำหนดราคา จึงยังไม่แสดง QR",
+      choose: "เลือกรายการ", planFull: "ดูครบทั้งศาสตร์", planSingle: "ดูเชิงลึก 1 หัวข้อ", planBundle3: "ชุด 3 ศาสตร์", planCouple: "ดูคู่",
         planTourist: "Tourist reading (EN / 中文)", planYear: "ฉบับเต็ม พร้อมรายเดือนทั้งปี",
       planPlus: "Plus อ่านเชิงลึกทุกหน้า", locked: "ล็อก", unlocked: "ปลดล็อกแล้ว", cur: "บาท",
       priceUnset: "ราคายังไม่กำหนด", idLabel: "พร้อมเพย์ของร้าน", idPlaceholder: "ตัวอย่าง (ยังไม่ได้ตั้งค่า)",
@@ -70,7 +82,19 @@
     en: {
       title: "Pay with PromptPay", offNote: "This page is not open yet.", back: "Back to home", backReading: "Back to your reading",
       intro: "Choose a reading, scan the QR in your banking app, then attach the slip or ask staff to confirm. It unlocks on this device.",
-      choose: "Choose a reading", planFull: "Full reading, every group", planSingle: "One topic in depth", planBundle3: "Three-reading bundle", planCouple: "Couple reading",
+      introBoth: "Choose a reading, scan the QR in your banking app, then attach the slip or ask staff to confirm. It unlocks on this device.",
+      introSlip: "Choose a reading, scan the QR in your banking app, then choose the slip image. It unlocks on this device.",
+      introStaff: "Choose a reading, scan the QR in your banking app, then ask staff to confirm. It unlocks on this device.",
+      introNone: "Choose a reading to see what is available.",
+      durPersonal: "Once unlocked it stays open for {h} hours, on this device only.",
+      durBooth: "At this booth, access lasts until you hand over to the next person or the booth is idle for {s} seconds. It is then cleared, including any page choices not used yet.",
+      unlockedBooth: "Unlocked at this booth. It lasts until you hand over to the next person or the booth is idle for {s} seconds.",
+      qrCap: "This QR is for payment only (it is not the LENSIQ home page).",
+      backCompat: "Unlocked. Go back to the compatibility page and the full reading opens by itself on this device.",
+      backReport: "Unlocked. Go back to the report page and the full report opens by itself on this device.",
+      pickDirect: "You can use it on {n} more reading page(s): open the reading page you want and tap to use the package there.",
+      planUnavailable: "{name} is not on sale or has no price yet, so no QR is shown.",
+      choose: "Choose a reading", planFull: "Full reading, all topics", planSingle: "One topic in depth", planBundle3: "Three-reading bundle", planCouple: "Couple reading",
         planTourist: "Visitor reading", planYear: "Full reading with the year month by month",
       planPlus: "Plus, in depth on every page", locked: "Locked", unlocked: "Unlocked", cur: "THB",
       priceUnset: "Price not set yet", idLabel: "Shop PromptPay", idPlaceholder: "Placeholder (not set up yet)",
@@ -91,29 +115,53 @@
     },
     zh: {
       title: "使用 PromptPay 付款", offNote: "此页面尚未开放。", back: "返回首页", backReading: "返回解读页面",
-      intro: "选择项目，用银行 App 扫描二维码付款，再上传付款凭证或请工作人员确认，即可在本设备解锁。",
-      choose: "选择项目", planFull: "完整解读，所有类别", planSingle: "单一主题深度解读", planBundle3: "三项解读套餐", planCouple: "双人合盘", planTourist: "游客解读", planYear: "完整解读，含全年逐月",
+      intro: "选择项目，用银行 App 扫描二维码付款，再选择付款凭证图片或请工作人员确认，即可在本设备解锁。",
+      introBoth: "选择项目，用银行 App 扫描二维码付款，再选择付款凭证图片或请工作人员确认，即可在本设备解锁。",
+      introSlip: "选择项目，用银行 App 扫描二维码付款，再选择付款凭证图片，即可在本设备解锁。",
+      introStaff: "选择项目，用银行 App 扫描二维码付款，再请工作人员确认，即可在本设备解锁。",
+      introNone: "请选择项目，查看可用内容。",
+      durPersonal: "解锁后在本设备上有效 {h} 小时，仅限本设备。",
+      durBooth: "在本摊位，权限持续到交给下一位使用者，或闲置 {s} 秒为止，之后会全部清除，包括尚未使用的页面选择。",
+      unlockedBooth: "已在本摊位解锁，持续到交给下一位使用者，或闲置 {s} 秒为止。",
+      qrCap: "此二维码仅用于付款（不是 LENSIQ 首页）。",
+      backCompat: "已解锁。返回合盘页面，完整版会在本设备上自动打开。",
+      backReport: "已解锁。返回报告页面，完整版会在本设备上自动打开。",
+      pickDirect: "还可用于 {n} 个解读页面：打开想看的页面，点按即可在该页使用套餐。",
+      planUnavailable: "{name} 尚未开售或尚未设定价格，因此不显示二维码。",
+      choose: "选择项目", planFull: "完整解读，所有主题", planSingle: "单一主题深入解读", planBundle3: "三项解读套餐", planCouple: "双人合盘", planTourist: "游客解读", planYear: "完整解读，含全年逐月",
       planPlus: "Plus，每页深度解读", locked: "未解锁", unlocked: "已解锁", cur: "泰铢",
       priceUnset: "价格尚未设定", idLabel: "店铺 PromptPay", idPlaceholder: "示例（尚未设置）",
       placeholderNote: "本页的数值均为示例。价格和收款账户尚未设置，因此不显示二维码，也不会收费。",
       notReadyPrice: "此项目尚未设定价格，因此不显示二维码。", notReadyId: "店铺 PromptPay 尚未设置，因此不显示二维码。",
       payTitle: "扫码付款", amountLabel: "金额", scanHint: "打开银行 App，选择扫码，确认金额后再付款。",
       honest: "本页不会检查款项是否到账，由工作人员在店铺的银行 App 中查看。",
-      localOnly: "付款凭证仅在本设备读取，不会上传到任何地方，图片也不会保存。",
-      slipTitle: "上传付款凭证", slipHint: "从本设备选择凭证图片（不超过 10 MB）", slipBad: "此文件无法使用，请选择不超过 10 MB 的图片。",
+      localOnly: "付款凭证图片已在本机读取，不会上传到任何地方，图片也不会保存；本机只记下一个简短的标记，用来防止同一张凭证重复使用。",
+      slipTitle: "选择付款凭证图片", slipHint: "从本设备选择付款凭证图片（不超过 10 MB）", slipBad: "此文件无法使用，请选择不超过 10 MB 的图片（JPEG、PNG、WebP 或 HEIC）。",
       staffBtn: "工作人员确认", pinLabel: "工作人员密码", pinOk: "确认", pinWrong: "密码不正确。", pinLocked: "尝试次数过多，请稍后再试。",
       pinUnset: "尚未设置工作人员密码。",
       unlockedMsg: "已在本设备解锁，有效期至 {t}", pickHint: "打开想看的解读页面，点按即可在该页使用套餐（有效期内可开 {n} 页）", pickOne: "可开 1 页：您来自的那一页", noneListed: "暂无开售项目", demoTitle: "解锁演示",
       demoLocked: "选择项目并付款后，示例内容会显示在这里。", demoUnlocked: "这是已解锁项目的示例内容，仅在本设备显示。",
-      slipUsed: "此付款凭证已在本设备解锁过项目。请上传本项目的凭证，或请工作人员协助。",
-      slipDone: "已根据上传的付款凭证解锁。系统尚未向银行核对款项。",
+      slipUsed: "这张付款凭证已在本设备用于解锁过项目。请选择本项目的凭证图片，或请工作人员协助。",
+      slipDone: "已在本机读取付款凭证并解锁。系统尚未向银行核对款项。",
       noPath: "此处尚未开放解锁方式，请联系工作人员。"
     }
   };
 
   const enabled = U.enabled, slipUnlockOn = U.slipUnlockOn;
+  const NAMEKEY = /** @type {Record<string, string>} */ ({ full: "planFull", "single-topic": "planSingle", "bundle-3": "planBundle3", couple: "planCouple",
+    tourist: "planTourist", year: "planYear", plus: "planPlus" });
   /** @param {any} lang */
   const L = lang => (lang === "en" || lang === "zh" ? lang : "th");
+
+  /** the localized name of a package: the shared table (lensiq-rates.js), else this file's own text @param {string} plan @param {any} lang @param {any} [w] */
+  function planName(plan, lang, w) {
+    const l = L(lang); let t = null;
+    try { t = /** @type {any} */ (w || root || {}).LQPrices || (typeof module !== "undefined" && module.exports ? require("./lensiq-rates.js") : null); } catch (e) { t = null; }
+    const n = t && t.NAMES && t.NAMES[l] && t.NAMES[l][(t.LEGACY && t.LEGACY[plan]) || plan];
+    return typeof n === "string" && n ? n : TEXT[l][NAMEKEY[plan]] || plan;
+  }
+  /** hours an unlock lasts on a personal device (LENSIQ_PAY_UNLOCK_HOURS, 1 to 720, default 24: the same rule as the store) @param {any} w */
+  function unlockHours(w) { const n = Number(w && w.LENSIQ_PAY_UNLOCK_HOURS); return !(n > 0) || !Number.isFinite(n) ? 24 : Math.min(720, Math.max(1, n)); }
 
   /** @param {string} plan @param {any} prices */
   function priceState(plan, prices) {
@@ -230,5 +278,5 @@
 
   return { KEY, USED_KEY, PICK_LIMIT: U.PICK_LIMIT, pick: U.pick, picksLeft: U.picksLeft, isPicked: U.isPicked,
     PLANS, LAUNCH, TEXT, PLACEHOLDER_ID, enabled, slipUnlockOn, priceState, priceLabel, idState, qrPayload, makeStore,
-    isUnlocked, unlock, slipUnlock, staffPinOk, makePinGuard, slipFileOk, hashBytes, langOf, pinUsable };
+    isUnlocked, unlock, slipUnlock, staffPinOk, makePinGuard, slipFileOk, hashBytes, langOf, pinUsable, planName, unlockHours };
 });
