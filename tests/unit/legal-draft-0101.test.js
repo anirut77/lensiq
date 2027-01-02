@@ -1,3 +1,6 @@
+// RE-LOCK relock150 (2027-01-02, lane h9 integ-golive-h9-0102, owner approval 2 Jan PARKED 251): L9 "H9 stays parked" (legal.js has no H9 code) becomes "H9 acts only behind
+//   the literal LENSIQ_FORTUNE_PAID === true": the approved H9 code now lives in legal.js. All other L9 pins unchanged.
+//   ~/LENSIQ-field/evals/legal-draft-0101/relock150/REASON.txt
 // RE-LOCK relock130 (2027-01-01, lane legal integ-golive-legal-0101, before the first push): scope corrections of the lane's own new test, no existing test touched: the TH draft
 //   wording is the allowed banner "ฉบับร่าง — รอทนายความตรวจทาน" (accuracy-removal-223 bans "รอทนาย" elsewhere); help.html keeps its byte budget, so it links to terms 9.3
 //   for the channel (no contact span, no owner-values file there); the owner-values template stays unchanged (golive-g2 G4 pins its keys); long lines are wrapped.
@@ -213,7 +216,7 @@ test("L8 privacy: payment rows replaced, unlock keys listed, no provider", () =>
   assert.ok(P.includes("พนักงานไม่ถ่าย ไม่บันทึก ไม่เก็บภาพสลิปไว้") && P.includes("Staff do not photograph, record or keep slip images") && P.includes("工作人员不拍照、不录制、不保存凭证图片"), "booth staff note");
   });
 
-test("L9 isolation: untouched files, no H9 in legal.js, no real value", () => {
+test("L9 isolation: untouched files, H9 only behind the literal switch, no real value", () => {
   const pin = {
     "nav.js": "a845a62e0b65b9957e5bdcfba15b8303a39072ab9e372c1dc0254c347e6fd3f0",
     "lensiq-config.js": "771ec374a7393da5ce4479d7ee3f6c3d4a0ec423caa9cca2e6278ff1de77b626",
@@ -226,6 +229,7 @@ test("L9 isolation: untouched files, no H9 in legal.js, no real value", () => {
   (function walk(d) { for (const e of fs.readdirSync(path.join(ROOT, d), { withFileTypes: true }).sort((a, b) => (a.name < b.name ? -1 : 1))) { const p = d + "/" + e.name; if (e.isDirectory()) walk(p); else files.push(p); } })(".github");
   const all = crypto.createHash("sha256").update(files.map(f => sha(f) + "  " + f).join("\n")).digest("hex");
   assert.equal(all, "dc142b70fb72c3b5fbf047367022f90c38be8b1e6531377aa78916016708de69", ".github unchanged");
-  assert.ok(!/LENSIQ_FORTUNE_PAID|FREE_CLAIMS/.test(read("legal.js")), "H9 stays parked");
+  // relock150: H9 is applied (owner approval 2 Jan 2027); it may only act behind the literal switch (the sentence swap itself is pinned by copyfix-h9-0102)
+  assert.ok(/LENSIQ_FORTUNE_PAID !== true/.test(read("legal.js")), "H9 acts only while LENSIQ_FORTUNE_PAID is a literal true");
   assert.ok(!/LENSIQ_SELLER[\s\S]{0,400}contact/.test(read("lensiq-config.js")), "no owner value in lensiq-config.js");
 });
