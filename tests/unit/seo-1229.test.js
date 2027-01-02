@@ -1,3 +1,6 @@
+// RE-LOCK relock166 (2027-01-02, lane SEO integ-train-seo5-0102, OWNER ORDER: merge train, SEO on top of the golive stack): value-only re-pin caused by the stack combination:
+//   privacy.html size cap 117897 -> 125325 bytes (the legal-draft privacy text, stack relock137; the SEO train does not touch privacy.html); no assertion removed, skipped or loosened.
+//   ~/LENSIQ-field/evals/seo-1229/relock166/REASON.txt
 // RE-LOCK relock93 (2026-12-31, lane S integ-train-seo2-1231, OWNER-APPROVED Tum 31 Dec, PARKED 246): value-only re-pin: nav.js sha prefix a845a62e -> 2cc756db (22 blog pages added to nav.js VISIBILITY, owner-approved 31 Dec, PARKED 246 P1); no assertion changed.
 //   ~/LENSIQ-field/evals/seo-1229/relock93/REASON.txt
 "use strict";
@@ -206,7 +209,7 @@ test("untouched: nav.js bytes, the footer credit and shared scripts / stylesheet
   assert.ok(sha("nav.js").startsWith("2cc756db"), "nav.js sha");
   const MAX = { "lensiq-config.js": 11546, "lensiq-i18n.js": 17049, "lensiq-busy.js": 6112, "i18n/zh-common.js": 25697, "i18n/en-common.js": 28174,
     "i18n/zh-fortune.js": 16549, "i18n/en-fortune.js": 22155, "styles.css": 33775, "fortune-kit.css": 7738, "fortune-theme.css": 13495,
-    "fortune-kit.js": 28073, "privacy.html": 117897 };
+    "fortune-kit.js": 28073, "privacy.html": 125325 };
   for (const [f, n] of Object.entries(MAX)) assert.ok(readFileSync(join(ROOT, f)).length <= n, `${f} grew (${readFileSync(join(ROOT, f)).length} > ${n})`);
   const teamface = read("teamface.html");
   assert.match(teamface, /<title data-i18n="tf\.s\.pagetitle">โหงวเฮ้งทีม — กิจกรรมละลายพฤติกรรม \| LENSIQ<\/title>/, "teamface (off) untouched");
