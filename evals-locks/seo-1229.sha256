@@ -7,3 +7,8 @@ d34d042817e6130748d469e5664ca9512f1da301faa5a3fbb66a087034438966  relock93/tests
 af5398b315565c714b6d2edae03d284bfb22e3784cb621b2c103eca2e67a878b  relock93/REASON.txt
 d34d042817e6130748d469e5664ca9512f1da301faa5a3fbb66a087034438966  tests/unit/seo-1229.test.js  # repo file (same commit as lock 2026-12-31T08:55:54Z; field: ~/LENSIQ-field/evals/seo-1229/relock93/tests/unit/seo-1229.test.js)
 # RE-LOCK relock93 (2026-12-31, lane S integ-train-seo2-1231, OWNER-APPROVED Tum 31 Dec PARKED 246): value-only re-pin: nav.js sha prefix a845a62e -> 2cc756db (22 blog pages added to nav.js VISIBILITY, owner-approved 31 Dec, PARKED 246 P1); no assertion changed. Full reason: ~/LENSIQ-field/evals/seo-1229/relock93/REASON.txt
+# locked 2027-01-02T06:21:15Z (tools/eval-guard.mjs lock, 2 files)
+e666c4532fdb9d19fa899bc80f426fdaef73bb821abc625d2a8312907ad45ab3  relock166/REASON.txt
+db220a18df8872c26769172129736144ac445cdfa530e88e1c774224d8dc0395  relock166/tests/unit/seo-1229.test.js
+db220a18df8872c26769172129736144ac445cdfa530e88e1c774224d8dc0395  tests/unit/seo-1229.test.js  # repo file (same commit as lock 2027-01-02T06:21:15Z; field: ~/LENSIQ-field/evals/seo-1229/relock166/tests/unit/seo-1229.test.js)
+# RE-LOCK relock166 (2027-01-02, lane SEO integ-train-seo5-0102, value-only combination re-pin: privacy.html size cap, legal-draft text on the stack; full reason: ~/LENSIQ-field/evals/seo-1229/relock166/REASON.txt)
