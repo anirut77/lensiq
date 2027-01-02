@@ -239,7 +239,7 @@ class HeadersTest(GuardBase):
         for f in glob.glob(os.path.join(ROOT, "*.html")):
             with open(f, encoding="utf-8") as fh:
                 html = fh.read()
-            self.assertIsNone(re.search(r"<script(?![^>]*\bsrc=)(?![^>]*type=\"application/ld\+json\")[^>]*>\s*\S", html), f)
+            self.assertIsNone(re.search(r"<script(?![^>]*\bsrc=)(?![^>]*\stype=\"application/ld\+json\")[^>]*>\s*\S", html), f)
             self.assertIsNone(re.search(r"\son[a-z]+\s*=\s*[\"']", html), f)
             self.assertNotIn("javascript:", html, f)
 
