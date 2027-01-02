@@ -80,3 +80,8 @@ f189acfcfa011b58707c37d31ca1a8e8dcb92282c1f9e34038fbc6d57f4530ad  relock93/tests
 3dc48870a83ae89e98cbb9b407b84883f7e553fe1d80d1e38f78c5e9c90042ab  relock93/REASON.txt
 f189acfcfa011b58707c37d31ca1a8e8dcb92282c1f9e34038fbc6d57f4530ad  tests/unit/golive-214d-1225.test.js  # repo file (same commit as lock 2026-12-31T08:55:54Z; field: ~/LENSIQ-field/evals/golive-214d-1225/relock93/tests/unit/golive-214d-1225.test.js)
 # RE-LOCK relock93 (2026-12-31, lane S integ-train-seo2-1231, OWNER-APPROVED Tum 31 Dec PARKED 246): value-only re-pin: nav.js sha256 a845a62e... -> 2cc756db... (22 blog pages added to nav.js VISIBILITY, owner-approved 31 Dec, PARKED 246 P1); no assertion changed. Full reason: ~/LENSIQ-field/evals/golive-214d-1225/relock93/REASON.txt
+# locked 2027-01-02T05:56:00Z (tools/eval-guard.mjs lock, 2 files)
+208d5dae6bccd4fbea8cc7483ed6d75cafdc031d7f3f3c7af71a2cb4f05f3804  relock163/REASON.txt
+c934a1a47992f3483a41a12d06748aed6c4dd2de09eb311873803cd3e8ef1191  relock163/tests/unit/golive-214d-1225.test.js
+c934a1a47992f3483a41a12d06748aed6c4dd2de09eb311873803cd3e8ef1191  tests/unit/golive-214d-1225.test.js  # repo file (same commit as lock 2027-01-02T05:56:00Z; field: ~/LENSIQ-field/evals/golive-214d-1225/relock163/tests/unit/golive-214d-1225.test.js)
+# RE-LOCK relock163 (2027-01-02, lane SEO integ-train-seo5-0102, value-only combination re-pin caused by stacking the SEO train on the golive stack; full reason: ~/LENSIQ-field/evals/golive-214d-1225/relock163/REASON.txt)
