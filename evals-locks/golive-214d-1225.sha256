@@ -85,3 +85,13 @@ f189acfcfa011b58707c37d31ca1a8e8dcb92282c1f9e34038fbc6d57f4530ad  tests/unit/gol
 c934a1a47992f3483a41a12d06748aed6c4dd2de09eb311873803cd3e8ef1191  relock163/tests/unit/golive-214d-1225.test.js
 c934a1a47992f3483a41a12d06748aed6c4dd2de09eb311873803cd3e8ef1191  tests/unit/golive-214d-1225.test.js  # repo file (same commit as lock 2027-01-02T05:56:00Z; field: ~/LENSIQ-field/evals/golive-214d-1225/relock163/tests/unit/golive-214d-1225.test.js)
 # RE-LOCK relock163 (2027-01-02, lane SEO integ-train-seo5-0102, value-only combination re-pin caused by stacking the SEO train on the golive stack; full reason: ~/LENSIQ-field/evals/golive-214d-1225/relock163/REASON.txt)
+# locked 2027-01-02T11:25:00Z (tools/eval-guard.mjs lock, 2 files)
+7b3b484eb22af45416fae777305ac2cc54279c1961709fe7f7a76ad7ce487ecd  relock181/REASON.txt
+3afc0a08d5ec53cefbaec791da2db9f32705e368aa5c5782e535f20b5ae6808e  relock181/tests/unit/golive-214d-1225.test.js
+3afc0a08d5ec53cefbaec791da2db9f32705e368aa5c5782e535f20b5ae6808e  tests/unit/golive-214d-1225.test.js  # repo file (same commit as lock 2027-01-02T11:25:00Z; field: ~/LENSIQ-field/evals/golive-214d-1225/relock181/tests/unit/golive-214d-1225.test.js)
+# RE-LOCK relock181 (2027-01-02, lane fix2 integ-train-seo6-0102, owner approval 2 Jan 2027): merge of the SEO train onto stack2 (relock163 header comments + relock174 privacy pin); value-only, no assertion changed.; full reason: ~/LENSIQ-field/evals/golive-214d-1225/relock181/REASON.txt
+# locked 2027-01-02T11:25:17Z (tools/eval-guard.mjs lock, 2 files)
+531fa320d18ca40e08673b0da9622394fc8026079219851bf3f3916b8f5c63fd  relock186/REASON.txt
+46bde2c19952feea02a31e0d5df05f1824b4807b8bd3f7c748ade784fb0b2c69  relock186/tests/unit/golive-214d-1225.test.js
+46bde2c19952feea02a31e0d5df05f1824b4807b8bd3f7c748ade784fb0b2c69  tests/unit/golive-214d-1225.test.js  # repo file (same commit as lock 2027-01-02T11:25:17Z; field: ~/LENSIQ-field/evals/golive-214d-1225/relock186/tests/unit/golive-214d-1225.test.js)
+# RE-LOCK relock186 (2027-01-02, lane fix2 integ-train-seo6-0102): formatting only: the header comment of the merge relock is wrapped to 200 characters (format-check); no code change. full reason: ~/LENSIQ-field/evals/golive-214d-1225/relock186/REASON.txt

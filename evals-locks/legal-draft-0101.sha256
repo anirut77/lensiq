@@ -20,3 +20,13 @@ e45e9c269beb58ce6891f8bc058efefee9f57d21ffb1682d497fc8cae2f85c6f  relock165/REAS
 7cb4663dcadfb2516610fabb2de384ad4828039a56ab91df9942846c64ed6e67  relock165/tests/unit/legal-draft-0101.test.js
 7cb4663dcadfb2516610fabb2de384ad4828039a56ab91df9942846c64ed6e67  tests/unit/legal-draft-0101.test.js  # repo file (same commit as lock 2027-01-02T06:07:56Z; field: ~/LENSIQ-field/evals/legal-draft-0101/relock165/tests/unit/legal-draft-0101.test.js)
 # RE-LOCK relock165 (2027-01-02, lane SEO integ-train-seo5-0102, value-only combination re-pin: nav.js sha, stack test vs SEO train; full reason: ~/LENSIQ-field/evals/legal-draft-0101/relock165/REASON.txt)
+# locked 2027-01-02T11:25:00Z (tools/eval-guard.mjs lock, 2 files)
+97b9beaae12dcf975401f2d9d698c22228fe1ebe4744321ba3041e6486d97cff  relock182/REASON.txt
+b475e95d43b36cb0f263cccc6c07139891c9f188fb209c020266c2573de63ad3  relock182/tests/unit/legal-draft-0101.test.js
+b475e95d43b36cb0f263cccc6c07139891c9f188fb209c020266c2573de63ad3  tests/unit/legal-draft-0101.test.js  # repo file (same commit as lock 2027-01-02T11:25:00Z; field: ~/LENSIQ-field/evals/legal-draft-0101/relock182/tests/unit/legal-draft-0101.test.js)
+# RE-LOCK relock182 (2027-01-02, lane fix2 integ-train-seo6-0102, owner approval 2 Jan 2027): merge of the SEO train onto stack2 (relock165 nav.js pin + relock177 legal.js ?v=8); value-only, no assertion changed.; full reason: ~/LENSIQ-field/evals/legal-draft-0101/relock182/REASON.txt
+# locked 2027-01-02T11:25:17Z (tools/eval-guard.mjs lock, 2 files)
+d026ef622a1af82b448544e5176543a8c52c5e04a0b5dcbcc3d7113e8ec5235b  relock187/REASON.txt
+8c8d664d0453c5b39cd0b1420f6343c1a89e278546f037f727db0584f9a29330  relock187/tests/unit/legal-draft-0101.test.js
+8c8d664d0453c5b39cd0b1420f6343c1a89e278546f037f727db0584f9a29330  tests/unit/legal-draft-0101.test.js  # repo file (same commit as lock 2027-01-02T11:25:17Z; field: ~/LENSIQ-field/evals/legal-draft-0101/relock187/tests/unit/legal-draft-0101.test.js)
+# RE-LOCK relock187 (2027-01-02, lane fix2 integ-train-seo6-0102): formatting only: the header comment of the merge relock is wrapped to 200 characters (format-check); no code change. full reason: ~/LENSIQ-field/evals/legal-draft-0101/relock187/REASON.txt

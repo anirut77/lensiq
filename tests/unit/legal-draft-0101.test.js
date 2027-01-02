@@ -1,3 +1,5 @@
+// RE-LOCK relock182 (2027-01-02, lane fix2 integ-train-seo6-0102, owner approval 2 Jan 2027):
+//   merge of the SEO train onto stack2 (relock165 nav.js pin + relock177 legal.js ?v=8); value-only, no assertion changed.
 // RE-LOCK relock165 (2027-01-02, lane SEO integ-train-seo5-0102, OWNER ORDER: merge train, SEO on top of the golive stack): value-only re-pin caused by the stack combination:
 //   nav.js sha256 a845a62e... -> 2cc756db... (22 blog pages in nav.js VISIBILITY, SEO P1, owner-approved 31 Dec); no assertion removed, skipped or loosened.
 //   ~/LENSIQ-field/evals/legal-draft-0101/relock165/REASON.txt

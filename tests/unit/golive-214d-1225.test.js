@@ -1,3 +1,5 @@
+// RE-LOCK relock181 (2027-01-02, lane fix2 integ-train-seo6-0102, owner approval 2 Jan 2027):
+//   merge of the SEO train onto stack2 (relock163 header comments + relock174 privacy pin); value-only, no assertion changed.
 // RE-LOCK relock174 (2027-01-02, lane fix2 integ-golive-stack2-0102, owner approval 2 Jan 2027, PARKED 255):
 //   value-only re-pin (G7): privacy.html sha256 f4f1354b... -> d6f080ac... (legal.js ?v=7 -> ?v=8).
 // RE-LOCK relock137 (2027-01-01, lane legal integ-golive-legal-0101, OWNER ORDER entry 240 addendum, legal-draft text swap):

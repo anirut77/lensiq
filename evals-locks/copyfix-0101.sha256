@@ -20,3 +20,13 @@ b18f61a937dc946c6d817088d090c160158db849a503d70196d9bbaf90b5c83a  relock164/REAS
 0f7228877c9cd981bb61c28bfde7b7c0281c546880fcb53456d0b929bf74669f  relock164/tests/unit/copyfix-0101.test.js
 0f7228877c9cd981bb61c28bfde7b7c0281c546880fcb53456d0b929bf74669f  tests/unit/copyfix-0101.test.js  # repo file (same commit as lock 2027-01-02T06:07:56Z; field: ~/LENSIQ-field/evals/copyfix-0101/relock164/tests/unit/copyfix-0101.test.js)
 # RE-LOCK relock164 (2027-01-02, lane SEO integ-train-seo5-0102, value-only combination re-pin: nav.js sha, stack test vs SEO train; full reason: ~/LENSIQ-field/evals/copyfix-0101/relock164/REASON.txt)
+# locked 2027-01-02T11:25:00Z (tools/eval-guard.mjs lock, 2 files)
+5f2994798ab91b34d0fb6e3a49a16c16bc733a0f105341487cbef6f4e1d656ca  relock180/REASON.txt
+b6e6713aa135e6d15ea0ceac38a86d5073eb956db419200ce32eb1db4f948402  relock180/tests/unit/copyfix-0101.test.js
+b6e6713aa135e6d15ea0ceac38a86d5073eb956db419200ce32eb1db4f948402  tests/unit/copyfix-0101.test.js  # repo file (same commit as lock 2027-01-02T11:25:00Z; field: ~/LENSIQ-field/evals/copyfix-0101/relock180/tests/unit/copyfix-0101.test.js)
+# RE-LOCK relock180 (2027-01-02, lane fix2 integ-train-seo6-0102, owner approval 2 Jan 2027): merge of the SEO train onto stack2 (relock164 nav.js pin + relock175 privacy pin); value-only, no assertion changed.; full reason: ~/LENSIQ-field/evals/copyfix-0101/relock180/REASON.txt
+# locked 2027-01-02T11:25:17Z (tools/eval-guard.mjs lock, 2 files)
+0e1fda2499b80025b5c82f64decd947f2ff1e46a7e981aacb0c05104aa90d2a9  relock185/REASON.txt
+1d23bd78a2b6182a6e347b84787822b2009c4baa373220172004152c15c571cd  relock185/tests/unit/copyfix-0101.test.js
+1d23bd78a2b6182a6e347b84787822b2009c4baa373220172004152c15c571cd  tests/unit/copyfix-0101.test.js  # repo file (same commit as lock 2027-01-02T11:25:17Z; field: ~/LENSIQ-field/evals/copyfix-0101/relock185/tests/unit/copyfix-0101.test.js)
+# RE-LOCK relock185 (2027-01-02, lane fix2 integ-train-seo6-0102): formatting only: the header comment of the merge relock is wrapped to 200 characters (format-check); no code change. full reason: ~/LENSIQ-field/evals/copyfix-0101/relock185/REASON.txt

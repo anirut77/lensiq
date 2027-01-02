@@ -1,3 +1,4 @@
+// RE-LOCK relock184 (2027-01-02, lane fix2 integ-train-seo6-0102, owner approval 2 Jan 2027): merge onto stack2: help.html pin = current help.html (legal.js ?v=8); value-only.
 // RE-LOCK relock162 (2027-01-02, lane SEO integ-train-seo5-0102, OWNER ORDER: merge train, SEO on top of the golive stack): value-only re-pin caused by the stack combination:
 //   help.html sha256 75c9c9e7... -> ef668626... (the legal-draft text, relock138/139; the SEO train does not touch help.html); no assertion removed, skipped or loosened.
 //   ~/LENSIQ-field/evals/ux-s10e-deck-1213/relock162/REASON.txt
@@ -259,7 +260,7 @@ test("E4 image set 4 (AP LK FS EB SM DY BD) never touches the deck (relock 1: wi
 
 test("E5 switch OFF: zero new requests and zero byte change on the pages; readings untouched", () => {
   const PIN = {
-    "help.html": "ef66862604835b26344927c874ea722e85ff84aeb0589ce827a8d46a0351113a",
+    "help.html": "c1ceb56f940774580a9b65d9d2fbbfe8df37a799c3f6d8cb2a43f954d4a96eb4",
     "fortune.html": "a2a6efffafebc6656c9c13ec2a2cf5d86e07c9209ba265ced6b2b18faa14c238", // relock8 (S23c: ?v of zh-fortune-hub.js only)
     "tarot.html": "05f5151fa60ad620c3932dec3f094742b89a04621d6fe3291ea22a318123a373", // relock8 (S23c: ?v of zh-fortune-tarot.js / zh-kb-siamsee.js only)
     "lek7.html": "6aff5d2b407bd9a4d7b574699e3848264dc060adc701789148c7d88287fa7c33", // relock8 (S23c), relock41 (S72: ?v of lifecal.js only)

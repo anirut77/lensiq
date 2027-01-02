@@ -187,3 +187,8 @@ aa0884a4800972f64f990074c6a774655f94b317e69822fcf15f0b4234006511  tests/unit/ux-
 d21d0ea78d3510eae3145035da817b8b38157675fbe706257b7b5ca9e821d94c  relock161/tests/unit/ux-s10d-deck-1213.test.js
 d21d0ea78d3510eae3145035da817b8b38157675fbe706257b7b5ca9e821d94c  tests/unit/ux-s10d-deck-1213.test.js  # repo file (same commit as lock 2027-01-02T05:56:00Z; field: ~/LENSIQ-field/evals/ux-s10d-deck-1213/relock161/tests/unit/ux-s10d-deck-1213.test.js)
 # RE-LOCK relock161 (2027-01-02, lane SEO integ-train-seo5-0102, value-only combination re-pin caused by stacking the SEO train on the golive stack; full reason: ~/LENSIQ-field/evals/ux-s10d-deck-1213/relock161/REASON.txt)
+# locked 2027-01-02T11:25:00Z (tools/eval-guard.mjs lock, 2 files)
+3386e8d417421c190623170903f1c38839d678d846a5c70697b712fe4b2dd3fc  relock183/REASON.txt
+c62d5d2aaf67413960af159181865566923fb066d9df9b94387ad1fc68e1df5c  relock183/tests/unit/ux-s10d-deck-1213.test.js
+c62d5d2aaf67413960af159181865566923fb066d9df9b94387ad1fc68e1df5c  tests/unit/ux-s10d-deck-1213.test.js  # repo file (same commit as lock 2027-01-02T11:25:00Z; field: ~/LENSIQ-field/evals/ux-s10d-deck-1213/relock183/tests/unit/ux-s10d-deck-1213.test.js)
+# RE-LOCK relock183 (2027-01-02, lane fix2 integ-train-seo6-0102, owner approval 2 Jan 2027): merge onto stack2: help.html pin = current help.html (legal.js ?v=8); value-only.; full reason: ~/LENSIQ-field/evals/ux-s10d-deck-1213/relock183/REASON.txt
