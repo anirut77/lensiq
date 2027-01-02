@@ -15,3 +15,8 @@ d223c2ca5ac502e2210f33f56f12ff4e3115f7283bb39997f34fc682a11ff771  relock175/REAS
 02a571ebd78e462cb038b0ba68eb66555189192d080917ede15aad01589d263c  relock175/tests/unit/copyfix-0101.test.js
 02a571ebd78e462cb038b0ba68eb66555189192d080917ede15aad01589d263c  tests/unit/copyfix-0101.test.js  # repo file (same commit as lock 2027-01-02T11:15:00Z; field: ~/LENSIQ-field/evals/copyfix-0101/relock175/tests/unit/copyfix-0101.test.js)
 # RE-LOCK relock175 (2027-01-02, lane fix2 integ-golive-stack2-0102, owner approval 2 Jan 2027 PARKED 257/255): value-only re-pin: privacy.html sha256 f4f1354b... -> new value after legal.js ?v=7 -> ?v=8 (owner PARKED 255).; full reason: ~/LENSIQ-field/evals/copyfix-0101/relock175/REASON.txt
+# locked 2027-01-02T06:07:56Z (tools/eval-guard.mjs lock, 2 files)
+b18f61a937dc946c6d817088d090c160158db849a503d70196d9bbaf90b5c83a  relock164/REASON.txt
+0f7228877c9cd981bb61c28bfde7b7c0281c546880fcb53456d0b929bf74669f  relock164/tests/unit/copyfix-0101.test.js
+0f7228877c9cd981bb61c28bfde7b7c0281c546880fcb53456d0b929bf74669f  tests/unit/copyfix-0101.test.js  # repo file (same commit as lock 2027-01-02T06:07:56Z; field: ~/LENSIQ-field/evals/copyfix-0101/relock164/tests/unit/copyfix-0101.test.js)
+# RE-LOCK relock164 (2027-01-02, lane SEO integ-train-seo5-0102, value-only combination re-pin: nav.js sha, stack test vs SEO train; full reason: ~/LENSIQ-field/evals/copyfix-0101/relock164/REASON.txt)
