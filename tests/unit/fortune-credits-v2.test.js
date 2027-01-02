@@ -5,6 +5,8 @@
 //   legal.js by sha256 (stripped of ?v=) instead of base + decision 223; the fortune / crisis lines of help.html are still compared with the base.
 //   ~/LENSIQ-field/evals/fortune-credits/v2/relock133/REASON.txt
 "use strict";
+// relock170 (2027-01-02, lane fix2 integ-golive-stack2-0102, builder fixes for diag items 4 and 5): terms.html D5 sha256
+// re-pinned after two one-phrase fixes (zh 8.3 Thai word -> PromptPay; en two-person compatibility&nbsp;result); value-only.
 // tests/unit/fortune-credits-v2.test.js — FIXED TEST SET "fortune-credits__v2" (owner decision 2026-11-18: delete, do not move;
 // supersedes the 2026-11-17 night brief and the v1 set tests/unit/fortune-credits.test.js, whose locked bytes stay in
 // ~/LENSIQ-field/evals/fortune-credits/ and evals-locks/fortune-credits.sha256). Written and locked (~/LENSIQ-field/evals/
@@ -176,7 +178,7 @@ const d5Base = f => {
 // and its sha256 is pinned. No replaced part touches fortune, crisis or help-number text.
 // relock133: sha256 of the ?v=-stripped text after the legal-draft swap (lane legal integ-golive-legal-0101); relock151: legal.js re-pinned for H9
 const D5_0101 = {
-  "terms.html": "a10b26ac6ea11cac4e72369f1b8a353a530335fe3612586cc23a8deb95b78cd5",
+  "terms.html": "2f53bd9a1fd4e02874585706b45e02fadc40427d444245465e49d2da72ef68a6",
   "help.html": "21b43025cd715305f82ff3e198f8f337af46fd754df7248a1ca9a595220b41be",
   "legal.js": "ad6815802d53e30acbcc7d8b6bbd9f8cdb16454418aff709a9f204cabedfa484"
 };
