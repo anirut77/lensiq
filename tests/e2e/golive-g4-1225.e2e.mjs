@@ -11,6 +11,10 @@
 //   F4 a NEW reading still folds to the preview
 //   F5 every switch off: no result frame, no request for it, no fold
 import { assert } from "./cdp.mjs";
+// owner-approved 1 Jan 2027 date-pin (test only): page clock starts 2026-12-31 12:00 Bangkok (the day the values were recorded) and keeps ticking
+const PIN_DATE = `(() => { const R = Date, off = ${Date.parse("2026-12-31T12:00:00+07:00")} - R.now();
+  class F extends R { constructor(...a) { if (a.length === 0) super(R.now() + off); else super(...a); } static now() { return R.now() + off; } }
+  window.Date = F; })();`;
 
 const S = JSON.stringify;
 const sleep = ms => new Promise(r => setTimeout(r, ms));
@@ -42,7 +46,7 @@ const OWNER = `window.LENSIQ_OWNER_VALUES = ${S({ prices: { "single-topic": 1, "
 const TOKEN = `(() => { const t = Date.now(); localStorage.setItem("lq-pay-unlock", JSON.stringify({ full: { m: "staff", at: t, exp: t + 3600000 } })); })()`;
 
 async function openPage(browser, base, name, lang, { ux = true, paid = false } = {}) {
-  const init = [`try { localStorage.setItem("lq-lang", ${S(lang)}); } catch (e) {}`];
+  const init = [PIN_DATE, `try { localStorage.setItem("lq-lang", ${S(lang)}); } catch (e) {}`];
   if (ux) init.push("window.LENSIQ_UX_ON = true;");
   if (paid) init.push("window.LENSIQ_FORTUNE_PAID = true; window.LENSIQ_PAY_ON = true; window.open = () => ({});", OWNER);
   const p = await browser.newPage(null, { isolated: true, initScripts: init });

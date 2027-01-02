@@ -5,3 +5,8 @@
 6032988b6bccec30f99510f132bf66a984c8c6193efe4a59c07e74da5081601a  tests/unit/golive-214cf-1225.test.js  # repo file (same commit as lock 2026-12-25T20:19:44Z; field: ~/LENSIQ-field/evals/golive-214cf-1225/golive-214cf-1225.test.js)
 1f4f4e9e9c3996ec2a554a03d7fa98dc8fd0b0e770134a6fd4d114bf38aaddda  tests/e2e/golive-214cf-1225.e2e.mjs  # repo file (same commit as lock 2026-12-25T20:19:44Z; field: ~/LENSIQ-field/evals/golive-214cf-1225/golive-214cf-1225.e2e.mjs)
 # field only NOTE.txt (lock 2026-12-25T20:19:44Z: no repo file uses it)
+# locked 2027-01-02T03:14:17Z (tools/eval-guard.mjs lock, 2 files)
+99578654a25d1bac8079ce38c211793f07394705cd80d58ddb6c94563ee32781  relock141/REASON.txt
+215368a825473ed9403f30f22c15030707010875e942fb37f9ba836e56e719ab  relock141/golive-214cf-1225.e2e.mjs
+215368a825473ed9403f30f22c15030707010875e942fb37f9ba836e56e719ab  tests/e2e/golive-214cf-1225.e2e.mjs  # repo file (same commit as lock 2027-01-02T03:14:17Z; field: ~/LENSIQ-field/evals/golive-214cf-1225/relock141/golive-214cf-1225.e2e.mjs)
+# RE-LOCK relock141 (2027-01-02, lane integ-fix-datepin2-0102, OWNER-APPROVED Tum 2 Jan 2027, PARKED 254): owner-approved 2 Jan 2027 date pin, test only: page clock pinned to 2026-12-31 in golive-214cf-1225.e2e.mjs (confirmed date dependent); previous lock 1f4f4e9e; full reason: ~/LENSIQ-field/evals/golive-214cf-1225/relock141/REASON.txt

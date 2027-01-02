@@ -7,13 +7,17 @@
 //   P3 no price set for a package: nothing is offered on a reading (a plain not-on-sale line) and the pay page lists nothing
 //   P4 an old ?plan=group link: the pay page chooses nothing and draws no QR
 import { assert } from "./cdp.mjs";
+// owner-approved 1 Jan 2027 date-pin (test only): page clock starts 2026-12-31 12:00 Bangkok (the day the values were recorded) and keeps ticking
+const PIN_DATE = `(() => { const R = Date, off = ${Date.parse("2026-12-31T12:00:00+07:00")} - R.now();
+  class F extends R { constructor(...a) { if (a.length === 0) super(R.now() + off); else super(...a); } static now() { return R.now() + off; } }
+  window.Date = F; })();`;
 
 const S = JSON.stringify;
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 const PRICES = { "single-topic": 10, "full-system": 20, "bundle-3": 40, couple: 50 };
 const SYNTH = `(function(){var b="12345"+"67890"+"12",s=0;for(var i=0;i<12;i++)s+=+b[i]*(13-i);return b+((11-(s%11))%10);})()`;
 const owner = prices => `window.LENSIQ_OWNER_VALUES={promptpayId:${SYNTH},staffPin:"pin-214-test",prices:${S(prices)}};`;
-const init = (prices = PRICES) => ["window.LENSIQ_PAY_ON=true;window.LENSIQ_FORTUNE_PAID=true;", ...(prices ? [owner(prices)] : [])];
+const init = (prices = PRICES) => [PIN_DATE, "window.LENSIQ_PAY_ON=true;window.LENSIQ_FORTUNE_PAID=true;", ...(prices ? [owner(prices)] : [])];
 const token = plan => `(() => { const t = Date.now(), m = JSON.parse(localStorage.getItem("lq-pay-unlock") || "{}"); m[${S(plan)}] = { m: "staff", at: t, exp: t + 86400000 };
   localStorage.setItem("lq-pay-unlock", JSON.stringify(m)); return 1; })()`;
 const SECTIONS = `document.querySelectorAll(".fa-section").length >= 3 && !document.querySelector(".fa-loading, [aria-busy=true] .fa-section")`;

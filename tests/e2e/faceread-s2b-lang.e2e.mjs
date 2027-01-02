@@ -12,6 +12,10 @@
 // its letters (fortune-en.e2e.mjs rule). The test detector (?fakedet) and the seeded synthetic picture of faceread-s2b.e2e.mjs; no person.
 import { assert } from "./cdp.mjs";
 import { DET, PHOTO, SHOWN } from "./faceread-s2b.e2e.mjs";
+// owner-approved 1 Jan 2027 date-pin (test only): page clock starts 2026-12-31 12:00 Bangkok (the day the values were recorded) and keeps ticking
+const PIN_DATE = `(() => { const R = Date, off = ${Date.parse("2026-12-31T12:00:00+07:00")} - R.now();
+  class F extends R { constructor(...a) { if (a.length === 0) super(R.now() + off); else super(...a); } static now() { return R.now() + off; } }
+  window.Date = F; })();`;
 
 const S = JSON.stringify;
 const sleep = ms => new Promise(r => setTimeout(r, ms));
@@ -35,7 +39,7 @@ export const PAGE_FILES = ["*fortune-ai.js*", "*faceread-kb.js*"];
 
 /** open faceread.html?fakedet; requests matching `pats` are held until page.release() */
 export async function open(browser, base, lang, pats) {
-  const page = await browser.newPage(null, { isolated: true, initScripts: [LANG(lang), DET] });
+  const page = await browser.newPage(null, { isolated: true, initScripts: [PIN_DATE, LANG(lang), DET] });
   const held = [];
   page.holding = !!pats.length;
   const off = browser.on(m => {

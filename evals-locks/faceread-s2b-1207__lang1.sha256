@@ -3,3 +3,8 @@
 e208f023d39d0403d5f37808d20d472cb0c5453aae9c3f29633e0a4f79f7824c  NOTE.txt
 7e03517e93b5c8dca27202a8841edd082d8a3a752435a4d95cf32c40528b5dc1  tests/e2e/faceread-s2b-lang.e2e.mjs  # repo file (same commit as lock 2026-12-08T11:01:27Z; field: ~/LENSIQ-field/evals/faceread-s2b-1207/lang1/faceread-s2b-lang.e2e.mjs)
 # field only NOTE.txt (lock 2026-12-08T11:01:27Z: no repo file uses it)
+# locked 2027-01-02T03:14:09Z (tools/eval-guard.mjs lock, 2 files)
+d3fa8625f5bc8c4efb3a0b187c70eb2982475705e93a379ba7d18f10dfda814b  relock140/REASON.txt
+52c87d5401e9705e0f3af0b8c87224e4773d0398b332ec57908c6ab97ab9eb2c  relock140/faceread-s2b-lang.e2e.mjs
+52c87d5401e9705e0f3af0b8c87224e4773d0398b332ec57908c6ab97ab9eb2c  tests/e2e/faceread-s2b-lang.e2e.mjs  # repo file (same commit as lock 2027-01-02T03:14:09Z; field: ~/LENSIQ-field/evals/faceread-s2b-1207/lang1/relock140/faceread-s2b-lang.e2e.mjs)
+# RE-LOCK relock140 (2027-01-02, lane integ-fix-datepin2-0102, OWNER-APPROVED Tum 2 Jan 2027, PARKED 254): owner-approved 2 Jan 2027 date pin, test only: page clock pinned to 2026-12-31 in faceread-s2b-lang.e2e.mjs (confirmed date dependent); previous lock 7e03517e; full reason: ~/LENSIQ-field/evals/faceread-s2b-1207/lang1/relock140/REASON.txt

@@ -6,6 +6,10 @@
 // walk-through 2026-11-16 D-01: the PIN / QR time clock (employee mode) no longer opens the camera on load, so the HR-only
 // checks below wait for the page (LQHR + attendance core) instead of the camera being ready; face checks still open it.
 import { assert, privacyScan } from "./cdp.mjs";
+// owner-approved 1 Jan 2027 date-pin (test only): page clock starts 2026-12-31 12:00 Bangkok (the day the values were recorded) and keeps ticking
+const PIN_DATE = `(() => { const R = Date, off = ${Date.parse("2026-12-31T12:00:00+07:00")} - R.now();
+  class F extends R { constructor(...a) { if (a.length === 0) super(R.now() + off); else super(...a); } static now() { return R.now() + off; } }
+  window.Date = F; })();`;
 
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 const D = v => Array.from({ length: 128 }, (_, k) => +(Math.sin(k * v) * 0.1).toFixed(5));
@@ -27,7 +31,7 @@ const FACE = (x, who) => ({ x, y: 0.3, w: 0.2, h: 0.3, who });
 export default async function ({ base, launch, check, fakeCams }) {
   const browser = await launch();
   try {
-    const page = await browser.newPage(null, { initScripts: [fakeCams, HOOKS] });
+    const page = await browser.newPage(null, { initScripts: [PIN_DATE, fakeCams, HOOKS] });
     const url = `${base}/attendance.html?mode=training&cpu&fakedet`;
     await page.goto(url);
     await page.evaluate(p => { localStorage.clear(); sessionStorage.clear(); localStorage.setItem("att-people", JSON.stringify(p)); }, PEOPLE);
@@ -276,7 +280,7 @@ export default async function ({ base, launch, check, fakeCams }) {
     await page.close();
 
     await check("phones 320 / 360 / 390: no horizontal overflow, HR controls >= 44 px", async () => {
-      const p = await browser.newPage(null, { initScripts: [fakeCams, HOOKS] });
+      const p = await browser.newPage(null, { initScripts: [PIN_DATE, fakeCams, HOOKS] });
       for (const w of [320, 360, 390]) {
         await p.send("Emulation.setDeviceMetricsOverride", { width: w, height: 800, deviceScaleFactor: 2, mobile: true });
         await p.goto(`${base}/attendance.html?cpu&fakedet&mode=employee&lang=th`);
