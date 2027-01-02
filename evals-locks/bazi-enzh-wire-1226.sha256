@@ -23,3 +23,8 @@ c887bb2ad1d23e95266a938a22fd4d1c041bef8578d0192d253cfe215ec50d54  relock93/tests
 1b41aa23d0317cd76fb4d8e7ae7166d460133d042663b81fc196277cf7aa4f62  relock93/REASON.txt
 c887bb2ad1d23e95266a938a22fd4d1c041bef8578d0192d253cfe215ec50d54  tests/unit/bazi-enzh-wire-1226.test.js  # repo file (same commit as lock 2026-12-31T08:55:50Z; field: ~/LENSIQ-field/evals/bazi-enzh-wire-1226/relock93/tests/unit/bazi-enzh-wire-1226.test.js)
 # RE-LOCK relock93 (2026-12-31, lane S integ-train-seo2-1231, OWNER-APPROVED Tum 31 Dec PARKED 246): value-only re-pin: nav.js sha (PARKED 246 P1) and bazi.html sha (SEO-1229, relock91 value) on top of main's relock92 test; no assertion changed. Full reason: ~/LENSIQ-field/evals/bazi-enzh-wire-1226/relock93/REASON.txt
+# locked 2027-01-02T05:56:00Z (tools/eval-guard.mjs lock, 2 files)
+d41d839726cbe5b891e1105c0be56e14271c7888258d0494b485b30f42a194cc  relock160/REASON.txt
+3405c6b1a82c42a899d0f48991a59ff18cb6e89b91b4be0629898d195f74b7c6  relock160/tests/unit/bazi-enzh-wire-1226.test.js
+3405c6b1a82c42a899d0f48991a59ff18cb6e89b91b4be0629898d195f74b7c6  tests/unit/bazi-enzh-wire-1226.test.js  # repo file (same commit as lock 2027-01-02T05:56:00Z; field: ~/LENSIQ-field/evals/bazi-enzh-wire-1226/relock160/tests/unit/bazi-enzh-wire-1226.test.js)
+# RE-LOCK relock160 (2027-01-02, lane SEO integ-train-seo5-0102, value-only combination re-pin caused by stacking the SEO train on the golive stack; full reason: ~/LENSIQ-field/evals/bazi-enzh-wire-1226/relock160/REASON.txt)

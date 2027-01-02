@@ -1,3 +1,6 @@
+// RE-LOCK relock161 (2027-01-02, lane SEO integ-train-seo5-0102, OWNER ORDER: merge train, SEO on top of the golive stack): value-only re-pin caused by the stack combination:
+//   help.html sha256 75c9c9e7... -> ef668626... (the legal-draft text, relock138/139; the SEO train does not touch help.html); no assertion removed, skipped or loosened.
+//   ~/LENSIQ-field/evals/ux-s10d-deck-1213/relock161/REASON.txt
 // RE-LOCK relock138 (2027-01-01, lane legal integ-golive-legal-0101, OWNER ORDER entry 240 addendum, legal-draft text swap):
 //   value-only re-pin: sha256 of help.html 75c9c9e7... -> ef668626...; no assertion removed, skipped or loosened.
 //   ~/LENSIQ-field/evals/ux-s10d-deck-1213/relock138/REASON.txt
@@ -208,7 +211,7 @@ test("D3 G05-G11 encoded (540 / 1080, AVIF + WebP + JPEG), wired as the cat-page
 
 test("D4 switch OFF: budget pages and cat-* pages keep their bytes; MODULES as on main (?v=1 pinned); nav.js / build-site untouched", () => {
   const PIN = {
-    "help.html": "75c9c9e7227206170a7483c31f7fa51c2e392d5673491ddc1832f48fbbc9eafd",
+    "help.html": "ef66862604835b26344927c874ea722e85ff84aeb0589ce827a8d46a0351113a",
     "fortune.html": "a2a6efffafebc6656c9c13ec2a2cf5d86e07c9209ba265ced6b2b18faa14c238", // relock7 (S23c: ?v of zh-fortune-hub.js only)
     "tarot.html": "05f5151fa60ad620c3932dec3f094742b89a04621d6fe3291ea22a318123a373", // relock7 (S23c: ?v of zh-fortune-tarot.js / zh-kb-siamsee.js only)
     "lek7.html": "6aff5d2b407bd9a4d7b574699e3848264dc060adc701789148c7d88287fa7c33", // relock7 (S23c), relock34 (S72: ?v of lifecal.js only)
