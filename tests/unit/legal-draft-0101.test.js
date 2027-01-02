@@ -1,3 +1,6 @@
+// RE-LOCK relock165 (2027-01-02, lane SEO integ-train-seo5-0102, OWNER ORDER: merge train, SEO on top of the golive stack): value-only re-pin caused by the stack combination:
+//   nav.js sha256 a845a62e... -> 2cc756db... (22 blog pages in nav.js VISIBILITY, SEO P1, owner-approved 31 Dec); no assertion removed, skipped or loosened.
+//   ~/LENSIQ-field/evals/legal-draft-0101/relock165/REASON.txt
 // RE-LOCK relock150 (2027-01-02, lane h9 integ-golive-h9-0102, owner approval 2 Jan PARKED 251): L9 "H9 stays parked" (legal.js has no H9 code) becomes "H9 acts only behind
 //   the literal LENSIQ_FORTUNE_PAID === true": the approved H9 code now lives in legal.js. All other L9 pins unchanged.
 //   ~/LENSIQ-field/evals/legal-draft-0101/relock150/REASON.txt
@@ -218,7 +221,7 @@ test("L8 privacy: payment rows replaced, unlock keys listed, no provider", () =>
 
 test("L9 isolation: untouched files, H9 only behind the literal switch, no real value", () => {
   const pin = {
-    "nav.js": "a845a62e0b65b9957e5bdcfba15b8303a39072ab9e372c1dc0254c347e6fd3f0",
+    "nav.js": "2cc756dbfd3d60d4d63833266a9fc64a869214710a0e48f9dabcfe195b1b1d5e",
     "lensiq-config.js": "771ec374a7393da5ce4479d7ee3f6c3d4a0ec423caa9cca2e6278ff1de77b626",
     "tools/build-site.mjs": "2f38193ca3c5a1f5206d49924fc12a01ef1e741a61dff8a62e6dd1374fadd557",
     "CLAUDE.md": "13a8acb91c4752d144725278e96b317f9aa9abbb1cd56d4302e3646cdceb0687",
