@@ -1,3 +1,4 @@
+// RE-LOCK relock173 (2027-01-02, lane fix2 integ-golive-stack2-0102, owner approval 2 Jan 2027, PARKED 257 (2)): pending-wording count r.pend >= 3 -> >= 2 (help.html lost its third pending span).
 // tests/e2e/commercial.e2e.mjs — round 11 commercial + mobile pages, no network (the API Worker is a fetch stub):
 //   1. report.html without an API: full sample reports (basic / compatibility / 12-month annual), print button, 中文 + EN
 //   2. report.html with billing on (mocked Worker, member signed in): POST /api/me/entitlements/use BEFORE the report is
@@ -130,7 +131,7 @@ export default async function ({ base, launch, check }) {
         assert(!r.raw.length, `${lang} ${p}: raw placeholders ${r.raw.join(" ")}`);
         assert(r.demo, `${lang} ${p}: demo notice shown`);
         assert(r.over <= 0 && r.tbl <= 0, `${lang} ${p}: overflow page ${r.over} table ${r.tbl}`);
-        assert(r.pend >= 3, `${lang} ${p}: neutral pending wording`);
+        assert(r.pend >= 2, `${lang} ${p}: neutral pending wording`);
       }
       await page.send("Emulation.clearDeviceMetricsOverride", {});
     });

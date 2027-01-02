@@ -73,3 +73,8 @@ ec0d6c2a9b483e7215235192baa8596cad572e2a480d47801b56c87f407cc418  tests/unit/bac
 22ab9c1616200e06a4555463522de543325b2483cd1cc11e2e1e5b1e93f3c3d8  tests/unit/deploy-tools.test.js  # repo file (same commit as lock 2026-12-18T13:32:58Z; field: ~/LENSIQ-field/evals/leads/relock2/tests/unit/deploy-tools.test.js)
 # field only relock2/REASON.txt (lock 2026-12-18T13:32:58Z: no repo file uses it)
 # RE-LOCK relock2 (lock above, 2026-12-18, branch beta-s38e-1218, owner entry 176 with 158 / 173): deploy-tools B0 missing template keys = exactly the 7 default-valued vars, values pinned; reason ~/LENSIQ-field/evals/leads/relock2/REASON.txt
+# locked 2027-01-02T11:14:59Z (tools/eval-guard.mjs lock, 2 files)
+e876a935ad3ef4ca3a8cd3f5a7a1fa3bbc258a0bfeac9771c48b4c76db6c8075  relock173/REASON.txt
+c98ae20db5a05766501b099e7f390efc8a40d1cd6047896e5551166b19424f90  relock173/tests/e2e/commercial.e2e.mjs
+c98ae20db5a05766501b099e7f390efc8a40d1cd6047896e5551166b19424f90  tests/e2e/commercial.e2e.mjs  # repo file (same commit as lock 2027-01-02T11:14:59Z; field: ~/LENSIQ-field/evals/leads/relock173/tests/e2e/commercial.e2e.mjs)
+# RE-LOCK relock173 (2027-01-02, lane fix2 integ-golive-stack2-0102, owner approval 2 Jan 2027 PARKED 257/255): line 133 pending-wording count: r.pend >= 3 -> r.pend >= 2 (help.html lost its third pending span when the refund fallba; full reason: ~/LENSIQ-field/evals/leads/relock173/REASON.txt

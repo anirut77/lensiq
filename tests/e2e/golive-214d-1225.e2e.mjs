@@ -1,3 +1,5 @@
+// RE-LOCK relock174 (2027-01-02, lane fix2 integ-golive-stack2-0102, owner approval 2 Jan 2027, PARKED 257 (3)):
+//   set-up only: ON gains TEST-ONLY fake owner prices so the H10 buy button is drawn; no assertion changed.
 // RE-LOCK relock2 (2026-12-25, test defect, product unchanged): open() now gives every page its own browser context (isolated: true); before,
 // C2's unlock and C5's lq-beta flag stayed in the shared profile and reached the next checks; C5 counted the cpResult section fortune-deep adds under ?beta=1 as a category, it now
 // compares the seven category ids. No assertion weakened.
@@ -23,7 +25,7 @@ const S = JSON.stringify;
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 const HTML_LANG = { th: "th", en: "en", zh: "zh-Hans" };
 const A = { d: 14, m: 2, y: 1988, t: "07:30", nick: "Ann" }, B = { d: 3, m: 9, y: 2535, t: "", nick: "Ben" };
-const ON = "window.LENSIQ_FORTUNE_PAID = true;";
+const ON = "window.LENSIQ_FORTUNE_PAID = true; window.LENSIQ_OWNER_VALUES = { prices: { \"single-topic\": 1, \"full-system\": 2, \"bundle-3\": 3, couple: 4, tourist: 5 } };";
 const PAY = "window.LENSIQ_PAY_ON = true;";
 const unlockWith = (...plans) => `try { var __t = Date.now(), __m = {};
   ${S(plans)}.forEach(function (p) { __m[p] = { m: "staff", at: __t, exp: __t + 3600000 }; });

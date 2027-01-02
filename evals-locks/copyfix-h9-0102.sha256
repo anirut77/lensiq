@@ -1,2 +1,7 @@
 # locked 2027-01-02T03:14:03Z (tools/eval-guard.mjs lock, 1 file)
 20c61137832d002bdf40bb2bac2f6f60435e6a23b4235237caa8f3f35ba1ae86  tests/unit/copyfix-h9-0102.test.js
+# locked 2027-01-02T11:15:00Z (tools/eval-guard.mjs lock, 2 files)
+bcb853ea3a0b5592bf8469159d9c6d382e0ce881a42aaddb62703f9e27716a25  relock176/REASON.txt
+8df03db70cc0fc30492b8118d579cfdacb6d90de4f4eef2f6c3af787945117f8  relock176/tests/unit/copyfix-h9-0102.test.js
+8df03db70cc0fc30492b8118d579cfdacb6d90de4f4eef2f6c3af787945117f8  tests/unit/copyfix-h9-0102.test.js  # repo file (same commit as lock 2027-01-02T11:15:00Z; field: ~/LENSIQ-field/evals/copyfix-h9-0102/relock176/tests/unit/copyfix-h9-0102.test.js)
+# RE-LOCK relock176 (2027-01-02, lane fix2 integ-golive-stack2-0102, owner approval 2 Jan 2027 PARKED 257/255): value-only re-pin: the one legal.js version on help / terms / privacy 'legal.js?v=7' -> 'legal.js?v=8' (owner PARKED 255; full reason: ~/LENSIQ-field/evals/copyfix-h9-0102/relock176/REASON.txt

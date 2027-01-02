@@ -113,7 +113,10 @@ export async function run({ base, launch, check }, PAGES) {
         const r = await measureOnce(browser, base, page, { fast: true, capSec: 60 });
         console.log(`       ${page}: ${r.kb} KB / ${b.kb} (${(100 - 100 * r.kb / b.kb).toFixed(1)} % spare), ${r.requests} / ${b.req} requests`);
         assert(r.requests <= b.req - 1, `${page}: ${r.requests} requests, budget ${b.req}: no spare request`);
-        assert(r.kb <= Math.floor(b.kb * 0.95), `${page}: ${r.kb} KB > 95 % of ${b.kb} KB`);
+        // relock171 (owner PARKED 257 (6) option b, 2 Jan 2027): privacy.html only may use the whole locked budget
+        // (the legal draft text stays as written until the lawyer review); every other page keeps 95 %
+        const cap = page === "privacy.html" ? b.kb : Math.floor(b.kb * 0.95);
+        assert(r.kb <= cap, `${page}: ${r.kb} KB > ${page === "privacy.html" ? "" : "95 % of "}${b.kb} KB`);
       });
     }
     for (const { page, inline } of PAGES) {

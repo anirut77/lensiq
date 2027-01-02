@@ -10,3 +10,8 @@ d35af5ed8f9598dc80eded1d18592dbceec2e712e3a87b63e31acaa44aa19eb0  relock150/REAS
 9684b0d7221e652bd32d6f8dfcce8809c3178796c4fb33485ea33d4b134b6542  relock150/tests/unit/legal-draft-0101.test.js
 9684b0d7221e652bd32d6f8dfcce8809c3178796c4fb33485ea33d4b134b6542  tests/unit/legal-draft-0101.test.js  # repo file (same commit as lock 2027-01-02T03:15:27Z; field: ~/LENSIQ-field/evals/legal-draft-0101/relock150/tests/unit/legal-draft-0101.test.js)
 # RE-LOCK relock150 (2027-01-02, lane h9 integ-golive-h9-0102, owner approval PARKED 251): L9 'H9 stays parked' becomes 'H9 only behind the literal switch' (H9 applied); full reason: ~/LENSIQ-field/evals/legal-draft-0101/relock150/REASON.txt
+# locked 2027-01-02T11:15:00Z (tools/eval-guard.mjs lock, 2 files)
+9bc2dab86374b77f5177ea26e746991c6792d4e9ab2c233764b8449010ae7d59  relock177/REASON.txt
+98b2b2f4705ada3eb690c2f569b6d2451dd8d47664afa04265ade86ee9f316c3  relock177/tests/unit/legal-draft-0101.test.js
+98b2b2f4705ada3eb690c2f569b6d2451dd8d47664afa04265ade86ee9f316c3  tests/unit/legal-draft-0101.test.js  # repo file (same commit as lock 2027-01-02T11:15:00Z; field: ~/LENSIQ-field/evals/legal-draft-0101/relock177/tests/unit/legal-draft-0101.test.js)
+# RE-LOCK relock177 (2027-01-02, lane fix2 integ-golive-stack2-0102, owner approval 2 Jan 2027 PARKED 257/255): value-only re-pin: legal.js?v=7 -> legal.js?v=8 (L6 wiring, two places) (owner PARKED 255).; full reason: ~/LENSIQ-field/evals/legal-draft-0101/relock177/REASON.txt

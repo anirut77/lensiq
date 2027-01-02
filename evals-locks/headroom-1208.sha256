@@ -21,3 +21,8 @@ e46319a953c4a69a8325070fb10eb470915aeda64187d664cc89144b1b8e1332  tests/unit/hea
 8db59d5e2eddc869e5ba4eeafd81133d44917e6cd8bdc93ddabf1f0101bae56d  groupC/NOTE.txt
 5e0becca9fdae3f11a620d8de0922bd7fa80c711cae5a7fed419eb7165c88b87  tests/e2e/headroom-1208-kit.mjs  # repo file (same commit as lock 2026-12-11T08:01:00Z; field: ~/LENSIQ-field/evals/headroom-1208/groupC/headroom-1208-kit.mjs)
 # field only groupC/NOTE.txt (lock 2026-12-11T08:01:00Z: no repo file uses it)
+# locked 2027-01-02T11:14:59Z (tools/eval-guard.mjs lock, 2 files)
+80dbe52f30a2b5dc55517838f0e83d71754d84d3ee15346b1aab2416e48cdc9e  relock171/REASON.txt
+2b0101fc5e5ba9f383b2f3380df878eaa4c4b7f0a40e1ad27c61abbbc1f631cd  relock171/tests/e2e/headroom-1208-kit.mjs
+2b0101fc5e5ba9f383b2f3380df878eaa4c4b7f0a40e1ad27c61abbbc1f631cd  tests/e2e/headroom-1208-kit.mjs  # repo file (same commit as lock 2027-01-02T11:14:59Z; field: ~/LENSIQ-field/evals/headroom-1208/relock171/tests/e2e/headroom-1208-kit.mjs)
+# RE-LOCK relock171 (2027-01-02, lane fix2 integ-golive-stack2-0102, owner approval 2 Jan 2027 PARKED 257/255): headroom rule H1 relaxed for privacy.html only (it may use the whole locked 440 KB budget instead of 95 %); every other; full reason: ~/LENSIQ-field/evals/headroom-1208/relock171/REASON.txt

@@ -1,3 +1,4 @@
+// RE-LOCK relock176 (2027-01-02, lane fix2 integ-golive-stack2-0102, owner approval 2 Jan 2027, PARKED 255): value-only re-pin: the one legal.js version is now ?v=8 (was ?v=7).
 "use strict";
 // tests/unit/copyfix-h9-0102.test.js - FIXED TEST SET, lane h9 (owner approval 2 Jan 2027, PARKED 251: apply H9). Written and locked
 // (evals-locks/copyfix-h9-0102.sha256) BEFORE the legal.js change. Fake DOM only; no network; every shipped switch stays off.
@@ -72,7 +73,7 @@ test("H9c no new legal claim in the replacement text", () => {
 });
 
 test("H9d isolation", () => {
-  for (const f of ["help.html", "terms.html", "privacy.html"]) assert.equal((read(f).match(/src="legal\.js\?v=\d+"/g) || []).join(), 'src="legal.js?v=7"', f);
+  for (const f of ["help.html", "terms.html", "privacy.html"]) assert.equal((read(f).match(/src="legal\.js\?v=\d+"/g) || []).join(), 'src="legal.js?v=8"', f);
   assert.ok(!/FREE_CLAIMS/.test(read("nav.js") + read("tools/build-site.mjs") + read("lensiq-config.js")), "the swap lives in legal.js only");
   assert.match(read("lensiq-config.js"), /window\.LENSIQ_FORTUNE_PAID = window\.LENSIQ_FORTUNE_PAID === true;/, "the switch is still only a literal true (off as shipped)");
 });

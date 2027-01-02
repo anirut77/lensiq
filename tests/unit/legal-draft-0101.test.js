@@ -1,3 +1,4 @@
+// RE-LOCK relock177 (2027-01-02, lane fix2 integ-golive-stack2-0102, owner approval 2 Jan 2027, PARKED 255): value-only re-pin: legal.js ?v=7 -> ?v=8 (L6 wiring).
 // RE-LOCK relock150 (2027-01-02, lane h9 integ-golive-h9-0102, owner approval 2 Jan PARKED 251): L9 "H9 stays parked" (legal.js has no H9 code) becomes "H9 acts only behind
 //   the literal LENSIQ_FORTUNE_PAID === true": the approved H9 code now lives in legal.js. All other L9 pins unchanged.
 //   ~/LENSIQ-field/evals/legal-draft-0101/relock150/REASON.txt
@@ -174,13 +175,13 @@ test("L5 tools/owner-values.mjs: contactUrl / contactText are validated, written
 });
 
 test("L6 wiring: terms + help load the owner values before legal.js; privacy does not; one legal.js version everywhere", () => {
-  const a = T.indexOf('<script src="lensiq-owner-values.js?v=1"></script>'), b = T.indexOf('<script src="legal.js?v=7"></script>');
+  const a = T.indexOf('<script src="lensiq-owner-values.js?v=1"></script>'), b = T.indexOf('<script src="legal.js?v=8"></script>');
   assert.ok(a > 0 && b > a, "terms.html: owner values before legal.js");
   assert.ok(!P.includes("lensiq-owner-values.js"), "privacy.html keeps its request budget (19 of 19)");
   assert.ok(!H.includes("lensiq-owner-values.js"), "help.html keeps its byte budget (400 of 400 KB): no extra file");
   assert.ok(H.length < 59331 + 200, "help.html does not grow (its S1 headroom is about 1 KB)");
   for (const f of ["terms.html", "help.html", "privacy.html", "camera-notice.html"]) {
-    assert.equal((read(f).match(/src="legal\.js\?v=\d+"/g) || []).join(), 'src="legal.js?v=7"', f);
+    assert.equal((read(f).match(/src="legal\.js\?v=\d+"/g) || []).join(), 'src="legal.js?v=8"', f);
   }
 });
 

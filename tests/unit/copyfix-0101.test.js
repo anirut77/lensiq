@@ -1,3 +1,4 @@
+// RE-LOCK relock175 (2027-01-02, lane fix2 integ-golive-stack2-0102, owner approval 2 Jan 2027, PARKED 255): value-only re-pin: privacy.html sha256 f4f1354b... -> d6f080ac... (legal.js ?v=7 -> ?v=8).
 // RE-LOCK relock136 (2027-01-01, lane legal integ-golive-legal-0101, OWNER ORDER entry 240 addendum, legal-draft text swap):
 //   value-only re-pin: sha256 of privacy.html ea960132... -> f4f1354b...; no assertion removed, skipped or loosened.
 //   ~/LENSIQ-field/evals/copyfix-0101/relock136/REASON.txt
@@ -292,7 +293,7 @@ test("S isolation and size caps", () => {
   assert.equal(sha("nav.js"), "a845a62e0b65b9957e5bdcfba15b8303a39072ab9e372c1dc0254c347e6fd3f0", "nav.js bytes as on main");
   assert.equal(sha("lensiq-config.js"), "771ec374a7393da5ce4479d7ee3f6c3d4a0ec423caa9cca2e6278ff1de77b626", "lensiq-config.js (shared) unchanged");
   assert.equal(sha("lensiq-pay-unlock.js"), "358136b936174fda00726ef07ec0ba84f7ed83cc4236c2570839cc980dcf6866", "lensiq-pay-unlock.js (reading pages) unchanged");
-  assert.equal(sha("privacy.html"), "f4f1354b6e4cf0eb13e84119614cdd2c6c703b1fd2ffbc6d97a773ecce5f2fb9", "privacy.html (near its S1 limit) unchanged");
+  assert.equal(sha("privacy.html"), "d6f080ac1d9b09e6b0114267465c99003f0c15432e0a94f7c9d3f1e3c6cb2b57", "privacy.html (near its S1 limit) unchanged");
   assert.ok(Buffer.byteLength(read("lensiq-gate-pack.js")) < 12000, "the gate stays a small file");
   for (const f of ["pay.js", "lensiq-pay.js", "pay-booth.js", "lensiq-gate-pack.js", "lensiq-rates.js", "legal.js", "fortune-paid.js"])
     read(f).split("\n").forEach((ln, i) => { if (ln.length > 400) assert.fail(f + ":" + (i + 1) + " is " + ln.length + " chars"); });

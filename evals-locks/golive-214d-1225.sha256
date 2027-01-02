@@ -61,3 +61,17 @@ b5b1d77b9062ce8d5b95568878d15d3a0df0fb28f29bfa91399f658a403007d2  tests/unit/gol
 580b6c6cc9e1b693b320d573dd7141f6bfe78fc6e83867a1cae6b96e4fc84a8d  relock137/tests/unit/golive-214d-1225.test.js
 580b6c6cc9e1b693b320d573dd7141f6bfe78fc6e83867a1cae6b96e4fc84a8d  tests/unit/golive-214d-1225.test.js  # repo file (same commit as lock 2027-01-01T09:27:10Z; field: ~/LENSIQ-field/evals/golive-214d-1225/relock137/tests/unit/golive-214d-1225.test.js)
 # RE-LOCK relock137 (2027-01-01, lane legal integ-golive-legal-0101, OWNER ORDER entry 240 addendum): value-only re-pin: sha256 of privacy.html; supersedes the uncommitted field-only relock with the same values; full reason: ~/LENSIQ-field/evals/golive-214d-1225/relock137/REASON.txt
+# locked 2027-01-02T11:15:00Z (tools/eval-guard.mjs lock, 3 files)
+d797733d8d8e2e5b2abcc72c18df4a4ac1b0849df57bbbb2da479d336a51b9c3  relock174/REASON.txt
+974626dcb2ba832ea62a4bf6492b4050c640a34a23a4c1eb1b1817f8d6624510  relock174/tests/e2e/golive-214d-1225.e2e.mjs
+2e7f833a1baa4b5f9a2221fd66a5e8026aff792ef45aeeab302b7a9991b57bd3  relock174/tests/unit/golive-214d-1225.test.js
+974626dcb2ba832ea62a4bf6492b4050c640a34a23a4c1eb1b1817f8d6624510  tests/e2e/golive-214d-1225.e2e.mjs  # repo file (same commit as lock 2027-01-02T11:15:00Z; field: ~/LENSIQ-field/evals/golive-214d-1225/relock174/tests/e2e/golive-214d-1225.e2e.mjs)
+2e7f833a1baa4b5f9a2221fd66a5e8026aff792ef45aeeab302b7a9991b57bd3  tests/unit/golive-214d-1225.test.js  # repo file (same commit as lock 2027-01-02T11:15:00Z; field: ~/LENSIQ-field/evals/golive-214d-1225/relock174/tests/unit/golive-214d-1225.test.js)
+# RE-LOCK relock174 (2027-01-02, lane fix2 integ-golive-stack2-0102, owner approval 2 Jan 2027 PARKED 257/255): e2e: set-up only, ON gains window.LENSIQ_OWNER_VALUES with TEST-ONLY fake prices (1..5, never real) so the H10 buy butto; full reason: ~/LENSIQ-field/evals/golive-214d-1225/relock174/REASON.txt
+# locked 2027-01-02T11:15:38Z (tools/eval-guard.mjs lock, 3 files)
+8004b30079f5df7fb9359b8a7780b7a2651da94435a703d8e08fdd389b139e49  relock191/REASON.txt
+e9257d51f255363350f659eabda8de4e685cbd1e38b8bcf6bbe520056517774a  relock191/tests/e2e/golive-214d-1225.e2e.mjs
+fdb550a3a98caf0e4f82ecbc42dde476d1ad209f47a0f1c7ac5d41091a57dc2b  relock191/tests/unit/golive-214d-1225.test.js
+e9257d51f255363350f659eabda8de4e685cbd1e38b8bcf6bbe520056517774a  tests/e2e/golive-214d-1225.e2e.mjs  # repo file (same commit as lock 2027-01-02T11:15:38Z; field: ~/LENSIQ-field/evals/golive-214d-1225/relock191/tests/e2e/golive-214d-1225.e2e.mjs)
+fdb550a3a98caf0e4f82ecbc42dde476d1ad209f47a0f1c7ac5d41091a57dc2b  tests/unit/golive-214d-1225.test.js  # repo file (same commit as lock 2027-01-02T11:15:38Z; field: ~/LENSIQ-field/evals/golive-214d-1225/relock191/tests/unit/golive-214d-1225.test.js)
+# RE-LOCK relock191 (2027-01-02, lane fix2 integ-golive-stack2-0102, owner approval 2 Jan 2027 PARKED 257/255): formatting only: the relock174 header comments of the e2e and the unit test are wrapped to 200 characters (format-check); full reason: ~/LENSIQ-field/evals/golive-214d-1225/relock191/REASON.txt

@@ -1,3 +1,4 @@
+// RE-LOCK relock178 (2027-01-02, lane fix2 integ-golive-stack2-0102, owner approval 2 Jan 2027, PARKED 255): value-only re-pin (D4): help.html sha256 ef668626... -> c1ceb56f... (legal.js ?v=8).
 // RE-LOCK relock138 (2027-01-01, lane legal integ-golive-legal-0101, OWNER ORDER entry 240 addendum, legal-draft text swap):
 //   value-only re-pin: sha256 of help.html 75c9c9e7... -> ef668626...; no assertion removed, skipped or loosened.
 //   ~/LENSIQ-field/evals/ux-s10d-deck-1213/relock138/REASON.txt
@@ -204,7 +205,7 @@ test("D3 G05-G11 encoded (540 / 1080, AVIF + WebP + JPEG), wired as the cat-page
 
 test("D4 switch OFF: budget pages and cat-* pages keep their bytes; MODULES as on main (?v=1 pinned); nav.js / build-site untouched", () => {
   const PIN = {
-    "help.html": "ef66862604835b26344927c874ea722e85ff84aeb0589ce827a8d46a0351113a",
+    "help.html": "c1ceb56f940774580a9b65d9d2fbbfe8df37a799c3f6d8cb2a43f954d4a96eb4",
     "fortune.html": "fdd7295f2541c625eb1822bd611530c5f867da0fd3a3ec5bc7d73123e4a152c7", // relock7 (S23c: ?v of zh-fortune-hub.js only)
     "tarot.html": "8493d61002eda829b6b469db6396cdacbaee27c0eee8b09423b6bfe810e398e4", // relock7 (S23c: ?v of zh-fortune-tarot.js / zh-kb-siamsee.js only)
     "lek7.html": "1409670031b625436d381806e7ea6ab36f7873df6daf0aad319eee802f6daa93", // relock7 (S23c), relock34 (S72: ?v of lifecal.js only)

@@ -1,3 +1,5 @@
+// RE-LOCK relock172 (2027-01-02, lane fix2 integ-golive-stack2-0102, owner approval 2 Jan 2027, PARKED 257 (1)):
+//   S2 pin=false: wait for [data-pay="no-path"] and assert no QR (copyfix H1 checks unlock methods before the QR).
 // tests/e2e/pay-s61c-1223.e2e.mjs — FIXED TEST SET, slot S61c (owner entry 202): a customer SLIP UPLOAD unlocks (honour-based; the
 // owner accepts the risk). Written and locked (evals-locks/pay-s61c-1223.sha256) before the code change. Headless Chrome, 390 x 844.
 // The pay switch is forced ON only inside this test with an init script (as in pay-s61-1223.e2e.mjs); the shipped config keeps
@@ -146,7 +148,8 @@ async function slipOff(browser, base, lang, bad) {
     try {
       p = await open(browser, base, lang, "light", { on: true, cfg: true, pin, slipOff: true });
       await p.evaluate(click(`[data-pay-plan="full"]`));
-      await p.waitFor(`document.querySelectorAll("canvas#payQr").length === 1`, 8000);
+      await p.waitFor(pin ? `document.querySelectorAll("canvas#payQr").length === 1` : `!!document.querySelector('[data-pay="no-path"]')`, 8000);
+      if (!pin && await p.evaluate(`!!document.querySelector("canvas#payQr")`)) bad.push(`[${label}] QR drawn with no unlock method`);
       if (await p.evaluate(`!!document.getElementById("paySlip")`)) bad.push(`[${label}] slip input drawn while the slip path is off`);
       const staff = await p.evaluate(vis(`[data-pay="staff-open"]`));
       if (pin && !staff) bad.push(`[${label}] staff PIN not offered`);

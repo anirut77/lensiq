@@ -11,3 +11,13 @@ e0d1556544f9cae5777dac1fa943dbb3e8d00cb89af354bbea8c8da277cd1ff6  relock1/tests/
 b5b0098d52547b142cc4220a77992752795f71898e7ee92a08482b57871d74a4  relock1/tests/e2e/pay-s61c-1223.e2e.mjs
 e0d1556544f9cae5777dac1fa943dbb3e8d00cb89af354bbea8c8da277cd1ff6  tests/unit/pay-s61c-1223.test.js  # repo file (same commit as lock 2026-12-25T20:20:34Z; field: ~/LENSIQ-field/evals/pay-s61c-1223/relock1/tests/unit/pay-s61c-1223.test.js)
 b5b0098d52547b142cc4220a77992752795f71898e7ee92a08482b57871d74a4  tests/e2e/pay-s61c-1223.e2e.mjs  # repo file (same commit as lock 2026-12-25T20:20:34Z; field: ~/LENSIQ-field/evals/pay-s61c-1223/relock1/tests/e2e/pay-s61c-1223.e2e.mjs)
+# locked 2027-01-02T11:14:59Z (tools/eval-guard.mjs lock, 2 files)
+56218ce152f10a1477a4b8aed6c148e4aaf5b459402f613b319b3a8f42ead2fe  relock172/REASON.txt
+96dc6d8e6e9e60f04acde4f6e6668985153b30ce1268c49064917bbfd2d39da1  relock172/tests/e2e/pay-s61c-1223.e2e.mjs
+96dc6d8e6e9e60f04acde4f6e6668985153b30ce1268c49064917bbfd2d39da1  tests/e2e/pay-s61c-1223.e2e.mjs  # repo file (same commit as lock 2027-01-02T11:14:59Z; field: ~/LENSIQ-field/evals/pay-s61c-1223/relock172/tests/e2e/pay-s61c-1223.e2e.mjs)
+# RE-LOCK relock172 (2027-01-02, lane fix2 integ-golive-stack2-0102, owner approval 2 Jan 2027 PARKED 257/255): S2 pin=false branch (slip path off, no staff PIN): waits for [data-pay="no-path"] instead of canvas#payQr and asserts th; full reason: ~/LENSIQ-field/evals/pay-s61c-1223/relock172/REASON.txt
+# locked 2027-01-02T11:15:38Z (tools/eval-guard.mjs lock, 2 files)
+39842ff97a1df7553a979ea9e370c0b105b79f5dd1042ade705e6845ebac6965  relock190/REASON.txt
+4a459a7c48b29dec9df7000c9f1875b068a8f34031ea2aa57fc6183f3414680b  relock190/tests/e2e/pay-s61c-1223.e2e.mjs
+4a459a7c48b29dec9df7000c9f1875b068a8f34031ea2aa57fc6183f3414680b  tests/e2e/pay-s61c-1223.e2e.mjs  # repo file (same commit as lock 2027-01-02T11:15:38Z; field: ~/LENSIQ-field/evals/pay-s61c-1223/relock190/tests/e2e/pay-s61c-1223.e2e.mjs)
+# RE-LOCK relock190 (2027-01-02, lane fix2 integ-golive-stack2-0102, owner approval 2 Jan 2027 PARKED 257/255): formatting only: the relock172 header comment of the e2e is wrapped to 200 characters (format-check); no code change. (O; full reason: ~/LENSIQ-field/evals/pay-s61c-1223/relock190/REASON.txt
