@@ -1,3 +1,6 @@
+// RE-LOCK relock151 (2027-01-02, lane h9 integ-golive-h9-0102, owner approval 2 Jan PARKED 251, H9): content relock, value-only re-pin of the legal.js sha256
+//   (D5_0101) for the H9 free-claim swap (help / terms / privacy text unchanged); the fortune / crisis line check of help.html is kept. No assertion removed or loosened.
+//   ~/LENSIQ-field/evals/fortune-credits/v2/relock151/REASON.txt
 // RE-LOCK relock133 (2027-01-01, lane legal integ-golive-legal-0101, OWNER ORDER entry 240 addendum: legal-draft text swap): D5 pins the swapped text of terms.html / help.html /
 //   legal.js by sha256 (stripped of ?v=) instead of base + decision 223; the fortune / crisis lines of help.html are still compared with the base.
 //   ~/LENSIQ-field/evals/fortune-credits/v2/relock133/REASON.txt
@@ -171,11 +174,11 @@ const d5Base = f => {
 // "ค่าร่าง รอทนายความยืนยัน" -> "ค่าร่าง อยู่ระหว่างให้ทนายความตรวจ"). Their new pin: the stripped text must equal the base text
 // with EXACTLY these replacements applied (so every other byte, all the fortune parts D5 protected included, is unchanged),
 // and its sha256 is pinned. No replaced part touches fortune, crisis or help-number text.
-// relock133: sha256 of the ?v=-stripped text after the legal-draft swap (lane legal integ-golive-legal-0101)
+// relock133: sha256 of the ?v=-stripped text after the legal-draft swap (lane legal integ-golive-legal-0101); relock151: legal.js re-pinned for H9
 const D5_0101 = {
   "terms.html": "a10b26ac6ea11cac4e72369f1b8a353a530335fe3612586cc23a8deb95b78cd5",
   "help.html": "21b43025cd715305f82ff3e198f8f337af46fd754df7248a1ca9a595220b41be",
-  "legal.js": "b93a6e6ff628b7ec38eb8d2b5658fd652928d2a06d9f0f98bf7e343509e468db"
+  "legal.js": "ad6815802d53e30acbcc7d8b6bbd9f8cdb16454418aff709a9f204cabedfa484"
 };
 const D5_223 = {
   "help.html": { sha: "fcbdb41e3ce80cafd4ce4b9627946bc4522b97a112a14a3639b8d47b2a70d5ec", pairs: [

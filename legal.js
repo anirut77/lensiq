@@ -118,6 +118,29 @@
     doc.querySelectorAll("[data-seller-demo]").forEach(function (n) { /** @type {HTMLElement} */ (n).hidden = ready; });
     // privacy.html "quote requests" section (owner decision 2026-11-12): rendered only while the form is on
     doc.querySelectorAll("[data-leads-notice]").forEach(function (n) { /** @type {HTMLElement} */ (n).hidden = !leadsOn(); });
+    paidState();
+  }
+  /** H9 (owner approval 2 Jan 2027, entry 240): while the paid readings are on, the "free / full readings are free" sentences say free overview, paid detail.
+   *  Only a literal LENSIQ_FORTUNE_PAID === true without the tester link changes anything; as shipped (off) the page keeps its own text. */
+  var FREE_CLAIMS = [
+    ["ดูดวงและเครื่องมือทั่วไปใช้ฟรี และอ่านคำทำนายฉบับเต็มได้โดยไม่ต้องเข้าสู่ระบบ",
+      "เครื่องมือทั่วไปใช้ฟรี ภาพรวมของคำทำนายอ่านได้ฟรีโดยไม่ต้องเข้าสู่ระบบ ส่วนรายละเอียดเชิงลึกเป็นแพ็กเกจแบบชำระเงิน"],
+    ["Fortune and the general tools are free, and you can read the full fortune reading without signing in.",
+      "The general tools are free, and you can read the free overview of a fortune reading without signing in. The in-depth detail is a paid package."],
+    ["算命和通用工具免费，无需登录即可阅读完整的算命解读。", "通用工具免费，无需登录即可阅读解读的免费总览；深入内容属于付费套餐。"],
+    ["ทุกอย่างบนเว็บไซต์นี้ใช้ได้ฟรี", "ภาพรวมและคำแนะนำของคำทำนายใช้ได้ฟรี ส่วนเชิงลึกเป็นแพ็กเกจแบบชำระเงิน"],
+    ["Everything on this site is free to use.", "The overview and guidance of a reading are free, and the in-depth detail is a paid package."],
+    ["本网站的所有功能均可免费使用。", "解读的总览和建议免费，深入内容属于付费套餐。"]
+  ];
+  function paidState() {
+    var w = /** @type {any} */ (window);
+    if (w.LENSIQ_FORTUNE_PAID !== true || w.LENSIQ_BETA === true) return;
+    doc.querySelectorAll("p, .note, .demo").forEach(function (el) {
+      el.childNodes.forEach(function (n) {
+        if (n.nodeType !== 3) return;
+        FREE_CLAIMS.forEach(function (c) { if (n.nodeValue.indexOf(c[0]) >= 0) n.nodeValue = n.nodeValue.replace(c[0], c[1]); });
+      });
+    });
   }
   /** Quote-request form switch (lensiq-config.js; false as shipped). Only a literal true counts. */
   function leadsOn() { return /** @type {any} */ (window).LENSIQ_LEADS_FORM === true; }
