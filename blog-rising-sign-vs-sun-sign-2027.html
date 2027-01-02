@@ -104,6 +104,7 @@
 .post ul{padding-left:1.35em;margin:6px 0 14px}
 .post a:not(.btn){color:#3b2fc0;text-decoration:underline;text-underline-offset:3px}
 .post .kicker{margin:0 0 4px;font-size:.88rem;color:var(--muted)}
+.foot-nb{white-space:nowrap}
 html[lang^=zh] .post .kicker{letter-spacing:0;text-transform:none}
 .post .note{margin:26px 0 8px;padding:12px 14px;background:var(--alt);border-radius:12px;font-size:.93rem}
 .post .related{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 0}
@@ -122,7 +123,7 @@ html[lang^=zh] .post .kicker{letter-spacing:0;text-transform:none}
 <body>
 <header class="nav" id="siteNav"></header>
 <script src="nav.js?v=47"></script>
-<main id="main" class="post">
+<main id="main" class="post" lang="th">
 <article>
 <p class="kicker"><a href="blog.html">บทความ</a> · ฝากดวง</p>
 <h1>ลัคนากับราศีเกิดต่างกันอย่างไร ก่อนอ่านดวงปี 2570</h1>
@@ -235,8 +236,8 @@ html[lang^=zh] .post .kicker{letter-spacing:0;text-transform:none}
 <footer class="site-foot about-foot">
   <p class="foot-legal foot-credit" lang="th">โดย ผู้ช่วยศาสตราจารย์ ดร.อนิรุธ สืบสิงห์</p>
   <p class="foot-legal">© 2026 LENSIQ · <a href="index.html" data-i18n="nav.home.short">หน้าแรก</a>
-    · <a href="terms.html" data-i18n="foot.terms">ข้อกำหนดการใช้บริการ</a> · <a href="privacy.html" data-i18n="foot.privacy">ความเป็นส่วนตัว</a>
-    · <a href="help.html" data-i18n="foot.help">ช่วยเหลือ</a></p>
+    · <a href="terms.html" data-i18n="foot.terms">ข้อกำหนดการใช้บริการ</a> · <span class="foot-nb"><a href="privacy.html" data-i18n="foot.privacy">ความเป็นส่วนตัว</a>
+    · <a href="help.html" data-i18n="foot.help">ช่วยเหลือ</a></span></p>
 </footer>
 <script src="lensiq-config.js?v=45"></script>
 </body>
